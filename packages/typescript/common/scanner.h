@@ -16,6 +16,13 @@
  *    reads `let` as an identifier and inserts a semicolon. The grammar places
  *    the never-emitted external `_after_let` after `let`; where it is valid,
  *    no semicolon is inserted before a line that starts a binding.
+ *
+ * 3. rejects-valid-syntax, `type F = ({a\n}: Foo) => T;` (an object_pattern):
+ *    upstream takes no automatic semicolon before a `}` followed by `:`, but
+ *    only while the `}` is on the same line. A `}` on the next line gets the
+ *    same check (scan_semicolon_before_brace) where the never-emitted external
+ *    `_before_pattern_close`, which the grammar places before an object
+ *    pattern's `}`, is valid. The same-line check is upstream's.
  */
 #include "tree_sitter/parser.h"
 
@@ -45,6 +52,8 @@ enum TokenType {
     DEDENT,
     // Never emitted: valid only where the parser has just read `let`.
     AFTER_LET,
+    // Never emitted: valid only where an object pattern's `}` can follow.
+    BEFORE_PATTERN_CLOSE,
 };
 
 static void advance(TSLexer *lexer) { lexer->advance(lexer, false); }
@@ -158,6 +167,20 @@ static enum AfterLet read_after_let(TSLexer *lexer) {
     return BINDING;
 }
 
+// Automatic semicolon insertion breaks detection of object patterns in a typed
+// context:
+//   type F = ({a}: {a: number}) => number;
+// Therefore, no automatic semicolon before a `}` followed by typing.
+static bool scan_semicolon_before_brace(TSLexer *lexer, const bool *valid_symbols) {
+    do {
+        skip(lexer);
+    } while (iswspace(lexer->lookahead));
+    if (lexer->lookahead == ':') {
+        return valid_symbols[LOGICAL_OR]; // Don't return false if we're in a ternary by checking if || is valid
+    }
+    return true;
+}
+
 static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, bool *scanned_comment) {
     lexer->result_symbol = AUTOMATIC_SEMICOLON;
     lexer->mark_end(lexer);
@@ -167,17 +190,7 @@ static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, 
             return true;
         }
         if (lexer->lookahead == '}') {
-            // Automatic semicolon insertion breaks detection of object patterns
-            // in a typed context:
-            //   type F = ({a}: {a: number}) => number;
-            // Therefore, disable automatic semicolons when followed by typing
-            do {
-                skip(lexer);
-            } while (iswspace(lexer->lookahead));
-            if (lexer->lookahead == ':') {
-                return valid_symbols[LOGICAL_OR]; // Don't return false if we're in a ternary by checking if || is valid
-            }
-            return true;
+            return scan_semicolon_before_brace(lexer, valid_symbols);
         }
         if (lexer->lookahead == '/') {
             skip(lexer);
@@ -237,6 +250,15 @@ static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, 
     }
 
     switch (lexer->lookahead) {
+        // After a line break, only where the `}` can close an object pattern:
+        // elsewhere a `:` after it continues a ternary, and the statement
+        // before it needs its semicolon.
+        case '}':
+            if (!valid_symbols[BEFORE_PATTERN_CLOSE]) {
+                return true;
+            }
+            return scan_semicolon_before_brace(lexer, valid_symbols);
+
         case '`':
         case ',':
         case '.':

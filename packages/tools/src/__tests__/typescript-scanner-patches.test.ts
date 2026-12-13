@@ -29,6 +29,31 @@ describe('a line break after `let` starts its binding, not an automatic semicolo
 	});
 });
 
+describe("a `}` of an object pattern takes no automatic semicolon before a type's `:`", () => {
+	const witness = 'type F = ({a\n}: Foo) => T;';
+
+	it('is refused upstream and read as a function type here', () => {
+		expect(read(upstream, witness).hasError).toBe(true);
+		const branch = read(ours, witness);
+		expect(branch.hasError).toBe(false);
+		expect(branch.tree).toContain('function_type');
+	});
+
+	it.each([
+		'x = c ? {a\n} : b;',
+		'x = c ? () => {\n  return\n} : b;',
+		'x = c ? () => {\n  break\n} : b;',
+		'x = c ? () => {\n  debugger\n} : b;',
+		'x = c ? function () {\n  y()\n} : b;',
+		'switch (x) {\n  case y: {\n    z++\n  }\n}',
+		'const {a\n}: Foo = b;',
+		'function f({a}: Foo) {}'
+	])('leaves %j read without an error, as upstream reads it', (text) => {
+		expect(read(upstream, text).hasError).toBe(false);
+		expect(read(ours, text).hasError).toBe(false);
+	});
+});
+
 it("refuses the grammar's reserved words as a `let` binding, and no others", () => {
 	const typescript = new URL('../../../typescript/', import.meta.url);
 	const scanner = readFileSync(new URL('common/scanner.h', typescript), 'utf8');
