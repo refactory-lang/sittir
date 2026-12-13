@@ -1,8 +1,7 @@
 import { applyHost, hostTemplateFor, lineStartsInsideTokens, type ReparseHosts } from '@sittir/common';
-import { load } from '../codegen-surface.ts';
 import type { ParsedTree, TSNode } from './common.ts';
+import { isParserHiddenName } from '@sittir/model/rule-patterns';
 
-const { isParserHiddenName } = await load('rulePatterns');
 
 const HOLE = '$r';
 const WRAPPER_MODEL_TYPES: ReadonlySet<string> = new Set(['list', 'supertypeEnvelope', 'envelope']);

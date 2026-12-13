@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { branches } from '../render-body.ts';
 import { type Body } from '@sittir/model/render-body';
 import { positionedDroppedLiterals } from '../templates.ts';
-import type { RenderRule } from '../../types/rule.ts';
+import type { RenderRule } from '@sittir/model/rule';
 
 const literal = (value: string) => ({ type: 'STRING', value, nonterminal: false }) as unknown as RenderRule;
 const symbol = (name: string, fieldName?: string) => ({ type: 'SYMBOL', name, ...(fieldName === undefined ? {} : { fieldName }) }) as unknown as RenderRule;

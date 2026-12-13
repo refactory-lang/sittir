@@ -3,7 +3,7 @@ import { diagnoseGrammar } from '../compile.ts';
 import { loadPackageIdTables } from '../generated-metadata.ts';
 import { evaluatePackage } from '../../dsl/evaluate-package.ts';
 import { grammarPackage } from '../../grammars.ts';
-import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 
 describe('a delimiter facet that is neither an input nor derivable', () => {
 	it('blocks the diagnosis under the grammar, and does not escape it', async () => {

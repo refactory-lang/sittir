@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { evaluateDsl } from '../../dsl/evaluate.ts';
 import { grammarPackage, topLayerPath } from '../../grammars.ts';
 

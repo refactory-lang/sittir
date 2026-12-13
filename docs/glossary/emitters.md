@@ -3789,12 +3789,6 @@ each re-deriving the same three-way split.
 /// site with a literal grammar string in hand shares.
 ```
 
-### `packages/codegen/src/emitters/render-body.ts::concat`
-
-Flattens its inputs and merges adjacent literal text, so two bodies that
-print the same compare equal node for node; every other node stays its own
-node.
-
 ### `packages/codegen/src/emitters/render-body.ts::isExpression`
 
 A body that opens and closes on an expression node (slot or structural
@@ -9737,17 +9731,9 @@ A slot's resolver expression without keyword extraction: the single-kind fast pa
 
 Whether a kind can take a bare string by itself — an enum, a visible fixed-text leaf or a pattern leaf with a raw factory, hidden or not. `forwardsBareString` reads it to decide whether a single-kind chain ends at a leaf.
 
-### `packages/codegen/src/emitters/from.ts::TextKindCheck`
-
-One text kind's bare-text check: `values` for a fixed-text kind, `pattern` for a pattern, interior or alias-of-pattern kind. `buildLeafRegistryEntries` builds it and prints the registry row from it; the `text-kind-overlap` tool reads the same checks.
-
 ### `packages/codegen/src/emitters/from.ts::leafTextChecks`
 
 The leaf registry's text-kind checks in lexical rank order — the value behind `_TEXT_KINDS_BY_RANK`, for callers outside the emitter.
-
-### `packages/codegen/src/emitters/from.ts::textCheckAccepts`
-
-Whether a `TextKindCheck` accepts a text: membership in `values`, else a test of `pattern`. It is the build-time mirror of the emitted `_resolveBareText` row test.
 
 ### `packages/codegen/src/emitters/from.ts::rankTextKinds`
 
@@ -12938,14 +12924,6 @@ The words a parsed cell of `forms` takes: 2 when the forms hold captured text, w
 ### `packages/codegen/src/emitters/node-model-read.ts::module`
 
 The read side of `node-model.json5`: what a reader derives where the record leaves a fact out because another field already carries it. `bindings/input.ts` and the tools' `parseNodeModel` both read through it, so every reader fills the same omissions the same way.
-
-### `packages/codegen/src/emitters/node-model-read.ts::valueNameOf`
-
-A value's grammar kind: its `name`, or its `parseKind` where the record omits `name` because the two are equal (`serializeValue`).
-
-### `packages/codegen/src/emitters/node-model-read.ts::slotKindsOf`
-
-The kinds a slot holds: the distinct names (`valueNameOf`) of its node-reference values, in value order. The record stores no separate kind list.
 
 ### `packages/codegen/src/emitters/node-model-read.ts::factorySlotMetaOf`
 

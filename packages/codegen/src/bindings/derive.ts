@@ -2,7 +2,7 @@ import { type ContainerCapture, KNOWN_PREDICATE_OPERATORS, WILDCARD, isFixedText
 import { type ModelSlot } from '@sittir/model/node-model-portable';
 import { camel, snake } from './names.ts';
 import type { Vocabulary } from './vocabulary.ts';
-import type { GrammarDiagnostic } from '../types/diagnostics.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { type GrammarInput, type GrammarRoutes, capturedKinds, concreteKinds, containerCaptureSlot, containerSlots, declaredContainerKinds, formsOf, guaranteedBy, holdsContainer, isLayout, modelNode, readsList, resolveRoutes, slotFor, unenteredForms } from './routes.ts';
 
 interface Resolution {

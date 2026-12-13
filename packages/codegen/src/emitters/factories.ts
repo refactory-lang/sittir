@@ -4,11 +4,12 @@ import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { LIST_VIEW_MEMBERS } from '@sittir/common/utils';
 import { hostTemplateFor } from '@sittir/common';
 import { armsRequireSlot } from '@sittir/model/arms';
-import type { ReparseHostsConfig } from '../dsl/wire/reparse-hosts.ts';
+import type { ReparseHostsConfig } from '@sittir/model/reparse-hosts';
 import { REPARSE_HOST_PRIORITY } from '../dsl/wire/reparse-hosts.ts';
 import { accessorMemberLines, withHoists, groupSeatMemberLines, groupSeatMembers, groupSeatReaders, triviaPositionsOf, listSelfViewParts, nodeMemberParts, ownerSeparatorLines, ownerViewParts, seatedSetters, selfSeparatorLines, triviaInnerImports, type HeldLocal, type HeldRead, type SetterEntry, type StoredAccessor,
 	type StoredHoist } from './node-members.ts';
-import { findOwnKindEntry, reservedWordsAdmittedIn } from '../dsl/symbol-table.ts';
+import { reservedWordsAdmittedIn } from '../dsl/symbol-table.ts';
+import { findOwnKindEntry } from '@sittir/model/symbol-table';
 import type { AssembledAlias, AuthoredCompound, StorageNode } from '../compiler/model/node-map.ts';
 import type { ModelType } from '@sittir/model/node-model-members';
 import type { NodeMap } from '../compiler/types.ts';

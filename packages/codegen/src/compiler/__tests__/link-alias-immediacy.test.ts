@@ -1,6 +1,6 @@
-import { ALIAS, IMMEDIATE_TOKEN, REPEAT, SEQ, STRING, SYMBOL, TOKEN } from '../../types/rule-types.ts'; // @rule-type-consts
+import { ALIAS, IMMEDIATE_TOKEN, REPEAT, SEQ, STRING, SYMBOL, TOKEN } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
-import type { Rule, RuleId } from '../../types/rule.ts';
+import type { Rule, RuleId } from '@sittir/model/rule';
 import type { RawGrammar } from '../types.ts';
 import { linkPredicted } from '../../__tests__/helpers/linked.ts';
 

@@ -10,3 +10,7 @@ export type SpacingAddress =
 	| { readonly at: 'flank'; readonly kind: string; readonly side: FlankSide };
 
 export type SeamAddress = Extract<SpacingAddress, { readonly at: 'seam' }>;
+
+export const INDENT_TEXT = '\u{FDD0}\n';
+
+export const DEDENT_TEXT = '\u{FDD1}\n';

@@ -5,7 +5,8 @@ import { allGrammars, grammarPackage, sittirDirOf } from '../../../grammars.ts';
 import { compileGrammar } from '../../compile.ts';
 import { loadGeneratedIdTables } from '../../generated-metadata.ts';
 import { anchoredLeafRegex } from '../leaf-pattern.ts';
-import { acceptsSomeEndingWith, acceptsSomeStartingWith, admitsInside, armsThrough, CharSet, dfaAccepts, endsWithLineBreak, includesNonEmpty, leadingChars, lineBreaksOf, opensLineEnd, patternDfa, patternsMeet, requiresNonSpace, shortestAccepted, uniqueShortestAccepted, type PatternDfa } from '../pattern-automaton.ts';
+import { acceptsSomeEndingWith, acceptsSomeStartingWith, admitsInside, armsThrough, dfaAccepts, endsWithLineBreak, includesNonEmpty, leadingChars, lineBreaksOf, opensLineEnd, patternDfa, patternsMeet, requiresNonSpace, uniqueShortestAccepted } from '../pattern-automaton.ts';
+import { CharSet, shortestAccepted, type PatternDfa } from '@sittir/model/pattern-automaton';
 import { lineTerminated, lineTerminatedKinds, triviaKinds } from '../trivia.ts';
 import { storageNodeOf } from '../node-map.ts';
 

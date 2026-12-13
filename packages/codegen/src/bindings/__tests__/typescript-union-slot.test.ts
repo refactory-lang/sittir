@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { PORTABLE_NODE_MODEL_FILE, grammarPackage, nodeModelPath } from '../../grammars.ts';
+import { grammarPackage, nodeModelPath } from '../../grammars.ts';
+import { PORTABLE_NODE_MODEL_FILE } from '@sittir/model/grammars';
 
 const dir = grammarPackage('typescript').dir;
 const read = (...parts: string[]): string => readFileSync(join(dir, ...parts), 'utf8');

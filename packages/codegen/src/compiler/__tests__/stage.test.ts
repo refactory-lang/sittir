@@ -1,10 +1,10 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { evaluate } from '../../dsl/evaluate.ts';
 import { diagnoseEvaluationStage } from '../stage.ts';
-import { NO_FILE_TYPES } from '../upstream-file-types.ts';
+import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
 import { evaluatePackage } from '../../dsl/evaluate-package.ts';
 import { grammarPackage } from '../../grammars.ts';
 

@@ -1,8 +1,9 @@
 import { isRuleNode, positionsWithin } from '../compiler/diagnostics/rule-positions.ts';
 import { isEmptyChoice } from './rule-patterns.ts';
-import type { LabelProvenance, Placement } from '../types/rule.ts';
-import type { RuleAnnotations } from '../types/rule-annotations-brand.ts';
-import { ALIAS, SYMBOL } from '../types/rule-types.ts'; // @rule-type-consts
+import type { Placement } from '@sittir/model/rule';
+import type { RuleAnnotations } from '@sittir/model/rule-annotations-brand';
+import { ALIAS, SYMBOL } from '@sittir/model/rule-types';
+import { type AnnotatedRule, readAnnotations, type RuleAnnotationsShape } from '@sittir/model/annotations'; // @rule-type-consts
 
 export function withAnnotations<R>(rule: R, extra: RuleAnnotationsShape): R {
 	const node = rule as { type?: string; content?: unknown; annotations?: RuleAnnotationsShape };
@@ -14,11 +15,6 @@ export function withAnnotations<R>(rule: R, extra: RuleAnnotationsShape): R {
 		} as R;
 	}
 	return { ...(node as object), annotations: { ...node.annotations, ...extra } } as R;
-}
-
-export interface AnnotatedRule {
-	readonly type?: unknown;
-	readonly annotations?: unknown;
 }
 
 export function annotationsOf(rule: AnnotatedRule | undefined): RuleAnnotationsShape | undefined {
@@ -89,10 +85,6 @@ export function withHoistedAnnotation<T>(rule: T): T {
 	return withAnnotations(rule, { hoisted: true });
 }
 
-export function readAnnotations(rule: AnnotatedRule | null | undefined): RuleAnnotationsShape | undefined {
-	return rule?.annotations as RuleAnnotationsShape | undefined;
-}
-
 type Bag = RuleAnnotations | RuleAnnotationsShape | undefined;
 
 export function mergeAnnotations(a: Bag, b: Bag): RuleAnnotations | undefined {
@@ -156,22 +148,6 @@ export function groupLiftNames(rules: Readonly<Record<string, unknown>>): Readon
 	};
 	Object.values(rules).forEach(visit);
 	return names;
-}
-
-export interface RuleAnnotationsShape {
-	readonly fieldSource?: 'grammar' | 'override' | 'enriched';
-	readonly symbolSource?: 'grammar' | 'link' | 'group-lift';
-	readonly aliasSource?: 'visible-group';
-	readonly placement?: Placement;
-	readonly variant?: string;
-	readonly variantOf?: string;
-	readonly definedBy?: LabelProvenance;
-	readonly default?: true;
-	readonly hoisted?: true;
-	readonly flattened?: true;
-	readonly tokenForm?: true;
-	readonly emptyChoices?: readonly string[];
-	readonly fold?: readonly string[];
 }
 
 export function withoutDefinedBy<T>(rule: T): T {

@@ -1,7 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import ts from 'typescript6';
-import { PORTABLE_MAP_FILE, REPO_ROOT } from '@sittir/codegen/grammars';
+import { REPO_ROOT } from '@sittir/codegen/grammars';
+import { PORTABLE_MAP_FILE } from '@sittir/model/grammars';
 import { bindingGrammars } from '@sittir/codegen/bindings';
 import { grammarMapName, rawGroupOf, type ExactSet } from '@sittir/codegen';
 import { portableTypedPath, writeTypedModule } from './conformance.ts';

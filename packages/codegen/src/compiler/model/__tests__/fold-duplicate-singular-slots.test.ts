@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { flatten } from '../../flatten.ts';
 import { AssembledBranch } from '../node-map.ts';
 import { withGeneratedIdTablesNode } from '../../../__tests__/helpers/node-map-fixtures.ts';
-import { ALIAS, OPTIONAL, REPEAT, SEQ, STRING, SYMBOL } from '../../../types/rule-types.ts';
-import type { Rule, RuleId } from '../../../types/rule.ts';
+import { ALIAS, OPTIONAL, REPEAT, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types';
+import type { Rule, RuleId } from '@sittir/model/rule';
 
 const id = (path: string): RuleId => `rule:holder:${path}`;
 

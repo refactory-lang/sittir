@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { AnyRule, ChoiceRule } from '../../types/rule.ts';
+import type { AnyRule, ChoiceRule } from '@sittir/model/rule';
 import { dslArmStage, isTopologyMixed, partitionChoiceArms, simplifyArmStage } from '../choice-arm-partition.ts';
 
 const sym = (name: string): AnyRule => ({ type: 'SYMBOL', name }) as AnyRule;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { diagnoseGrammar } from '../compile.ts';
 import { predictedRawGrammarOf, rawIdTablesOf } from '../../__tests__/helpers/linked.ts';
-import { PATTERN, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 
 const diagnose = (allowDiagnostics?: ReadonlySet<string>) => {
 	const evaluated = predictedRawGrammarOf({

@@ -4,7 +4,7 @@ import { loadPackageIdTables } from '../compiler/generated-metadata.ts';
 import { AssembledSupertype, storageNodeOf } from '../compiler/model/node-map.ts';
 import type { AssembledNodeMap } from '../compiler/assemble.ts';
 import { grammarPackage } from '../grammars.ts';
-import { FULL_PIPELINE_TIMEOUT } from './helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 
 /**
  * Phantom-kind ratchet — every non-supertype kind in the compiled model

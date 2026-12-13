@@ -3,16 +3,10 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import { createInterface } from 'node:readline';
-import {
-	REPO_ROOT,
-	assertGrammar,
-	nativeBinaryName,
-	nativeBindingDir,
-	nativeCrateDir,
-	stableGrammars,
-	type GrammarName
-} from '@sittir/codegen/grammars';
+import { REPO_ROOT, assertGrammar, nativeBindingDir, nativeCrateDir, stableGrammars } from '@sittir/codegen/grammars';
+import { nativeBinaryName, type GrammarName } from '@sittir/model/grammars';
 import { load, type CodegenSurface } from '../codegen-surface.ts';
+import { linkerMapOf } from '@sittir/model/native-binary-freshness';
 
 export interface EncodeStackOptions {
 	readonly grammars?: readonly string[];
@@ -1466,7 +1460,7 @@ export async function run(opts: EncodeStackOptions = {}): Promise<number> {
 	for (const addon of addons) {
 		const grammar = grammarOfAddon(addon);
 		const heights = heightKinds(readFileSync(join(nativeCrateDir(grammar), 'src/render/node.rs'), 'utf8'));
-		const stack = encodeStack(await disassembleAddon(objdump, addon, native.linkerMapOf(addon)), heights);
+		const stack = encodeStack(await disassembleAddon(objdump, addon, linkerMapOf(addon)), heights);
 		const largest = largestLimit(stack, bounds.budget);
 		reports.push({ grammar, addon, stack, largestLimit: largest, fits: bounds.limit <= largest });
 	}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FIELD, PATTERN, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { FIELD, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import type { RawGrammar } from '../../compiler/types.ts';
 import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
 import { emitFrom } from '../../__tests__/helpers/emit-from.ts';

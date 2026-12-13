@@ -3,7 +3,7 @@ import { admittedLineEndings } from '../model/line-endings.ts';
 import { computeSimplifiedRules, SimplifyCtx, makeNormalizedGrammar } from '../simplify.ts';
 import { DiagnosticSink } from '../../types/diagnostics.ts';
 import { flattenRules } from '../flatten.ts';
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 import type { SimplifiedGrammar } from '../types.ts';
 
 export function makeNormalized(

@@ -1,5 +1,5 @@
 import { asciiJson } from '../../util/generated-source.ts';
-import { CHOICE, PATTERN, STRING } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, PATTERN, STRING } from '@sittir/model/rule-types'; // @rule-type-consts
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import { escapeRegexLiteral } from '../../util/word-matcher.ts';
 import { AbstractAssembledCompound, AssembledLexedPattern, AssembledNonterminal, AssembledPattern, isPatternValue, isRequired, storageNodeOf, type AssembledNode, type InteriorMember } from './node-map.ts';

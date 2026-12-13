@@ -1,6 +1,7 @@
 import type { NodeMap } from '../types.ts';
 import type { GeneratedIdTables, GeneratedKindEntry } from '../../dsl/symbol-table.ts';
-import { collectGeneratedKindEntries, findEntryForKindName, modelKindOfEntry, orderKindEntries } from '../../dsl/symbol-table.ts';
+import { collectGeneratedKindEntries, orderKindEntries } from '../../dsl/symbol-table.ts';
+import { findEntryForKindName, modelKindOfEntry } from '@sittir/model/symbol-table';
 import { isFoldedCopy, isNamelessCopy } from './node-map.ts';
 import { kindTypeName } from './casing.ts';
 

@@ -1,6 +1,7 @@
 import { asciiJson } from '../util/generated-source.ts';
-import { NATIVE_NAPI_CONFIG, NATIVE_TARGETS, NODE_ENGINES, grammarDisplayName, nativeBinaryName, nativePlatformPackage, type GrammarName } from '../grammars.ts';
-import { NATIVE_PROFILE_FLAGS, type NativeProfile } from '../scripts/native-binary-freshness.ts';
+import { grammarDisplayName } from '../grammars.ts';
+import { NATIVE_NAPI_CONFIG, NATIVE_TARGETS, NODE_ENGINES, nativeBinaryName, nativePlatformPackage, type GrammarName } from '@sittir/model/grammars';
+import { NATIVE_PROFILE_FLAGS, type NativeProfile } from '@sittir/model/native-binary-freshness';
 import { TRIVIA_NODE } from './render-module.ts';
 
 export const NATIVE_RENDER_NODE_ABI = 27;

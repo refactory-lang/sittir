@@ -3811,30 +3811,6 @@ Terminal-ness is the `SymbolSource`'s `isTerminal`, a predicted kind catalog's `
  *  prec-wrapped), else null. */
 ```
 
-### `packages/codegen/src/dsl/rule-patterns.ts::isParserHiddenName`
-
-```text
-/**
- * The parser's own hiddenness rule: a symbol name beginning with `_`. The
- * DSL-phase answer to "the parser hides this symbol", used where no parser
- * catalog exists yet (grammar.js runs before parser.c is generated):
- * `selfReferentialFoldOf` reads it on a self-reference's name, and
- * `parserHiddenOf` falls back to it for a name with no catalog row. Distinct from
- * `RuleBase.hidden` (sittir's own PUBLISHED visibility fact, stamped by
- * link from the parser catalog): a
- * symbol occurrence is parser-hidden purely by its name, independent of
- * whatever visibility sittir later publishes the rule under.
- */
-```
-
-### `packages/codegen/src/dsl/rule-patterns.ts::GrammarRecord`
-
-A grammar, a rule or any grammar sub-record as untyped JSON-like data. The bind functions and the effect table take the evaluated grammar this way, since they run on what `grammar()` returned, before sittir types any of it. The grammar bindings walk the base grammar as the same type.
-
-### `packages/codegen/src/dsl/rule-patterns.ts::isRecord`
-
-A grammar value that is a record (a rule, or a map of rules or names), not an array or a scalar. The bind functions, the effect table and the grammar bindings walk rules with it.
-
 ### `packages/codegen/src/dsl/rule-patterns.ts::symbolNames`
 
 Every symbol name a rule references, at any depth. The grammar bindings use it to tell whether an alias's target holds the aliased kind.
@@ -3842,10 +3818,6 @@ Every symbol name a rule references, at any depth. The grammar bindings use it t
 ### `packages/codegen/src/dsl/rule-patterns.ts::countSymbols`
 
 How many times each rule name occurs as a symbol in a rule, or in a list of rules, each occurrence apart. The narrowings read a hidden rule's references from it to tell whether a site is the rule's only one.
-
-### `packages/codegen/src/dsl/rule-patterns.ts::fieldNames`
-
-Every field name a rule uses, at any depth.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::supertypesOf`
 
@@ -6644,85 +6616,9 @@ The literals a named alias wraps. Tree-sitter applies an alias to every step of 
 
 Rule types an alias reaches through to the steps it names: `token`, `token.immediate`, `prec*`, `optional`, `repeat`, `repeat1` and `field`.
 
-### `packages/codegen/src/dsl/symbol-table.ts::findEntryForKindName`
-
-```text
-/**
- * THE kind-name resolution chain — for callers holding a KIND / RULE NAME
- * (never a bare literal token text; those go through
- * {@link findEntryForLiteralText}).
- *
- * 1. Exact catalog key (the canonical case).
- * 2. `_`-prefixed key — visible variant-child kinds emitted from hidden
- *    alias sources (`closure_expression_expr` → `_closure_expression_expr`).
- * 3. ANON-scoped symbolName — anonymous tokens whose display string differs
- *    from their key (`anon_sym_PLUS` → key `plus`, symbolName `"+"`).
- *    Anon-scoping is load-bearing: a general symbolName match at this
- *    position caused the `_as_pattern` shadowing bug (hidden `_as_pattern`
- *    symbolName `"as_pattern"` shadowing the real `as_pattern` entry).
- * 4. Named symbolName — hidden NAMED compound tokens whose display string
- *    is not a valid key spelling (`sym__is_not` → key `_is_not`, symbolName
- *    `"is not"`). Ordered AFTER the anon step so an anon twin always wins
- *    for texts both could match; reachable only when steps 1-3 all miss.
- */
-```
-
-#### body
-
-```text
-An `alias_sym` row is never claimed by an exact parser-name match: its
-parser name is `_<display>`, which collides with hidden rules and minted
-content unions of that name. The row resolves only through its display name.
-modelKindOfEntry (kind-discriminant.ts) is the inverse.
-
-The exclusion covers the exact-name step only: the symbol-name steps (3, 4)
-still return an alias row whose display string matches. A caller that must
-never land on another kind's row resolves through `findOwnKindEntry`
-(kind-discriminant.ts), which keeps this chain's answer only when its
-`modelKindOfEntry` is the requested kind.
-```
-
 ### `packages/codegen/src/dsl/symbol-table.ts::reservedWordset`
 
 The one reader of a grammar's declared reserved wordsets. For the named wordset it returns the members' literal texts (`words`): a `STRING` member's value, a `SYMBOL` member's catalog `literalText`. Every other member is listed in `nonLiteral` (a symbol by name, anything else by rule type), which `reservedMemberDiagnostics` reports. An absent wordset reads as empty.
-
-### `packages/codegen/src/dsl/symbol-table.ts::findAnonEntryForLiteralText`
-
-```text
-/**
- * The ANONYMOUS token whose verbatim literal text (`literalText`, never
- * `symbolName` — that is the parser's display name, which for an aliased
- * anon token differs from the text it lexes) is exactly this string, or
- * `undefined`. The strict half of the literal-text chain: it answers "does
- * the grammar already lex this text as an anonymous token?" and never falls
- * back to the kind-name chain.
- *
- * Callers deciding whether a literal-text spelling already HAS an identity
- * must use this rather than {@link findEntryForLiteralText} — the fallback
- * there matches named symbols too, so a scanner symbol whose name happens to
- * read as text (`_template_chars`) would answer yes and lose its own rule.
- */
-```
-
-### `packages/codegen/src/dsl/symbol-table.ts::findEntryForLiteralText`
-
-```text
-/**
- * THE literal-text resolution chain — for callers holding a LITERAL TOKEN
- * TEXT (a `STRING` rule's value / enum member text), matched against each
- * entry's `literalText` (its verbatim text, distinct from `symbolName`, the
- * parser's display name). The anon-scoped match runs FIRST: the caller holds
- * a literal, so the anonymous token is the correct identity even when a
- * NAMED rule shares the spelling (python's `'type'` keyword vs the `type`
- * rule). Falls back to the literal-rule chain for literals with no anon
- * twin — a named rule whose body is exactly a bare STRING or an unnamed
- * ALIAS (rust `'crate'`/`'self'`, python's `'is not'`/`'not in'`). The last
- * arm is the lexical fact: a terminal row carrying `literalText` is a string
- * token whatever its namedness, which catches a token every use aliases to a
- * named kind (regex `'\-'` under `alias('\-', $.identity_escape)`): tree-sitter
- * stamps it `.named`, so it has no `anon` and the first arm misses it.
- */
-```
 
 ### `packages/codegen/src/dsl/symbol-table.ts::findEntryForPatternValue`
 
@@ -6748,32 +6644,6 @@ The one reader of a grammar's declared reserved wordsets. For the named wordset 
  * surfaces at runtime.
  */
 ```
-
-### `packages/codegen/src/dsl/symbol-table.ts::KindEntryLike`
-
-```text
-/**
- * Minimal structural shape shared by every catalog-entry type that the kind
- * resolution chain operates on (`GeneratedKindEntry` here, `KindEnumEntry`
- * in emitters/kind-discriminant.ts). There is exactly ONE resolution chain
- * pair in the codebase: two chains whose scopes disagree would resolve an
- * anonymous token and a same-spelled named rule to different kinds.
- */
-```
-
-`aliasedNonTerminal` is the parser's fact that some `alias()` shows the nonterminal under another name; `isAliasedHiddenStorage` reads it.
-
-### `packages/codegen/src/dsl/symbol-table.ts::isRenamedEntry`
-
-Whether a catalog row is a hidden rule the parser shows under another name: not an alias, anonymous or literal row, not declared in the grammar's `visibleExternals` (`visibleExternal`, so a declared whitespace external keeps its own kind), visible in the parser, not an alias fold (`parseId` unset, so its `symbolName` is its own symbol's), its `symbolName` differs from its grammar name, and exactly one visible row carries that tree name (`visibleTreeNameCount`). Such a row's model kind is its tree name.
-
-### `packages/codegen/src/dsl/symbol-table.ts::visibleTreeNameCount`
-
-How many visible, named rows show a tree name, counted once per entry list (cached by list identity).
-
-### `packages/codegen/src/dsl/symbol-table.ts::modelKindOfEntry`
-
-The model kind a catalog row names: an alias row's display name, a renamed row's tree name (`isRenamedEntry`), otherwise its grammar name. The inverse of `findEntryForKindName`; the id → name tables and the `TSKindId` member names read it so both directions agree.
 
 ### `packages/codegen/src/dsl/symbol-table.ts::parserHiddenOf`
 
@@ -6828,14 +6698,6 @@ Whether the parser shows a kind as a concrete node: its own row (`findOwnKindEnt
 ### `packages/codegen/src/dsl/symbol-table.ts::isSurfaceHiddenKind`
 
 `surfaceHiddenOf` for a kind name, looked up by its own row (`findOwnKindEntry`).
-
-### `packages/codegen/src/dsl/symbol-table.ts::findOwnKindEntry`
-
-The catalog row whose model kind is exactly `kind` (`findEntryForKindName`, then `modelKindOfEntry` must agree), or `undefined` for a name with no row. Whether any row owns `kind` is one lookup in a per-catalog `modelKind → row` index (`modelKindOwner`), so a rowless name returns without scanning the catalog. A kind that some row names as its model kind but that the resolution chain misses throws: a rowless fallback (the leading-underscore name rule) is only for synthetic grammars and sittir mints, never for a kind the catalog owns.
-
-### `packages/codegen/src/dsl/symbol-table.ts::modelKindOwner`
-
-The first catalog row whose `modelKindOfEntry` is `kind`, from an index built once per catalog array and cached in a WeakMap keyed by that array (the same scheme as `visibleTreeNameCount`).
 
 ### `packages/codegen/src/dsl/symbol-table.ts::stampVisibleExternals`
 
@@ -9280,10 +9142,6 @@ One entry of the C enum table.
 
 A reserved word set.
 
-### `packages/codegen/src/dsl/symbol-table.ts::treeNameOf`
-
-The name a kind entry carries in the parse tree.
-
 ### `packages/codegen/src/dsl/symbol-table.ts::parsesUnderOwnName`
 
 Whether a kind parses under its own name, with no alias entry for it.
@@ -9299,10 +9157,6 @@ Stamps `copy` on the kind rows the grammar's copies name: each copy in `splitFro
 ### `packages/codegen/src/dsl/symbol-table.ts::orderKindEntries`
 
 Sorts kind entries in place by id, then by kind in ordinal order, the order every reader of the kind table sees.
-
-### `packages/codegen/src/dsl/annotations.ts::readAnnotations`
-
-The rule's annotation bag, or `undefined` when it has none. The one read of the bag for every phase that may branch on a fact the DSL layer recorded.
 
 ### `packages/codegen/src/dsl/annotations.ts::mergeAnnotations`
 
@@ -9343,10 +9197,6 @@ Whether a symbol reference is one enrich lifted out of a group (its `symbolSourc
 
 The names of the symbols enrich lifted out of groups under a rule, read from the references stamped as group-lift.
 
-### `packages/codegen/src/dsl/annotations.ts::RuleAnnotationsShape`
-
-The facts the opaque rule bag holds, one key per fact: how a field, a symbol reference or an alias arose, where a narrow placed a node, a variant's label and owner, which step made the label, the default arm, the flattened parent, the token form, the empty-choice records and whether a group is hoisted. Only the DSL, diagnostics, assembly and the emitters read it.
-
 ### `packages/codegen/src/dsl/annotations.ts::makeAnnotations`
 
 The bag for a shape. Writing is unrestricted: any pass may record a fact; reading is not.
@@ -9362,7 +9212,3 @@ The rule without the provenance of its label, on the rule or on an alias's conte
 ### `packages/codegen/src/dsl/annotations.ts::withoutSelfVariant`
 
 A rule writer: returns the rule without a label naming `kind` as its own variant (`variantOf: kind` and the `definedBy` that goes with it), because a kind is not a variant of itself. Other annotations, such as `hoisted`, stay. Simplify's `flattenRules` calls it on each seq root, where the label arrives when arms labelled as that kind's variants factor into one seq. A SYMBOL or ALIAS root keeps its label, because `variantChildrenOf` reads it as a real variant child. It reads the bag inside the DSL layer and returns a rule, so the layering gate lists it with the writers, and the rule pass that calls it reads no bag.
-
-### `packages/codegen/src/dsl/annotations.ts::AnnotatedRule`
-
-What the annotation readers take: any view of a rule, by its `type` and `annotations`. A model node has neither, so passing one fails to type-check where a parameter typed `unknown` would answer `undefined`.

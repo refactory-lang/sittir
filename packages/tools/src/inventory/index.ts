@@ -1,4 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import type { NodeModelRecord } from '@sittir/model/node-model';
 import { relative } from 'node:path';
 import { portableRowHasFacts } from '@sittir/common/engine';
@@ -28,9 +29,11 @@ import {
 	vocabularyDisagreements,
 	VOCABULARY_DIR
 } from '@sittir/codegen/bindings';
-import { REPO_ROOT, assertGrammar, grammarPackageDir, type GrammarName } from '@sittir/codegen/grammars';
-import { compileGrammarOf, evaluateGrammar, invoke, load, type GrammarDiagnostic } from '../codegen-surface.ts';
+import { REPO_ROOT, assertGrammar, grammarPackageDir } from '@sittir/codegen/grammars';
+import type { GrammarName } from '@sittir/model/grammars';
+import { compileGrammarOf, evaluateGrammar, invoke, load } from '../codegen-surface.ts';
 import { readNodeModelFile } from '../validate/common.ts';
+import { formatGrammarDiagnostics } from '@sittir/model/grammar-diagnostics';
 
 export { VOCABULARY_DIR, vocabularyDisagreements };
 export interface BindingsInventoryOptions {
@@ -122,7 +125,6 @@ export interface GeneratedLayerReport {
 }
 
 export async function generatedLayerReport(grammars: readonly GrammarName[]): Promise<GeneratedLayerReport> {
-	const { formatGrammarDiagnostics } = await load('grammarDiagnostics');
 	const lines: string[] = [];
 	let failed = false;
 	for (const grammar of grammars) {

@@ -1,6 +1,6 @@
-import { ALIAS, FIELD, OPTIONAL, REPEAT, REPEAT1, SEQ, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
-import type { AnyRule, Rule } from '../../types/rule.ts';
-import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
+import { ALIAS, FIELD, OPTIONAL, REPEAT, REPEAT1, SEQ, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import type { AnyRule, Rule } from '@sittir/model/rule';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import type { DisplayUnions } from '@sittir/model/node-model-members';
 import { isPrecWrapper } from '../../types/runtime-shapes.ts';
 import { RuleWalker } from '../../dsl/rule-walker.ts';

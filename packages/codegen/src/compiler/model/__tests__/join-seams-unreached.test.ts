@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { AnyRule } from '../../../types/rule.ts';
-import { NO_JOINS, unreachedJoinSeams } from '../join-seams/index.ts';
+import type { AnyRule } from '@sittir/model/rule';
+import { unreachedJoinSeams } from '../join-seams/index.ts';
+import { NO_JOINS } from '@sittir/model/join-seams';
 
 describe('unreachedJoinSeams', () => {
 	const joins = {

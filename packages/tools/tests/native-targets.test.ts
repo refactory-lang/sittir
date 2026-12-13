@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { NATIVE_TARGETS } from '@sittir/codegen/grammars';
+import { NATIVE_TARGETS } from '@sittir/model/grammars';
 import { nativeTargetRows } from '../src/native-targets.ts';
 
 describe('nativeTargetRows', () => {

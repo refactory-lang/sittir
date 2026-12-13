@@ -1,9 +1,9 @@
-import type { SeamOrigin } from '../types/rule.ts';
+import type { SeamOrigin } from '@sittir/model/rule';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { ERROR_KIND_ID, ERROR_KIND_NAME } from '@sittir/model/error-kind';
-import type { KindEntryLike } from '../dsl/symbol-table.ts';
+import type { KindEntryLike } from '@sittir/model/symbol-table';
 import { rustStringLiteral as q } from '../util/string-literal.ts';
-import { findEntryForKindName, modelKindOfEntry } from '../dsl/symbol-table.ts';
+import { findEntryForKindName, modelKindOfEntry } from '@sittir/model/symbol-table';
 import { Delimiter } from '@sittir/model/delimiter';
 import { AssembledLeaf, separatorTextOfArm, storageNodeOf } from '../compiler/model/node-map.ts';
 import { LAYOUT_KIND_BITS, leafEdgesOf, terminatorOnlyKinds } from '../compiler/model/layout-kinds.ts';
@@ -14,8 +14,9 @@ import type { NodeMap } from '../compiler/types.ts';
 import type { DisplayUnions, DisplayUnionMember } from '@sittir/model/node-model-members';
 import { displayNameOf } from '../compiler/model/display-name.ts';
 import { admitsDepth, type EdgeArm } from '../compiler/model/render-rules.ts';
-import { DEDENT_TEXT, INDENT_TEXT, depthBreakOf, siteKey } from '../dsl/primitives/spacing.ts';
-import type { SeamAddress, SeparatorSide, SpacingAddress } from '../types/spacing.ts';
+import { depthBreakOf, siteKey } from '../dsl/primitives/spacing.ts';
+import { DEDENT_TEXT, INDENT_TEXT } from '@sittir/model/spacing';
+import type { SeamAddress, SeparatorSide, SpacingAddress } from '@sittir/model/spacing';
 import { pathOf } from '../compiler/model/site-addresses.ts';
 import { comparePreferencePaths, formatPreferencePath, type PreferenceSegment } from '../dsl/primitives/preference-path.ts';
 import { distinctNamer, toScreamingSnakeCase } from '../compiler/model/casing.ts';
@@ -23,7 +24,7 @@ import type { BoundaryArm, BoundaryMark, KindBoundary } from './boundary-arms.ts
 import { childIndexOf, optionKey, type AddressLeafEntry, type AddressTables, type ChildIndex } from './options.ts';
 import { lineBreakTerminatedKinds, lineTerminatedKinds } from '../compiler/model/trivia.ts';
 import { PREFERRED_NEWLINE, indentChars, indentUnitOf, newlineArms } from '../compiler/model/layout-kinds.ts';
-import type { JoinFacts } from '../compiler/model/join-seams/index.ts';
+import type { JoinFacts } from '@sittir/model/join-seams';
 import { armIdOf, idOf, type IdEntry } from '../compiler/model/render-options-rs.ts';
 
 export type SeamStrength = 'Fallback' | 'Cascade' | 'Declared';

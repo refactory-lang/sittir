@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { AssembledNodeMap } from '../../assemble.ts';
-import { PATTERN } from '../../../types/rule-types.ts'; // @rule-type-consts
+import { PATTERN } from '@sittir/model/rule-types'; // @rule-type-consts
 import { patternBacktrackingRecords } from '../pattern-backtracking.ts';
 
 const NO_NODES = { nodes: new Map() } as unknown as AssembledNodeMap;

@@ -17,7 +17,7 @@ import {
 	SUPERTYPE,
 	SYMBOL,
 	TOKEN
-} from '../types/rule-types.ts'; // @rule-type-consts
+} from '@sittir/model/rule-types'; // @rule-type-consts
 import type {
 	Rule,
 	AnyRule,
@@ -27,8 +27,9 @@ import type {
 	ChoiceRule,
 	StringRule,
 	SupertypeRule
-} from '../types/rule.ts';
-import { isRepeatedMultiplicity, isSingle, subtypeParseNamesOf } from '../types/rule.ts';
+} from '@sittir/model/rule';
+import { isRepeatedMultiplicity, isSingle } from '@sittir/model/multiplicity';
+import { subtypeParseNamesOf } from '@sittir/model/rule';
 import { declaresWhitespace, layoutSymbolsOf } from './model/layout-kinds.ts';
 import { delimitedLeafVerdicts, stampDelimited, type ModelTrees } from './model/delimited.ts';
 import { stampDelimiterTokens } from './model/delimiter-facets.ts';
@@ -40,9 +41,10 @@ import { isEnumChoiceRule, isHiddenRule, ruleListParts } from '../dsl/rule-patte
 import { isNonterminalRuleType } from '../dsl/rule-patterns.ts';
 import type { SimplifiedGrammar, NodeMap, SignaturePool } from './types.ts';
 import { supertypeKindsOf } from './normalize.ts';
-import type { RuleId } from '../types/rule.ts';
+import type { RuleId } from '@sittir/model/rule';
 import { RuleWalker } from '../dsl/rule-walker.ts';
-import { collectGeneratedKindEntries, findEntryForKindName, findEntryForLiteralText, findOwnKindEntry, type GeneratedIdTables, type GeneratedKindEntry, isSurfaceHiddenKind, seatedOf, supertypeArmsOf } from '../dsl/symbol-table.ts';
+import { collectGeneratedKindEntries, type GeneratedIdTables, type GeneratedKindEntry, isSurfaceHiddenKind, seatedOf, supertypeArmsOf } from '../dsl/symbol-table.ts';
+import { findEntryForKindName, findEntryForLiteralText, findOwnKindEntry } from '@sittir/model/symbol-table';
 import type { AssembledNode, AssembledNonterminal, NodeOrTerminal, SubtypeRef } from './model/node-map.ts';
 import type { UnresolvedRef } from '@sittir/model/node-model-members';
 import { armOf, registerOwnerRenames, separatorArmsOf, type EnumChoiceCtx } from './model/node-map.ts';

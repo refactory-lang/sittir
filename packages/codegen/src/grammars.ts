@@ -3,8 +3,7 @@ import { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
-
-export type GrammarName = string;
+import { BINDINGS_MODULE, GRAMMAR_ENTRY, GRAMMAR_LAYERS, type GrammarName, grammarTypePrefix, NATIVE_TARGETS, nativeBindingRelDir, nativeCrateRelDir, NODE_MODEL_FILE, PORTABLE_NODE_MODEL_FILE, PORTABLE_TYPE_TESTS, upstreamPackage } from '@sittir/model/grammars';
 
 export interface GrammarPackage {
 	readonly name: GrammarName;
@@ -15,26 +14,10 @@ export interface GrammarPackage {
 
 export const REPO_ROOT = fileURLToPath(new URL('../../..', import.meta.url)).replace(/\/$/, '');
 export const PACKAGES_DIR = join(REPO_ROOT, 'packages');
-export const GRAMMAR_ENTRY = 'grammar.sittir.ts';
-export const BINDINGS_MODULE = 'grammar.bindings.ts';
-export const GRAMMAR_LAYERS = ['sittir', 'top'] as const;
 export type GrammarLayer = (typeof GRAMMAR_LAYERS)[number];
-export const BASE_ENTRY = 'base.ts';
-export const BOOTSTRAP_INDENT_UNIT = '    ';
-export const GRAMMAR_TSCONFIG = 'tsconfig.grammar-sittir.json';
-export const PORTABLE_TYPE_TESTS = 'tests/*.portable.test-d.ts';
 export const PORTABLE_FITS_TEST = PORTABLE_TYPE_TESTS.replace('*', 'map-fits');
 export const PORTABLE_SURFACE_FILE = 'portable/index.ts';
-export const PORTABLE_BUILD_FILE = 'portable/build.ts';
-export const PORTABLE_TABLE_FILE = 'portable/table.ts';
-export const PORTABLE_MAP_FILE = 'portable/map.ts';
-export const NODE_MODEL_FILE = 'node-model.json5';
-export const PORTABLE_NODE_MODEL_FILE = 'node-model-portable.json5';
 export type NodeModelFile = typeof NODE_MODEL_FILE | typeof PORTABLE_NODE_MODEL_FILE;
-export const GRAMMAR_TYPECHECK_SCRIPT = 'type-check:grammar';
-
-export const GRAMMAR_SHAPE_EMIT_SCRIPT = 'packages/codegen/src/grammar-shapes/emit-grammar-shape.ts';
-export const GRAMMAR_TYPECHECK_CEILING = 'grammar-typecheck-ceiling.json';
 
 let discovered: readonly GrammarPackage[] | undefined;
 
@@ -163,23 +146,9 @@ export function grammarDisplayName(name: GrammarName): string {
 		.join('');
 }
 
-export function grammarTypePrefix(name: string): string {
-	return name.charAt(0).toUpperCase() + name.slice(1);
-}
-
 export function grammarNodeTypeName(grammar: string): string {
 	return `${grammarTypePrefix(grammar)}Node`;
 }
-
-export function languageApiName(grammar: string): string {
-	return `${grammarTypePrefix(grammar)}API`;
-}
-
-export function upstreamPackage(name: GrammarName): string {
-	return `tree-sitter-${name}`;
-}
-
-export const UPSTREAM_WASM = 'upstream.wasm';
 
 export const UPSTREAM_GENERATION_CONFLICTS: Readonly<Partial<Record<GrammarName, readonly (readonly string[])[]>>> = {
 	typescript: [
@@ -196,26 +165,9 @@ export function grammarRequire(name: GrammarName): NodeJS.Require {
 	return packageRequire({ dir: grammarPackageDir(name) });
 }
 
-export function nativeCrateRelDir(name: GrammarName): string {
-	return `rust/crates/sittir-${name}`;
-}
-
 export function nativeCrateDir(name: GrammarName): string {
 	return join(REPO_ROOT, nativeCrateRelDir(name));
 }
-
-export const NATIVE_LOADER = 'index.cjs';
-export const NATIVE_TYPINGS = 'index.d.ts';
-export const NATIVE_NAPI_CONFIG = 'napi.json';
-
-export const NATIVE_TARGETS = [
-	'aarch64-apple-darwin',
-	'x86_64-unknown-linux-gnu',
-	'x86_64-unknown-linux-musl',
-	'aarch64-unknown-linux-gnu',
-	'aarch64-unknown-linux-musl',
-	'x86_64-pc-windows-msvc'
-] as const;
 
 export type NativeTarget = (typeof NATIVE_TARGETS)[number];
 
@@ -239,8 +191,6 @@ export function nativeBuildEnv(target: string, env: NodeJS.ProcessEnv, driverFla
 	const inherited = env.RUSTFLAGS?.trim();
 	return { ...env, RUSTFLAGS: [...NATIVE_RUSTFLAGS[target], ...(inherited ? [inherited] : []), ...driverFlags].join(' ') };
 }
-
-export const NODE_ENGINES = '>=24.12.0';
 
 export const NODE_API_NODE_RANGES: Readonly<Partial<Record<number, string>>> = {
 	9: '^18.17.0 || ^20.3.0 || >=21.1.0',
@@ -267,18 +217,6 @@ export function workspaceNodeApiLevel(): number {
 		.map(Number);
 	if (levels.length === 0) throw new Error('no workspace crate enables a napiN feature on napi');
 	return Math.max(...levels);
-}
-
-export function nativeBinaryName(name: GrammarName): string {
-	return `sittir-${name}`;
-}
-
-export function nativePlatformPackage(name: GrammarName): string {
-	return `sittir-${name}`;
-}
-
-export function nativeBindingRelDir(name: GrammarName): string {
-	return `packages/${name}/native`;
 }
 
 export function nativeBindingDir(name: GrammarName): string {

@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { evaluate } from '../evaluate.ts';
 import { EMPTY_CONFLICT_RESOLUTIONS } from '../conflict-resolutions.ts';
-import { NO_FILE_TYPES } from '../../compiler/upstream-file-types.ts';
+import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
 
 const DSL = JSON.stringify(resolve(__dirname, '../index.ts'));
 

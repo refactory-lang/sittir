@@ -1,4 +1,5 @@
 import { polymorphVisibleName } from '../arm-names.ts';
+import { isBlankVariantName } from '@sittir/model/variant';
 
 export interface VariantPlaceholder {
 	readonly __sittirPlaceholder: 'variant';
@@ -15,8 +16,6 @@ export interface VariantOptions {
 
 export const ABSENT_VARIANT_NAME = 'bare';
 export const DEFAULT_VARIANT_NAME = 'default';
-
-export const isBlankVariantName = (name: string | undefined): boolean => name === '';
 
 export function isVariantPlaceholder(v: unknown): v is VariantPlaceholder {
 	return !!v && typeof v === 'object' && (v as { __sittirPlaceholder?: unknown }).__sittirPlaceholder === 'variant';

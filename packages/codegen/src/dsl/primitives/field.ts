@@ -1,4 +1,4 @@
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 import type { FieldLike } from '../../types/runtime-shapes.ts';
 import { wireMintKeyword } from '../wire/wire.ts';
 import { isStringType } from '../../types/runtime-shapes.ts';

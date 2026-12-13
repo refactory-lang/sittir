@@ -1,7 +1,8 @@
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, relative } from 'node:path';
-import { PACKAGES_DIR, REPO_ROOT, grammarPackageDir, nativeBinaryName, nativePlatformPackage, type GrammarName } from '@sittir/codegen/grammars';
+import { PACKAGES_DIR, REPO_ROOT, grammarPackageDir } from '@sittir/codegen/grammars';
+import { nativeBinaryName, nativePlatformPackage, type GrammarName } from '@sittir/model/grammars';
 import { addonFileName, engineStampOf, platformPackageName, targetSuffix } from '@sittir/common/engine';
 import { imageSymbols, mappedImages, type MappedImage, type NodeRunner } from './native-images.ts';
 import {

@@ -1,4 +1,4 @@
-import { isBlankVariantName } from '../../codegen/src/dsl/primitives/variant.ts';
+import { isBlankVariantName } from '@sittir/model/variant';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -6,7 +6,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { generate } from '../../codegen/src/generate.ts';
 import { AssembledEnum, isDeclaredSupertype } from '../../codegen/src/compiler/model/node-map.ts';
 import { armIsForm, armRoutesOf, buildsHost, flattenedVariantParents, formRoutesOf, seatedFormKinds, type FormRoute } from '../../codegen/src/compiler/model/ir-surface.ts';
-import { findOwnKindEntry } from '../../codegen/src/dsl/symbol-table.ts';
+import { findOwnKindEntry } from '@sittir/model/symbol-table';
 import { collectKindEntries } from '../../codegen/src/compiler/model/kind-discriminant.ts';
 
 type Guard = (node: unknown) => boolean;

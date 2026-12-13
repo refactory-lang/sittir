@@ -1,6 +1,6 @@
 import { emptyChoiceIdentity, emptyChoicesAt } from '../../dsl/annotations.ts';
 import { isEmptyChoice } from '../../dsl/rule-patterns.ts';
-import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import type { EmptyChoice, RawGrammar } from '../types.ts';
 import { isRuleNode, rulePositionsOf } from './rule-positions.ts';
 

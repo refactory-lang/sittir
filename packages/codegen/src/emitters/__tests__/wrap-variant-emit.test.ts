@@ -1,5 +1,5 @@
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
-import { FIELD, PATTERN, SEQ, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { FIELD, PATTERN, SEQ, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import { emitWrap } from '../../__tests__/helpers/emit-wrap.ts';
 import {
@@ -9,7 +9,7 @@ import {
 	type AssembledNode,
 	storageNodeOf
 } from '../../compiler/model/node-map.ts';
-import type { SeqRule } from '../../types/rule.ts';
+import type { SeqRule } from '@sittir/model/rule';
 import { kindIdTablesOf, makeNodeMapWith, withGeneratedIdTables, withIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { flatten } from '../../compiler/flatten.ts';
 

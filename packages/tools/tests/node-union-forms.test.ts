@@ -1,7 +1,8 @@
 import { join } from 'node:path';
 import ts from 'typescript6';
 import { describe, expect, it } from 'vitest';
-import { allGrammars, grammarPackageDir, grammarTypePrefix, type GrammarName } from '@sittir/codegen/grammars';
+import { allGrammars, grammarPackageDir } from '@sittir/codegen/grammars';
+import { grammarTypePrefix, type GrammarName } from '@sittir/model/grammars';
 
 const constituents = (type: ts.Type): readonly ts.Type[] => (type.isUnion() ? type.types : [type]);
 

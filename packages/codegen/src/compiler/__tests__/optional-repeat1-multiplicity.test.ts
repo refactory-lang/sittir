@@ -1,8 +1,8 @@
-import { OPTIONAL, REPEAT, REPEAT1, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { OPTIONAL, REPEAT, REPEAT1, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, it, expect } from 'vitest';
 import { deriveSlots, isNonEmpty, isMultiple } from '../model/node-map.ts';
 import { flatten } from '../flatten.ts';
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 
 // Helper — children-equivalent view over deriveSlots: kind-derived
 // positional (unnamed) slots. This regression test predates the Phase

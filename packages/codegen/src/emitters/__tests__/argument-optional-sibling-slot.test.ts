@@ -1,5 +1,5 @@
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
-import { STRING } from '../../types/rule-types.ts'; // @rule-type-consts
+import { STRING } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import { emitFrom } from '../../__tests__/helpers/emit-from.ts';
 import { emitFactories } from '../../__tests__/helpers/emit-factories.ts';

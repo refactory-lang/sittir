@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { deriveGeneratedIdTablesFromParserCSource, foldedSymbols } from '../compiler/generated-metadata.ts';
 import { evaluatePackage } from '../dsl/evaluate-package.ts';
 import { predictedIdTablesOf } from '../dsl/symbol-table.ts';
-import { FULL_PIPELINE_TIMEOUT } from './helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { grammarPackage, sittirDirOf } from '../grammars.ts';
 
 const PINS: Record<string, number> = {

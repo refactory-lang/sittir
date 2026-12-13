@@ -3,7 +3,7 @@ import { compileGrammar } from '../compile.ts';
 import { grammarPackage } from '../../grammars.ts';
 import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
-import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { storageNodeOf } from '../model/node-map.ts';
 
 const at = (path: string) => `rule:recursive_pattern:${path}`;

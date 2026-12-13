@@ -1,5 +1,5 @@
 import { GENERATED_HEADER } from '../util/generated-source.ts';
-import { NATIVE_LOADER, nativeBinaryName, nativePlatformPackage } from '../grammars.ts';
+import { NATIVE_LOADER, nativeBinaryName, nativePlatformPackage } from '@sittir/model/grammars';
 import { NATIVE_RENDER_NODE_ABI } from './native-crate.ts';
 
 export interface EmitGrammarRuntimeConfig {

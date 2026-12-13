@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { assemblePredicted, predictedRawGrammarOf } from '../../__tests__/helpers/linked.ts';
-import { slot } from '../render-body.ts';
+import { slot } from '@sittir/model/render-body';
 import { emitTests } from '../test.ts';
 
 const sym = (name: string) => ({ type: 'SYMBOL', name });

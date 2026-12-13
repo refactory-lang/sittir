@@ -12,12 +12,12 @@ import {
 	STRING,
 	SUPERTYPE,
 	SYMBOL
-} from '../../types/rule-types.ts'; // @rule-type-consts
+} from '@sittir/model/rule-types'; // @rule-type-consts
 // PR-P Task 2: TERMINAL removed from import — TerminalRule deleted from Rule union.
 import { describe, it, expect } from 'vitest';
 import { assemble, AssembleCtx, classifyNode, simplifyRule, nameNode } from '../assemble.ts';
 import { flattenRules, flatten } from '../flatten.ts';
-import type { Rule, SymbolRule } from '../../types/rule.ts';
+import type { Rule, SymbolRule } from '@sittir/model/rule';
 import {
 	deriveSlots,
 	isRequired,

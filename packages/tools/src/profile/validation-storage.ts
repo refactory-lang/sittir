@@ -1,4 +1,4 @@
-import type { GrammarName } from '@sittir/codegen/grammars';
+import type { GrammarName } from '@sittir/model/grammars';
 import { roundtripPhases, type RoundtripProfile } from '../validate/roundtrip-profile.ts';
 import type { corpusFingerprint } from './storage-common.ts';
 import type { NodeStorage } from '@sittir/types';

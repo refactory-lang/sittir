@@ -19,11 +19,11 @@
  */
 
 import { withGeneratedIdTablesNode } from '../../__tests__/helpers/node-map-fixtures.ts';
-import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import { canonicalizeSeqOfLeaves, assertUniversalShape } from '../simplify.ts';
 import { AssembledBranch, AssembledPattern } from '../model/node-map.ts';
-import type { RenderRule, SeqRule } from '../../types/rule.ts';
+import type { RenderRule, SeqRule } from '@sittir/model/rule';
 
 // ---------------------------------------------------------------------------
 // canonicalizeSeqOfLeaves

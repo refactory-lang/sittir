@@ -1,7 +1,7 @@
-import { PATTERN, REPEAT, SEQ, STRING, TOKEN } from '../../types/rule-types.ts'; // @rule-type-consts
+import { PATTERN, REPEAT, SEQ, STRING, TOKEN } from '@sittir/model/rule-types'; // @rule-type-consts
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { enrich } from '../enrich.ts';
-import type { AnyRule } from '../../types/rule.ts';
+import type { AnyRule } from '@sittir/model/rule';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
 
 const digits = (): AnyRule => ({ type: PATTERN, value: '[0-9]+' }) as AnyRule;

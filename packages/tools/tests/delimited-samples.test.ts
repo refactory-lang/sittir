@@ -5,7 +5,8 @@ import { requireGrammarModule } from '../src/grammar-internals.ts';
 import { compileGrammar } from '../../codegen/src/compiler/compile.ts';
 import { grammarPackage } from '@sittir/codegen/grammars';
 import { AbstractAssembledCompound, AssembledPattern, AssembledSupertype, storageNodeOf } from '../../codegen/src/compiler/model/node-map.ts';
-import { patternDfa, shortestAccepted } from '../../codegen/src/compiler/model/pattern-automaton.ts';
+import { patternDfa } from '../../codegen/src/compiler/model/pattern-automaton.ts';
+import { shortestAccepted } from '@sittir/model/pattern-automaton';
 import { releaseTrackedEngines } from './helpers/track-engines.ts';
 
 vi.mock('@sittir/common', async (importOriginal) => (await import('./helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@sittir/common')>()));

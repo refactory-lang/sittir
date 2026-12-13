@@ -2,9 +2,9 @@ import { buildNodeMap, buildUnsurfacedNodeMap } from '../../../__tests__/helpers
 import { deriveSurface } from '../surface.ts';
 import { makeAnnotations } from '../../../dsl/annotations.ts';
 import type { NodeMapWithIdTables } from '../../../__tests__/helpers/node-map-fixtures.ts';
-import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, REPEAT1, SEQ, STRING, SYMBOL } from '../../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, REPEAT1, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, it, expect } from 'vitest';
-import type { Rule } from '../../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 import { EmitHaltedError } from '../../../types/diagnostics.ts';
 import { AssembledSupertype, storageNodeOf } from '../node-map.ts';
 import {

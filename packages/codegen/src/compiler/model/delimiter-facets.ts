@@ -1,6 +1,6 @@
-import { SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
-import type { RenderRule } from '../../types/rule.ts';
+import type { RenderRule } from '@sittir/model/rule';
 import { contentLeavesOf, freeTextOf, type ModelTrees, type RenderTable } from './delimited.ts';
 import { storageNodeOf, AbstractAssembledCompound, AssembledLeaf, AssembledLexedPattern, isNodeRef, isPatternValue, isTerminalValue, memberOf, storageKindOfRef, type AssembledNode, type AssembledNonterminal, type DelimiterPreference, type FreeTextGate } from './node-map.ts';
 import { type DelimiterArm, type DelimiterFacetRole, type DelimiterFacets } from '@sittir/model/node-model-members';

@@ -22,8 +22,8 @@ import {
 	SUPERTYPE,
 	SYMBOL,
 	TOKEN,
-} from '../types/rule-types.ts'; // @rule-type-consts
-import type { AnyRule, ChoiceRule, PatternRule, PhaseName, RenderRule, Rule, SeqRule, StringRule } from '../types/rule.ts';
+} from '@sittir/model/rule-types'; // @rule-type-consts
+import type { AnyRule, ChoiceRule, PatternRule, PhaseName, RenderRule, Rule, SeqRule, StringRule } from '@sittir/model/rule';
 import type {
 	PatternRule as GrammarPatternRule,
 	StringRule as GrammarStringRule,
@@ -133,8 +133,9 @@ export function isSpliceableBareMember(rule: Rule<'normalize'>): rule is SeqRule
 		rule.multiplicity === undefined
 	);
 }
-import type { DelimiterMode } from '../types/rule.ts';
-import { isRepeatedMultiplicity } from '../types/rule.ts';
+import type { DelimiterMode } from '@sittir/model/rule';
+import { isRepeatedMultiplicity } from '@sittir/model/multiplicity';
+import { type GrammarRecord, isParserHiddenName, isRecord } from '@sittir/model/rule-patterns';
 
 interface SeparatorFact {
 	readonly value: RuntimeRule;
@@ -692,14 +693,6 @@ function resolveRuleLiteral(body: unknown): string | null {
 	return null;
 }
 
-export function isParserHiddenName(name: string): boolean {
-	return name.startsWith('_');
-}
-
-export type GrammarRecord = Record<string, unknown>;
-
-export const isRecord = (value: unknown): value is GrammarRecord => typeof value === 'object' && value !== null && !Array.isArray(value);
-
 export function ruleOf(body: string | RegExp): StringRule<'evaluate'> | PatternRule<'evaluate'>;
 export function ruleOf(body: unknown, name?: string): Rule<'evaluate'>;
 export function ruleOf(body: unknown, name?: string): Rule<'evaluate'> {
@@ -727,20 +720,6 @@ export function countSymbols(rule: unknown, sites: Map<string, number> = new Map
 		for (const value of Object.values(rule)) countSymbols(value, sites);
 	}
 	return sites;
-}
-
-export function fieldRules(rule: unknown, out: (GrammarRecord & { readonly name: string })[] = []): (GrammarRecord & { readonly name: string })[] {
-	if (Array.isArray(rule)) for (const r of rule) fieldRules(r, out);
-	else if (isRecord(rule)) {
-		if (rule.type === 'FIELD' && typeof rule.name === 'string') out.push(rule as GrammarRecord & { readonly name: string });
-		for (const value of Object.values(rule)) fieldRules(value, out);
-	}
-	return out;
-}
-
-export function fieldNames(rule: unknown, out: Set<string> = new Set()): Set<string> {
-	for (const field of fieldRules(rule)) out.add(field.name);
-	return out;
 }
 
 export function fieldThrough(

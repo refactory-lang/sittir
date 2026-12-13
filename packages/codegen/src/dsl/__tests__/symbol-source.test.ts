@@ -8,7 +8,7 @@ import {
 	predictedSymbolSourceOf,
 	type GeneratedKindEntry
 } from '../symbol-table.ts';
-import type { AnyRule } from '../../types/rule.ts';
+import type { AnyRule } from '@sittir/model/rule';
 
 const sym = (name: string) => ({ type: 'SYMBOL' as const, name });
 const str = (value: string) => ({ type: 'STRING', value });

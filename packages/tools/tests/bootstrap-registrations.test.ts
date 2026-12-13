@@ -1,7 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { GRAMMAR_SHAPE_EMIT_SCRIPT, REPO_ROOT, allGrammars } from '@sittir/codegen/grammars';
+import { REPO_ROOT, allGrammars } from '@sittir/codegen/grammars';
+import { GRAMMAR_SHAPE_EMIT_SCRIPT } from '@sittir/model/grammars';
 import { bootstrapGrammar, installCommands, plannedRegistrations } from '../src/bootstrap/grammar.ts';
 
 const SCRATCH = 'zzprobe';

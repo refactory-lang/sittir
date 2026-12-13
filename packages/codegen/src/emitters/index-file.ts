@@ -1,6 +1,7 @@
 import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import type { NodeMap } from '../compiler/types.ts';
-import { PORTABLE_SURFACE_FILE, languageApiName, moduleSpecifier } from '../grammars.ts';
+import { PORTABLE_SURFACE_FILE, moduleSpecifier } from '../grammars.ts';
+import { languageApiName } from '@sittir/model/grammars';
 
 export interface EmitIndexConfig {
 	grammar: string;

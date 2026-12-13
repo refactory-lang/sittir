@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { distributeInlineAliasChoices } from '../rule-transforms.ts';
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 
 const S = (value: string) => ({ type: 'STRING', value }) as Rule<'evaluate'>;
 const sym = (name: string) => ({ type: 'SYMBOL', name }) as Rule<'evaluate'>;

@@ -1,8 +1,8 @@
-import { CHOICE, FIELD, SEQ, STRING, SYMBOL, TOKEN } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, FIELD, SEQ, STRING, SYMBOL, TOKEN } from '@sittir/model/rule-types'; // @rule-type-consts
 import { makeAnnotations } from '../../dsl/annotations.ts';
 import { describe, expect, it } from 'vitest';
 import { canonicalizeRuleLiterals } from '../link.ts';
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 
 describe('canonicalizeRuleLiterals — a literal rewritten into its kind symbol', () => {
 	it('keeps the arm annotations on the symbol', () => {

@@ -2,8 +2,10 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { bindingsModulePath } from '@sittir/codegen/bindings';
-import { GRAMMAR_LAYERS, REPO_ROOT, allGrammars, grammarPackage, layerPath, type GrammarLayer, type GrammarName } from '@sittir/codegen/grammars';
+import { REPO_ROOT, allGrammars, grammarPackage, layerPath, type GrammarLayer } from '@sittir/codegen/grammars';
+import { GRAMMAR_LAYERS, type GrammarName } from '@sittir/model/grammars';
 import { invoke } from '../codegen-surface.ts';
+import { canonical } from '@sittir/model/evaluate-for-derivation';
 
 export interface GateManifest {
 	readonly entries: ReadonlyMap<string, string>;
@@ -131,7 +133,7 @@ export async function evaluatedGrammarOf(grammar: GrammarName, layer: GrammarLay
 }
 
 export async function snapshotOf(evaluated: unknown): Promise<string> {
-	return JSON.stringify(await invoke('evaluateForDerivation', 'canonical', evaluated), null, 2) + '\n';
+	return JSON.stringify(canonical(evaluated), null, 2) + '\n';
 }
 
 export async function evaluatedSnapshot(grammar: GrammarName, layer: GrammarLayer): Promise<string> {

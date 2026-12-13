@@ -14,7 +14,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-11-model-package-design.md` (approved by the user, 2026-12-11, and amended by the user the same day).
 
-**Status:** approved by the user, 2026-12-11 ("Approve"), and revised the same day for the user's amendment to the spec; Part 1 done (Tasks 1–5) and merged as 9235a427d. Part 2's census (Task 6) is reviewed, its rows ruled under "Task 6 notes", Tasks 6–10 are done and Part 2 is merged as 0545eef23 (2026-12-12, the user: "Merge when green"); Part 3: Task 11 is reviewed and Task 12 is done on its branch (the types of the authoring DSL that grammar files import moved; `path-type.ts` and the 12 placeholder interfaces stay in codegen, as the Task 11 notes record); Part 4 not started. The first pin bump after Part 1 still owes Review Focus item 2's check. Executor: `sittir-implement`, all four parts in order, after its metadata Tasks 16–17 PR (the user, 2026-12-11: "Implement all three", given when the plan had three parts). Each part is one PR. `@sittir/codegen` and `@sittir/cli` are private on master as of 8a7ece38a, so Part 1 can start. Part 4 starts once the rule-library change has landed on master, at a time brainstorm names, when few codegen branches are open. Part 1 moved the shared facts, `render-bodies.json`'s types and `resolutions.json`'s types, and left the portable node model's type to Part 2 (see Task 1 notes). The pinned build lists its steps once the checkout exists, since whether the pin holds the model is read from it. The pinned type check no longer admits `@sittir/common`'s `arms.ts`, which nothing reads from the workspace once codegen imports it from the model. After Part 2 merges, implement starts the emitters plan, and Part 3 fits in between its tasks (the user, 2026-12-11: "After model Part 2"). The pinned type check treats a workspace model file that a file inside the pin imports as an escape.
+**Status:** approved by the user, 2026-12-11 ("Approve"), and revised the same day for the user's amendment to the spec; Part 1 done (Tasks 1–5) and merged as 9235a427d. Part 2's census (Task 6) is reviewed, its rows ruled under "Task 6 notes", Tasks 6–10 are done and Part 2 is merged as 0545eef23 (2026-12-12, the user: "Merge when green"); Part 3: Task 11 is reviewed and Task 12 is done on its branch (the types of the authoring DSL that grammar files import moved; `path-type.ts` and the 12 placeholder interfaces stay in codegen, as the Task 11 notes record); Part 4 is done on its branch (Tasks 14–16: the rule model and the helpers tools reaches for moved; the helper modules landed in one commit, since the pre-commit hook needs a local generation for each commit that touches codegen's source). The first pin bump after Part 1 still owes Review Focus item 2's check. Executor: `sittir-implement`, all four parts in order, after its metadata Tasks 16–17 PR (the user, 2026-12-11: "Implement all three", given when the plan had three parts). Each part is one PR. `@sittir/codegen` and `@sittir/cli` are private on master as of 8a7ece38a, so Part 1 can start. Part 4 starts once the rule-library change has landed on master, at a time brainstorm names, when few codegen branches are open. Part 1 moved the shared facts, `render-bodies.json`'s types and `resolutions.json`'s types, and left the portable node model's type to Part 2 (see Task 1 notes). The pinned build lists its steps once the checkout exists, since whether the pin holds the model is read from it. The pinned type check no longer admits `@sittir/common`'s `arms.ts`, which nothing reads from the workspace once codegen imports it from the model. After Part 2 merges, implement starts the emitters plan, and Part 3 fits in between its tasks (the user, 2026-12-11: "After model Part 2"). The pinned type check treats a workspace model file that a file inside the pin imports as an escape.
 
 ## Global Constraints
 
@@ -366,16 +366,16 @@ This part starts once Part 3 has merged and the rule-library change has landed o
 - Modify: every importer. That is about 425 import lines across codegen, plus the importers outside it, such as the tools package's tests. Each `// @rule-type-consts` tag stays on its import line.
 - Modify: the glossary. The moved entries go from `docs/glossary/types.md` to `docs/glossary/packages-model-src.md`, rekeyed.
 
-- [ ] **Step 1: Move the files** with the lsp-refactor skill's file move, which rewrites each importer's relative path.
-- [ ] **Step 2: Rewrite each specifier the move wrote** to `@sittir/model/<module>`, in one scripted pass that keeps each `// @rule-type-consts` tag. The script goes in the PR body.
-- [ ] **Step 3: Move `Multiplicity` if it's still in common, and Part 4's tooling rows; remove the re-exports.**
-- [ ] **Step 4: Run the checks.**
+- [x] **Step 1: Move the files** with the lsp-refactor skill's file move, which rewrites each importer's relative path.
+- [x] **Step 2: Rewrite each specifier the move wrote** to `@sittir/model/<module>`, in one scripted pass that keeps each `// @rule-type-consts` tag. The script goes in the PR body.
+- [x] **Step 3: Move `Multiplicity` if it's still in common, and Part 4's tooling rows; remove the re-exports.**
+- [x] **Step 4: Run the checks.**
   Run: `pnpm run type-check && pnpm exec vitest run packages/tools/tests/model-package.test.ts && pnpm run type-check:pinned-types && pnpm run check:published && pnpm run lint && pnpm exec tsx packages/cli/src/cli.ts tool glossary-keys`
   Expected: green.
-- [ ] **Step 5: Probe the run-time loaders** before the full regen.
+- [x] **Step 5: Probe the run-time loaders** before the full regen.
   - Tree-sitter's CLI: `pnpm exec tsx packages/cli/src/cli.ts gen --grammar python --all --output packages/python/src` succeeds, and `git status --short -- packages/python` shows no change.
   - vitest: `pnpm exec vitest run packages/tools/src/__tests__/render-pipeline-optimization.test.ts`, which imports the rule-type constants, passes.
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
   ```bash
   git commit -m "refactor(model): the rule model moves to @sittir/model"
   ```
@@ -390,17 +390,17 @@ The census, which goes in the PR body:
 - **Inputs:** each module that `codegen-surface.ts` imports from codegen's source, and each function that a tools module imports from codegen's source by relative path.
 - **The rule:** a function qualifies when every module it imports, transitively (`scripts/module-closure.ts::moduleClosure`), is in the model or `@sittir/types`. A function that imports a Node module, a loader or a phase doesn't. A module moves whole when every function in it qualifies. Otherwise only the qualifying functions move, with the declarations they need.
 
-- [ ] **Step 1: Write the census** under the rule above.
-- [ ] **Step 2: Move what qualifies,** one module per commit, running `pnpm run type-check && pnpm exec vitest run packages/tools/tests/model-package.test.ts` after each.
-- [ ] **Step 3: Commit each module**
+- [x] **Step 1: Write the census** under the rule above.
+- [x] **Step 2: Move what qualifies,** one module per commit, running `pnpm run type-check && pnpm exec vitest run packages/tools/tests/model-package.test.ts` after each.
+- [x] **Step 3: Commit each module**
   ```bash
   git commit -m "refactor(model): <module>'s helpers move to @sittir/model"
   ```
 
 ### Task 16: Part 4's gate and PR
 
-- [ ] **Step 1: Run Task 5's Steps 1–4.**
-- [ ] **Step 2: Open the PR,** with Task 15's census in its body. Tick Tasks 14–16 and the Status line. Report to brainstorm, who tells each open codegen branch to merge master once it lands.
+- [x] **Step 1: Run Task 5's Steps 1–4.**
+- [x] **Step 2: Open the PR,** with Task 15's census in its body. Tick Tasks 14–16 and the Status line. Report to brainstorm, who tells each open codegen branch to merge master once it lands.
 
 ---
 

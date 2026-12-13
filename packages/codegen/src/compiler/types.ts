@@ -7,7 +7,7 @@ import type { WhitespaceCollision } from '../dsl/whitespace.ts';
 import type { AuthoredExternalAlias, ExternalAliasSite, RenderAsAliasProblem } from '../dsl/wire/render-as-visibility.ts';
 import type { PrecedenceEntry, RuleListEntry } from '../dsl/rule-patterns.ts';
 import type { GeneratedIdTables, PredictedKinds } from '../dsl/symbol-table.ts';
-import type { AnyRule, PhaseName, Rule, RenderRule, SimplifiedRule, RuleId, SymbolRef } from '../types/rule.ts';
+import type { AnyRule, PhaseName, Rule, RenderRule, SimplifiedRule, RuleId, SymbolRef } from '@sittir/model/rule';
 import type { AssembledNode, AssembledNonterminal } from './model/node-map.ts';
 import type { LineEndings } from './model/line-endings.ts';
 import type { SCCAnalysis } from './scc.ts';
@@ -21,10 +21,10 @@ export type { ExternalRole };
 export type { OptionsConfig } from '../dsl/wire/options-block.ts';
 import type { OptionsConfig } from '../dsl/wire/options-block.ts';
 import type { BindingEffect } from '../dsl/verbs/effects.ts';
-import type { ReparseHostsConfig } from '../dsl/wire/reparse-hosts.ts';
+import type { ReparseHostsConfig } from '@sittir/model/reparse-hosts';
 import type { RuleCauseDeclaration } from '../dsl/primitives/rule-cause.ts';
 import type { SpellingFields } from '../dsl/primitives/spellings.ts';
-import type { GrammarDiagnostic } from '../types/diagnostics.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 
 export type RulePathSegment =
 	| { readonly edge: 'content' }

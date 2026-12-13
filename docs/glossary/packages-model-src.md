@@ -1009,3 +1009,1585 @@ The enriched content of a `REPEAT` or `REPEAT1` arm. A repeat of a sequence has 
  * hardcoded `RustSupertypes`).
  */
 ```
+
+### `packages/model/src/multiplicity.ts::Multiplicity`
+
+A rule's cardinality and optionality: `optional` (from `optional(X)`, `T | undefined`), `single` (no wrapper, `T`; a rule that carries no multiplicity is single), `array` (from `repeat(X)`, `readonly T[]`) and `nonEmptyArray` (from `repeat1(X)`, `NonEmptyArray<T>`). A slot value's multiplicity (codegen's `NodeRef.multiplicity`) takes the same values with the same meaning. When a wrapper is pushed down onto a rule, the rule's multiplicity records what the wrapper meant. Codegen re-exports it from `types/rule.ts`.
+
+The module imports nothing. Codegen's pinned readers reach it through `types/rule.ts`, and the pinned-types guard (`check-pinned-types`) admits a workspace `@sittir` file into their program only while it imports nothing. Tree-sitter's run of a grammar loads it too, through `types/rule.ts`, so `@sittir/common/multiplicity` resolves to the source file, not `dist`.
+
+### `packages/model/src/multiplicity.ts::isRepeatedMultiplicity`
+
+Whether a multiplicity repeats: `array` or `nonEmptyArray`. `optional` and `single` hold at most one, so a seq that carries one of them is not a list. An optional group pushes `optional` onto each of its members, and collect-slots' nested-seq check must still see a fielded seq among them as a seq, not a list. It takes any value and narrows it, so a multiplicity typed loosely (a render rule read through a cast, a slot value typed `string`) is tested by it too. It is the one test of a repeating multiplicity in codegen and tools.
+
+### `packages/model/src/multiplicity.ts::guaranteesOne`
+
+Whether a multiplicity guarantees at least one: a single member (`undefined` or `single`) or a non-empty repetition. `optional` and `array` may hold none. It is the one test of "required": `buildSeq` stamps a member of an optional group required with it, collect-slots gives a part of a co-optional seq the seq's requirement only when the part guarantees one, `combineMultiplicity` keeps `nonEmptyArray` only when both sides do, and a slot is present when every one of its values guarantees one. A rule that does not guarantee one may render nothing, so the edge walkers give it no fixed edge: no left-immediacy, edge class `varies`, and no edge char set, except as a nullable seq member, which contributes its set and falls through to the next.
+
+### `packages/model/src/multiplicity.ts::isSingle`
+
+Whether a multiplicity is exactly one: `single`, or no multiplicity at all. `optional`, `array` and `nonEmptyArray` are not, so its negation is "carries a wrapper's multiplicity". It narrows, so a caller that indexes by the other three (`MULTIPLICITY_RANK` in the arm fold) reads them after it. It is the one test of exactly one: flatten seats a lone member and folds permutation arms by it, the fold of arm multiplicities skips it, and a rule that carries any other multiplicity has no subtypes to list.
+
+### `packages/model/src/rule.ts::collectFieldNames`
+
+```text
+/**
+ * Collect the set of field names referenced anywhere in a rule tree.
+ * Returns names only — cheap one-pass walker with no AssembledField
+ * allocation. Pre-assembly phases (classifier) that only need field-set equality call this
+ * instead of constructing full AssembledField objects just to extract
+ * names.
+ */
+```
+
+```text
+// ---------------------------------------------------------------------------
+// Tree walkers — pure Rule-tree projections, no AssembledNode concepts
+// ---------------------------------------------------------------------------
+```
+
+### `packages/model/src/rule.ts::sym`
+
+The one symbol reference constructor: `{ type: SYMBOL, name }`, as tree-sitter's `dsl.js` builds a reference. A reference carries neither `hidden` nor `inline` when it is built: both are link's stamps (`stampParserVisibility`), `hidden` on top-level rules from the parser catalog, `inline` on each reference from the parser catalog, the inline array and the supertype names, forced false under an alias. So layer code reads a reference the same in both runtimes. Used wherever a rule needs a plain reference built from a name rather than through the DSL proxy: `createProxy`, `structuralBuilder.symbol`, pattern and external-reference rewriting.
+
+### `packages/model/src/rule.ts::isIdentifierLike`
+
+```text
+/** Whether a string matches `/^[A-Za-z_]\w*$/` — a bare identifier, as
+ *  opposed to arbitrary literal text. */
+```
+
+### `packages/model/src/diagnostics.ts::GrammarDiagnostic`
+
+```text
+/** Static, author-facing facts about the authored grammar; subject is a Rule. */
+```
+
+### `packages/model/src/rule.ts::PhaseName`
+
+```text
+/**
+ * Pipeline phase names, in pipeline order. `Rule<Phase>` is that phase's
+ * OUTPUT view of the IR: which rule variants can still appear, and which
+ * stamped attributes are readable. Properties appear monotonically as the
+ * stamping phase runs; wrapper/reference variants disappear once consumed.
+ *
+ *   'evaluate' — raw post-evaluate: all variants incl. alias/token/wrappers.
+ *   'link'     — references resolved (alias/token survive only defensively);
+ *                separator strings lifted onto repeat nodes.
+ *   'normalize' — wrapper-free (flattenRules ran): optional/field/
+ *                 repeat/repeat1/alias/token GONE; their meaning lives in the
+ *                 stamped leaf attributes (fieldName/multiplicity/separator/
+ *                 aliasedTo). This is the RenderRule shape.
+ *   'simplify'  — same structure as 'normalize' plus the universal
+ *                 seq-of-leaves invariant (see SimplifiedRule brand).
+ */
+```
+
+### `packages/model/src/rule.ts::NormalizedPhase`
+
+```text
+/** Phases whose views are wrapper-free (at-or-after wrapper-deletion). */
+```
+
+### `packages/model/src/rule.ts::WrapperPhase`
+
+```text
+/** Phases where modifier wrappers + reference nodes still exist. */
+```
+
+### `packages/model/src/rule.ts::AnyRule`
+
+```text
+/**
+ * The any-phase view — the union of every phase's Rule union. Phase-agnostic
+ * utilities (tree walkers, guards, the transform DSL) accept this; phase
+ * modules pin the precise view (`Rule<'link'>`, `RenderRule`, …).
+ */
+```
+
+### `packages/model/src/rule.ts::LabelProvenance`
+
+Where a variant label came from: `'enrich'` (automatic) or `'override'` (authored by `variant()`, `alias()` or a group).
+
+### `packages/model/src/rule.ts::RuleBase`
+
+```text
+/**
+ * Shared base every Rule type extends via the intersection on `Rule` below.
+ *
+ * - `id` is the existing identity tag.
+ * - `fieldName` / `multiplicity` / `nonterminal` / `separator` are modifier
+ *   attributes populated by enrich passes when a rule was originally wrapped
+ *   by `field` / `optional` / `repeat` / `repeat1`. They let downstream
+ *   consumers (the template emitter among them) read modifier facts
+ *   directly from the inner rule.
+ *
+ * Vocabulary matches NodeOrTerminal (node-map.ts:117, 144) so values that
+ * flow from rules to slots use identical field names. See
+ * feedback_rule_slot_vocabulary_alignment.
+ *
+ * Per spec's universal-shape decision: NO `leading`/`trailing` `Rule[]` at
+ * rule level. Flanking literals live as adjacent seq members. Separator
+ * placement (`trailing`/`leading` booleans) lives NESTED inside the
+ * structured `separator` object below (not as top-level siblings), so an
+ * orphan trailing/leading-without-a-separator state is structurally
+ * impossible.
+ */
+```
+
+#### token interior
+
+```text
+`nonterminal` (a slot-promoted literal survives flatten) and `lexed` (a structured bare pattern) are carried at
+every phase from link on; both are set by the token-interior pass, not by the DSL.
+```
+
+### `packages/model/src/rule.ts::RuleBase::inline`
+
+```text
+/**
+	 * Per-ref inline decision. Stamped once, at link, by
+	 * `stampParserVisibility` (compiler/link.ts):
+	 * `inline = !boundary && (parser-hidden || name in the grammar's inline array)`,
+	 * with one override — a symbol found under an ALIAS by
+	 * `stampParserVisibility` is forced `inline:false`, because an alias confers a real visible CST kind
+	 * that must materialize, not flatten. Link only ever CONSUMES this stamp
+	 * (`resolveSymbolRoleOrPass`, `canonicalizeRuleLiterals`'s SYMBOL/SUPERTYPE
+	 * cases, `rewriteRuleForStamp`) — it never re-derives inline-ness from the
+	 * name. Normalize's `replaceSymbolRef` and `dsl/rule-transforms.ts`'s
+	 * `inlineRefs` splice a reference only when `inline === true`, so an
+	 * aliased reference always survives as its own node.
+	 */
+```
+
+### `packages/model/src/rule.ts::RuleBase::hidden`
+
+```text
+/** Grammar-hidden fact: the parser's surface-hidden flag for every top-level
+ *  rule, stamped once at link (`stampParserVisibility`) and never
+ *  re-derived from the name downstream — `dsl/rule-patterns.ts`'s
+ *  `isHiddenRule(name, rules)` reads this stamp. A rule-level fact only:
+ *  never stamped on a SYMBOL reference (`sym`'s constructed reference
+ *  carries `inline` alone), and it does not survive a splice — every
+ *  inlining site (link's `inlineReferences`, normalize's
+ *  `replaceSymbolRef`/`materializeInlinedBody`) drops the spliced-in
+ *  body's own `hidden` before installing it at the occurrence site, since
+ *  the stamp describes the SOURCE kind, not the host; flatten's
+ *  `withKindFacts` re-carries the PRE-flatten rule's own `hidden` onto its
+ *  flattened root, so a rule's OWN fact survives flattening even though a
+ *  spliced-in body's does not. Link's
+ *  `stampLinkMintedVisibility` back-fills `hidden` (from the name) on any
+ *  rule link minted that has no raw-grammar counterpart. */
+```
+
+### `packages/model/src/rule.ts::RuleBase::inlinedFrom`
+
+```text
+/** The occurrence-site name of a reference whose target rule's body was
+ *  spliced into that position — the ref's own name, not the target's.
+ *  Two producers stamp it: link's `inlineReferences` (every
+ *  `inline === true` ref, fixed-point) and normalize's
+ *  `spliceFoldableRefs`/`materializeInlinedBody` (a narrower single-pass
+ *  fold of GROUP/multi-inline targets, guarded against array multiplicity
+ *  and an already-assigned `fieldName`). Storage source of a slot's
+ *  fallback name: `node-map.ts`'s `projectSlotNaming` falls back to
+ *  `inlinedFrom` (leading underscores stripped) before falling back to
+ *  `'content'`, and `collect-slots.ts`'s `inlinedFromSlotName` /
+ *  `diagnostics/slot-grouping.ts`'s `isContentSlot` read the same stamp
+ *  to exclude an inlined-body slot from content-slot grouping.
+ *  `withKindFacts` (`dsl/rule-attrs.ts`) carries it forward whenever a
+ *  later phase rebuilds the stamped rule's shape, so a splice survives
+ *  flatten/normalize/simplify without re-deriving it.
+ */
+```
+
+### `packages/model/src/rule.ts::RuleBase::absorbedIds`
+
+```text
+/** Ids of nodes this rule absorbed when simplify reduced them into it:
+ *  a nested CHOICE spliced into its parent choice, a wrapper choice
+ *  collapsed onto its single surviving member, or the other branches'
+ *  members at a position `mergeBranchesForChoice` folds into one. Stamped
+ *  by `dsl/rule-attrs.ts::absorbIds` and carried forward by ordinary
+ *  spread like every other attribute. `collect-slots.ts::buildSlot` reads
+ *  it to resolve a slot's `sourceRuleIds` against ids the simplified tree
+ *  no longer holds a node for — the simplified tree carries every
+ *  absorbed id itself, so no second derivation over another rule view is
+ *  needed to find them.
+ */
+```
+
+### `packages/model/src/rule.ts::RuleBase::splicedBody`
+
+```text
+/**
+	 * Declared structural flag: true when this `seq` is a hidden group's body SPLICED directly into a
+	 * parent at what used to be an opaque `symbol(_x)` ref position
+	 * (`compiler/normalize.ts`'s `materializeInlinedBody`, the fold-inline
+	 * pass). Not provenance — it names a present-tense fact about the tree
+	 * shape at this position ("this seq occupies a splice site"), set ONCE by
+	 * the pass that performs the splice, read directly (no re-derivation, no
+	 * stamp-then-reread through the opaque `metadata` bag). Consumed by
+	 * `emitters/templates.ts`'s boundary walkers
+	 * (`rightmostBoundary`/`leftmostBoundary`): a spliced seq must keep
+	 * spacing like the opaque unit it replaced (`for await (`, not
+	 * `for await(`) rather than exposing its own first/last literal at the
+	 * outer boundary. Mirrors `inline`'s pattern (a per-ref declared
+	 * construction stamp read directly off the rule) — see that field's doc
+	 * comment above.
+	 */
+```
+
+### `packages/model/src/rule.ts::RuleBase::variantArms`
+
+```text
+/**
+	 * Declared structural fact (doctrine decision 3's corollary): the
+	 * variant-adoption CHOICE arms `classifyHiddenChoiceRule`
+	 * (compiler/link.ts) ERASES when it flattens a hidden CHOICE into this
+	 * `SupertypeRule`'s `subtypes: string[]`. Before the flatten, each
+	 * qualifying arm is a bare ALIAS/SYMBOL ref that is alias-minted (no
+	 * independent rule body elsewhere in the grammar — the same
+	 * `isAliasMintedRef` test `compiler/variant-structural.ts`'s CHOICE-arm
+	 * predicate uses, reapplied here at the exact moment the flatten destroys
+	 * the linkage that predicate needs downstream). `variantArms` holds those
+	 * arms' target kind names (the SAME name `collectSubtypeNames` records
+	 * into `subtypes` for that arm — the hidden alias-mint name when present,
+	 * else the visible name), in member order. Only ever set on a
+	 * `SupertypeRule` produced by `classifyHiddenChoiceRule`; every other
+	 * rule variant leaves it `undefined`. Not provenance — it names a
+	 * present-tense fact about what this rule's pre-flatten CHOICE arms
+	 * structurally were, stamped ONCE by the pass that performs the flatten,
+	 * read directly (no re-derivation, no stamp-then-reread through the
+	 * opaque `metadata` bag). Consumed by `compiler/assemble.ts`'s
+	 * `variantChildKindsSet` construction in place of the former narrow
+	 * wire-metadata read — see that call site's comment. Mirrors
+	 * `splicedBody`'s pattern (a declared, once-stamped structural fact
+	 * replacing a destroyed-then-reconstructed read) — see that field's doc
+	 * comment above.
+	 */
+```
+
+### `packages/model/src/rule.ts::Rule`
+
+```text
+/**
+ * Discriminated union of every Rule shape visible in the `Phase` view. Each
+ * member intersects {@link RuleBase}, so the phase-gated modifier attributes
+ * are reachable on every variant without an intersection here.
+ *
+ * The bare-`Rule` default is `'normalize'` — the most permissive
+ * attribute-wise (all stamped leaf attributes readable) and the strictest
+ * variant-wise (no wrappers, no alias/token). Pre-normalize modules annotate
+ * `Rule<'evaluate'>` / `Rule<'link'>` explicitly; phase-agnostic utilities
+ * take {@link AnyRule}.
+ */
+```
+
+#### body
+
+```text
+// Structural grouping — Normalize restructures these
+```
+
+#### body
+
+```text
+// Named patterns — clean wrappers, no derived metadata
+```
+
+#### body
+
+```text
+// EnumRule is now ChoiceRule: removed from union to avoid duplicate
+```
+
+#### body
+
+```text
+// TerminalRule removed: terminals classify by shape at Assemble
+```
+
+#### body
+
+```text
+// Terminals
+```
+
+#### body
+
+```text
+// Structural whitespace
+```
+
+#### body
+
+```text
+// References — symbol refs persist through every phase (they are the
+// cross-rule reference mechanism all the way to emit)
+```
+
+#### body
+
+```text
+// Bounded-lifetime nodes — each collapses to `never` outside its phase
+// window (see the per-type conditionals): alias is consumed by Link
+// (surviving into the 'link' view only defensively);
+// token/optional/field/repeat/repeat1 are consumed by Normalize's
+// flattenRules. None appear in the wrapper-free views.
+```
+
+### `packages/model/src/rule.ts::EofRule`
+
+tree-sitter's end-of-input rule, in every phase's union. It matches no text, takes no slot and has no child. Normalize lowers it to blank (`compiler/normalize.ts::blanksDropped`), so a simplified rule never holds one, and the render template gives it no text.
+
+### `packages/model/src/rule.ts::RenderRule`
+
+```text
+/**
+ * A Rule shape produced by `flattenRules` in normalize.ts. Modifier
+ * wrappers (`optional` / `field` / `repeat` / `repeat1`) have been pushed
+ * down to leaf attributes; structural rules (`seq` / `choice` / `variant` /
+ * `group`) are preserved.
+ *
+ * Structurally a `Rule` minus the wrapper variants. Carries a phantom
+ * `__renderRule` marker for readability at call sites, but the marker is
+ * optional and never written, so it provides no assignability protection —
+ * `Rule<'normalize'>` values are still structurally assignable to
+ * `RenderRule` without going through `flattenRules`.
+ */
+```
+
+### `packages/model/src/rule.ts::SimplifiedRule`
+
+```text
+/**
+ * A Rule shape produced by `computeSimplifiedRules`, after
+ * `canonicalizeSeqOfLeaves` and `assertUniversalShape` have run.
+ *
+ * Structurally a `RenderRule` (wrappers already pushed-down to leaf
+ * attributes), additionally satisfying the universal seq-of-leaves
+ * invariant: every branch/group/multi body is a `seq` /
+ * `choice` / `repeat` / leaf-terminal (`enum` / `string` / `pattern`).
+ *
+ * Carries phantom `__renderRule` / `__simplifiedRule` markers for
+ * readability at call sites, but both are optional and never written, so
+ * they provide no assignability protection — `RenderRule` and
+ * `SimplifiedRule` are mutually assignable (both resolve to the same
+ * `NormalizedPhase` shape) despite the distinct brand names.
+ */
+```
+
+### `packages/model/src/rule.ts::RuleSeparator`
+
+```text
+/** The separator fact, parameterized by the rule it holds rather than by
+ *  phase: `{ value, trailing?, leading?, terminated? }` is the same shape
+ *  on RepeatRule<'link'> and on RuleBase<'normalize'>, and declaring it
+ *  once keeps that a fact instead of a coincidence. Parameterized by the
+ *  rule (not the phase) so TypeScript compares two phases' separators
+ *  structurally through their rules, as it does for every other rule
+ *  position. */
+```
+
+### `packages/model/src/rule.ts::FieldRule`
+
+```text
+/**
+ * Where a field came from is provenance, so it lives in `RuleBase.metadata`
+ * as `fieldSource` (`dsl/rule-metadata.ts`'s `RuleMetadataShape.fieldSource`),
+ * not on this type — write via `makeRuleMetadata`, read via `readRuleMetadata`
+ * (dsl/enrich/wire/diagnostics only).
+ */
+```
+
+```text
+// ---------------------------------------------------------------------------
+// Named patterns
+// ---------------------------------------------------------------------------
+```
+
+### `packages/model/src/rule.ts::EnumRule`
+
+```text
+/**
+ * EnumRule — a normalized choice-of-strings.
+ *
+ * EnumRule is now a type alias for ChoiceRule. The ENUM discriminant is retired;
+ * enum-ness is detected structurally via isEnumChoiceRule(). Shape-compatible with
+ * ChoiceRule (both expose `members`); every member is a StringRule. The provenance
+ * moves to `metadata.author`/`metadata.classifiedBy` (debt: source-homonym
+ * resolution, decision 6).
+ */
+```
+
+```text
+/**
+ * (debt: source-homonym resolution, decision 6) `RuleSource` ('grammar' |
+ * 'promoted' | 'override') is DELETED. It wore two different facts under
+ * one name: WHO authored a rule's text (grammar / override — now
+ * `RuleMetadataShape.author`, which also covers 'enrich' and 'evaluate'),
+ * and WHETHER a classification was declared or inferred by link's
+ * structural classifier (the former 'promoted' value — now
+ * `RuleMetadataShape.classifiedBy: 'grammar' | 'link'`, a separate axis,
+ * not an authorship fact). See `dsl/rule-metadata.ts`.
+ */
+```
+
+### `packages/model/src/rule.ts::SupertypeRule`
+
+```text
+/**
+ * A supertype's provenance lives in `metadata.source` (`dsl/rule-metadata.ts`),
+ * not on this type: no consumer reads it as a structural discriminant, and
+ * link.ts's classifier returns its classification as a value
+ * (`classifyHiddenChoiceRule`) rather than stamping it here. Unlike
+ * `PolymorphVariantDescriptor.definedBy` (polymorph-variant.ts — a genuine
+ * structural discriminant of a tagged union), it is carried provenance with
+ * no structural role.
+ */
+```
+
+```text
+/**
+ * Normalize a closed literal set to the canonical rule shape.
+ *
+ * (debt) Relocated to `dsl/rule-metadata.ts` — it constructs the
+ * `metadata.source` bag, and `types/` cannot import the dsl-owned
+ * `makeRuleMetadata` write seam (layering: dsl → types ← compiler). See that
+ * module for the implementation; re-exported here is NOT done deliberately —
+ * callers (compiler/link.ts, dsl/enrich.ts) already import from
+ * `dsl/`, so they import `normalizeEnumMembers` from its new home directly.
+ */
+```
+
+### `packages/model/src/rule.ts::TransitiveSubtypeRef`
+
+```text
+One transitively-reachable subtype: its storage (render/source) identity
+alongside its parse (`$type`) identity — the same two-sided reference shape
+`compiler/model/node-map.ts`'s `NodeOrTerminal` uses for `.node`/`.parseKind`
+plus `.storageKindId`/`.parseKindId`. Kept as this narrower pair here (not
+`NodeOrTerminal` itself) because `types/` sits below `compiler/` in the
+module layering and cannot import it; model-layer callers
+(`compiler/supertype-closure.ts::stampSupertypeClosures`) build real
+`NodeOrTerminal` entries from this where needed.
+```
+
+```text
+// Narrower pair than `NodeOrTerminal` because `types/` sits below `compiler/`
+// in the module layering and cannot import it — see glossary.
+```
+
+### `packages/model/src/rule.ts::transitiveParseKinds`
+
+```text
+Transitive parse-kind closure of a supertype's subtypes — recurses through
+nested supertypes (e.g. python's `expression → primary_expression →
+parenthesized_expression`) via `lookup`, so callers only supply how to
+resolve a name to its `SupertypeRule` in whatever raw-rule representation
+they hold (a rule bag pre-hydration; NOT a hydrated `NodeMap` — see
+`compiler/model/node-map.ts::existingSupertypeClosureOf`, the pre-hydration
+caller, and contrast with `compiler/supertype-closure.ts::stampSupertypeClosures`,
+which walks the assemble-time-resolved `AssembledSupertype.subtypes` instead
+and does NOT call this helper — `AssembledSupertype`'s own doc comment
+explains why the two representations diverge and can't share one walk).
+Keyed by parse name (what `$type` reports); values carry stamped ids, never
+re-derived by name downstream.
+
+Two-pass per supertype, matching declaration order: pass 1 records every
+ALIASED arm's parse (display) identity unconditionally, regardless of
+whether its storage side is itself a nested supertype; pass 2 recurses into
+each subtype's own storage identity — a nested supertype expands to its
+leaves only (never its own name), a plain leaf (aliased or not) lands in the
+output under its bare storage name. Splitting into two passes (rather than
+one pass per subtype) mirrors the order the previous implementation
+(deleted `emitters/factory-map.ts::expandRuntimeDiscriminatorKinds` +
+`pushAliasMintedArmParseNames`) produced — verified by diffing all 3
+grammars' regenerated `wrap.ts` byte-for-byte against pre-refactor HEAD.
+```
+
+```text
+// See glossary — full contract.
+```
+
+#### body
+
+```text
+// Pass 1: every ALIASED arm's parse (display) identity is reachable
+// here regardless of whether its storage side is itself a nested
+// supertype — in declaration order, before any recursion below.
+```
+
+#### body
+
+```text
+// Pass 2: recurse into every subtype's OWN storage identity, in
+// declaration order — a nested supertype expands to its leaves
+// (never its own name); a plain leaf (aliased or not) lands in the
+// output under its bare storage name.
+```
+
+### `packages/model/src/rule.ts::SymbolRule`
+
+```text
+/**
+ * Where a symbol ref came from is provenance, so it lives in
+ * `RuleBase.metadata` as `symbolSource` (`dsl/rule-metadata.ts`'s
+ * `RuleMetadataShape.symbolSource`), not on this type. A reader that must
+ * inline a literal instead of emitting a slot reference
+ * (`emitters/templates.ts`'s `emitSymbol` / `assertSlotPreservation`) reads
+ * the STRUCTURAL `literal` field (present iff link synthesized the ref from a
+ * string token).
+ */
+```
+
+```text
+// ---------------------------------------------------------------------------
+// References. Symbol refs persist through EVERY phase (wrapper-deletion
+// stamps fieldName/multiplicity/separator onto them as leaves — that is the
+// core of the RenderRule design). alias/token are consumed by Link and only
+// exist in the WrapperPhase views.
+// ---------------------------------------------------------------------------
+```
+
+### `packages/model/src/rule.ts::literal`
+
+```text
+/** Original literal text when Link synthesized this ref from a string token. */
+```
+
+### `packages/model/src/rule.ts::aliasedTo`
+
+```text
+/**
+	 * Alias provenance: `name`/`kindId` are the SOURCE (storage) kind — the
+	 * rule whose shape the parse tree body follows; `aliasedTo` is the alias
+	 * NAME, the parse kind tree-sitter's display tree labels the node with
+	 * (the wire `$type`). Stamped by `dsl/builders.ts::attributeAlias` at
+	 * wrapper-deletion for any content the `alias()` wrapper wraps, and by
+	 * link's `collectSubtypeRefs`/`classifyHiddenChoiceRule` when a supertype
+	 * or enum arm folds an ALIAS member into a `SymbolRule`. Preserved to feed
+	 * the display-name -> storage-kind pairs (`subtypeRestampPairsOf`,
+	 * `resolveSlotAliasPairs` -> node model `fieldAliasMap`) that the
+	 * corpus validators use to normalize display names.
+	 */
+```
+
+### `packages/model/src/rule.ts::isLinkSymbol`
+
+```text
+/**
+ * (debt) Was `r.type === SYMBOL && r.source === 'link'`; `SymbolRule.source` is
+ * deleted (relocated to `metadata.symbolSource`, dsl-owned + opaque). `literal` is
+ * set ONLY by `compiler/link.ts`'s `canonicalizeRuleLiterals` — the same
+ * (now-sole) writer that used to also stamp `source: 'link'` — so checking
+ * `literal !== undefined` directly is the exact same condition structurally, not a
+ * re-derivation: the one write site produced both facts together.
+ */
+```
+
+### `packages/model/src/diagnostics.ts::Severity`
+
+`'fail'` is reserved for the Assemble→Project gate in `emit-gate.ts`. No
+emitter produces it today; the `'error'` / `'warning'` vocabulary plus the
+`canProceed` blocking signal carry all current blocking behaviour.
+
+### `packages/model/src/rule.ts::resolvedKindId`
+
+```text
+/** Parser-issued anon-token kindId for `value` — stamped once at link
+ *  (`canonicalizeRuleLiterals`); the fact prepared for downstream phases to
+ *  read instead of re-resolving the literal against the catalog (the
+ *  consumer-side migration is a separate, later change). */
+```
+
+### `packages/model/src/rule.ts::resolvedKindId`
+
+```text
+/** Stamped at link for fixed-literal patterns only — see StringRule. */
+```
+
+### `packages/model/src/rule.ts::kindId`
+
+```text
+/** Parser-issued kindId of this occurrence's own name — stamped once at
+ *  link (`canonicalizeRuleLiterals`). Absent = `name` has no parser symbol
+ *  (phantom / inline / vaporized). */
+```
+
+### `packages/model/src/rule.ts::aliasedToId`
+
+```text
+/** Parser-issued kindId of `aliasedTo`'s own occurrence, present ONLY when
+ *  `aliasedTo` is set. Stamped at wrapper-deletion by `attributeAlias`
+ *  (from the alias target's `kindId`), and by link's `stampAliasTargetId`
+ *  for a subtype symbol whose `aliasedTo` was set without a matching id —
+ *  a catalog lookup by `aliasedTo` name, never a fallback onto `kindId`
+ *  (that fallback is a consumer's job: `aliasedToId ?? kindId` for whoever
+ *  needs the effective parse identity). */
+```
+
+### `packages/model/src/rule.ts::AliasRule::kindId`
+
+```text
+/** Parser-issued kindId of the ALIAS node's own occurrence (the alias
+ *  NAME's mint), stamped by link's `canonicalizeRuleLiterals` ALIAS case —
+ *  resolved by `rule.value` (the alias name), never by the wrapped
+ *  content's identity. A missing entry (or an anonymous one) is reported
+ *  by link, which throws, via
+ *  `KindIdStampMisses.aliasTargets`. */
+```
+
+### `packages/model/src/rule-types.ts::SEQ`
+
+```text
+/**
+ * compiler/rule-types.ts — Rule discriminant tag constants (SLATED FOR REMOVAL).
+ *
+ * Each constant is exactly its tag value (`SEQ === 'SEQ'`). The `Rule`
+ * union in `rule.ts` derives its `type` fields from these via `typeof SEQ`.
+ * (UPPERCASE: sittir's IR uses tree-sitter's discriminant case.)
+ *
+ * DEPRECATED: this const-string layer violates `AGENTS.md` §"Rule type
+ * discrimination" — the `Rule` union is meant to be the single source of truth,
+ * with inline `rule.type === 'SEQ'` literals (type-safe via discriminated-union
+ * narrowing) and the per-variant guards (`isSeq`, ...) in `rule.ts`. This layer
+ * adds no errors over the union itself and is a second vocabulary that can drift.
+ *
+ * It is kept ONLY to avoid a ~5.8k-site / ~70-file codemod inside a feature
+ * branch (the file is shared with that change). Removal is tracked as a
+ * dedicated follow-up:
+ * `docs/superpowers/plans/2026-06-05-rule-type-consts-codemod.md`. Do NOT add
+ * new imports of these constants — use `rule.type` literals/guards.
+ */
+```
+
+### `packages/model/src/rule.ts::RuleId`
+
+```text
+/**
+ * compiler/rule.ts — Shared IR
+ *
+ * One type throughout the pipeline. Defined once, never extended.
+ * Rule type presence varies by phase:
+ *   - After Evaluate: symbol, alias, token, repeat1 present
+ *   - After Link: symbol, alias, token gone; group, indent/dedent/newline added.
+ *     `repeat1` is preserved so downstream field/child derivation can stamp the
+ *     `nonEmpty` flag on the resulting slot for emitter tuple-type rendering.
+ *   - After Normalize: variant added; structural grouping may be restructured
+ *
+ * @generated — do not add derived metadata (required, multiple, contentTypes, etc.)
+ *              Those are derived from tree context at Assemble time.
+ */
+```
+
+```text
+// tokenToName is defined locally below to avoid a circular import with
+// compiler/link.ts (which imports helpers from this file). A small map
+// covering the common non-word optionals (`!`, `?`) is enough; bail to
+// null for anything else and the caller falls back to existing behavior.
+```
+
+```text
+// ---------------------------------------------------------------------------
+// Rule — the shared intermediate representation
+// ---------------------------------------------------------------------------
+```
+
+### `packages/model/src/rule.ts::RuleBase::tokenized`
+
+```text
+/**
+	 * Lexical token facts — normalize-phase only, like every other attribute
+	 * a wrapper turns into. A `token(...)` / `token.immediate(...)` wrapper
+	 * survives link as a TokenRule (immediacy on the wrapper's own
+	 * `immediate` field); `flatten` consumes it through
+	 * `attributeBuilder.token` / `token.immediate`, which stamp these on the
+	 * content node that replaces it (which may be composite — `token(seq(...))`
+	 * stamps the rebuilt SEQ). A wrapper-phase rule never carries them.
+	 * `tokenized` — this subtree lexes as ONE token. `immediate` — the
+	 * grammar forbids whitespace before this token (`token.immediate`, or
+	 * a declared-immediate external): its rendered text must never receive
+	 * a seam space.
+	 */
+```
+
+### `packages/model/src/rule.ts::RuleBase::fieldName`
+
+```text
+// All stamped attributes below are populated by
+// `flattenRules` (Normalize) — the structured `separator`
+// object included: `flatten` rebuilds the separator's own `value`
+// bottom-up (`withSeparator`) and keeps the placement flags
+// (`trailing` / `leading` / `terminated`) as the repeat wrapper
+// carried them. None of them exist on evaluate/link views'
+// RuleBase (they exist on the repeat/repeat1 wrapper nodes
+// themselves pre-flatten).
+```
+
+### `packages/model/src/rule.ts::RuleBase.separator.terminated`
+
+```text
+// Comma-TERMINATED list family (`(x sep)+ x?`): every element
+// trails its own separator, so a single element REQUIRES the
+// trailing delimiter (rust `(1,)` vs parenthesized `(1)`).
+```
+
+### `packages/model/src/rule.ts::RuleBase::optionalElement`
+
+```text
+// The deleted wrapper was an optional at the ELEMENT POSITION of a
+// separated repeat: individual list positions may be blank (array
+// elision, `[a, , b]`). Storage for such a slot is
+// `Array<X | undefined>` — a hole is a real position holding no
+// element, distinct from absence of the position.
+```
+
+### `packages/model/src/rule.ts::RuleBase::prec`
+
+```text
+// Precedence vocabulary stamped by the `prec` rule builder. Link
+// still consumes PREC/PREC_LEFT/PREC_RIGHT/PREC_DYNAMIC wrapper
+// nodes directly this step, so this attribute is reachable on the
+// normalized view but not yet populated by the pipeline.
+```
+
+### `packages/model/src/rule.ts::SeqRule`
+
+```text
+// ---------------------------------------------------------------------------
+// Structural grouping
+// ---------------------------------------------------------------------------
+```
+
+### `packages/model/src/rule.ts::RepeatRule.separator.terminated`
+
+```text
+/** See RuleBase.separator — comma-terminated list family. */
+```
+
+### `packages/model/src/rule.ts::Repeat1Rule.separator.terminated`
+
+```text
+/** See RuleBase.separator — comma-terminated list family. */
+```
+
+### `packages/model/src/rule.ts::SupertypeRule::declared`
+
+`true` when the grammar's `supertypes` names this kind: upstream,
+enrich-minted, or added in `grammar.sittir.ts`. Link stamps it where it
+builds the rule (`classifyHiddenChoiceRule`); a hidden choice that is a
+supertype only by shape has none.
+
+### `packages/model/src/rule.ts::SupertypeRule::subtypes`
+
+```text
+// Each subtype is a real SymbolRule reference (or, for a bare STRING
+// choice arm with no natural symbol, one synthesized from its catalog
+// entry) — never a name string. This is the same convention every other
+// rule-tree reference to another kind uses (SeqRule/ChoiceRule members),
+// so subtype kindId/aliasedToId stamp inline on the ref itself
+// (`kindId`, `aliasedTo`, `aliasedToId`) instead of a parallel
+// name-keyed table — `name` is the storage kind, `aliasedTo` the parse kind.
+```
+
+### `packages/model/src/rule.ts::subtypeParseNamesOf`
+
+```text
+/**
+ * Storage→parse name pairs for the aliased arms of a supertype's subtypes —
+ * projected on demand from `SupertypeRule.subtypes` (single source of truth;
+ * replaces the former separately-stored `subtypeParseNames` field).
+ */
+```
+
+### `packages/model/src/rule.ts::aliasRestampRequired`
+
+```text
+/**
+ * Whether an aliased reference's display (parse) name genuinely diverges
+ * from its storage kind. tree-sitter merges a hidden rule that is referenced
+ * ONLY through a single alias name into the alias symbol at generate time —
+ * one parser id serves both spellings, the wire `$type` already IS the
+ * storage kind, and a normalization pair would remap a node to itself.
+ * Distinct stamped ids mean the parser kept two symbols (the alias is not
+ * globally 1:1 with its source rule), so the display name genuinely differs
+ * from the storage kind. Missing ids keep the pair — the merge cannot be
+ * proven from an absent stamp.
+ */
+```
+
+### `packages/model/src/rule.ts::subtypeRestampPairsOf`
+
+```text
+/**
+ * `subtypeParseNamesOf` narrowed to the arms whose display (parse) name
+ * genuinely differs from the storage kind on the wire (see
+ * {@link aliasRestampRequired}), as `[parseName, storageName]` pairs.
+ * Serialized into the node model's `fieldAliasMap` and consumed by the
+ * corpus validators (`validate/factory-storage.ts`, `validate/from.ts`)
+ * to normalize display names against storage kinds; the wire `$type` itself
+ * is the grammar symbol stamped by the native read and needs no restamp.
+ */
+```
+
+### `packages/model/src/rule.ts::StringRule`
+
+A literal aliased to a named symbol carries `aliasedTo` and `aliasedToId`, the parser's name and kind id for the node it reads as.
+
+```text
+// ---------------------------------------------------------------------------
+// Terminals
+// ---------------------------------------------------------------------------
+```
+
+### `packages/model/src/rule.ts::IndentRule`
+
+```text
+// ---------------------------------------------------------------------------
+// Structural whitespace
+// ---------------------------------------------------------------------------
+```
+
+### `packages/model/src/rule.ts::ImmediateTokenRule`
+
+```text
+// ImmediateTokenRule exists ONLY within the 'evaluate' phase view.
+// `token.immediate()` constructs this real IMMEDIATE_TOKEN-tagged node
+// (matching tree-sitter's own dsl.js shape, and grammar-shapes/grammar-json.ts's
+// existing `ImmediateTokenRule` model of it) instead of folding straight into
+// `TokenRule`'s `immediate: true` — so a dedup/equality check running during
+// enrich (e.g. dsl/rule-patterns.ts's `rulesEqual`, which dispatches purely on
+// `type`) sees the SAME distinct tag under both runtimes, matching tree-sitter's
+// CLI-runtime `token.immediate()` which was never foldable to sittir's shape in
+// the first place. The compile boundary (`canonicalRuleTree`) folds every
+// IMMEDIATE_TOKEN into `TokenRule` + `immediate: true`, matching what the
+// compiler pipeline (Link onward) already expects — see docs/glossary/compiler-model.md's `NodeRef.immediate`.
+```
+
+### `packages/model/src/rule.ts::PrecRule`
+
+```text
+// Prec*Rule exist ONLY within the 'evaluate' phase view. `prec`/`prec.left`/
+// `prec.right`/`prec.dynamic` construct these (mirroring the PREC/PREC_LEFT/
+// PREC_RIGHT/PREC_DYNAMIC shape `grammar-shapes/grammar-json.ts` already
+// models for tree-sitter's own dsl.js prec, and that `isPrecWrapper`
+// — types/runtime-shapes.ts — already recognizes) so a choice arm's
+// precedence wrapping is visible to enrich's minting decisions under BOTH
+// runtimes identically. `enrich`'s existing `applyClauseHoist` already
+// descends through this exact shape and threads `ambientPrec` — that path
+// was previously dead on sittir's own runtime because sittir's `prec` never
+// produced a shape it could match. Downstream phases (Link onward) never see
+// these — every remaining Prec*Rule collapses back to its content once
+// enrich's minting pass completes.
+```
+
+### `packages/model/src/rule.ts::isSeq`
+
+```text
+// ---------------------------------------------------------------------------
+// Per-variant type guards
+//
+// Prefer these over inline `r.type === 'SEQ'` checks in `.filter()`,
+// `.find()`, `.some()`, `.every()`, and standalone predicates — they
+// narrow the rule type through the callback (no `as SeqRule` casts
+// downstream). Inside a `switch (rule.type)` stay with literal case
+// arms so TS exhaustiveness checking catches missing variants when
+// new Rule types are added.
+// ---------------------------------------------------------------------------
+```
+
+```text
+// Phase-generic: each guard narrows WITHIN the caller's phase view (for a
+// view where the variant cannot exist — e.g. isOptional on Rule<'normalize'>
+// — the narrowed type is `never`, surfacing the dead check at compile time).
+```
+
+### `packages/model/src/rule.ts::isString`
+
+```text
+// isTerminal removed: TerminalRule deleted; terminals classify by shape
+```
+
+### `packages/model/src/rule.ts::SymbolRef`
+
+```text
+// ---------------------------------------------------------------------------
+// Reference graph
+// ---------------------------------------------------------------------------
+```
+
+### `packages/model/src/rule.ts::SymbolRef::position`
+
+```text
+// Link adds: index within parent's SEQ
+```
+
+### `packages/model/src/rule.ts::RuleBase::staticSeamBefore`
+
+```text
+/**
+			 * The write seam immediately before this SEQ member, when the
+			 * grammar decides it independent of any particular render: `glued`
+			 * — the two sides never collide, no space is ever inserted;
+			 * `spaced` — a space is always inserted. Stamped once by
+			 * `stampStaticSpacing` (a template-emission dry run over the
+			 * assembled tree, run between `assemble` and the real emitter) and
+			 * consumed by every later template walk instead of recomputing —
+			 * a stamped member never re-derives its own boundary. Absent means
+			 * the boundary is residual: presence-conditional siblings (an
+			 * adjacent optional/array) or a genuinely mixed first-set (a
+			 * choice/supertype arm whose members disagree in word-class) make
+			 * the outcome instance-varying, and the boundary stays a runtime
+			 * `SpacingWriter` check.
+			 */
+```
+
+Any consumer downstream of the template emitter (e.g. the render-module emitter's writer-choice decision) can read this stamp as already-final without re-running `stampStaticSpacing` itself. That guarantee comes from `emit.ts`'s `emitAll`: every emitter's per-node dispatch (`dispatchNodeMapByTaxonomy`) completes, then `jinjaTemplates = templateEmitter.finalize()` is computed and passed as an explicit argument into `renderModuleEmitterInst.finalize(jinjaTemplates)` — plain sequential code order guarantees the template emitter's full lifecycle (including every `staticSeamBefore` write, whether from the dedicated `stampStaticSpacing` pass or a template walk's own in-pass stamping) is complete before render-module's `finalize` runs. The ordering is not a property of stamp-write timing alone; it depends on `emitAll` continuing to compute `jinjaTemplates` before calling `renderModuleEmitterInst.finalize`, so a reorder of those two calls would need to re-establish it.
+
+### `packages/model/src/rule.ts::aliasTargetOf`
+
+The display name a ref carries (`aliasedTo`), or `undefined` when it has none.
+
+### `packages/model/src/rule.ts::storageNameOf`
+
+The ref's own storage identity: the rule, or literal symbol, that parsed it.
+
+### `packages/model/src/rule.ts::BlankRule`
+
+tree-sitter's empty rule, as `blank()` builds it (`dsl/builders.ts::structuralBuilder`). Only the evaluate phase holds one: the compile boundary lowers a bare `BLANK` to the empty choice that the compile phases read as their one blank (`compiler/canonical-rules.ts::canonicalRule`), and a choice with a blank arm becomes `OPTIONAL` there.
+
+### `packages/model/src/spacing.ts::SpacingAddress`
+
+Where a synthesized whitespace choice sits, the one fact every reader of a
+spacing site reads. A separator gap (`at: 'separator'`) names the token it
+flanks and its side; the single gap of an unseparated repeat has no side and
+the token `empty`. A token seam (`at: 'seam'`) names its token (a catalog kind
+name, a field, or the kind's own display for the kind's edge) and the side of
+it the gap is on. An array flank (`at: 'flank'`) names the kind's display and
+its start or end.
+
+The render rules mint the address once, where they build the part
+(`gapAddressesOf`, `seamChoice`, `DefaultResolver.resolveFlank`), stamp it on
+every member of the choice (`RuleAnnotations.spacing`) and carry it on the
+part, the site and the emitted row. `spacingLabelOf` spells it as the site's
+label and `siteKey` as its key under a slot. Nothing reads a token or a side
+back out of a spelled label: the one parser, `parseSpacingAddress`, serves
+wire's check of authored `edits:` keys.
+
+### `packages/model/src/spacing.ts::SeamAddress`
+
+The seam member of `SpacingAddress`, for the code that builds or reads only
+seams: `seamChoice`, `DefaultResolver.resolveSeam`, `seamPartOf`, and the
+emitters' kind-edge and edge-arm rows.
+
+### `packages/model/src/spacing.ts::SeparatorSide`
+
+`before` or `after`: the side of a separator token, or of a seam's token, that
+a gap sits on.
+
+### `packages/model/src/spacing.ts::FlankSide`
+
+`start` or `end`: the end of a flanked array a flank gap sits at.
+
+### `packages/model/src/spacing.ts::SeamRole`
+
+Where a seam key of the join-seams derivation sits: `before` a rule position, or `element`, before each element of a repeat. `forEachSeamKey` gives `element` to a repeat's content, the one place it adds a `content` segment to the key, and to the wrappers inside it, which share that key. `JoinFacts.tight` keeps each proven-tight rule id's roles, so a reader of the gaps between a list's elements (`elementsAdmitOnlyTight`) can tell them from the seam before the whole list. Collapsing the list folds both into one render rule.
+
+### `packages/model/src/rule.ts::SymbolRule::copyOf`
+
+On a symbol naming a hidden copy, the kind the copy was made from: the copy's source, followed through any source that is itself a hidden copy (`copyBaseOf`). Link stamps it (`stampCopyRefs`); absent on a symbol naming any other kind.
+
+### `packages/model/src/rule.ts::RuleBase::multiplicity`
+
+The repetition shape of a normalized rule, a `Multiplicity` value that says how many elements the rule admits. Present only in the normalize and simplify phases; the link and evaluate phases do not carry it.
+
+### `packages/model/src/rule.ts::RuleBase::immediate`
+
+Set on a normalized rule that must match with no extras before it. Present only in the normalize and simplify phases.
+
+### `packages/model/src/rule.ts::RuleBase::separator`
+
+The separator a normalized repeat or list places between its elements, as a `RuleSeparator`. Present only in the normalize and simplify phases; the link and evaluate phases carry the separator on the repeat arm instead.
+
+### `packages/model/src/rule.ts::AliasRule::content`
+
+The rule the alias wraps. Its matched text is re-labelled as the alias `value`.
+
+### `packages/model/src/rule.ts::AliasRule::type`
+
+The `ALIAS` tag that identifies an alias rule in the discriminated union.
+
+### `packages/model/src/rule.ts::AliasRule::named`
+
+Whether the alias produces a named node (`true`) or an anonymous one (`false`).
+
+### `packages/model/src/rule.ts::AliasRule::value`
+
+The alias target name the content is re-labelled as.
+
+### `packages/model/src/rule.ts::AliasRule::relaxation`
+
+Optional marker set on aliases that the word-relaxation pass admits. Absent on every other alias.
+
+### `packages/model/src/rule.ts::BlankRule::type`
+
+The `'BLANK'` tag, the only arm of the evaluate-phase blank rule, which matches the empty alternative.
+
+### `packages/model/src/rule.ts::FieldRule::_needsContent`
+
+Placeholder flag on a field whose content is not yet filled in. The patch step replaces such a field before evaluation completes, and the post-evaluate invariant rejects one that survives.
+
+### `packages/model/src/rule.ts::FieldRule::content`
+
+The rule the field wraps. Its matched node is exposed under the field `name`.
+
+### `packages/model/src/rule.ts::FieldRule::name`
+
+The field name the wrapped child is exposed under in the node's accessors.
+
+### `packages/model/src/rule.ts::FieldRule::type`
+
+The `FIELD` tag that identifies a field rule in the discriminated union.
+
+### `packages/model/src/rule.ts::ImmediateTokenRule::content`
+
+The rule whose match must be immediate, with no extras before it.
+
+### `packages/model/src/rule.ts::ImmediateTokenRule::type`
+
+The `IMMEDIATE_TOKEN` tag that identifies an immediate-token rule in the discriminated union.
+
+### `packages/model/src/rule.ts::OptionalRule::content`
+
+The rule that may be absent. The enclosing sequence or choice matches with or without it.
+
+### `packages/model/src/rule.ts::OptionalRule::type`
+
+The `OPTIONAL` tag that identifies an optional rule in the discriminated union.
+
+### `packages/model/src/rule.ts::PrecRule::content`
+
+The rule the precedence applies to.
+
+### `packages/model/src/rule.ts::PrecRule::type`
+
+The `PREC` tag that identifies a precedence rule in the discriminated union.
+
+### `packages/model/src/rule.ts::PrecRule::value`
+
+The precedence level, a number or a name the parser resolves.
+
+### `packages/model/src/rule.ts::PrecLeftRule::content`
+
+The rule the left-associative precedence applies to.
+
+### `packages/model/src/rule.ts::PrecLeftRule::type`
+
+The `PREC_LEFT` tag that identifies a left-associative precedence rule in the discriminated union.
+
+### `packages/model/src/rule.ts::PrecLeftRule::value`
+
+The precedence level, a number or a name the parser resolves, applied with left associativity.
+
+### `packages/model/src/rule.ts::PrecRightRule::content`
+
+The rule the right-associative precedence applies to.
+
+### `packages/model/src/rule.ts::PrecRightRule::type`
+
+The `PREC_RIGHT` tag that identifies a right-associative precedence rule in the discriminated union.
+
+### `packages/model/src/rule.ts::PrecRightRule::value`
+
+The precedence level, a number or a name the parser resolves, applied with right associativity.
+
+### `packages/model/src/rule.ts::PrecDynamicRule::content`
+
+The rule the dynamic precedence applies to.
+
+### `packages/model/src/rule.ts::PrecDynamicRule::type`
+
+The `PREC_DYNAMIC` tag that identifies a dynamic-precedence rule in the discriminated union.
+
+### `packages/model/src/rule.ts::PrecDynamicRule::value`
+
+The numeric dynamic precedence the parser uses to resolve conflicts at run time. Unlike the other precedence arms, it is always a number.
+
+### `packages/model/src/rule.ts::Repeat1Rule::leading`
+
+Whether a separator is required before the first element: `mandatory` or `optional`. Set on the evaluate-phase arm only.
+
+### `packages/model/src/rule.ts::Repeat1Rule::trailing`
+
+Whether a separator is required after the last element: `mandatory` or `optional`. Set on the evaluate-phase arm only.
+
+### `packages/model/src/rule.ts::RepeatRule::leading`
+
+Whether a separator is required before the first element: `mandatory` or `optional`. Set on the evaluate-phase arm only.
+
+### `packages/model/src/rule.ts::RepeatRule::trailing`
+
+Whether a separator is required after the last element: `mandatory` or `optional`. Set on the evaluate-phase arm only.
+
+### `packages/model/src/rule.ts::ReservedRule::content`
+
+The rule matched within the reserved-word context named by `context_name`.
+
+### `packages/model/src/rule.ts::ReservedRule::context_name`
+
+The name of the reserved-word context the rule is checked against. The canonical rules attach it as the word-set name.
+
+### `packages/model/src/rule.ts::ReservedRule::type`
+
+The `RESERVED` tag that identifies a reserved-word rule in the discriminated union.
+
+### `packages/model/src/rule.ts::TokenRule::content`
+
+The rule the token wraps. Its matched text is one lexical token.
+
+### `packages/model/src/rule.ts::TokenRule::type`
+
+The `TOKEN` tag that identifies a token rule in the discriminated union.
+
+### `packages/model/src/rule.ts::Repeat1Rule::content`
+
+The element repeated one or more times.
+
+### `packages/model/src/rule.ts::Repeat1Rule::separator`
+
+The separator between elements. A `RuleSeparator` in the link phase and a plain string in the evaluate phase.
+
+### `packages/model/src/rule.ts::Repeat1Rule::type`
+
+The `REPEAT1` tag that identifies a one-or-more repeat in the discriminated union.
+
+### `packages/model/src/rule.ts::RepeatRule::content`
+
+The element repeated zero or more times.
+
+### `packages/model/src/rule.ts::RepeatRule::separator`
+
+The separator between elements. A `RuleSeparator` in the link phase and a plain string in the evaluate phase.
+
+### `packages/model/src/rule.ts::RepeatRule::type`
+
+The `REPEAT` tag that identifies a zero-or-more repeat in the discriminated union.
+
+### `packages/model/src/rule.ts::TokenRule::immediate`
+
+Whether the token must match with no extras before it. Required in the link phase and optional in the evaluate phase.
+
+### `packages/model/src/rule.ts::StringRule::canonical`
+
+The canonical spelling of the string, when it differs from its value.
+
+### `packages/model/src/rule.ts::StringRule::escape`
+
+The escape text of the string, when it has one.
+
+### `packages/model/src/rule.ts::StringRule::interpolating`
+
+`true` when the string's text interpolates rather than being literal.
+
+### `packages/model/src/rule.ts::StringRule::readOnly`
+
+`true` when the string is read but never built.
+
+### `packages/model/src/rule.ts::StringRule::singleLine`
+
+`true` when the string is confined to one line.
+
+### `packages/model/src/rule.ts::RuleBase::spelledFields`
+
+The fields simplify stripped from under the rule because each held one fixed word beside a slot, by the kind that spells each (java's `qualified_super`: `{ field: 'super' }`). The field is no slot of the kind, so this is the one record that the form spells it. It is set through `dsl/rule-attrs.ts::withSpelledFields` and read through `spelledFieldsWithin`.
+
+### `packages/model/src/rule.ts::Placement`
+
+The fact that a narrow placed this string or alias at a site through a supertype: the kind the narrow is reported on (`ownerKind`), the entry's name (`entry`) and the outermost supertype. It is kept in the rule's annotation bag, so it travels with the node and reaches `grammar.json`.
+
+### `packages/model/src/rule-annotations-brand.ts::RuleAnnotations`
+
+The opaque bag of the facts the DSL records on a rule. A rule pass carries it and never reads it; the only key a pass can read is `hoisted`, until the hoisted groups leave the bag. The shape is `RuleAnnotationsShape`, read through `readAnnotations` and written through `makeAnnotations`.
+
+### `packages/model/src/hash.ts::REGENERATE_BINDINGS_COMMAND`
+
+The command that writes every `grammar.bindings.ts`. The module's banner and the stale-bindings refusal both name it.
+
+### `packages/model/src/grammar-diagnostics.ts::isExpectedDiagnostic`
+
+Is `ownerKind` floor-listed for `code` in the grammar's own `expectDiagnostics:` block (threaded through
+`RawGrammar.expectDiagnostics`)? A floor is per code and per owner: an owner listed for one code still blocks on
+another. The gate (`blockedRecords`) is its one caller, so a floor applies in exactly one place; records carry
+their code's intrinsic `canProceed`.
+
+### `packages/model/src/grammar-diagnostics.ts::DiagnosticFloors`
+
+A grammar's `expectDiagnostics` map, code to floor-listed owner kinds, as the gate reads it.
+
+### `packages/model/src/grammar-diagnostics.ts::blockedRecords`
+
+The gate's verdict: the records with `canProceed: false` whose code the caller does not allow and whose owner is
+not floor-listed for that code (`isExpectedDiagnostic`). The one place a floor or an allowed code applies.
+
+### `packages/model/src/pattern-automaton.ts::CodeRange`
+
+An inclusive range of Unicode code points, `[lo, hi]`.
+
+### `packages/model/src/pattern-automaton.ts::MAX_CODE_POINT`
+
+The last Unicode code point, `0x10FFFF`: the top of every `CharSet`.
+
+### `packages/model/src/pattern-automaton.ts::CharSet`
+
+An exact set of code points held as sorted, disjoint, non-adjacent `CodeRange`s. The constructor is private, so every set is built normalised through `of`; `EMPTY` and `ALL` are the two bounds. Sets are exact rather than sampled, which is what lets the automaton answer questions such as "does this state accept every character of a line" with a proof instead of a probe.
+
+### `packages/model/src/pattern-automaton.ts::DfaEdge`
+
+A DFA transition: the set of code points it reads and the state it leads to.
+
+### `packages/model/src/pattern-automaton.ts::DfaState`
+
+A DFA state: whether it accepts, and its outgoing edges, whose sets are disjoint.
+
+### `packages/model/src/pattern-automaton.ts::PatternDfa`
+
+A deterministic automaton for a pattern, state 0 the start. It accepts exactly the texts that the pattern's anchored JavaScript regex (`anchoredLeafRegex`) accepts; a test checks this on every pattern of every grammar, both in `grammar.json` and in the node map's rules (render-only rules included). `[]` is empty and `[^]` is every code point, as in JavaScript.
+
+### `packages/model/src/node-map.ts::storageKeyOf`
+
+A slot's storage key: its storage name with a leading `_`. The slot's `storageKey` getter and the readers of `node-model.json5` (whose slot `name` is the storage name) both derive it here.
+
+### `packages/model/src/pattern-automaton.ts::shortestAccepted`
+
+The shortest text a pattern accepts, found breadth-first. The test emitter spells a delimiter leaf's sample with it, so a generated test pairs the shortest start with the shortest end (`"` with `"`, `r"` with `"`).
+
+### `packages/model/src/upstream-file-types.ts::NO_FILE_TYPES`
+
+The file types of a grammar built outside a grammar package (a test's synthetic grammar or fixture): none. A grammar package always declares its own, through `evaluatePackage`; an analysis of a real package that passed none would build a model that disagrees with the generator's about the language.
+
+### `packages/model/src/rule-catalog.ts::ruleIdOwner`
+
+The source kind a rule id was minted under, decoded; the other inverse of `createRuleId`.
+
+### `packages/model/src/variant.ts::isBlankVariantName`
+
+The one test for a blank variant name, the name of the default variant that has no name of its own. The ir namespace, the guards, the seats, the entry rows and the sub-factories skip a variant it holds for, while the parent still builds it.
+
+### `packages/model/src/spacing.ts::INDENT_TEXT`
+
+The literal text of the `indent` whitespace kind: the core writer's INDENT
+mark (U+FDD0) followed by a newline — "go one level deeper, then break".
+`indent()` in a grammar's `visibleExternals` is `string(INDENT_TEXT)`, so
+`_indent` is a fixed-text token like every other whitespace kind, and the
+render crate's `spacing_text` table carries the mark itself rather than a
+core constant.
+
+### `packages/model/src/spacing.ts::DEDENT_TEXT`
+
+The literal text of the `dedent` whitespace kind: the DEDENT mark (U+FDD1)
+and a newline. `dedent()` is `string(DEDENT_TEXT)`.
+
+### `packages/model/src/reparse-hosts.ts::ReparseHostsConfig`
+
+The grammar's `reparseHosts` block: a template per supertype or kind whose `$r` hole takes rendered text so it parses as a whole file, the priority order between reachable supertype hosts, and the kinds whose own host applies only when a variant is adopted. It passes through wire, evaluate and generate untouched and is emitted as data; the validator and the delimiter check both read it.
+
+### `packages/model/src/reparse-hosts.ts::assertReparseHostKeys`
+
+Every key in the `reparseHosts` block's `hosts`, `priority` and `gated` must name a kind of the grammar, or generation throws naming each unknown key and the list it sits in. A kind is a name in the node map or in the kind-id catalog, by its kind name or its parse (display) name, so a hidden supertype (`_simple_statement`) and an aliased kind (`lhs_expression`) both count. A host looked up by an unknown key never matches anything, so a misspelled key silently excluded every candidate that depended on it from the reparse lanes; the check makes that a generation error. The shared default `priority` is not checked: it lists names common to the grammars and a grammar that lacks one of them simply has no host reached through it.
+
+### `packages/model/src/rule-patterns.ts::isParserHiddenName`
+
+```text
+/**
+ * The parser's own hiddenness rule: a symbol name beginning with `_`. The
+ * DSL-phase answer to "the parser hides this symbol", used where no parser
+ * catalog exists yet (grammar.js runs before parser.c is generated):
+ * `selfReferentialFoldOf` reads it on a self-reference's name, and
+ * `parserHiddenOf` falls back to it for a name with no catalog row. Distinct from
+ * `RuleBase.hidden` (sittir's own PUBLISHED visibility fact, stamped by
+ * link from the parser catalog): a
+ * symbol occurrence is parser-hidden purely by its name, independent of
+ * whatever visibility sittir later publishes the rule under.
+ */
+```
+
+### `packages/model/src/rule-patterns.ts::GrammarRecord`
+
+A grammar, a rule or any grammar sub-record as untyped JSON-like data. The bind functions and the effect table take the evaluated grammar this way, since they run on what `grammar()` returned, before sittir types any of it. The grammar bindings walk the base grammar as the same type.
+
+### `packages/model/src/rule-patterns.ts::isRecord`
+
+A grammar value that is a record (a rule, or a map of rules or names), not an array or a scalar. The bind functions, the effect table and the grammar bindings walk rules with it.
+
+### `packages/model/src/rule-patterns.ts::fieldNames`
+
+Every field name a rule uses, at any depth.
+
+### `packages/model/src/symbol-table.ts::findEntryForKindName`
+
+```text
+/**
+ * THE kind-name resolution chain — for callers holding a KIND / RULE NAME
+ * (never a bare literal token text; those go through
+ * {@link findEntryForLiteralText}).
+ *
+ * 1. Exact catalog key (the canonical case).
+ * 2. `_`-prefixed key — visible variant-child kinds emitted from hidden
+ *    alias sources (`closure_expression_expr` → `_closure_expression_expr`).
+ * 3. ANON-scoped symbolName — anonymous tokens whose display string differs
+ *    from their key (`anon_sym_PLUS` → key `plus`, symbolName `"+"`).
+ *    Anon-scoping is load-bearing: a general symbolName match at this
+ *    position caused the `_as_pattern` shadowing bug (hidden `_as_pattern`
+ *    symbolName `"as_pattern"` shadowing the real `as_pattern` entry).
+ * 4. Named symbolName — hidden NAMED compound tokens whose display string
+ *    is not a valid key spelling (`sym__is_not` → key `_is_not`, symbolName
+ *    `"is not"`). Ordered AFTER the anon step so an anon twin always wins
+ *    for texts both could match; reachable only when steps 1-3 all miss.
+ */
+```
+
+#### body
+
+```text
+An `alias_sym` row is never claimed by an exact parser-name match: its
+parser name is `_<display>`, which collides with hidden rules and minted
+content unions of that name. The row resolves only through its display name.
+modelKindOfEntry (kind-discriminant.ts) is the inverse.
+
+The exclusion covers the exact-name step only: the symbol-name steps (3, 4)
+still return an alias row whose display string matches. A caller that must
+never land on another kind's row resolves through `findOwnKindEntry`
+(kind-discriminant.ts), which keeps this chain's answer only when its
+`modelKindOfEntry` is the requested kind.
+```
+
+### `packages/model/src/symbol-table.ts::findAnonEntryForLiteralText`
+
+```text
+/**
+ * The ANONYMOUS token whose verbatim literal text (`literalText`, never
+ * `symbolName` — that is the parser's display name, which for an aliased
+ * anon token differs from the text it lexes) is exactly this string, or
+ * `undefined`. The strict half of the literal-text chain: it answers "does
+ * the grammar already lex this text as an anonymous token?" and never falls
+ * back to the kind-name chain.
+ *
+ * Callers deciding whether a literal-text spelling already HAS an identity
+ * must use this rather than {@link findEntryForLiteralText} — the fallback
+ * there matches named symbols too, so a scanner symbol whose name happens to
+ * read as text (`_template_chars`) would answer yes and lose its own rule.
+ */
+```
+
+### `packages/model/src/symbol-table.ts::findEntryForLiteralText`
+
+```text
+/**
+ * THE literal-text resolution chain — for callers holding a LITERAL TOKEN
+ * TEXT (a `STRING` rule's value / enum member text), matched against each
+ * entry's `literalText` (its verbatim text, distinct from `symbolName`, the
+ * parser's display name). The anon-scoped match runs FIRST: the caller holds
+ * a literal, so the anonymous token is the correct identity even when a
+ * NAMED rule shares the spelling (python's `'type'` keyword vs the `type`
+ * rule). Falls back to the literal-rule chain for literals with no anon
+ * twin — a named rule whose body is exactly a bare STRING or an unnamed
+ * ALIAS (rust `'crate'`/`'self'`, python's `'is not'`/`'not in'`). The last
+ * arm is the lexical fact: a terminal row carrying `literalText` is a string
+ * token whatever its namedness, which catches a token every use aliases to a
+ * named kind (regex `'\-'` under `alias('\-', $.identity_escape)`): tree-sitter
+ * stamps it `.named`, so it has no `anon` and the first arm misses it.
+ */
+```
+
+### `packages/model/src/symbol-table.ts::KindEntryLike`
+
+```text
+/**
+ * Minimal structural shape shared by every catalog-entry type that the kind
+ * resolution chain operates on (`GeneratedKindEntry` here, `KindEnumEntry`
+ * in emitters/kind-discriminant.ts). There is exactly ONE resolution chain
+ * pair in the codebase: two chains whose scopes disagree would resolve an
+ * anonymous token and a same-spelled named rule to different kinds.
+ */
+```
+
+`aliasedNonTerminal` is the parser's fact that some `alias()` shows the nonterminal under another name; `isAliasedHiddenStorage` reads it.
+
+### `packages/model/src/symbol-table.ts::isRenamedEntry`
+
+Whether a catalog row is a hidden rule the parser shows under another name: not an alias, anonymous or literal row, not declared in the grammar's `visibleExternals` (`visibleExternal`, so a declared whitespace external keeps its own kind), visible in the parser, not an alias fold (`parseId` unset, so its `symbolName` is its own symbol's), its `symbolName` differs from its grammar name, and exactly one visible row carries that tree name (`visibleTreeNameCount`). Such a row's model kind is its tree name.
+
+### `packages/model/src/symbol-table.ts::visibleTreeNameCount`
+
+How many visible, named rows show a tree name, counted once per entry list (cached by list identity).
+
+### `packages/model/src/symbol-table.ts::modelKindOfEntry`
+
+The model kind a catalog row names: an alias row's display name, a renamed row's tree name (`isRenamedEntry`), otherwise its grammar name. The inverse of `findEntryForKindName`; the id → name tables and the `TSKindId` member names read it so both directions agree.
+
+### `packages/model/src/symbol-table.ts::findOwnKindEntry`
+
+The catalog row whose model kind is exactly `kind` (`findEntryForKindName`, then `modelKindOfEntry` must agree), or `undefined` for a name with no row. Whether any row owns `kind` is one lookup in a per-catalog `modelKind → row` index (`modelKindOwner`), so a rowless name returns without scanning the catalog. A kind that some row names as its model kind but that the resolution chain misses throws: a rowless fallback (the leading-underscore name rule) is only for synthetic grammars and sittir mints, never for a kind the catalog owns.
+
+### `packages/model/src/symbol-table.ts::modelKindOwner`
+
+The first catalog row whose `modelKindOfEntry` is `kind`, from an index built once per catalog array and cached in a WeakMap keyed by that array (the same scheme as `visibleTreeNameCount`).
+
+### `packages/model/src/symbol-table.ts::treeNameOf`
+
+The name a kind entry carries in the parse tree.
+
+### `packages/model/src/annotations.ts::readAnnotations`
+
+The rule's annotation bag, or `undefined` when it has none. The one read of the bag for every phase that may branch on a fact the DSL layer recorded.
+
+### `packages/model/src/annotations.ts::RuleAnnotationsShape`
+
+The facts the opaque rule bag holds, one key per fact: how a field, a symbol reference or an alias arose, where a narrow placed a node, a variant's label and owner, which step made the label, the default arm, the flattened parent, the token form, the empty-choice records and whether a group is hoisted. Only the DSL, diagnostics, assembly and the emitters read it.
+
+### `packages/model/src/annotations.ts::AnnotatedRule`
+
+What the annotation readers take: any view of a rule, by its `type` and `annotations`. A model node has neither, so passing one fails to type-check where a parameter typed `unknown` would answer `undefined`.
+
+### `packages/model/src/render-body.ts::concat`
+
+Flattens its inputs and merges adjacent literal text, so two bodies that
+print the same compare equal node for node; every other node stays its own
+node.
+
+### `packages/model/src/from.ts::TextKindCheck`
+
+One text kind's bare-text check: `values` for a fixed-text kind, `pattern` for a pattern, interior or alias-of-pattern kind. `buildLeafRegistryEntries` builds it and prints the registry row from it; the `text-kind-overlap` tool reads the same checks.
+
+### `packages/model/src/from.ts::textCheckAccepts`
+
+Whether a `TextKindCheck` accepts a text: membership in `values`, else a test of `pattern`. It is the build-time mirror of the emitted `_resolveBareText` row test.
+
+### `packages/model/src/node-model-read.ts::valueNameOf`
+
+A value's grammar kind: its `name`, or its `parseKind` where the record omits `name` because the two are equal (`serializeValue`).
+
+### `packages/model/src/node-model-read.ts::slotKindsOf`
+
+The kinds a slot holds: the distinct names (`valueNameOf`) of its node-reference values, in value order. The record stores no separate kind list.
+
+### `packages/model/src/grammars.ts::BASE_ENTRY`
+
+The per-package file that names the upstream grammar (`base.ts`). It is the
+one place a grammar's upstream package is written down: `grammar.sittir.ts`
+imports the base from it, and the shape emitter reads its `import raw from
+'<upstream grammar.js>'` line to find the matching `src/grammar.json`, so a
+grammar's runtime base and its type-level shape cannot name different sources.
+`base.ts` is loaded by Node type stripping (through tree-sitter's grammar
+run), so it holds only erasable syntax. It is a source input of the
+generated manifest (`grammarSourceInputs`).
+
+### `packages/model/src/grammars.ts::GRAMMAR_TSCONFIG`
+
+Each grammar package's type-check config for its entry. It extends the root config of the same name, which turns on `erasableSyntaxOnly`, and includes only the entry, so the check covers exactly the files tree-sitter loads through Node's type stripping. The root config also turns `noUncheckedIndexedAccess` off: `$` is a proxy that answers every rule name, and some names exist only through `$` itself (alias targets and supertypes the config mints), so the DSL symbol types carry a string index fallback that the flag would type `| undefined`.
+
+### `packages/model/src/grammars.ts::GRAMMAR_TYPECHECK_SCRIPT`
+
+The package script that type-checks the entry with `GRAMMAR_TSCONFIG`. It stays out of `type-check`, because a grammar may carry errors up to its recorded ceiling.
+
+### `packages/model/src/grammars.ts::GRAMMAR_TYPECHECK_CEILING`
+
+Each grammar package's type-check ceiling: a file-to-maximum map in the same shape as `examples/generated-typecheck-ceiling.json`. An entry is a count, or a `{ max, issue }` pair for errors a tracking issue owns. The grammar type-check ratchet fails above a ceiling; a count below it lowers the ceiling in the same change.
+
+### `packages/model/src/grammars.ts::upstreamPackage`
+
+The dependency name a grammar package declares for its upstream tree-sitter grammar: `tree-sitter-<name>`. A grammar whose upstream publishes under another name (or not on npm) declares it under this name with an `npm:` alias or a git spec.
+
+### `packages/model/src/grammars.ts::UPSTREAM_WASM`
+
+The upstream judge's file name in a grammar's `.sittir` directory, shared by the regen that writes it and the validators that read it.
+
+### `packages/model/src/grammars.ts::GRAMMAR_ENTRY`
+
+The file name of a package's authored layer, layer 1, and the marker that makes a directory under `packages/` a grammar package (`grammarPackages`).
+
+### `packages/model/src/grammars.ts::BINDINGS_MODULE`
+
+The file name of a package's generated layer, beside its `grammar.sittir.ts`. `bindings-inventory --write` writes it from `bindings.scm` and the vocabulary (`bindings/module.ts::printBindingsModule`); where it exists it is the package's top layer.
+
+### `packages/model/src/grammars.ts::GRAMMAR_LAYERS`
+
+The layers a package's grammar is evaluated at: `sittir`, the authored layer 1, and `top`, the layer tree-sitter and codegen build from. Each names one file (`layerPath`), so choosing a layer is choosing the file to import; nothing in the environment changes what a file evaluates to.
+
+### `packages/model/src/grammars.ts::NATIVE_LOADER`
+
+The loader's file name. It is CommonJS (`.cjs`) because the grammar package is an ES module package and napi's loader is written with `require`; `backend.ts` loads it through `createRequire`.
+
+### `packages/model/src/grammars.ts::NATIVE_TARGETS`
+
+The targets a release ships a binary for. One list feeds the crate manifest's `napi.targets` and the release pack check, so a target cannot be declared in one and forgotten in the other.
+
+### `packages/model/src/grammars.ts::grammarTypePrefix`
+
+The prefix generated TypeScript type names take from a grammar's name: its first letter capitalized (`rust` → `Rust`, `typescript` → `Typescript`), as in `RustNode`, `RustAPI` and the upstream tree-sitter config's `camelcase`. Unlike `grammarDisplayName` it reads no manifest, so every type name stays stable whatever display name a package declares.
+
+### `packages/model/src/grammars.ts::languageApiName`
+
+The name of a grammar's language API type, `<Prefix>API` (`RustAPI`, `TypescriptAPI`), from the same type prefix as the grammar's node union (`RustNode`). The engine and index emitters declare and export it under this name; bootstrap's `LanguageApis` entry imports it by the same name.
+
+### `packages/model/src/grammars.ts::PORTABLE_TABLE_FILE`
+
+Where a grammar package keeps its portable build table, beside the generated build module: `portable/table.ts`. The build hook's loader, the tools' delimiter spellings and the grammar-internals module list read the table there.
+
+### `packages/model/src/grammars.ts::GRAMMAR_SHAPE_EMIT_SCRIPT`
+
+The script that writes a grammar's shape and upstream declaration, relative to the repository root. It takes grammar names as arguments (`shapePackages`).
+
+### `packages/model/src/native-binary-freshness.ts::NativeProfile`
+
+The cargo profile a binary was built under: `release` (fat LTO; CI and publishing), `gate` (optimized without LTO; local generation and validation) or `dev` (debug).
+
+### `packages/model/src/evaluate-for-derivation.ts::canonical`
+
+```text
+A value with every object's keys sorted and every Map and Set as sorted
+entries, so its JSON depends only on content, not on insertion order.
+
+It throws on a value that JSON would drop or turn into null: a function, a
+bigint, a non-finite number, an object that is not plain (a Date, a RegExp,
+a class instance), and an undefined element of an array, Map or Set. Two
+values still read alike when one has an undefined member and the other
+lacks it, or when one holds a Set or Map and the other holds the same
+sorted entries in an array.
+```
+
+### `packages/model/src/evaluate-for-derivation.ts::canonicalElement`
+
+```text
+The canonical form of an element of an array, Map or Set. It throws on
+undefined, which JSON would print as null.
+```
+
+### `packages/model/src/evaluate-for-derivation.ts::byJson`
+
+```text
+Orders two canonical values by their JSON text.
+```
+
+### `packages/model/src/evaluate-for-derivation.ts::unprintable`
+
+Throws that the value has no canonical JSON form. `canonical()` calls it for a value that JSON would drop or turn into null (functions, bigints, non-finite numbers, non-plain objects, undefined array elements). Why: a snapshot or a conflict hash must not flatten such a value silently.
+
+### `packages/model/src/rule-catalog.ts::RULE_ID_SCHEME`
+
+The prefix of every rule id. The owner kind follows it, URI-encoded, up to the next `:`, so `ruleIdOwner` and the functions codegen builds and reads ids with slice at the same place.
+
+### `packages/model/src/render-body.ts::armOf`
+
+The join arm of a body node: `undefined` when neither side joins, so a node with no join carries no `join` key.
+
+### `packages/model/src/pattern-automaton.ts::lowestCode`
+
+The first code point of a set, the pick that makes `shortestPathFrom` answer the lowest of the shortest strings.
+
+### `packages/model/src/pattern-automaton.ts::shortestPathFrom`
+
+A shortest string that leads from `start` to an accepting state, found breadth first, or `undefined` when none is reachable. `pick` chooses the character written for each edge, so a caller can ask for the lowest code point or for a printable one.

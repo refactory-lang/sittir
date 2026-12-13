@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { ALIAS, CHOICE, FIELD, IMMEDIATE_TOKEN, OPTIONAL, PATTERN, SEQ, STRING, TOKEN } from '../../types/rule-types.ts';
-import type { AnyRule } from '../../types/rule.ts';
+import { ALIAS, CHOICE, FIELD, IMMEDIATE_TOKEN, OPTIONAL, PATTERN, SEQ, STRING, TOKEN } from '@sittir/model/rule-types';
+import type { AnyRule } from '@sittir/model/rule';
 import { compileWordMatcher, ruleToRegexSource } from '../word-matcher.ts';
 
 describe('compileWordMatcher', () => {

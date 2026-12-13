@@ -2,13 +2,14 @@ import type { GeneratedKindEntry } from '../../symbol-table.ts';
 import { describe, expect, it } from 'vitest';
 import { readOptionsBlock } from '../options-block.ts';
 import { preference } from '../../primitives/preference.ts';
-import { indentProblemOf, indentUnitOf } from '../../../compiler/model/layout-kinds.ts';
+import { indentUnitOf } from '../../../compiler/model/layout-kinds.ts';
+import { indentProblemOf } from '@sittir/model/layout-kinds';
 import { indentDiagnostics } from '../../../compiler/diagnostics/grammar-diagnostics.ts';
-import { BOOTSTRAP_INDENT_UNIT } from '../../../grammars.ts';
+import { BOOTSTRAP_INDENT_UNIT } from '@sittir/model/grammars';
 import { AssembledKeyword, AssembledSupertype } from '../../../compiler/model/node-map.ts';
 import type { AssembledNode } from '../../../compiler/model/node-map.ts';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../../__tests__/helpers/node-map-fixtures.ts';
-import { CHOICE, STRING, SYMBOL } from '../../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 
 const kinds = new Set(['body']);
 

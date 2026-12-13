@@ -1,19 +1,9 @@
-import type { AnyRule, Rule } from '../../types/rule.ts';
+import type { AnyRule, Rule } from '@sittir/model/rule';
 import type { RuntimeRule } from '@sittir/model/runtime-shapes';
 import { withHoistedAnnotation } from '../annotations.ts';
 import { collapseSingletonMintOrdinals, visibleGroupSynthName } from '../automatic-groups.ts';
-import {
-	aliasOf,
-	countSymbols,
-	fieldedHeadListOf,
-	isRecord,
-	listEntryName,
-	refRule,
-	rulesEqual,
-	type GrammarRecord,
-	type RuleListEntry,
-	type SymbolSource
-} from '../rule-patterns.ts';
+import { aliasOf, countSymbols, fieldedHeadListOf, listEntryName, refRule, rulesEqual, type RuleListEntry, type SymbolSource } from '../rule-patterns.ts';
+import { isRecord, type GrammarRecord } from '@sittir/model/rule-patterns';
 import { predictedSymbolSourceOf } from '../symbol-table.ts';
 import { applyCopy, applyEntry, VerbRefusal, type VerbCtx } from './copy.ts';
 import { bindMatch, boundFieldNameOf, type Lead, type NarrowingOrigin, type SegmentEffect } from './effects.ts';

@@ -1,3 +1,4 @@
+import type { Multiplicity } from './multiplicity.ts';
 import type {
 	DisplayUnions,
 	EnumMember,
@@ -91,7 +92,7 @@ export interface NodeMapShape {
 }
 
 export interface ValueShape {
-	readonly multiplicity: string;
+	readonly multiplicity: Multiplicity;
 	readonly name?: string;
 	readonly parseKind?: UnresolvedRef;
 	readonly value?: string;

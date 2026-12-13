@@ -16,7 +16,7 @@ import { validateReadRenderParse, formatReadRenderParseReport } from './validate
 import type { ValidateReadRenderParseOptions } from './validate/read-render-parse.ts';
 import { validateTemplateCoverage } from './validate/template-coverage.ts';
 
-import type { GrammarName } from '@sittir/codegen/grammars';
+import type { GrammarName } from '@sittir/model/grammars';
 export type Backend = 'native';
 
 // Re-export result types so callers only need @sittir/tools.

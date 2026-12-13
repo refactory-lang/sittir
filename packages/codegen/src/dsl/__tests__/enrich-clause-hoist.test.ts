@@ -14,7 +14,7 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { enrich, getEnrichVisibleSubsequenceSources, type EnrichAuthoredConfig } from '../enrich.ts';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
-import { readAnnotations } from '../annotations.ts';
+import { readAnnotations } from '@sittir/model/annotations';
 
 // enrich's builders call the runtime-injected DSL constructors
 // (globalThis.field/symbol/alias); install the fakes for these raw enrich()

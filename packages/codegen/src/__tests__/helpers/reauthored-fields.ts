@@ -1,4 +1,5 @@
-import { isContainerType, isPrecWrapperType, isWrapperType } from '../../types/runtime-shapes.ts';
+import { isContainerType, isWrapperType } from '../../types/runtime-shapes.ts';
+import { isPrecWrapperType } from '@sittir/model/runtime-shapes';
 import type { CopyBase } from '../../dsl/automatic-variants.ts';
 
 export type FieldContents = Map<string, Set<string>>;

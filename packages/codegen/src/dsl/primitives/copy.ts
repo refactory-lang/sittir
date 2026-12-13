@@ -1,7 +1,7 @@
 import type { RuntimeRule } from '@sittir/model/runtime-shapes';
 import { nativeRuleFn } from '../enrich.ts';
 import { recordAlias } from '../transform/transform.ts';
-import type { AnyRule } from '../../types/rule.ts';
+import type { AnyRule } from '@sittir/model/rule';
 import { RuleWalker } from '../rule-walker.ts';
 import { VerbRefusal } from '../verbs/copy.ts';
 import { wireCopy, wireCopyDeposit, wireCopyOf, wireCopyReference, wireEditCopy, wireEntryShown, wireIsShown, wireNoteCopyDisplay, wireNoteCopyReference } from '../wire/wire.ts';

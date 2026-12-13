@@ -1,18 +1,11 @@
 import { tokenBodyKey, tokenBodyOwners } from '../../../dsl/rule-transforms.ts';
 import type { GrammarJson, GrammarRule } from '@sittir/model/grammar-json';
 import type { ExternalRole } from '../../../types/ir.ts';
-import type { Rule } from '../../../types/rule.ts';
-import type { SeamRole } from '../../../types/spacing.ts';
+import type { Rule } from '@sittir/model/rule';
+import type { SeamRole } from '@sittir/model/spacing';
 import { matchesWordShape, ruleToRegexSource, wordCharClass } from '../../../util/word-matcher.ts';
-import {
-	acceptsSomeStartingWith,
-	type CharSet,
-	dfaAccepts,
-	longestAcceptedPrefix,
-	patternDfa,
-	shortestPrintableAccepted,
-	type PatternDfa
-} from '../pattern-automaton.ts';
+import { acceptsSomeStartingWith, dfaAccepts, longestAcceptedPrefix, patternDfa, shortestPrintableAccepted } from '../pattern-automaton.ts';
+import type { CharSet, PatternDfa } from '@sittir/model/pattern-automaton';
 import { SEAM_SPACE } from './oracle.ts';
 import { END_SYMBOL, type ParserTables } from './parser-tables.ts';
 

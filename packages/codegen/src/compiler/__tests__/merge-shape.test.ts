@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { RenderRule } from '../../types/rule.ts';
+import type { RenderRule } from '@sittir/model/rule';
 import { layoutOf, mergeDifference, type MergeShape } from '../merge-shape.ts';
 
 const slot = (name: string, required = true, multiple = false) => ({ name, required, multiple });

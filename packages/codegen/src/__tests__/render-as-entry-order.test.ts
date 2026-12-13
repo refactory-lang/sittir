@@ -4,7 +4,7 @@ import { surfaceCompilation, surfaceDiagnosis } from '../emitters/surface/diagno
 import { evaluateTempGrammar } from './helpers/temp-grammar.ts';
 import { grammarPackage } from '../grammars.ts';
 import { predictedIdTablesOf } from '../dsl/symbol-table.ts';
-import type { GrammarDiagnostic } from '../types/diagnostics.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 
 const UPSTREAM = {
 	extras: '/\\s/',

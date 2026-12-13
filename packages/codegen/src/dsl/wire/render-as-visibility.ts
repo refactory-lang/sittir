@@ -1,4 +1,5 @@
-import { isParserHiddenName, unwrapPrec } from '../rule-patterns.ts';
+import { unwrapPrec } from '../rule-patterns.ts';
+import { isParserHiddenName } from '@sittir/model/rule-patterns';
 
 interface Walked {
 	readonly type?: string;
