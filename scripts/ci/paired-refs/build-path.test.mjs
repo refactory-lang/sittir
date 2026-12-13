@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
-import { describeBuildPath, holdOnePath, placeBuildPath, resolveBuildPath } from './build-path.mjs';
+import { describeBuildPath, driverClosure, holdOnePath, placeBuildPath, resolveBuildPath } from './build-path.mjs';
 
 const DRIVER = 'scripts/build-native.mts';
 const FRESHNESS = 'packages/codegen/src/scripts/native-binary-freshness.ts';
@@ -141,6 +141,24 @@ test('the stamps hold every tree to one build path: a tree built as it is on the
 			}),
 			"Build path: build-native at strip `7ee97efc7` (scripts/build-native.mts): base patched, master as is, feature contains it (ancestor). Every addon's stamp agrees: profile release, the unstripped copy kept, one build config."
 		);
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
+});
+
+test('a commit whose scanner imports a workspace package is scanned from its own archive', async () => {
+	const root = mkdtempSync(join(tmpdir(), 'build-path-test-'));
+	try {
+		const repo = join(root, 'repo');
+		mkdirSync(repo);
+		git(repo, 'init', '-q', '-b', 'main');
+		const at = commit(repo, 'base', {
+			[DRIVER]: driver('at link', "['arena']"),
+			'packages/shared/package.json': JSON.stringify({ name: '@scope/shared', type: 'module', exports: { './listed': './src/listed.ts' } }),
+			'packages/shared/src/listed.ts': `export const listed: string = '${FRESHNESS}';\n`,
+			'packages/codegen/src/scripts/module-closure.ts': "import { listed } from '@scope/shared/listed';\n\nexport function moduleClosure(root: string, entries: string[]) {\n\treturn [...entries, listed];\n}\n"
+		});
+		assert.deepEqual(await driverClosure(repo, at), [DRIVER, FRESHNESS]);
 	} finally {
 		rmSync(root, { recursive: true, force: true });
 	}
