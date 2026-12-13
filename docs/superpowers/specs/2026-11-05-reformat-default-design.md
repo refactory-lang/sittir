@@ -48,7 +48,7 @@ The render-options design specified a per-call `reformat`, and it was never buil
 
 ### What a reformat reads from the source
 
-- **Content:** each node's kind and form, every token whose text no option site governs, and a token tree's whitespace ([trivia table](2026-10-09-trivia-table-design.md), § 1).
+- **Content:** each node's kind and form, and every token whose text no option site governs.
 - **Comments and `ERROR` nodes,** on the sides the trivia table assigns them, each with its line fact: whether a line break comes before it and after it in the source. `ERROR` text is kept verbatim.
 - **The blank-line fact** of each gap that holds one or more blank lines.
 - **Nothing else.** Every other gap, delimiter, separator, optional token and indentation renders from the resolved options. Derived delimiters (a python quote, a rust raw string's hash run) are derived from the resolved preference, with the derivation's fallback where content needs it.
