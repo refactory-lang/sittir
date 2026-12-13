@@ -1,13 +1,13 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { slotKindsOf } from '../emitters/node-model-read.ts';
+import { slotKindsOf } from '@sittir/model/node-model-read';
 import { storageCollapsesMultiplicity } from '../compiler/model/node-map.ts';
 import type { NodeModelEntry, NodeModelNode, NodeModelRecord, NodeModelSlot, NodeModelValue } from '@sittir/model/node-model';
 import { boundNameAt, boundNameOf } from '../dsl/bind.ts';
 import { groupLiftNames } from '../dsl/annotations.ts';
 import { GLOBAL_WORDSET } from '../compiler/model/reserved-wordsets.ts';
-import { isParserHiddenName } from '../dsl/rule-patterns.ts';
-import type { Rule } from '../types/rule.ts';
-import { CHOICE, REPEAT1, SEQ, STRING, SYMBOL, TOKEN } from '../types/rule-types.ts';
+import { isParserHiddenName } from '@sittir/model/rule-patterns';
+import type { Rule } from '@sittir/model/rule';
+import { CHOICE, REPEAT1, SEQ, STRING, SYMBOL, TOKEN } from '@sittir/model/rule-types';
 import { boundFieldNameOf, leadEffectsOf, type BindingEffect } from '../dsl/verbs/effects.ts';
 import { parsePreferencePath } from '../dsl/primitives/preference-path.ts';
 import { type OptionsConfig, readOptionsBlock } from '../dsl/wire/options-block.ts';

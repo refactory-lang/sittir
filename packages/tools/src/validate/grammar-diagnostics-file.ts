@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { grammarPackage, sittirDirOf, type GrammarName } from '@sittir/codegen/grammars';
+import { grammarPackage, sittirDirOf } from '@sittir/codegen/grammars';
+import type { GrammarName } from '@sittir/model/grammars';
 import type { DiagnosticEntryBase, GrammarDiagnosticEntry, GrammarDiagnosticsInput } from './validation-report.ts';
 
 export function readGrammarDiagnostics(grammar: GrammarName): GrammarDiagnosticsInput {

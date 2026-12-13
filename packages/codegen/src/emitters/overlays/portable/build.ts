@@ -41,36 +41,12 @@ import type { ModelMount, ModelSlot } from '@sittir/model/node-model-portable';
 import type { VocabularyScalar } from '../../../bindings/vocabulary.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { forwardedTargetKind } from '../../../compiler/model/shared.ts';
-import { CHOICE, SEQ, STRING } from '../../../types/rule-types.ts'; // @rule-type-consts
-import {
-	AbstractAssembledCompound,
-	AssembledLexedPattern,
-	AssembledPattern,
-	AssembledSupertype,
-	AssembledBranch,
-	AssembledEnvelope,
-	buildableMembersOf,
-	hasOptionalElements,
-	isDelimiterToken,
-	isMultiple,
-	isNodeRef,
-	isNonEmpty,
-	isRequired,
-	isTerminalValue,
-	memberOf as canonicalMemberOf,
-	slotFilledWhenOmitted,
-	storageKeyOf,
-	storageKindOfRef,
-	storageKindOfValue,
-	storageNodeOf,
-	surfaceNodeOf,
-	valueParseKindsOf,
-	type AssembledNode,
-	type AssembledNonterminal,
-	type NodeRef
-} from '../../../compiler/model/node-map.ts';
+import { CHOICE, SEQ, STRING } from '@sittir/model/rule-types'; // @rule-type-consts
+import { AbstractAssembledCompound, AssembledLexedPattern, AssembledPattern, AssembledSupertype, AssembledBranch, AssembledEnvelope, buildableMembersOf, hasOptionalElements, isDelimiterToken, isMultiple, isNodeRef, isNonEmpty, isRequired, isTerminalValue, memberOf as canonicalMemberOf, slotFilledWhenOmitted, storageKindOfRef, storageKindOfValue, storageNodeOf, surfaceNodeOf, valueParseKindsOf, type AssembledNode, type AssembledNonterminal, type NodeRef } from '../../../compiler/model/node-map.ts';
+import { storageKeyOf } from '@sittir/model/node-map';
 import { wrapperChainFor } from '../../../compiler/model/wrapper-chain.ts';
-import { includesNonEmpty, patternDfa, type PatternDfa } from '../../../compiler/model/pattern-automaton.ts';
+import { includesNonEmpty, patternDfa } from '../../../compiler/model/pattern-automaton.ts';
+import type { PatternDfa } from '@sittir/model/pattern-automaton';
 import { slotResolverKinds } from '../../../compiler/model/from.ts';
 import { interiorSlotGuards, collidesWithEarlier, interiorTextForm, type RoutedTextForm, numberSlotsSpellValue, readsEveryInteger, wholeTextPattern } from '../../interior.ts';
 import { DECIMAL_PARTS, kindNumberShape, numberSpelling, numericSlotShape, slotPattern, wholeTextShape, type NumberShape } from '../../../compiler/model/interior.ts';

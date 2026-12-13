@@ -1,6 +1,7 @@
 import { isCoordinate } from '@sittir/common/utils';
 
-import { assertGrammar, type GrammarName } from '@sittir/codegen/grammars';
+import { assertGrammar } from '@sittir/codegen/grammars';
+import type { GrammarName } from '@sittir/model/grammars';
 import { slotValuesOf, type AccessorThrowRecord, type SlotAccessorOf } from '../validate/common.ts';
 
 type CommonModule = typeof import('../validate/common.ts');

@@ -20,7 +20,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LOADED_MACHINE_TIMEOUT } from '../../packages/codegen/src/__tests__/helpers/timeouts.ts';
+import { LOADED_MACHINE_TIMEOUT } from '@sittir/model/timeouts';
 import { runCodemodOnDir, runCodemodOnSource } from './codemod-inline.ts';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));

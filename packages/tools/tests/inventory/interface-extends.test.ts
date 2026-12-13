@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '../../../codegen/src/__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { Query } from 'web-tree-sitter';
 import { bindingPatterns } from '@sittir/codegen/bindings';
 import { deriveVocabulary } from '../../src/inventory/index.ts';

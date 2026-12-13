@@ -1,5 +1,5 @@
 import { RuleWalker } from '../dsl/rule-walker.ts';
-import type { RenderRule } from '../types/rule.ts';
+import type { RenderRule } from '@sittir/model/rule';
 
 export interface MergeSlotShape {
 	readonly name: string;

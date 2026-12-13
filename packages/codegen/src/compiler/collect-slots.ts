@@ -7,9 +7,10 @@ import {
 	STRING,
 	SUPERTYPE,
 	SYMBOL,
-} from '../types/rule-types.ts'; // @rule-type-consts
-import type { AnyRule, ChoiceRule, RuleBase, Multiplicity, SeqRule, SimplifiedRule } from '../types/rule.ts';
-import { guaranteesOne, isRepeatedMultiplicity } from '../types/rule.ts';
+} from '@sittir/model/rule-types'; // @rule-type-consts
+import type { AnyRule, ChoiceRule, RuleBase, SeqRule, SimplifiedRule } from '@sittir/model/rule';
+import type { Multiplicity } from '@sittir/model/multiplicity';
+import { guaranteesOne, isRepeatedMultiplicity } from '@sittir/model/multiplicity';
 import { isLiteralChoiceContent } from '../dsl/rule-patterns.ts';
 import { ownRuleIds, sharedArmAttrs } from '../dsl/rule-attrs.ts';
 import { armsDiffer } from '@sittir/model/arms';

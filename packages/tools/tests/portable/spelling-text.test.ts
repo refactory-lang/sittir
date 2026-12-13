@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { build as pythonTable } from '../../../python/src/portable/table.ts';
 import { build as rustTable } from '../../../rust/src/portable/table.ts';
 import { build as typescriptTable } from '../../../typescript/src/portable/table.ts';
-import { FULL_PIPELINE_TIMEOUT } from '../../../codegen/src/__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { resolveRoutes } from '../../../codegen/src/bindings/routes.ts';
 import type { Body } from '@sittir/model/render-body';
 import { portableSpellingOf } from '../../../codegen/src/emitters/overlays/portable/spelled-facts.ts';

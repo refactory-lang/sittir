@@ -2964,10 +2964,6 @@ A rule in `preserveKinds` is never inlined. `normalizeGrammar` fills it with the
 
 The first normalization pass: every `EOF` becomes blank, and a `SEQ` drops every blank member (`dsl/rule-patterns.ts::withoutBlankMembers`). The compile boundary already dropped the blanks the DSL built (`canonical-rules.ts::canonicalRule`); this pass drops the ones made after it: an `EOF` it lowers, an empty choice link leaves for a symbol stamped blank, and a sequence that emptied below. So `seq(a, eof())` normalizes as `seq(a)`, and a sequence of nothing but blanks is itself blank to its parent. A blank takes no slot, has no child and renders no text, so the model sees exactly what the sequence without it gives: a rule whose body is only `eof()` assembles as one whose body is `blank()`. It runs before any pass that reads a sequence's members as structure; distributing a sequence over its one choice member (`fanOutSeqChoices`) would otherwise read an empty choice as zero arms and leave the rule nothing. Everything before the compile boundary (the evaluated grammar, grammar.json, the symbol-table prediction) keeps `EOF` and `BLANK` as tree-sitter does.
 
-### `packages/codegen/src/compiler/upstream-file-types.ts::NO_FILE_TYPES`
-
-The file types of a grammar built outside a grammar package (a test's synthetic grammar or fixture): none. A grammar package always declares its own, through `evaluatePackage`; an analysis of a real package that passed none would build a model that disagrees with the generator's about the language.
-
 ### `packages/codegen/src/compiler/upstream-file-types.ts::upstreamFileTypes`
 
 The file types a grammar declares: the `file-types` of its upstream package's `tree-sitter.json`. The entry is the only one the file has, or, when it has several, the one named as our grammar (typescript's upstream lists typescript, tsx and flow; the union or the first entry would be wrong), and several entries with none named so is refused. An entry that declares no file types, or a null list, gives none (regex), and a list that is not strings, or a package with no `tree-sitter.json`, is refused with the path. It is the one source: `evaluatePackage` passes the result to `evaluate`, which stamps it on the raw grammar it builds (a grammar built outside a package, as a test's is, declares none through `NO_FILE_TYPES`); it is required on every later phase and on the node map, so a pass that fails to carry it is a type error. And the generated `tree-sitter.json` files read the same function, so extensions are never restated in a grammar file. The generated `tree-sitter.json` is written before the compile runs, so it cannot read the model; both call this function and therefore agree by construction, and a grammar package with no upstream package installed is refused by both.
@@ -3857,10 +3853,6 @@ Writes a rule id, `rule:<source kind>:<path>`, with the source kind URI-encoded 
 ### `packages/codegen/src/compiler/rule-catalog.ts::ruleIdPath`
 
 The path part of a rule id (`root`, or `content/members.2`), the inverse of `createRuleId`.
-
-### `packages/codegen/src/compiler/rule-catalog.ts::ruleIdOwner`
-
-The source kind a rule id was minted under, decoded; the other inverse of `createRuleId`.
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::engine`
 

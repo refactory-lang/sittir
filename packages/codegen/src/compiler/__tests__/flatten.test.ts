@@ -7,7 +7,7 @@
  * are recursed into so all wrappers are eliminated throughout the tree.
  */
 
-import { ALIAS, CHOICE, FIELD, OPTIONAL, REPEAT, REPEAT1, SEQ, STRING, SYMBOL, TOKEN } from '../../types/rule-types.ts'; // @rule-type-consts
+import { ALIAS, CHOICE, FIELD, OPTIONAL, REPEAT, REPEAT1, SEQ, STRING, SYMBOL, TOKEN } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, it, expect } from 'vitest';
 import { flatten, flattenRules } from '../flatten.ts';
 import type {
@@ -19,7 +19,7 @@ import type {
 	FieldRule,
 	SymbolRule,
 	SeqRule
-} from '../../types/rule.ts';
+} from '@sittir/model/rule';
 
 // ---------------------------------------------------------------------------
 // Helpers

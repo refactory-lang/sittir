@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { compileGrammar } from '../compiler/compile.ts';
 import { loadPackageIdTables } from '../compiler/generated-metadata.ts';
 import { grammarPackage } from '../grammars.ts';
-import { FULL_PIPELINE_TIMEOUT } from './helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 
 const GRAMMARS = ['rust', 'typescript', 'python', 'regex', 'scm'];
 

@@ -1,17 +1,18 @@
 import { existsSync } from 'node:fs';
 import { corpusDir, loadCorpusEntries } from '../../../corpus.ts';
-import { collectGeneratedKindEntries, modelKindOfEntry, type BuiltParser, type GeneratedIdTables, type GeneratedKindEntry } from '../../../dsl/symbol-table.ts';
+import { collectGeneratedKindEntries, type BuiltParser, type GeneratedIdTables, type GeneratedKindEntry } from '../../../dsl/symbol-table.ts';
+import { modelKindOfEntry } from '@sittir/model/symbol-table';
 import type { GrammarRule } from '@sittir/model/grammar-json';
-import { canonical } from '../../../transpile/evaluate-for-derivation.ts';
+import { canonical } from '@sittir/model/evaluate-for-derivation';
 import type { ExternalRole } from '../../../types/ir.ts';
-import type { AnyRule, Rule, RuleId } from '../../../types/rule.ts';
-import type { SeamRole } from '../../../types/spacing.ts';
+import type { AnyRule, Rule, RuleId } from '@sittir/model/rule';
+import type { SeamRole } from '@sittir/model/spacing';
 import { ownRuleIds, ruleIdsWithin } from '../../../dsl/rule-attrs.ts';
 import { sha256 } from '../../../util/content-hash.ts';
 import { compareOrdinal } from '../../../util/ordinal.ts';
 import type { NodeMap } from '../../types.ts';
 import { lineEndingsOf } from '../line-endings.ts';
-import type { CharSet } from '../pattern-automaton.ts';
+import type { CharSet } from '@sittir/model/pattern-automaton';
 import { lineTerminated } from '../trivia.ts';
 import { SeamClosure, type ConcreteSeam, type ConcreteSighting } from './closure.ts';
 import { corpusWitnesses, type SeamWitness } from './corpus-witness.ts';
@@ -50,6 +51,7 @@ import { isRuleIdUnder } from '../../rule-catalog.ts';
 import { alignRuleIds, rebasedIdsOf } from './rule-ids.ts';
 import { SeamWalk } from './walk.ts';
 import type { JoinArm } from '@sittir/model/render-body';
+import type { JoinFacts } from '@sittir/model/join-seams';
 
 type JoinVerdict = 'differs' | 'same' | 'unbuildable' | 'tight-only' | 'inseparable';
 
@@ -85,29 +87,9 @@ export type JoinInputs = Pick<
 	'externalRoles' | 'externalBodies' | 'wordMatcher' | 'whitespace' | 'lineEnds' | 'corpus' | 'tokenRules' | 'kindEntries'
 >;
 
-export interface JoinFacts {
-	readonly joinsNext: ReadonlySet<RuleId>;
-	readonly joinsPrevious: ReadonlySet<RuleId>;
-	readonly joinsNextKinds: ReadonlySet<string>;
-	readonly pairs: readonly string[];
-	readonly seamIds: ReadonlyMap<string, ReadonlySet<RuleId>>;
-	readonly tight: ReadonlyMap<RuleId, ReadonlySet<SeamRole>>;
-	readonly tightAfter: ReadonlyMap<RuleId, ReadonlySet<RuleId>>;
-}
-
 export interface ResolvedJoins extends JoinFacts {
 	readonly unmapped: readonly string[];
 }
-
-export const NO_JOINS: JoinFacts = {
-	joinsNext: new Set(),
-	joinsPrevious: new Set(),
-	joinsNextKinds: new Set(),
-	pairs: [],
-	seamIds: new Map(),
-	tight: new Map(),
-	tightAfter: new Map()
-};
 
 export function unreachedJoinSeams(
 	joins: JoinFacts,

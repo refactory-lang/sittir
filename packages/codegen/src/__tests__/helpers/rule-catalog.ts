@@ -14,9 +14,9 @@ import {
 	SUPERTYPE,
 	SYMBOL,
 	TOKEN,
-} from '../../types/rule-types.ts'; // @rule-type-consts
+} from '@sittir/model/rule-types'; // @rule-type-consts
 import { expect } from 'vitest';
-import type { Rule, RuleId } from '../../types/rule.ts';
+import type { Rule, RuleId } from '@sittir/model/rule';
 import type { RuleCatalog } from '../../compiler/types.ts';
 
 export function collectRuleIds(rule: Rule<'evaluate'>): RuleId[] {

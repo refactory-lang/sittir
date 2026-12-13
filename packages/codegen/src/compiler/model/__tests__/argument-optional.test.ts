@@ -1,7 +1,7 @@
 import { withGeneratedIdTablesNode } from '../../../__tests__/helpers/node-map-fixtures.ts';
 import type { GeneratedKindEntry } from '../../../dsl/symbol-table.ts';
 import { describe, expect, it } from 'vitest';
-import type { RenderRule } from '../../../types/rule.ts';
+import type { RenderRule } from '@sittir/model/rule';
 import { AssembledBranch, AssembledNonterminal, AssembledPunctuation, type AssembledNode, type ArgumentOptionalCtx, type NodeOrTerminal } from '../node-map.ts';
 
 const rule = { type: 'SEQ', members: [] } as unknown as RenderRule;

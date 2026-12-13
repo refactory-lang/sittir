@@ -2,8 +2,8 @@ import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { mainCheckout, type BootstrapStep } from '@sittir/codegen/bootstrap';
-import { load } from '../codegen-surface.ts';
 import { HARNESS_ROOT, type NativeProfile, type ReferenceTree } from './paired-gate.ts';
+import { NATIVE_PROFILE_FLAGS } from '@sittir/model/native-binary-freshness';
 
 export const REFERENCE_LOCK = 'paired-refs master reference';
 
@@ -78,7 +78,7 @@ const treeGrammars = (tree: string): string[] =>
 		.split(/\s+/);
 
 const profileFlags = async (profile: NativeProfile): Promise<readonly string[]> => {
-	const flags = (await load('nativeBinaryFreshness')).NATIVE_PROFILE_FLAGS;
+	const flags = NATIVE_PROFILE_FLAGS;
 	if (!Object.hasOwn(flags, profile)) throw new Error(`--profile ${profile} is none of ${Object.keys(flags).join(', ')}`);
 	return flags[profile];
 };

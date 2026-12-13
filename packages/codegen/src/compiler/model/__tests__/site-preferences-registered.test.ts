@@ -1,6 +1,6 @@
 import type { GeneratedKindEntry } from '../../../dsl/symbol-table.ts';
 import { describe, expect, it } from 'vitest';
-import type { RenderRule } from '../../../types/rule.ts';
+import type { RenderRule } from '@sittir/model/rule';
 import { AssembledBranch, AssembledNonterminal, stampConfigFacts, type AssembledNode, type NodeOrTerminal } from '../node-map.ts';
 import { makeNodeMapWith, withGeneratedIdTablesFixture, withParseName } from '../../../__tests__/helpers/node-map-fixtures.ts';
 import { collectSitePreferences, registerOptions, undeclaredSeparatorSites } from '../site-preferences.ts';
@@ -9,11 +9,11 @@ import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../..
 import { evaluateTempGrammar } from '../../../__tests__/helpers/temp-grammar.ts';
 import { computeNodeSCC } from '../../scc.ts';
 import { resolveRenderRules, whitespaceTextOf } from '../render-rules.ts';
-import { NO_JOINS } from '../join-seams/index.ts';
+import { NO_JOINS } from '@sittir/model/join-seams';
 import { collectKindEntries } from '../kind-discriminant.ts';
 import { stampStaticSpacing } from '../../../emitters/templates.ts';
 import { buildUnsurfacedNodeMap } from '../../../__tests__/helpers/synth-node-map.ts';
-import { CHOICE, FIELD, PATTERN, REPEAT, SEQ, STRING, SYMBOL } from '../../../types/rule-types.ts';
+import { CHOICE, FIELD, PATTERN, REPEAT, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types';
 
 const rule = { type: 'SEQ', members: [] } as unknown as RenderRule;
 

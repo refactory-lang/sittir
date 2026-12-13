@@ -4,7 +4,8 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { format as oxfmtFormat } from 'oxfmt';
 import { OXFMT_EFFECTIVE_CONFIG } from '../oxfmt-config.ts';
-import { BASE_ENTRY, grammarPackages, packageRequire, type GrammarPackage } from '../grammars.ts';
+import { grammarPackages, packageRequire, type GrammarPackage } from '../grammars.ts';
+import { BASE_ENTRY } from '@sittir/model/grammars';
 
 const SHAPES_DIR = dirname(fileURLToPath(import.meta.url));
 const BASE_IMPORT = /^import raw from '([^']+)';$/m;

@@ -1,5 +1,6 @@
 import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
-import { REPARSE_HOST_PRIORITY, type ReparseHostsConfig } from '../dsl/wire/reparse-hosts.ts';
+import { REPARSE_HOST_PRIORITY } from '../dsl/wire/reparse-hosts.ts';
+import type { ReparseHostsConfig } from '@sittir/model/reparse-hosts';
 
 export function emitReparseHosts(config: ReparseHostsConfig | undefined): string | undefined {
 	if (config === undefined) return undefined;

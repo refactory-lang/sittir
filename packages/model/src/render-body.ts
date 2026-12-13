@@ -82,3 +82,37 @@ export interface JoinArm {
 	readonly previous: boolean;
 	readonly next: boolean;
 }
+
+export const EMPTY: Body = [];
+
+export function text(value: string): Body {
+	return value === '' ? EMPTY : [{ kind: 'text', text: value }];
+}
+
+export function slot(name: string): Body {
+	return [{ kind: 'slot', name }];
+}
+
+export function gate(test: string, body: Body): Body {
+	return [{ kind: 'if', arms: [{ test, body }], fallback: undefined }];
+}
+
+export function concat(...bodies: readonly Body[]): Body {
+	const out: BodyNode[] = [];
+	for (const body of bodies) {
+		for (const node of body) {
+			const prev = out[out.length - 1];
+			if (prev?.kind === 'text' && node.kind === 'text') {
+				const join = armOf(prev.join?.previous === true, node.join?.next === true);
+				out[out.length - 1] = join === undefined ? { kind: 'text', text: prev.text + node.text } : { kind: 'text', text: prev.text + node.text, join };
+				continue;
+			}
+			out.push(node);
+		}
+	}
+	return out;
+}
+
+export function armOf(previous: boolean, next: boolean): JoinArm | undefined {
+	return previous || next ? { previous, next } : undefined;
+}

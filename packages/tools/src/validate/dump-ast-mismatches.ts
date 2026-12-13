@@ -35,7 +35,8 @@
 
 
 
-import { assertGrammar, stableGrammars, type GrammarName } from '@sittir/codegen/grammars';
+import { assertGrammar, stableGrammars } from '@sittir/codegen/grammars';
+import type { GrammarName } from '@sittir/model/grammars';
 type Mode = 'deep' | 'shallow' | 'diff';
 
 export interface DumpAstMismatchesOptions {

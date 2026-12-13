@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { CHOICE, OPTIONAL, PATTERN, REPEAT1, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
-import type { Rule } from '../../types/rule.ts';
+import { CHOICE, OPTIONAL, PATTERN, REPEAT1, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import type { Rule } from '@sittir/model/rule';
 import { composeTokenText } from '../rule-patterns.ts';
 
 const str = (value: string): Rule<'link'> => ({ type: STRING, value }) as Rule<'link'>;

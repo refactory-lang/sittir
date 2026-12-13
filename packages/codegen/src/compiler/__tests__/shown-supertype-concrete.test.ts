@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { ALIAS, CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
-import type { Rule } from '../../types/rule.ts';
+import { ALIAS, CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import type { Rule } from '@sittir/model/rule';
 import type { RawGrammar } from '../types.ts';
 import { compileGrammar } from '../compile.ts';
 import { linkPredicted } from '../../__tests__/helpers/linked.ts';

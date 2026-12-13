@@ -12,7 +12,7 @@ import { withOwnAnnotations, withAnnotations, withHoistedAnnotation } from './an
 import { EnrichCtx, enrichSymbolSource, isMintOrigin, recordMintOwner, type EnrichRuleOrigin } from './enrich-ctx.ts';
 import { ENRICH_SHAPES_KEY } from './enrich-shapes.ts';
 import { keywordRuleName } from './wire/keyword-names.ts';
-import type { Rule, AnyRule } from '../types/rule.ts';
+import type { Rule, AnyRule } from '@sittir/model/rule';
 import {
 	distributeInlineAliasChoices,
 	unaliasWordDisplays,
@@ -57,7 +57,7 @@ import {
 	SUPERTYPE,
 	SYMBOL,
 	TOKEN
-} from '../types/rule-types.ts'; // @rule-type-consts
+} from '@sittir/model/rule-types'; // @rule-type-consts
 import { assertNever } from '../polymorph-variant.ts';
 import { armTopologies, degenerateArmFieldName, dslArmStage, isTopologyMixed, partitionChoiceArms } from './choice-arm-partition.ts';
 

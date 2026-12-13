@@ -1,4 +1,4 @@
-import type { Rule } from '../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 import { isChoiceType, isPrecWrapper, isSymbolType } from '../types/runtime-shapes.ts';
 import { type RuntimeRule } from '@sittir/model/runtime-shapes';
 import { recordMintOwner, type EnrichCtx, type EnrichRuleOrigin } from './enrich-ctx.ts';

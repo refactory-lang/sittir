@@ -1,5 +1,6 @@
 import { closingParen, pieceAt } from '../../util/pattern-pieces.ts';
-import { parsePattern, type CharSet, type PatternNode } from './pattern-automaton.ts';
+import { parsePattern, type PatternNode } from './pattern-automaton.ts';
+import type { CharSet } from '@sittir/model/pattern-automaton';
 
 interface Move {
 	readonly to: number;

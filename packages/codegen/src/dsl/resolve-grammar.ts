@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
-import { grammarPackage, layerPath, packageRequire, upstreamPackage, type GrammarPackage } from '../grammars.ts';
+import { grammarPackage, layerPath, packageRequire, type GrammarPackage } from '../grammars.ts';
+import { upstreamPackage } from '@sittir/model/grammars';
 
 const GRAMMAR_JS_SUBPATHS: Record<string, string> = {
 	typescript: 'typescript/grammar.js'

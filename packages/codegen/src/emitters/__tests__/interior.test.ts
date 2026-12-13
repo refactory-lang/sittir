@@ -2,7 +2,7 @@ import { withGeneratedIdTablesNode } from '../../__tests__/helpers/node-map-fixt
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import { describe, it, expect } from 'vitest';
 import { AssembledLexedPattern } from '../../compiler/model/node-map.ts';
-import { CHOICE, FIELD, PATTERN, SEQ, STRING } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, FIELD, PATTERN, SEQ, STRING } from '@sittir/model/rule-types'; // @rule-type-consts
 import { flatten } from '../../compiler/flatten.ts';
 import { collidesWithEarlier, interiorTextForm, numberSlotsSpellValue, textFormsCollide } from '../interior.ts';
 import { assertUnambiguous, interiorEntryPattern, numberSlotsOf, type InteriorEntry } from '../../compiler/model/interior.ts';

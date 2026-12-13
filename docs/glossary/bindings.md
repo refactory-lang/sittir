@@ -408,10 +408,6 @@ The SHA-256 of a `bindings.scm` and every vocabulary source the reader reads (`v
 
 `bindingsSourceHash` of a grammar's own `bindings.scm` and the vocabulary.
 
-### `packages/codegen/src/bindings/hash.ts::REGENERATE_BINDINGS_COMMAND`
-
-The command that writes every `grammar.bindings.ts`. The module's banner and the stale-bindings refusal both name it.
-
 ### `packages/codegen/src/bindings/hash.ts::StaleBindingsError`
 
 Generation refused over a grammar's committed grammar bindings: missing, or derived from other sources than the grammar's `bindings.scm` and the vocabulary now.
@@ -2318,7 +2314,15 @@ One top-level item of a rebuilt file: its source text, and either the render of 
 
 ### `packages/codegen/src/bindings/pinned-rebuild.ts::rebuildFileInProcess`
 
-Parses the file with the pinned engine, reads each top-level item's slots with the accessors the pinned build's `querySlots` table names for its kind, builds the item again through the pinned builders from the item's children built the same way, and renders it. A kind with no slots is built from its source text; a node whose only slot is its items is built from those items as arguments; any other node is built from a config keyed by slot accessor. A kind the pinned builders have no builder for, and any error a builder or the render raises, refuses that one item.
+Parses the file with the pinned engine, reads each top-level item's slots with the accessors the pinned build's `querySlots` table names for its kind, builds the item again through the pinned builders from the item's children built the same way, and renders it. A kind with no slots is built from its source text; a node whose only slot is its items is built from those items as arguments; a node whose one slot is absent is built with no argument, since an empty config would read as that slot's group being present; any other node is built from a config keyed by slot accessor. A kind the pinned builders have no builder for reaches its parent as a bag of its slots tagged with its kind id, or as its source text when it has none. Any error a builder or the render raises refuses that one item.
+
+### `packages/codegen/src/bindings/pinned-rebuild.ts::isBag`
+
+Whether a rebuilt value is such a tagged bag: a plain object with a kind id and no `$render`, which every built node has.
+
+### `packages/codegen/src/bindings/pinned-rebuild.ts::hoistedOf`
+
+The slots of a child's bag that its parent reads as accessors of its own, outside the parent's slot rows. A parent builder that flattens a child takes these under the child's slot keys and replaces whatever stands under the child's own key, so they are added beside it. A builder that doesn't flatten the child ignores them.
 
 ### `packages/codegen/src/bindings/read.ts::rebuildFile`
 

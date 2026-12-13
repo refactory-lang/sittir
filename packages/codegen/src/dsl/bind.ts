@@ -1,17 +1,8 @@
-import {
-	fieldNames,
-	isParserHiddenName,
-	isRecord,
-	listedNames,
-	OPAQUE_RULES,
-	supertypesOf,
-	transparentReach,
-	unwrapPrec,
-	type GrammarRecord
-} from './rule-patterns.ts';
+import { listedNames, OPAQUE_RULES, supertypesOf, transparentReach, unwrapPrec } from './rule-patterns.ts';
+import { fieldNames, isParserHiddenName, isRecord, type GrammarRecord } from '@sittir/model/rule-patterns';
 import type { BindingEffect, Lead } from './verbs/effects.ts';
 import type { LeadMatch } from '@sittir/model/effects';
-import { isPrecWrapperType } from '../types/runtime-shapes.ts';
+import { isPrecWrapperType } from '@sittir/model/runtime-shapes';
 
 export interface SplitStep {
 	readonly field: string | null;

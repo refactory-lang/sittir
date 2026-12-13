@@ -12,23 +12,14 @@ import { refineClaims } from '../facts.ts';
 import { formsOf, mountHoldersOf } from '../routes.ts';
 import { vocabularyShortened } from '../vocabulary.ts';
 import { compileWordMatcher } from '../../util/word-matcher.ts';
-import { NO_FILE_TYPES } from '../../compiler/upstream-file-types.ts';
+import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
 import { lead, type Split } from '../../dsl/bind.ts';
 import { match } from '../../dsl/primitives/narrow.ts';
-import { BINDINGS_MODULE, grammarPackageDir, layerPath } from '../../grammars.ts';
+import { grammarPackageDir, layerPath } from '../../grammars.ts';
+import { BINDINGS_MODULE } from '@sittir/model/grammars';
 import { slotModelOf } from '../input.ts';
-import {
-	type BindingFacts,
-	type ClaimFact,
-	type GrammarBindings,
-	type SlotRoute,
-	type ModelNode,
-	type SlotModel,
-	deriveGrammarBindings,
-	loadBindingsHash,
-	printBindingsModule,
-	REGENERATE_BINDINGS_COMMAND
-} from '../index.ts';
+import { type BindingFacts, type ClaimFact, type GrammarBindings, type SlotRoute, type ModelNode, type SlotModel, deriveGrammarBindings, loadBindingsHash, printBindingsModule } from '../index.ts';
+import { REGENERATE_BINDINGS_COMMAND } from '@sittir/model/hash';
 
 const claim = (vocab: string, kind: string, extra: Partial<ClaimFact> = {}): ClaimFact => ({
 	vocab,

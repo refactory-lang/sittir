@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { GRAMMAR_TSCONFIG } from '../grammars.ts';
+import { GRAMMAR_TSCONFIG } from '@sittir/model/grammars';
 import { typeCheckErrorLines } from './helpers/typecheck-ceiling.ts';
 
 describe('the type-check ceiling helper reads tsc errors whatever the terminal asks for', () => {

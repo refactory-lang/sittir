@@ -2,9 +2,10 @@ import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import type { AssembledAlias, AssembledKeyword, AssembledPunctuation, AuthoredCompound } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { compileAnchoredPattern, samplePattern } from '../types/runtime-shapes.ts';
-import { CHOICE, SEQ } from '../types/rule-types.ts'; // @rule-type-consts
-import type { Multiplicity, RenderRule } from '../types/rule.ts';
-import { guaranteesOne } from '../types/rule.ts';
+import { CHOICE, SEQ } from '@sittir/model/rule-types'; // @rule-type-consts
+import type { Multiplicity } from '@sittir/model/multiplicity';
+import type { RenderRule } from '@sittir/model/rule';
+import { guaranteesOne } from '@sittir/model/multiplicity';
 import { isSeamChoice } from '../compiler/model/render-rules.ts';
 import { wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
 import { isDelimiterToken, isFixedTextLeaf, isPatternValue, storageNodeOf } from '../compiler/model/node-map.ts';

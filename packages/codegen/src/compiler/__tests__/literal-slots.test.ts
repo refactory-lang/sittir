@@ -1,8 +1,8 @@
-import { CHOICE, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import { attributeBuilder, isSlotPromotedLiteral } from '../../dsl/builders.ts';
 import { flattenRules } from '../flatten.ts';
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 
 const str = (value: string) => ({ type: STRING, value }) as unknown as Rule;
 const sym = (name: string) => ({ type: SYMBOL, name }) as unknown as Rule;

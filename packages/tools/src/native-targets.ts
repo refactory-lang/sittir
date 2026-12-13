@@ -1,4 +1,5 @@
-import { NATIVE_TARGETS, type NativeTarget } from '@sittir/codegen/grammars';
+import { type NativeTarget } from '@sittir/codegen/grammars';
+import { NATIVE_TARGETS } from '@sittir/model/grammars';
 
 export interface NativeTargetHosts {
 	readonly build: string;

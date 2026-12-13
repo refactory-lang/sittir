@@ -1,5 +1,5 @@
-import { ALIAS, CHOICE, PATTERN, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
-import type { AnyRule } from '../../types/rule.ts';
+import { ALIAS, CHOICE, PATTERN, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import type { AnyRule } from '@sittir/model/rule';
 import type { NodeMap } from '../types.ts';
 import { SyntacticRuleWalker, isLexedBoundary } from '../../dsl/rule-walker.ts';
 import { nodelessExtrasRun, nodelessExtrasSource, type RuleListEntry } from '../../dsl/rule-patterns.ts';
@@ -13,17 +13,8 @@ import {
 } from '../../dsl/whitespace.ts';
 import type { TreeShape } from '../../dsl/symbol-table.ts';
 import { ruleToRegexSource } from '../../util/word-matcher.ts';
-import {
-	CharSet,
-	absorbsRestOfLine,
-	armsThrough,
-	edgeChars,
-	lineBreaksOf,
-	patternDfa,
-	shortestAccepted,
-	type LineBreaks,
-	type PatternDfa
-} from './pattern-automaton.ts';
+import { absorbsRestOfLine, armsThrough, edgeChars, lineBreaksOf, patternDfa, type LineBreaks } from './pattern-automaton.ts';
+import { CharSet, shortestAccepted, type PatternDfa } from '@sittir/model/pattern-automaton';
 
 export interface LineGrammar {
 	readonly name: string;

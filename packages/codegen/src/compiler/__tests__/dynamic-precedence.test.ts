@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import type { DerivationRecords } from '../../dsl/wire/derivation-records.ts';
 import { grammarPackage } from '../../grammars.ts';
 import { dynamicPrecedenceRecords } from '../diagnostics/dynamic-precedence.ts';

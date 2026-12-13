@@ -7,8 +7,8 @@ import { preference } from '../../dsl/primitives/preference.ts';
 import { EMPTY_VOCABULARY } from '../../__tests__/helpers/vocabulary.ts';
 import { grammarInput } from '../input.ts';
 import { layoutSlots, renamedFromOf, slotModelOf } from '../index.ts';
-import type { Rule } from '../../types/rule.ts';
-import { CHOICE, FIELD, SEQ, STRING, SYMBOL, TOKEN } from '../../types/rule-types.ts';
+import type { Rule } from '@sittir/model/rule';
+import { CHOICE, FIELD, SEQ, STRING, SYMBOL, TOKEN } from '@sittir/model/rule-types';
 
 const RECORD = modelRecord({
 	nodes: [

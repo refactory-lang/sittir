@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { generatedRootsFor } from './generated-manifest.ts';
-import { REPO_ROOT, type GrammarName } from '../grammars.ts';
+import { REPO_ROOT } from '../grammars.ts';
+import type { GrammarName } from '@sittir/model/grammars';
 import { compareOrdinal } from '../util/ordinal.ts';
 
 const EMITTER_ORDER = [

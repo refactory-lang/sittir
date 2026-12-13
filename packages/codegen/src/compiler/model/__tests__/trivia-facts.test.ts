@@ -8,7 +8,7 @@ import { lexicalExtrasRun, lineBreakTerminated, lineTerminated, triviaKinds, whi
 import { assertWhitespaceAdmitted } from '../../assemble.ts';
 import { evaluateTempGrammar } from '../../../__tests__/helpers/temp-grammar.ts';
 import type { NodeMap } from '../../types.ts';
-import type { RenderRule, RuleId } from '../../../types/rule.ts';
+import type { RenderRule, RuleId } from '@sittir/model/rule';
 import type { AdmitsOnlyTightCtx } from '../node-map.ts';
 import { defaultTriviaForm } from '../spelled-trivia.ts';
 

@@ -1,9 +1,9 @@
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
-import { PATTERN, SUPERTYPE, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { PATTERN, SUPERTYPE, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import { AssembledPattern, AssembledSupertype } from '../../compiler/model/node-map.ts';
 import type { AssembledNode } from '../../compiler/model/node-map.ts';
-import type { SupertypeRule } from '../../types/rule.ts';
+import type { SupertypeRule } from '@sittir/model/rule';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { flattenedVariantParents } from '../../compiler/model/ir-surface.ts';
 

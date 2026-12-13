@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL, REPEAT } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL, REPEAT } from '@sittir/model/rule-types'; // @rule-type-consts
 import type { RawGrammar, RefineForm } from '../../compiler/types.ts';
 import { assemblePredicted, linkPredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
 import { DiagnosticSink } from '../../types/diagnostics.ts';

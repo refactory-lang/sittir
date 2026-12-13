@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { PortableSlotRoute } from '@sittir/types';
-import { CHOICE, FIELD, PATTERN, REPEAT, SEQ, STRING, SYMBOL } from '../../../../types/rule-types.ts';
+import { CHOICE, FIELD, PATTERN, REPEAT, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types';
 import { buildNodeMap } from '../../../../__tests__/helpers/synth-node-map.ts';
 import { EMPTY_VOCABULARY } from '../../../../__tests__/helpers/vocabulary.ts';
 import type { Vocabulary } from '../../../../bindings/vocabulary.ts';

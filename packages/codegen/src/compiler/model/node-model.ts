@@ -1,7 +1,7 @@
 import { parsesUnderOwnName } from '../../dsl/symbol-table.ts';
 import { compareOrdinal } from '../../util/ordinal.ts';
 import type { DisplayUnionMember } from '@sittir/model/node-model-members';
-import type { KindEntryLike } from '../../dsl/symbol-table.ts';
+import type { KindEntryLike } from '@sittir/model/symbol-table';
 import type { Seat } from '@sittir/model/node-model-members';
 import { emittedArmPath, type PolymorphWires } from './polymorphs.ts';
 

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { RuleWalker, SyntacticRuleWalker } from '../rule-walker.ts';
-import { CHOICE, FIELD, IMMEDIATE_TOKEN, OPTIONAL, REPEAT, SEQ, STRING, SYMBOL, TOKEN } from '../../types/rule-types.ts'; // @rule-type-consts
-import type { AnyRule } from '../../types/rule.ts';
+import { CHOICE, FIELD, IMMEDIATE_TOKEN, OPTIONAL, REPEAT, SEQ, STRING, SYMBOL, TOKEN } from '@sittir/model/rule-types'; // @rule-type-consts
+import type { AnyRule } from '@sittir/model/rule';
 
 const str = (value: string): AnyRule => ({ type: STRING, value });
 const sym = (name: string): AnyRule => ({ type: SYMBOL, name });

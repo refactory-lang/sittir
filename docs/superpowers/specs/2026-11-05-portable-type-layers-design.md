@@ -131,7 +131,7 @@ These layers are hard to follow and to change. They also give the wrong answer a
 
 - **What they are:** for some claimed kinds the portable reader returns the low-level node itself, because a portable read would lose something (reasons such as opaque, preset, flags or text).
 - **Typed honestly:** each slot that can hold such a kind gets a raw-node arm. For single-grammar code it's the grammar's exact low-level node type; under a contract it's opaque.
-- **Shrinking:** a ratchet counts raw-node arms, and the count only goes down.
+- **Shrinking:** a ratchet counts raw-node arms, each once, by the kind the arm returns, so a new slot that can hold an already-counted kind adds nothing (the user, 2026-12-13: "Count by the raw arm's kind"). The count only goes down.
 - **Tokens:** a token reads as its text, per the standing ruling that portable tokens are text. Where the reader returns a kind id for a token today, it returns the text instead.
 
 ### Engine surface
@@ -155,7 +155,7 @@ These layers are hard to follow and to change. They also give the wrong answer a
 
 ### Measured outcome
 
-The census that counts members admitting more than their slot holds reads 0 in every grammar, for vocabulary and language features alike. A ratchet holds it there. A second ratchet counts raw-node arms, and that count only shrinks.
+The census that counts members admitting more than their slot holds reads 0 in every grammar, for vocabulary and language features alike. A ratchet holds it there. A second ratchet counts raw-node arms by the kind each returns, and that count only shrinks.
 
 ## Constraints
 

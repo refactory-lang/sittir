@@ -5,7 +5,7 @@ import { afterAll, describe, expect, it, vi } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { emitFactorySourceText } from '../../src/emit/factory-source.ts';
 import { languageByName } from '../../src/languages.ts';
-import { LOADED_MACHINE_TIMEOUT } from '../../../codegen/src/__tests__/helpers/timeouts.ts';
+import { LOADED_MACHINE_TIMEOUT } from '@sittir/model/timeouts';
 import { releaseTrackedEngines } from '../helpers/track-engines.ts';
 
 vi.mock('@sittir/common', async (importOriginal) => (await import('../helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@sittir/common')>()));

@@ -19,10 +19,10 @@
  */
 
 import { makeAnnotations } from '../../dsl/annotations.ts';
-import { CHOICE, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, it, expect } from 'vitest';
 import { deriveValuesForRule, isTerminalValue, isNodeRef } from '../model/node-map.ts';
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 
 describe('deriveValuesForRule — link-synthesized operator symbols (D1)', () => {
 	it('a link-symbol carrying a literal emits a terminal of the SOURCE string', () => {

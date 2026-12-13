@@ -93,7 +93,7 @@ const RULE_MODEL = ['rule', 'rule-types', 'spacing', 'rule-annotations-brand'];
 const GRAMMAR_ENTRIES = ['grammar.sittir.ts', 'grammar.bindings.ts'];
 
 const namesRuleModel = (from: string, specifier: string): boolean =>
-	RULE_MODEL.some((name) => specifier === `${MODEL}/${name}` || (specifier.startsWith('.') && resolve(dirname(from), specifier) === join(PACKAGES, 'codegen', 'src', 'types', `${name}.ts`)));
+	RULE_MODEL.some((name) => specifier === `${MODEL}/${name}` || (specifier.startsWith('.') && resolve(dirname(from), specifier) === join(PACKAGES, 'model', 'src', `${name}.ts`)));
 
 function ruleModelImportsOfGrammar(pkgDir: string): string[] {
 	const seen = new Set<string>();
@@ -186,14 +186,14 @@ describe('@sittir/model', () => {
 		const text = [
 			"import type { A } from '@sittir/model/rule';",
 			"export type B = import('@sittir/model/rule-types').B;",
-			"const c = await import('../codegen/src/types/spacing.ts');",
+			"const c = await import('../model/src/spacing.ts');",
 			"export { d } from '@sittir/model/rule-annotations-brand';",
 			"import type { E } from '@sittir/model/grammar-json';"
 		].join('\n');
 		expect(moduleSpecifiersOf(text).filter((specifier) => namesRuleModel(from, specifier))).toEqual([
 			'@sittir/model/rule',
 			'@sittir/model/rule-types',
-			'../codegen/src/types/spacing.ts',
+			'../model/src/spacing.ts',
 			'@sittir/model/rule-annotations-brand'
 		]);
 	});

@@ -1,7 +1,8 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { NODE_ENGINES, REPO_ROOT } from '@sittir/codegen/grammars';
+import { REPO_ROOT } from '@sittir/codegen/grammars';
+import { NODE_ENGINES } from '@sittir/model/grammars';
 import { grammarPackageFiles } from '../src/bootstrap/templates.ts';
 
 const manifestPaths = [

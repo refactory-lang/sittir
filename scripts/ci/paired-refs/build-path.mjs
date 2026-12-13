@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
-import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const BUILD_DRIVER = 'scripts/build-native.mts';
@@ -25,6 +25,17 @@ function isAncestor(cwd, ancestor, commit) {
 	}
 }
 
+function linkWorkspacePackages(tree) {
+	for (const folder of readdirSync(join(tree, 'packages'))) {
+		const directory = join(tree, 'packages', folder);
+		const manifest = join(directory, 'package.json');
+		if (!existsSync(manifest)) continue;
+		const link = join(tree, 'node_modules', readJson(manifest).name);
+		mkdirSync(dirname(link), { recursive: true });
+		symlinkSync(directory, link);
+	}
+}
+
 export async function driverClosure(repo, commit) {
 	const scratch = mkdtempSync(join(tmpdir(), 'build-path-'));
 	const archive = join(scratch, 'driver.tar');
@@ -33,6 +44,7 @@ export async function driverClosure(repo, commit) {
 		git(repo, ['archive', '--output', archive, commit, '--', 'scripts', 'packages']);
 		mkdirSync(snapshot);
 		execFileSync('tar', ['-xf', archive, '-C', snapshot]);
+		linkWorkspacePackages(snapshot);
 		const { moduleClosure } = await import(pathToFileURL(join(snapshot, MODULE_CLOSURE)).href);
 		return moduleClosure(snapshot, [BUILD_DRIVER]);
 	} finally {

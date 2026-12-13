@@ -8,16 +8,10 @@ import { sha256File } from '../util/content-hash.ts';
 import { writeFileAtomic } from '../util/write-file-atomic.ts';
 import { filesUnder, posixRelative } from '../util/files.ts';
 import { parserSourceFiles } from '../transpile/parser-sources.ts';
-import type { EngineDiagnostics } from '@sittir/types';
-import { NATIVE_NAPI_CONFIG, REPO_ROOT, grammarPackageDir, nativeBinaryName, nativeBindingRelDir, nativeCrateRelDir, sittirDirOf, type GrammarName } from '../grammars.ts';
 
-export type NativeProfile = NonNullable<EngineDiagnostics['buildProfile']>;
-
-export const NATIVE_PROFILE_FLAGS: Readonly<Record<NativeProfile, readonly string[]>> = {
-	release: ['--release'],
-	gate: ['--profile', 'gate'],
-	dev: []
-};
+import { REPO_ROOT, grammarPackageDir, sittirDirOf } from '../grammars.ts';
+import { NATIVE_NAPI_CONFIG, nativeBinaryName, nativeBindingRelDir, nativeCrateRelDir, type GrammarName } from '@sittir/model/grammars';
+import type { NativeProfile } from '@sittir/model/native-binary-freshness';
 
 export interface NativeBuildStamp {
 	readonly profile: NativeProfile;
@@ -153,10 +147,6 @@ function stampPath(repoRoot: string, grammar: string, binary: string): string {
 
 export function unstrippedBinaryPath(repoRoot: string, grammar: string, binary: string): string {
 	return join(repoRoot, STAMP_DIR, grammar, binary);
-}
-
-export function linkerMapOf(copy: string): string {
-	return `${copy}.map`;
 }
 
 export function nativeBuildStamp(repoRoot: string, grammar: string, binary: string = hostBinaryName(grammar)): NativeBuildStamp | undefined {

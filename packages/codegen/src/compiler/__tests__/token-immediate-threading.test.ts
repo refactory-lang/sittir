@@ -7,11 +7,11 @@
  */
 
 import { withGeneratedIdTablesNode } from '../../__tests__/helpers/node-map-fixtures.ts';
-import { FIELD, REPEAT, STRING, TOKEN } from '../../types/rule-types.ts'; // @rule-type-consts
+import { FIELD, REPEAT, STRING, TOKEN } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, it, expect } from 'vitest';
 import { deriveSlots, isTerminalValue, AssembledPunctuation } from '../model/node-map.ts';
 import { flatten } from '../flatten.ts';
-import type { Rule, StringRule } from '../../types/rule.ts';
+import type { Rule, StringRule } from '@sittir/model/rule';
 
 describe('token wrapper lexical facts', () => {
 	it('stamps tokenized+immediate on the leaf when wrapper-deletion consumes token.immediate', () => {

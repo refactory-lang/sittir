@@ -2,7 +2,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { GRAMMAR_LAYERS, grammarPackage, layerPath, sittirDirOf } from '../../grammars.ts';
+import { grammarPackage, layerPath, sittirDirOf } from '../../grammars.ts';
+import { GRAMMAR_LAYERS } from '@sittir/model/grammars';
 import { withScratchEntry } from '../scratch-entry.ts';
 
 describe('withScratchEntry', () => {

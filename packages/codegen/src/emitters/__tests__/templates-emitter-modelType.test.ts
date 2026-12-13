@@ -9,12 +9,12 @@
  * wrappers.
  */
 
-import { CHOICE, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
-import type { ChoiceRule, Rule, SeqRule, StringRule, SymbolRule } from '../../types/rule.ts';
+import type { ChoiceRule, Rule, SeqRule, StringRule, SymbolRule } from '@sittir/model/rule';
 import type { AssembledBranch, AssembledNonterminal, NodeOrTerminal } from '../../compiler/model/node-map.ts';
 import { emitBranchTemplate, type EmitCtx } from '../templates.ts';
-import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
+import { NO_JOINS } from '@sittir/model/join-seams';
 import { showBody } from './support/show-body.ts';
 
 const MOCK_RULES = new WeakMap<object, Rule>();

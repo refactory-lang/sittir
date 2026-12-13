@@ -3,7 +3,7 @@ import { type ModelSlot, type SlotSelector } from '@sittir/model/node-model-port
 import { type EnumMember } from '@sittir/model/node-model-members';
 import { Delimiter } from '@sittir/model/delimiter';
 import { boundKindName, camel, snake } from './names.ts';
-import { isParserHiddenName } from '../dsl/rule-patterns.ts';
+import { isParserHiddenName } from '@sittir/model/rule-patterns';
 import { textValued, type Vocabulary } from './vocabulary.ts';
 import type { Pin, SlotStep } from '@sittir/model/node-model-portable';
 import type { ContainerUnwrap, ContainerDataSlot } from '@sittir/model/node-model-portable';

@@ -2,7 +2,8 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { formatSource } from '@sittir/codegen/run-codegen';
 import { grammarMapName } from '@sittir/codegen';
-import { PORTABLE_MAP_FILE, grammarPackageDir, type GrammarName } from '@sittir/codegen/grammars';
+import { grammarPackageDir } from '@sittir/codegen/grammars';
+import { PORTABLE_MAP_FILE, type GrammarName } from '@sittir/model/grammars';
 import { type Plan, plan } from './plan.ts';
 import {
 	AUGMENTATION,

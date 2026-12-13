@@ -1,14 +1,15 @@
 import { predictedIdTablesOf } from '../../dsl/symbol-table.ts';
 import { createRequire } from 'node:module';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { EMPTY_CONFLICT_RESOLUTIONS } from '../../dsl/conflict-resolutions.ts';
 import { type ConflictResolutionsFile } from '@sittir/model/conflict-resolutions';
 import type { ConflictReport } from '../../transpile/conflict-summary.ts';
 import { grammarPackage } from '../../grammars.ts';
 import { diagnoseGrammar } from '../compile.ts';
 import { conflictRecords, conflictStaleRecord, conflictUnresolvableRecord } from '../diagnostics/conflicts.ts';
-import { blockedRecords, unexpectableExpectEntries } from '../diagnostics/grammar-diagnostics.ts';
+import { unexpectableExpectEntries } from '../diagnostics/grammar-diagnostics.ts';
+import { blockedRecords } from '@sittir/model/grammar-diagnostics';
 import type { RawGrammar } from '../types.ts';
 import { evaluateSittirGrammar } from '../../__tests__/helpers/sittir-grammar.ts';
 import { evaluatePackage } from '../../dsl/evaluate-package.ts';

@@ -1,7 +1,7 @@
 import type { KindParserMetadata, NodeMap } from '../compiler/types.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import type { GeneratedIdTables, GeneratedKindEntry } from '../dsl/symbol-table.ts';
-import { findEntryForLiteralText, findOwnKindEntry } from '../dsl/symbol-table.ts';
+import { findEntryForLiteralText, findOwnKindEntry } from '@sittir/model/symbol-table';
 import { kindIdText } from '../compiler/model/node-map.ts';
 import { ERROR_KIND_ID, ERROR_KIND_NAME } from '@sittir/model/error-kind';
 import { findKindEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';

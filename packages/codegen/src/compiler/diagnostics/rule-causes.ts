@@ -1,5 +1,5 @@
 import type { RenderAsAliasProblemKind } from '../../dsl/wire/render-as-visibility.ts';
-import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import {
 	WITNESSED_CAUSES,
 	type DeclaredCause,
@@ -11,7 +11,7 @@ import {
 	type WitnessFormItem,
 	type Witnesses
 } from '../../dsl/primitives/rule-cause.ts';
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 import { copyBaseOf } from '../../dsl/automatic-variants.ts';
 import { nodelessNamesOf, ruleListParts } from '../../dsl/rule-patterns.ts';
 import {
@@ -32,7 +32,7 @@ import {
 	SUPERTYPE,
 	SYMBOL,
 	TOKEN
-} from '../../types/rule-types.ts';
+} from '@sittir/model/rule-types';
 import { assertNever } from '../../polymorph-variant.ts';
 import { patternAccepts } from '../../types/runtime-shapes.ts';
 import type { RawGrammar, ReservedWordsets } from '../types.ts';

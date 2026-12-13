@@ -1,5 +1,5 @@
 import { nodelessExtrasSource } from '../../dsl/rule-patterns.ts';
-import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { ruleToRegexSource } from '../../util/word-matcher.ts';
 import type { AssembledNodeMap } from '../assemble.ts';
 import { backtracksExponentially, usesUnboundedLoop } from '../model/pattern-ambiguity.ts';

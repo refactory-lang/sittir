@@ -13,7 +13,7 @@
 import { afterAll, describe, expect, it } from 'vitest';
 import { isLeafLiteral, isNode, snapshotOf, storedSlotValues } from '@sittir/common/utils';
 import { arenaRefOf } from '../../common/src/built-ref.ts';
-import { FULL_PIPELINE_TIMEOUT } from '../../codegen/src/__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import {
 	buildFactoryNodeFromReference,
 	loadNativeEngine,
