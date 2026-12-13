@@ -680,9 +680,10 @@ The judgement of one cause of a `reauthored` entry (`diagnoseRuleCauses` judges 
 belong to the declared cause. A witnessed cause is judged by its witnesses
 instead: `judgeOtherKindWitnesses`, `judgeValidSyntaxWitnesses` or
 `judgeNarrowingWitnesses`. `judgeValidSyntaxWitnesses` judges the two causes
-about valid syntax: a `'rejects-valid-syntax'` witness's form must be one the
-upstream rule does not derive, and a `'misreads-valid-syntax'` witness must name
-`read`, a rule upstream declares other than `kind`. A misread's form may be one
+about valid syntax: either witness's `kind` must be a rule upstream declares; a
+`'rejects-valid-syntax'` witness's form must be one that upstream rule does not
+derive, and a `'misreads-valid-syntax'` witness must name `read`, another rule
+upstream declares, other than `kind`. A misread's form may be one
 upstream derives, as it is when precedence alone picks the other tree, so the
 gate does not judge it. The witness test checks the text against both parsers:
 both parse it without error, and in a pre-order walk of each tree the
