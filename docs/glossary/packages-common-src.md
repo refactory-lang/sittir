@@ -1489,11 +1489,11 @@ The built text a leaf placed under a built record names: the leaf's own `$textRe
 
 ### `packages/common/src/built-arena.ts::Arena::textRefAt`
 
-The built text of the `TextRef` at an address, a builder's or native's: its address and the words of its `TextRef` chunk. Its text is not read here: the first read of it (`textOfBuilt`) reads and keeps it, so acquiring a placed leaf (`leafAt`) reads none of its text. It is kept per `TextRef` chunk, so asking again while the `TextRef` lives answers the same object, whose text, once read, every leaf naming it shares. An address in no `TextRef` chunk is refused: a built cell names no `TextRef` there.
+The built text of the `TextRef` at an address, a builder's or native's: its address, its text and the words of its `TextRef` chunk. The text is read here, from the fields of the one decode of the `TextRef` that also gives its kind and entry (`#textOfFields`, which `textOf` shares), so acquiring a placed leaf (`leafAt`) reads its text and its first `$text` finds it carried. Its text is not left for that first read: the read would then sit inside `leafText`, the one `$text` of every built leaf, and make it too large for V8 to inline where `$text` is called, so every read of every built leaf's text, a literal's included, would be a call. It is kept per `TextRef` chunk, so asking again while the `TextRef` lives answers the same object. An address in no `TextRef` chunk is refused: a built cell names no `TextRef` there.
 
 ### `packages/common/src/built-arena.ts::Arena::textOfBuilt`
 
-The text of a built text: the text it carries, else the text its `TextRef` names (`textOf`), which it then keeps on the built text, so a placed leaf's text is read once, at its first read.
+The text of a built text: the text it carries, else the text its `TextRef` names (`textOf`).
 
 ### `packages/common/src/built-arena.ts::CellPlace`
 
