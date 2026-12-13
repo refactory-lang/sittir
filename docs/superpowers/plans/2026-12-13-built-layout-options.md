@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task by task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Status:** not started. Executor: sittir-implement, after the model package's Part 4.
+**Status:** approved by the user 2026-12-13; not started. Executor: sittir-implement, after the model package's Part 4.
 
 **Goal:** Run options, a `width` option with the `group` rule, and `Delimiter.TrailingIfBroken`, so a built node's layout comes from options alone, at no cost and no byte changed when they are unset.
 
@@ -24,7 +24,7 @@
 - Generated outputs are never hand-edited: regenerate. Rust is edited by hand in the surrounding style. Never run `cargo fmt`; clippy is the gate.
 - Hand-written source in the glossary trees carries no explanatory comments. Every new exported declaration gets its glossary entry in the same PR. No task, plan, PR or item number goes in code, glossary or commits.
 - Branch `feat/built-layout-options` from `origin/master`, in `scratchpad/wt-implement`. One PR, gated once at its final head. Commit with pathspecs.
-- The PR body lists the spec's API rows plus the declaration form of Task 5.
+- The PR body lists the spec's API rows.
 
 ## Review Focus
 
@@ -157,10 +157,10 @@ Byte-identical.
 ### Task 5: `layout.width` and the break output
 
 **Files:**
-- Modify: `packages/codegen/src/dsl/wire/options-block.ts` (`WIDTH_KEY`, `OptionsDeclarations.width`)
+- Modify: the grammar config's type and reader, beside `options` and read as `readOptionsBlock` reads it: a top-level `layout` key, `{ newline: 'lists' }`. Like `options`, it never reaches tree-sitter's `grammar()`.
 - Modify: `packages/types/src/options.ts` (`WidthOption`, inside `LayoutOption`)
 - Modify: the options emitters that write `layout` today (`indent`, `newline`): they write `width` for a grammar that declares it
-- Modify: `packages/rust/grammar.sittir.ts`, `packages/typescript/grammar.sittir.ts` (`width: preference('blank')`)
+- Modify: `packages/rust/grammar.sittir.ts`, `packages/typescript/grammar.sittir.ts` (`layout: { newline: 'lists' }`)
 - Modify: `rust/crates/sittir-core/src/options.rs` (`Options::read_layout`, `ResolvedOptions.width: Option<u32>`)
 - Create: `rust/crates/sittir-core/src/break_output.rs`
 - Modify: `rust/crates/sittir-core/src/render.rs` (`write_root` and `render_to_string` choose the output by `width`)
@@ -171,7 +171,7 @@ Byte-identical.
 - Consumes: `Output`, `GapFacts`, `ListPlace` (Task 1); the list calls (Task 2); `explicit` (Task 3).
 - Produces:
   - `pub struct BreakOutput<'o, W: std::fmt::Write + ?Sized>` with `pub fn new(out: &'o mut W, width: u32, newline: &'o str) -> Self`, implementing `Output` with `LAYS_OUT = true`.
-  - A grammar's `options` block declares `width: preference('blank')`: the grammar has `layout.width`, with no width by default. A grammar without it has no key. This declaration form is an API row for the PR body.
+  - A grammar that declares `layout: { newline: 'lists' }` has `layout.width`, with no width by default (the user, 2026-12-13). A grammar without it has no key.
   - `read_layout` refuses a width that isn't a positive integer, naming the key.
 - The rule, in `BreakOutput`, as the spec gives it:
   - Outside a list, every write passes through.
@@ -250,7 +250,7 @@ Byte-identical.
   - Measure the writer with rust's chosen width on the census's largest files, and report the ratio in the PR body.
 - [ ] **Step 3: Codex adversarial review; fix what it finds or place it.**
 - [ ] **Step 4: Open the PR.** The body starts with "Owner: sittir-implement". It lists the API rows:
-  - `render.layout.width` in rust and typescript, declared by `width: preference('blank')`;
+  - `render.layout.width` in rust and typescript, admitted by `layout: { newline: 'lists' }`;
   - the run sites;
   - `Delimiter.TrailingIfBroken`;
   - rust's lists defaulting to it;

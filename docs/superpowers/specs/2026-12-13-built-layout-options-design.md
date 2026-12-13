@@ -74,7 +74,7 @@ The boundary edge meets the next item's `before` edge at the gap, and the seam l
 
 ## Width
 
-**Option.** `render.layout.width`: a column count, given at engine level or per call. Unset, the writer is the code it is today. A tab counts as 2 columns when a line is measured. It is written as `\t`, and no option changes that.
+**Option.** `render.layout.width`: a column count, given at engine level or per call. Unset, the writer is the code it is today. A grammar admits it by declaring, in `grammar.sittir.ts` beside `options`, that a list's gaps may hold a newline: `layout: { newline: 'lists' }` (the user, 2026-12-13). Rust and typescript declare it. A grammar without it has no `width` key, and python later states its contexts in the same key. A tab counts as 2 columns when a line is measured. It is written as `\t`, and no option changes that.
 
 The October note also named a `breaking` key to select the rule. With `group` as its only value it is left out until a second rule ships (the user, 2026-12-13: "Leave it out for now").
 
@@ -143,7 +143,7 @@ flowchart LR
 
 ## API rows
 
-1. `render.layout.width` in rust's and typescript's `Options`.
+1. `render.layout.width` in rust's and typescript's `Options`, admitted by `layout: { newline: 'lists' }` in their grammars.
 2. Run sites, `<list path>/(K)/run/after`, wherever a grammar declares them.
 3. `Delimiter.TrailingIfBroken`.
 4. Rust's bracketed lists default to `TrailingIfBroken`.
