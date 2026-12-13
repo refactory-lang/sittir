@@ -16,7 +16,7 @@ describe('__slotHints__', () => {
 		expect(fn).toContain("readonly visibilityModifier: SlotHint<NonNullable<T.FunctionItem.Config>['visibilityModifier'], true>;");
 	});
 	it('a slot set with rest arguments stamps its rest type and says so', () => {
-		expect(interfaceBlock(rustTypes(), 'Lifetimes')).toMatch(
+		expect(interfaceBlock(rustTypes(), 'TupleTypeElements')).toMatch(
 			/readonly items: SlotHint<\s*NonEmptyArray<[^;]*>,\s*false,\s*true\s*>;/
 		);
 	});
