@@ -40,7 +40,6 @@ import {
 	numberText,
 	orDefault,
 	rejectBareText,
-	rejectKeywordText,
 	strictBooleanStorage,
 	unaffixed,
 	engineArenaOf,
@@ -2748,12 +2747,7 @@ export function buildMethodReference(config: T.MethodReference.Config): T.Method
 	currentHandle()?.admit?.(TSKindId.MethodReference, [config]);
 	const _content = kindIdStorage<NonNullable<T.MethodReference['_content']>>(config.content);
 	const _type_arguments = config.typeArguments;
-	const _name = rejectKeywordText(
-		kindIdStorage<NonNullable<T.MethodReference['_name']>>(config.name),
-		'MethodReference.name',
-		TSKindId.Identifier,
-		['new']
-	);
+	const _name = kindIdStorage<NonNullable<T.MethodReference['_name']>>(config.name);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'method_reference', { content: _content, typeArguments: _type_arguments, name: _name });
@@ -2773,12 +2767,7 @@ function buildMethodReference$patch(source: object, config: T.MethodReference.Co
 	currentHandle()?.admit?.(TSKindId.MethodReference, [config]);
 	const _content = kindIdStorage<NonNullable<T.MethodReference['_content']>>(config.content);
 	const _type_arguments = config.typeArguments;
-	const _name = rejectKeywordText(
-		kindIdStorage<NonNullable<T.MethodReference['_name']>>(config.name),
-		'MethodReference.name',
-		TSKindId.Identifier,
-		['new']
-	);
+	const _name = kindIdStorage<NonNullable<T.MethodReference['_name']>>(config.name);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'method_reference', { content: _content, typeArguments: _type_arguments, name: _name });
@@ -2836,12 +2825,7 @@ function buildMethodReference$set(
 		}
 		case 'name': {
 			const config = input;
-			const _name = rejectKeywordText(
-				kindIdStorage<NonNullable<T.MethodReference['_name']>>(config.name),
-				'MethodReference.name',
-				TSKindId.Identifier,
-				['new']
-			);
+			const _name = kindIdStorage<NonNullable<T.MethodReference['_name']>>(config.name);
 			return setSlot(
 				source,
 				TSKindId.MethodReference as const,
@@ -4957,12 +4941,7 @@ export function buildCatchFormalParameter(config: T.CatchFormalParameter.Config)
 		(v: readonly never[]) => (buildCatchType as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.CatchType
 	);
-	const _name = rejectKeywordText(
-		kindIdStorage<NonNullable<T.CatchFormalParameter['_name']>>(config.name),
-		'CatchFormalParameter.name',
-		TSKindId.Identifier,
-		['_']
-	);
+	const _name = kindIdStorage<NonNullable<T.CatchFormalParameter['_name']>>(config.name);
 	const _dimensions = config.dimensions;
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -4996,12 +4975,7 @@ function buildCatchFormalParameter$patch(
 		(v: readonly never[]) => (buildCatchType as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.CatchType
 	);
-	const _name = rejectKeywordText(
-		kindIdStorage<NonNullable<T.CatchFormalParameter['_name']>>(config.name),
-		'CatchFormalParameter.name',
-		TSKindId.Identifier,
-		['_']
-	);
+	const _name = kindIdStorage<NonNullable<T.CatchFormalParameter['_name']>>(config.name);
 	const _dimensions = config.dimensions;
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -5075,12 +5049,7 @@ function buildCatchFormalParameter$set(
 		}
 		case 'name': {
 			const config = input;
-			const _name = rejectKeywordText(
-				kindIdStorage<NonNullable<T.CatchFormalParameter['_name']>>(config.name),
-				'CatchFormalParameter.name',
-				TSKindId.Identifier,
-				['_']
-			);
+			const _name = kindIdStorage<NonNullable<T.CatchFormalParameter['_name']>>(config.name);
 			return setSlot(
 				source,
 				TSKindId.CatchFormalParameter as const,
@@ -6156,12 +6125,7 @@ export function buildEnhancedForStatement(config: T.EnhancedForStatement.Config)
 	currentHandle()?.admit?.(TSKindId.EnhancedForStatement, [config]);
 	const _modifiers = config.modifiers;
 	const _type = kindIdStorage<NonNullable<T.EnhancedForStatement['_type']>>(config.type);
-	const _name = rejectKeywordText(
-		kindIdStorage<NonNullable<T.EnhancedForStatement['_name']>>(config.name),
-		'EnhancedForStatement.name',
-		TSKindId.Identifier,
-		['_']
-	);
+	const _name = kindIdStorage<NonNullable<T.EnhancedForStatement['_name']>>(config.name);
 	const _dimensions = config.dimensions;
 	const _value = kindIdStorage<NonNullable<T.EnhancedForStatement['_value']>>(config.value);
 	const _body = kindIdStorage<NonNullable<T.EnhancedForStatement['_body']>>(config.body);
@@ -6204,12 +6168,7 @@ function buildEnhancedForStatement$patch(
 	currentHandle()?.admit?.(TSKindId.EnhancedForStatement, [config]);
 	const _modifiers = config.modifiers;
 	const _type = kindIdStorage<NonNullable<T.EnhancedForStatement['_type']>>(config.type);
-	const _name = rejectKeywordText(
-		kindIdStorage<NonNullable<T.EnhancedForStatement['_name']>>(config.name),
-		'EnhancedForStatement.name',
-		TSKindId.Identifier,
-		['_']
-	);
+	const _name = kindIdStorage<NonNullable<T.EnhancedForStatement['_name']>>(config.name);
 	const _dimensions = config.dimensions;
 	const _value = kindIdStorage<NonNullable<T.EnhancedForStatement['_value']>>(config.value);
 	const _body = kindIdStorage<NonNullable<T.EnhancedForStatement['_body']>>(config.body);
@@ -6296,12 +6255,7 @@ function buildEnhancedForStatement$set(
 		}
 		case 'name': {
 			const config = input;
-			const _name = rejectKeywordText(
-				kindIdStorage<NonNullable<T.EnhancedForStatement['_name']>>(config.name),
-				'EnhancedForStatement.name',
-				TSKindId.Identifier,
-				['_']
-			);
+			const _name = kindIdStorage<NonNullable<T.EnhancedForStatement['_name']>>(config.name);
 			return setSlot(
 				source,
 				TSKindId.EnhancedForStatement as const,
@@ -11867,12 +11821,7 @@ export function buildVariableDeclarator<
 ): T.VariableDeclarator.Bound;
 export function buildVariableDeclarator(config: T.VariableDeclarator.Config): T.VariableDeclarator.Bound {
 	currentHandle()?.admit?.(TSKindId.VariableDeclarator, [config]);
-	const _name = rejectKeywordText(
-		kindIdStorage<NonNullable<T.VariableDeclarator['_name']>>(config.name),
-		'VariableDeclarator.name',
-		TSKindId.Identifier,
-		['_']
-	);
+	const _name = kindIdStorage<NonNullable<T.VariableDeclarator['_name']>>(config.name);
 	const _dimensions = config.dimensions;
 	const _value = kindIdStorage<NonNullable<T.VariableDeclarator['_value']>>(config.value);
 	const handle = currentHandle();
@@ -11895,12 +11844,7 @@ function buildVariableDeclarator$patch(
 	config: T.VariableDeclarator.Config
 ): T.VariableDeclarator.Bound {
 	currentHandle()?.admit?.(TSKindId.VariableDeclarator, [config]);
-	const _name = rejectKeywordText(
-		kindIdStorage<NonNullable<T.VariableDeclarator['_name']>>(config.name),
-		'VariableDeclarator.name',
-		TSKindId.Identifier,
-		['_']
-	);
+	const _name = kindIdStorage<NonNullable<T.VariableDeclarator['_name']>>(config.name);
 	const _dimensions = config.dimensions;
 	const _value = kindIdStorage<NonNullable<T.VariableDeclarator['_value']>>(config.value);
 	const handle = currentHandle();
@@ -11936,12 +11880,7 @@ function buildVariableDeclarator$set(
 	switch (slot) {
 		case 'name': {
 			const config = input;
-			const _name = rejectKeywordText(
-				kindIdStorage<NonNullable<T.VariableDeclarator['_name']>>(config.name),
-				'VariableDeclarator.name',
-				TSKindId.Identifier,
-				['_']
-			);
+			const _name = kindIdStorage<NonNullable<T.VariableDeclarator['_name']>>(config.name);
 			return setSlot(
 				source,
 				TSKindId.VariableDeclarator as const,
@@ -12590,12 +12529,7 @@ export function buildFormalParameter(config: T.FormalParameter.Config): T.Formal
 	currentHandle()?.admit?.(TSKindId.FormalParameter, [config]);
 	const _modifiers = config.modifiers;
 	const _type = kindIdStorage<NonNullable<T.FormalParameter['_type']>>(config.type);
-	const _name = rejectKeywordText(
-		kindIdStorage<NonNullable<T.FormalParameter['_name']>>(config.name),
-		'FormalParameter.name',
-		TSKindId.Identifier,
-		['_']
-	);
+	const _name = kindIdStorage<NonNullable<T.FormalParameter['_name']>>(config.name);
 	const _dimensions = config.dimensions;
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -12622,12 +12556,7 @@ function buildFormalParameter$patch(source: object, config: T.FormalParameter.Co
 	currentHandle()?.admit?.(TSKindId.FormalParameter, [config]);
 	const _modifiers = config.modifiers;
 	const _type = kindIdStorage<NonNullable<T.FormalParameter['_type']>>(config.type);
-	const _name = rejectKeywordText(
-		kindIdStorage<NonNullable<T.FormalParameter['_name']>>(config.name),
-		'FormalParameter.name',
-		TSKindId.Identifier,
-		['_']
-	);
+	const _name = kindIdStorage<NonNullable<T.FormalParameter['_name']>>(config.name);
 	const _dimensions = config.dimensions;
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -12694,12 +12623,7 @@ function buildFormalParameter$set(
 		}
 		case 'name': {
 			const config = input;
-			const _name = rejectKeywordText(
-				kindIdStorage<NonNullable<T.FormalParameter['_name']>>(config.name),
-				'FormalParameter.name',
-				TSKindId.Identifier,
-				['_']
-			);
+			const _name = kindIdStorage<NonNullable<T.FormalParameter['_name']>>(config.name);
 			return setSlot(
 				source,
 				TSKindId.FormalParameter as const,
@@ -13846,6 +13770,16 @@ function leafIdentifier(
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
+}
+
+export function buildIdentifier_unguarded(text: string): LeafLiteral<T.Identifier.Bound['$type']> {
+	if (typeof text !== 'string') throw new Error(`identifier: text must be a string: ${describeValue(text)}`);
+	if (text.length === 0) throw new Error(`identifier: text must be non-empty`);
+	if (!_leafRe_buildIdentifier.test(text))
+		throw new Error(`identifier: text does not match pattern: ${describeValue(text)}`);
+	return leafLiteral(TSKindId.Identifier as const, text, O.objectIdentifier$view) as unknown as LeafLiteral<
+		T.Identifier.Bound['$type']
+	>;
 }
 
 export function buildLineComment(content: string, affix?: true): T.LineComment.Bound;
@@ -17308,12 +17242,7 @@ export function buildResourceArm(config: T.ResourceArm.Config): T.ResourceArm.Bo
 	currentHandle()?.admit?.(TSKindId.ResourceArm, [config]);
 	const _modifiers = config.modifiers;
 	const _type = kindIdStorage<NonNullable<T.ResourceArm['_type']>>(config.type);
-	const _name = rejectKeywordText(
-		kindIdStorage<NonNullable<T.ResourceArm['_name']>>(config.name),
-		'ResourceArm.name',
-		TSKindId.Identifier,
-		['_']
-	);
+	const _name = kindIdStorage<NonNullable<T.ResourceArm['_name']>>(config.name);
 	const _dimensions = config.dimensions;
 	const _value = kindIdStorage<NonNullable<T.ResourceArm['_value']>>(config.value);
 	const handle = currentHandle();
@@ -17343,12 +17272,7 @@ function buildResourceArm$patch(source: object, config: T.ResourceArm.Config): T
 	currentHandle()?.admit?.(TSKindId.ResourceArm, [config]);
 	const _modifiers = config.modifiers;
 	const _type = kindIdStorage<NonNullable<T.ResourceArm['_type']>>(config.type);
-	const _name = rejectKeywordText(
-		kindIdStorage<NonNullable<T.ResourceArm['_name']>>(config.name),
-		'ResourceArm.name',
-		TSKindId.Identifier,
-		['_']
-	);
+	const _name = kindIdStorage<NonNullable<T.ResourceArm['_name']>>(config.name);
 	const _dimensions = config.dimensions;
 	const _value = kindIdStorage<NonNullable<T.ResourceArm['_value']>>(config.value);
 	const handle = currentHandle();
@@ -17420,12 +17344,7 @@ function buildResourceArm$set(
 		}
 		case 'name': {
 			const config = input;
-			const _name = rejectKeywordText(
-				kindIdStorage<NonNullable<T.ResourceArm['_name']>>(config.name),
-				'ResourceArm.name',
-				TSKindId.Identifier,
-				['_']
-			);
+			const _name = kindIdStorage<NonNullable<T.ResourceArm['_name']>>(config.name);
 			return setSlot(
 				source,
 				TSKindId.ResourceArm as const,

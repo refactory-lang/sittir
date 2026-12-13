@@ -39,35 +39,6 @@ export function rejectBareText<T>(value: T, where: string, expected: string): T 
 	return value;
 }
 
-export function rejectKeywordText<T>(value: T, where: string, word: number, keywords: readonly string[]): T {
-	if (Array.isArray(value)) {
-		for (const item of value) rejectKeywordText(item, where, word, keywords);
-		return value;
-	}
-	const text = isRecord(value) && value.$type === word ? nodeText(value) : undefined;
-	if (text !== undefined && keywords.includes(text)) throw new Error(`${where}: '${text}' is this slot's keyword`);
-	return value;
-}
-
-export function rejectReservedText<T>(value: T, where: string, word: number, reserved: ReadonlySet<string>): T {
-	if (Array.isArray(value)) {
-		for (const item of value) rejectReservedText(item, where, word, reserved);
-		return value;
-	}
-	const text = isRecord(value) && value.$type === word ? nodeText(value) : undefined;
-	if (text !== undefined && reserved.has(text)) throw new Error(`${where}: '${text}' is a reserved word`);
-	return value;
-}
-
-export function rejectFoldedReservedText<T>(value: T, where: string, fold: readonly number[], accessor: string, word: number, reserved: ReadonlySet<string>): T {
-	for (const item of Array.isArray(value) ? value : [value]) {
-		if (!isRecord(item) || typeof item.$type !== 'number' || !fold.includes(item.$type)) continue;
-		const read = item[accessor];
-		rejectReservedText(typeof read === 'function' ? (read as () => unknown).call(item) : read, where, word, reserved);
-	}
-	return value;
-}
-
 export type AliasBuilder = readonly [storage: readonly number[], build: (content: unknown) => unknown];
 
 export function admitAliasContent<T = unknown>(value: unknown, aliases: readonly AliasBuilder[]): T {

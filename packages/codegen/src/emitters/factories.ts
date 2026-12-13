@@ -8,7 +8,6 @@ import type { ReparseHostsConfig } from '@sittir/model/reparse-hosts';
 import { REPARSE_HOST_PRIORITY } from '../dsl/wire/reparse-hosts.ts';
 import { accessorMemberLines, withHoists, groupSeatMemberLines, groupSeatMembers, groupSeatReaders, triviaPositionsOf, listSelfViewParts, nodeMemberParts, ownerSeparatorLines, ownerViewParts, seatedSetters, selfSeparatorLines, triviaInnerImports, type HeldLocal, type HeldRead, type SetterEntry, type StoredAccessor,
 	type StoredHoist } from './node-members.ts';
-import { reservedWordsAdmittedIn } from '../dsl/symbol-table.ts';
 import { findOwnKindEntry } from '@sittir/model/symbol-table';
 import type { AssembledAlias, AuthoredCompound, NodesCtx, StorageNode } from '../compiler/model/node-map.ts';
 import type { ModelType } from '@sittir/model/node-model-members';
@@ -108,9 +107,6 @@ function collectStorageCoercionImports(nodeMap: NodeMap, kindEntries: readonly K
 			if (coercion !== undefined) imports.add(coercion.helper);
 			if (isListStorage(slot, nodeMap)) imports.add('listStorage');
 			if (!isMultiple(slot) && emptyDefaultOf(slot, nodeMap, kindEntries)) imports.add('orDefault');
-			if (seatedKeywordTexts(slot, nodeMap, kindEntries).length > 0) imports.add('rejectKeywordText');
-			if (slot.reservedWords !== undefined) imports.add('rejectReservedText');
-			if (foldReservedChecks(slot, nodeMap, kindEntries).length > 0) imports.add('rejectFoldedReservedText');
 			if (isMultiple(slot) && hasOptionalElements(slot)) imports.add('admitHoles');
 			if (slotAliases(slot, nodeMap).length > 0) imports.add('admitAliasContent');
 			if (splicedEnvelopeOf(slot, nodeMap) !== undefined) imports.add('admitSplicedEnvelope');
@@ -283,12 +279,9 @@ function buildLeafReConsts(
 			lines.push(`export type ${typeName} = (typeof ${listName})[number];`);
 			lines.push(`export const ${constName}: ReadonlySet<string> = new Set(${listName});`);
 		};
-		if (leafReserved.length > 0) {
+		if (wordLeafGuarded(nodeMap)) {
 			if (sameAsGlobal) emitGuard(`_reservedWordList_${word.rawFactoryName}`, `_reservedWords_${word.rawFactoryName}`, reserved);
 			else emitGuard(`_reservedLeafWordList_${word.rawFactoryName}`, `_reservedLeafWords_${word.rawFactoryName}`, leafReserved);
-		}
-		for (const [constName, words] of slotReservedLists(nodeMap, kindEntries)) {
-			lines.push(`export const ${constName}: ReadonlySet<string> = new Set<string>(${asciiJson(words)});`);
 		}
 	}
 	const declared = new Map<string, string>();
@@ -360,34 +353,6 @@ function bareTextLabel(f: AssembledNonterminal, typeName: string): string {
 	return `${typeName}.${f.propertyName}`;
 }
 
-function keywordTextRejection(
-	f: AssembledNonterminal,
-	expr: string,
-	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[],
-	typeName: string
-): string {
-	const keywords = seatedKeywordTexts(f, nodeMap, kindEntries);
-	const word = !nodeMap.word ? undefined : kindDiscriminantExpr(nodeMap.word, nodeMap, kindEntries);
-	const keywordChecked =
-		keywords.length === 0 ? expr : `rejectKeywordText(${expr}, '${typeName}.${f.propertyName}', ${word!}, ${asciiJson(keywords)})`;
-	if (word === undefined || f.reservedWords === undefined) return keywordChecked;
-	return `rejectReservedText(${keywordChecked}, '${typeName}.${f.propertyName}', ${word}, ${slotReservedConstName(f, nodeMap, kindEntries)})`;
-}
-
-function slotReservedConstName(f: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
-	const ids = f.effectiveWordsets;
-	if (ids === undefined || f.reservedWords === undefined) throw new Error(`factories: slot '${f.name}' has no stamped reserved words`);
-	const words = new Set(f.reservedWords);
-	const relaxed = reservedWordsAdmittedIn(nodeMap.reserved, ids, kindEntries).filter((text) => !words.has(text));
-	return [`_reservedWordset_${ids.join('_')}`, ...(relaxed.length === 0 ? [] : ['without', ...relaxed])].join('_');
-}
-
-function slotReservedLists(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ReadonlyMap<string, readonly string[]> {
-	const slots = [...nodeMap.nodes.values()].flatMap((node) => storageNodeOf(node).slots.filter((slot) => slot.reservedWords !== undefined));
-	return new Map(slots.map((slot) => [slotReservedConstName(slot, nodeMap, kindEntries), slot.reservedWords!]));
-}
-
 export function seatedKeywordTexts(
 	f: AssembledNonterminal,
 	nodeMap: NodeMap,
@@ -395,6 +360,12 @@ export function seatedKeywordTexts(
 ): string[] {
 	if (!textLeaves(f, nodeMap).some((leaf) => leaf.kind === nodeMap.word)) return [];
 	return keywordArmTextEntries(f, nodeMap, kindEntries).map((entry) => entry.text);
+}
+
+export function wordSiteOf(f: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ReadonlyMap<string, string> | undefined {
+	const refused = new Map<string, string>((f.reservedWords ?? []).map((text) => [text, 'is a reserved word']));
+	for (const text of seatedKeywordTexts(f, nodeMap, kindEntries)) refused.set(text, "is this slot's keyword");
+	return refused.size === 0 ? undefined : refused;
 }
 
 export function strictNodeExpectation(f: AssembledNonterminal, nodeMap: NodeMap): string | undefined {
@@ -490,22 +461,27 @@ export namespace factory {
 			const guards = buildLeafGuards(leaf, leafReConsts);
 			const shape = numericLeafShape(leaf.kind, leaf);
 			if (shape !== undefined) guards.unshift(`text = numberText(${numberTextArgs(shape)}, text);`);
-			const guard = guards.join(' ');
 			const reservedType = leafReConsts.get(reservedTypeKey(leaf.kind));
-			return reservedType === undefined
-				? emitTextFactory(
-						backend,
-						leaf,
-						leafTextParams(leaf),
-						'text',
-						guard,
-						kindEntries,
-						ctx,
-						'',
-						shape === undefined ? undefined : numericLiteralSignature(leaf.rawFactoryName!, shape, 'text', leafLiteralTypeOf(leaf.typeName)),
-						views
-					)
-				: emitTextFactory(backend, leaf, `text: W extends ${reservedType} ? never : W`, 'text', guard, kindEntries, ctx, '<const W extends string>', undefined, views);
+			const reservedGuard = leafReConsts.get(reservedGuardKey(leaf.kind));
+			if (reservedType === undefined || reservedGuard === undefined)
+				return emitTextFactory(
+					backend,
+					leaf,
+					leafTextParams(leaf),
+					'text',
+					guards.join(' '),
+					kindEntries,
+					ctx,
+					'',
+					shape === undefined ? undefined : numericLiteralSignature(leaf.rawFactoryName!, shape, 'text', leafLiteralTypeOf(leaf.typeName)),
+					views
+				);
+			const guarded = [...guards, `if (${reservedGuard}.has(text)) throw new Error(\`${leaf.kind}: '\${text}' is a reserved word\`);`].join(' ');
+			return [
+				emitTextFactory(backend, leaf, `text: W extends ${reservedType} ? never : W`, 'text', guarded, kindEntries, ctx, '<const W extends string>', undefined, views),
+				'',
+				...textFactoryFunction(backend, leaf, unguardedFactoryName(leaf.rawFactoryName!), '', 'text: string', 'text', guards.join(' '), kindEntries, ctx)
+			].join('\n');
 		};
 		const textLeaf = (leaf: AssembledKeyword | AssembledPunctuation | AssembledAlias<AssembledKeyword | AssembledPunctuation>): string | undefined =>
 			isBuilderTextLeaf(leaf) ? emitKindIdFactory(leaf, kindEntries, nodeMap) : undefined;
@@ -583,11 +559,20 @@ function buildLeafGuards(node: { kind: string; textPattern?: string }, leafReCon
 		guards.push(`if (text.length === 0) throw new Error(\`${node.kind}: text must be non-empty\`);`);
 	}
 	if (reConst) guards.push(`if (!${reConst}.test(text)) ${patternMismatchThrow(node.kind, 'text')}`);
-	const reservedConst = leafReConsts.get(reservedGuardKey(node.kind));
-	if (reservedConst) {
-		guards.push(`if (${reservedConst}.has(text)) throw new Error(\`${node.kind}: '\${text}' is a reserved word\`);`);
-	}
 	return guards;
+}
+
+function wordLeafGuarded(nodeMap: NodeMap): boolean {
+	return (nodeMap.wordLeafReserved ?? []).length > 0;
+}
+
+function unguardedFactoryName(rawFactoryName: string): string {
+	return `${rawFactoryName}_unguarded`;
+}
+
+export function wordMakerOf(node: AssembledNode, nodeMap: NodeMap): string | undefined {
+	if (!node.rawFactoryName || !wordLeafKinds(nodeMap).includes(node.kind)) return undefined;
+	return wordLeafGuarded(nodeMap) ? unguardedFactoryName(node.rawFactoryName) : node.rawFactoryName;
 }
 
 
@@ -715,45 +700,7 @@ function bareElementRejection(f: AssembledNonterminal, expr: string, nodeMap: No
 
 function checkedSlotInput(f: AssembledNonterminal, expr: string, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], typeName: string): string {
 	const holed = isMultiple(f) && hasOptionalElements(f) ? `admitHoles(${expr}, '${typeName}.${f.propertyName}')` : expr;
-	const unspliced = splicedEnvelopeAdmission(f, holed, nodeMap, kindEntries, typeName);
-	return foldReservedRejection(f, keywordTextRejection(f, unspliced, nodeMap, kindEntries, typeName), nodeMap, kindEntries, typeName);
-}
-
-function foldReservedRejection(f: AssembledNonterminal, expr: string, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], typeName: string): string {
-	if (!nodeMap.word) return expr;
-	const word = kindDiscriminantExpr(nodeMap.word, nodeMap, kindEntries);
-	return foldReservedChecks(f, nodeMap, kindEntries).reduce(
-		(checked, { kinds, accessor, wordset }) => `rejectFoldedReservedText(${checked}, '${typeName}.${f.propertyName}', [${kinds.join(', ')}], ${asciiJson(accessor)}, ${word}, ${wordset})`,
-		expr
-	);
-}
-
-function foldReservedChecks(f: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly { readonly kinds: readonly string[]; readonly accessor: string; readonly wordset: string }[] {
-	const reserving = { has: (member: AssembledNode): boolean => reservedBeyondFold(member, nodeMap, kindEntries).length > 0 };
-	return [...foldHoldingsOf(f.values, reserving, new Set(), nodeMap)].flatMap(([fold, members]) => {
-		if (members === 'whole') return [];
-		const kinds = [fold, ...(fold.foldedKinds ?? [])].flatMap((kind) => (kind.kindId === undefined ? [] : [kindDiscriminantExpr(kind.kind, nodeMap, kindEntries)]));
-		const byAccessor = new Map<string, Set<string>>();
-		for (const member of members)
-			for (const [accessor, wordset] of reservedBeyondFold(member, nodeMap, kindEntries)) (byAccessor.get(accessor) ?? byAccessor.set(accessor, new Set()).get(accessor)!).add(wordset);
-		return [...byAccessor].map(([accessor, wordsets]) => {
-			if (wordsets.size > 1 || members.some((member) => !reservedBeyondFold(member, nodeMap, kindEntries).some(([held]) => held === accessor)))
-				throw new Error(`factories: '${f.name}' places ${fold.kind} as ${members.map((member) => member.kind).join(' and ')}, which reserve different words in ${accessor}`);
-			return { kinds: [...new Set(kinds)], accessor, wordset: [...wordsets][0]! };
-		});
-	});
-}
-
-function reservedBeyondFold(member: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly (readonly [accessor: string, wordset: string])[] {
-	const fold = member.foldedInto;
-	if (fold === undefined) return [];
-	const foldSlots = storageNodeOf(fold).slots;
-	return storageNodeOf(member).slots.flatMap((slot) => {
-		const held = foldSlots.find((other) => other.name === slot.name);
-		if (slot.reservedWords === undefined || held === undefined) return [];
-		const wordset = slotReservedConstName(slot, nodeMap, kindEntries);
-		return held.reservedWords !== undefined && slotReservedConstName(held, nodeMap, kindEntries) === wordset ? [] : [[held.propertyName, wordset] as const];
-	});
+	return splicedEnvelopeAdmission(f, holed, nodeMap, kindEntries, typeName);
 }
 
 export function storedSlotType(f: AssembledNonterminal, typeName: string): string {
@@ -3772,17 +3719,12 @@ function emitTextFactory(
 	views: BuiltViewTable | undefined
 ): string {
 	const { nodeMap } = ctx;
-	const fn = node.rawFactoryName!;
 	const typeExpr = factoryTypeDiscriminant(node.kind, nodeMap, kindEntries);
 	const result = `T.${node.typeName}.Bound`;
-	const literal = leafLiteralTypeOf(node.typeName);
-	const body: string[] = publicSignature === undefined ? [] : [publicSignature];
-	body.push(`export function ${fn}${typeParams}(${params}): ${literal} {`);
-	if (guard) body.push(`  ${guard}`);
+	const body: string[] = [...(publicSignature === undefined ? [] : [publicSignature]), ...textFactoryFunction(backend, node, node.rawFactoryName!, typeParams, params, textExpr, guard, kindEntries, ctx)];
 	if (backend === 'objects') {
 		const members = nodeMemberParts({ members: objectMembersOf(node.typeName), accessors: [], text: true, trivia: triviaPositionsOf(node.kind, ctx) });
 		const name = objectLeafViewOf(node.typeName);
-		body.push(`  return leafLiteral(${typeExpr}, ${textExpr}, ${name}) as unknown as ${literal};`, '}');
 		const view = [
 			`export function ${name}(literal: Held, holder: Held): ${result} {`,
 			'  const handle = holder[HANDLE];',
@@ -3799,8 +3741,27 @@ function emitTextFactory(
 		return [...body, '', ...view].join('\n');
 	}
 	const leaf = viewTable(views).leaf({ kind: node.kind, kindId: nodeMap.nodes.get(node.kind)?.kindId, typeName: node.typeName }, typeExpr, triviaPositionsOf(node.kind, ctx));
-	body.push(...leafLiteralLines(typeExpr, textExpr, `O.${objectLeafViewOf(node.typeName)}`, literal), '}');
 	return [...body, ...(leaf.lines.length === 0 ? [] : ['', ...leaf.lines])].join('\n');
+}
+
+function textFactoryFunction(
+	backend: Backend,
+	node: TextFactoryNode,
+	fn: string,
+	typeParams: string,
+	params: string,
+	textExpr: string,
+	guard: string | undefined,
+	kindEntries: readonly KindEnumEntry[],
+	ctx: InnerSideCtx
+): string[] {
+	const typeExpr = factoryTypeDiscriminant(node.kind, ctx.nodeMap, kindEntries);
+	const literal = leafLiteralTypeOf(node.typeName);
+	const body = [`export function ${fn}${typeParams}(${params}): ${literal} {`];
+	if (guard) body.push(`  ${guard}`);
+	if (backend === 'objects') body.push(`  return leafLiteral(${typeExpr}, ${textExpr}, ${objectLeafViewOf(node.typeName)}) as unknown as ${literal};`, '}');
+	else body.push(...leafLiteralLines(typeExpr, textExpr, `O.${objectLeafViewOf(node.typeName)}`, literal), '}');
+	return body;
 }
 
 function leafLiteralTypeOf(typeName: string): string {

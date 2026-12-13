@@ -81,7 +81,6 @@ import {
 	numberText,
 	orDefault,
 	rejectBareText,
-	rejectKeywordText,
 	unaffixed
 } from '@sittir/common/utils';
 
@@ -395,12 +394,7 @@ export function buildImportSpec<
 >(config: RefusingConfig<T.ImportSpec.Config, { name: NameSlot; path: PathSlot }>): T.ImportSpec.Bound;
 export function buildImportSpec(config: T.ImportSpec.Config): T.ImportSpec.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportSpec, [config]);
-	const _name = rejectKeywordText(
-		kindIdStorage<NonNullable<T.ImportSpec['_name']>>(config.name),
-		'ImportSpec.name',
-		TSKindId.Identifier,
-		['_']
-	);
+	const _name = kindIdStorage<NonNullable<T.ImportSpec['_name']>>(config.name);
 	const _path = config.path;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'import_spec', { name: _name, path: _path });
@@ -7494,6 +7488,16 @@ export function objectIdentifier$view(literal: Held, holder: Held): T.Identifier
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Identifier.Bound;
+}
+
+export function buildIdentifier_unguarded(text: string): LeafLiteral<T.Identifier.Bound['$type']> {
+	if (typeof text !== 'string') throw new Error(`identifier: text must be a string: ${describeValue(text)}`);
+	if (text.length === 0) throw new Error(`identifier: text must be non-empty`);
+	if (!_leafRe_buildIdentifier.test(text))
+		throw new Error(`identifier: text does not match pattern: ${describeValue(text)}`);
+	return leafLiteral(TSKindId.Identifier as const, text, objectIdentifier$view) as unknown as LeafLiteral<
+		T.Identifier.Bound['$type']
+	>;
 }
 
 export function buildRawStringLiteral<V extends Admit<T.RawStringLiteralContent>>(

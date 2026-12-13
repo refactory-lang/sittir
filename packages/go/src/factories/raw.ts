@@ -97,6 +97,7 @@ export const buildUnaryExpression = dispatched(() => backend().buildUnaryExpress
 export const buildBinaryExpression = dispatched(() => backend().buildBinaryExpression);
 export const buildQualifiedType = dispatched(() => backend().buildQualifiedType);
 export const buildIdentifier = dispatched(() => backend().buildIdentifier);
+export const buildIdentifier_unguarded = dispatched(() => backend().buildIdentifier_unguarded);
 export const buildRawStringLiteral = dispatched(() => backend().buildRawStringLiteral);
 export const buildInterpretedStringLiteral = dispatched(() => backend().buildInterpretedStringLiteral);
 export const buildNil = O.buildNil;

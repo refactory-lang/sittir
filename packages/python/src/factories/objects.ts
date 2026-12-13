@@ -82,7 +82,6 @@ import {
 	orDefault,
 	preferredFacet,
 	rejectBareText,
-	rejectKeywordText,
 	strictBooleanStorage,
 	unaffixed
 } from '@sittir/common/utils';
@@ -9217,6 +9216,16 @@ export function objectIdentifier$view(literal: Held, holder: Held): T.Identifier
 	return node as unknown as T.Identifier.Bound;
 }
 
+export function buildIdentifier_unguarded(text: string): LeafLiteral<T.Identifier.Bound['$type']> {
+	if (typeof text !== 'string') throw new Error(`identifier: text must be a string: ${describeValue(text)}`);
+	if (text.length === 0) throw new Error(`identifier: text must be non-empty`);
+	if (!_leafRe_buildIdentifier.test(text))
+		throw new Error(`identifier: text does not match pattern: ${describeValue(text)}`);
+	return leafLiteral(TSKindId.Identifier as const, text, objectIdentifier$view) as unknown as LeafLiteral<
+		T.Identifier.Bound['$type']
+	>;
+}
+
 export const buildTrue: TSKindId.True = TSKindId.True;
 
 export const buildFalse: TSKindId.False = TSKindId.False;
@@ -16313,12 +16322,7 @@ export function buildRestPattern<V extends Admit<T.Identifier | T.Subscript | T.
 export function buildRestPattern(
 	value: Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>
 ): T.RestPattern.Bound {
-	const _pattern = rejectKeywordText(
-		kindIdStorage<NonNullable<T.RestPattern['_pattern']>>(value),
-		'RestPattern.pattern',
-		TSKindId.Identifier,
-		['_']
-	);
+	const _pattern = kindIdStorage<NonNullable<T.RestPattern['_pattern']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'rest_pattern', { pattern: _pattern });
 	const node = {
@@ -16374,12 +16378,7 @@ export function buildMapRestPattern<V extends Admit<T.Identifier | T.Subscript |
 export function buildMapRestPattern(
 	value: Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>
 ): T.MapRestPattern.Bound {
-	const _pattern = rejectKeywordText(
-		kindIdStorage<NonNullable<T.MapRestPattern['_pattern']>>(value),
-		'MapRestPattern.pattern',
-		TSKindId.Identifier,
-		['_']
-	);
+	const _pattern = kindIdStorage<NonNullable<T.MapRestPattern['_pattern']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'map_rest_pattern', { pattern: _pattern });
 	const node = {

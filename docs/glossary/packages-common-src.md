@@ -479,10 +479,6 @@ The items of one list-valued input, read from a builder's arguments for the list
 
 A strict builder's storage for a boolean-keyword slot: bare text (a string or a bigint) is stored as given, so a `'runtime'` engine's verifier refuses it as `a boolean` and the native decode refuses it at render. Every other value stores as `coerceBooleanKeywordStorage` stores it. The loose surface stores keyword text through `coerceBooleanKeywordStorage` itself, so `'mut'` still reads as `true` there.
 
-### `packages/common/src/runtime.ts::rejectKeywordText`
-
-`rejectKeywordText(value, where, word, keywords)` throws `<where>: '<text>' is this slot's keyword` when the value is a word-kind node (`$type === word`) whose `$text` is one of `keywords`. Arrays are checked element-wise and every other value, including another leaf kind with the same text, passes through unchanged. The loose surface never reaches it with a keyword spelling, because its keyword extraction stores the arm's kind id first.
-
 ### `packages/common/src/runtime.ts::admitAliasContent`
 
 The runtime half of `aliasContentAdmission`: it maps arrays element-wise, reads a value's id from its `$type` (or the value itself when it is a stored kind id), and builds the alias for the first row whose ids contain it.
@@ -1549,14 +1545,6 @@ Wraps a builder with its empty form, typed `EmptyForm<Empty, F>`.
 ### `packages/common/src/runtime.ts::countStorage`
 
 Stores a count slot's input as the whole number its record word holds. Absent (`undefined` or `null`) is 0. Anything that isn't a whole number from `least` to 2³²−1 is refused with an error naming the slot. `least` is 1 for a keyword the grammar repeats at least once (`repeat1`), else 0. Builders, a record's `$set` and an object node's `$with` all store through it, because the slot's type, `number`, admits values the word can't hold.
-
-### `packages/common/src/runtime.ts::rejectReservedText`
-
-`rejectReservedText(value, where, word, reserved)` throws `<where>: '<text>' is a reserved word` when the value is a word-kind node (`$type === word`) whose text is in `reserved`. Arrays are checked element-wise and every other value passes through unchanged. A factory calls it on a slot the compiler stamped with `reservedWords`, passing that slot's reserved-word set.
-
-### `packages/common/src/runtime.ts::rejectFoldedReservedText`
-
-`rejectFoldedReservedText(value, where, fold, accessor, word, reserved)` runs `rejectReservedText` on what each node of the value whose `$type` is in `fold` holds under `accessor`. It calls the accessor when it is a function, as `checkFoldPlacement` reads a fold node's slot. A built fold node carries the fold's kind id, so the fold's own builder cannot know which member the node will be seated as. When a holder places a member whose slot reserves more words than the fold's, the holder checks those words at the seat with this helper. Arrays are checked element-wise; values of other kinds pass through unchanged.
 
 ### `packages/common/src/portable/build.ts::PortableBuildContext`
 

@@ -81,7 +81,6 @@ import {
 	numberText,
 	orDefault,
 	rejectBareText,
-	rejectKeywordText,
 	strictBooleanStorage,
 	unaffixed
 } from '@sittir/common/utils';
@@ -859,63 +858,7 @@ export function buildNonSpecialToken(
 		| TSKindId.WhileKeyword
 	>
 ): T.NonSpecialToken.Bound {
-	const _content = rejectKeywordText(
-		kindIdStorage<NonNullable<T.NonSpecialToken['_content']>>(value),
-		'NonSpecialToken.content',
-		TSKindId.Identifier,
-		[
-			'mut',
-			'self',
-			'super',
-			'crate',
-			'u8',
-			'i8',
-			'u16',
-			'i16',
-			'u32',
-			'i32',
-			'u64',
-			'i64',
-			'u128',
-			'i128',
-			'isize',
-			'usize',
-			'f32',
-			'f64',
-			'bool',
-			'str',
-			'char',
-			'_',
-			'as',
-			'async',
-			'await',
-			'break',
-			'const',
-			'continue',
-			'default',
-			'enum',
-			'fn',
-			'for',
-			'gen',
-			'if',
-			'impl',
-			'let',
-			'loop',
-			'match',
-			'mod',
-			'pub',
-			'return',
-			'static',
-			'struct',
-			'trait',
-			'type',
-			'union',
-			'unsafe',
-			'use',
-			'where',
-			'while'
-		]
-	);
+	const _content = kindIdStorage<NonNullable<T.NonSpecialToken['_content']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'non_special_token', { content: _content });
 	const node = {
@@ -1219,12 +1162,7 @@ export function buildAttribute<
 >(config: RefusingConfig<T.Attribute.Config, { path: PathSlot; input: InputSlot }>): T.Attribute.Bound;
 export function buildAttribute(config: T.Attribute.Config): T.Attribute.Bound {
 	currentHandle()?.admit?.(TSKindId.Attribute, [config]);
-	const _path = rejectKeywordText(
-		kindIdStorage<NonNullable<T.Attribute['_path']>>(config.path),
-		'Attribute.path',
-		TSKindId.Identifier,
-		['self', 'super', 'crate']
-	);
+	const _path = kindIdStorage<NonNullable<T.Attribute['_path']>>(config.path);
 	const _input = config.input;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'attribute', { path: _path, input: _input });
@@ -4011,30 +3949,7 @@ export function buildWherePredicate<
 >(config: RefusingConfig<T.WherePredicate.Config, { left: LeftSlot; bounds: BoundsSlot }>): T.WherePredicate.Bound;
 export function buildWherePredicate(config: T.WherePredicate.Config): T.WherePredicate.Bound {
 	currentHandle()?.admit?.(TSKindId.WherePredicate, [config]);
-	const _left = rejectKeywordText(
-		kindIdStorage<NonNullable<T.WherePredicate['_left']>>(config.left),
-		'WherePredicate.left',
-		TSKindId.Identifier,
-		[
-			'u8',
-			'i8',
-			'u16',
-			'i16',
-			'u32',
-			'i32',
-			'u64',
-			'i64',
-			'u128',
-			'i128',
-			'isize',
-			'usize',
-			'f32',
-			'f64',
-			'bool',
-			'str',
-			'char'
-		]
-	);
+	const _left = kindIdStorage<NonNullable<T.WherePredicate['_left']>>(config.left);
 	const _bounds = wrapHoisted(
 		config.bounds,
 		(v: readonly never[]) => (buildTraitBounds as unknown as (...items: never[]) => never)(...(v as never[])),
@@ -5380,12 +5295,7 @@ export function buildUseDeclaration(config: T.UseDeclaration.Config): T.UseDecla
 		(v: never) => buildVisibilityModifier(v),
 		TSKindId.VisibilityModifier
 	);
-	const _argument = rejectKeywordText(
-		kindIdStorage<NonNullable<T.UseDeclaration['_argument']>>(config.argument),
-		'UseDeclaration.argument',
-		TSKindId.Identifier,
-		['self', 'super', 'crate']
-	);
+	const _argument = kindIdStorage<NonNullable<T.UseDeclaration['_argument']>>(config.argument);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'use_declaration', { visibilityModifier: _visibility_modifier, argument: _argument });
@@ -5468,12 +5378,7 @@ export function buildScopedUseList<
 >(config?: RefusingConfig<Partial<T.ScopedUseList.Config>, { path: PathSlot; list: ListSlot }>): T.ScopedUseList.Bound;
 export function buildScopedUseList(config: Partial<T.ScopedUseList.Config> = {}): T.ScopedUseList.Bound {
 	currentHandle()?.admit?.(TSKindId.ScopedUseList, [config]);
-	const _path = rejectKeywordText(
-		kindIdStorage<NonNullable<T.ScopedUseList['_path']>>(config.path),
-		'ScopedUseList.path',
-		TSKindId.Identifier,
-		['self', 'super', 'crate']
-	);
+	const _path = kindIdStorage<NonNullable<T.ScopedUseList['_path']>>(config.path);
 	const _list = orDefault(
 		wrapHoisted(
 			config.list,
@@ -5740,12 +5645,7 @@ export function buildUseAsClause<
 >(config: RefusingConfig<T.UseAsClause.Config, { name: NameSlot; rename: RenameSlot }>): T.UseAsClause.Bound;
 export function buildUseAsClause(config: T.UseAsClause.Config): T.UseAsClause.Bound {
 	currentHandle()?.admit?.(TSKindId.UseAsClause, [config]);
-	const _name = rejectKeywordText(
-		kindIdStorage<NonNullable<T.UseAsClause['_name']>>(config.name),
-		'UseAsClause.name',
-		TSKindId.Identifier,
-		['self', 'super', 'crate']
-	);
+	const _name = kindIdStorage<NonNullable<T.UseAsClause['_name']>>(config.name);
 	const _rename = config.rename;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'use_as_clause', { name: _name, rename: _rename });
@@ -8486,12 +8386,7 @@ export function buildCallExpression<
 ): T.CallExpression.Bound;
 export function buildCallExpression(config: T.CallExpression.Config): T.CallExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.CallExpression, [config]);
-	const _function = rejectKeywordText(
-		kindIdStorage<NonNullable<T.CallExpression['_function']>>(config.function),
-		'CallExpression.function',
-		TSKindId.Identifier,
-		['self']
-	);
+	const _function = kindIdStorage<NonNullable<T.CallExpression['_function']>>(config.function);
 	const _arguments = orDefault(
 		wrapHoisted(
 			config.arguments,
@@ -13540,12 +13435,7 @@ function _buildUseClauses(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.UseClauses.Bound {
 	currentHandle()?.admit?.(TSKindId.UseClauses, elements);
-	const _item = rejectKeywordText(
-		rejectBareText(elements, 'UseClauses.items', 'buildIdentifier(\u2026)'),
-		'UseClauses.items',
-		TSKindId.Identifier,
-		['self', 'super', 'crate']
-	);
+	const _item = rejectBareText(elements, 'UseClauses.items', 'buildIdentifier(\u2026)');
 	const _delimiter = options.delimiter;
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
@@ -14954,12 +14844,7 @@ export function buildUseWildcardGroup(
 		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
 	>
 ): T.UseWildcardGroup.Bound {
-	const _path = rejectKeywordText(
-		kindIdStorage<NonNullable<T.UseWildcardGroup['_path']>>(value),
-		'UseWildcardGroup.path',
-		TSKindId.Identifier,
-		['self', 'super', 'crate']
-	);
+	const _path = kindIdStorage<NonNullable<T.UseWildcardGroup['_path']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'use_wildcard_group', { path: _path });
 	const node = {
@@ -17492,12 +17377,7 @@ export function buildVisibilityModifierPubScopeInPath(
 		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
 	>
 ): T.VisibilityModifierPubScopeInPath.Bound {
-	const _path = rejectKeywordText(
-		kindIdStorage<NonNullable<T.VisibilityModifierPubScopeInPath['_path']>>(value),
-		'VisibilityModifierPubScopeInPath.path',
-		TSKindId.Identifier,
-		['self', 'super', 'crate']
-	);
+	const _path = kindIdStorage<NonNullable<T.VisibilityModifierPubScopeInPath['_path']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'visibility_modifier_pub_scope_in_path', { path: _path });
 	const node = {
@@ -20567,12 +20447,7 @@ export function buildRangePatternUpperBounded(
 ): T.RangePatternUpperBounded.Bound {
 	currentHandle()?.admit?.(TSKindId.RangePatternUpperBounded, [config]);
 	const _operator = kindIdStorage<NonNullable<T.RangePatternUpperBounded['_operator']>>(config.operator);
-	const _end = rejectKeywordText(
-		kindIdStorage<NonNullable<T.RangePatternUpperBounded['_end']>>(config.end),
-		'RangePatternUpperBounded.end',
-		TSKindId.Identifier,
-		['self', 'super', 'crate']
-	);
+	const _end = kindIdStorage<NonNullable<T.RangePatternUpperBounded['_end']>>(config.end);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'range_pattern_upper_bounded', { operator: _operator, end: _end });
 	const node = {
@@ -20640,19 +20515,9 @@ export function buildRangePatternBounded<
 ): T.RangePatternBounded.Bound;
 export function buildRangePatternBounded(config: T.RangePatternBounded.Config): T.RangePatternBounded.Bound {
 	currentHandle()?.admit?.(TSKindId.RangePatternBounded, [config]);
-	const _start = rejectKeywordText(
-		kindIdStorage<NonNullable<T.RangePatternBounded['_start']>>(config.start),
-		'RangePatternBounded.start',
-		TSKindId.Identifier,
-		['self', 'super', 'crate']
-	);
+	const _start = kindIdStorage<NonNullable<T.RangePatternBounded['_start']>>(config.start);
 	const _operator = kindIdStorage<NonNullable<T.RangePatternBounded['_operator']>>(config.operator);
-	const _end = rejectKeywordText(
-		kindIdStorage<NonNullable<T.RangePatternBounded['_end']>>(config.end),
-		'RangePatternBounded.end',
-		TSKindId.Identifier,
-		['self', 'super', 'crate']
-	);
+	const _end = kindIdStorage<NonNullable<T.RangePatternBounded['_end']>>(config.end);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'range_pattern_bounded', { start: _start, operator: _operator, end: _end });
@@ -20748,12 +20613,7 @@ export function buildRangePatternLowerBounded(
 		| T.QualifiedIdentifier
 	>
 ): T.RangePatternLowerBounded.Bound {
-	const _start = rejectKeywordText(
-		kindIdStorage<NonNullable<T.RangePatternLowerBounded['_start']>>(value),
-		'RangePatternLowerBounded.start',
-		TSKindId.Identifier,
-		['self', 'super', 'crate']
-	);
+	const _start = kindIdStorage<NonNullable<T.RangePatternLowerBounded['_start']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'range_pattern_lower_bounded', { start: _start });
 	const node = {
@@ -23485,18 +23345,8 @@ export function buildQualifiedIdentifier<
 >;
 export function buildQualifiedIdentifier(config: T.QualifiedIdentifier.Config): T.QualifiedIdentifier.Bound {
 	currentHandle()?.admit?.(TSKindId.QualifiedIdentifier, [config]);
-	const _qualifier = rejectKeywordText(
-		kindIdStorage<NonNullable<T.QualifiedIdentifier['_qualifier']>>(config.qualifier),
-		'QualifiedIdentifier.qualifier',
-		TSKindId.Identifier,
-		['self', 'super', 'crate']
-	);
-	const _name = rejectKeywordText(
-		kindIdStorage<NonNullable<T.QualifiedIdentifier['_name']>>(config.name),
-		'QualifiedIdentifier.name',
-		TSKindId.Identifier,
-		['super']
-	);
+	const _qualifier = kindIdStorage<NonNullable<T.QualifiedIdentifier['_qualifier']>>(config.qualifier);
+	const _name = kindIdStorage<NonNullable<T.QualifiedIdentifier['_name']>>(config.name);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'qualified_identifier', { qualifier: _qualifier, name: _name });
 	const node = {

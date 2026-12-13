@@ -76,7 +76,6 @@ import {
 	numberText,
 	orDefault,
 	rejectBareText,
-	rejectKeywordText,
 	strictBooleanStorage,
 	unaffixed
 } from '@sittir/common/utils';
@@ -4443,12 +4442,7 @@ export function buildAccessorDeclaration(config: T.AccessorDeclaration.Config): 
 		config.attributeLists ?? []
 	);
 	const _modifier = listStorage<NonNullable<T.AccessorDeclaration['_modifier']>>(config.modifiers ?? [], kindIdStorage);
-	const _name = rejectKeywordText(
-		kindIdStorage<NonNullable<T.AccessorDeclaration['_name']>>(config.name),
-		'AccessorDeclaration.name',
-		TSKindId.Identifier,
-		['get', 'set', 'add', 'remove', 'init']
-	);
+	const _name = kindIdStorage<NonNullable<T.AccessorDeclaration['_name']>>(config.name);
 	const _body = config.body;
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -6489,31 +6483,7 @@ export function buildArrayType<
 >(config: RefusingConfig<T.ArrayType.Config, { type: TypeSlot; rank: RankSlot }>): T.ArrayType.Bound;
 export function buildArrayType(config: T.ArrayType.Config): T.ArrayType.Bound {
 	currentHandle()?.admit?.(TSKindId.ArrayType, [config]);
-	const _type = rejectKeywordText(
-		kindIdStorage<NonNullable<T.ArrayType['_type']>>(config.type),
-		'ArrayType.type',
-		TSKindId.Identifier,
-		[
-			'bool',
-			'byte',
-			'char',
-			'decimal',
-			'double',
-			'float',
-			'int',
-			'long',
-			'object',
-			'sbyte',
-			'short',
-			'string',
-			'uint',
-			'ulong',
-			'ushort',
-			'nint',
-			'nuint',
-			'void'
-		]
-	);
+	const _type = kindIdStorage<NonNullable<T.ArrayType['_type']>>(config.type);
 	const _rank = orDefault(
 		wrapHoisted(
 			config.rank,
@@ -6707,31 +6677,7 @@ export function buildNullableType(
 		| T.TupleType
 	>
 ): T.NullableType.Bound {
-	const _type = rejectKeywordText(
-		kindIdStorage<NonNullable<T.NullableType['_type']>>(value),
-		'NullableType.type',
-		TSKindId.Identifier,
-		[
-			'bool',
-			'byte',
-			'char',
-			'decimal',
-			'double',
-			'float',
-			'int',
-			'long',
-			'object',
-			'sbyte',
-			'short',
-			'string',
-			'uint',
-			'ulong',
-			'ushort',
-			'nint',
-			'nuint',
-			'void'
-		]
-	);
+	const _type = kindIdStorage<NonNullable<T.NullableType['_type']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'nullable_type', { type: _type });
 	const node = {
@@ -6863,31 +6809,7 @@ export function buildPointerType(
 		| T.TupleType
 	>
 ): T.PointerType.Bound {
-	const _type = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PointerType['_type']>>(value),
-		'PointerType.type',
-		TSKindId.Identifier,
-		[
-			'bool',
-			'byte',
-			'char',
-			'decimal',
-			'double',
-			'float',
-			'int',
-			'long',
-			'object',
-			'sbyte',
-			'short',
-			'string',
-			'uint',
-			'ulong',
-			'ushort',
-			'nint',
-			'nuint',
-			'void'
-		]
-	);
+	const _type = kindIdStorage<NonNullable<T.PointerType['_type']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'pointer_type', { type: _type });
 	const node = {
@@ -7126,32 +7048,7 @@ export function buildFunctionPointerParameter(
 ): T.FunctionPointerParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.FunctionPointerParameter, [config]);
 	const _operator = kindIdStorage<NonNullable<T.FunctionPointerParameter['_operator']>>(config.operator);
-	const _type = rejectKeywordText(
-		kindIdStorage<NonNullable<T.FunctionPointerParameter['_type']>>(config.type),
-		'FunctionPointerParameter.type',
-		TSKindId.Identifier,
-		[
-			'var',
-			'bool',
-			'byte',
-			'char',
-			'decimal',
-			'double',
-			'float',
-			'int',
-			'long',
-			'object',
-			'sbyte',
-			'short',
-			'string',
-			'uint',
-			'ulong',
-			'ushort',
-			'nint',
-			'nuint',
-			'void'
-		]
-	);
+	const _type = kindIdStorage<NonNullable<T.FunctionPointerParameter['_type']>>(config.type);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'function_pointer_parameter', { operator: _operator, type: _type });
 	const node = {
@@ -9641,17 +9538,14 @@ export function buildParenthesizedPatternWithDesignation(
 ): T.ParenthesizedPatternWithDesignation.Bound {
 	currentHandle()?.admit?.(TSKindId.ParenthesizedPatternWithDesignation, [config]);
 	const _pattern = kindIdStorage<NonNullable<T.ParenthesizedPatternWithDesignation['_pattern']>>(config.pattern);
-	const _variable_designation = rejectKeywordText(
-		admitSplicedEnvelope<NonNullable<T.ParenthesizedPatternWithDesignation['_variable_designation']>>(
-			kindIdStorage<NonNullable<T.ParenthesizedPatternWithDesignation['_variable_designation']>>(
-				config.variableDesignation
-			),
-			[TSKindId.VariableDesignation, 'content', 'variable_designation'],
-			'ParenthesizedPatternWithDesignation.variableDesignation'
+	const _variable_designation = admitSplicedEnvelope<
+		NonNullable<T.ParenthesizedPatternWithDesignation['_variable_designation']>
+	>(
+		kindIdStorage<NonNullable<T.ParenthesizedPatternWithDesignation['_variable_designation']>>(
+			config.variableDesignation
 		),
-		'ParenthesizedPatternWithDesignation.variableDesignation',
-		TSKindId.Identifier,
-		['_']
+		[TSKindId.VariableDesignation, 'content', 'variable_designation'],
+		'ParenthesizedPatternWithDesignation.variableDesignation'
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -10099,15 +9993,10 @@ export function buildVarPattern<
 export function buildVarPattern(
 	value: Admit<(TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier) | Admit<T.VariableDesignation>>
 ): T.VarPattern.Bound {
-	const _variable_designation = rejectKeywordText(
-		admitSplicedEnvelope<NonNullable<T.VarPattern['_variable_designation']>>(
-			kindIdStorage<NonNullable<T.VarPattern['_variable_designation']>>(value),
-			[TSKindId.VariableDesignation, 'content', 'variable_designation'],
-			'VarPattern.variableDesignation'
-		),
-		'VarPattern.variableDesignation',
-		TSKindId.Identifier,
-		['_']
+	const _variable_designation = admitSplicedEnvelope<NonNullable<T.VarPattern['_variable_designation']>>(
+		kindIdStorage<NonNullable<T.VarPattern['_variable_designation']>>(value),
+		[TSKindId.VariableDesignation, 'content', 'variable_designation'],
+		'VarPattern.variableDesignation'
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'var_pattern', { variableDesignation: _variable_designation });
@@ -10324,15 +10213,10 @@ export function buildRecursivePattern(
 	const _type = kindIdStorage<NonNullable<T.RecursivePattern['_type']>>(config.type);
 	const _positional_pattern_clause = config.positionalPatternClause;
 	const _property_pattern_clause = config.propertyPatternClause;
-	const _variable_designation = rejectKeywordText(
-		admitSplicedEnvelope<NonNullable<T.RecursivePattern['_variable_designation']>>(
-			kindIdStorage<NonNullable<T.RecursivePattern['_variable_designation']>>(config.variableDesignation),
-			[TSKindId.VariableDesignation, 'content', 'variable_designation'],
-			'RecursivePattern.variableDesignation'
-		),
-		'RecursivePattern.variableDesignation',
-		TSKindId.Identifier,
-		['_']
+	const _variable_designation = admitSplicedEnvelope<NonNullable<T.RecursivePattern['_variable_designation']>>(
+		kindIdStorage<NonNullable<T.RecursivePattern['_variable_designation']>>(config.variableDesignation),
+		[TSKindId.VariableDesignation, 'content', 'variable_designation'],
+		'RecursivePattern.variableDesignation'
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -10955,15 +10839,10 @@ export function buildDeclarationPattern(
 ): T.DeclarationPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.DeclarationPattern, [config]);
 	const _type = kindIdStorage<NonNullable<T.DeclarationPattern['_type']>>(config.type);
-	const _variable_designation = rejectKeywordText(
-		admitSplicedEnvelope<NonNullable<T.DeclarationPattern['_variable_designation']>>(
-			kindIdStorage<NonNullable<T.DeclarationPattern['_variable_designation']>>(config.variableDesignation),
-			[TSKindId.VariableDesignation, 'content', 'variable_designation'],
-			'DeclarationPattern.variableDesignation'
-		),
-		'DeclarationPattern.variableDesignation',
-		TSKindId.Identifier,
-		['_']
+	const _variable_designation = admitSplicedEnvelope<NonNullable<T.DeclarationPattern['_variable_designation']>>(
+		kindIdStorage<NonNullable<T.DeclarationPattern['_variable_designation']>>(config.variableDesignation),
+		[TSKindId.VariableDesignation, 'content', 'variable_designation'],
+		'DeclarationPattern.variableDesignation'
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -11031,12 +10910,7 @@ export function buildVariableDesignation<
 export function buildVariableDesignation(
 	value: Admit<TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier>
 ): T.VariableDesignation.Bound {
-	const _content = rejectKeywordText(
-		kindIdStorage<NonNullable<T.VariableDesignation['_content']>>(value),
-		'VariableDesignation.content',
-		TSKindId.Identifier,
-		['_']
-	);
+	const _content = kindIdStorage<NonNullable<T.VariableDesignation['_content']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, '_variable_designation', { content: _content });
 	const node = {
@@ -11092,15 +10966,12 @@ export function buildParenthesizedVariableDesignation(
 	>
 ): T.ParenthesizedVariableDesignation.Bound {
 	currentHandle()?.admit?.(TSKindId.ParenthesizedVariableDesignation, children);
-	const _variable_designation = rejectKeywordText(
-		admitSplicedEnvelope<NonNullable<T.ParenthesizedVariableDesignation['_variable_designation']>>(
-			rejectBareText(children, 'ParenthesizedVariableDesignation.variableDesignations', 'buildIdentifier(\u2026)'),
-			[TSKindId.VariableDesignation, 'content', 'variable_designation'],
-			'ParenthesizedVariableDesignation.variableDesignations'
-		),
-		'ParenthesizedVariableDesignation.variableDesignations',
-		TSKindId.Identifier,
-		['_']
+	const _variable_designation = admitSplicedEnvelope<
+		NonNullable<T.ParenthesizedVariableDesignation['_variable_designation']>
+	>(
+		rejectBareText(children, 'ParenthesizedVariableDesignation.variableDesignations', 'buildIdentifier(\u2026)'),
+		[TSKindId.VariableDesignation, 'content', 'variable_designation'],
+		'ParenthesizedVariableDesignation.variableDesignations'
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -13828,31 +13699,7 @@ export function buildMemberAccessExpression<
 ): T.MemberAccessExpression.Bound;
 export function buildMemberAccessExpression(config: T.MemberAccessExpression.Config): T.MemberAccessExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.MemberAccessExpression, [config]);
-	const _expression = rejectKeywordText(
-		kindIdStorage<NonNullable<T.MemberAccessExpression['_expression']>>(config.expression),
-		'MemberAccessExpression.expression',
-		TSKindId.Identifier,
-		[
-			'bool',
-			'byte',
-			'char',
-			'decimal',
-			'double',
-			'float',
-			'int',
-			'long',
-			'object',
-			'sbyte',
-			'short',
-			'string',
-			'uint',
-			'ulong',
-			'ushort',
-			'nint',
-			'nuint',
-			'void'
-		]
-	);
+	const _expression = kindIdStorage<NonNullable<T.MemberAccessExpression['_expression']>>(config.expression);
 	const _operator = kindIdStorage<NonNullable<T.MemberAccessExpression['_operator']>>(config.operator);
 	const _name = config.name;
 	const handle = currentHandle();
@@ -16811,6 +16658,16 @@ export function objectIdentifier$view(literal: Held, holder: Held): T.Identifier
 	return node as unknown as T.Identifier.Bound;
 }
 
+export function buildIdentifier_unguarded(text: string): LeafLiteral<T.Identifier.Bound['$type']> {
+	if (typeof text !== 'string') throw new Error(`identifier: text must be a string: ${describeValue(text)}`);
+	if (text.length === 0) throw new Error(`identifier: text must be non-empty`);
+	if (!_leafRe_buildIdentifier.test(text))
+		throw new Error(`identifier: text does not match pattern: ${describeValue(text)}`);
+	return leafLiteral(TSKindId.Identifier as const, text, objectIdentifier$view) as unknown as LeafLiteral<
+		T.Identifier.Bound['$type']
+	>;
+}
+
 export function buildPreprocIf<
 	ConditionSlot extends T.PreprocIf.Config['condition'],
 	PreprocIfText2Slot extends T.PreprocIf.Config['preprocIfText2'],
@@ -16829,12 +16686,7 @@ export function buildPreprocIf<
 ): T.PreprocIf.Bound;
 export function buildPreprocIf(config: T.PreprocIf.Config): T.PreprocIf.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocIf, [config]);
-	const _condition = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocIf['_condition']>>(config.condition),
-		'PreprocIf.condition',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _condition = kindIdStorage<NonNullable<T.PreprocIf['_condition']>>(config.condition);
 	const _preproc_if_text2 = config.preprocIfText2;
 	const _declarations = listStorage<NonNullable<T.PreprocIf['_declarations']>>(config.declarations ?? []);
 	const _alternative = config.alternative;
@@ -17026,12 +16878,7 @@ export function buildPreprocElif<
 ): T.PreprocElif.Bound;
 export function buildPreprocElif(config: T.PreprocElif.Config): T.PreprocElif.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocElif, [config]);
-	const _condition = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocElif['_condition']>>(config.condition),
-		'PreprocElif.condition',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _condition = kindIdStorage<NonNullable<T.PreprocElif['_condition']>>(config.condition);
 	const _preproc_if_text2 = config.preprocIfText2;
 	const _declarations = listStorage<NonNullable<T.PreprocElif['_declarations']>>(config.declarations ?? []);
 	const _alternative = config.alternative;
@@ -17144,12 +16991,7 @@ export function buildPreprocIfInTopLevel<
 ): T.PreprocIfInTopLevel.Bound;
 export function buildPreprocIfInTopLevel(config: T.PreprocIfInTopLevel.Config): T.PreprocIfInTopLevel.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocIfInTopLevel, [config]);
-	const _condition = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocIfInTopLevel['_condition']>>(config.condition),
-		'PreprocIfInTopLevel.condition',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _condition = kindIdStorage<NonNullable<T.PreprocIfInTopLevel['_condition']>>(config.condition);
 	const _preproc_if_text2 = config.preprocIfText2;
 	const _elements = listStorage<NonNullable<T.PreprocIfInTopLevel['_elements']>>(config.elements ?? [], kindIdStorage);
 	const _alternative = config.alternative;
@@ -17355,12 +17197,7 @@ export function buildPreprocElifInTopLevel<
 ): T.PreprocElifInTopLevel.Bound;
 export function buildPreprocElifInTopLevel(config: T.PreprocElifInTopLevel.Config): T.PreprocElifInTopLevel.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocElifInTopLevel, [config]);
-	const _condition = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocElifInTopLevel['_condition']>>(config.condition),
-		'PreprocElifInTopLevel.condition',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _condition = kindIdStorage<NonNullable<T.PreprocElifInTopLevel['_condition']>>(config.condition);
 	const _preproc_if_text2 = config.preprocIfText2;
 	const _elements = listStorage<NonNullable<T.PreprocElifInTopLevel['_elements']>>(
 		config.elements ?? [],
@@ -17484,12 +17321,7 @@ export function buildPreprocIfInExpression<
 ): T.PreprocIfInExpression.Bound;
 export function buildPreprocIfInExpression(config: T.PreprocIfInExpression.Config): T.PreprocIfInExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocIfInExpression, [config]);
-	const _condition = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocIfInExpression['_condition']>>(config.condition),
-		'PreprocIfInExpression.condition',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _condition = kindIdStorage<NonNullable<T.PreprocIfInExpression['_condition']>>(config.condition);
 	const _preproc_if_text2 = config.preprocIfText2;
 	const _expression = kindIdStorage<NonNullable<T.PreprocIfInExpression['_expression']>>(config.expression);
 	const _alternative = config.alternative;
@@ -17650,12 +17482,7 @@ export function buildPreprocElifInExpression(
 	config: T.PreprocElifInExpression.Config
 ): T.PreprocElifInExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocElifInExpression, [config]);
-	const _condition = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocElifInExpression['_condition']>>(config.condition),
-		'PreprocElifInExpression.condition',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _condition = kindIdStorage<NonNullable<T.PreprocElifInExpression['_condition']>>(config.condition);
 	const _preproc_if_text2 = config.preprocIfText2;
 	const _expression = kindIdStorage<NonNullable<T.PreprocElifInExpression['_expression']>>(config.expression);
 	const _alternative = config.alternative;
@@ -17770,12 +17597,7 @@ export function buildPreprocIfInEnumMemberDeclaration(
 	config: T.PreprocIfInEnumMemberDeclaration.Config
 ): T.PreprocIfInEnumMemberDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocIfInEnumMemberDeclaration, [config]);
-	const _condition = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocIfInEnumMemberDeclaration['_condition']>>(config.condition),
-		'PreprocIfInEnumMemberDeclaration.condition',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _condition = kindIdStorage<NonNullable<T.PreprocIfInEnumMemberDeclaration['_condition']>>(config.condition);
 	const _preproc_if_text2 = config.preprocIfText2;
 	const _enum_member_declaration = config.enumMemberDeclaration;
 	const _alternative = config.alternative;
@@ -18012,12 +17834,7 @@ export function buildPreprocElifInEnumMemberDeclaration(
 	config: T.PreprocElifInEnumMemberDeclaration.Config
 ): T.PreprocElifInEnumMemberDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocElifInEnumMemberDeclaration, [config]);
-	const _condition = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocElifInEnumMemberDeclaration['_condition']>>(config.condition),
-		'PreprocElifInEnumMemberDeclaration.condition',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _condition = kindIdStorage<NonNullable<T.PreprocElifInEnumMemberDeclaration['_condition']>>(config.condition);
 	const _preproc_if_text2 = config.preprocIfText2;
 	const _enum_member_declaration = config.enumMemberDeclaration;
 	const _alternative = config.alternative;
@@ -18156,12 +17973,7 @@ export function buildPreprocIfInAttributeList(
 	config: T.PreprocIfInAttributeList.Config
 ): T.PreprocIfInAttributeList.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocIfInAttributeList, [config]);
-	const _condition = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocIfInAttributeList['_condition']>>(config.condition),
-		'PreprocIfInAttributeList.condition',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _condition = kindIdStorage<NonNullable<T.PreprocIfInAttributeList['_condition']>>(config.condition);
 	const _preproc_if_text2 = config.preprocIfText2;
 	const _attribute_list = config.attributeList;
 	const _alternative = config.alternative;
@@ -18363,12 +18175,7 @@ export function buildPreprocElifInAttributeList(
 	config: T.PreprocElifInAttributeList.Config
 ): T.PreprocElifInAttributeList.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocElifInAttributeList, [config]);
-	const _condition = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocElifInAttributeList['_condition']>>(config.condition),
-		'PreprocElifInAttributeList.condition',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _condition = kindIdStorage<NonNullable<T.PreprocElifInAttributeList['_condition']>>(config.condition);
 	const _preproc_if_text2 = config.preprocIfText2;
 	const _attribute_list = config.attributeList;
 	const _alternative = config.alternative;
@@ -18521,12 +18328,8 @@ export function buildPreprocParenthesizedExpression(
 		| T.PreprocParenthesizedExpression
 	>
 ): T.PreprocParenthesizedExpression.Bound {
-	const _preproc_expression = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocParenthesizedExpression['_preproc_expression']>>(value),
-		'PreprocParenthesizedExpression.preprocExpression',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _preproc_expression =
+		kindIdStorage<NonNullable<T.PreprocParenthesizedExpression['_preproc_expression']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'preproc_parenthesized_expression', { preprocExpression: _preproc_expression });
@@ -18612,12 +18415,7 @@ export function buildUnaryExpression(
 		| T.PreprocParenthesizedExpression
 	>
 ): T.UnaryExpression.Bound {
-	const _argument = rejectKeywordText(
-		kindIdStorage<NonNullable<T.UnaryExpression['_argument']>>(value),
-		'UnaryExpression.argument',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _argument = kindIdStorage<NonNullable<T.UnaryExpression['_argument']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'unary_expression', { argument: _argument });
 	const node = {
@@ -18683,19 +18481,9 @@ export function buildPreprocBinaryExpression(
 	config: T.PreprocBinaryExpression.Config
 ): T.PreprocBinaryExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocBinaryExpression, [config]);
-	const _left = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocBinaryExpression['_left']>>(config.left),
-		'PreprocBinaryExpression.left',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _left = kindIdStorage<NonNullable<T.PreprocBinaryExpression['_left']>>(config.left);
 	const _operator = kindIdStorage<NonNullable<T.PreprocBinaryExpression['_operator']>>(config.operator);
-	const _right = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocBinaryExpression['_right']>>(config.right),
-		'PreprocBinaryExpression.right',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _right = kindIdStorage<NonNullable<T.PreprocBinaryExpression['_right']>>(config.right);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'preproc_binary_expression', { left: _left, operator: _operator, right: _right });
@@ -22445,12 +22233,7 @@ export function buildCallingConventionArm(
 	>
 ): T.CallingConventionArm.Bound {
 	currentHandle()?.admit?.(TSKindId.CallingConventionArm, children);
-	const _element = rejectKeywordText(
-		rejectBareText(children, 'CallingConventionArm.elements', 'buildIdentifier(\u2026)'),
-		'CallingConventionArm.elements',
-		TSKindId.Identifier,
-		['Cdecl', 'Stdcall', 'Thiscall', 'Fastcall']
-	);
+	const _element = rejectBareText(children, 'CallingConventionArm.elements', 'buildIdentifier(\u2026)');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'calling_convention_arm', { elements: _element });
 	const node = {

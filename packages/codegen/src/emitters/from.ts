@@ -29,7 +29,7 @@ import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
 import { classifyFactoryShape, slotLiteralValues, resolveSingleFieldFactorySlot, lexedContentSlot, classifyFromEmission } from '../compiler/model/shared.ts';
-import { admitStatement, fieldElementType, childElementType, looseFoldBuiltType, kindEnumMemberDiscriminants, keywordArmTextMapExpr, separatedListSurface, spellingTypeOf, listOptionKeys, leadingOptionsSplit, spellingKeysOf, slotStorageCoercion, splicedEnvelopeKindExprs, storageCallExpr, hoistedListKind, isListKind } from './factories.ts';
+import { admitStatement, fieldElementType, childElementType, looseFoldBuiltType, kindEnumMemberDiscriminants, keywordArmTextMapExpr, separatedListSurface, spellingTypeOf, listOptionKeys, leadingOptionsSplit, spellingKeysOf, slotStorageCoercion, splicedEnvelopeKindExprs, storageCallExpr, hoistedListKind, isListKind, wordMakerOf, wordSiteOf } from './factories.ts';
 import { listSpreadTarget } from '../compiler/model/factories.ts';
 import { buildSeparatedListContentSlot } from './wrap.ts';
 import { refineDefaultOf } from './refine-emit.ts';
@@ -80,9 +80,15 @@ function buildKindInterner(
 	supertypeByKey: Map<string, string>,
 	kindTableIndex: Map<string, number>,
 	kindTableLiterals: string[],
-	namedEntries: Map<string, string>
+	namedEntries: Map<string, string>,
+	siteTableLiterals: string[]
 ): KindInterner {
-	return (kinds: readonly string[]): string => {
+	const site = (refused: ReadonlyMap<string, string>): string => {
+		const key = asciiJson([...refused]);
+		const idx = siteTableLiterals.indexOf(key);
+		return `_S${idx === -1 ? siteTableLiterals.push(key) - 1 : idx}`;
+	};
+	const kindsOf = (kinds: readonly string[]): string => {
 		const superKey = [...kinds].sort().join('\n');
 		const superName = supertypeByKey.get(superKey);
 		if (superName !== undefined) {
@@ -100,6 +106,7 @@ function buildKindInterner(
 		}
 		return `_K${idx}`;
 	};
+	return Object.assign(kindsOf, { site });
 }
 
 const RAW_IMPORT = `import * as RawBuilders from './raw.js';`;
@@ -247,8 +254,8 @@ function coercerOptionsForm(kind: string, nodeMap: NodeMap, kindEntries: readonl
 	});
 }
 
-function emitInternedKindTable(lines: string[], namedEntries: Map<string, string>, kindTableLiterals: string[]): void {
-	if (kindTableLiterals.length > 0 || namedEntries.size > 0) {
+function emitInternedKindTable(lines: string[], namedEntries: Map<string, string>, kindTableLiterals: string[], siteTableLiterals: readonly string[]): void {
+	if (kindTableLiterals.length > 0 || namedEntries.size > 0 || siteTableLiterals.length > 0) {
 		lines.push('// Interned resolver kind lists (dedup)');
 		for (const [name, literal] of namedEntries) {
 			lines.push(`const ${name}: readonly string[] = ${literal};`);
@@ -256,6 +263,7 @@ function emitInternedKindTable(lines: string[], namedEntries: Map<string, string
 		for (let i = 0; i < kindTableLiterals.length; i++) {
 			lines.push(`const _K${i}: readonly string[] = ${kindTableLiterals[i]};`);
 		}
+		for (const [i, literal] of siteTableLiterals.entries()) lines.push(`const _S${i}: ReadonlyMap<string, string> = new Map(${literal});`);
 		lines.push('');
 	}
 }
@@ -446,7 +454,7 @@ function emitBranchFrom(
 	const { inputType, inputOptional } = buildBranchSignatureParts(node, factory, opt);
 	const resolverSlots = slots;
 	for (const f of resolverSlots) {
-		const body = resolveFieldCall('value', f, isMultiple(f), nodeMap, intern, true, undefined, kindEntries);
+		const body = resolveFieldCall('value', f, isMultiple(f), nodeMap, intern, true, undefined, kindEntries, typeName);
 		const key = asciiJson(f.propertyName);
 		// `input` being optional (argumentOptional) only ever leaves ONE
 		// required field forwarding to an empty-constructible target — the
@@ -482,7 +490,7 @@ function emitBranchFrom(
 	const fieldValue = (f: AssembledNonterminal, valueExpr: string): string =>
 		resolverFor.has(f.propertyName)
 			? `${fieldResolverName(typeName, f)}(${valueExpr})`
-			: resolveFieldCall(valueExpr, f, isMultiple(f), nodeMap, intern, true, undefined, kindEntries);
+			: resolveFieldCall(valueExpr, f, isMultiple(f), nodeMap, intern, true, undefined, kindEntries, typeName);
 	const fullForm = canDirectFactoryCall ? nodeStorage.fullForm : undefined;
 	const spelled = fullForm === undefined ? [] : spelledOptionSlots(node, fullForm);
 	const siblings = fullForm === undefined ? [] : siblingLeads(nodeMap, node);
@@ -661,7 +669,7 @@ function emitBranchFrom(
 						: `_resolveByKind(${asciiJson(forwardedTarget.kind)}, _child as _LooseFieldInput, options[0])`;
 			const resolved =
 				forwardedTarget === undefined
-					? resolveFieldCall(numeric ? '_value' : inputExpr, soleField, isMultiple(soleField), nodeMap, intern, true, undefined, kindEntries)
+					? resolveFieldCall(numeric ? '_value' : inputExpr, soleField, isMultiple(soleField), nodeMap, intern, true, undefined, kindEntries, typeName)
 					: isRequired(soleField)
 						? forwardedChild
 						: `(_child === undefined ? undefined : ${forwardedChild})`;
@@ -814,7 +822,7 @@ function emitRepeatedChildrenFrom(
 		kindEntries,
 		ctx,
 		slot.propertyName,
-		(varExpr) => call(resolvable ? resolveFieldCall(varExpr, slot, true, nodeMap, intern, false, elementType, kindEntries) : varExpr),
+		(varExpr) => call(resolvable ? resolveFieldCall(varExpr, slot, true, nodeMap, intern, false, elementType, kindEntries, nodeMap.nodes.get(kind)!.typeName) : varExpr),
 		leadingOptions
 	);
 }
@@ -848,7 +856,7 @@ function emitSingularChildrenFrom(
 				]),
 		`  return ${factory}(${
 			resolvesLooseInput(slot, nodeMap)
-				? resolveFieldCall('input', slot, false, nodeMap, intern, false, elementType, kindEntries)
+				? resolveFieldCall('input', slot, false, nodeMap, intern, false, elementType, kindEntries, nodeMap.nodes.get(kind)!.typeName)
 				: `input as Parameters<typeof ${factory}>[0]`
 		});`
 	]);
@@ -943,7 +951,7 @@ function emitSeparatedListFrom(
 	const tagKinds = [...new Set([...(wrapperKind === undefined ? [] : [wrapperKind]), ...elementKinds.leafKinds, ...elementKinds.branchKinds])];
 	const resolvable = slotLiteralValues(elementSlot).length === 0;
 	const resolvedElements = (varExpr: string): string =>
-		resolvable ? resolveFieldCall(varExpr, elementSlot, true, nodeMap, intern, false, elemType, kindEntries) : varExpr;
+		resolvable ? resolveFieldCall(varExpr, elementSlot, true, nodeMap, intern, false, elemType, kindEntries, node.typeName) : varExpr;
 
 	const elementsType = nodeStorage.nonEmpty ? `NonEmptyArray<Admit<${elemType}>>` : `Admit<${elemType}>[]`;
 	const spreadElements = (varExpr: string): string => `...(${varExpr} as unknown as ${elementsType})`;
@@ -1012,7 +1020,10 @@ function emitKeywordFrom(node: LeafFromNode): string {
 	].join('\n');
 }
 
-type KindInterner = (kinds: readonly string[]) => string;
+interface KindInterner {
+	(kinds: readonly string[]): string;
+	readonly site: (refused: ReadonlyMap<string, string>) => string;
+}
 
 function stringLeafTypesOf(slot: AssembledNonterminal, nodeMap: NodeMap): string | undefined {
 	const leaves = slotResolverKinds(slot, nodeMap).leafKinds.flatMap((kind) => {
@@ -1029,7 +1040,8 @@ function buildSingleKindFastPath(
 	altKindExprs: readonly string[],
 	fieldMultiple: boolean,
 	elementType?: string,
-	optionalSlot = false
+	optionalSlot = false,
+	site?: string
 ): string | undefined {
 	const total = leafKinds.length + branchKinds.length;
 	if (total !== 1) return undefined;
@@ -1046,7 +1058,8 @@ function buildSingleKindFastPath(
 	const altArg = !isLeaf && altKindExprs.length > 0 ? `, [${altKindExprs.join(', ')}]` : '';
 	const optionalArg =
 		specialized === '_resolveOneBranch' && optionalSlot ? `${altArg === '' ? ', undefined' : ''}, true` : '';
-	return `${specialized}${tArg}(${prop}, ${asciiJson(kindName)}${altArg}${optionalArg})`;
+	const siteArg = isLeaf && site !== undefined ? `, ${site}` : '';
+	return `${specialized}${tArg}(${prop}, ${asciiJson(kindName)}${altArg}${optionalArg}${siteArg})`;
 }
 
 function altKindDiscriminants(
@@ -1115,14 +1128,16 @@ function buildInternedArrayResolverCall(
 	fieldMultiple: boolean,
 	intern: KindInterner,
 	elementType?: string,
-	defaultArmKind?: string
+	defaultArmKind?: string,
+	site?: string
 ): string {
 	const leafArr = intern(leafKinds);
 	const branchArr = intern(branchKinds);
 	const helper = fieldMultiple ? '_resolveMany' : '_resolveOne';
 	const tArg = elementType ? `<${elementType}>` : '';
-	const defaultArg = defaultArmKind === undefined ? '' : `, ${asciiJson(defaultArmKind)}`;
-	return `${helper}${tArg}(${prop}, ${leafArr}, ${branchArr}${defaultArg})`;
+	const defaultArg = defaultArmKind === undefined ? (site === undefined ? '' : ', undefined') : `, ${asciiJson(defaultArmKind)}`;
+	const siteArg = site === undefined ? '' : `, ${site}`;
+	return `${helper}${tArg}(${prop}, ${leafArr}, ${branchArr}${defaultArg}${siteArg})`;
 }
 
 function resolveFieldCall(
@@ -1133,7 +1148,8 @@ function resolveFieldCall(
 	intern: KindInterner,
 	applyKeywordPresence: boolean,
 	elementTypeOverride: string | undefined,
-	kindEntries: readonly KindEnumEntry[]
+	kindEntries: readonly KindEnumEntry[],
+	owner: string
 ): string {
 	if (applyKeywordPresence) {
 		const kwCall = keywordPresenceResolverCall(prop, field, nodeMap);
@@ -1146,7 +1162,7 @@ function resolveFieldCall(
 			? keywordArmTextMapExpr(field as AssembledNonterminal, nodeMap, kindEntries)
 			: '[]';
 	if (keywords === '[]')
-		return storedFieldCall(prop, field, storageInfo, fieldMultiple, nodeMap, intern, elementTypeOverride, kindEntries);
+		return storedFieldCall(prop, field, storageInfo, fieldMultiple, nodeMap, intern, elementTypeOverride, kindEntries, owner);
 	if (!fieldMultiple) {
 		const resolved = storedFieldCall(
 			prop,
@@ -1156,11 +1172,12 @@ function resolveFieldCall(
 			nodeMap,
 			intern,
 			elementTypeOverride,
-			kindEntries
+			kindEntries,
+			owner
 		);
 		return `_keywordOr(${prop}, ${keywords}, () => ${resolved})`;
 	}
-	const element = storedFieldCall('_e', field, storageInfo, false, nodeMap, intern, elementTypeOverride, kindEntries);
+	const element = storedFieldCall('_e', field, storageInfo, false, nodeMap, intern, elementTypeOverride, kindEntries, owner);
 	return `listStorage(${prop} == null ? [] : Array.isArray(${prop}) ? ${prop} : [${prop}], (_e: _LooseFieldInput) => _keywordOf(_e, ${keywords}) ?? ${element})`;
 }
 
@@ -1179,9 +1196,12 @@ function storedFieldCall(
 	nodeMap: NodeMap,
 	intern: KindInterner,
 	elementTypeOverride: string | undefined,
-	kindEntries: readonly KindEnumEntry[]
+	kindEntries: readonly KindEnumEntry[],
+	owner: string
 ): string {
 	const { leafKinds, branchKinds, tokenKinds } = slotResolverKinds(field, nodeMap);
+	const refused = 'name' in field ? wordSiteOf(field as AssembledNonterminal, nodeMap, kindEntries) : undefined;
+	const site = refused === undefined ? undefined : `${intern.site(refused)}, ${asciiJson(`${owner}.${(field as AssembledNonterminal).propertyName}`)}`;
 
 	const elementType =
 		elementTypeOverride ?? ('name' in field ? fieldElementType(field as AssembledNonterminal, nodeMap, kindEntries) : undefined);
@@ -1200,9 +1220,10 @@ function storedFieldCall(
 			],
 			fieldMultiple,
 			elementType,
-			'name' in field && !isRequired(field as AssembledNonterminal)
+			'name' in field && !isRequired(field as AssembledNonterminal),
+			site
 		) ??
-		buildInternedArrayResolverCall(value, leafKinds, branchKinds, fieldMultiple, intern, elementType, defaultArmKindOf(field, nodeMap));
+		buildInternedArrayResolverCall(value, leafKinds, branchKinds, fieldMultiple, intern, elementType, defaultArmKindOf(field, nodeMap), site);
 	const baseCall = callFor(prop);
 	if (storageInfo?.kind !== 'kindEnum' && storageInfo?.kind !== 'mixedEnum') return baseCall;
 	const coercion = slotStorageCoercion(field as AssembledNonterminal, nodeMap, kindEntries, true, storageInfo);
@@ -1240,6 +1261,11 @@ export function leafTextChecks(nodeMap: NodeMap, kindEntries: readonly KindEnumE
 	return buildLeafRegistryEntries(nodeMap, kindEntries).textChecks;
 }
 
+function wordEntryOf(node: AssembledNode, nodeMap: NodeMap): string {
+	const maker = wordMakerOf(node, nodeMap);
+	return maker === undefined ? '' : `, word: F.${maker}`;
+}
+
 function buildLeafRegistryEntries(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): LeafRegistry {
 	const registryEntries: string[] = [];
 	const textChecks: TextKindCheck[] = [];
@@ -1269,7 +1295,7 @@ function buildLeafRegistryEntries(nodeMap: NodeMap, kindEntries: readonly KindEn
 			}
 			case 'stored':
 				textChecks.push({ kind, pattern: entry.pattern });
-				registryEntries.push(`  ${asciiJson(kind)}: { pattern: F.${entry.guard.constName}, factory: ${factory} },`);
+				registryEntries.push(`  ${asciiJson(kind)}: { pattern: F.${entry.guard.constName}, factory: ${factory}${wordEntryOf(node, nodeMap)} },`);
 				break;
 		}
 	}
@@ -1296,8 +1322,8 @@ function emitResolveByKindHelper(lines: string[]): void {
 	lines.push('  throw new Error(`the $type tag ${JSON.stringify(tag)} is not a kind id of [${candidates.join(", ")}]`);');
 	lines.push('}');
 	lines.push('');
-	lines.push('function _resolveByName(kind: string, rest: _LooseFieldInput, options?: object): unknown {');
-	lines.push('  if (_isFromKind(kind)) return _resolveByKind(kind, rest, options);');
+	lines.push('function _resolveByName(kind: string, rest: _LooseFieldInput, options?: object, refused?: ReadonlyMap<string, string>, where?: string): unknown {');
+	lines.push('  if (_isFromKind(kind)) return _resolveByKind(kind, rest, options, refused, where);');
 	lines.push('  return _buildWithOptions(kind, rest, options ?? {});');
 	lines.push('}');
 	lines.push('');
@@ -1336,10 +1362,12 @@ function emitResolveByKindHelper(lines: string[]): void {
 	lines.push('  kind: K,');
 	lines.push('  rest: _LooseFieldInput,');
 	lines.push('  options?: object,');
+	lines.push('  refused?: ReadonlyMap<string, string>,');
+	lines.push('  where?: string,');
 	lines.push('): ReturnType<_FromMap[K]> {');
 	lines.push('  const config = typeof rest === "object" && rest !== null && !Array.isArray(rest) && !isNodeValue(rest);');
 	lines.push('  const text = kind in _leafRegistry && config ? (rest as { text?: unknown }).text : undefined;');
-	lines.push('  if (typeof text === "string") return _buildGuardedText(text, kind) as ReturnType<_FromMap[K]>;');
+	lines.push('  if (typeof text === "string") return _buildGuardedText(text, kind, refused, where) as ReturnType<_FromMap[K]>;');
 	lines.push('  if (options !== undefined && (kind in _fromOptioned || Object.keys(_defined(options)).length > 0)) return _buildWithOptions(kind, rest, options) as ReturnType<_FromMap[K]>;');
 	lines.push('  const fn = _fromMap[kind] as (rest: _LooseFieldInput) => ReturnType<_FromMap[K]>;');
 	lines.push('  if (!(kind in _leafRegistry) || !config) return fn(_untagged(kind, rest));');
@@ -1443,6 +1471,8 @@ function emitResolveOneHelper(lines: string[], resolvesScalars: boolean): void {
 	lines.push('  leafKinds: readonly string[],');
 	lines.push('  branchKinds: readonly string[],');
 	lines.push('  defaultArm?: string,');
+	lines.push('  refused?: ReadonlyMap<string, string>,');
+	lines.push('  where?: string,');
 	lines.push('): Admit<T> {');
 	lines.push('  if (v === undefined || v === null) return v as Admit<T>;');
 	lines.push(
@@ -1470,10 +1500,10 @@ function emitResolveOneHelper(lines: string[], resolvesScalars: boolean): void {
 	lines.push('  }');
 	if (resolvesScalars) emitScalarFallthrough(lines);
 	lines.push('  if (typeof v === "string") {');
-	lines.push('    const leaf = _resolveBareText(v, [...leafKinds, ...branchKinds]);');
+	lines.push('    const leaf = _resolveBareText(v, [...leafKinds, ...branchKinds], refused, where);');
 	lines.push('    if (leaf !== undefined) return leaf as Admit<T>;');
 	lines.push(
-		'    if (branchKinds.length === 0 && leafKinds.length === 1) return _resolveOneLeaf<T>(v, leafKinds[0]!);'
+		'    if (branchKinds.length === 0 && leafKinds.length === 1) return _resolveOneLeaf<T>(v, leafKinds[0]!, refused, where);'
 	);
 	lines.push(
 		'    if (branchKinds.length === 0 && leafKinds.length > 1 && leafKinds.every((k) => _AFFIXED_KINDS.has(k))) {'
@@ -1493,7 +1523,7 @@ function emitResolveOneHelper(lines: string[], resolvesScalars: boolean): void {
 	lines.push('  }');
 	lines.push('  const tagged = _splitTag(v);');
 	lines.push('  if (tagged !== undefined) {');
-	lines.push('    const built = _resolveByName(_fromOfTag(tagged.tag, [...leafKinds, ...branchKinds]), tagged.rest) as _LooseFieldInput;');
+	lines.push('    const built = _resolveByName(_fromOfTag(tagged.tag, [...leafKinds, ...branchKinds]), tagged.rest, undefined, refused, where) as _LooseFieldInput;');
 	lines.push(
 		'    return (isNodeValue(built) ? _resolveOne<T>(built, leafKinds, branchKinds, defaultArm) : built) as Admit<T>;'
 	);
@@ -1702,6 +1732,7 @@ function emitResolverHelpers(
 	lines.push('  readonly values?: readonly string[];');
 	lines.push('  readonly pattern?: RegExp;');
 	lines.push('  readonly factory: (text: string) => AnyUntypedNode | number;');
+	lines.push('  readonly word?: (text: string) => AnyUntypedNode | number;');
 	lines.push('}');
 	lines.push('const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {');
 	for (const entry of registryEntries) lines.push(entry);
@@ -1713,12 +1744,18 @@ function emitResolverHelpers(
 	lines.push(`const _SLOTLESS_TEXT_KINDS: ReadonlySet<string> = new Set(${asciiJson(slotless)});`);
 	lines.push('');
 
-	lines.push('function _buildGuardedText(v: string, kind: string): AnyUntypedNode | number {');
+	lines.push('function _wordAt(v: string, word: (text: string) => AnyUntypedNode | number, refused: ReadonlyMap<string, string>, where: string | undefined): AnyUntypedNode | number {');
+	lines.push('  const reason = refused.get(v);');
+	lines.push("  if (reason !== undefined) throw new Error(`${where}: '${v}' ${reason}`);");
+	lines.push('  return word(v);');
+	lines.push('}');
+	lines.push('');
+	lines.push('function _buildGuardedText(v: string, kind: string, refused?: ReadonlyMap<string, string>, where?: string): AnyUntypedNode | number {');
 	lines.push('  const entry = _leafRegistry[kind]!;');
 	lines.push('  if (entry.values !== undefined && !entry.values.includes(v)) {');
 	lines.push('    throw new Error(`${JSON.stringify(v)} is not the text of ${kind}: expected one of ${JSON.stringify(entry.values)}`);');
 	lines.push('  }');
-	lines.push('  return entry.factory(v);');
+	lines.push('  return refused === undefined || entry.word === undefined ? entry.factory(v) : _wordAt(v, entry.word, refused, where);');
 	lines.push('}');
 	lines.push('');
 	lines.push(`const _TEXT_KINDS_BY_RANK: readonly string[] = ${asciiJson(textChecks.map((check) => check.kind))};`);
@@ -1730,14 +1767,15 @@ function emitResolverHelpers(
 	for (const [kind, leaves] of envelopeTextLeaves) lines.push(`  ${asciiJson(kind)}: ${asciiJson(leaves)},`);
 	lines.push('};');
 	lines.push('');
-	lines.push('function _resolveBareText(v: string, kinds: readonly string[]): AnyUntypedNode | number | undefined {');
+	lines.push('function _resolveBareText(v: string, kinds: readonly string[], refused?: ReadonlyMap<string, string>, where?: string): AnyUntypedNode | number | undefined {');
 	lines.push('  for (const kind of _TEXT_KINDS_BY_RANK) {');
 	lines.push('    const direct = kinds.includes(kind);');
 	lines.push('    const envelope = direct ? undefined : kinds.find((k) => _ENVELOPE_TEXT_LEAVES[k]?.includes(kind) === true && _isFromKind(k));');
 	lines.push('    if (!direct && envelope === undefined) continue;');
 	lines.push('    const entry = _leafRegistry[kind]!;');
 	lines.push('    if (!(entry.values !== undefined ? entry.values.includes(v) : entry.pattern?.test(v) === true)) continue;');
-	lines.push('    return envelope !== undefined && _isFromKind(envelope) ? _resolveByKind(envelope, v) : entry.factory(v);');
+	lines.push('    if (envelope !== undefined && _isFromKind(envelope)) return _resolveByKind(envelope, v);');
+	lines.push('    return refused === undefined || entry.word === undefined ? entry.factory(v) : _wordAt(v, entry.word, refused, where);');
 	lines.push('  }');
 	lines.push('  return undefined;');
 	lines.push('}');
@@ -1856,10 +1894,12 @@ function emitResolverHelpers(
 	lines.push('  leafKinds: readonly string[],');
 	lines.push('  branchKinds: readonly string[],');
 	lines.push('  defaultArm?: string,');
+	lines.push('  refused?: ReadonlyMap<string, string>,');
+	lines.push('  where?: string,');
 	lines.push('): readonly Admit<T>[] {');
 	lines.push('  if (v === undefined || v === null) return [];');
 	lines.push('  const arr: readonly _LooseFieldInput[] = Array.isArray(v) ? v : [v];');
-	lines.push('  return arr.map(e => _resolveOne<T>(e, leafKinds, branchKinds, defaultArm));');
+	lines.push('  return arr.map(e => _resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where));');
 	lines.push('}');
 	lines.push('');
 
@@ -1885,13 +1925,13 @@ function emitResolverHelpers(
 	lines.push('}');
 	lines.push('');
 
-	lines.push('function _resolveOneLeaf<T>(v: _LooseFieldInput, kind: string): Admit<T> {');
+	lines.push('function _resolveOneLeaf<T>(v: _LooseFieldInput, kind: string, refused?: ReadonlyMap<string, string>, where?: string): Admit<T> {');
 	lines.push('  if (v === undefined || v === null) return v as Admit<T>;');
 	lines.push('  if (isNodeValue(v)) return v as Admit<T>;');
 	if (scalar.resolves) emitScalarFallthrough(lines);
-	lines.push('  if (typeof v === "string" && _leafRegistry[kind] !== undefined) return _buildGuardedText(v, kind) as Admit<T>;');
+	lines.push('  if (typeof v === "string" && _leafRegistry[kind] !== undefined) return _buildGuardedText(v, kind, refused, where) as Admit<T>;');
 	lines.push('  const tagged = _splitTag(v);');
-	lines.push('  if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest) as Admit<T>;');
+	lines.push('  if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest, undefined, refused, where) as Admit<T>;');
 	lines.push(`  if (${UNRESOLVED_VALUE}) {`);
 	lines.push(
 		"    throw new Error(`_resolveOneLeaf: cannot resolve value to leaf kind '${kind}': ${describeValue(v)}`);"
@@ -1950,10 +1990,10 @@ function emitResolverHelpers(
 	lines.push('}');
 	lines.push('');
 
-	lines.push('function _resolveManyLeaf<T>(v: _LooseFieldInput, kind: string): readonly Admit<T>[] {');
+	lines.push('function _resolveManyLeaf<T>(v: _LooseFieldInput, kind: string, refused?: ReadonlyMap<string, string>, where?: string): readonly Admit<T>[] {');
 	lines.push('  if (v === undefined || v === null) return [];');
 	lines.push('  const arr: readonly _LooseFieldInput[] = Array.isArray(v) ? v : [v];');
-	lines.push('  return arr.map(e => _resolveOneLeaf<T>(e, kind));');
+	lines.push('  return arr.map(e => _resolveOneLeaf<T>(e, kind, refused, where));');
 	lines.push('}');
 	lines.push('');
 
@@ -1994,6 +2034,7 @@ export class FromEmitter implements CodegenEmitter<string> {
 	readonly #internKinds: KindInterner;
 	readonly #kindTableLiterals: string[];
 	readonly #namedEntries: Map<string, string>;
+	readonly #siteTableLiterals: string[];
 	readonly #preambleLines: string[];
 	readonly #output: string[] = [];
 
@@ -2005,7 +2046,8 @@ export class FromEmitter implements CodegenEmitter<string> {
 		const kindTableIndex = new Map<string, number>();
 		const kindTableLiterals: string[] = [];
 		const namedEntries = new Map<string, string>();
-		const internKinds = buildKindInterner(supertypeByKey, kindTableIndex, kindTableLiterals, namedEntries);
+		const siteTableLiterals: string[] = [];
+		const internKinds = buildKindInterner(supertypeByKey, kindTableIndex, kindTableLiterals, namedEntries, siteTableLiterals);
 
 		const lines: string[] = [GENERATED_HEADER, ''];
 		emitNamespaceImports(lines);
@@ -2016,6 +2058,7 @@ export class FromEmitter implements CodegenEmitter<string> {
 		this.#internKinds = internKinds;
 		this.#kindTableLiterals = kindTableLiterals;
 		this.#namedEntries = namedEntries;
+		this.#siteTableLiterals = siteTableLiterals;
 		this.#preambleLines = lines;
 	}
 
@@ -2058,7 +2101,7 @@ export class FromEmitter implements CodegenEmitter<string> {
 		const lines = [...this.#preambleLines];
 		emitResolverHelpers(lines, this.#ctx.nodeMap, this.#kindEntries);
 		lines.push('');
-		emitInternedKindTable(lines, this.#namedEntries, this.#kindTableLiterals);
+		emitInternedKindTable(lines, this.#namedEntries, this.#kindTableLiterals, this.#siteTableLiterals);
 		for (const block of this.#output) {
 			lines.push(block);
 			lines.push('');

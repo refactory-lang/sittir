@@ -528,12 +528,12 @@ descends into its content slot finds an arm for whichever reaches.
 
 ### `packages/codegen/src/emitters/factories.ts::buildLeafGuards`
 
-The runtime guard statements of a text-leaf factory, each a complete `if (…) throw` statement. Four guards, in run order, none conditional on a debug flag:
+The runtime guard statements of a text-leaf factory, each a complete `if (…) throw` statement, none conditional on a debug flag. It returns the first three below; the word builder's `patternLeaf` appends the fourth to its guarded builder only, and gives the three alone to the builder the loose resolvers make a word with at a site (`unguardedFactoryName`):
 
 1. **Type**, on every leaf: `typeof text !== 'string'` throws `textTypeMismatchThrow`'s message before any other guard reads the argument. A leaf builder takes a string only, and a node writes its text, so a later `length` read or `test` call would otherwise act on a node or on `undefined`; a missing argument gets the builder's own message, not a property-read `TypeError`.
 2. **Non-empty**, on every leaf whose pattern does not accept the empty string.
 3. **Pattern**, where `buildLeafReConsts` hoisted a `_leafRe_<factory>` constant: a string the constant does not match throws `patternMismatchThrow`'s message.
-4. **Reserved word**, on the grammar's word kind only, where `buildLeafReConsts` hoisted a `_reservedWords_<factory>` set: text in the grammar's declared `reserved.global` wordset throws `<kind>: '<text>' is a reserved word`. The set is the grammar's own declaration read through `reservedWordset`, never a collected keyword list: a contextual keyword the grammar admits as an identifier (python `print`, `match`, `exec`) is not in it, and a grammar that declares no wordset (typescript and rust today) gets no guard. The builder has no slot context, so its message cannot name a keyword arm; the slot-side check is `keywordTextRejection`.
+4. **Reserved word**, on the grammar's word kind only, where `buildLeafReConsts` hoisted a `_reservedWords_<factory>` set: text in the grammar's declared `reserved.global` wordset throws `<kind>: '<text>' is a reserved word`. The set is the grammar's own declaration read through `reservedWordset`, never a collected keyword list: a contextual keyword the grammar admits as an identifier (python `print`, `match`, `exec`) is not in it, and a grammar that declares no wordset (typescript and rust today) gets no guard. The builder has no slot context, so its message cannot name a keyword arm; a slot's own words are checked where the loose resolver makes the word (`wordSiteOf`).
 
 ### `packages/codegen/src/emitters/factories.ts::childElementType`
 
@@ -1173,6 +1173,8 @@ The grammar's `GrammarTypeMap`: `namespaces` is its `NamespaceMap`, `empty` pair
  */
 ```
 
+Its `site` member interns a word site's refused-word map into `siteTableLiterals` by its entries' JSON, numbering the constants `_S<n>` in first-use order.
+
 ### `packages/codegen/src/emitters/from.ts::emitNamespaceImports`
 
 ```text
@@ -1283,6 +1285,8 @@ so no kind-to-text table is needed here.
  * @param kindTableLiterals - Array of numbered JSON kind-list literals.
  */
 ```
+
+After the kind lists it declares each interned word site as `const _S<n>: ReadonlyMap<string, string> = new Map(<entries>)`.
 
 ### `packages/codegen/src/emitters/from.ts::leaf`
 
@@ -1631,7 +1635,7 @@ elements: the leading options object is split off before it is called.
 // (`altKindDiscriminants`) — no runtime `kindIdFromName` re-resolution.
 ```
 
-A single branch kind at an optional slot resolves through `_resolveOneBranch(value, kind, alt, true)`: the trailing flag marks the slot optional, so an empty array is the slot absent (`undefined`) instead of an elements node the non-empty guard would reject. A required slot passes no flag.
+A single branch kind at an optional slot resolves through `_resolveOneBranch(value, kind, alt, true)`: the trailing flag marks the slot optional, so an empty array is the slot absent (`undefined`) instead of an elements node the non-empty guard would reject. A required slot passes no flag. A leaf call takes the slot's site last (`_S<n>, '<Kind>.<slot>'`) when the slot has one; a branch call never does, since text sent to a branch becomes a word in that branch's own slot.
 
 ### `packages/codegen/src/emitters/from.ts::altKindDiscriminants`
 
@@ -1678,6 +1682,8 @@ A single branch kind at an optional slot resolves through `_resolveOneBranch(val
 // generic helpers, so call sites that have field metadata provide it.
 ```
 
+A slot with a word site passes it after the default arm (`undefined` in its place when there is none): `_resolveOne(v, _K1, _K2, undefined, _S0, 'Kind.slot')`.
+
 ### `packages/codegen/src/emitters/from.ts::keywordPresenceResolverCall`
 
 ```text
@@ -1721,7 +1727,7 @@ A single branch kind at an optional slot resolves through `_resolveOneBranch(val
  */
 ```
 
-Every text kind's check is built once as a `TextKindCheck` — fixed `values` for a visible fixed-text leaf, the compiled `pattern` (`anchoredLeafRegex`, or the token interior's `su` regex) otherwise — and the registry row carries that same check, so the emitted row and `leafTextChecks` cannot drift. A pattern row names the leaf builder's own guard constant (`F._leafRe_<factory>`, from `leafReDeclaration`; an alias names its pattern leaf's constant), and a lexed row compiles the interior through `interiorPattern`; the registry never prints a regex of its own. The checks come back ordered by `rankTextKinds`, and their kinds are emitted as `_TEXT_KINDS_BY_RANK`. Which kinds have a row, and in which form, is `builtFromText`'s answer; this function only writes the row each form takes. Hidden and visible leaves register alike.
+Every text kind's check is built once as a `TextKindCheck` — fixed `values` for a visible fixed-text leaf, the compiled `pattern` (`anchoredLeafRegex`, or the token interior's `su` regex) otherwise — and the registry row carries that same check, so the emitted row and `leafTextChecks` cannot drift. A pattern row names the leaf builder's own guard constant (`F._leafRe_<factory>`, from `leafReDeclaration`; an alias names its pattern leaf's constant), and a lexed row compiles the interior through `interiorPattern`; the registry never prints a regex of its own. A word kind's row also carries the builder a site makes the word with (`wordEntryOf`). The checks come back ordered by `rankTextKinds`, and their kinds are emitted as `_TEXT_KINDS_BY_RANK`. Which kinds have a row, and in which form, is `builtFromText`'s answer; this function only writes the row each form takes. Hidden and visible leaves register alike.
 
 ```text
 // ---------------------------------------------------------------------------
@@ -5624,15 +5630,7 @@ Emits the wrap function for a `'list'`-classified kind. The list's own view (`li
 
 ### `packages/codegen/src/emitters/from.ts::KindInterner`
 
-```text
-/** Interner signature passed through the resolver emitter calls. */
-```
-
-```text
-// ---------------------------------------------------------------------------
-// Field-level resolver call generation
-// ---------------------------------------------------------------------------
-```
+The module's interner, passed through every resolver emitter call: called with a kind list it returns that list's constant (`_K<n>`, or a supertype's `_super_<name>`); its `site` returns the constant of a word site's refused-word map (`_S<n>`, `wordSiteOf`). One closure owns both tables, so every emitter that can resolve a slot can name its site without another parameter.
 
 ### `packages/codegen/src/emitters/is.ts::EmitIsConfig::generatedIdTables`
 
@@ -8491,11 +8489,7 @@ The slot's keyword-arm rows: `kindEnumTextEntries` filtered to `keyword`. The si
 
 ### `packages/codegen/src/emitters/factories.ts::seatedKeywordTexts`
 
-The keyword-arm texts a strict slot refuses as an identifier: the texts of `keywordArmTextEntries` when the slot's text leaves include the grammar's word kind, else none. A slot whose word leaf cannot be seated has nothing to confuse with its keyword arms.
-
-### `packages/codegen/src/emitters/factories.ts::keywordTextRejection`
-
-Wraps a slot's admitted value in `rejectKeywordText(value, '<Kind>.<propertyName>', <word kind id>, [<texts>])` when `seatedKeywordTexts` is non-empty. It runs on the stored value, so a keyword arm's text is already its kind id. The keyword check's one job is the message: an identifier spelled as one of the slot's keyword arms is rejected, naming the slot; it does not look up or build the arm. A slot with stamped `reservedWords` is further wrapped in `rejectReservedText(value, '<Kind>.<propertyName>', <word kind id>, <wordset const>)`, naming the slot's reserved-word constant (`slotReservedConstName`).
+The keyword-arm texts a slot refuses as a word's text: the texts of `keywordArmTextEntries` when the slot's text leaves include the grammar's word kind, else none. A slot whose word leaf cannot be seated has nothing to confuse with its keyword arms. `wordSiteOf` adds them to the slot's site.
 
 ### `packages/codegen/src/emitters/factories.ts::slotStorageFromValueExpr`
 
@@ -9714,7 +9708,7 @@ The arity of a keyword leaf's pair: its coercer takes one optional `<Kind>.Loose
 
 ### `packages/codegen/src/emitters/from.ts::storedFieldCall`
 
-A slot's resolver expression without keyword extraction: the single-kind fast path or the interned resolver call, wrapped in the kind-enum or mixed-enum storage coercion (`slotStorageCoercion` with text input), mapped over a multiple slot's items through `storageCallExpr`. The bare kind ids it passes through are the slot's enum members and, unless the slot takes a number (`takesNumber`), its builderless punctuation arms, which the many-arm resolver does not list. Bare text for such an arm stays refused. `resolveFieldCall` puts keyword extraction in front of it: whole value for a scalar slot, one element at a time (resolved as a scalar) for an array slot.
+A slot's resolver expression without keyword extraction: the single-kind fast path or the interned resolver call, wrapped in the kind-enum or mixed-enum storage coercion (`slotStorageCoercion` with text input), mapped over a multiple slot's items through `storageCallExpr`. The bare kind ids it passes through are the slot's enum members and, unless the slot takes a number (`takesNumber`), its builderless punctuation arms, which the many-arm resolver does not list. Bare text for such an arm stays refused. `resolveFieldCall` puts keyword extraction in front of it: whole value for a scalar slot, one element at a time (resolved as a scalar) for an array slot. A slot holding the grammar's word passes its site (`wordSiteOf`, interned, labelled `'<owner>.<slot>'` from the owner's type name the caller gives) to the leaf and many-arm resolvers, which check a word's text there once, where they make it.
 
 ### `packages/codegen/src/emitters/from.ts::WrapChildrenEntry`
 
@@ -12335,6 +12329,10 @@ Whether any of a slot's resolved kinds has a number shape (`kindNumberShape`), w
 
 Prints the coercer of a kind whose single value may be left out: declared by an `OptionalConfigSeat` over `input` (`seatFunction`), with a plain `input?: <input>` implementation running `body`. `emitSingularChildrenFrom` uses it for both its forms.
 
+### `packages/codegen/src/emitters/from.ts::wordEntryOf`
+
+The `, word: F.<builder>` a stored leaf's registry row carries when the kind is a word kind (`wordMakerOf`), else nothing. `_buildGuardedText` and `_resolveBareText` make the word with it, after the site's lookup, only when a resolver passed a site; without one the row's guarded `factory` runs.
+
 ### `packages/codegen/src/emitters/factories.ts::listOptionDefaults`
 
 The options a separated list's factory takes, each with the expression a list owner's getter falls back to when the list does not hold it: `undefined` for the delimiter, which a list built without one leaves unset (its default is the options table's, applied at render), and the separator's declared arm (`undefined` when there is none). It reads the same option flags as the options type, so a list owner's getters report what the list holds.
@@ -14277,27 +14275,13 @@ The `AdmittedSlot` of one model slot: its property name and its storage key.
 
 The name a fold member goes by in the structure table, as the holder's `folds` entry lists it and the fold's `narrowings` row keys it, and as the run-time refusal prints it (`common/src/verify-structure.ts::checkFoldPlacement`). A `merge` member is its grammar kind's name. A copy folded into its source (`compiler/model/node-map.ts::isFoldedCopy`) has no name the user ever meets, so it is named by what it holds, from the same reads the row records (`foldReadsUnder`): `a pointer_type whose type is identifier / generic_type / qualified_type`, kinds in id order, `or absent` after an optional read. A kind id with no kind entry throws, since the read could not be named.
 
-### `packages/codegen/src/emitters/factories.ts::foldReservedRejection`
-
-Wraps a slot's admitted value in `rejectFoldedReservedText(value, '<Kind>.<propertyName>', [<kinds>], "<accessor>", <word kind id>, <wordset const>)`, once for each check `foldReservedChecks` returns. A grammar without a word kind gets the value back unchanged.
-
-### `packages/codegen/src/emitters/factories.ts::foldReservedChecks`
-
-The reserved-word checks a slot owes to the fold members it places. For each fold the slot holds through members (not `'whole'`) whose slots reserve more words than the fold's, it returns one check per slot accessor. Those members come from `foldHoldingsOf`, given `reservedBeyondFold` as the narrowing. Each check names the fold's kind, every folded kind that has a kind id, and the member's reserved-word constant. It throws when the members the slot holds reserve different words in one accessor, or one of them reserves none there, because the fold's kind id cannot tell them apart. A slot that places the fold whole owes nothing: the fold's own builder already refuses the fold's words.
-
-### `packages/codegen/src/emitters/factories.ts::reservedBeyondFold`
-
-For a folded member, the `[accessor, wordset const]` pairs of its slots that carry reserved words where the fold's slot of the same name carries none or a different set (compared by `slotReservedConstName`). A kind that folds into nothing gets an empty list.
-
 ### `packages/codegen/src/emitters/factories.ts::checkedSlotInput`
 
 The refusals a slot's input passes before alias content is built, in order:
 1. a list slot with optional elements refuses an `undefined` hole (`admitHoles`);
-2. a spliced envelope is taken as its content (`splicedEnvelopeAdmission`);
-3. keyword text and the slot's reserved words are refused (`keywordTextRejection`);
-4. the words a placed fold member reserves beyond its fold are refused (`foldReservedRejection`).
+2. a spliced envelope is taken as its content (`splicedEnvelopeAdmission`).
 
-`admittedSlotInput` runs them on every config slot, positional value and spread children. A single-field separated list runs them on its canonical slot, before its own `aliasContentAdmission`. That way, a list refuses what a slot of the same type refuses.
+`admittedSlotInput` runs them on every config slot, positional value and spread children. A single-field separated list runs them on its canonical slot, before its own `aliasContentAdmission`. That way, a list refuses what a slot of the same type refuses. A word's text is checked once, where the loose resolver makes it a leaf (`wordSiteOf`); a built node's text is not checked again here.
 
 ### `packages/codegen/src/emitters/factories.ts::positionalElementSlot`
 
@@ -14306,6 +14290,26 @@ The slot a builder fills from items given positionally. For a builder of spread 
 ### `packages/codegen/src/emitters/factories.ts::bareElementRejection`
 
 Wraps a builder's positional items in `rejectBareText(items, '<Kind>.<propertyName>', <expected>)` where the slot's `strictNodeExpectation` says it takes built nodes. The builder then refuses, at build and in both storages, a string or an object with no `$type` among them, naming its slot and what it expects. So python's strict `expressionList({ items })` and `globalStatement({ names })` are refused, while `expressionList(a, b)` and `globalStatement(a, b)` still build. The separated-list builder applies it to `elements` before `checkedSlotInput`; the builder of spread children applies it to `children` before `admittedSlotInput`.
+
+### `packages/codegen/src/emitters/factories.ts::wordSiteOf`
+
+The words a slot refuses where text becomes its word leaf, each with the reason its refusal prints: the slot's stamped `reservedWords` as `is a reserved word`, then its `seatedKeywordTexts` as `is this slot's keyword`, which wins for a text that is both, as the keyword arm is what the parser reads there. `undefined` when the slot refuses nothing. The loose resolvers take the map as an interned `_S<n>` constant with the label `'<Kind>.<slot>'` and look the text up once when they make the word (`_wordAt`). Nothing checks a built node's text again: a word built in a looser context and moved into this slot is not refused.
+
+### `packages/codegen/src/emitters/factories.ts::wordMakerOf`
+
+The raw builder a loose resolver makes one of the grammar's word kinds (`wordLeafKinds`) with at a site, after the site's lookup: the builder that runs only the shape guards (`unguardedFactoryName`) when the grammar's word builder carries the reserved-word guard (`wordLeafGuarded`), else the word builder itself. `undefined` for any other kind. The leaf registry writes it as the row's `word`, so a site's set replaces the bare guard's and the word costs one pattern test and one lookup.
+
+### `packages/codegen/src/emitters/factories.ts::wordLeafGuarded`
+
+Whether the grammar's word builder carries the reserved-word guard: its stamped `wordLeafReserved` is non-empty. `buildLeafReConsts` emits the guard's set on it and `wordMakerOf` picks the unguarded builder on it, so the two never disagree.
+
+### `packages/codegen/src/emitters/factories.ts::unguardedFactoryName`
+
+`<raw factory>_unguarded`: the storage builder of a guarded word kind that runs `buildLeafGuards`'s shape guards and not the reserved-word guard. The underscore keeps it a `build\w+` name, so `finalizeDispatch` dispatches it in `raw.ts` like every builder, and no kind's builder can take it, since a kind's builder name is PascalCase. It is not re-exported from the strict surface.
+
+### `packages/codegen/src/emitters/factories.ts::textFactoryFunction`
+
+The lines of one text-leaf builder: its signature under the given name, the guard statement, and the return of the kind's leaf literal with its view maker, in the objects module's form or the records module's (`leafLiteralLines`). `emitTextFactory` writes it with the kind's view; a guarded word kind's unguarded builder is the same function under `unguardedFactoryName` with the shape guards only.
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 
