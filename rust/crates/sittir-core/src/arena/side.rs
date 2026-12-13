@@ -1354,6 +1354,7 @@ impl SideFacts {
     /// `ArenaError::Malformed` for a mask or a field it reads that does not
     /// read, and what reading its words refuses.
     pub(super) fn read(arena: &dyn ArenaRead, at: Address) -> Result<SideFacts, ArenaError> {
+        SIDE_FACTS_READ.with(|read| read.set(read.get() + 1));
         match Self::fields_at(arena, at)? {
             Some((mut fields, at, flags)) => Self::read_fields(&mut fields, at, flags),
             None => Ok(SideFacts::default()),
@@ -1917,6 +1918,14 @@ pub fn read_spans(arena: &dyn ArenaRead, read: Address) -> Result<Vec<std::ops::
 
 thread_local! {
     static RUN_ENTRIES_DECODED: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+    static SIDE_FACTS_READ: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+}
+
+/// The side records whose facts this thread has read: a diagnostic, so a
+/// test counts the reads a call makes, never times them.
+#[must_use]
+pub fn side_facts_read() -> u64 {
+    SIDE_FACTS_READ.with(std::cell::Cell::get)
 }
 
 /// The run entries this thread has decoded: a diagnostic, so a test counts

@@ -6,8 +6,8 @@
 use std::alloc::{GlobalAlloc, Layout, System};
 use std::fmt::Write;
 
-use sittir_core::arena::side::{run_entries_decoded, RunEntry, SideRecord};
-use sittir_core::arena::{prepare_root, Address, ArenaRead, ArenaChunks, Cell, CellAt, RecordCells, RecordShape};
+use sittir_core::arena::side::{run_entries_decoded, side_facts_read, RunEntry, SideRecord};
+use sittir_core::arena::{prepare_root, Address, ArenaRead, ArenaChunks, Cell, CellAt, RecordCells, RecordShape, SIDES_KEPT};
 use sittir_parity_tests::{coordinate_of, PlacedCell, Rebuilt as RebuiltRecord};
 use sittir_core::engine::{Engine, ReadSources, SourceRecords};
 use sittir_core::prepare::RenderContext;
@@ -163,6 +163,27 @@ fn a_render_keeps_no_row_per_node() {
     assert!(templates <= TEMPLATE_RENDER_BYTES_A_FUNCTION, "{templates} bytes a function above a template render's output, over its ceiling");
     for (functions, render) in [(100, &small), (1600, &large)] {
         assert!(render.above_output <= render.prepare_peak, "{functions} functions: the template render's peak {} is above its prepare pass's {}", render.above_output, render.prepare_peak);
+    }
+}
+
+/// The side records whose facts one plain render of the rust `source`'s root
+/// reads.
+fn side_facts_a_render_reads(source: &str) -> u64 {
+    let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
+    let options = engine.options().clone();
+    let root = engine.parse_records::<sittir_rust::render::node::AnyNode>(source).expect("a parse").root.expect("a root");
+    let built = engine.written().built();
+    let before = side_facts_read();
+    let text = engine.render_at(&built, root, ChangedEdges::default(), &options, false, |_| Ok(())).expect("a render");
+    assert_eq!(text, source.as_bytes(), "the render is the source");
+    side_facts_read() - before
+}
+
+#[test]
+fn a_render_that_reads_few_records_reads_each_ones_side_facts_once_across_its_answers() {
+    for source in [functions(1), functions(2), wide_list(40)] {
+        let read = side_facts_a_render_reads(&source);
+        assert!(read <= SIDES_KEPT as u64, "{read} side-facts reads in one render of {source:?}, over the {SIDES_KEPT} a table keeps across answers");
     }
 }
 

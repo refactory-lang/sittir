@@ -79,6 +79,11 @@ struct Bound {
 #[derive(Default)]
 pub struct RunTable(crate::engine::PerCall<Table>);
 
+/// The most records whose side facts a table keeps from one answer to the
+/// next: a fixed cap, so what it keeps does not grow with the nodes a call
+/// visits. Past it, the table empties before each answer.
+pub const SIDES_KEPT: usize = 8;
+
 impl RunTable {
     /// Where the node `index` names is kept; none for an id no navigation
     /// gave.
@@ -88,7 +93,9 @@ impl RunTable {
     }
 
     /// Forgets what the last answer met, so a render's table holds one
-    /// answer: the root alone keeps its id, and no other id outlives it.
+    /// answer: the root alone keeps its id, and no other id outlives it. The
+    /// side facts it read stay while they are of at most `SIDES_KEPT`
+    /// records, and go with the rest past that.
     pub(crate) fn begin_answer(&self) {
         self.0.with(|table| {
             table.met.truncate(1);
@@ -101,10 +108,12 @@ impl RunTable {
             });
             crate::heap::emptied(&mut table.ids);
             table.ids.extend(root.map(|site| (site, NodeIndex::ROOT)));
-            crate::heap::emptied(&mut table.sides);
-            table.read.clear();
-            if table.read.capacity() > 64 {
-                table.read.shrink_to(0);
+            if table.read.len() > SIDES_KEPT {
+                crate::heap::emptied(&mut table.sides);
+                table.read.clear();
+                if table.read.capacity() > 64 {
+                    table.read.shrink_to(0);
+                }
             }
         });
     }
