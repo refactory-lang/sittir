@@ -1493,7 +1493,7 @@ The built text of the `TextRef` at an address, a builder's or native's: its addr
 
 ### `packages/common/src/built-arena.ts::Arena::textOfBuilt`
 
-The text of a built text: the text it carries, else the text its `TextRef` names (`textOf`).
+The text of a built text, which carries it from where it is made: `textRef` from its caller, `textRefAt` read once from its `TextRef`.
 
 ### `packages/common/src/built-arena.ts::CellPlace`
 

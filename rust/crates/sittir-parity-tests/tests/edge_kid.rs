@@ -1,8 +1,8 @@
 //! A record's first and last child (`Nodes::edge`) are the first and last
 //! of its listed children that are no unit, on every fixture of five
-//! grammars, and finding the last child of a record that keeps no run reads
-//! its list's last item, not the items before it: the arena is read as often
-//! for a list of 200 items as for one of 100.
+//! grammars, and finding the first or last child of a record that keeps no
+//! run reads its list's first or last item, not the items past it: the arena
+//! is read as often for a list of 200 items as for one of 100.
 #![cfg(feature = "arena")]
 
 use sittir_core::arena::{Address, ArenaError, ArenaRead, ChunkKind, HydrateNode, RunNodes, RunTable, TextRef};
@@ -147,9 +147,9 @@ fn every_nodes_first_and_last_child_are_its_listings_first_and_last_that_are_no_
     assert!(asked.iter().all(|&asked| asked > 0), "{asked:?}");
 }
 
-/// The arena reads finding the last child of the call's arguments takes, in
-/// `fn f() { g(a0, a1, …); }` with `n` arguments.
-fn last_argument_reads(n: usize) -> u64 {
+/// The arena reads finding the child on `side` of the call's arguments
+/// takes, in `fn f() { g(a0, a1, …); }` with `n` arguments.
+fn edge_argument_reads(n: usize, side: Side) -> u64 {
     let source = format!("fn f() {{ g({}); }}\n", (0..n).map(|item| format!("a{item}")).collect::<Vec<_>>().join(", "));
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
     let root = engine.parse_records::<sittir_rust::render::AnyNode>(&source).expect("a parse").root.expect("a root");
@@ -160,13 +160,16 @@ fn last_argument_reads(n: usize) -> u64 {
     let arguments = met(&mut nodes).into_iter().max_by_key(|&index| nodes.kids(index).len()).expect("a node");
     assert!(nodes.kids(arguments).len() >= n, "the arguments hold every argument");
     let before = counted.reads.get();
-    let last = nodes.edge(arguments, Side::After).expect("a last argument");
-    assert_eq!(&source.as_bytes()[last.start as usize..last.end as usize], format!("a{}", n - 1).as_bytes());
+    let edge = nodes.edge(arguments, side).expect("an argument at the edge");
+    let item = if side == Side::Before { 0 } else { n - 1 };
+    assert_eq!(&source.as_bytes()[edge.start as usize..edge.end as usize], format!("a{item}").as_bytes());
     counted.reads.get() - before
 }
 
 #[test]
-fn the_last_child_of_a_record_with_no_run_reads_the_arena_alike_at_any_list_length() {
-    let (hundred, two_hundred) = (last_argument_reads(100), last_argument_reads(200));
-    assert_eq!(two_hundred, hundred, "{hundred} reads at 100 arguments, {two_hundred} at 200");
+fn the_first_and_last_child_of_a_record_with_no_run_read_the_arena_alike_at_any_list_length() {
+    for side in [Side::Before, Side::After] {
+        let (hundred, two_hundred) = (edge_argument_reads(100, side), edge_argument_reads(200, side));
+        assert_eq!(two_hundred, hundred, "{side:?}: {hundred} reads at 100 arguments, {two_hundred} at 200");
+    }
 }

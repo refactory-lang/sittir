@@ -23,7 +23,7 @@ import { sourceOf } from './source-stamp.ts';
 /** A built leaf's text as its arena holds it: the packed address of its whole TextRef, 0 before its leaf is first placed, its text, and the words of the TextRef chunk it lies in. */
 export interface BuiltText {
 	readonly at: number;
-	readonly text: string | undefined;
+	readonly text: string;
 	readonly data?: ChunkWords;
 }
 
@@ -1104,7 +1104,7 @@ export class Arena {
 
 	/** The text of the built text `text`. */
 	textOfBuilt(text: BuiltText): string {
-		return text.text ?? this.textOf(text.at);
+		return text.text;
 	}
 
 	/** The words of the TextRef chunk `address` lies in, a read's, native's or a builder's; `undefined` for a chunk of any other kind. */

@@ -362,6 +362,12 @@ fn holder_of(site: NodeSite) -> Address {
     }
 }
 
+/// The next of `items` from its edge on `side`: its first left for
+/// `Side::Before`, its last left for `Side::After`.
+fn next_from<I: DoubleEndedIterator>(side: Side, items: &mut I) -> Option<I::Item> {
+    if side == Side::Before { items.next() } else { items.next_back() }
+}
+
 impl<'a> Walk<'a> {
     fn site(&self, index: NodeIndex) -> Option<NodeSite> {
         self.table.met.get(index.0 as usize).map(|met| met.site)
@@ -729,14 +735,14 @@ impl<'a> Walk<'a> {
         Self::list_through(at, u32::MAX, &mut rest, &mut seen, visit)
     }
 
-    /// The last child `listed_into` lists of the record at `at`, which keeps
-    /// no run, that is no unit. With no run, no unit or leaf keeps a row and
-    /// the record's children are what its cells name, in its body's order, so
-    /// its cells are read from the last, a list's items from its last, and
+    /// The child on `side`, first or last, that `listed_into` lists of the
+    /// record at `at`, which keeps no run, that is no unit; `own` the site of
+    /// the record's own node. With no run, no unit or leaf keeps a row and the
+    /// record's children are what its cells name, in its body's order, so its
+    /// cells are read from that side, a list's items from its end there, and
     /// the first leaf other than the record's own node, or record, found is
-    /// it: finding it reads none of the items before it.
-    fn last_placed(&mut self, at: Address) -> Result<Option<Listed>, ArenaError> {
-        let own = self.side(at)?.at_site;
+    /// it: finding it reads none of the items past it.
+    fn placed_edge(&mut self, at: Address, own: Option<CellSite>, side: Side) -> Result<Option<Listed>, ArenaError> {
         let (shape_of, named) = self.shape;
         let arena = self.arena;
         let Some(shape) = shape_of(arena.header_kind(at)?) else { return Ok(None) };
@@ -749,18 +755,20 @@ impl<'a> Walk<'a> {
                 _ => None,
             })
         };
-        for part in shape.order.iter().rev() {
+        let mut parts = shape.order.iter();
+        while let Some(part) = next_from(side, &mut parts) {
             let BodySlot::Cell(cell) = *part else { continue };
             let cell = *shape.cells.get(usize::from(cell)).ok_or(malformed("body slot cell", at))?;
             let held = *words.get(cell.word as usize).ok_or(malformed("cell word", at))?;
             if !cell.run {
-                if let Some(last) = placed(cell, 0, Cell::decode(CellWord(held), arena)?)? {
-                    return Ok(Some(last));
+                if let Some(edge) = placed(cell, 0, Cell::decode(CellWord(held), arena)?)? {
+                    return Ok(Some(edge));
                 }
             } else if held != 0 {
-                for (item, value) in ListCell::of_word(CellWord(held), arena)?.cells(arena)?.enumerate().rev() {
-                    if let Some(last) = placed(cell, item, Cell::decode(value, arena)?)? {
-                        return Ok(Some(last));
+                let mut items = ListCell::of_word(CellWord(held), arena)?.cells(arena)?.enumerate();
+                while let Some((item, value)) = next_from(side, &mut items) {
+                    if let Some(edge) = placed(cell, item, Cell::decode(value, arena)?)? {
+                        return Ok(Some(edge));
                     }
                 }
             }
@@ -1097,7 +1105,7 @@ impl<'a> Walk<'a> {
         let held = *words.get(cell.word as usize).ok_or(malformed("cell word", at))?;
         let decoded = if cell.run {
             let mut items = ListCell::of_word(CellWord(held), arena)?.cells(arena)?;
-            match if side == Side::Before { items.next() } else { items.next_back() } {
+            match next_from(side, &mut items) {
                 Some(item) => Cell::decode(item, arena)?,
                 None => Cell::Absent,
             }
@@ -1313,17 +1321,21 @@ impl<'a> Walk<'a> {
 
     fn edge_kid(&mut self, index: NodeIndex, side: Side) -> Result<Option<Kid>, ArenaError> {
         let found = match self.site(index).ok_or(ArenaError::Malformed { what: "node id", word: index.0 })? {
-            NodeSite::Record(at) if side == Side::After && self.side(at)?.run.is_none() => self.last_placed(at)?,
             NodeSite::Record(at) => {
-                let mut edge = None;
-                self.listed_into(at, &mut |one| {
-                    if matches!(one, Listed::Unit { .. }) {
-                        return Ok(true);
-                    }
-                    edge = Some(one);
-                    Ok(side == Side::After)
-                })?;
-                edge
+                let (no_run, own) = self.side(at).map(|facts| (facts.run.is_none(), facts.at_site))?;
+                if no_run {
+                    self.placed_edge(at, own, side)?
+                } else {
+                    let mut edge = None;
+                    self.listed_into(at, &mut |one| {
+                        if matches!(one, Listed::Unit { .. }) {
+                            return Ok(true);
+                        }
+                        edge = Some(one);
+                        Ok(side == Side::After)
+                    })?;
+                    edge
+                }
             }
             NodeSite::Row { holder, word } => {
                 let mut last = None;
