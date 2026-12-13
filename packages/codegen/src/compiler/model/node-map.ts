@@ -693,9 +693,12 @@ export function surfaceNodeOf(node: AssembledNode | undefined): AssembledNode | 
 	return node?.foldedInto ?? node;
 }
 
+export function nodeOfRef(ref: NodeBackedRef, ctx?: NodesCtx): AssembledNode | undefined {
+	return isUnresolvedRef(ref.node) ? ctx?.nodes.get(ref.node.name) : ref.node;
+}
+
 export function foldedKindOf(ref: NodeBackedRef, ctx?: NodesCtx): AssembledNode | undefined {
-	const display = isUnresolvedRef(ref.node) ? ctx?.nodes.get(ref.node.name) : ref.node;
-	return display?.foldedKinds?.find((kind) => kind.kindId === ref.storageKindId);
+	return nodeOfRef(ref, ctx)?.foldedKinds?.find((kind) => kind.kindId === ref.storageKindId);
 }
 
 export function sourceKindOfRef(ref: NodeBackedRef): string {

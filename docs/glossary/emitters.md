@@ -13219,7 +13219,7 @@ The set of a node map's fold narrowings, as a slot-type derivation consults it (
 
 ### `packages/codegen/src/emitters/types.ts::foldPositionsOf`
 
-The fold positions among a slot's values: for each fold the values reference, the grammar kinds under it that the slot holds, when every reference to that fold is a kind that narrows it (`FoldNarrowing`); a fold referenced through any kind that does not narrow it is held whole and left out. A separated list's elements name their kinds without resolving them, so a fold an element names is found through the node map (`ctx`), as `foldedKindOf` finds its member: rust's use list holds only use paths, and its builder and `$listSlots` hint say so. It is the one derivation of what a fold position holds: `foldPositionTypes` names the kinds for the type emitters, and the structure table checks the same kinds at run time.
+The fold positions among a slot's values: for each fold the values reference, the grammar kinds under it that the slot holds, when every reference to that fold is a kind that narrows it (`FoldNarrowing`); a fold referenced through any kind that does not narrow it is held whole and left out. A separated list's elements name their kinds without resolving them, so a fold an element names is found through the node map (`node-map.ts::nodeOfRef`), as `foldedKindOf` finds its member: rust's use list holds only use paths, and its builder and `$listSlots` hint say so. It is the one derivation of what a fold position holds: `foldPositionTypes` names the kinds for the type emitters, and the structure table checks the same kinds at run time.
 
 ### `packages/codegen/src/emitters/types.ts::foldPositionTypes`
 
@@ -14273,7 +14273,7 @@ A fold's `narrowings` in the structure table: for each grammar kind under it tha
 
 ### `packages/codegen/src/emitters/factories.ts::foldHoldingsOf`
 
-What a slot holds of each fold it reaches, directly or through the supertypes among its values, followed to their members: the grammar kinds under the fold it holds, or `'whole'` when any path holds the fold itself. Each supertype narrows its own members (`foldPositionsOf`), as its type union does, and the paths are taken together: `field_declaration.type` holds `_type`, whose members hold `qualified_identifier` as `scoped_type_identifier`, so the slot holds that narrowing.
+What a slot holds of each fold it reaches, directly or through the supertypes among its values, followed to their members: the grammar kinds under the fold it holds, or `'whole'` when any path holds the fold itself. A value whose reference is not resolved yet is found through the node map (`node-map.ts::nodeOfRef`), the resolution `foldPositionsOf` reads, so the structure table's fold placements and the fold types reach the same folds. Each supertype narrows its own members (`foldPositionsOf`), as its type union does, and the paths are taken together: `field_declaration.type` holds `_type`, whose members hold `qualified_identifier` as `scoped_type_identifier`, so the slot holds that narrowing.
 
 ### `packages/codegen/src/emitters/factories.ts::foldReadsUnder`
 

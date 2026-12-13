@@ -24,3 +24,20 @@ describe.each(['arena', 'object'] as const)('a fold placed at a slot, %s storage
 		expect(() => place(engine.build as unknown as Loose)).not.toThrow();
 	});
 });
+
+describe.each(['arena', 'object'] as const)('a fold placed as a list item, %s storage', (nodeStorage) => {
+	const typePath = (build: Loose): unknown => build.qualifiedIdentifier!({ qualifier: build.genericType!({ type: 'Vec', typeArguments: 'T' }), name: 'y' });
+	const usePath = (build: Loose): unknown => build.qualifiedIdentifier!({ qualifier: 'x', name: 'y' });
+
+	it("is refused under verifyStructure 'runtime' when the item doesn't fit the grammar kind the list holds, naming the list and the kind", async () => {
+		using engine = await createEngine(rust, { nodeStorage, verifyStructure: 'runtime' });
+		const build = engine.build as unknown as Loose;
+		expect(() => build.useList!(typePath(build))).toThrow(/use_clauses\.elements: holds scoped_identifier, which this qualified_identifier is not/);
+	});
+
+	it("is taken under verifyStructure 'runtime' where the item fits: a use path", async () => {
+		using engine = await createEngine(rust, { nodeStorage, verifyStructure: 'runtime' });
+		const build = engine.build as unknown as Loose;
+		expect(() => build.useList!(usePath(build), build.identifier!('a'))).not.toThrow();
+	});
+});

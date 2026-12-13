@@ -12,7 +12,7 @@ import { findOwnKindEntry, reservedWordsAdmittedIn } from '../dsl/symbol-table.t
 import type { AssembledAlias, AuthoredCompound, NodesCtx, StorageNode } from '../compiler/model/node-map.ts';
 import type { ModelType } from '@sittir/model/node-model-members';
 import type { NodeMap } from '../compiler/types.ts';
-import { buildableMembersOf, delimiterPreferenceOf, holdsFixedText, isBuilderTextLeaf, isPatternValue, isHiddenPresenceMarker, separatorRequired, slotFilledWhenOmitted, storesNodes, spelledReadOf, storageNodeOf, isUnresolvedRef, isNamelessCopy, isFoldedCopy } from '../compiler/model/node-map.ts';
+import { buildableMembersOf, delimiterPreferenceOf, holdsFixedText, isBuilderTextLeaf, isPatternValue, isHiddenPresenceMarker, separatorRequired, slotFilledWhenOmitted, storesNodes, spelledReadOf, storageNodeOf, nodeOfRef, isNamelessCopy, isFoldedCopy } from '../compiler/model/node-map.ts';
 import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import type { InnerSideCtx } from '../compiler/model/trivia.ts';
@@ -2094,8 +2094,9 @@ function foldHoldingsOf(values: readonly NodeOrTerminal[], narrowing: FoldNarrow
 	};
 	const narrowed = foldPositionsOf(values, narrowing, ctx);
 	for (const value of values) {
-		if (!isNodeRef(value) || isUnresolvedRef(value.node)) continue;
-		const node = value.node;
+		if (!isNodeRef(value)) continue;
+		const node = nodeOfRef(value, ctx);
+		if (node === undefined) continue;
 		if (node.foldedKinds !== undefined) {
 			hold(node, narrowed.get(node) ?? 'whole');
 			continue;

@@ -5446,9 +5446,16 @@ The node a kind is built and typed as on the surface: the fold a kind is under (
 
 The node whose rule lays a kind out: an alias's storage (`storageNodeOf`), the fold a folded kind is under (`surfaceNodeOf`), else the kind itself, followed until it settles, so an alias whose storage is under a fold lays out as the fold. A kind owns its layout when this is the kind: the render module emits its typed render function, struct and token tables, render rules give it kind edges, and site preferences address it. A folded kind and an alias render through the node it returns.
 
+### `packages/codegen/src/compiler/model/node-map.ts::nodeOfRef`
+
+The node a reference names. A reference not resolved yet (a separated list's elements name their kinds by name)
+is found in the node map of the caller's context (`NodesCtx`), and names no node without one. It is the one
+resolution `foldedKindOf`, `emitters/types.ts::foldPositionsOf` and `emitters/factories.ts::foldHoldingsOf` read,
+so a fold's type and its run-time placement are found the same way.
+
 ### `packages/codegen/src/compiler/model/node-map.ts::foldedKindOf`
 
-The kind under a fold that a slot value holds: the fold's kind whose kind id is the value's `storageKindId`. A value that holds a fold at a position holds one of its kinds, and that kind is what the position narrows the fold to. Undefined for a value that holds no fold. A value whose reference is not resolved yet finds its display in the node map of the caller's context (`NodesCtx`), and holds no fold without one.
+The kind under a fold that a slot value holds: the fold's kind whose kind id is the value's `storageKindId`. A value that holds a fold at a position holds one of its kinds, and that kind is what the position narrows the fold to. Undefined for a value that holds no fold. A value whose reference is not resolved yet finds its display through `nodeOfRef`, and holds no fold without a node map.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::aliasEnvelopeStorageIdOf`
 
