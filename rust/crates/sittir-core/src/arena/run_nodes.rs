@@ -168,6 +168,12 @@ impl Listed {
             RunEntry::Row { facts, span, inner, .. } => Listed::Row { holder, word, facts, span, inner },
         }
     }
+
+    /// The leaf of `kind` at `span` that item `item` of the slot `cell` of
+    /// the record at `at` names, `named` being the parser's fact for a kind.
+    fn leaf(at: Address, cell: CellShape, item: u32, kind: KindId, span: Span, named: fn(KindId) -> bool) -> Self {
+        Listed::Leaf { site: crate::trivia_store::Site { holder: at, word: cell.word, item: crate::types::ItemIndex(item) }, kind, span, field: cell.field, named: cell.shows_named(kind, named) }
+    }
 }
 
 /// The count a record is met with: none, so a reader that needs whether
@@ -723,6 +729,45 @@ impl<'a> Walk<'a> {
         Self::list_through(at, u32::MAX, &mut rest, &mut seen, visit)
     }
 
+    /// The last child `listed_into` lists of the record at `at`, which keeps
+    /// no run, that is no unit. With no run, no unit or leaf keeps a row and
+    /// the record's children are what its cells name, in its body's order, so
+    /// its cells are read from the last, a list's items from its last, and
+    /// the first leaf other than the record's own node, or record, found is
+    /// it: finding it reads none of the items before it.
+    fn last_placed(&mut self, at: Address) -> Result<Option<Listed>, ArenaError> {
+        let own = self.side(at)?.at_site;
+        let (shape_of, named) = self.shape;
+        let arena = self.arena;
+        let Some(shape) = shape_of(arena.header_kind(at)?) else { return Ok(None) };
+        let words = arena.words(at, shape.words)?;
+        let placed = |cell: CellShape, item: usize, held: Cell| -> Result<Option<Listed>, ArenaError> {
+            let item = crate::types::narrow(item);
+            Ok(match held {
+                Cell::Leaf { kind, text, .. } if own != Some(CellSite { word: cell.word, item }) => Some(Listed::leaf(at, cell, item, kind, Self::leaf_span(arena, text)?, named)),
+                Cell::Child { at: child, .. } => Some(Listed::Record { at: child, cell: Some(cell) }),
+                _ => None,
+            })
+        };
+        for part in shape.order.iter().rev() {
+            let BodySlot::Cell(cell) = *part else { continue };
+            let cell = *shape.cells.get(usize::from(cell)).ok_or(malformed("body slot cell", at))?;
+            let held = *words.get(cell.word as usize).ok_or(malformed("cell word", at))?;
+            if !cell.run {
+                if let Some(last) = placed(cell, 0, Cell::decode(CellWord(held), arena)?)? {
+                    return Ok(Some(last));
+                }
+            } else if held != 0 {
+                for (item, value) in ListCell::of_word(CellWord(held), arena)?.cells(arena)?.enumerate().rev() {
+                    if let Some(last) = placed(cell, item, Cell::decode(value, arena)?)? {
+                        return Ok(Some(last));
+                    }
+                }
+            }
+        }
+        Ok(None)
+    }
+
     /// Lists what the cell `held`, item `item` of the slot `cell` of the
     /// record at `at`, names: the kept row ahead in its run that describes
     /// the cell, a leaf's or a `MISSING` unit's, through it; a unit that
@@ -755,7 +800,7 @@ impl<'a> Walk<'a> {
                 if !Self::list_ending_by(self.arena, at, span.start, rest, seen, visit)? {
                     return Ok(false);
                 }
-                visit(Listed::Leaf { site: crate::trivia_store::Site { holder: at, word: cell.word, item: crate::types::ItemIndex(item) }, kind, span, field: cell.field, named: cell.shows_named(kind, self.shape.1) })
+                visit(Listed::leaf(at, cell, item, kind, span, self.shape.1))
             }
             Cell::Child { at: child, .. } => {
                 let arena = self.arena;
@@ -1268,6 +1313,7 @@ impl<'a> Walk<'a> {
 
     fn edge_kid(&mut self, index: NodeIndex, side: Side) -> Result<Option<Kid>, ArenaError> {
         let found = match self.site(index).ok_or(ArenaError::Malformed { what: "node id", word: index.0 })? {
+            NodeSite::Record(at) if side == Side::After && self.side(at)?.run.is_none() => self.last_placed(at)?,
             NodeSite::Record(at) => {
                 let mut edge = None;
                 self.listed_into(at, &mut |one| {
