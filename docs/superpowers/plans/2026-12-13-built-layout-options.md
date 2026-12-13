@@ -160,7 +160,7 @@ Byte-identical.
 - Modify: the grammar config's type and reader, beside `options` and read as `readOptionsBlock` reads it: a top-level `layout` key, `{ newline: 'lists' }`. Like `options`, it never reaches tree-sitter's `grammar()`.
 - Modify: `packages/types/src/options.ts` (`WidthOption`, inside `LayoutOption`)
 - Modify: the options emitters that write `layout` today (`indent`, `newline`): they write `width` for a grammar that declares it
-- Modify: `packages/rust/grammar.sittir.ts`, `packages/typescript/grammar.sittir.ts` (`layout: { newline: 'lists' }`)
+- Modify: `packages/rust/grammar.sittir.ts`, `packages/typescript/grammar.sittir.ts` (`layout: { newline: 'lists' }`; typescript's two patches in Step 6)
 - Modify: `rust/crates/sittir-core/src/options.rs` (`Options::read_layout`, `ResolvedOptions.width: Option<u32>`)
 - Create: `rust/crates/sittir-core/src/break_output.rs`
 - Modify: `rust/crates/sittir-core/src/render.rs` (`write_root` and `render_to_string` choose the output by `width`)
@@ -187,7 +187,7 @@ Byte-identical.
   - `a_nested_list_is_judged_on_its_new_line`: `f(g(a, b), c)` at 12, giving `f(\n    g(a, b),\n    c\n)`.
   - `a_list_is_judged_by_its_first_line`: an item whose text holds a line break doesn't force its list apart.
   - `a_list_broken_as_written_breaks_its_other_gaps`.
-  - `an_explicit_site_is_not_adjusted`.
+  - `an_explicit_site_is_not_adjusted`: `send(alpha, beta)` at 12 with the separator site set explicitly to a space gives `send(\n    alpha, beta\n)`.
   - `a_tab_counts_two_columns`.
   - `a_node_rendered_on_its_own_starts_at_column_zero`.
   - Review Focus 1: `a_line_comment_between_items_breaks_the_list_as_written`.
@@ -198,8 +198,13 @@ Byte-identical.
 - [ ] **Step 3: Run** `cargo test -p sittir-core --test break_output` and `pnpm vitest run packages/rust/tests/width.test.ts`. Expect failures on the missing output and option.
 - [ ] **Step 4: Implement** the declaration, the option, `BreakOutput` and the choice of output.
 - [ ] **Step 5: Regenerate. Run the tests and expect a pass.**
-- [ ] **Step 6: The legality gate.** Run `pnpm exec tsx packages/cli/src/cli.ts validate counts rust typescript --render-options '{"layout":{"width":1}}'` and compare every count with the same run without the option. Expected: equal counts in both grammars. At width 1 every eligible list breaks.
-- [ ] **Step 7: Commit** (`feat(core): lists break by width under the group rule`).
+- [ ] **Step 6: Patch typescript's two misread breaks**, each in its own commit, red first (the case fails to read today). The language allows both breaks, so the gaps stay eligible:
+  - `let\nx = 1` reads upstream as the identifier `let` plus an automatic semicolon. Reauthor with `misreads-valid-syntax`, witness kind `lexical_declaration`, read `expression_statement`.
+  - `({a\n}: Foo) => T` is a parse error upstream. Reauthor with `rejects-valid-syntax`, witness kind `function_type`, or the kind that holds the pattern.
+  - Each commit reports its parser-conflict count and `parser.c` size before and after. Each parse change is an API row in the PR body.
+  - Stop: if a fix needs the external scanner (the automatic semicolon is emitted there), stop and send the patch path's form to brainstorm before code. It is the same path as the emitters plan's raw-string scanner patch.
+- [ ] **Step 7: The legality gate.** Run `pnpm exec tsx packages/cli/src/cli.ts validate counts rust typescript --render-options '{"layout":{"width":1}}'` and compare every count with the same run without the option. Expected: equal counts in both grammars. At width 1 every eligible list breaks.
+- [ ] **Step 8: Commit** (`feat(core): lists break by width under the group rule`).
 
 ### Task 6: `Delimiter.TrailingIfBroken`
 
