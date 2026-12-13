@@ -203,6 +203,7 @@ export default grammar(enrich(base), wire({
 
 		match_block_arms: ($) => seq(field('arms', repeat($.match_arm)), field('arms', $.last_match_arm))
 	},
+	layout: { newline: 'lists' },
 	options: {
 		indent: preference('    '),
 		body: { before: preference('indent'), after: preference('dedent') },

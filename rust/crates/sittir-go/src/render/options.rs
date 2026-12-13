@@ -2852,6 +2852,8 @@ pub fn defaults() -> ResolvedOptions {
         separator_sites: SEPARATOR_SITES,
         token_seams: TOKEN_SEAMS,
         sites: SITE_SPECS,
+        allowed,
+        width: None,
         newline: "\n".to_string(),
         indent: "    ".to_string(),
     }
@@ -4557,6 +4559,7 @@ impl ::sittir_core::options::OptionSites for Sites {
         dedent: DEDENT_KIND,
         indent_chars: " \t",
         newline_arms: &["\n", "\r\n"],
+        width: false,
     };
 }
 

@@ -10,6 +10,7 @@
 //!   kind templates interpolate.
 
 pub mod boundary;
+pub mod break_output;
 pub mod classify;
 pub mod codec;
 pub mod delimiters;

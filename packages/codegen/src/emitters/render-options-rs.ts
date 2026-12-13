@@ -111,6 +111,7 @@ export interface RenderOptionsPlan {
 	readonly indentChars: readonly string[];
 	readonly indent: string;
 	readonly newlineArms: readonly string[];
+	readonly width?: boolean;
 	readonly newline: string;
 }
 
@@ -869,6 +870,8 @@ export function renderOptionsRs(
 	L.push('        separator_sites: SEPARATOR_SITES,');
 	L.push('        token_seams: TOKEN_SEAMS,');
 	L.push('        sites: SITE_SPECS,');
+	L.push('        allowed,');
+	L.push('        width: None,');
 	L.push(`        newline: ${q(plan.newline)}.to_string(),`);
 	if (plan.indent !== '') L.push(`        indent: ${q(plan.indent)}.to_string(),`);
 	else L.push('        ..ResolvedOptions::default()');
@@ -889,6 +892,7 @@ export function renderOptionsRs(
 	L.push('        dedent: DEDENT_KIND,');
 	L.push(`        indent_chars: ${q(plan.indentChars.join(''))},`);
 	L.push(`        newline_arms: &[${plan.newlineArms.map(q).join(', ')}],`);
+	L.push(`        width: ${plan.width === true},`);
 	L.push('    };');
 	L.push('}', '');
 	L.push('pub type Options = ::sittir_core::options::Options<Sites>;', '');

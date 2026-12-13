@@ -356,7 +356,7 @@ impl Output for Calls {
     fn list_open(&mut self) {
         self.0.push("open".to_string());
     }
-    fn list_gap(&mut self, place: ListPlace) {
+    fn list_gap(&mut self, place: ListPlace, _: bool) {
         self.0.push(format!("{place:?}"));
     }
     fn list_close(&mut self) {

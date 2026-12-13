@@ -90,3 +90,17 @@ export function runDeclarationsOf(declarations: readonly PathDeclaration[]): Run
 		return [{ path, kind: kind.name, slot: slot.name, item: item.name }];
 	});
 }
+
+export interface LayoutConfig {
+	readonly newline: 'lists';
+}
+
+export function listsMayBreak(layout: unknown): boolean {
+	if (layout === undefined) return false;
+	const entries = typeof layout === 'object' && layout !== null ? Object.entries(layout) : [];
+	const [first] = entries;
+	if (entries.length !== 1 || first?.[0] !== 'newline' || first[1] !== 'lists') {
+		throw new Error(`options: layout takes { newline: 'lists' }, not ${JSON.stringify(layout)}`);
+	}
+	return true;
+}

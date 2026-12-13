@@ -35,7 +35,15 @@ impl OptionSites for Sites {
         dedent: KindId(21),
         indent_chars: " \t",
         newline_arms: &["\n", "\r\n", "\r"],
+        width: false,
     };
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+struct WidthSites;
+
+impl OptionSites for WidthSites {
+    const TABLES: OptionTables = OptionTables { width: true, ..Sites::TABLES };
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -187,4 +195,16 @@ fn resolve_records_each_site_the_options_object_names() {
     let defaults = resolve("{}").unwrap();
     assert!(!defaults.is_named(SiteId(0)) && !defaults.is_named(SiteId(1)));
     assert!(!base().is_named(SiteId(0)));
+}
+
+#[test]
+fn width_is_read_as_a_positive_column_count_where_the_grammar_admits_it() {
+    let resolve = |json: &str| {
+        let serde_json::Value::Object(obj) = serde_json::from_str(json).unwrap() else { panic!("not an object") };
+        Options::<WidthSites>::read(&obj)?.resolve(&base()).map(|table| table.width)
+    };
+    assert_eq!(resolve("{}"), Ok(None));
+    assert_eq!(resolve(r#"{ "layout": { "width": 80 } }"#), Ok(Some(80)));
+    let refused = Err("options: layout/width is not a positive column count".to_string());
+    assert_eq!(resolve(r#"{ "layout": { "width": 0 } }"#), refused);
 }

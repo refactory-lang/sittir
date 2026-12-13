@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { readOptionsBlock, runDeclarationsOf } from '../wire/options-block.ts';
+import { listsMayBreak, readOptionsBlock, runDeclarationsOf } from '../wire/options-block.ts';
 import { preference } from '../primitives/preference.ts';
 
 const KINDS = new Set(['block', 'keyword_argument', 'object_type']);
@@ -87,5 +87,18 @@ describe('readOptionsBlock', () => {
 		expect(() => run('block', 'run/after')).toThrow(/a run is declared as/);
 		expect(() => run('block', 'statements:/(_)/run/before')).toThrow(/a run is declared as/);
 		expect(() => run('_', 'statements:/(_)/run/after')).toThrow(/a run is declared as/);
+	});
+});
+
+describe('listsMayBreak', () => {
+	it('reads a layout block that puts a newline in lists', () => {
+		expect(listsMayBreak({ newline: 'lists' })).toBe(true);
+		expect(listsMayBreak(undefined)).toBe(false);
+	});
+
+	it('refuses any other layout block', () => {
+		expect(() => listsMayBreak({ newline: 'everywhere' })).toThrow(/layout takes \{ newline: 'lists' \}/);
+		expect(() => listsMayBreak({ width: 80 })).toThrow(/layout takes/);
+		expect(() => listsMayBreak('lists')).toThrow(/layout takes/);
 	});
 });

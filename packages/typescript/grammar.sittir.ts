@@ -227,6 +227,7 @@ function accessorArms($: Readonly<Record<string, SymbolRule<string>>>, original:
 export default grammar(enrich(base), wire({
 	resolutions,
 	name: 'typescript',
+	layout: { newline: 'lists' },
 	options: {
 		indent: preference('  '),
 		body: { before: preference('indent'), after: preference('dedent') },

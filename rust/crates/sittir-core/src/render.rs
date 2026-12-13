@@ -713,8 +713,8 @@ pub trait RenderSink {
     }
     /// A list with items opens, before its head gap.
     fn list_open(&mut self) {}
-    /// Which gap of the open list comes next.
-    fn list_gap(&mut self, _: crate::output::ListPlace) {}
+    /// Which gap of the open list comes next, and the site that spells it.
+    fn list_gap(&mut self, _: crate::output::ListPlace, _: Option<crate::types::SiteId>) {}
     /// The open list closes, after its tail gap.
     fn list_close(&mut self) {}
     /// A list's start or end flank site, looked up as `site_at` does. At one
@@ -1053,7 +1053,22 @@ pub fn write_root(
     root: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult,
 ) -> Result<String, RenderError> {
     let mut out = String::new();
-    let w = SpacingWriter::new(&mut out, word)
+    match ctx.options.width {
+        None => write_to(&mut out, ctx, word, table, document, root)?,
+        Some(width) => write_to(&mut crate::break_output::BreakOutput::new(&mut out, width, &ctx.options.indent), ctx, word, table, document, root)?,
+    }
+    Ok(out)
+}
+
+fn write_to<O: crate::output::Output + ?Sized>(
+    out: &mut O,
+    ctx: &crate::prepare::RenderContext<'_>,
+    word: &WordMatcher,
+    table: &WhitespaceTable,
+    document: &dyn Fn(&dyn RenderSink) -> bool,
+    root: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult,
+) -> Result<(), RenderError> {
+    let w = SpacingWriter::new(out, word)
         .with_table(table)
         .with_indent(&ctx.options.indent)
         .with_sources(ctx.sources)
@@ -1062,7 +1077,7 @@ pub fn write_root(
     let mut w = w.with_document(document);
     root(&mut w)?;
     w.finish()?;
-    Ok(out)
+    Ok(())
 }
 
 /// One writer, one render, one `finish`: the shape every root render has.

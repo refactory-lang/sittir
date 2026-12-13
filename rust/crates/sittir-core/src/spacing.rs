@@ -1124,19 +1124,16 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         let base = base.to_owned();
         let last = if depth == 0 { None } else { unit.chars().next_back() };
         let last = last.or_else(|| base.chars().next_back());
-        match self.deferring.as_mut() {
-            Some(buffer) => {
-                buffer.push_str(&base);
-                for _ in 0..depth {
-                    buffer.push_str(unit);
-                }
+        if let Some(buffer) = self.deferring.as_mut() {
+            buffer.push_str(&base);
+            for _ in 0..depth {
+                buffer.push_str(unit);
             }
-            None => {
-                if !base.is_empty() {
-                    self.inner.text(&base)?;
-                }
-                self.inner.indent(unit, depth)?;
+        } else {
+            if !base.is_empty() {
+                self.inner.text(&base)?;
             }
+            self.inner.indent(unit, depth)?;
         }
         Ok(last)
     }
@@ -1366,7 +1363,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             self.flushed_template = Some(payload.set);
         }
         let text = self.payload_text(payload);
-        let facts = GapFacts { admits_break: payload.set.has(LayoutKinds::NEWLINE), explicit: self.seam_explicit };
+        let facts = GapFacts { explicit: self.seam_explicit };
         self.write_as(text, Some(facts))
     }
 
@@ -1686,6 +1683,16 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         result
     }
 
+    /// Whether the grammar lets `site` hold a line break.
+    fn admits_break(&self, site: crate::types::SiteId) -> bool {
+        let (Some(options), Some(table)) = (self.options, self.table) else {
+            return false;
+        };
+        (options.allowed)(site)
+            .iter()
+            .any(|&kind| kind == table.indent || kind == table.dedent || table.gap_of(kind).is_some_and(|gap| gap.has(LayoutKinds::NEWLINE)))
+    }
+
     /// Ends the render: a seam payload still held has nothing after it, so
     /// it is dropped, as a payload held before the first text is. A seam
     /// lies between two things; a node rendered on its own carries no edge
@@ -1858,8 +1865,11 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
         self.inner.list_open();
     }
 
-    fn list_gap(&mut self, place: crate::output::ListPlace) {
-        self.inner.list_gap(place);
+    fn list_gap(&mut self, place: crate::output::ListPlace, site: Option<crate::types::SiteId>) {
+        if O::LAYS_OUT {
+            let admits_break = site.is_some_and(|site| self.admits_break(site));
+            self.inner.list_gap(place, admits_break);
+        }
     }
 
     fn list_close(&mut self) {

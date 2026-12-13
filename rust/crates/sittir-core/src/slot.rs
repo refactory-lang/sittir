@@ -344,8 +344,8 @@ impl crate::render::RenderSink for UnitBytes<'_> {
     fn list_open(&mut self) {
         self.w.list_open();
     }
-    fn list_gap(&mut self, place: crate::output::ListPlace) {
-        self.w.list_gap(place);
+    fn list_gap(&mut self, place: crate::output::ListPlace, site: Option<crate::types::SiteId>) {
+        self.w.list_gap(place, site);
     }
     fn list_close(&mut self) {
         self.w.list_close();

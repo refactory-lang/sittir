@@ -3,11 +3,10 @@
 
 use std::fmt;
 
-/// What is known of a resolved gap: whether its site takes a line break, and
-/// whether its spelling was asked for by the caller or the node.
+/// What is known of a resolved gap: whether its spelling was asked for by the
+/// caller or the node.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub struct GapFacts {
-    pub admits_break: bool,
     pub explicit: bool,
 }
 
@@ -28,7 +27,9 @@ pub trait Output {
     fn gap(&mut self, text: &str, facts: GapFacts) -> fmt::Result;
     fn indent(&mut self, unit: &str, depth: usize) -> fmt::Result;
     fn list_open(&mut self);
-    fn list_gap(&mut self, place: ListPlace);
+    /// The next gap is the open list's `place`, whose site takes a line break
+    /// when `admits_break`.
+    fn list_gap(&mut self, place: ListPlace, admits_break: bool);
     fn list_close(&mut self);
     fn trailing_if_broken(&mut self, token: &str) -> fmt::Result;
     fn finish(&mut self) -> fmt::Result;
@@ -54,7 +55,7 @@ impl<W: fmt::Write + ?Sized> Output for W {
 
     fn list_open(&mut self) {}
 
-    fn list_gap(&mut self, _: ListPlace) {}
+    fn list_gap(&mut self, _: ListPlace, _: bool) {}
 
     fn list_close(&mut self) {}
 

@@ -375,8 +375,11 @@ impl<L: SlotItems> Render for ListView<'_, L> {
         }
         let (prefix, suffix) = split_template(self.template);
         write_literal(prefix, w)?;
-        w.list_open();
-        w.list_gap(ListPlace::Head);
+        let separated = !self.token.is_empty();
+        if separated {
+            w.list_open();
+            w.list_gap(ListPlace::Head, self.head);
+        }
         if let Some(head) = self.head {
             w.flank_at(head);
         }
@@ -389,7 +392,9 @@ impl<L: SlotItems> Render for ListView<'_, L> {
                 let blank = w.take_blank_seam();
                 self.before.write(w);
                 w.text(self.token)?;
-                w.list_gap(ListPlace::AfterSeparator);
+                if separated {
+                    w.list_gap(ListPlace::AfterSeparator, self.after.site);
+                }
                 self.after.write(w);
                 if let Some(blank) = blank {
                     w.restore_seam(blank);
@@ -406,11 +411,15 @@ impl<L: SlotItems> Render for ListView<'_, L> {
             self.before.write(w);
             w.text(self.token)?;
         }
-        w.list_gap(ListPlace::Tail);
+        if separated {
+            w.list_gap(ListPlace::Tail, self.tail);
+        }
         if let Some(tail) = self.tail {
             w.flank_at(tail);
         }
-        w.list_close();
+        if separated {
+            w.list_close();
+        }
         write_literal(suffix, w)
     }
 }

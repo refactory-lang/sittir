@@ -3799,6 +3799,7 @@ mod tests {
         dedent: KindId(0),
         indent_chars: " \t",
         newline_arms: &["\n"],
+        width: false,
     };
 
     /// A trivia type with text and one whitespace member, the break (kind 2).

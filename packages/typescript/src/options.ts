@@ -26,4 +26,4 @@ export interface LabelOptions {
 	};
 }
 
-export type Options = DerivedOptions<T.OptionsHintMap, IndentChar, LineEnding> & LabelOptions;
+export type Options = DerivedOptions<T.OptionsHintMap, IndentChar, LineEnding, true> & LabelOptions;

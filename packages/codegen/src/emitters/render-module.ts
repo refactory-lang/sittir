@@ -113,7 +113,7 @@ import {
 } from './render-options-rs.ts';
 import { displayedKinds } from '../compiler/model/display-name.ts';
 import { collectSitePreferences, hasBlankArm, type SitePreference } from '../compiler/model/site-preferences.ts';
-import { readOptionsBlock, type OptionsConfig } from '../dsl/wire/options-block.ts';
+import { readOptionsBlock, type OptionsConfig, listsMayBreak } from '../dsl/wire/options-block.ts';
 import { addressTablesFor, EMPTY_ADDRESSES, type AddressTables } from './options.ts';
 import {
 	anonTokenNameOfText,
@@ -155,6 +155,7 @@ export interface RenderModuleBundle {
 export interface RenderOptionsInputs {
 	readonly renderRules?: RenderRules;
 	readonly options?: OptionsConfig;
+	readonly layout?: unknown;
 	readonly renderAs?: Readonly<Record<string, Rule<'evaluate'>>>;
 	readonly sites?: readonly SitePreference[];
 	readonly addresses?: AddressTables;
@@ -1044,7 +1045,7 @@ function planRenderOptionsFor(
 		collectSitePreferences({ nodeMap, kindEntries, renderRules: inputs.renderRules, options: inputs.options });
 	const declaredIndent =
 		inputs.options === undefined ? undefined : readOptionsBlock(inputs.options, displayedKinds(nodeMap)).indent;
-	const plan = planRenderOptions(
+	const planned = planRenderOptions(
 		sites,
 		kindEntries,
 		nodeMap,
@@ -1055,6 +1056,7 @@ function planRenderOptionsFor(
 		seatWrappersOf(nodeMap, generatedIdTables),
 		inputs.renderRules.tightSides
 	);
+	const plan = { ...planned, width: listsMayBreak(inputs.layout) };
 	const addresses = inputs.addresses ?? addressTablesFor(nodeMap, kindEntries, sites, inputs.options);
 	return { plan, addresses, kindEntries };
 }
