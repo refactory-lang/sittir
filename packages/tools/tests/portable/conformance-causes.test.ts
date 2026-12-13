@@ -81,8 +81,8 @@ describe('portable conformance causes', () => {
 		).toBe('untyped reader');
 	});
 
-	it("counts a kind's view type that references itself as a circular view", () => {
-		expect(causeOf(`${MODULE}(397,6): error TS2456: Type alias 'VK_ChannelTypeBidirectional' circularly references itself.`)).toBe('circular view');
+	it("counts a kind's view type alias that references itself as a circular alias", () => {
+		expect(causeOf(`${MODULE}(397,6): error TS2456: Type alias 'VK_ChannelTypeBidirectional' circularly references itself.`)).toBe('circular alias');
 	});
 
 	it('counts a fit check as context fill, and an error elsewhere as outside', () => {

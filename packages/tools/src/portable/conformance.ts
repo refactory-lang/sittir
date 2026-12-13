@@ -93,7 +93,7 @@ export const CAUSES: readonly Cause[] = [
 	{ name: 'text leaf', why: 'text read where the slot admits only kinds', test: (_, reason) => source(reason) === 'string' },
 	{ name: 'untyped reader', why: 'the low-level reader is typed unknown, as a bare number, or with a $type every kind shares', test: (_, reason) => ['unknown', 'number'].includes(source(reason)) },
 	{ name: 'kind', why: 'a vocabulary kind the slot type does not admit', test: (_, reason) => sides(reason) !== undefined },
-	{ name: 'circular view', why: "a kind's view type that references itself", test: (d) => d.code === 'TS2456' }
+	{ name: 'circular alias', why: "a kind's view type alias that references itself", test: (d) => d.code === 'TS2456' }
 ];
 
 export const UNEMITTED_CAUSE = { name: 'unemitted', why: 'a read entry or slot the emitter skipped, with its reason' } as const;
