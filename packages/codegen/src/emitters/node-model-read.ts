@@ -1,19 +1,6 @@
-import type { NodeModelSlot, NodeModelValue } from '@sittir/model/node-model';
+import type { NodeModelSlot } from '@sittir/model/node-model';
 import type { FactorySlotMeta } from '../compiler/model/factory-map.ts';
 import { storageCollapsesMultiplicity } from '../compiler/model/node-map.ts';
-
-export function valueNameOf(value: NodeModelValue): string | undefined {
-	return value.kind === 'node-ref' ? (value.name ?? value.parseKind) : undefined;
-}
-
-export function slotKindsOf(slot: NodeModelSlot): string[] {
-	const kinds = new Set<string>();
-	for (const value of slot.values) {
-		const name = valueNameOf(value);
-		if (name !== undefined) kinds.add(name);
-	}
-	return [...kinds];
-}
 
 export function isWrittenListStorage(slot: NodeModelSlot): boolean {
 	return slot.multiple && !storageCollapsesMultiplicity(slot.storageInfo ?? 'verbatim');

@@ -13,7 +13,7 @@ import { describe, it, expect } from 'vitest';
 import { collectSlots, setUnnamedChoiceWarner } from '../collect-slots.ts';
 import { AssembledBranch } from '../model/node-map.ts';
 import { flatten } from '../flatten.ts';
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 
 // Suppress unnamed-choice warnings in tests
 setUnnamedChoiceWarner(() => {});

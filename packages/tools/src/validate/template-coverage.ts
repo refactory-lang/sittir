@@ -26,16 +26,17 @@
  * its source.
  */
 
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { NODE_MODEL_FILE, grammarPackageDir, nodeModelPath, sittirDirOf } from '@sittir/codegen/grammars';
+import { grammarPackageDir, nodeModelPath, sittirDirOf } from '@sittir/codegen/grammars';
+import { NODE_MODEL_FILE } from '@sittir/model/grammars';
 import { load } from '../codegen-surface.ts';
 import { sharedDisplayEntries, type DisplayFamilies } from './display-families.ts';
 import type { RawNodeEntry } from '../codegen-surface.ts';
 import type { PolymorphVariantMap } from '@sittir/model/node-model-members';
 
 const { loadRawEntries } = await load('nodeTypesLoader');
-const { isPrecWrapperType } = await load('runtimeShapes');
 import { bodyToLegacyRule, loadRenderBodies, renderBodiesPath } from './render-bodies.ts';
 import { isLeafKind, parseNodeModel, type ValidatorSkip } from './common.ts';
 import { KindCases, type CasesByKind } from './kind-cases.ts';
@@ -59,6 +60,7 @@ function loadRulesFor(grammar: string): {
 }
 
 import type { TemplateRule, TemplateRuleObject } from '@sittir/types';
+import { isPrecWrapperType } from '@sittir/model/runtime-shapes';
 
 // ---------------------------------------------------------------------------
 // Result shape
@@ -889,9 +891,7 @@ function loadNodeModelFacts(grammar: string): NodeModelFacts {
 	return { factorySlots, displayUnions, polymorphVariants, fieldAliasMap, modelTypes, leafKinds, modelFieldsByKind };
 }
 
-interface UnionSlotRoutedDiagnostic {
-	code: string;
-	ownerKind?: string;
+interface UnionSlotRoutedDiagnostic extends Pick<GrammarDiagnostic, 'code' | 'ownerKind'> {
 	details?: { unionSlot?: string; degenerateFields?: string[] };
 }
 

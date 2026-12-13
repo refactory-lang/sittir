@@ -1,7 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { PORTABLE_MAP_FILE, allGrammars, grammarPackageDir } from '@sittir/codegen/grammars';
+import { allGrammars, grammarPackageDir } from '@sittir/codegen/grammars';
+import { PORTABLE_MAP_FILE } from '@sittir/model/grammars';
 import { VOCABULARY_DIR } from '../src/portable/admission.ts';
 import { misfitsOf, portableMisfits } from '../src/portable/misfits.ts';
 

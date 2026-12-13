@@ -1,7 +1,9 @@
 import { rustStringLiteral } from '../util/string-literal.ts';
 import { NO_KINDS, SEPARATING_KINDS, TIGHT_KINDS, breakingKindsOfText, layoutKindsOfText } from '../compiler/model/layout-kinds.ts';
-import { isDepthText, DEDENT_TEXT, INDENT_TEXT, DEPTH_BREAK } from '../dsl/primitives/spacing.ts';
+import { isDepthText, DEPTH_BREAK } from '../dsl/primitives/spacing.ts';
+import { DEDENT_TEXT, INDENT_TEXT } from '@sittir/model/spacing';
 import type { JoinArm, TextNode, SlotNode, SeamNode, TokenSeamNode, IfArm, IfNode, RepeatNode, BodyNode, Body } from '@sittir/model/render-body';
+import { armOf, concat, text } from '@sittir/model/render-body';
 
 export function isWhitespaceOnly(text: string): boolean {
 	return text.trim() === '';
@@ -10,16 +12,10 @@ export function isWhitespaceOnly(text: string): boolean {
 export function armTests(arm: IfArm): readonly string[] {
 	return arm.or === undefined ? [arm.test] : [arm.test, ...arm.or];
 }
-
-export const EMPTY: Body = [];
 export const SPACE: Body = [{ kind: 'space' }];
 export const ADJACENT: Body = [{ kind: 'adjacent' }];
 export const INDENT: Body = [{ kind: 'indent' }];
 export const DEDENT: Body = [{ kind: 'dedent' }];
-
-export function text(value: string): Body {
-	return value === '' ? EMPTY : [{ kind: 'text', text: value }];
-}
 
 export function tokenSeam(text: string, lexeme = false): Body {
 	return [lexeme ? { kind: 'tokenSeam', text, lexeme } : { kind: 'tokenSeam', text }];
@@ -30,20 +26,12 @@ export function literalBody(value: string, lexeme = false): Body {
 	return isWhitespaceOnly(value) ? tokenSeam(value, lexeme) : text(value);
 }
 
-export function slot(name: string): Body {
-	return [{ kind: 'slot', name }];
-}
-
 export function seam(field: string): Body {
 	return [{ kind: 'seam', field }];
 }
 
 export function repeat(test: string, body: Body): Body {
 	return [{ kind: 'repeat', test, body }];
-}
-
-export function gate(test: string, body: Body): Body {
-	return [{ kind: 'if', arms: [{ test, body }], fallback: undefined }];
 }
 
 export function branches(arms: readonly IfArm[], fallback: Body | undefined): Body {
@@ -152,22 +140,6 @@ export function dropSlotSeams(body: Body, seamFieldsOf: (slot: string) => Readon
 	});
 }
 
-export function concat(...bodies: readonly Body[]): Body {
-	const out: BodyNode[] = [];
-	for (const body of bodies) {
-		for (const node of body) {
-			const prev = out[out.length - 1];
-			if (prev?.kind === 'text' && node.kind === 'text') {
-				const join = armOf(prev.join?.previous === true, node.join?.next === true);
-				out[out.length - 1] = join === undefined ? { kind: 'text', text: prev.text + node.text } : { kind: 'text', text: prev.text + node.text, join };
-				continue;
-			}
-			out.push(node);
-		}
-	}
-	return out;
-}
-
 function opensAsExpression(node: BodyNode): boolean {
 	return node.kind === 'slot' || node.kind === 'seam' || node.kind === 'indent' || node.kind === 'dedent' || node.kind === 'tokenSeam';
 }
@@ -227,10 +199,6 @@ export function edgeChar(body: Body, side: 'starts' | 'ends'): string {
 			throw new Error(`edgeChar: unhandled node ${(_exhaustive as BodyNode).kind}`);
 		}
 	}
-}
-
-function armOf(previous: boolean, next: boolean): JoinArm | undefined {
-	return previous || next ? { previous, next } : undefined;
 }
 
 function sameArm(a: JoinArm | undefined, b: JoinArm | undefined): boolean {

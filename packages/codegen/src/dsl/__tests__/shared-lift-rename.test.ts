@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
-import type { Rule } from '../../types/rule.ts';
+import { SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import type { Rule } from '@sittir/model/rule';
 import { ENRICH_RULE_ORIGINS_KEY } from '../enrich.ts';
 import type { EnrichRuleOrigin } from '../enrich-ctx.ts';
 import type { GrammarJson } from '@sittir/model/grammar-json';

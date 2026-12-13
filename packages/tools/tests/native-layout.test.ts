@@ -5,15 +5,8 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import {
-	NATIVE_LOADER,
-	REPO_ROOT,
-	type GrammarName,
-	allGrammars,
-	nativeBinaryName,
-	nativeBindingDir,
-	nativePlatformPackage
-} from '@sittir/codegen/grammars';
+import { REPO_ROOT, allGrammars, nativeBindingDir } from '@sittir/codegen/grammars';
+import { NATIVE_LOADER, type GrammarName, nativeBinaryName, nativePlatformPackage } from '@sittir/model/grammars';
 import { LOADED_ENGINE, engineLibraryName, engineStampOf, hostPlatform, isStdLibrary, platformSuffix } from '@sittir/common/engine';
 import { load } from '../src/codegen-surface.ts';
 import { languageByName } from '../src/languages.ts';

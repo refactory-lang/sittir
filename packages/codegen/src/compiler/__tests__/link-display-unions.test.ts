@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { link } from '../link.ts';
 import { linkPredicted } from '../../__tests__/helpers/linked.ts';
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 import type { RawGrammar } from '../types.ts';
 
 function makeRaw(rules: Record<string, Rule<'evaluate'>>, overrides?: Partial<RawGrammar>): RawGrammar {

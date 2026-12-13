@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { PortableNodeModel } from '@sittir/model/node-model-portable';
 import { bindingGrammars } from '@sittir/codegen/bindings';
-import { PORTABLE_NODE_MODEL_FILE, nodeModelPath } from '@sittir/codegen/grammars';
+import { nodeModelPath } from '@sittir/codegen/grammars';
+import { PORTABLE_NODE_MODEL_FILE } from '@sittir/model/grammars';
 
 const CEILING: Readonly<Record<string, readonly string[]>> = {
 	python: [],

@@ -117,7 +117,7 @@ graph LR
 
 ### The helpers tools reaches for
 
-- A function tools imports from codegen's source, through `codegen-surface.ts` or by relative path, moves to the model when everything it imports, transitively, is in the model or `@sittir/types`. A function that imports a Node module, a loader or a phase stays.
+- A function tools imports from codegen's source, through `codegen-surface.ts` or by relative path, moves to the model when everything it imports, transitively, is in the model or `@sittir/types`. A function that imports a Node module, a loader or a phase stays. A declaration of the function's own module that qualifies by the same test moves with it; one in another codegen module keeps the function where it is. A constant tools reads qualifies by the same test, as a fact two packages share (the user's "anything that tools may reach into coding for").
 - A module moves whole when every function in it qualifies. Otherwise only the qualifying functions move, with the declarations they need.
 - The census runs after the rule model has moved, since most of these helpers read rules.
 

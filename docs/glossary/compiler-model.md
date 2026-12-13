@@ -4558,51 +4558,39 @@ The one derivation of a text leaf's whole-text guard: the kind's `textPattern` w
 
 An escaped character outside a class is copied whole, so an escaped `[` (a literal bracket in a composed token pattern) does not open a class. Inside a class it also drops the escape from a character that is literal there (`+ . * ? ( ) { } | $ / "`), keeping `\\`, `\]`, `\^` and `\-` and every escape that changes meaning.
 
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::CodeRange`
-
-An inclusive range of Unicode code points, `[lo, hi]`.
-
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::MAX_CODE_POINT`
-
-The last Unicode code point, `0x10FFFF`: the top of every `CharSet`.
-
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::CharSet`
-
-An exact set of code points held as sorted, disjoint, non-adjacent `CodeRange`s. The constructor is private, so every set is built normalised through `of`; `EMPTY` and `ALL` are the two bounds. Sets are exact rather than sampled, which is what lets the automaton answer questions such as "does this state accept every character of a line" with a proof instead of a probe.
-
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::CharSet::of`
+### `packages/model/src/pattern-automaton.ts::CharSet::of`
 
 A set from any ranges: drops empty ones, sorts, and merges overlapping or touching ranges.
 
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::CharSet::chars`
+### `packages/model/src/pattern-automaton.ts::CharSet::chars`
 
 The set of the code points in a text.
 
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::CharSet::union`
+### `packages/model/src/pattern-automaton.ts::CharSet::union`
 
 The code points in either set.
 
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::CharSet::complement`
+### `packages/model/src/pattern-automaton.ts::CharSet::complement`
 
 The code points from 0 to `MAX_CODE_POINT` not in the set.
 
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::CharSet::minus`
+### `packages/model/src/pattern-automaton.ts::CharSet::minus`
 
 The code points in this set and not the other, as the complement of (complement ∪ other).
 
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::CharSet::has`
+### `packages/model/src/pattern-automaton.ts::CharSet::has`
 
 Whether a code point is in the set.
 
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::CharSet::covers`
+### `packages/model/src/pattern-automaton.ts::CharSet::covers`
 
 Whether every code point of the other set is in this one.
 
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::CharSet::isEmpty`
+### `packages/model/src/pattern-automaton.ts::CharSet::isEmpty`
 
 Whether the set has no code points.
 
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::CharSet::size`
+### `packages/model/src/pattern-automaton.ts::CharSet::size`
 
 The number of code points in the set.
 
@@ -4641,18 +4629,6 @@ Adds an empty state and returns its index.
 ### `packages/codegen/src/compiler/model/pattern-automaton.ts::NfaBuilder::fragment`
 
 A fresh start and end state with the node wired between them.
-
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::DfaEdge`
-
-A DFA transition: the set of code points it reads and the state it leads to.
-
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::DfaState`
-
-A DFA state: whether it accepts, and its outgoing edges, whose sets are disjoint.
-
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::PatternDfa`
-
-A deterministic automaton for a pattern, state 0 the start. It accepts exactly the texts that the pattern's anchored JavaScript regex (`anchoredLeafRegex`) accepts; a test checks this on every pattern of every grammar, both in `grammar.json` and in the node map's rules (render-only rules included). `[]` is empty and `[^]` is every code point, as in JavaScript.
 
 ### `packages/codegen/src/compiler/model/pattern-automaton.ts::dfaByPattern`
 
@@ -4905,10 +4881,6 @@ A slot's property name: its camel-cased storage name, pluralized when any value 
 
 A leaf whose text the parse carries: a pattern node, stored as its text (`$text`) and never as a kind id, so its parsed node has no slots and no wrap through the slot-bearing compounds. It is the one text-leaf fact: the set `wrapLeaf` registers and the set the node-JSON census counts. It is not the set of kinds a bare string can build (`leafTextChecks`): that set also holds lexed compounds and aliases of a pattern leaf, which have wraps, and leaves out a pattern with no text pattern of its own (an external scanner token). A fixed-text keyword or punctuation (`isFixedTextLeaf`) is stored as its kind id and is not a text leaf.
 
-### `packages/codegen/src/compiler/model/node-map.ts::storageKeyOf`
-
-A slot's storage key: its storage name with a leading `_`. The slot's `storageKey` getter and the readers of `node-model.json5` (whose slot `name` is the storage name) both derive it here.
-
 ### `packages/codegen/src/compiler/model/pattern-automaton.ts::leadingChars`
 
 The characters a pattern's accepted texts can start with: the live edges out of the start state.
@@ -4917,15 +4889,11 @@ The characters a pattern's accepted texts can start with: the live edges out of 
 
 The characters a pattern's accepted texts can end with: the edges into an accepting state that a match can still stop after. The mirror of `leadingChars`; `leafEdgesOf` reads the two to decide which layout a leaf's pattern would swallow at each edge.
 
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::shortestAccepted`
-
-The shortest text a pattern accepts, found breadth-first. The test emitter spells a delimiter leaf's sample with it, so a generated test pairs the shortest start with the shortest end (`"` with `"`, `r"` with `"`).
-
 ### `packages/codegen/src/compiler/model/pattern-automaton.ts::admitsInside`
 
 Whether some text the pattern accepts holds the literal with more text after it.
 
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::CharSet::meets`
+### `packages/model/src/pattern-automaton.ts::CharSet::meets`
 
 Whether this character set shares a character with another.
 

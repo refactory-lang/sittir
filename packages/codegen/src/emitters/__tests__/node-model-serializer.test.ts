@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ALIAS_KEYS, COMPOUND_KEYS, DELIMITER_PREFERENCE_KEYS, ENUM_KEYS, KEYWORD_KEYS, LIST_KEYS, NODE_KEYS, NODE_MAP_KEYS, NODE_REF_VALUE_KEYS, PATTERN_KEYS, PUNCTUATION_KEYS, SLOT_KEYS, SUPERTYPE_KEYS, TERMINAL_VALUE_KEYS } from '@sittir/model/node-model';
-import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { compileGrammar } from '../../compiler/compile.ts';
 import { grammarPackage } from '../../grammars.ts';
 import { buildNodeModel, printNodeModel } from '../node-model.ts';

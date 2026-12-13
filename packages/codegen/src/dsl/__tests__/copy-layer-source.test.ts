@@ -5,10 +5,10 @@ import { describe, expect, it } from 'vitest';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { writeSittirGrammarPackage } from '../../__tests__/helpers/sittir-grammar.ts';
 import { unverifiedRuleNames } from '../../compiler/diagnostics/rule-causes.ts';
-import { NO_FILE_TYPES } from '../../compiler/upstream-file-types.ts';
+import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
 import { EMPTY_CONFLICT_RESOLUTIONS } from '../conflict-resolutions.ts';
 import { evaluate } from '../evaluate.ts';
-import { GRAMMAR_ENTRY } from '../../grammars.ts';
+import { GRAMMAR_ENTRY } from '@sittir/model/grammars';
 
 const RULES = "src: ($) => seq('(', $.word, ')'), owner: ($) => seq('a', $.word), other: ($) => seq('b', $.word)";
 

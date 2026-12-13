@@ -1,7 +1,7 @@
 import type { NodeMap } from '../types.ts';
-import type { RenderRule } from '../../types/rule.ts';
-import { guaranteesOne, isRepeatedMultiplicity } from '../../types/rule.ts';
-import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import type { RenderRule } from '@sittir/model/rule';
+import { guaranteesOne, isRepeatedMultiplicity } from '@sittir/model/multiplicity';
+import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import {
 	storageNodeOf,
 	AbstractAssembledCompound,

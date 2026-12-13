@@ -4,7 +4,8 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { transpileOverrides } from '../transpile-overrides.ts';
 import { runTreeSitterCliCapturing } from '../tree-sitter-cli.ts';
-import { type GrammarName, type GrammarPackage, grammarPackage, layerPath, packageRequire, sittirDirOf, upstreamPackage } from '../../grammars.ts';
+import { type GrammarPackage, grammarPackage, layerPath, packageRequire, sittirDirOf } from '../../grammars.ts';
+import { type GrammarName, upstreamPackage } from '@sittir/model/grammars';
 import { evaluateDsl } from '../../dsl/evaluate.ts';
 
 const copies: string[] = [];

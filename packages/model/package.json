@@ -13,6 +13,11 @@
 	],
 	"type": "module",
 	"exports": {
+		"./annotations": {
+			"types": "./src/annotations.ts",
+			"import": "./src/annotations.ts",
+			"default": "./src/annotations.ts"
+		},
 		"./arms": {
 			"types": "./src/arms.ts",
 			"import": "./src/arms.ts",
@@ -33,6 +38,11 @@
 			"import": "./src/delimiter.ts",
 			"default": "./src/delimiter.ts"
 		},
+		"./diagnostics": {
+			"types": "./src/diagnostics.ts",
+			"import": "./src/diagnostics.ts",
+			"default": "./src/diagnostics.ts"
+		},
 		"./effects": {
 			"types": "./src/effects.ts",
 			"import": "./src/effects.ts",
@@ -48,10 +58,60 @@
 			"import": "./src/error-kind.ts",
 			"default": "./src/error-kind.ts"
 		},
+		"./evaluate-for-derivation": {
+			"types": "./src/evaluate-for-derivation.ts",
+			"import": "./src/evaluate-for-derivation.ts",
+			"default": "./src/evaluate-for-derivation.ts"
+		},
+		"./from": {
+			"types": "./src/from.ts",
+			"import": "./src/from.ts",
+			"default": "./src/from.ts"
+		},
+		"./grammar-diagnostics": {
+			"types": "./src/grammar-diagnostics.ts",
+			"import": "./src/grammar-diagnostics.ts",
+			"default": "./src/grammar-diagnostics.ts"
+		},
 		"./grammar-json": {
 			"types": "./src/grammar-json.ts",
 			"import": "./src/grammar-json.ts",
 			"default": "./src/grammar-json.ts"
+		},
+		"./grammars": {
+			"types": "./src/grammars.ts",
+			"import": "./src/grammars.ts",
+			"default": "./src/grammars.ts"
+		},
+		"./hash": {
+			"types": "./src/hash.ts",
+			"import": "./src/hash.ts",
+			"default": "./src/hash.ts"
+		},
+		"./join-seams": {
+			"types": "./src/join-seams.ts",
+			"import": "./src/join-seams.ts",
+			"default": "./src/join-seams.ts"
+		},
+		"./layout-kinds": {
+			"types": "./src/layout-kinds.ts",
+			"import": "./src/layout-kinds.ts",
+			"default": "./src/layout-kinds.ts"
+		},
+		"./multiplicity": {
+			"types": "./src/multiplicity.ts",
+			"import": "./src/multiplicity.ts",
+			"default": "./src/multiplicity.ts"
+		},
+		"./native-binary-freshness": {
+			"types": "./src/native-binary-freshness.ts",
+			"import": "./src/native-binary-freshness.ts",
+			"default": "./src/native-binary-freshness.ts"
+		},
+		"./node-map": {
+			"types": "./src/node-map.ts",
+			"import": "./src/node-map.ts",
+			"default": "./src/node-map.ts"
 		},
 		"./node-model": {
 			"types": "./src/node-model.ts",
@@ -68,20 +128,85 @@
 			"import": "./src/node-model-portable.ts",
 			"default": "./src/node-model-portable.ts"
 		},
+		"./node-model-read": {
+			"types": "./src/node-model-read.ts",
+			"import": "./src/node-model-read.ts",
+			"default": "./src/node-model-read.ts"
+		},
+		"./pattern-automaton": {
+			"types": "./src/pattern-automaton.ts",
+			"import": "./src/pattern-automaton.ts",
+			"default": "./src/pattern-automaton.ts"
+		},
 		"./render-body": {
 			"types": "./src/render-body.ts",
 			"import": "./src/render-body.ts",
 			"default": "./src/render-body.ts"
+		},
+		"./reparse-hosts": {
+			"types": "./src/reparse-hosts.ts",
+			"import": "./src/reparse-hosts.ts",
+			"default": "./src/reparse-hosts.ts"
+		},
+		"./rule": {
+			"types": "./src/rule.ts",
+			"import": "./src/rule.ts",
+			"default": "./src/rule.ts"
+		},
+		"./rule-annotations-brand": {
+			"types": "./src/rule-annotations-brand.ts",
+			"import": "./src/rule-annotations-brand.ts",
+			"default": "./src/rule-annotations-brand.ts"
+		},
+		"./rule-catalog": {
+			"types": "./src/rule-catalog.ts",
+			"import": "./src/rule-catalog.ts",
+			"default": "./src/rule-catalog.ts"
+		},
+		"./rule-patterns": {
+			"types": "./src/rule-patterns.ts",
+			"import": "./src/rule-patterns.ts",
+			"default": "./src/rule-patterns.ts"
+		},
+		"./rule-types": {
+			"types": "./src/rule-types.ts",
+			"import": "./src/rule-types.ts",
+			"default": "./src/rule-types.ts"
 		},
 		"./runtime-shapes": {
 			"types": "./src/runtime-shapes.ts",
 			"import": "./src/runtime-shapes.ts",
 			"default": "./src/runtime-shapes.ts"
 		},
+		"./spacing": {
+			"types": "./src/spacing.ts",
+			"import": "./src/spacing.ts",
+			"default": "./src/spacing.ts"
+		},
+		"./symbol-table": {
+			"types": "./src/symbol-table.ts",
+			"import": "./src/symbol-table.ts",
+			"default": "./src/symbol-table.ts"
+		},
+		"./timeouts": {
+			"types": "./src/timeouts.ts",
+			"import": "./src/timeouts.ts",
+			"default": "./src/timeouts.ts"
+		},
 		"./transform": {
 			"types": "./src/transform.ts",
 			"import": "./src/transform.ts",
 			"default": "./src/transform.ts"
+		},
+		"./upstream-file-types": {
+			"types": "./src/upstream-file-types.ts",
+			"import": "./src/upstream-file-types.ts",
+			"default": "./src/upstream-file-types.ts"
+		},
+		"./variant": {
+			"types": "./src/variant.ts",
+			"import": "./src/variant.ts",
+			"default": "./src/variant.ts"
 		},
 		"./wire": {
 			"types": "./src/wire.ts",
@@ -121,6 +246,11 @@
 				"types": "./dist/error-kind.d.ts",
 				"import": "./dist/error-kind.js",
 				"default": "./dist/error-kind.js"
+			},
+			"./multiplicity": {
+				"types": "./dist/multiplicity.d.ts",
+				"import": "./dist/multiplicity.js",
+				"default": "./dist/multiplicity.js"
 			}
 		}
 	}

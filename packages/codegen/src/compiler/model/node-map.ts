@@ -3,23 +3,11 @@ import { anchoredLeafRegexLiteral } from './leaf-pattern.ts';
 import type { FlagTokens } from '@sittir/model/node-model-members';
 import type { ValueShape, AliasShape, CompoundShape, EnumShape, KeywordShape, ListShape, PatternShape, PunctuationShape, SlotShape, SupertypeShape } from '@sittir/model/node-model';
 import type { ExternalRole } from '../../types/ir.ts';
-import { CHOICE, DEDENT, INDENT, NEWLINE, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
-import type {
-	AnyRule,
-	Rule,
-	RuleBase,
-	RenderRule,
-	SimplifiedRule,
-	ChoiceRule,
-	StringRule,
-	SupertypeRule,
-	SymbolRule,
-	Multiplicity,
-	RuleId,
-	RuleAnnotations,
-	LabelProvenance
-} from '../../types/rule.ts';
-import type { SeamRole } from '../../types/spacing.ts';
+import { CHOICE, DEDENT, INDENT, NEWLINE, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import type { AnyRule, Rule, RuleBase, RenderRule, SimplifiedRule, ChoiceRule, StringRule, SupertypeRule, SymbolRule, RuleId, LabelProvenance } from '@sittir/model/rule';
+import type { Multiplicity } from '@sittir/model/multiplicity';
+import type { RuleAnnotations } from '@sittir/model/rule-annotations-brand';
+import type { SeamRole } from '@sittir/model/spacing';
 import { isBlank, isEnumChoiceRule, collectFixedLiteral } from '../../dsl/rule-patterns.ts';
 import { ownRuleIds, spelledFieldsWithin } from '../../dsl/rule-attrs.ts';
 import { patternDfa, uniqueShortestAccepted } from './pattern-automaton.ts';
@@ -31,14 +19,15 @@ import {
 	subtypeRestampPairsOf,
 	aliasRestampRequired,
 	transitiveParseKinds
-} from '../../types/rule.ts';
+} from '@sittir/model/rule';
 import { isStringType, realizesEmpty, type EmptinessCtx } from '../../types/runtime-shapes.ts';
 import { isDepthText } from '../../dsl/primitives/spacing.ts';
 import { GLOBAL_WORDSET } from './reserved-wordsets.ts';
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import type { CycleRole } from '../../dsl/rule-transforms.ts';
 import type { KindProvenance, NodeMap } from '../types.ts';
-import { findEntryForKindName, findEntryForLiteralText, findOwnKindEntry, isAliasedHiddenStorage, parseKindIdOf, seatedOf, surfaceHiddenOf } from '../../dsl/symbol-table.ts';
+import { isAliasedHiddenStorage, parseKindIdOf, seatedOf, surfaceHiddenOf } from '../../dsl/symbol-table.ts';
+import { findEntryForKindName, findEntryForLiteralText, findOwnKindEntry } from '@sittir/model/symbol-table';
 import { stampDisplay, type DisplayStamp, type RowlessDisplaySource } from './display-name.ts';
 import { armNameOf, undisplayedKindAddress } from '../../dsl/arm-names.ts';
 import { foldOf, readBag } from '../../dsl/annotations.ts';
@@ -58,7 +47,8 @@ import { layoutOf } from '../merge-shape.ts';
 import { copyBaseOf } from '../../dsl/automatic-variants.ts';
 import { wordCharAsciiTable } from '../../util/word-matcher.ts';
 import type { FullForm, DelimiterFacets, DelimiterFacetRole, ModelType, SlotChain, UnresolvedRef, FieldStorageKind } from '@sittir/model/node-model-members';
-import { guaranteesOne, isRepeatedMultiplicity, isSingle } from '../../types/rule.ts';
+import { guaranteesOne, isRepeatedMultiplicity, isSingle } from '@sittir/model/multiplicity';
+import { storageKeyOf } from '@sittir/model/node-map';
 
 const renderRuleWalker = new RuleWalker<RenderRule>();
 const anyRuleWalker = new RuleWalker<AnyRule>();
@@ -157,7 +147,6 @@ export class AssembleDiagnosticsCollector {
 	readonly namingEvents = new DedupedCollector<NamingEvent>(namingEventKey);
 }
 
-export { type Multiplicity } from '../../types/rule.ts';
 
 export interface FieldStorageInfo {
 	readonly kind: FieldStorageKind;
@@ -439,10 +428,6 @@ export function snakeToCamel(name: string): string {
 	const [first = '', ...rest] = casingWords(name);
 	const camel = first + rest.map((word) => (word === '' ? '_' : word.charAt(0).toUpperCase() + word.slice(1))).join('');
 	return RESERVED_ACCESSOR_NAMES.has(camel) ? `${camel}_` : camel;
-}
-
-export function storageKeyOf(storageName: string): string {
-	return `_${storageName}`;
 }
 
 export function slotPropertyName(slot: {

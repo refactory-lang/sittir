@@ -3,54 +3,23 @@
  * diagnostics (`packages/<grammar>/.sittir/grammar-diagnostics.json`) with the
  * (previously stdout-only, capped) validator failure lists into a single
  * persisted, structured, unbounded JSON artifact.
- *
- * Deliberately decoupled from `@sittir/codegen`'s diagnostics types: this
- * module accepts a generic pre-normalized `GrammarDiagnosticEntry` shape.
- * Callers (e.g. `packages/tools/src/commands.ts`) are responsible for
- * deriving `location` from the real on-disk `ownerKind`/`slotName` fields
- * before calling in.
  */
 
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import type { Diagnostic } from '@sittir/model/diagnostics';
 import { load } from '../codegen-surface.ts';
 
 const { printRecordLines } = await load('recordLines');
 
-/**
- * Minimal shared shape both diagnostic sources (`grammar` static diagnostics
- * and `validator` runtime failures) conform to. Each source assigns its own
- * real `code`/`severity` at construction time rather than having them
- * synthesized/hardcoded downstream in `buildValidationReportEntries` — this
- * leaves room for a source to genuinely report a `warning` in the future
- * without another round of code/severity drift.
- *
- * Severity matches `Diagnostic['severity']` in
- * `packages/codegen/src/types/diagnostics.ts` (`'error' | 'warning' | 'info' | 'fail'`) —
- * grammar diagnostics can carry any of those four; validator failures only
- * ever assign `'error'`/`'warning'` today.
- */
-export interface DiagnosticEntryBase {
-	readonly code: string;
-	readonly severity: 'error' | 'warning' | 'info' | 'fail';
-	readonly message: string;
-}
+export type DiagnosticEntryBase = Pick<Diagnostic, 'code' | 'severity' | 'message'>;
 
 /**
- * Grammar diagnostic input — decoupled from the real `GrammarDiagnostic |
- * CompilerDiagnostic` union in `@sittir/codegen/types/diagnostics.ts` (this
- * module doesn't import codegen types), but NOT narrowed to a fixed field
- * list either: `scope`, `phase`, `ownerKind`, `slotName`, `canProceed`,
- * `details`, `ruleId`, `subject`, etc. all still exist on disk in
- * `.sittir/grammar-diagnostics.json` (written verbatim by
- * `writeGrammarDiagnosticsJson`) and are preserved through `readGrammarDiagnosticsEntries`
- * — only `location` is a synthesized convenience field, added alongside the
- * original fields rather than replacing them.
+ * A row of `.sittir/grammar-diagnostics.json`, whose other fields are preserved
+ * as written. `location` is added by the caller from `ownerKind` and `slotName`.
  */
-export interface GrammarDiagnosticEntry extends DiagnosticEntryBase {
-	readonly canProceed?: boolean;
+export interface GrammarDiagnosticEntry extends DiagnosticEntryBase, Partial<Pick<Diagnostic, 'canProceed' | 'proposal'>> {
 	readonly location?: string;
-	readonly proposal?: string;
 	readonly [key: string]: unknown;
 }
 

@@ -3,7 +3,7 @@ import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
 import { buildRuleCatalog } from '../../compiler/rule-catalog.ts';
 import { emitBuilderNamespace } from '../../__tests__/helpers/emit-tables.ts';
-import { isBlankVariantName } from '../primitives/variant.ts';
+import { isBlankVariantName } from '@sittir/model/variant';
 import { subFactoriesOf } from '../../compiler/model/sub-factories.ts';
 import { flattenedVariantParents } from '../../compiler/model/ir-surface.ts';
 

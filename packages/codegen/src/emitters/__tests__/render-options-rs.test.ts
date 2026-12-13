@@ -5,9 +5,9 @@ import { parseSpacingAddress } from '../../dsl/primitives/spacing.ts';
 import type { SitePreference } from '../../compiler/model/site-preferences.ts';
 import { makeMinimalNodeMap, makeSiteKindsNodeMap, displayFamilyNodeMap, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { collectKindEntries, findKindEntry } from '../../compiler/model/kind-discriminant.ts';
-import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
+import { NO_JOINS } from '@sittir/model/join-seams';
 import { EmitHaltedError } from '../../types/diagnostics.ts';
-import { STRING } from '../../types/rule-types.ts'; // @rule-type-consts
+import { STRING } from '@sittir/model/rule-types'; // @rule-type-consts
 
 const SPACING = ['tight', 'space', 'newline'].map((k) => ({ value: k, kind: k }));
 const kindEntries = [

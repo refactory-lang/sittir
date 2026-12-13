@@ -1,10 +1,11 @@
 import { diagnosePredicted } from '../../__tests__/helpers/linked.ts';
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
-import { CHOICE, PATTERN, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
-import type { RenderRule, SimplifiedRule } from '../../types/rule.ts';
+import { CHOICE, PATTERN, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import type { RenderRule, SimplifiedRule } from '@sittir/model/rule';
 import { evaluateSittirGrammar } from '../../__tests__/helpers/sittir-grammar.ts';
-import { blockedRecords, undeclaredSeparatorDiagnostics } from '../diagnostics/grammar-diagnostics.ts';
+import { undeclaredSeparatorDiagnostics } from '../diagnostics/grammar-diagnostics.ts';
+import { blockedRecords } from '@sittir/model/grammar-diagnostics';
 import { AssembledList, AssembledPattern, type AssembledNode, type SeparatedListElementRule, storageNodeOf } from '../model/node-map.ts';
 import { makeNodeMapWith } from '../../__tests__/helpers/node-map-fixtures.ts';
 

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { enrichWhitespace } from '../dsl/whitespace.ts';
 import type { RuleListEntry } from '../dsl/rule-patterns.ts';
-import type { Rule } from '../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 import { evaluatePackage } from '../dsl/evaluate-package.ts';
 import { grammarPackage } from '../grammars.ts';
 

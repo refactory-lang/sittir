@@ -6,7 +6,7 @@ import { evaluate } from '../../dsl/evaluate.ts';
 import { evaluateSittirGrammar } from '../../__tests__/helpers/sittir-grammar.ts';
 import { diagnosePredicted } from '../../__tests__/helpers/linked.ts';
 import { AbstractAssembledCompound, storageNodeOf } from '../model/node-map.ts';
-import { NO_FILE_TYPES } from '../upstream-file-types.ts';
+import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
 
 const dir = mkdtempSync(join(tmpdir(), 'cycle-group-'));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));

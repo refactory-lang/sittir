@@ -1,5 +1,5 @@
 import { asciiJson } from '../../util/generated-source.ts';
-import { isBlankVariantName } from '../../dsl/primitives/variant.ts';
+import { isBlankVariantName } from '@sittir/model/variant';
 import type { PortableMountCall } from '@sittir/types';
 import { emitShapeFailure } from '../../compiler/diagnostics/emit-diagnostics.ts';
 import type { NodeMap } from '../../compiler/types.ts';

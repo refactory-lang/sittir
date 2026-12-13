@@ -1,7 +1,7 @@
-import { FIELD, REPEAT, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { FIELD, REPEAT, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { enrich } from '../enrich.ts';
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
 
 const sym = (name: string) => ({ type: SYMBOL, name }) as unknown as Rule;

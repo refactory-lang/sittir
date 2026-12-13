@@ -3,7 +3,7 @@ import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { linkPredicted } from '../../__tests__/helpers/linked.ts';
 import { normalizeGrammar, blanksDropped } from '../normalize.ts';
 import { assemble, AssembleCtx } from '../assemble.ts';
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 
 const SYM = (name: string) => ({ type: 'SYMBOL', name }) as unknown as Rule<'link'>;
 const SEQ = (...members: Rule<'link'>[]) => ({ type: 'SEQ', members }) as unknown as Rule<'link'>;

@@ -28,7 +28,7 @@ import {
 	unresolvedEnumTexts
 } from './node-map.ts';
 import { layoutTokenKindsOf } from './layout-kinds.ts';
-import { isRepeatedMultiplicity } from '../../types/rule.ts';
+import { isRepeatedMultiplicity } from '@sittir/model/multiplicity';
 
 export function classifyValueStorage(value: NodeOrTerminal, nodeMap: NodeMap): ValueStorage | undefined {
 	if (isTerminalValue(value)) {

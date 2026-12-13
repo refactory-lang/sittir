@@ -1,6 +1,7 @@
-import { ALIAS, CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, REPEAT1, SEQ, STRING } from '../types/rule-types.ts'; // @rule-type-consts
-import type { AnyRule } from '../types/rule.ts';
-import { compileAnchoredPattern, isPrecWrapperType, isTokenWrapperType } from '../types/runtime-shapes.ts';
+import { ALIAS, CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, REPEAT1, SEQ, STRING } from '@sittir/model/rule-types'; // @rule-type-consts
+import type { AnyRule } from '@sittir/model/rule';
+import { compileAnchoredPattern, isTokenWrapperType } from '../types/runtime-shapes.ts';
+import { isPrecWrapperType } from '@sittir/model/runtime-shapes';
 import { type RuntimeRule } from '@sittir/model/runtime-shapes';
 import { unboundedLoop } from './pattern-loop.ts';
 

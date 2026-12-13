@@ -14,7 +14,8 @@ import { combineBuiltRender, type BuiltRenderResult } from './validate/built-ren
 import { runStoredLayout, type StoredLayoutResult } from './validate/stored-layout.ts';
 import { runPortableRoundTrip, type PortableRoundTripResult } from './validate/portable-round-trip.ts';
 import { portableConformance as computePortableConformance, type ConformanceReport } from './portable/conformance.ts';
-import { isGrammar, stableGrammars, type GrammarName } from '@sittir/codegen/grammars';
+import { isGrammar, stableGrammars } from '@sittir/codegen/grammars';
+import type { GrammarName } from '@sittir/model/grammars';
 import { appendHistory, commitHistory, readHistory, type ValidationRun } from './history.ts';
 import { readTestHistory } from './test-history.ts';
 import { warnIfNativeBinaryStale } from './native-staleness.ts';

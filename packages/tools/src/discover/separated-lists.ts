@@ -21,7 +21,7 @@
 import { assembledRuleOf, compileGrammarOf } from '../codegen-surface.ts';
 import type { AssembledNode, Compilation } from '../codegen-surface.ts';
 import { stableGrammars } from '@sittir/codegen/grammars';
-import { isRepeatedMultiplicity, type Multiplicity } from '@sittir/common/multiplicity';
+import { isRepeatedMultiplicity, type Multiplicity } from '@sittir/model/multiplicity';
 
 export interface SeparatedListsOptions {
 	grammar: string;

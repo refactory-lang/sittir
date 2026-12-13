@@ -6,7 +6,7 @@ import { errorKindEntry, findKindEntryForLiteral } from './kind-discriminant.ts'
 import { collectKindEntries, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { toScreamingSnakeCase } from '../compiler/model/casing.ts';
 import { ERROR_KIND_ID } from '@sittir/model/error-kind';
-import { findEntryForKindName, treeNameOf } from '../dsl/symbol-table.ts';
+import { findEntryForKindName, treeNameOf } from '@sittir/model/symbol-table';
 import { depthMembersOf } from '../compiler/model/layout-kinds.ts';
 import { layoutMemberKindIds, elementWrapperKindIds, listKindIds, rootKindIds, unitKindIds } from './wrap.ts';
 import { innerRegions, namedExtras, type InnerSideCtx } from '../compiler/model/trivia.ts';

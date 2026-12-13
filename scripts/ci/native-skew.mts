@@ -22,8 +22,10 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync, utimesSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { REPO_ROOT, nativeBinaryName, nativeBindingDir } from '../../packages/codegen/src/grammars.ts';
-import { NATIVE_PROFILE_FLAGS, hostBinaryName, nativeBuildStamp } from '../../packages/codegen/src/scripts/native-binary-freshness.ts';
+import { REPO_ROOT, nativeBindingDir } from '../../packages/codegen/src/grammars.ts';
+import { nativeBinaryName } from '@sittir/model/grammars';
+import { hostBinaryName, nativeBuildStamp } from '../../packages/codegen/src/scripts/native-binary-freshness.ts';
+import { NATIVE_PROFILE_FLAGS } from '@sittir/model/native-binary-freshness';
 import { engineLibraryName, engineStampOf, hostPlatform, platformSuffix } from '../../packages/common/src/native-binding.ts';
 import { engineRefusalGap } from '../../packages/tools/src/native-layouts.ts';
 

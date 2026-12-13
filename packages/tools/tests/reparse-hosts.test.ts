@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { assertReparseHostKeys } from '../../codegen/src/dsl/wire/reparse-hosts.ts';
+import { assertReparseHostKeys } from '@sittir/model/reparse-hosts';
 
 const kinds = new Set(['expression', '_simple_statement', 'function_definition', 'lhs_expression']);
 

@@ -23,7 +23,8 @@
  */
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { nativeBindingDir, nativeBindingRelDir, nativeCrateDir, nativeCrateRelDir } from '@sittir/codegen/grammars';
+import { nativeBindingDir, nativeCrateDir } from '@sittir/codegen/grammars';
+import { nativeBindingRelDir, nativeCrateRelDir } from '@sittir/model/grammars';
 
 /** Newest mtime (ms) among files in `dir` ending with `ext`, or undefined if none/missing. */
 function newestMtimeMs(dir: string, ext: string): number | undefined {

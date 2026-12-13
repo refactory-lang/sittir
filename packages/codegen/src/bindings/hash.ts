@@ -1,9 +1,10 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { GrammarName } from '../grammars.ts';
+import type { GrammarName } from '@sittir/model/grammars';
 import { bindingsPath, VOCABULARY_DIR } from './facts.ts';
 import { vocabularySources } from './vocabulary.ts';
+import { REGENERATE_BINDINGS_COMMAND } from '@sittir/model/hash';
 
 export function bindingsSourceHash(scmPath: string, vocabularyDir: string): string {
 	const hash = createHash('sha256').update(readFileSync(scmPath));
@@ -12,8 +13,6 @@ export function bindingsSourceHash(scmPath: string, vocabularyDir: string): stri
 }
 
 export const grammarBindingsHash = (grammar: GrammarName): string => bindingsSourceHash(bindingsPath(grammar), VOCABULARY_DIR);
-
-export const REGENERATE_BINDINGS_COMMAND = 'pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --write';
 
 export class StaleBindingsError extends Error {}
 

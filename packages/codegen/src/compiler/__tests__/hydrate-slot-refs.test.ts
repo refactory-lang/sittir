@@ -9,7 +9,7 @@ import { assemble, AssembleCtx, hydrateSlotRefs } from '../assemble.ts';
 import { predictionRecords } from '../diagnostics/grammar-diagnostics.ts';
 import type { RawGrammar } from '../types.ts';
 import type { AssembledSupertype } from '../model/node-map.ts';
-import { NO_FILE_TYPES } from '../upstream-file-types.ts';
+import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
 
 async function evaluateSource(source: string): Promise<RawGrammar> {
 	const dir = mkdtempSync(resolve(tmpdir(), 'sittir-hydrate-slot-refs-'));

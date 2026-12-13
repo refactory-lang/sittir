@@ -3,10 +3,10 @@
  * Non-test module — safe to import without registering test cases.
  */
 
-import { CHOICE, FIELD, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, FIELD, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { LAYOUT_SUPERTYPE } from '../../dsl/primitives/spacing.ts';
 import { TIGHT_MEMBER } from '../../dsl/whitespace.ts';
-import type { RenderRule, SupertypeRule } from '../../types/rule.ts';
+import type { RenderRule, SupertypeRule } from '@sittir/model/rule';
 import { deriveSurface } from '../../compiler/model/surface.ts';
 import {
 	AssembledBranch,
@@ -20,10 +20,10 @@ import {
 	unwrittenPassFacts
 } from '../../compiler/model/node-map.ts';
 import { stampConfigFacts, type AssembledNode, type NodeOrTerminal } from '../../compiler/model/node-map.ts';
-import type { ChoiceRule, SeqRule } from '../../types/rule.ts';
+import type { ChoiceRule, SeqRule } from '@sittir/model/rule';
 import type { KindParserMetadata, NodeMap } from '../../compiler/types.ts';
 import { ERROR_KIND_ROW, collectGeneratedKindEntries } from '../../dsl/symbol-table.ts';
-import { isParserHiddenName } from '../../dsl/rule-patterns.ts';
+import { isParserHiddenName } from '@sittir/model/rule-patterns';
 import { ERROR_KIND_NAME } from '@sittir/model/error-kind';
 import type { GeneratedIdEntry, GeneratedIdTables, GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import { flatten } from '../../compiler/flatten.ts';

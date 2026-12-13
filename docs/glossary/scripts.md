@@ -234,10 +234,6 @@ Matches the value of each `path = "…"` key in a `Cargo.toml`.
 
 Whether the grammar's host binary is the one a build under `profile` would write now, and if not, why: no binary; a stale one (`hostBinaryFreshnessFor`'s reason); a different rust toolchain; a changed build configuration (`nativeBuildConfig`, naming the first changed variable or cargo config file); or a binary built under another profile. `setting` supplies the current toolchain and environment, defaulting to `rustc -vV` and the process environment. `regen:all` skips a grammar's native build only when this holds for the `gate` profile, so a binary built for release is not taken for a gate one, nor the reverse, and a binary built under other flags is rebuilt.
 
-### `packages/codegen/src/scripts/native-binary-freshness.ts::NativeProfile`
-
-The cargo profile a binary was built under: `release` (fat LTO; CI and publishing), `gate` (optimized without LTO; local generation and validation) or `dev` (debug).
-
 ### `packages/codegen/src/scripts/native-binary-freshness.ts::NativeBuildStamp`
 
 The record of one native build (`writeNativeBuildStamp`): profile, binary SHA-256, toolchain, build configuration and native inputs.

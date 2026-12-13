@@ -1,6 +1,6 @@
-import type { RenderRule } from '../../types/rule.ts';
+import type { RenderRule } from '@sittir/model/rule';
 import type { ModelTrees, RenderTable } from './delimited.ts';
-import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { isSoleEnumContent } from '../token-interior.ts';
 import { ruleToRegexSource } from '../../util/word-matcher.ts';
 import { acceptsSomeEndingWith, acceptsSomeStartingWith, patternDfa } from './pattern-automaton.ts';

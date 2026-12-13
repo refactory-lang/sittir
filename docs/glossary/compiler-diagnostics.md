@@ -10,13 +10,6 @@ See [AGENTS.md § Wave-style decomposition before commits](../../AGENTS.md).
 ---
 
 
-### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::isExpectedDiagnostic`
-
-Is `ownerKind` floor-listed for `code` in the grammar's own `expectDiagnostics:` block (threaded through
-`RawGrammar.expectDiagnostics`)? A floor is per code and per owner: an owner listed for one code still blocks on
-another. The gate (`blockedRecords`) is its one caller, so a floor applies in exactly one place; records carry
-their code's intrinsic `canProceed`.
-
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::fromBodyPatternZeroMatch`
 
 ```text
@@ -456,15 +449,6 @@ One blocking `expect-diagnostics-invalid` record per `expectDiagnostics` key in 
 
 The gate's rejection. `diagnostics` are the blocked records; `records` are every record the gate saw, so the
 preflight can persist the whole set to `grammar-diagnostics.json` when the compile stops.
-
-### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::DiagnosticFloors`
-
-A grammar's `expectDiagnostics` map, code to floor-listed owner kinds, as the gate reads it.
-
-### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::blockedRecords`
-
-The gate's verdict: the records with `canProceed: false` whose code the caller does not allow and whose owner is
-not floor-listed for that code (`isExpectedDiagnostic`). The one place a floor or an allowed code applies.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::assertGatePasses`
 

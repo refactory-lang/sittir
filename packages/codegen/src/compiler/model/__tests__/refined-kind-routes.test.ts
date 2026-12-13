@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { makeAnnotations } from '../../../dsl/annotations.ts';
-import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '../../../types/rule-types.ts'; // @rule-type-consts
-import type { Rule } from '../../../types/rule.ts';
+import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import type { Rule } from '@sittir/model/rule';
 import type { RawGrammar, RefineForm } from '../../types.ts';
 import { assemblePredicted } from '../../../__tests__/helpers/linked.ts';
 import { subFactoriesOf } from '../sub-factories.ts';

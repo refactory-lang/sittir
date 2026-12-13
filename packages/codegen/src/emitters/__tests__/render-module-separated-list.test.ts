@@ -14,9 +14,9 @@
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import { collectGeneratedKindEntries } from '../../dsl/symbol-table.ts';
 import { emittedTemplates } from './support/emitted-templates.ts';
-import { slot } from '../render-body.ts';
-import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
-import { CHOICE, FIELD, PATTERN, REPEAT1, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { slot } from '@sittir/model/render-body';
+import { NO_JOINS } from '@sittir/model/join-seams';
+import { CHOICE, FIELD, PATTERN, REPEAT1, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import { preference } from '../../dsl/primitives/preference.ts';
 import { registerOptions } from '../../compiler/model/site-preferences.ts';
@@ -27,7 +27,7 @@ import {
 	type AssembledNode,
 	type SeparatedListElementRule
 } from '../../compiler/model/node-map.ts';
-import type { SeqRule, RenderRule } from '../../types/rule.ts';
+import type { SeqRule, RenderRule } from '@sittir/model/rule';
 import type { GeneratedIdTables } from '../../dsl/symbol-table.ts';
 import { layoutNodes, makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { flatten } from '../../compiler/flatten.ts';

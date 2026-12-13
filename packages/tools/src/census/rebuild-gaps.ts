@@ -1,7 +1,8 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { REPO_ROOT, allGrammars, assertGrammar, type GrammarName } from '@sittir/codegen/grammars';
+import { REPO_ROOT, allGrammars, assertGrammar } from '@sittir/codegen/grammars';
+import type { GrammarName } from '@sittir/model/grammars';
 import { invoke } from '../codegen-surface.ts';
 
 export interface RebuildItem {

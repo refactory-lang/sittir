@@ -1,5 +1,5 @@
-import type { Rule } from '../types/rule.ts';
-import type { GrammarDiagnostic } from '../types/diagnostics.ts';
+import type { Rule } from '@sittir/model/rule';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 
 export interface EnrichShapeInfo {
 	readonly pass: string;

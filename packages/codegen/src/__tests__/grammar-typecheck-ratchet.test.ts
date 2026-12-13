@@ -1,7 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { GRAMMAR_ENTRY, GRAMMAR_TSCONFIG, GRAMMAR_TYPECHECK_CEILING, GRAMMAR_TYPECHECK_SCRIPT, grammarPackages } from '../grammars.ts';
+import { grammarPackages } from '../grammars.ts';
+import { GRAMMAR_ENTRY, GRAMMAR_TSCONFIG, GRAMMAR_TYPECHECK_CEILING, GRAMMAR_TYPECHECK_SCRIPT } from '@sittir/model/grammars';
 import { expectWithinTypecheckCeiling, typeCheckErrorLines } from './helpers/typecheck-ceiling.ts';
 
 const SUPPRESSION = /@ts-(nocheck|ignore|expect-error)\b/;

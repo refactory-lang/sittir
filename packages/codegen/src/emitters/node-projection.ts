@@ -18,7 +18,7 @@ import {
 	storageNodeOf,	storageTargetOf
 } from '../compiler/model/node-map.ts';
 import { findKindEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
-import { DEDENT_TEXT, INDENT_TEXT } from '../dsl/primitives/spacing.ts';
+import { DEDENT_TEXT, INDENT_TEXT } from '@sittir/model/spacing';
 import { foldedTokens, kindConstants } from './kind-id-rust.ts';
 import { fieldConstName } from './field-id-rust.ts';
 import { queryRoutesOf } from './client-utils.ts';
@@ -28,7 +28,7 @@ import { affixedInterior } from './interior.ts';
 import { interiorOf } from '../compiler/model/interior.ts';
 import { ruleListParts } from '../dsl/rule-patterns.ts';
 import { rustStringLiteral } from '../util/string-literal.ts';
-import { STRING, SYMBOL } from '../types/rule-types.ts'; // @rule-type-consts
+import { STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 
 import { DECIDED_STAMP, type NodeSlotShape } from './render-module.ts';
 import { slotKindNames } from '../compiler/model/slot-kinds.ts';

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { emitApi, emitRenderEngine } from '../engine.ts';
-import { languageApiName } from '../../grammars.ts';
+import { languageApiName } from '@sittir/model/grammars';
 import { emitDescriptor, emitIndex } from '../index-file.ts';
 import { GENERATED_HEADER } from '../../util/generated-source.ts';
 

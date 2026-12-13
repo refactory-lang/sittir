@@ -4,7 +4,7 @@ import { GrammarDiagnosticError, writeGrammarDiagnosticsJson } from '../compiler
 import { UNVERIFIED_GRAMMAR_HASH, draftOf, resolutionSection, type SectionDraft } from '../dsl/conflict-resolutions.ts';
 import { type ConflictResolutionsFile, type ResolutionSection } from '@sittir/model/conflict-resolutions';
 import { sittirDirOf, type GrammarPackage } from '../grammars.ts';
-import type { GrammarDiagnostic } from '../types/diagnostics.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { parseGenerateOutcome, splitGenerateStderr, type GenerateOutcome } from './conflict-summary.ts';
 import { readConflictResolutions, rewriteConflictResolutions, writeConflictResolutions } from './conflict-resolutions-file.ts';
 import { reuseOrDeriveConflictResolutions, type DerivationResult } from './derive-conflicts.ts';

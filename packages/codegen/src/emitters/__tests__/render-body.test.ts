@@ -1,41 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { doubledFlanks,
-	ADJACENT,
-	DEDENT,
-	DYNAMIC_EDGE,
-	EMPTY,
-	INDENT,
-	MARKER_EDGE,
-	SPACE,
-	bodyEdgeParts,
-	bodySlotOrder,
-	branches,
-	concat,
-	duplicateSlots,
-	edgeChar,
-	equalBodies,
-	gate,
-	gateKeywordSlotSeams,
-	gateOptionalSlotSeams,
-	WORD_SEAM,
-	isExpression,
-	liftGates,
-	mentions,
-	printRustBody,
-	refersTo,
-	references,
-	seam,
-	slot,
-	templateOf,
-	text,
-	tokenSeam,
-	weight,
-	withJoinArm,
-	writesDepth
-} from '../render-body.ts';
+import { doubledFlanks, ADJACENT, DEDENT, DYNAMIC_EDGE, INDENT, MARKER_EDGE, SPACE, bodyEdgeParts, bodySlotOrder, branches, duplicateSlots, edgeChar, equalBodies, gateKeywordSlotSeams, gateOptionalSlotSeams, WORD_SEAM, isExpression, liftGates, mentions, printRustBody, refersTo, references, seam, templateOf, tokenSeam, weight, withJoinArm, writesDepth } from '../render-body.ts';
+import { EMPTY, concat, gate, slot, text } from '@sittir/model/render-body';
 import type { Body, IfNode } from '@sittir/model/render-body';
-import { DEDENT_TEXT, INDENT_TEXT } from '../../dsl/primitives/spacing.ts';
+import { DEDENT_TEXT, INDENT_TEXT } from '@sittir/model/spacing';
 
 const bodyOf = (grammar: string, kind: string): Body => {
 	const bodies = JSON.parse(readFileSync(new URL(`../../../../${grammar}/.sittir/render-bodies.json`, import.meta.url), 'utf8')) as Record<string, Body>;

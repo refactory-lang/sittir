@@ -3,7 +3,8 @@ import { createRequire } from 'node:module';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { nativeEngineOf, type NativeEngineLike, type NativeModuleLike } from '@sittir/common/engine';
-import { NATIVE_LOADER, nativeBindingDir } from '../../packages/codegen/src/grammars.ts';
+import { nativeBindingDir } from '../../packages/codegen/src/grammars.ts';
+import { NATIVE_LOADER } from '@sittir/model/grammars';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(__dirname, '../..');

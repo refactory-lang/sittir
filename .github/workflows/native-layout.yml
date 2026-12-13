@@ -32,6 +32,9 @@ on:
     paths: &native-paths
       - rust/crates/sittir-engine/**
       - packages/codegen/src/grammars.ts
+      - packages/model/src/grammars.ts
+      - packages/model/src/native-binary-freshness.ts
+      - packages/model/package.json
       - packages/codegen/src/emitters/native-crate.ts
       - packages/tools/src/native-images.ts
       - packages/tools/src/scripts/native-rustflags.ts

@@ -18,9 +18,7 @@ import {
 } from './rule-types.ts';
 import type { SpacingAddress } from './spacing.ts';
 import type { RuleAnnotations } from './rule-annotations-brand.ts';
-import type { Multiplicity } from '@sittir/common/multiplicity';
-
-export { guaranteesOne, isRepeatedMultiplicity, isSingle, type Multiplicity } from '@sittir/common/multiplicity';
+import type { Multiplicity } from './multiplicity.ts';
 
 export type RuleId = string;
 
@@ -41,7 +39,6 @@ export interface Placement {
 	readonly supertype: string;
 }
 
-export type { RuleAnnotations };
 
 export type RuleBase<Phase extends PhaseName = 'normalize'> = {
 	readonly id?: RuleId;

@@ -3,19 +3,14 @@ import { withPredictedKinds, diagnosePredicted } from '../../__tests__/helpers/l
 import { describe, expect, it } from 'vitest';
 import { structuralBuilder } from '../../dsl/builders.ts';
 import { buildRuleCatalog } from '../rule-catalog.ts';
-import {
-	blockedRecords,
-	collectGrammarDiagnostics,
-	collectGrammarDiagnosticsForGrammar,
-	evaluateRecords,
-	GrammarDiagnosticError
-} from '../diagnostics/grammar-diagnostics.ts';
+import { collectGrammarDiagnostics, collectGrammarDiagnosticsForGrammar, evaluateRecords, GrammarDiagnosticError } from '../diagnostics/grammar-diagnostics.ts';
+import { blockedRecords } from '@sittir/model/grammar-diagnostics';
 import { diagnoseSlotGrouping } from '../diagnostics/slot-grouping.ts';
-import type { SimplifiedRule } from '../../types/rule.ts';
+import type { SimplifiedRule } from '@sittir/model/rule';
 import type { RawGrammar } from '../types.ts';
 import { type GeneratedIdTables } from '../../dsl/symbol-table.ts';
 import { AssembledEnum } from '../model/node-map.ts';
-import { CHOICE, SEQ, STRING } from '../../types/rule-types.ts';
+import { CHOICE, SEQ, STRING } from '@sittir/model/rule-types';
 import { ENRICH_SHAPES } from '../../dsl/enrich-shapes.ts';
 
 function buildRawGrammar(rules: Record<string, unknown>, inline: string[] = [], supertypes: string[] = []): RawGrammar {

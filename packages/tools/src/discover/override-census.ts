@@ -15,6 +15,7 @@
 
 import { invoke } from '../codegen-surface.ts';
 import { grammarPackage } from '@sittir/codegen/grammars';
+import { ruleIdOwner } from '@sittir/model/rule-catalog';
 
 export interface OverrideCensusOptions {
 	grammar: string;
@@ -35,7 +36,7 @@ export async function run(opts: OverrideCensusOptions): Promise<number> {
 	const sites = await invoke('patchSites', 'labelPatchSites', compilation.raw.patchSites ?? [], records);
 	const resolving = sites.filter((site) => site.label === 'resolving');
 	const authoring = sites.filter((site) => site.label === 'authoring');
-	const owned = await Promise.all(records.map(async (record) => ({ record, owner: await invoke('ruleCatalog', 'ruleIdOwner', record.ruleId) })));
+	const owned = await Promise.all(records.map(async (record) => ({ record, owner: ruleIdOwner(record.ruleId) })));
 	const liftClaimed = owned.flatMap(({ record, owner }) => {
 		const lifts = (record.resolvedBy?.by ?? []).flatMap((by) => ('patch' in by && by.patch.ownerKind !== owner ? [by.patch] : []));
 		return lifts.length > 0 ? [{ code: record.code, owner, slotName: record.slotName, claimedBy: lifts }] : [];

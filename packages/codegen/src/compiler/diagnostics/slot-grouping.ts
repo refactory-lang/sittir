@@ -1,9 +1,9 @@
-import { CHOICE, FIELD, OPTIONAL, REPEAT, REPEAT1, SEQ, SUPERTYPE, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
-import type { PhaseName, Rule, SimplifiedRule } from '../../types/rule.ts';
+import { CHOICE, FIELD, OPTIONAL, REPEAT, REPEAT1, SEQ, SUPERTYPE, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import type { PhaseName, Rule, SimplifiedRule } from '@sittir/model/rule';
 import { isAllTextShape } from '../assemble.ts';
 import { isStructuralChoice } from '../collect-slots.ts';
 import { isNonterminalRuleType } from '../../dsl/rule-patterns.ts';
-import type { Diagnostic } from '../../types/diagnostics.ts';
+import type { Diagnostic } from '@sittir/model/diagnostics';
 
 export type SlotGroupingShape = 'multi-slot-nested-seq' | 'content-collision';
 

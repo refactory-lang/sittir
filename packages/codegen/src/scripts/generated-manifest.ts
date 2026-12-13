@@ -13,20 +13,8 @@ import { filesUnder } from '../util/files.ts';
 import { hostBinaryFreshnessFor } from './native-binary-freshness.ts';
 import { readUpstreamRecord } from '../transpile/compile-parser.ts';
 import { ensureWasmToolchain, treeSitterToolchain, treeSitterToolchainIdentity, wasmToolchainInstalled } from '../transpile/tree-sitter-cli.ts';
-import {
-	BASE_ENTRY,
-	GRAMMAR_ENTRY,
-	NATIVE_LOADER,
-	REPO_ROOT,
-	allGrammars,
-	grammarPackageDir,
-	nativeBindingRelDir,
-	sittirDirOf,
-	nativeCrateRelDir,
-	stableGrammars,
-	upstreamPackage,
-	type GrammarName
-} from '../grammars.ts';
+import { REPO_ROOT, allGrammars, grammarPackageDir, sittirDirOf, stableGrammars } from '../grammars.ts';
+import { BASE_ENTRY, GRAMMAR_ENTRY, NATIVE_LOADER, nativeBindingRelDir, nativeCrateRelDir, upstreamPackage, type GrammarName } from '@sittir/model/grammars';
 import { setCodegenSwitches } from '../compiler/codegen-switches.ts';
 
 export { REPO_ROOT };

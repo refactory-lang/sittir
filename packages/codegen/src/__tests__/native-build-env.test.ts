@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { NATIVE_RUSTFLAGS, NATIVE_TARGETS, nativeBuildEnv } from '../grammars.ts';
+import { NATIVE_RUSTFLAGS, nativeBuildEnv } from '../grammars.ts';
+import { NATIVE_TARGETS } from '@sittir/model/grammars';
 
 describe('nativeBuildEnv', () => {
 	it('passes the target row of the rustflags table through RUSTFLAGS', () => {

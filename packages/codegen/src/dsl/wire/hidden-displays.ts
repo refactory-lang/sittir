@@ -1,5 +1,5 @@
 import { isVisibleGroupAlias } from '../annotations.ts';
-import { isParserHiddenName, isRecord } from '../rule-patterns.ts';
+import { isParserHiddenName, isRecord } from '@sittir/model/rule-patterns';
 
 export function foldedDisplays(bodies: ReadonlyMap<string, unknown>): ReadonlyMap<string, readonly string[]> {
 	const displays = new Map<string, Set<string>>();

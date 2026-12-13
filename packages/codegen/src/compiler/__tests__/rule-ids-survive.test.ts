@@ -1,12 +1,12 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { absorbAlignedIds, absorbDroppedIds } from '../../dsl/rule-attrs.ts';
 import { attributeBuilder } from '../../dsl/builders.ts';
 import { compileGrammar } from '../compile.ts';
 import { flatten } from '../flatten.ts';
 import { storageNodeOf } from '../model/node-map.ts';
 import { grammarPackage } from '../../grammars.ts';
-import type { AnyRule, Rule, RuleId } from '../../types/rule.ts';
+import type { AnyRule, Rule, RuleId } from '@sittir/model/rule';
 
 function idsWithin(rule: unknown, out = new Set<RuleId>()): Set<RuleId> {
 	if (rule === null || typeof rule !== 'object') return out;

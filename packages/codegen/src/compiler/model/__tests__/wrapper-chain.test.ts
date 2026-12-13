@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT1, SEQ, STRING, SYMBOL } from '../../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT1, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import type { RawGrammar } from '../../types.ts';
-import type { Rule } from '../../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../../__tests__/helpers/linked.ts';
 import { wrapperChainsOf } from '../wrapper-chain.ts';
 import { storageNodeOf } from '../node-map.ts';

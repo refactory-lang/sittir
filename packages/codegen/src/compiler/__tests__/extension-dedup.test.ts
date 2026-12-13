@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { evaluate } from '../../dsl/evaluate.ts';
 import { ruleListParts } from '../../dsl/rule-patterns.ts';
-import { NO_FILE_TYPES } from '../upstream-file-types.ts';
+import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const fixture = (name: string) => resolve(__dirname, '../../__tests__/fixtures', name);

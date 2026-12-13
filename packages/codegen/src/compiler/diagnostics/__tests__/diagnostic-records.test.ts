@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { deriveDiagnosticRecords, type DeriveDiagnosticRecordsInput } from '../diagnostic-records.ts';
 import type { StageDiagnosis } from '../../stage.ts';
 import type { RuleCatalog } from '../../types.ts';
-import type { GrammarDiagnostic } from '../../../types/diagnostics.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import type { PatchSite } from '../../../dsl/wire/wire.ts';
 
 const fired = (code: string, ownerKind: string, slotName?: string): GrammarDiagnostic => ({

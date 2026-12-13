@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { compileGrammar } from '../compile.ts';
 import { loadPackageIdTables } from '../generated-metadata.ts';
-import { NO_JOINS } from '../model/join-seams/index.ts';
+import { NO_JOINS } from '@sittir/model/join-seams';
 import { AbstractAssembledCompound, AssembledList, AssembledSupertype, storageNodeOf } from '../model/node-map.ts';
 import type { NodeMap } from '../types.ts';
 import { resolveRenderRules, whitespaceTextOf } from '../model/render-rules.ts';
@@ -10,7 +10,7 @@ import { preference } from '../../dsl/primitives/preference.ts';
 import { collectKindEntries } from '../model/kind-discriminant.ts';
 import { stampStaticSpacing } from '../../emitters/templates.ts';
 import { allGrammars, grammarPackage } from '../../grammars.ts';
-import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 
 const compiled = async (grammar: string) => {
 	const pkg = grammarPackage(grammar);
