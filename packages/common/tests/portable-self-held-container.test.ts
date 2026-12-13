@@ -36,6 +36,8 @@ const holdingItsContainer = (table: PortableBuildTable, INNER_ATTRIBUTE_ITEM = i
 
 const table = holdingItsContainer(await (await rust.load()).portableBuild!());
 const read = portableReader({
+	language: rust.name,
+	kindName: (kind) => engine.trivia.kindName(kind),
 	table,
 	classify: classifierOf(rows),
 	factsOf: (node, container) => factsOf(rows, node, container),

@@ -30,6 +30,8 @@ const ownArmMissing = (table: PortableBuildTable): PortableBuildTable => {
 
 const readerOf = (table: PortableBuildTable) =>
 	portableReader({
+		language: python.name,
+		kindName: (kind) => engine.trivia.kindName(kind),
 		table,
 		classify: classifierOf(rows),
 		factsOf: (node, container) => factsOf(rows, node, container),

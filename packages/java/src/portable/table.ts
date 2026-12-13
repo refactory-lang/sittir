@@ -11523,7 +11523,8 @@ export const build: PortableBuildTable = {
 						}
 					]
 				}
-			]
+			],
+			scalar: true
 		},
 		'literal.number.integer': {
 			root: true,
@@ -11562,7 +11563,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				integer: 121
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.binary': {
 			root: true,
@@ -11612,7 +11614,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				integer: 4
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.hex': {
 			root: true,
@@ -11638,7 +11641,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				integer: 2
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.octal': {
 			root: true,
@@ -11688,7 +11692,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				integer: 3
-			}
+			},
+			scalar: true
 		},
 		'literal.string': {
 			root: true,
@@ -14293,49 +14298,6 @@ export const build: PortableBuildTable = {
 		'literal.number': {
 			integer: 'literal.number.integer'
 		}
-	},
-	tokens: {
-		'169': ['expression'],
-		'170': ['content'],
-		'173': ['value'],
-		'174': ['right'],
-		'175': ['left', 'right'],
-		'176': ['left'],
-		'177': ['body'],
-		'179': ['condition', 'consequence', 'alternative'],
-		'180': ['operand'],
-		'184': ['expression'],
-		'185': ['expression'],
-		'189': ['object'],
-		'190': ['templateProcessor'],
-		'191': ['array', 'index'],
-		'193': ['expressions'],
-		'194': ['content'],
-		'209': ['expression'],
-		'212': ['expression'],
-		'214': ['content'],
-		'218': ['expression'],
-		'219': ['expression'],
-		'221': ['expression'],
-		'232': ['condition', 'updates'],
-		'233': ['value'],
-		'237': ['contents'],
-		'238': ['value'],
-		'278': ['value'],
-		'285': ['value'],
-		'312': ['items'],
-		'315': ['object'],
-		'316': ['items'],
-		'317': ['value'],
-		'318': ['primaryExpression'],
-		'319': ['object'],
-		'321': ['contents'],
-		'323': ['condition', 'message'],
-		'324': ['value'],
-		'325': ['inits'],
-		'330': ['elements'],
-		'334': ['expression'],
-		'335': ['expression']
 	},
 	features: [
 		'AbstractClasses',

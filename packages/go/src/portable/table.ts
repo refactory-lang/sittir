@@ -88970,7 +88970,8 @@ export const build: PortableBuildTable = {
 						}
 					]
 				}
-			]
+			],
+			scalar: true
 		},
 		'literal.number.integer': {
 			root: true,
@@ -89078,7 +89079,8 @@ export const build: PortableBuildTable = {
 						}
 					]
 				}
-			]
+			],
+			scalar: true
 		},
 		'literal.number.integer.binary': {
 			root: true,
@@ -89104,7 +89106,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				integer: 81
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.hex': {
 			root: true,
@@ -89130,7 +89133,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				integer: 85
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.imaginary': {
 			root: true,
@@ -89391,7 +89395,8 @@ export const build: PortableBuildTable = {
 			builds: {
 				integer: 92,
 				float: 97
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.octal': {
 			root: true,
@@ -89417,7 +89422,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				integer: 84
-			}
+			},
+			scalar: true
 		},
 		'literal.string': {
 			root: true,
@@ -114285,37 +114291,6 @@ export const build: PortableBuildTable = {
 			],
 			flags: ['writable']
 		}
-	},
-	tokens: {
-		'154': ['expressions'],
-		'160': ['length'],
-		'178': ['expression'],
-		'179': ['channel', 'value'],
-		'180': ['right'],
-		'181': ['expression'],
-		'182': ['expression'],
-		'192': ['expression'],
-		'193': ['expression'],
-		'194': ['condition'],
-		'195': ['content'],
-		'196': ['condition'],
-		'197': ['right'],
-		'198': ['value'],
-		'201': ['value'],
-		'207': ['expression'],
-		'209': ['expression'],
-		'212': ['operand'],
-		'213': ['operand', 'index'],
-		'214': ['operand', 'start', 'end', 'capacity'],
-		'215': ['operand'],
-		'216': ['operand'],
-		'220': ['content'],
-		'223': ['operand'],
-		'224': ['left', 'right'],
-		'227': ['elements'],
-		'247': ['function'],
-		'248': ['items'],
-		'264': ['expressions']
 	},
 	features: [
 		'AlgebraicDataTypes',

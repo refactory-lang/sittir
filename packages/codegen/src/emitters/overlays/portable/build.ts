@@ -1829,17 +1829,25 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 				})
 			),
 			...(scalarArms.size === 0 ? {} : { builds: Object.fromEntries([...scalarArms].map(([arm, scalar]) => [scalar, arm.arm.kind])) }),
+			...(ordered.some((arm) => arm.scalar !== undefined) ? { scalar: true as const } : {}),
 			...(flagsOf(path).length === 0 ? {} : { flags: flagsOf(path) })
 		};
 	}
 	const values = valueBuilds(paths, decided, (kinds) => grammarDefault(kinds)?.kind, diagnostics);
-	const tokens = [...model.values()]
-		.flatMap((holder) => {
-			const id = typeOf(holder.kind);
-			const accessors = holder.slots.filter((slot) => concreteKinds(model, slot.kinds).some((kind) => { const node = nodeOf(kind); return node !== undefined && storageNodeOf(node) instanceof AssembledLexedPattern; })).map((slot) => slot.propertyName);
-			return id === undefined || accessors.length === 0 ? [] : [[id, accessors] as const];
-		})
-		.sort(([a], [b]) => a - b);
+	const renderOnly = (kind: string): boolean => {
+		const token = storageNodeOf(nodeOf(kind));
+		return token instanceof AssembledLexedPattern && token.renderOnly;
+	};
+	const tokens = new Map<number, readonly string[]>();
+	for (const kind of nodeMap.nodes.keys()) {
+		const id = typeOf(kind);
+		if (id !== undefined && renderOnly(kind)) tokens.set(id, []);
+	}
+	for (const holder of model.values()) {
+		const id = typeOf(holder.kind);
+		const accessors = holder.slots.filter((slot) => concreteKinds(model, slot.kinds).some(renderOnly)).map((slot) => slot.propertyName);
+		if (id !== undefined && accessors.length > 0) tokens.set(id, accessors);
+	}
 	const delimiters = [...nodeMap.nodes.values()]
 		.filter(isDelimiterToken)
 		.flatMap((token) => {
@@ -1885,7 +1893,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		...(branches.size === 0 ? {} : { branches: Object.fromEntries([...branches].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) }),
 		paths: withTakers(paths, (kind) => kindEntries.find((entry) => entry.id === kind)?.kind ?? String(kind), diagnostics),
 		...(Object.keys(values).length === 0 ? {} : { values }),
-		...(tokens.length === 0 ? {} : { tokens: Object.fromEntries(tokens) }),
+		...(tokens.size === 0 ? {} : { tokens: Object.fromEntries([...tokens].sort(([a], [b]) => a - b)) }),
 		...(delimiters.length === 0 ? {} : { delimiters: Object.fromEntries(delimiters) }),
 		features,
 		...(folds.length === 0 ? {} : { folds: Object.fromEntries(folds) })

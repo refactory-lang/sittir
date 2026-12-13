@@ -110,37 +110,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SpreadElement.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly function:
 				| V.Read<TypeScriptMap, 'attribute.member'>
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -192,9 +164,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'arguments' | 'function'>;
 		};
 		readonly 'attribute.member': {
@@ -322,37 +292,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
@@ -484,41 +426,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms:
 				| V.Form<never, never, { readonly labels: readonly ['default'] }>
 				| V.Form<never, never, {}, 'labels'>;
@@ -667,42 +577,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -750,9 +627,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 		};
 		readonly 'clause.default': {
 			readonly type:
@@ -802,9 +677,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'clause.export': {
@@ -818,9 +691,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| 'default'
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed;
+				| 'default';
 			readonly $forms: V.Form<'moduleExportName'>;
 		};
 		readonly 'clause.export.specifier': {
@@ -828,17 +699,13 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| 'default'
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed;
+				| 'default';
 			readonly exportSpecifiers: never;
 			readonly name:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| 'default'
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed;
+				| 'default';
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'clause.export.specifier.typeof': {
@@ -846,17 +713,13 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| 'default'
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed;
+				| 'default';
 			readonly exportSpecifiers: never;
 			readonly name:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| 'default'
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed;
+				| 'default';
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'clause.extends': {
@@ -919,9 +782,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<never, never, {}, 'types'>;
 		};
 		readonly 'clause.import.attribute': {
@@ -942,7 +803,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'clause.import.require': {
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
-			readonly source: V.Read<TypeScriptMap, 'literal.string'> | T.StringDouble.Parsed | T.StringSingle.Parsed;
+			readonly source: V.Read<TypeScriptMap, 'literal.string'>;
 			readonly $forms: V.Form<'name' | 'source'>;
 		};
 		readonly 'clause.import.specifier': {
@@ -951,9 +812,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| 'default'
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed;
+				| 'default';
 			readonly $forms: V.Form<'name', 'alias'> | V.Form<'alias' | 'name'>;
 		};
 		readonly 'clause.import.specifier.typeof': {
@@ -962,9 +821,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| 'default'
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed;
+				| 'default';
 			readonly $forms: V.Form<'name', 'alias'> | V.Form<'alias' | 'name'>;
 		};
 		readonly 'clause.mapped_type': {
@@ -1015,9 +872,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -1066,9 +921,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
 		readonly 'comment.block': {
@@ -1110,12 +963,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.OptionalParameter.Parsed
-				| T.RequiredParameter.Parsed;
-			readonly receiver:
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.ReceiverParameterDeclaration.Parsed;
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -1165,9 +1014,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
@@ -1306,42 +1153,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -1352,12 +1166,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.OptionalParameter.Parsed
-				| T.RequiredParameter.Parsed;
-			readonly receiver:
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.ReceiverParameterDeclaration.Parsed;
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -1407,9 +1217,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly statements: never;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
@@ -1426,9 +1234,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.OptionalParameter.Parsed
-				| T.RequiredParameter.Parsed;
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
@@ -1567,42 +1373,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 		};
 		readonly 'declaration.member.constructor.private': {
 			readonly decorators:
@@ -1616,9 +1389,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.OptionalParameter.Parsed
-				| T.RequiredParameter.Parsed;
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
@@ -1757,42 +1528,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 		};
 		readonly 'declaration.member.constructor.protected': {
 			readonly decorators:
@@ -1806,9 +1544,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.OptionalParameter.Parsed
-				| T.RequiredParameter.Parsed;
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
@@ -1947,42 +1683,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 		};
 		readonly 'declaration.member.constructor.public': {
 			readonly decorators:
@@ -1996,9 +1699,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.OptionalParameter.Parsed
-				| T.RequiredParameter.Parsed;
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
@@ -2137,42 +1838,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 		};
 		readonly 'declaration.member.enum_member': {
 			readonly name:
@@ -2275,36 +1943,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly value:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -2405,36 +2046,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name', 'value'> | V.Form<'name' | 'value'>;
 		};
 		readonly 'declaration.member.field': {
@@ -2544,36 +2158,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly optionality: '!' | '?';
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -2622,9 +2209,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly value:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -2725,36 +2310,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.field.private': {
@@ -2864,36 +2422,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly optionality: '!' | '?';
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -2942,9 +2473,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly value:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -3045,36 +2574,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.field.protected': {
@@ -3184,36 +2686,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly optionality: '!' | '?';
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -3262,9 +2737,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly value:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -3365,36 +2838,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.field.public': {
@@ -3504,36 +2950,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly optionality: '!' | '?';
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -3582,9 +3001,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly value:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -3685,36 +3102,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.field.signature': {
@@ -3819,36 +3209,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly optionality: never;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -3897,9 +3260,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -4005,36 +3366,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly optionality: never;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -4083,9 +3417,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -4191,36 +3523,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly optionality: never;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -4269,9 +3574,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -4377,36 +3680,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly optionality: never;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -4455,9 +3731,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -4568,47 +3842,16 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.OptionalParameter.Parsed
-				| T.RequiredParameter.Parsed;
-			readonly receiver:
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.ReceiverParameterDeclaration.Parsed;
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -4658,9 +3901,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
@@ -4799,42 +4040,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -4945,47 +4153,16 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.OptionalParameter.Parsed
-				| T.RequiredParameter.Parsed;
-			readonly receiver:
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.ReceiverParameterDeclaration.Parsed;
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -5035,9 +4212,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
@@ -5176,42 +4351,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -5322,47 +4464,16 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.OptionalParameter.Parsed
-				| T.RequiredParameter.Parsed;
-			readonly receiver:
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.ReceiverParameterDeclaration.Parsed;
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -5412,9 +4523,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
@@ -5553,42 +4662,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -5699,47 +4775,16 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.OptionalParameter.Parsed
-				| T.RequiredParameter.Parsed;
-			readonly receiver:
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.ReceiverParameterDeclaration.Parsed;
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -5789,9 +4834,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
@@ -5930,42 +4973,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -6071,47 +5081,16 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.OptionalParameter.Parsed
-				| T.RequiredParameter.Parsed;
-			readonly receiver:
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.ReceiverParameterDeclaration.Parsed;
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -6161,9 +5140,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly statements: never;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
@@ -6270,47 +5247,16 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.OptionalParameter.Parsed
-				| T.RequiredParameter.Parsed;
-			readonly receiver:
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.ReceiverParameterDeclaration.Parsed;
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -6360,9 +5306,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly statements: never;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
@@ -6469,47 +5413,16 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.OptionalParameter.Parsed
-				| T.RequiredParameter.Parsed;
-			readonly receiver:
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.ReceiverParameterDeclaration.Parsed;
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -6559,9 +5472,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly statements: never;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
@@ -6668,47 +5579,16 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.OptionalParameter.Parsed
-				| T.RequiredParameter.Parsed;
-			readonly receiver:
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.ReceiverParameterDeclaration.Parsed;
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -6758,9 +5638,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly statements: never;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
@@ -6867,47 +5745,16 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.OptionalParameter.Parsed
-				| T.RequiredParameter.Parsed;
-			readonly receiver:
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.ReceiverParameterDeclaration.Parsed;
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -6957,9 +5804,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly statements: never;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
@@ -7066,47 +5911,16 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.OptionalParameter.Parsed
-				| T.RequiredParameter.Parsed;
-			readonly receiver:
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.ReceiverParameterDeclaration.Parsed;
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -7156,9 +5970,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly statements: never;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
@@ -7265,47 +6077,16 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.OptionalParameter.Parsed
-				| T.RequiredParameter.Parsed;
-			readonly receiver:
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.ReceiverParameterDeclaration.Parsed;
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -7355,9 +6136,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly statements: never;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
@@ -7464,47 +6243,16 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.OptionalParameter.Parsed
-				| T.RequiredParameter.Parsed;
-			readonly receiver:
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.ReceiverParameterDeclaration.Parsed;
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -7554,9 +6302,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly statements: never;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
@@ -7668,36 +6414,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -7745,9 +6464,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly value:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -7848,36 +6565,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.property.getter': {
@@ -7987,36 +6677,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
@@ -8155,42 +6818,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -8240,9 +6870,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -8353,36 +6981,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
@@ -8521,42 +7122,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -8606,9 +7174,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -8719,36 +7285,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
@@ -8887,42 +7426,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -8972,9 +7478,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -9085,36 +7589,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
@@ -9253,42 +7730,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -9338,9 +7782,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -9451,36 +7893,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -9528,9 +7943,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly value:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -9631,36 +8044,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.property.protected': {
@@ -9770,36 +8156,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -9847,9 +8206,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly value:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -9950,36 +8307,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.property.public': {
@@ -10089,36 +8419,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -10166,9 +8469,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly value:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -10269,36 +8570,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.property.setter': {
@@ -10408,36 +8682,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
@@ -10581,42 +8828,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly type: never;
 			readonly value: never;
 			readonly $forms: V.Form<'name', never, {}, 'parameters'>;
@@ -10728,36 +8942,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
@@ -10901,42 +9088,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly type: never;
 			readonly value: never;
 			readonly $forms: V.Form<'name', never, {}, 'parameters'>;
@@ -11048,36 +9202,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
@@ -11221,42 +9348,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly type: never;
 			readonly value: never;
 			readonly $forms: V.Form<'name', never, {}, 'parameters'>;
@@ -11368,36 +9462,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
@@ -11541,42 +9608,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly type: never;
 			readonly value: never;
 			readonly $forms: V.Form<'name', never, {}, 'parameters'>;
@@ -11688,36 +9722,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -11765,9 +9772,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly value:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -11868,36 +9873,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.property.signature.abstract.getter': {
@@ -12002,36 +9980,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -12081,9 +10032,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -12189,36 +10138,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -12268,9 +10190,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -12376,36 +10296,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -12455,9 +10348,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -12563,36 +10454,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -12642,9 +10506,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -12750,36 +10612,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
@@ -12891,36 +10726,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
@@ -13032,36 +10840,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
@@ -13173,36 +10954,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
@@ -13314,36 +11068,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -13393,9 +11120,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -13501,36 +11226,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -13580,9 +11278,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -13688,36 +11384,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -13767,9 +11436,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -13875,36 +11542,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -13954,9 +11594,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -14062,36 +11700,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
@@ -14203,36 +11814,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
@@ -14344,36 +11928,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
@@ -14485,36 +12042,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
@@ -14530,12 +12060,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.OptionalParameter.Parsed
-				| T.RequiredParameter.Parsed;
-			readonly receiver:
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.ReceiverParameterDeclaration.Parsed;
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -14585,9 +12111,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 		};
 		readonly 'declaration.member.signature.construct': {
@@ -14596,9 +12120,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.OptionalParameter.Parsed
-				| T.RequiredParameter.Parsed;
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -14646,9 +12168,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 		};
 		readonly 'declaration.member.signature.index': {
@@ -14699,9 +12219,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly sign: '+' | '-';
 			readonly type:
@@ -14751,9 +12269,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'indexType' | 'name' | 'type'>;
 		};
 		readonly 'declaration.member.signature.index.mapped': {
@@ -14808,9 +12324,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'mappedTypeClause' | 'type'>;
 		};
 		readonly 'declaration.member.static_block': {
@@ -14952,51 +12466,16 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 		};
 		readonly 'declaration.module': {
 			readonly name:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
-				| V.Read<TypeScriptMap, 'literal.string'>
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed;
+				| V.Read<TypeScriptMap, 'literal.string'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
@@ -15135,42 +12614,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.module.external': {
@@ -15178,9 +12624,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
-				| V.Read<TypeScriptMap, 'literal.string'>
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed;
+				| V.Read<TypeScriptMap, 'literal.string'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
@@ -15319,42 +12763,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.module_property': {
@@ -15406,9 +12817,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
 		readonly 'declaration.parameter': {
@@ -15518,36 +12927,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly name:
 				| V.Read<TypeScriptMap, 'expression.cast.non_null'>
 				| V.Read<TypeScriptMap, 'expression.member'>
@@ -15559,10 +12941,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'pattern.list'>
 				| V.Read<TypeScriptMap, 'pattern.object'>
 				| V.Read<TypeScriptMap, 'pattern.rest'>
-				| 'this'
-				| T.MemberExpression.Parsed
-				| T.NonNullExpression.Parsed
-				| T.SubscriptExpression.Parsed;
+				| 'this';
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -15610,9 +12989,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'name'> | V.Form<never, never, { readonly name: 'this' }> | V.Form<'name', 'default'>;
 		};
 		readonly 'declaration.parameter.private': {
@@ -15722,36 +13099,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly name:
 				| V.Read<TypeScriptMap, 'expression.cast.non_null'>
 				| V.Read<TypeScriptMap, 'expression.member'>
@@ -15763,10 +13113,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'pattern.list'>
 				| V.Read<TypeScriptMap, 'pattern.object'>
 				| V.Read<TypeScriptMap, 'pattern.rest'>
-				| 'this'
-				| T.MemberExpression.Parsed
-				| T.NonNullExpression.Parsed
-				| T.SubscriptExpression.Parsed;
+				| 'this';
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -15814,9 +13161,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'name'> | V.Form<never, never, { readonly name: 'this' }> | V.Form<'name', 'default'>;
 		};
 		readonly 'declaration.parameter.protected': {
@@ -15926,36 +13271,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly name:
 				| V.Read<TypeScriptMap, 'expression.cast.non_null'>
 				| V.Read<TypeScriptMap, 'expression.member'>
@@ -15967,10 +13285,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'pattern.list'>
 				| V.Read<TypeScriptMap, 'pattern.object'>
 				| V.Read<TypeScriptMap, 'pattern.rest'>
-				| 'this'
-				| T.MemberExpression.Parsed
-				| T.NonNullExpression.Parsed
-				| T.SubscriptExpression.Parsed;
+				| 'this';
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -16018,9 +13333,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'name'> | V.Form<never, never, { readonly name: 'this' }> | V.Form<'name', 'default'>;
 		};
 		readonly 'declaration.parameter.public': {
@@ -16130,36 +13443,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly name:
 				| V.Read<TypeScriptMap, 'expression.cast.non_null'>
 				| V.Read<TypeScriptMap, 'expression.member'>
@@ -16171,10 +13457,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'pattern.list'>
 				| V.Read<TypeScriptMap, 'pattern.object'>
 				| V.Read<TypeScriptMap, 'pattern.rest'>
-				| 'this'
-				| T.MemberExpression.Parsed
-				| T.NonNullExpression.Parsed
-				| T.SubscriptExpression.Parsed;
+				| 'this';
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -16222,9 +13505,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'name'> | V.Form<never, never, { readonly name: 'this' }> | V.Form<'name', 'default'>;
 		};
 		readonly 'declaration.parameter.receiver': {
@@ -16334,36 +13615,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -16411,9 +13665,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 		};
 		readonly 'declaration.type.class': {
 			readonly decorators:
@@ -16470,9 +13722,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly members:
 				| V.Read<TypeScriptMap, 'declaration.member.constructor'>
 				| V.Read<TypeScriptMap, 'declaration.member.constructor.private'>
@@ -16526,27 +13776,13 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.member.signature.index'>
 				| V.Read<TypeScriptMap, 'declaration.member.signature.index.mapped'>
 				| V.Read<TypeScriptMap, 'declaration.member.static_block'>
-				| ';'
-				| T.AbstractMethodSignatureGetter.Parsed
-				| T.AbstractMethodSignaturePlain.Parsed
-				| T.AbstractMethodSignatureSetter.Parsed
-				| T.MethodDefinitionGetter.Parsed
-				| T.MethodDefinitionPlain.Parsed
-				| T.MethodDefinitionSetter.Parsed
-				| T.MethodSignatureGetter.Parsed
-				| T.MethodSignaturePlain.Parsed
-				| T.MethodSignatureSetter.Parsed
-				| T.PublicFieldDefinitionAccessor.Parsed
-				| T.PublicFieldDefinitionPlain.Parsed;
+				| ';';
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'members' | 'name'>;
 		};
 		readonly 'declaration.type.enum': {
-			readonly members:
-				| V.Read<TypeScriptMap, 'declaration.member.enum_member'>
-				| T.EnumAssignment.Parsed
-				| T.EnumBodyElementName.Parsed;
+			readonly members: V.Read<TypeScriptMap, 'declaration.member.enum_member'>;
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly $forms: V.Form<'members' | 'name'>;
 		};
@@ -16579,12 +13815,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.member.signature.index.mapped'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.all'>
-				| V.Read<TypeScriptMap, 'statement.export.default'>
-				| T.ExportStatementEqualsExport.Parsed
-				| T.MethodSignatureGetter.Parsed
-				| T.MethodSignaturePlain.Parsed
-				| T.MethodSignatureSetter.Parsed
-				| T.PropertySignature.Parsed;
+				| V.Read<TypeScriptMap, 'statement.export.default'>;
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
@@ -16639,9 +13870,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'name' | 'value'>;
 		};
 		readonly 'declaration.type_parameter': {
@@ -16692,9 +13921,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly default: V.Read<TypeScriptMap, 'clause.default'>;
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly $forms: V.Form<'name'>;
@@ -16702,8 +13929,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.variable': {
 			readonly declarators:
 				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.pattern'>
-				| T.VariableDeclaratorPlain.Parsed;
+				| V.Read<TypeScriptMap, 'declaration.variable.pattern'>;
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -16752,9 +13978,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly value:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -16855,36 +14079,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms:
 				| V.Form<'name' | 'type', 'declarators' | 'value'>
 				| V.Form<
@@ -16898,53 +14095,27 @@ export interface TypeScriptMap extends V.GrammarMap {
 						},
 						'declarators'
 				  >
-				| V.Form<
-						never,
-						'name' | 'type' | 'value',
-						{
-							readonly declarators: readonly (
-								| V.Read<TypeScriptMap, 'declaration.variable'>
-								| V.Read<TypeScriptMap, 'declaration.variable.pattern'>
-								| T.VariableDeclaratorPlain.Parsed
-							)[];
-						},
-						'declarators'
-				  >
 				| V.Form<'name', 'declarators'>
 				| V.Form<'name', 'declarators' | 'type' | 'value'>;
 		};
 		readonly 'declaration.variable.constant': {
 			readonly declarators:
 				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.pattern'>
-				| T.VariableDeclaratorPlain.Parsed;
+				| V.Read<TypeScriptMap, 'declaration.variable.pattern'>;
 			readonly name: never;
 			readonly type: never;
 			readonly value: never;
-			readonly $forms:
-				| V.Form<
-						never,
-						never,
-						{
-							readonly declarators: readonly (
-								| V.Read<TypeScriptMap, 'declaration.variable'>
-								| V.Read<TypeScriptMap, 'declaration.variable.pattern'>
-							)[];
-						},
-						'declarators'
-				  >
-				| V.Form<
-						never,
-						never,
-						{
-							readonly declarators: readonly (
-								| V.Read<TypeScriptMap, 'declaration.variable'>
-								| V.Read<TypeScriptMap, 'declaration.variable.pattern'>
-								| T.VariableDeclaratorPlain.Parsed
-							)[];
-						},
-						'declarators'
-				  >;
+			readonly $forms: V.Form<
+				never,
+				never,
+				{
+					readonly declarators: readonly (
+						| V.Read<TypeScriptMap, 'declaration.variable'>
+						| V.Read<TypeScriptMap, 'declaration.variable.pattern'>
+					)[];
+				},
+				'declarators'
+			>;
 		};
 		readonly 'declaration.variable.pattern': {
 			readonly declarators: never;
@@ -16996,9 +14167,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly value:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -17099,103 +14268,48 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'name'> | V.Form<'name', 'type' | 'value'>;
 		};
 		readonly 'declaration.variable.reassignable': {
 			readonly declarators:
 				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.pattern'>
-				| T.VariableDeclaratorPlain.Parsed;
+				| V.Read<TypeScriptMap, 'declaration.variable.pattern'>;
 			readonly name: never;
 			readonly type: never;
 			readonly value: never;
-			readonly $forms:
-				| V.Form<
-						never,
-						never,
-						{
-							readonly declarators: readonly (
-								| V.Read<TypeScriptMap, 'declaration.variable'>
-								| V.Read<TypeScriptMap, 'declaration.variable.pattern'>
-							)[];
-						},
-						'declarators'
-				  >
-				| V.Form<
-						never,
-						never,
-						{
-							readonly declarators: readonly (
-								| V.Read<TypeScriptMap, 'declaration.variable'>
-								| V.Read<TypeScriptMap, 'declaration.variable.pattern'>
-								| T.VariableDeclaratorPlain.Parsed
-							)[];
-						},
-						'declarators'
-				  >;
+			readonly $forms: V.Form<
+				never,
+				never,
+				{
+					readonly declarators: readonly (
+						| V.Read<TypeScriptMap, 'declaration.variable'>
+						| V.Read<TypeScriptMap, 'declaration.variable.pattern'>
+					)[];
+				},
+				'declarators'
+			>;
 		};
 		readonly 'declaration.variable.reassignable.function_scoped': {
 			readonly declarators:
 				| V.Read<TypeScriptMap, 'declaration.variable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.pattern'>
-				| T.VariableDeclaratorPlain.Parsed;
+				| V.Read<TypeScriptMap, 'declaration.variable.pattern'>;
 			readonly name: never;
 			readonly type: never;
 			readonly value: never;
-			readonly $forms:
-				| V.Form<
-						never,
-						never,
-						{
-							readonly declarators: readonly (
-								| V.Read<TypeScriptMap, 'declaration.variable'>
-								| V.Read<TypeScriptMap, 'declaration.variable.pattern'>
-							)[];
-						},
-						'declarators'
-				  >
-				| V.Form<
-						never,
-						never,
-						{
-							readonly declarators: readonly (
-								| V.Read<TypeScriptMap, 'declaration.variable'>
-								| V.Read<TypeScriptMap, 'declaration.variable.pattern'>
-								| T.VariableDeclaratorPlain.Parsed
-							)[];
-						},
-						'declarators'
-				  >;
+			readonly $forms: V.Form<
+				never,
+				never,
+				{
+					readonly declarators: readonly (
+						| V.Read<TypeScriptMap, 'declaration.variable'>
+						| V.Read<TypeScriptMap, 'declaration.variable.pattern'>
+					)[];
+				},
+				'declarators'
+			>;
 		};
 		readonly 'element.pair': {
 			readonly key:
@@ -17298,36 +14412,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly value:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -17428,36 +14515,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'key' | 'value'>;
 		};
 		readonly 'element.spread': {
@@ -17561,36 +14621,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'expression'>;
 		};
 		readonly 'element.template.substitution': {
@@ -17636,8 +14669,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'this'
 				| 'unique symbol'
 				| 'unknown'
-				| 'void'
-				| T.LiteralType.Parsed;
+				| 'void';
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'element.tuple.member': {
@@ -17692,9 +14724,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
 		readonly 'element.tuple.member.optional': {
@@ -17746,9 +14776,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
 		readonly 'expression.assignment': {
@@ -17761,11 +14789,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'literal.null.undefined'>
 				| V.Read<TypeScriptMap, 'pattern.list'>
-				| V.Read<TypeScriptMap, 'pattern.object'>
-				| T.MemberExpression.Parsed
-				| T.NonNullExpression.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SubscriptExpression.Parsed;
+				| V.Read<TypeScriptMap, 'pattern.object'>;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -17866,36 +14890,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound': {
@@ -17905,11 +14902,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| T.MemberExpression.Parsed
-				| T.NonNullExpression.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SubscriptExpression.Parsed;
+				| V.Text<TypeScriptMap, 'identifier'>;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -18010,36 +15003,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 		};
 		readonly 'expression.assignment.compound.add': {
 			readonly left:
@@ -18048,11 +15014,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| T.MemberExpression.Parsed
-				| T.NonNullExpression.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SubscriptExpression.Parsed;
+				| V.Text<TypeScriptMap, 'identifier'>;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -18153,36 +15115,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.and': {
@@ -18192,11 +15127,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| T.MemberExpression.Parsed
-				| T.NonNullExpression.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SubscriptExpression.Parsed;
+				| V.Text<TypeScriptMap, 'identifier'>;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -18297,36 +15228,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.bitwise_and': {
@@ -18336,11 +15240,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| T.MemberExpression.Parsed
-				| T.NonNullExpression.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SubscriptExpression.Parsed;
+				| V.Text<TypeScriptMap, 'identifier'>;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -18441,36 +15341,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.bitwise_or': {
@@ -18480,11 +15353,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| T.MemberExpression.Parsed
-				| T.NonNullExpression.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SubscriptExpression.Parsed;
+				| V.Text<TypeScriptMap, 'identifier'>;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -18585,36 +15454,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.bitwise_xor': {
@@ -18624,11 +15466,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| T.MemberExpression.Parsed
-				| T.NonNullExpression.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SubscriptExpression.Parsed;
+				| V.Text<TypeScriptMap, 'identifier'>;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -18729,36 +15567,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.coalesce': {
@@ -18768,11 +15579,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| T.MemberExpression.Parsed
-				| T.NonNullExpression.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SubscriptExpression.Parsed;
+				| V.Text<TypeScriptMap, 'identifier'>;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -18873,36 +15680,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.divide': {
@@ -18912,11 +15692,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| T.MemberExpression.Parsed
-				| T.NonNullExpression.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SubscriptExpression.Parsed;
+				| V.Text<TypeScriptMap, 'identifier'>;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -19017,36 +15793,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.exponent': {
@@ -19056,11 +15805,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| T.MemberExpression.Parsed
-				| T.NonNullExpression.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SubscriptExpression.Parsed;
+				| V.Text<TypeScriptMap, 'identifier'>;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -19161,36 +15906,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.modulo': {
@@ -19200,11 +15918,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| T.MemberExpression.Parsed
-				| T.NonNullExpression.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SubscriptExpression.Parsed;
+				| V.Text<TypeScriptMap, 'identifier'>;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -19305,36 +16019,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.multiply': {
@@ -19344,11 +16031,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| T.MemberExpression.Parsed
-				| T.NonNullExpression.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SubscriptExpression.Parsed;
+				| V.Text<TypeScriptMap, 'identifier'>;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -19449,36 +16132,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.or': {
@@ -19488,11 +16144,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| T.MemberExpression.Parsed
-				| T.NonNullExpression.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SubscriptExpression.Parsed;
+				| V.Text<TypeScriptMap, 'identifier'>;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -19593,36 +16245,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.shift_left': {
@@ -19632,11 +16257,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| T.MemberExpression.Parsed
-				| T.NonNullExpression.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SubscriptExpression.Parsed;
+				| V.Text<TypeScriptMap, 'identifier'>;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -19737,36 +16358,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.shift_right': {
@@ -19776,11 +16370,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| T.MemberExpression.Parsed
-				| T.NonNullExpression.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SubscriptExpression.Parsed;
+				| V.Text<TypeScriptMap, 'identifier'>;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -19881,36 +16471,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.shift_right_unsigned': {
@@ -19920,11 +16483,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| T.MemberExpression.Parsed
-				| T.NonNullExpression.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SubscriptExpression.Parsed;
+				| V.Text<TypeScriptMap, 'identifier'>;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -20025,36 +16584,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.subtract': {
@@ -20064,11 +16596,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'expression.subscript'>
 				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| T.MemberExpression.Parsed
-				| T.NonNullExpression.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SubscriptExpression.Parsed;
+				| V.Text<TypeScriptMap, 'identifier'>;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -20169,36 +16697,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.await': {
@@ -20302,36 +16803,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'expression'>;
 		};
 		readonly 'expression.binary': {
@@ -20435,36 +16909,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -20565,36 +17012,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 		};
 		readonly 'expression.binary.arithmetic.add': {
 			readonly left:
@@ -20697,36 +17117,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -20827,36 +17220,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.arithmetic.divide': {
@@ -20960,36 +17326,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -21090,36 +17429,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.arithmetic.exponent': {
@@ -21223,36 +17535,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -21353,36 +17638,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.arithmetic.modulo': {
@@ -21486,36 +17744,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -21616,36 +17847,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.arithmetic.multiply': {
@@ -21749,36 +17953,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -21879,36 +18056,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.arithmetic.subtract': {
@@ -22012,36 +18162,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -22142,36 +18265,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.bitwise.and': {
@@ -22275,36 +18371,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -22405,36 +18474,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.bitwise.or': {
@@ -22538,36 +18580,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -22668,36 +18683,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.bitwise.xor': {
@@ -22801,36 +18789,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -22931,36 +18892,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.coalesce': {
@@ -23064,36 +18998,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -23194,36 +19101,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.equal': {
@@ -23327,36 +19207,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -23457,36 +19310,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.greater': {
@@ -23590,36 +19416,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -23720,36 +19519,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.greater_equal': {
@@ -23853,36 +19625,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -23983,36 +19728,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.less': {
@@ -24116,36 +19834,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -24246,36 +19937,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.less_equal': {
@@ -24379,36 +20043,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -24509,36 +20146,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.loose_equal': {
@@ -24642,36 +20252,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -24772,36 +20355,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.loose_not_equal': {
@@ -24905,36 +20461,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -25035,36 +20564,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.not_equal': {
@@ -25168,36 +20670,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -25298,36 +20773,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.logical.and': {
@@ -25431,36 +20879,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -25561,36 +20982,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.logical.or': {
@@ -25694,36 +21088,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -25824,36 +21191,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.membership.in': {
@@ -25957,36 +21297,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -26087,36 +21400,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.membership.instanceof': {
@@ -26220,36 +21506,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -26350,36 +21609,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.shift.left': {
@@ -26483,36 +21715,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly operand:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -26613,36 +21818,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'count' | 'operand'>;
 		};
 		readonly 'expression.binary.shift.right': {
@@ -26746,36 +21924,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly operand:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -26876,36 +22027,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'count' | 'operand'>;
 		};
 		readonly 'expression.binary.shift.right_unsigned': {
@@ -27009,36 +22133,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly operand:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -27139,36 +22236,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'count' | 'operand'>;
 		};
 		readonly 'expression.call': {
@@ -27273,37 +22343,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SpreadElement.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly function:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -27406,36 +22448,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly typeArguments:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -27483,9 +22498,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'arguments' | 'function'>;
 		};
 		readonly 'expression.call.construct': {
@@ -27590,37 +22603,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SpreadElement.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly function:
 				| V.Read<TypeScriptMap, 'expression.call'>
 				| V.Read<TypeScriptMap, 'expression.call.member'>
@@ -27661,21 +22646,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.MemberExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly typeArguments:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -27723,9 +22696,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'arguments' | 'function'>;
 		};
 		readonly 'expression.call.construct.bare': {
@@ -27769,21 +22740,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.MemberExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly typeArguments:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -27831,9 +22790,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'function'>;
 		};
 		readonly 'expression.call.import': {
@@ -27941,38 +22898,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SpreadElement.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
-			readonly function: V.Read<TypeScriptMap, 'expression.member'> | T.MemberExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
+			readonly function: V.Read<TypeScriptMap, 'expression.member'>;
 			readonly typeArguments:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -28020,13 +22949,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'arguments' | 'function'>;
 		};
 		readonly 'expression.call.template': {
-			readonly arguments: V.Read<TypeScriptMap, 'literal.string.interpolated'> | T.TemplateString.Parsed;
+			readonly arguments: V.Read<TypeScriptMap, 'literal.string.interpolated'>;
 			readonly function:
 				| V.Read<TypeScriptMap, 'expression.call'>
 				| V.Read<TypeScriptMap, 'expression.call.construct'>
@@ -28069,22 +22996,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly typeArguments: never;
 			readonly $forms: V.Form<'arguments' | 'function'>;
 		};
@@ -28189,36 +23103,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -28266,9 +23153,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'expression' | 'type'>;
 		};
 		readonly 'expression.cast.assertion.angle_bracket': {
@@ -28372,36 +23257,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -28449,9 +23307,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'expression' | 'type'>;
 		};
 		readonly 'expression.cast.non_null': {
@@ -28555,36 +23411,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'expression'>;
 		};
 		readonly 'expression.cast.satisfies': {
@@ -28688,36 +23517,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -28765,9 +23567,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'expression' | 'type'>;
 		};
 		readonly 'expression.class': {
@@ -28825,9 +23625,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly members:
 				| V.Read<TypeScriptMap, 'declaration.member.constructor'>
 				| V.Read<TypeScriptMap, 'declaration.member.constructor.private'>
@@ -28881,18 +23679,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.member.signature.index'>
 				| V.Read<TypeScriptMap, 'declaration.member.signature.index.mapped'>
 				| V.Read<TypeScriptMap, 'declaration.member.static_block'>
-				| ';'
-				| T.AbstractMethodSignatureGetter.Parsed
-				| T.AbstractMethodSignaturePlain.Parsed
-				| T.AbstractMethodSignatureSetter.Parsed
-				| T.MethodDefinitionGetter.Parsed
-				| T.MethodDefinitionPlain.Parsed
-				| T.MethodDefinitionSetter.Parsed
-				| T.MethodSignatureGetter.Parsed
-				| T.MethodSignaturePlain.Parsed
-				| T.MethodSignatureSetter.Parsed
-				| T.PublicFieldDefinitionAccessor.Parsed
-				| T.PublicFieldDefinitionPlain.Parsed;
+				| ';';
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'members'>;
@@ -28999,37 +23786,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SpreadElement.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 		};
 		readonly 'expression.collection.object': {
 			readonly properties:
@@ -29048,12 +23807,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'element.pair'>
 				| V.Read<TypeScriptMap, 'element.spread'>
 				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| T.MethodDefinitionGetter.Parsed
-				| T.MethodDefinitionPlain.Parsed
-				| T.MethodDefinitionSetter.Parsed
-				| T.Pair.Parsed
-				| T.SpreadElement.Parsed;
+				| V.Text<TypeScriptMap, 'identifier'>;
 		};
 		readonly 'expression.conditional': {
 			readonly alternative:
@@ -29156,36 +23910,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly condition:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -29286,36 +24013,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly consequence:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -29416,36 +24116,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'alternative' | 'condition' | 'consequence'>;
 		};
 		readonly 'expression.function': {
@@ -29455,12 +24128,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.OptionalParameter.Parsed
-				| T.RequiredParameter.Parsed;
-			readonly receiver:
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.ReceiverParameterDeclaration.Parsed;
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -29510,9 +24179,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
@@ -29651,42 +24318,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 		};
 		readonly 'expression.instantiation': {
@@ -29792,37 +24426,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'super'
 				| 'this'
 				| V.Unmapped<'typescript:type_query_subscript_expression'>
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.TypeQueryMemberExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly typeArguments:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -29870,9 +24476,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'function', never, {}, 'typeArguments'>;
 		};
 		readonly 'expression.interpolation': {
@@ -29977,37 +24581,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'expression'>;
 		};
 		readonly 'expression.lambda': {
@@ -30111,36 +24687,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
@@ -30148,9 +24697,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
 				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| T.OptionalParameter.Parsed
-				| T.RequiredParameter.Parsed;
+				| V.Text<TypeScriptMap, 'identifier'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -30200,9 +24747,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
@@ -30341,42 +24886,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 		};
 		readonly 'expression.member': {
@@ -30482,36 +24994,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly property: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly $forms: V.Form<'object' | 'property'>;
 		};
@@ -30620,37 +25105,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -30698,15 +25155,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms:
-				| V.Form<
-						never,
-						'type',
-						{ readonly expression: V.Read<TypeScriptMap, 'expression.sequence'> | T.SequenceExpression.Parsed }
-				  >
+				| V.Form<never, 'type', { readonly expression: V.Read<TypeScriptMap, 'expression.sequence'> }>
 				| V.Form<
 						never,
 						never,
@@ -30811,36 +25262,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 								| 'new.target'
 								| 'super'
 								| 'this'
-								| T.Array.Parsed
-								| T.ArrowFunction.Parsed
-								| T.AsExpression.Parsed
-								| T.AssignmentExpression.Parsed
-								| T.AugmentedAssignmentExpression.Parsed
-								| T.AwaitExpression.Parsed
-								| T.BinaryExpressionDefault.Parsed
-								| T.BinaryExpressionIn.Parsed
-								| T.CallExpressionCall.Parsed
-								| T.CallExpressionMember.Parsed
-								| T.CallExpressionTemplateCall.Parsed
-								| T.InstantiationExpression.Parsed
-								| T.MemberExpression.Parsed
-								| T.NewExpression.Parsed
-								| T.NonNullExpression.Parsed
 								| T.NumberFloatLeadingPoint.Parsed
 								| T.NumberFloatPoint.Parsed
-								| T.NumberFloatScientific.Parsed
-								| T.ParenthesizedExpressionTyped.Parsed
-								| T.SatisfiesExpression.Parsed
-								| T.StringDouble.Parsed
-								| T.StringSingle.Parsed
-								| T.SubscriptExpression.Parsed
-								| T.TemplateString.Parsed
-								| T.TernaryExpression.Parsed
-								| T.TypeAssertion.Parsed
-								| T.UnaryExpression.Parsed
-								| T.UpdateExpressionPostfix.Parsed
-								| T.UpdateExpressionPrefix.Parsed
-								| T.YieldExpression.Parsed;
+								| T.NumberFloatScientific.Parsed;
 						}
 				  >;
 		};
@@ -30945,36 +25369,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<never, never, {}, 'expressions'>;
 		};
 		readonly 'expression.subscript': {
@@ -31079,37 +25476,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly object:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -31210,36 +25579,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'index' | 'object'>;
 		};
 		readonly 'expression.unary': {
@@ -31343,36 +25685,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 		};
 		readonly 'expression.unary.bitwise_not': {
 			readonly argument:
@@ -31475,36 +25790,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'argument'>;
 		};
 		readonly 'expression.unary.delete': {
@@ -31608,36 +25896,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'argument'>;
 		};
 		readonly 'expression.unary.negation': {
@@ -31741,36 +26002,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'argument'>;
 		};
 		readonly 'expression.unary.not': {
@@ -31874,36 +26108,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'argument'>;
 		};
 		readonly 'expression.unary.plus': {
@@ -32007,36 +26214,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'argument'>;
 		};
 		readonly 'expression.unary.typeof': {
@@ -32140,36 +26320,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'argument'>;
 		};
 		readonly 'expression.unary.void': {
@@ -32273,36 +26426,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'argument'>;
 		};
 		readonly 'expression.update': {
@@ -32406,36 +26532,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 		};
 		readonly 'expression.update.decrement': {
 			readonly argument:
@@ -32538,36 +26637,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'argument'>;
 		};
 		readonly 'expression.update.increment': {
@@ -32671,36 +26743,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'argument'>;
 		};
 		readonly 'expression.yield': {
@@ -32804,36 +26849,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 		};
 		readonly 'expression.yield.delegate': {
 			readonly expression:
@@ -32936,36 +26954,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'expression'>;
 		};
 		readonly file: {
@@ -33107,42 +27098,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 		};
 		readonly identifier: {
 			readonly $text: PortableTexts['identifier'];
@@ -33160,9 +27118,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'import'
 				| 'this'
 				| V.Unmapped<'typescript:type_query_subscript_expression'>
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpression.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms:
 				| V.Form<'name' | 'qualifier'>
 				| V.Form<
@@ -33269,8 +27225,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly elements:
 				| V.Read<TypeScriptMap, 'expression.interpolation'>
 				| V.Read<TypeScriptMap, 'literal.string.escape'>
-				| V.Read<TypeScriptMap, 'literal.string.text'>
-				| T.TemplateSubstitution.Parsed;
+				| V.Read<TypeScriptMap, 'literal.string.text'>;
 		};
 		readonly 'literal.string.text': {
 			readonly elements: never;
@@ -33298,10 +27253,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.null.undefined'>
 				| V.Read<TypeScriptMap, 'pattern.list'>
 				| V.Read<TypeScriptMap, 'pattern.object'>
-				| V.Read<TypeScriptMap, 'pattern.rest'>
-				| T.MemberExpression.Parsed
-				| T.NonNullExpression.Parsed
-				| T.SubscriptExpression.Parsed;
+				| V.Read<TypeScriptMap, 'pattern.rest'>;
 			readonly right:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -33402,36 +27354,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'pattern.list': {
@@ -33445,11 +27370,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'pattern.assignment'>
 				| V.Read<TypeScriptMap, 'pattern.list'>
 				| V.Read<TypeScriptMap, 'pattern.object'>
-				| V.Read<TypeScriptMap, 'pattern.rest'>
-				| T.AssignmentPattern.Parsed
-				| T.MemberExpression.Parsed
-				| T.NonNullExpression.Parsed
-				| T.SubscriptExpression.Parsed;
+				| V.Read<TypeScriptMap, 'pattern.rest'>;
 		};
 		readonly 'pattern.object': {
 			readonly properties:
@@ -33457,9 +27378,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'pattern.object.assignment'>
 				| V.Read<TypeScriptMap, 'pattern.object.pair'>
-				| V.Read<TypeScriptMap, 'pattern.rest'>
-				| T.ObjectAssignmentPattern.Parsed
-				| T.PairPattern.Parsed;
+				| V.Read<TypeScriptMap, 'pattern.rest'>;
 		};
 		readonly 'pattern.object.assignment': {
 			readonly left:
@@ -33568,36 +27487,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'pattern.object.pair': {
@@ -33701,36 +27593,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly properties: never;
 			readonly value:
 				| V.Read<TypeScriptMap, 'expression.cast.non_null'>
@@ -33742,11 +27607,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'pattern.assignment'>
 				| V.Read<TypeScriptMap, 'pattern.list'>
 				| V.Read<TypeScriptMap, 'pattern.object'>
-				| V.Read<TypeScriptMap, 'pattern.rest'>
-				| T.AssignmentPattern.Parsed
-				| T.MemberExpression.Parsed
-				| T.NonNullExpression.Parsed
-				| T.SubscriptExpression.Parsed;
+				| V.Read<TypeScriptMap, 'pattern.rest'>;
 			readonly $forms: V.Form<'key' | 'value'>;
 		};
 		readonly 'pattern.rest': {
@@ -33758,10 +27619,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'literal.null.undefined'>
 				| V.Read<TypeScriptMap, 'pattern.list'>
-				| V.Read<TypeScriptMap, 'pattern.object'>
-				| T.MemberExpression.Parsed
-				| T.NonNullExpression.Parsed
-				| T.SubscriptExpression.Parsed;
+				| V.Read<TypeScriptMap, 'pattern.object'>;
 			readonly $forms: V.Form<'pattern'>;
 		};
 		readonly 'statement.block': {
@@ -33904,42 +27762,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 		};
 		readonly 'statement.break': {
 			readonly label: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
@@ -33973,7 +27798,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>;
 			readonly exportClause: V.Read<TypeScriptMap, 'clause.export'> | V.Read<TypeScriptMap, 'clause.export.namespace'>;
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
-			readonly source: V.Read<TypeScriptMap, 'literal.string'> | T.StringDouble.Parsed | T.StringSingle.Parsed;
+			readonly source: V.Read<TypeScriptMap, 'literal.string'>;
 			readonly value:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -34074,36 +27899,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms:
 				| V.Form<'value', 'declaration' | 'decorators' | 'exportClause' | 'name' | 'source'>
 				| V.Form<'name', 'declaration' | 'decorators' | 'exportClause' | 'source' | 'value'>
@@ -34115,7 +27913,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly decorators: never;
 			readonly exportClause: V.Read<TypeScriptMap, 'clause.export'> | V.Read<TypeScriptMap, 'clause.export.namespace'>;
 			readonly name: never;
-			readonly source: V.Read<TypeScriptMap, 'literal.string'> | T.StringDouble.Parsed | T.StringSingle.Parsed;
+			readonly source: V.Read<TypeScriptMap, 'literal.string'>;
 			readonly value: never;
 			readonly $forms: V.Form<'source'>;
 		};
@@ -34243,36 +28041,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 		};
 		readonly 'statement.if': {
 			readonly alternative:
@@ -34413,43 +28184,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
-			readonly condition: V.Read<TypeScriptMap, 'expression.parenthesized'> | T.ParenthesizedExpressionTyped.Parsed;
+				| T.NumberFloatScientific.Parsed;
+			readonly condition: V.Read<TypeScriptMap, 'expression.parenthesized'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
 				| V.Read<TypeScriptMap, 'declaration.function'>
@@ -34588,53 +28326,16 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'condition' | 'statements'>;
 		};
 		readonly 'statement.import': {
-			readonly fromClause:
-				| V.Read<TypeScriptMap, 'clause.import.require'>
-				| V.Read<TypeScriptMap, 'literal.string'>
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed;
+			readonly fromClause: V.Read<TypeScriptMap, 'clause.import.require'> | V.Read<TypeScriptMap, 'literal.string'>;
 			readonly importAttribute: V.Read<TypeScriptMap, 'clause.import.attribute'>;
 			readonly importClause: V.Read<TypeScriptMap, 'clause.import.names'>;
-			readonly source: V.Read<TypeScriptMap, 'literal.string'> | T.StringDouble.Parsed | T.StringSingle.Parsed;
+			readonly source: V.Read<TypeScriptMap, 'literal.string'>;
 		};
 		readonly 'statement.import.alias': {
 			readonly fromClause: never;
@@ -34649,14 +28350,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name' | 'value'>;
 		};
 		readonly 'statement.import.typeof': {
-			readonly fromClause:
-				| V.Read<TypeScriptMap, 'clause.import.require'>
-				| V.Read<TypeScriptMap, 'literal.string'>
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed;
+			readonly fromClause: V.Read<TypeScriptMap, 'clause.import.require'> | V.Read<TypeScriptMap, 'literal.string'>;
 			readonly importAttribute: V.Read<TypeScriptMap, 'clause.import.attribute'>;
 			readonly importClause: V.Read<TypeScriptMap, 'clause.import.names'>;
-			readonly source: V.Read<TypeScriptMap, 'literal.string'> | T.StringDouble.Parsed | T.StringSingle.Parsed;
+			readonly source: V.Read<TypeScriptMap, 'literal.string'>;
 		};
 		readonly 'statement.labeled': {
 			readonly body:
@@ -34778,41 +28475,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly label: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly $forms: V.Form<'body' | 'label'>;
 		};
@@ -34920,37 +28585,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly increment:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -35052,37 +28689,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly initializer:
 				| V.Read<TypeScriptMap, 'declaration.variable'>
 				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
@@ -35190,37 +28799,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly label: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
@@ -35360,46 +28941,13 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'condition' | 'initializer' | 'statements'>;
 		};
 		readonly 'statement.loop.do_while': {
-			readonly condition: V.Read<TypeScriptMap, 'expression.parenthesized'> | T.ParenthesizedExpressionTyped.Parsed;
+			readonly condition: V.Read<TypeScriptMap, 'expression.parenthesized'>;
 			readonly label: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
@@ -35539,42 +29087,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'condition' | 'statements'>;
 		};
 		readonly 'statement.loop.for_each': {
@@ -35679,37 +29194,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly label: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
@@ -35849,42 +29336,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly target:
 				| V.Read<TypeScriptMap, 'declaration.variable'>
 				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
@@ -35898,11 +29352,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'literal.null.undefined'>
 				| V.Read<TypeScriptMap, 'pattern.list'>
-				| V.Read<TypeScriptMap, 'pattern.object'>
-				| T.MemberExpression.Parsed
-				| T.NonNullExpression.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SubscriptExpression.Parsed;
+				| V.Read<TypeScriptMap, 'pattern.object'>;
 			readonly $forms: V.Form<'iterable' | 'statements' | 'target'>;
 		};
 		readonly 'statement.loop.for_each.enumerate': {
@@ -36007,37 +29457,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly label: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
@@ -36177,42 +29599,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly target:
 				| V.Read<TypeScriptMap, 'declaration.variable'>
 				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
@@ -36226,15 +29615,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'literal.null.undefined'>
 				| V.Read<TypeScriptMap, 'pattern.list'>
-				| V.Read<TypeScriptMap, 'pattern.object'>
-				| T.MemberExpression.Parsed
-				| T.NonNullExpression.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SubscriptExpression.Parsed;
+				| V.Read<TypeScriptMap, 'pattern.object'>;
 			readonly $forms: V.Form<'iterable' | 'statements' | 'target'>;
 		};
 		readonly 'statement.loop.while': {
-			readonly condition: V.Read<TypeScriptMap, 'expression.parenthesized'> | T.ParenthesizedExpressionTyped.Parsed;
+			readonly condition: V.Read<TypeScriptMap, 'expression.parenthesized'>;
 			readonly label: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
@@ -36374,42 +29759,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'condition' | 'statements'>;
 		};
 		readonly 'statement.return': {
@@ -36514,37 +29866,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 		};
 		readonly 'statement.scope': {
 			readonly body:
@@ -36671,47 +29995,15 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
-			readonly object: V.Read<TypeScriptMap, 'expression.parenthesized'> | T.ParenthesizedExpressionTyped.Parsed;
+				| T.NumberFloatScientific.Parsed;
+			readonly object: V.Read<TypeScriptMap, 'expression.parenthesized'>;
 			readonly $forms: V.Form<'body' | 'object'>;
 		};
 		readonly 'statement.switch': {
-			readonly cases: V.Read<TypeScriptMap, 'clause.case.switch'> | T.SwitchCase.Parsed;
-			readonly value: V.Read<TypeScriptMap, 'expression.parenthesized'> | T.ParenthesizedExpressionTyped.Parsed;
+			readonly cases: V.Read<TypeScriptMap, 'clause.case.switch'>;
+			readonly value: V.Read<TypeScriptMap, 'expression.parenthesized'>;
 			readonly $forms: V.Form<'cases' | 'value'>;
 		};
 		readonly 'statement.throw': {
@@ -36816,37 +30108,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'expression'>;
 		};
 		readonly 'statement.try': {
@@ -36988,42 +30252,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly handlers: V.Read<TypeScriptMap, 'clause.catch'>;
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.ambient'>
@@ -37163,42 +30394,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'new.target'
 				| 'super'
 				| 'this'
-				| T.Array.Parsed
-				| T.ArrowFunction.Parsed
-				| T.AsExpression.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AugmentedAssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpressionDefault.Parsed
-				| T.BinaryExpressionIn.Parsed
-				| T.CallExpressionCall.Parsed
-				| T.CallExpressionMember.Parsed
-				| T.CallExpressionTemplateCall.Parsed
-				| T.ExportStatementEqualsExport.Parsed
-				| T.ForInStatement.Parsed
-				| T.ForStatement.Parsed
-				| T.InstantiationExpression.Parsed
-				| T.MemberExpression.Parsed
-				| T.NewExpression.Parsed
-				| T.NonNullExpression.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.ParenthesizedExpressionTyped.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SatisfiesExpression.Parsed
-				| T.SequenceExpression.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed
-				| T.SubscriptExpression.Parsed
-				| T.TemplateString.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TypeAssertion.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed
-				| T.YieldExpression.Parsed;
+				| T.NumberFloatScientific.Parsed;
 		};
 		readonly 'type.array': {
 			readonly type:
@@ -37242,8 +30440,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'this'
 				| 'unique symbol'
 				| 'unknown'
-				| 'void'
-				| T.LiteralType.Parsed;
+				| 'void';
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'type.conditional': {
@@ -37294,9 +30491,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly consequence:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -37344,9 +30539,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly left:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -37394,9 +30587,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly right:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -37444,9 +30635,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'alternative' | 'consequence' | 'left' | 'right'>;
 		};
 		readonly 'type.existential': {
@@ -37458,12 +30647,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.OptionalParameter.Parsed
-				| T.RequiredParameter.Parsed;
-			readonly receiver:
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.ReceiverParameterDeclaration.Parsed;
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -37513,9 +30698,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'returnType'>;
 		};
@@ -37525,12 +30708,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter.private'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.protected'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.OptionalParameter.Parsed
-				| T.RequiredParameter.Parsed;
-			readonly receiver:
-				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>
-				| T.ReceiverParameterDeclaration.Parsed;
+				| V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
+			readonly receiver: V.Read<TypeScriptMap, 'declaration.parameter.receiver'>;
 			readonly returnType: never;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -37579,9 +30758,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'type'>;
 		};
@@ -37637,18 +30814,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'name', never, {}, 'typeArguments'>;
 		};
 		readonly 'type.import': {
-			readonly source: V.Read<TypeScriptMap, 'literal.string'> | T.StringDouble.Parsed | T.StringSingle.Parsed;
-			readonly $forms: V.Form<
-				never,
-				never,
-				{ readonly source: V.Read<TypeScriptMap, 'literal.string'> | T.StringDouble.Parsed | T.StringSingle.Parsed }
-			>;
+			readonly source: V.Read<TypeScriptMap, 'literal.string'>;
+			readonly $forms: V.Form<never, never, { readonly source: V.Read<TypeScriptMap, 'literal.string'> }>;
 		};
 		readonly 'type.index_query': {
 			readonly type:
@@ -37692,8 +30863,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'this'
 				| 'unique symbol'
 				| 'unknown'
-				| 'void'
-				| T.LiteralType.Parsed;
+				| 'void';
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'type.infer': {
@@ -37745,9 +30915,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'type.intersection': {
@@ -37798,9 +30966,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly right:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -37848,9 +31014,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'right'>;
 		};
 		readonly 'type.literal': {
@@ -37872,12 +31036,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| T.LiteralTypeNegativeNumber.Parsed
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
-				| T.NumberFloatScientific.Parsed
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed;
+				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<'value'>;
 		};
 		readonly 'type.lookup': {
@@ -37928,9 +31089,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -37972,8 +31131,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'this'
 				| 'unique symbol'
 				| 'unknown'
-				| 'void'
-				| T.LiteralType.Parsed;
+				| 'void';
 			readonly $forms: V.Form<'indexType' | 'type'>;
 		};
 		readonly 'type.nullable': {
@@ -38018,8 +31176,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'this'
 				| 'unique symbol'
 				| 'unknown'
-				| 'void'
-				| T.LiteralType.Parsed;
+				| 'void';
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'type.object': {
@@ -38047,12 +31204,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.member.signature.index.mapped'>
 				| V.Read<TypeScriptMap, 'statement.export'>
 				| V.Read<TypeScriptMap, 'statement.export.all'>
-				| V.Read<TypeScriptMap, 'statement.export.default'>
-				| T.ExportStatementEqualsExport.Parsed
-				| T.MethodSignatureGetter.Parsed
-				| T.MethodSignaturePlain.Parsed
-				| T.MethodSignatureSetter.Parsed
-				| T.PropertySignature.Parsed;
+				| V.Read<TypeScriptMap, 'statement.export.default'>;
 			readonly opening: '{' | '{|';
 			readonly $forms: V.Form<'closing' | 'opening'>;
 		};
@@ -38104,9 +31256,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'type.parenthesized': {
@@ -38157,9 +31307,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'type.predicate': {
@@ -38234,9 +31382,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
 		readonly 'type.predicate.asserts': {
@@ -38289,8 +31435,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier.receiver'>
 				| V.Read<TypeScriptMap, 'type.import'>
 				| 'this'
-				| V.Unmapped<'typescript:type_query_subscript_expression'>
-				| T.TypeQueryMemberExpression.Parsed;
+				| V.Unmapped<'typescript:type_query_subscript_expression'>;
 			readonly $forms: V.Form<'expression'>;
 		};
 		readonly 'type.readonly': {
@@ -38341,9 +31486,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'type.receiver': {
@@ -38397,9 +31540,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'type.template': {
@@ -38459,9 +31600,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 		};
 		readonly 'type.union': {
 			readonly left:
@@ -38511,9 +31650,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly right:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -38561,9 +31698,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unique symbol'
 				| 'unknown'
 				| 'void'
-				| T.LiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
+				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'right'>;
 		};
 	};

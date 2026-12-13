@@ -22,10 +22,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name' | 'path'>;
 		};
 		readonly 'clause.import.wildcard': {
-			readonly path:
-				| V.Read<GoMap, 'literal.string'>
-				| V.Read<GoMap, 'literal.string.raw'>
-				| T.InterpretedStringLiteral.Parsed;
+			readonly path: V.Read<GoMap, 'literal.string'> | V.Read<GoMap, 'literal.string.raw'>;
 			readonly $forms: V.Form<'path'>;
 		};
 		readonly 'comment.block': {
@@ -67,8 +64,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
 				| V.Unmapped<'go:interface_type_group'>
-				| V.Unmapped<'go:map_type'>
-				| T.ArrayType.Parsed;
+				| V.Unmapped<'go:map_type'>;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'body' | 'name' | 'parameters'>;
 		};
@@ -87,8 +83,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
 				| V.Unmapped<'go:interface_type_group'>
-				| V.Unmapped<'go:map_type'>
-				| T.ArrayType.Parsed;
+				| V.Unmapped<'go:map_type'>;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name' | 'parameters'>;
 		};
@@ -107,8 +102,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
 				| V.Unmapped<'go:interface_type_group'>
-				| V.Unmapped<'go:map_type'>
-				| T.ArrayType.Parsed;
+				| V.Unmapped<'go:map_type'>;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name' | 'parameters'>;
 		};
@@ -127,18 +121,14 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
 				| V.Unmapped<'go:interface_type_group'>
-				| V.Unmapped<'go:map_type'>
-				| T.ArrayType.Parsed;
+				| V.Unmapped<'go:map_type'>;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name' | 'parameters'>;
 		};
 		readonly 'declaration.member.field': {
 			readonly name: never;
 			readonly names: V.Read<GoMap, 'identifier'>;
-			readonly tag:
-				| V.Read<GoMap, 'literal.string'>
-				| V.Read<GoMap, 'literal.string.raw'>
-				| T.InterpretedStringLiteral.Parsed;
+			readonly tag: V.Read<GoMap, 'literal.string'> | V.Read<GoMap, 'literal.string.raw'>;
 			readonly type:
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
@@ -149,16 +139,12 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
 				| V.Unmapped<'go:interface_type_group'>
-				| V.Unmapped<'go:map_type'>
-				| T.ArrayType.Parsed;
+				| V.Unmapped<'go:map_type'>;
 		};
 		readonly 'declaration.member.field.private': {
 			readonly name: never;
 			readonly names: V.Read<GoMap, 'identifier'>;
-			readonly tag:
-				| V.Read<GoMap, 'literal.string'>
-				| V.Read<GoMap, 'literal.string.raw'>
-				| T.InterpretedStringLiteral.Parsed;
+			readonly tag: V.Read<GoMap, 'literal.string'> | V.Read<GoMap, 'literal.string.raw'>;
 			readonly type:
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
@@ -169,17 +155,13 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
 				| V.Unmapped<'go:interface_type_group'>
-				| V.Unmapped<'go:map_type'>
-				| T.ArrayType.Parsed;
+				| V.Unmapped<'go:map_type'>;
 			readonly $forms: V.Form<'names'>;
 		};
 		readonly 'declaration.member.field.public': {
 			readonly name: never;
 			readonly names: V.Read<GoMap, 'identifier'>;
-			readonly tag:
-				| V.Read<GoMap, 'literal.string'>
-				| V.Read<GoMap, 'literal.string.raw'>
-				| T.InterpretedStringLiteral.Parsed;
+			readonly tag: V.Read<GoMap, 'literal.string'> | V.Read<GoMap, 'literal.string.raw'>;
 			readonly type:
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
@@ -190,8 +172,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
 				| V.Unmapped<'go:interface_type_group'>
-				| V.Unmapped<'go:map_type'>
-				| T.ArrayType.Parsed;
+				| V.Unmapped<'go:map_type'>;
 			readonly $forms: V.Form<'names'>;
 		};
 		readonly 'declaration.member.method': {
@@ -210,8 +191,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
 				| V.Unmapped<'go:interface_type_group'>
-				| V.Unmapped<'go:map_type'>
-				| T.ArrayType.Parsed;
+				| V.Unmapped<'go:map_type'>;
 			readonly typeParameters: never;
 			readonly $forms: V.Form<'name' | 'parameters' | 'receiver'>;
 		};
@@ -231,8 +211,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
 				| V.Unmapped<'go:interface_type_group'>
-				| V.Unmapped<'go:map_type'>
-				| T.ArrayType.Parsed;
+				| V.Unmapped<'go:map_type'>;
 			readonly typeParameters: never;
 			readonly $forms: V.Form<'name' | 'parameters' | 'receiver'>;
 		};
@@ -252,8 +231,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
 				| V.Unmapped<'go:interface_type_group'>
-				| V.Unmapped<'go:map_type'>
-				| T.ArrayType.Parsed;
+				| V.Unmapped<'go:map_type'>;
 			readonly typeParameters: never;
 			readonly $forms: V.Form<'name' | 'parameters' | 'receiver'>;
 		};
@@ -273,8 +251,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
 				| V.Unmapped<'go:interface_type_group'>
-				| V.Unmapped<'go:map_type'>
-				| T.ArrayType.Parsed;
+				| V.Unmapped<'go:map_type'>;
 			readonly typeParameters: never;
 			readonly $forms: V.Form<'name' | 'parameters'>;
 		};
@@ -291,8 +268,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
 				| V.Unmapped<'go:interface_type_group'>
-				| V.Unmapped<'go:map_type'>
-				| T.ArrayType.Parsed;
+				| V.Unmapped<'go:map_type'>;
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'declaration.parameter.variadic': {
@@ -308,8 +284,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
 				| V.Unmapped<'go:interface_type_group'>
-				| V.Unmapped<'go:map_type'>
-				| T.ArrayType.Parsed;
+				| V.Unmapped<'go:map_type'>;
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'declaration.type.interface': {
@@ -427,23 +402,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly value:
 				| V.Read<GoMap, 'element.pair'>
 				| V.Read<GoMap, 'expression.binary'>
@@ -499,23 +471,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'key' | 'value'>;
 		};
 		readonly 'element.spread': {
@@ -573,23 +542,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'expression'>;
 		};
 		readonly 'expression.assignment': {
@@ -647,23 +613,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly right:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -718,23 +681,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'left' | 'operator' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.add': {
@@ -792,23 +752,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly right:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -863,23 +820,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.bitwise_and': {
@@ -937,23 +891,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly right:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -1008,23 +959,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.bitwise_or': {
@@ -1082,23 +1030,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly right:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -1153,23 +1098,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.bitwise_xor': {
@@ -1227,23 +1169,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly right:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -1298,23 +1237,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.divide': {
@@ -1372,23 +1308,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly right:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -1443,23 +1376,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.modulo': {
@@ -1517,23 +1447,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly right:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -1588,23 +1515,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.multiply': {
@@ -1662,23 +1586,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly right:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -1733,23 +1654,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.shift_left': {
@@ -1807,23 +1725,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly right:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -1878,23 +1793,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.shift_right': {
@@ -1952,23 +1864,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly right:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -2023,23 +1932,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.subtract': {
@@ -2097,23 +2003,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly right:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -2168,23 +2071,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary': {
@@ -2242,23 +2142,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly operator:
 				| '!='
 				| '%'
@@ -2333,23 +2230,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'left' | 'operator' | 'right'>;
 		};
 		readonly 'expression.binary.arithmetic.add': {
@@ -2407,23 +2301,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly right:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -2478,23 +2369,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.arithmetic.divide': {
@@ -2552,23 +2440,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly right:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -2623,23 +2508,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.arithmetic.modulo': {
@@ -2697,23 +2579,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly right:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -2768,23 +2647,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.arithmetic.multiply': {
@@ -2842,23 +2718,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly right:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -2913,23 +2786,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.arithmetic.subtract': {
@@ -2987,23 +2857,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly right:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -3058,23 +2925,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.bitwise.and': {
@@ -3132,23 +2996,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly right:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -3203,23 +3064,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.bitwise.or': {
@@ -3277,23 +3135,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly right:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -3348,23 +3203,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.bitwise.xor': {
@@ -3422,23 +3274,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly right:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -3493,23 +3342,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.equal': {
@@ -3567,23 +3413,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly right:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -3638,23 +3481,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.greater': {
@@ -3712,23 +3552,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly right:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -3783,23 +3620,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.greater_equal': {
@@ -3857,23 +3691,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly right:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -3928,23 +3759,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.less': {
@@ -4002,23 +3830,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly right:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -4073,23 +3898,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.less_equal': {
@@ -4147,23 +3969,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly right:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -4218,23 +4037,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.not_equal': {
@@ -4292,23 +4108,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly right:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -4363,23 +4176,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.logical.and': {
@@ -4437,23 +4247,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly right:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -4508,23 +4315,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.logical.or': {
@@ -4582,23 +4386,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly right:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -4653,23 +4454,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.shift.left': {
@@ -4689,8 +4487,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
 				| V.Unmapped<'go:interface_type_group'>
-				| V.Unmapped<'go:map_type'>
-				| T.ArrayType.Parsed;
+				| V.Unmapped<'go:map_type'>;
 			readonly $forms: V.Form<'content'>;
 		};
 		readonly 'expression.call.member': {
@@ -4704,8 +4501,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
 				| V.Unmapped<'go:interface_type_group'>
-				| V.Unmapped<'go:map_type'>
-				| T.ArrayType.Parsed;
+				| V.Unmapped<'go:map_type'>;
 		};
 		readonly 'expression.cast': {
 			readonly $forms: V.Form<'operand' | 'type'>;
@@ -4721,12 +4517,11 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
 				| V.Unmapped<'go:interface_type_group'>
-				| V.Unmapped<'go:map_type'>
-				| T.ArrayType.Parsed;
+				| V.Unmapped<'go:map_type'>;
 			readonly $forms: V.Form<'operand' | 'type'>;
 		};
 		readonly 'expression.collection.list': {
-			readonly type: V.Read<GoMap, 'type.array'> | T.ArrayType.Parsed;
+			readonly type: V.Read<GoMap, 'type.array'>;
 			readonly $forms: V.Form<'body' | 'type'>;
 		};
 		readonly 'expression.collection.map': {
@@ -4750,8 +4545,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
 				| V.Unmapped<'go:interface_type_group'>
-				| V.Unmapped<'go:map_type'>
-				| T.ArrayType.Parsed;
+				| V.Unmapped<'go:map_type'>;
 			readonly $forms: V.Form<'body' | 'parameters'>;
 		};
 		readonly 'expression.instantiation': {
@@ -4815,23 +4609,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'expression'>;
 		};
 		readonly 'expression.reference': {
@@ -4892,23 +4683,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly start:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -4963,23 +4751,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'operand'>;
 		};
 		readonly 'expression.subscript': {
@@ -5037,23 +4822,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'index' | 'operand'>;
 		};
 		readonly 'expression.unary': {
@@ -5137,7 +4919,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly $text: PortableTexts['statement.empty'];
 		};
 		readonly 'statement.if': {
-			readonly alternative: V.Read<GoMap, 'statement.block'> | V.Read<GoMap, 'statement.if'> | T.IfStatement.Parsed;
+			readonly alternative: V.Read<GoMap, 'statement.block'> | V.Read<GoMap, 'statement.if'>;
 			readonly condition:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -5192,23 +4974,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly initializer:
 				| V.Read<GoMap, 'declaration.variable'>
 				| V.Read<GoMap, 'expression.assignment'>
@@ -5278,25 +5057,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
 				| V.Unmapped<'go:send_statement'>
-				| T.BinaryExpression.Parsed
-				| T.DecStatement.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IncStatement.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'condition' | 'consequence'>;
 		};
 		readonly 'statement.import': {
@@ -5385,25 +5159,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
 				| V.Unmapped<'go:send_statement'>
-				| T.BinaryExpression.Parsed
-				| T.DecStatement.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IncStatement.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly value:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -5458,23 +5227,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<never, 'alias'> | V.Form<'value'>;
 		};
 		readonly 'type.array': {
@@ -5488,8 +5254,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
 				| V.Unmapped<'go:interface_type_group'>
-				| V.Unmapped<'go:map_type'>
-				| T.ArrayType.Parsed;
+				| V.Unmapped<'go:map_type'>;
 			readonly length:
 				| V.Read<GoMap, 'expression.binary'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
@@ -5544,23 +5309,20 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'literal.string'>
 				| V.Read<GoMap, 'literal.string.raw'>
 				| 'iota'
-				| T.BinaryExpression.Parsed
 				| T.FloatLiteralArm1.Parsed
 				| T.FloatLiteralArm2.Parsed
 				| T.FloatLiteralArm3.Parsed
+				| T.FloatLiteralArm4Arm1.Parsed
+				| T.FloatLiteralArm4Arm2.Parsed
+				| T.FloatLiteralArm4Arm3.Parsed
 				| T.ImaginaryLiteralArm4.Parsed
 				| T.ImaginaryLiteralArm6.Parsed
 				| T.ImaginaryLiteralArm7.Parsed
 				| T.ImaginaryLiteralArm8.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntLiteralArm4.Parsed
-				| T.InterpretedStringLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SelectorExpression.Parsed
-				| T.SliceExpression.Parsed
-				| T.TypeAssertionExpression.Parsed
-				| T.TypeConversionExpression.Parsed
-				| T.UnaryExpression.Parsed;
+				| T.ImaginaryLiteralArm9Arm1.Parsed
+				| T.ImaginaryLiteralArm9Arm2.Parsed
+				| T.ImaginaryLiteralArm9Arm3.Parsed
+				| T.IntLiteralArm4.Parsed;
 			readonly $forms: V.Form<'element', 'length'> | V.Form<'element' | 'length'>;
 		};
 		readonly 'type.function': {
@@ -5579,8 +5341,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
 				| V.Unmapped<'go:interface_type_group'>
-				| V.Unmapped<'go:map_type'>
-				| T.ArrayType.Parsed;
+				| V.Unmapped<'go:map_type'>;
 			readonly $forms: V.Form<'type', never, {}, 'typeArguments'>;
 		};
 		readonly 'type.parenthesized': {
@@ -5594,8 +5355,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
 				| V.Unmapped<'go:interface_type_group'>
-				| V.Unmapped<'go:map_type'>
-				| T.ArrayType.Parsed;
+				| V.Unmapped<'go:map_type'>;
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'type.pointer': {
@@ -5609,8 +5369,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.parenthesized'>
 				| V.Read<GoMap, 'type.pointer'>
 				| V.Unmapped<'go:interface_type_group'>
-				| V.Unmapped<'go:map_type'>
-				| T.ArrayType.Parsed;
+				| V.Unmapped<'go:map_type'>;
 			readonly $forms:
 				| V.Form<
 						never,
@@ -5636,8 +5395,7 @@ export interface GoMap extends V.GrammarMap {
 								| V.Read<GoMap, 'type.parenthesized'>
 								| V.Read<GoMap, 'type.pointer'>
 								| V.Unmapped<'go:interface_type_group'>
-								| V.Unmapped<'go:map_type'>
-								| T.ArrayType.Parsed;
+								| V.Unmapped<'go:map_type'>;
 						}
 				  >;
 		};

@@ -4041,7 +4041,7 @@ parser.c's `#define TOKEN_COUNT`: symbol ids below it are the parser's tokens (t
 
 ### `packages/codegen/src/compiler/types.ts::RawGrammar::evaluateSynthesized`
 
-The names of the rules whose bodies sittir's evaluate added itself: the render-only rules (`renderAs:`) and the visible externals' bodies, which the layer record carries (`evaluate.ts::withRecords`). It says who supplied the rule body, not whether the parser has a symbol for the kind: most of these have none, but a visible external does. `canonical-rules.ts::predictKinds` leaves them out of kind prediction. `generate.ts::collectEvaluateSynthesizedKinds` hands the ones with a catalog root to the emitters, where `emitters/shared.ts::classifyParserSymbolEmission` looks a kind up in the parser catalog first and emits it when it is there; the set only classifies a kind that is missing from the parser catalog as intentionally synthesized, so it is skipped with a warning instead of being an error. link's rename carries the set to the parser-facing names (`renameRules`).
+The names of the rules whose bodies sittir's evaluate added itself: the render-only rules (`renderAs:`) and the visible externals' bodies, which the layer record carries (`evaluate.ts::withRecords`). It says who supplied the rule body, not whether the parser has a symbol for the kind: most of these have none, but a visible external does. `canonical-rules.ts::predictKinds` leaves them out of kind prediction. `generate.ts::collectEvaluateSynthesizedKinds` hands the ones with a catalog root to the emitters, where `emitters/shared.ts::classifyParserSymbolEmission` looks a kind up in the parser catalog first and emits it when it is there; the set only classifies a kind that is missing from the parser catalog as intentionally synthesized, so it is skipped with a warning instead of being an error. link's rename carries the set to the parser-facing names (`renameRules`), and link and normalize carry it on to assemble (`SimplifiedGrammar::evaluateSynthesized`), where an external in it is a scanner token with no rule of the grammar's own (`AssembledLexedPattern::renderOnly`).
 
 It is the only authorship fact evaluate records. Who authored any other rule is answered elsewhere: `RuleProvenanceStage` (`compiler/diagnostics/diagnostic-records.ts`) says which stage first declares a rule (upstream, enrich or wire), and wire holds the authored rule names and patch sites.
 
@@ -4336,6 +4336,10 @@ grammar no wire ran over; then no label is automatic.
 	 */
 ```
 
+### `packages/codegen/src/compiler/types.ts::LinkedGrammar::evaluateSynthesized`
+
+The names of the rules whose bodies evaluate supplied itself (`RawGrammar::evaluateSynthesized`), under the parser-facing names link's rename gives them. Link carries the set unchanged, so assemble can tell a scanner token whose interior `renderAs` authors from one the grammar writes as its own rule.
+
 ### `packages/codegen/src/compiler/types.ts::LinkedGrammar::wordMatcher`
 
 ```text
@@ -4459,6 +4463,10 @@ they hold — normalize's inline gate, `resolveGroupOrMultiInlineTarget`,
 	 * `computeSimplifiedRules` takes this map as input.
 	 */
 ```
+
+### `packages/codegen/src/compiler/types.ts::SimplifiedGrammar::evaluateSynthesized`
+
+Carried from `LinkedGrammar::evaluateSynthesized`. Assemble stamps a lexed token in it that the externals list also holds as render-only (`AssembledLexedPattern::renderOnly`).
 
 ### `packages/codegen/src/compiler/types.ts::SimplifiedGrammar::wordMatcher`
 

@@ -4410,6 +4410,10 @@ grammar symbol, and the wrap layer's `_ALIAS_ENVELOPES` set (these ids)
 makes `_kindOf` dispatch the node to the envelope.
 ```
 
+### `packages/codegen/src/compiler/model/node-map.ts::CompoundOpts::renderOnly`
+
+The kinds assemble stamps render-only: the externals list's tokens whose body evaluate supplied from `renderAs` (`SimplifiedGrammar::evaluateSynthesized`). Read by the `AssembledLexedPattern` constructor.
+
 ### `packages/codegen/src/compiler/model/node-map.ts::CompoundOpts::aliasTypeId`
 
 ```text
@@ -5087,6 +5091,10 @@ The free-text facet (`FreeText`) on this compound: the leaves whose text is free
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledLexedPattern`
 
 A compound whose kind is a lexed pattern: one token read from the source as a whole, such as a string or a number literal. Its model type is `lexedPattern`.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledLexedPattern::renderOnly`
+
+Whether the external scanner makes the token from no rule of the grammar's own, so its interior is the one `renderAs` authors (`CompoundOpts::renderOnly`). Its text can then fail that interior: python's scanner reads `bf"` as a `string_start` outside the prefix enum. A token the grammar writes as its own rule is never render-only, even when the externals list holds it: typescript's `escape_sequence` and python's `comment` have rules, and no scanner emits either, so the rule is the interior and the text cannot fail it. Render-only tokens and their holders are what the portable build table lists under `tokens` (`PortableBuildTable::tokens`), the kinds whose read can be kept whole as `opaque`.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledLexedPattern::immediate`
 

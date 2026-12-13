@@ -13599,7 +13599,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				float: 101
-			}
+			},
+			scalar: true
 		},
 		'literal.number.float.leading_point': {
 			root: true,
@@ -13651,7 +13652,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				float: 102
-			}
+			},
+			scalar: true
 		},
 		'literal.number.float.scientific': {
 			root: true,
@@ -13703,7 +13705,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				float: 103
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer': {
 			root: true,
@@ -13729,7 +13732,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				integer: 100
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.big': {
 			root: true,
@@ -13757,7 +13761,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				bigint: 98
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.big.binary': {
 			root: true,
@@ -13785,7 +13790,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				bigint: 94
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.big.hex': {
 			root: true,
@@ -13813,7 +13819,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				bigint: 90
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.big.octal': {
 			root: true,
@@ -13861,7 +13868,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				bigint: 92
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.binary': {
 			root: true,
@@ -13889,7 +13897,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				integer: 95
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.hex': {
 			root: true,
@@ -13917,7 +13926,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				integer: 91
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.imaginary': {
 			root: true,
@@ -13982,7 +13992,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				integer: 93
-			}
+			},
+			scalar: true
 		},
 		'literal.number.negative': {
 			root: false,
@@ -22236,76 +22247,9 @@ export const build: PortableBuildTable = {
 		}
 	},
 	tokens: {
-		'145': ['expression'],
-		'146': ['condition', 'message'],
-		'147': ['content'],
-		'148': ['right'],
-		'150': ['expressions'],
-		'151': ['expressions'],
-		'152': ['expressions', 'cause'],
-		'156': ['condition'],
-		'157': ['condition'],
-		'162': ['iterable'],
-		'163': ['condition'],
-		'169': ['value'],
-		'173': ['expression'],
-		'174': ['expression'],
-		'177': ['inClauses'],
-		'184': ['expression'],
-		'186': ['elements'],
-		'189': ['content'],
-		'191': ['left', 'right'],
-		'193': ['key'],
-		'194': ['pattern'],
-		'197': ['real', 'imaginary'],
-		'204': ['default'],
-		'205': ['default'],
-		'208': ['expression'],
-		'212': ['argument'],
-		'213': ['left', 'right'],
-		'214': ['left', 'right'],
-		'215': ['argument'],
-		'218': ['left'],
-		'219': ['body'],
-		'220': ['body'],
-		'222': ['right'],
-		'225': ['content'],
-		'226': ['object'],
-		'227': ['object'],
-		'228': ['start', 'stop'],
-		'229': ['function'],
-		'231': ['content'],
-		'237': ['value'],
-		'242': ['key', 'value'],
-		'243': ['body'],
-		'245': ['body'],
-		'246': ['body'],
-		'247': ['expression'],
-		'248': ['items'],
-		'249': ['iterables'],
-		'250': ['condition'],
-		'251': ['consequence', 'condition', 'alternative'],
-		'253': ['stringStart', 'stringEnd'],
-		'254': ['elements'],
-		'255': ['expression'],
-		'262': ['expression'],
-		'266': ['elements'],
-		'269': ['items'],
-		'272': ['elements'],
-		'274': ['expression'],
-		'282': ['items'],
-		'283': ['value', 'alias'],
-		'286': ['items'],
-		'287': ['items'],
-		'297': ['value'],
-		'298': ['values'],
-		'303': ['value'],
-		'305': ['value'],
-		'306': ['elements'],
-		'312': ['primaryExpression'],
-		'313': ['expression'],
-		'357': ['content'],
-		'358': ['expression']
+		'124': [],
+		'127': [],
+		'253': ['stringStart', 'stringEnd']
 	},
 	delimiters: {
 		'124': {

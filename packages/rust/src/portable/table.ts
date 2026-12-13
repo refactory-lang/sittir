@@ -49664,7 +49664,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				float: 162
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer': {
 			root: true,
@@ -49714,7 +49715,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				integer: 141
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.binary': {
 			root: true,
@@ -49764,7 +49766,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				integer: 143
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.hex': {
 			root: true,
@@ -49814,7 +49817,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				integer: 142
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.octal': {
 			root: true,
@@ -49864,7 +49868,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				integer: 144
-			}
+			},
+			scalar: true
 		},
 		'literal.number.negative': {
 			root: true,
@@ -57189,118 +57194,9 @@ export const build: PortableBuildTable = {
 		}
 	},
 	tokens: {
-		'176': ['shebang'],
-		'184': ['name'],
-		'185': ['tokenPatterns'],
-		'188': ['tokens'],
-		'189': ['content'],
-		'192': ['path'],
-		'200': ['value'],
-		'202': ['type'],
-		'205': ['type', 'value'],
-		'206': ['type', 'value'],
-		'207': ['value'],
-		'208': ['name', 'returnType'],
-		'209': ['name', 'returnType'],
-		'215': ['bounds'],
-		'216': ['type'],
-		'217': ['type'],
-		'219': ['type', 'default'],
-		'220': ['default'],
-		'222': ['name', 'type', 'value'],
-		'223': ['argument'],
-		'225': ['path'],
-		'227': ['name'],
-		'231': ['pattern'],
-		'232': ['name', 'type'],
-		'236': ['type'],
-		'237': ['type', 'alias'],
-		'239': ['element', 'length'],
-		'247': ['left', 'right'],
-		'250': ['type'],
-		'251': ['type'],
-		'262': ['qualifier'],
-		'263': ['qualifier'],
-		'264': ['qualifier'],
-		'266': ['argument'],
-		'267': ['argument'],
-		'269': ['left', 'right'],
-		'270': ['left', 'right'],
-		'271': ['left', 'right'],
-		'272': ['expression', 'type'],
-		'273': ['expression'],
-		'274': ['expression'],
-		'275': ['function'],
-		'278': ['expression'],
-		'284': ['name', 'value'],
-		'285': ['value'],
-		'286': ['condition'],
-		'287': ['pattern', 'value'],
-		'288': ['left', 'rights'],
-		'291': ['subject'],
-		'294': ['body'],
-		'295': ['pattern', 'condition'],
-		'296': ['condition'],
-		'298': ['target', 'iterable'],
-		'303': ['expression'],
-		'305': ['object', 'index'],
-		'306': ['expression'],
-		'307': ['object', 'property'],
-		'312': ['trailingExpression'],
-		'324': ['pattern'],
-		'325': ['pattern'],
-		'329': ['value'],
-		'331': ['elements'],
-		'332': ['rawStringLiteralStart', 'rawStringLiteralEnd'],
-		'347': ['items'],
-		'350': ['items'],
-		'355': ['items'],
-		'356': ['items'],
-		'358': ['path'],
-		'363': ['expression'],
-		'364': ['items'],
-		'365': ['items'],
-		'368': ['value'],
-		'369': ['returnType'],
-		'370': ['body'],
-		'371': ['argument'],
-		'372': ['argument'],
-		'373': ['argument'],
-		'374': ['argument'],
-		'377': ['type'],
-		'378': ['type'],
-		'379': ['path'],
-		'382': ['returnType'],
-		'383': ['returnType'],
-		'386': ['left', 'right'],
-		'387': ['right'],
-		'388': ['type'],
-		'389': ['type'],
-		'390': ['start', 'end'],
-		'391': ['start'],
-		'392': ['end'],
-		'394': ['expression'],
-		'397': ['body'],
-		'405': ['tokenPatterns'],
-		'406': ['tokenPatterns'],
-		'407': ['tokenPatterns'],
-		'408': ['tokens'],
-		'409': ['tokens'],
-		'410': ['tokens'],
-		'415': ['pattern'],
-		'419': ['end'],
-		'420': ['start', 'end'],
-		'421': ['start'],
-		'427': ['content'],
-		'428': ['content'],
-		'429': ['expression'],
-		'430': ['type'],
-		'431': ['content'],
-		'435': ['element', 'length'],
-		'439': ['type'],
-		'475': ['content'],
-		'478': ['name', 'returnType'],
-		'480': ['name', 'returnType']
+		'159': [],
+		'161': [],
+		'332': ['rawStringLiteralStart', 'rawStringLiteralEnd']
 	},
 	delimiters: {
 		'159': {

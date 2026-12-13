@@ -1380,6 +1380,10 @@ A template the arm fills: its member, its pattern and its holes.
 
 A path of build arms, with whether it is the root.
 
+### `packages/types/src/portable-build.ts::PortableBuildPath::scalar`
+
+Set on a path some arm of which reads its `$value` as a number (`PortableBuildArm::scalar`). The portable reader keeps a node there raw, carried as `scalar`, when none of its arms reads a number from it: a number spelling an arm's read refuses, or a kind whose arm has no number shape (`portable-value-unshaped`), such as java's `0`. Stamped once, where the build table writes the path's arms, so the reader and the typed module's raw arms (`exactSlotsOf`) read the same fact.
+
 ### `packages/types/src/portable-build.ts::PortableBuildPath::root`
 
 Whether the path builds at the root, with no holder: true when one of its arms is no holder slot's own, the arm a root build takes. A path whose every arm is built only at its holders' slots (python's suites, `*x`) has no path function, and a root build of it is refused naming the holder slots it builds in.
@@ -1522,7 +1526,7 @@ By delimiter token kind id, the facets of each delimiter token that carry meanin
 
 ### `packages/types/src/portable-build.ts::PortableBuildTable::tokens`
 
-By kind id, the accessors of the slots that can hold a token read by its interior.
+By kind id, the kinds whose read can be kept whole as `opaque`. A lexed token the external scanner makes from no rule of the grammar's own, its interior authored under `renderAs` (`AssembledLexedPattern::renderOnly`), is listed with no accessors: its text can fail that interior, and then it reads verbatim. Each holder of such a token is listed with the accessors of the slots that can hold one: python's `string`, whose `string_start` the scanner reads with a prefix like `bf` outside the prefix enum, and rust's `raw_string_literal`. A token the grammar writes as its own rule is never listed, even when the externals list holds it, as typescript's `escape_sequence` is: no scanner emits one, so its rule is its interior and its text cannot fail it. The portable reader keeps a listed kind's node raw when it, or an item at one of its accessors, reads verbatim, and throws on a verbatim token of a kind not listed (`portableReader`); a kind listed here gains the `opaque` raw arm in its read type.
 
 ### `packages/types/src/portable-build.ts::PortableDelimiterToken`
 

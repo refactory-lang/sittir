@@ -37,6 +37,8 @@ const withUndeclaredBounds = (table: PortableBuildTable): PortableBuildTable => 
 
 const runtimeOf = (table: PortableBuildTable) => ({
 	read: portableReader({
+		language: rust.name,
+		kindName: (kind) => engine.trivia.kindName(kind),
 		table,
 		classify: classifierOf(rows),
 		factsOf: (node, container) => factsOf(rows, node, container),

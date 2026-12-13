@@ -28,7 +28,9 @@ const kept = (node: Node, carry: PortableCarry, carried: PortableCarried | undef
 };
 
 export interface PortableReadContext {
+	readonly language: string;
 	readonly table: PortableBuildTable;
+	readonly kindName: (kind: number) => string | undefined;
 	readonly classify: PortableClassifier;
 	readonly factsOf: (node: Node, container: Node) => readonly HoldingFact[];
 	readonly flagHolds: (value: Node | number, flag: string) => boolean;
@@ -102,7 +104,7 @@ const floatOf = (text: string): number | undefined => {
 	return Number.isFinite(value) ? value : undefined;
 };
 
-export function portableReader({ table, classify, factsOf, flagHolds, flagsOf, textOf, slotsOf, readSlots, otherTested, flagHolders }: PortableReadContext): (value: unknown, carried?: PortableCarried) => unknown {
+export function portableReader({ language, table, kindName, classify, factsOf, flagHolds, flagsOf, textOf, slotsOf, readSlots, otherTested, flagHolders }: PortableReadContext): (value: unknown, carried?: PortableCarried) => unknown {
 	interface Read {
 		readonly keys: Set<string>;
 		path?: string;
@@ -327,8 +329,17 @@ export function portableReader({ table, classify, factsOf, flagHolds, flagsOf, t
 	const readValue = (value: unknown, carried: PortableCarried | undefined, seats?: readonly PortableSeat[]): unknown => {
 		const kind = kindOfValue(value);
 		if (kind === undefined) return value;
-		if (typeof value !== 'number' && (opaque(value) || (table.tokens?.[kind] ?? []).some((accessor) => slotItems(value as object, accessor).some(opaque))))
-			return kept(value as Node, { reason: 'opaque' }, carried);
+		if (typeof value !== 'number') {
+			const scanned = table.tokens?.[kind];
+			if (opaque(value)) {
+				if (scanned === undefined)
+					throw new Error(
+						`portable read: ${language}'s ${kindName(kind) ?? `kind ${kind}`} token ${JSON.stringify((value as { readonly $verbatim: string }).$verbatim)} reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read`
+					);
+				return kept(value as Node, { reason: 'opaque' }, carried);
+			}
+			if (scanned?.some((accessor) => slotItems(value as object, accessor).some(opaque)) === true) return kept(value as Node, { reason: 'opaque' }, carried);
+		}
 		if (typeof value !== 'number' && readOnlySpelled(value as Node)) return kept(value as Node, { reason: 'readOnly' }, carried);
 		const container = typeof value === 'number' ? undefined : enclosing.get(value as Node);
 		const placed = container === undefined ? [] : factsOf(value as Node, container);
@@ -356,7 +367,7 @@ export function portableReader({ table, classify, factsOf, flagHolds, flagsOf, t
 			const read = scalarOf(node, arm);
 			return read === undefined ? [] : [{ arm, value: read }];
 		})[0];
-		if (scalar === undefined && (table.paths[path]?.arms ?? arms).some((arm) => arm.scalar !== undefined)) return kept(node, { reason: 'scalar' }, carried);
+		if (scalar === undefined && table.paths[path]?.scalar === true) return kept(node, { reason: 'scalar' }, carried);
 		const beside = scalar === undefined ? [] : scalar.arm.slots;
 		if (scalar !== undefined && !beside.some((slot) => present(slotValue(node, slot)))) return { $path: path, $value: scalar.value };
 		if (scalar === undefined) {

@@ -47,7 +47,9 @@ export async function portableRuntime<API extends LanguageAPI>(engine: Engine<AP
 		readsAs: (path, node) => builtReadsAs(rows, path, node)
 	});
 	const read = portableReader({
+		language: language.name,
 		table,
+		kindName: (kind) => trivia.kindName(kind),
 		classify: classifierOf(rows),
 		factsOf: (node, container) => factsOf(rows, node, container),
 		flagHolds: (value, flag) => flagHolds(rows, value, flag),

@@ -197,7 +197,7 @@ export function exactSlotsOf(input: PortableTypedInput, reads: ExactReads = exac
 	const reached = (kind: string): ReadonlySet<string> => {
 		const out = new Set<string>();
 		for (const entry of entriesFor(kind) ?? []) {
-			for (const route of entryRoutes(entry)) for (const step of route.path ?? []) if (step.owner === kind) out.add(step.slot);
+			for (const route of entryRoutes(entry)) if (route.flag !== true) for (const step of route.path ?? []) if (step.owner === kind) out.add(step.slot);
 			for (const slot of [...entry.pins.map((pin) => pin.slot), ...entry.absent, ...entry.present]) out.add(slot);
 		}
 		return out;
@@ -221,11 +221,16 @@ export function exactSlotsOf(input: PortableTypedInput, reads: ExactReads = exac
 			return leaves;
 		}
 		const held = node.slots.flatMap((slot) => concreteKinds(model, slot.kinds));
-		if ((table.tokens?.[id]?.length ?? 0) > 0) out.push('opaque');
+		if (table.tokens?.[id] !== undefined) out.push('opaque');
 		if (held.some((k) => { const held = idOf(k); return held !== undefined && table.delimiters?.[held]?.readOnly !== undefined; })) out.push('readOnly');
 		const structural = arms.filter((arm) => arm.literal === undefined);
 		if ((entriesFor(kind) ?? []).some((entry) => presetCarried.has(entry))) out.push('preset');
-		if (structural.some((arm) => arm.scalar !== undefined && (arm.scalar === 'float' || !totalIntegerReads.has(arm.kind)))) out.push('scalar');
+		const unshaped = readPathsOf(entriesFor(kind) ?? []).some((path) => {
+			const read = table.paths[path];
+			const own = (read?.arms ?? []).filter((arm) => arm.kind === id && arm.literal === undefined);
+			return read?.scalar === true && own.some((arm) => arm.carriesNode !== true) && own.every((arm) => arm.scalar === undefined);
+		});
+		if (unshaped || structural.some((arm) => arm.scalar !== undefined && (arm.scalar === 'float' || !totalIntegerReads.has(arm.kind)))) out.push('scalar');
 		const builtWhole = structural.length > 0 && structural.every((arm) => nullaryBuilt(table, arm));
 		const readsText = !builtWhole && (node.slots.length === 0 || (structural.length > 0 && structural.every((arm) => (arm.slots.length === 0 && arm.seated !== undefined) || textBuilt(table, arm))));
 		if (readsText && !structural.every((arm) => textBuilt(table, arm))) out.push('text');

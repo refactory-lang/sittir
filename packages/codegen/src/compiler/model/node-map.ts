@@ -2161,6 +2161,7 @@ export interface CompoundOpts extends KindFacts {
 	simplifiedRules?: Record<string, SimplifiedRule>;
 	assembleDiagnostics?: AssembleDiagnosticsCollector;
 	aliasTypeId?: number;
+	renderOnly?: ReadonlySet<string>;
 }
 
 interface GapWalkCtx {
@@ -2646,11 +2647,13 @@ export class AssembledLexedPattern extends AbstractAssembledCompound implements 
 	readonly modelType = 'lexedPattern' as const;
 	readonly interiorTree: InteriorTree;
 	readonly immediate: boolean;
+	readonly renderOnly: boolean;
 
 	constructor(kind: string, simplifiedRule: SimplifiedRule, renderRule: RenderRule, opts: CompoundOpts) {
 		super(kind, simplifiedRule, renderRule, opts);
 		this.interiorTree = interiorTreeOf(renderRule);
 		this.immediate = renderRule.immediate === true;
+		this.renderOnly = opts.renderOnly?.has(kind) === true;
 	}
 }
 

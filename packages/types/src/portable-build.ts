@@ -275,13 +275,15 @@ export interface PortableBuildArm {
 
 /**
  * A vocabulary path's build arms, tried in order; a path with `root` false builds only inside a holder slot its arms name. Every number arm
- * reads its own `scalar`; `builds` names, for each scalar type, the kind of the one arm that builds a `$value` of that type. `flags` names every
+ * reads its own `scalar`; `builds` names, for each scalar type, the kind of the one arm that builds a `$value` of that type. `scalar` marks a path
+ * some arm of which reads a number: a node there that reads none is kept raw, carried as `scalar`. `flags` names every
  * flag the path declares, whether or not an arm builds it; a structure states a flag in its `$flags`, never as a key.
  */
 export interface PortableBuildPath {
 	readonly root: boolean;
 	readonly arms: readonly PortableBuildArm[];
 	readonly builds?: Readonly<Partial<Record<NonNullable<PortableBuildArm['scalar']>, number>>>;
+	readonly scalar?: true;
 	readonly flags?: readonly string[];
 }
 
@@ -330,8 +332,9 @@ export interface PortableBranch {
 
 /**
  * A bound grammar's portable build table: each strict builder's call shape by its path in the strict builder namespace, each vocabulary path's arms, at
- * a path with no arms of its own, the paths a `$value` builds through (`values`), and, by kind id, the accessors of the slots that can hold a
- * token read by its interior (`tokens`), and, by delimiter token kind id, its facets that carry meaning (`delimiters`): a delimiter's other
+ * a path with no arms of its own, the paths a `$value` builds through (`values`), and, by kind id, the kinds that can read verbatim (`tokens`):
+ * a token the external scanner makes from no rule of the grammar's, with no accessors, and each holder of one, with the accessors of the slots
+ * that can hold it, and, by delimiter token kind id, its facets that carry meaning (`delimiters`): a delimiter's other
  * facets are spelled from its content, so reading none of them loses nothing. `features` names the vocabulary features the grammar composes,
  * so a build naming a path of a feature it lacks refuses by that feature. `folds` gives, by a fold's kind id, the ids of the other grammar kinds
  * it folds: a parsed node of any of them carries the fold's id, and reads through the arm of the kind its holder's seat admits. `branches` gives, by

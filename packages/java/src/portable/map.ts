@@ -112,35 +112,23 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Unmapped<'java:annotation_type_declaration'>
 				| V.Unmapped<'java:package_declaration'>
 				| V.Unmapped<'java:synchronized_statement'>
-				| T.ArrayAccess.Parsed
-				| T.AssertStatement.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
+				| T.ClassDeclaration.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.EnhancedForStatement.Parsed
-				| T.FieldAccess.Parsed
 				| T.ForStatement.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.ReturnStatement.Parsed
-				| T.StringLiteralLine.Parsed
 				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TryStatementFinally.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.TryStatementFinally.Parsed;
 			readonly $forms: V.Form<'switchLabels'>;
 		};
 		readonly 'clause.catch': {
@@ -340,29 +328,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -802,9 +781,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly left:
 				| V.Read<JavaMap, 'expression.member'>
 				| V.Read<JavaMap, 'expression.subscript'>
-				| V.Read<JavaMap, 'identifier'>
-				| T.ArrayAccess.Parsed
-				| T.FieldAccess.Parsed;
+				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -872,38 +849,27 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'operator' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.add': {
 			readonly left:
 				| V.Read<JavaMap, 'expression.member'>
 				| V.Read<JavaMap, 'expression.subscript'>
-				| V.Read<JavaMap, 'identifier'>
-				| T.ArrayAccess.Parsed
-				| T.FieldAccess.Parsed;
+				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -971,38 +937,27 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.bitwise_and': {
 			readonly left:
 				| V.Read<JavaMap, 'expression.member'>
 				| V.Read<JavaMap, 'expression.subscript'>
-				| V.Read<JavaMap, 'identifier'>
-				| T.ArrayAccess.Parsed
-				| T.FieldAccess.Parsed;
+				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -1070,38 +1025,27 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.bitwise_or': {
 			readonly left:
 				| V.Read<JavaMap, 'expression.member'>
 				| V.Read<JavaMap, 'expression.subscript'>
-				| V.Read<JavaMap, 'identifier'>
-				| T.ArrayAccess.Parsed
-				| T.FieldAccess.Parsed;
+				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -1169,38 +1113,27 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.bitwise_xor': {
 			readonly left:
 				| V.Read<JavaMap, 'expression.member'>
 				| V.Read<JavaMap, 'expression.subscript'>
-				| V.Read<JavaMap, 'identifier'>
-				| T.ArrayAccess.Parsed
-				| T.FieldAccess.Parsed;
+				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -1268,38 +1201,27 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.divide': {
 			readonly left:
 				| V.Read<JavaMap, 'expression.member'>
 				| V.Read<JavaMap, 'expression.subscript'>
-				| V.Read<JavaMap, 'identifier'>
-				| T.ArrayAccess.Parsed
-				| T.FieldAccess.Parsed;
+				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -1367,38 +1289,27 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.modulo': {
 			readonly left:
 				| V.Read<JavaMap, 'expression.member'>
 				| V.Read<JavaMap, 'expression.subscript'>
-				| V.Read<JavaMap, 'identifier'>
-				| T.ArrayAccess.Parsed
-				| T.FieldAccess.Parsed;
+				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -1466,38 +1377,27 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.multiply': {
 			readonly left:
 				| V.Read<JavaMap, 'expression.member'>
 				| V.Read<JavaMap, 'expression.subscript'>
-				| V.Read<JavaMap, 'identifier'>
-				| T.ArrayAccess.Parsed
-				| T.FieldAccess.Parsed;
+				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -1565,38 +1465,27 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.shift_left': {
 			readonly left:
 				| V.Read<JavaMap, 'expression.member'>
 				| V.Read<JavaMap, 'expression.subscript'>
-				| V.Read<JavaMap, 'identifier'>
-				| T.ArrayAccess.Parsed
-				| T.FieldAccess.Parsed;
+				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -1664,38 +1553,27 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.shift_right': {
 			readonly left:
 				| V.Read<JavaMap, 'expression.member'>
 				| V.Read<JavaMap, 'expression.subscript'>
-				| V.Read<JavaMap, 'identifier'>
-				| T.ArrayAccess.Parsed
-				| T.FieldAccess.Parsed;
+				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -1763,38 +1641,27 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.shift_right_unsigned': {
 			readonly left:
 				| V.Read<JavaMap, 'expression.member'>
 				| V.Read<JavaMap, 'expression.subscript'>
-				| V.Read<JavaMap, 'identifier'>
-				| T.ArrayAccess.Parsed
-				| T.FieldAccess.Parsed;
+				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -1862,38 +1729,27 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.subtract': {
 			readonly left:
 				| V.Read<JavaMap, 'expression.member'>
 				| V.Read<JavaMap, 'expression.subscript'>
-				| V.Read<JavaMap, 'identifier'>
-				| T.ArrayAccess.Parsed
-				| T.FieldAccess.Parsed;
+				| V.Read<JavaMap, 'identifier'>;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -1961,29 +1817,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary': {
@@ -2054,29 +1901,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -2144,29 +1982,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 		};
 		readonly 'expression.binary.arithmetic.add': {
 			readonly left:
@@ -2236,29 +2065,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -2326,29 +2146,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.arithmetic.divide': {
@@ -2419,29 +2230,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -2509,29 +2311,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.arithmetic.modulo': {
@@ -2602,29 +2395,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -2692,29 +2476,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.arithmetic.multiply': {
@@ -2785,29 +2560,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -2875,29 +2641,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.arithmetic.subtract': {
@@ -2968,29 +2725,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -3058,29 +2806,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.bitwise.and': {
@@ -3151,29 +2890,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -3241,29 +2971,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.bitwise.or': {
@@ -3334,29 +3055,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -3424,29 +3136,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.bitwise.xor': {
@@ -3517,29 +3220,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -3607,29 +3301,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.equal': {
@@ -3700,29 +3385,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -3790,29 +3466,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.greater': {
@@ -3883,29 +3550,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -3973,29 +3631,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.greater_equal': {
@@ -4066,29 +3715,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -4156,29 +3796,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.less': {
@@ -4249,29 +3880,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -4339,29 +3961,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.less_equal': {
@@ -4432,29 +4045,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -4522,29 +4126,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.not_equal': {
@@ -4615,29 +4210,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -4705,29 +4291,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.logical.and': {
@@ -4798,29 +4375,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -4888,29 +4456,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.logical.or': {
@@ -4981,29 +4540,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -5071,29 +4621,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.membership.instanceof': {
@@ -5164,29 +4705,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly right:
 				| V.Read<JavaMap, 'declaration.variable'>
 				| V.Read<JavaMap, 'declaration.variable.constant'>
@@ -5291,29 +4823,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly function: V.Read<JavaMap, 'identifier'>;
 			readonly typeArguments:
 				| V.Read<JavaMap, 'identifier'>
@@ -5408,29 +4931,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly function: never;
 			readonly typeArguments:
 				| V.Read<JavaMap, 'identifier'>
@@ -5527,29 +5041,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly function: V.Read<JavaMap, 'expression.member'> | T.MethodInvocationArm.Parsed;
 			readonly typeArguments:
 				| V.Read<JavaMap, 'identifier'>
@@ -5675,29 +5180,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly condition:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -5765,29 +5261,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly consequence:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -5855,29 +5342,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'alternative' | 'condition' | 'consequence'>;
 		};
 		readonly 'expression.interpolation': {
@@ -5948,29 +5426,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'expression'>;
 		};
 		readonly 'expression.lambda': {
@@ -6042,29 +5511,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly parameters:
 				| V.Read<JavaMap, 'declaration.parameter.receiver'>
 				| V.Read<JavaMap, 'identifier'>
@@ -6100,20 +5560,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| 'super'
 				| 'this'
-				| T.ArrayAccess.Parsed
 				| T.BinaryIntegerLiteral.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly property:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Text<JavaMap, 'identifier.receiver'>
@@ -6174,20 +5634,20 @@ export interface JavaMap extends V.GrammarMap {
 				| 'super'
 				| 'this'
 				| V.Unmapped<'java:annotated_type'>
-				| T.ArrayAccess.Parsed
 				| T.BinaryIntegerLiteral.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly typeArguments:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
@@ -6281,29 +5741,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'expression'>;
 		};
 		readonly 'expression.subscript': {
@@ -6374,29 +5825,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'array' | 'index'>;
 		};
 		readonly 'expression.unary.bitwise_not': {
@@ -6486,8 +5928,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.interpolation'>
 				| V.Read<JavaMap, 'literal.string.escape'>
 				| V.Read<JavaMap, 'literal.string.text'>
-				| string
-				| T.StringInterpolation.Parsed;
+				| string;
 		};
 		readonly 'literal.string.escape': {
 			readonly elements: never;
@@ -6498,8 +5939,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.interpolation'>
 				| V.Read<JavaMap, 'literal.string.escape'>
 				| V.Read<JavaMap, 'literal.string.text'>
-				| string
-				| T.StringInterpolation.Parsed;
+				| string;
 		};
 		readonly 'literal.string.text': {
 			readonly elements: never;
@@ -6618,35 +6058,23 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Unmapped<'java:annotation_type_declaration'>
 				| V.Unmapped<'java:package_declaration'>
 				| V.Unmapped<'java:synchronized_statement'>
-				| T.ArrayAccess.Parsed
-				| T.AssertStatement.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
+				| T.ClassDeclaration.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.EnhancedForStatement.Parsed
-				| T.FieldAccess.Parsed
 				| T.ForStatement.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.ReturnStatement.Parsed
-				| T.StringLiteralLine.Parsed
 				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TryStatementFinally.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.TryStatementFinally.Parsed;
 		};
 		readonly 'statement.break': {
 			readonly label: V.Read<JavaMap, 'identifier'>;
@@ -6749,36 +6177,24 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Unmapped<'java:annotation_type_declaration'>
 				| V.Unmapped<'java:package_declaration'>
 				| V.Unmapped<'java:synchronized_statement'>
-				| T.ArrayAccess.Parsed
-				| T.AssertStatement.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
+				| T.ClassDeclaration.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.EnhancedForStatement.Parsed
-				| T.FieldAccess.Parsed
 				| T.ForStatement.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.ReturnStatement.Parsed
-				| T.StringLiteralLine.Parsed
 				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.ThrowStatement.Parsed
-				| T.TryStatementFinally.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
-			readonly condition: V.Read<JavaMap, 'expression.parenthesized'> | T.ParenthesizedExpression.Parsed;
+				| T.TryStatementFinally.Parsed;
+			readonly condition: V.Read<JavaMap, 'expression.parenthesized'>;
 			readonly $forms: V.Form<'condition' | 'consequence'>;
 		};
 		readonly 'statement.import': {
@@ -6859,48 +6275,38 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'body', 'content'> | V.Form<'body' | 'content'>;
 		};
 		readonly 'statement.loop.do_while': {
-			readonly condition: V.Read<JavaMap, 'expression.parenthesized'> | T.ParenthesizedExpression.Parsed;
+			readonly condition: V.Read<JavaMap, 'expression.parenthesized'>;
 			readonly $forms: V.Form<'body' | 'condition'>;
 		};
 		readonly 'statement.loop.for_each': {
 			readonly $forms: V.Form<'body' | 'name' | 'type' | 'value'>;
 		};
 		readonly 'statement.loop.while': {
-			readonly condition: V.Read<JavaMap, 'expression.parenthesized'> | T.ParenthesizedExpression.Parsed;
+			readonly condition: V.Read<JavaMap, 'expression.parenthesized'>;
 			readonly $forms: V.Form<'body' | 'condition'>;
 		};
 		readonly 'statement.resource': {
 			readonly resources:
 				| V.Read<JavaMap, 'expression.member'>
 				| V.Read<JavaMap, 'identifier'>
-				| V.Unmapped<'java:resource_arm'>
-				| T.FieldAccess.Parsed;
+				| V.Unmapped<'java:resource_arm'>;
 			readonly $forms: V.Form<'body', never, {}, 'resources'>;
 		};
 		readonly 'statement.return': {
@@ -6971,29 +6377,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 		};
 		readonly 'statement.switch': {
 			readonly $forms: V.Form<'body' | 'condition'>;
@@ -7066,29 +6463,20 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'literal.string.multiline'>
 				| V.Read<JavaMap, 'statement.switch'>
 				| 'this'
-				| T.ArrayAccess.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.BinaryExpression.Parsed
 				| T.BinaryIntegerLiteral.Parsed
-				| T.CastExpression.Parsed
 				| T.DecimalFloatingPointLiteralArm1.Parsed
 				| T.DecimalFloatingPointLiteralArm2.Parsed
+				| T.DecimalFloatingPointLiteralArm3Arm1.Parsed
 				| T.DecimalFloatingPointLiteralArm3Arm2.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm1.Parsed
+				| T.DecimalFloatingPointLiteralArm4Arm2.Parsed
+				| T.DecimalIntegerLiteralArm1.Parsed
 				| T.DecimalIntegerLiteralArm2.Parsed
-				| T.FieldAccess.Parsed
+				| T.HexFloatingPointLiteralArm1.Parsed
+				| T.HexFloatingPointLiteralArm2.Parsed
 				| T.HexIntegerLiteral.Parsed
-				| T.InstanceofExpression.Parsed
-				| T.LambdaExpression.Parsed
-				| T.MethodReference.Parsed
 				| T.OctalIntegerLiteral.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.StringLiteralLine.Parsed
-				| T.StringLiteralTextBlock.Parsed
-				| T.TemplateExpression.Parsed
-				| T.TernaryExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UpdateExpressionPostfix.Parsed
-				| T.UpdateExpressionPrefix.Parsed;
+				| T.StringLiteralTextBlock.Parsed;
 			readonly $forms: V.Form<'expression'>;
 		};
 		readonly 'type.array': {

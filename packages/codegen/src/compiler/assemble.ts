@@ -161,6 +161,7 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 		ruleSignatures: buildParseKindRuleSignatures(normalized.normalizedRules)
 	} as const;
 
+	const renderOnly = new Set(ruleListParts(normalized.externals ?? []).names.filter((name) => normalized.evaluateSynthesized?.has(name) === true));
 	for (const [kind, renderRule] of Object.entries(normalized.normalizedRules)) {
 		const aliasStorage = normalized.aliasStorages.get(kind);
 		if (aliasStorage !== undefined) {
@@ -232,7 +233,8 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 						displayLexemes: normalized.displayLexemes,
 						simplifiedRules: normalized.rules,
 						assembleDiagnostics,
-						aliasTypeId
+						aliasTypeId,
+						renderOnly
 					})
 				);
 				break;

@@ -33,6 +33,8 @@ const withSplitBounds = (table: PortableBuildTable): PortableBuildTable => {
 
 const table = withSplitBounds(await (await rust.load()).portableBuild!());
 const read = portableReader({
+	language: rust.name,
+	kindName: (kind) => engine.trivia.kindName(kind),
 	table,
 	classify: classifierOf(rows),
 	factsOf: (node, container) => factsOf(rows, node, container),

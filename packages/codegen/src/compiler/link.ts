@@ -320,6 +320,7 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 		factoryInline,
 		externalRoles,
 		externals: raw.externals,
+		evaluateSynthesized: raw.evaluateSynthesized,
 		extras: raw.extras,
 		nodelessExtrasRun: nodelessExtrasRun(raw.extras, raw.rules),
 		lineEndings: admittedLineEndings(raw, generatedIdTables.parser === null ? null : treeShapeOf(generatedIdTables.parser.language)),

@@ -233,6 +233,7 @@ export interface LinkedGrammar {
 	readonly factoryInline: ReadonlySet<string>;
 	readonly externalRoles: Map<string, ExternalRole>;
 	readonly externals?: readonly RuleListEntry[];
+	readonly evaluateSynthesized?: ReadonlySet<string>;
 	readonly extras?: readonly RuleListEntry[];
 	readonly nodelessExtrasRun?: RegExp;
 	readonly lineEndings: LineEndings;
@@ -315,6 +316,7 @@ export interface SimplifiedGrammar {
 	readonly references: SymbolRef[];
 	readonly linkedRules: Record<string, Rule<'link'>>;
 	readonly externals?: readonly RuleListEntry[];
+	readonly evaluateSynthesized?: ReadonlySet<string>;
 	readonly extras?: readonly RuleListEntry[];
 	readonly nodelessExtrasRun?: RegExp;
 	readonly lineEndings: LineEndings;
