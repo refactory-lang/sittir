@@ -212,6 +212,7 @@ Byte-identical.
 - Modify: `rust/crates/sittir-core/src/types.rs` (`Delimiter`), `view.rs` (`ListView.trailing`)
 - Modify: `packages/codegen/src/compiler/model/node-map.ts` (`delimiterMembersFor`: admitted wherever `Trailing` is)
 - Modify: `packages/rust/grammar.sittir.ts` (every rust list whose grammar spells an optional trailing separator defaults to it, by the wildcard kind as rust's other defaults are declared, else per list)
+- Modify: `packages/tools/src/emit/factory-source.ts` (a source list without a trailing separator states no delimiter when the default is `TrailingIfBroken`)
 - Test: `rust/crates/sittir-core/tests/view.rs`, a type test in `packages/rust/tests/` that `TrailingIfBroken` is admitted exactly where `Trailing` is
 
 **Interfaces:**
@@ -223,6 +224,7 @@ Byte-identical.
   - `trailing_if_broken_writes_it_on_a_list_broken_as_written_without_a_width`.
   - Review Focus 3: a one-item list at width 1 gives `[\n    a,\n]`.
   - The type test.
+  - `a_rebuild_states_no_delimiter_for_a_list_without_a_trailing_separator`: `rs.build.typeArguments("Edit")`, with no `delimiter: Delimiter.None`; a source list written with a trailing comma still states `Delimiter.Trailing`.
 - [ ] **Step 2: Run** them and expect failures on the missing member.
 - [ ] **Step 3: Implement**, then regenerate. Moved bytes are expected only where a rust list is broken as written and its default changed from `None`: list each such site in the commit message.
 - [ ] **Step 4: Run** the tests and expect a pass.

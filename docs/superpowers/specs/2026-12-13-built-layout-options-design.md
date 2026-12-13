@@ -110,7 +110,9 @@ A node rendered on its own is laid out from column 0, as its indentation already
 
 ## The conditional trailing separator
 
-`Delimiter` gains `TrailingIfBroken` (4, beside `Leading` 1 and `Trailing` 2). It applies only where the grammar spells an optional trailing separator, the condition `Trailing` already has. A list with it writes the trailing separator when the list is broken, by the writer or as written, and not when it is flat. Rust's bracketed lists take it as their default. Without a width, that changes bytes only for a list that is broken as written.
+`Delimiter` gains `TrailingIfBroken` (4, beside `Leading` 1 and `Trailing` 2). It applies only where the grammar spells an optional trailing separator, the condition `Trailing` already has. A list with it writes the trailing separator when the list is broken, by the writer or as written, and not when it is flat. Every rust list whose grammar spells an optional trailing separator takes it as its default. All of them are comma lists; `where` predicates are the one unbracketed list, and rustfmt writes their trailing comma too. Without a width, that changes bytes only for a list that is broken as written.
+
+A rebuild emitter states no delimiter for a list its source wrote without a trailing separator. The default writes none while the list stays flat, and a list rustfmt left without one is flat. A list written broken without a trailing separator rebuilds with one when it breaks, a semantically neutral difference. A list written with one keeps `Trailing`.
 
 | built | delimiter | `width` | output |
 |---|---|---|---|
@@ -150,7 +152,7 @@ flowchart LR
 1. `render.layout.width` in rust's and typescript's `Options`, admitted by `layout: { newline: 'lists' }` in their grammars.
 2. Run sites, `<list path>/(K)/run/after`, wherever a grammar declares them.
 3. `Delimiter.TrailingIfBroken`.
-4. Rust's bracketed lists default to `TrailingIfBroken`.
+4. Rust's lists with an optional trailing separator default to `TrailingIfBroken`.
 5. A node rendered on its own is laid out by width, from column 0.
 
 ## Verification
