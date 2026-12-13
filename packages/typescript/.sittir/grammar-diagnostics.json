@@ -2380,7 +2380,7 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between template_string, template_literal_type on '`' resolved by AddConflict (upstream-declared)",
+    "message": "conflict between template_string, template_literal_type on escape_sequence resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
       "resolution": {
@@ -2406,7 +2406,7 @@
           "'`'",
           "_template_chars"
         ],
-        "lookahead": "'`'",
+        "lookahead": "escape_sequence",
         "interpretations": [
           "template_string_repeat1",
           "template_literal_type_repeat1"

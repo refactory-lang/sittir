@@ -601,10 +601,6 @@ the grammar does not name it.
 
 `default`: the name a blank variant mints, so `variant('', { default: true })` on `binary_expression` mints the kind `binary_expression_default`. The variant label itself stays blank, which is why the kind has no build path and no guard key of its own.
 
-### `packages/codegen/src/dsl/primitives/variant.ts::isBlankVariantName`
-
-The one test for a blank variant name, the name of the default variant that has no name of its own. The ir namespace, the guards, the seats, the entry rows and the sub-factories skip a variant it holds for, while the parent still builds it.
-
 ### `packages/codegen/src/dsl/primitives/variant.ts::variant`
 
 Builds the placeholder; `options.absent` and `options.default` are carried only when set. Given a rule as its second argument, it is the direct form `variant(name, rule, options?)`: it returns a copy of the rule carrying the placeholder under `DIRECT_VARIANT_KEY`, which the layer pass applies at that arm's position exactly as the entry would (`transform/transform.ts::withDirectVariants`). `default: true` names the arm the parent's own factory builds when given a bare value; it replaces any default the arms already carry (see `clearSiblingDefaults`). A blank name takes `default: true` (otherwise the entry is refused) and mints `DEFAULT_VARIANT_NAME`; as the key `EVERY_ARM_KEY` it takes every arm no other key of the edit names.
@@ -651,20 +647,6 @@ write a whitespace run: a separator gap admits only the whitespace kinds,
 every member but these (`whitespaceKindsOf`), while an array flank, a kind
 edge or a token seam of an indenting grammar admits every layout kind
 (`layoutKindsOf`).
-
-### `packages/codegen/src/dsl/primitives/spacing.ts::INDENT_TEXT`
-
-The literal text of the `indent` whitespace kind: the core writer's INDENT
-mark (U+FDD0) followed by a newline — "go one level deeper, then break".
-`indent()` in a grammar's `visibleExternals` is `string(INDENT_TEXT)`, so
-`_indent` is a fixed-text token like every other whitespace kind, and the
-render crate's `spacing_text` table carries the mark itself rather than a
-core constant.
-
-### `packages/codegen/src/dsl/primitives/spacing.ts::DEDENT_TEXT`
-
-The literal text of the `dedent` whitespace kind: the DEDENT mark (U+FDD1)
-and a newline. `dedent()` is `string(DEDENT_TEXT)`.
 
 ### `packages/codegen/src/dsl/primitives/spacing.ts::isDepthText`
 

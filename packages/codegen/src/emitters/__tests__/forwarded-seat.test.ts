@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { compileGrammar } from '../../compiler/compile.ts';
 import { grammarPackage } from '../../grammars.ts';
 import { buildNodeModel } from '../node-model.ts';
-import { valueNameOf } from '../node-model-read.ts';
+import { valueNameOf } from '@sittir/model/node-model-read';
 
 describe('a hoisted group whose builder forwards to another kind\'s builder', () => {
 	it('is seated on its parent as an arm mounted under the slot name, wherever the parent takes it', async () => {
@@ -11,7 +11,7 @@ describe('a hoisted group whose builder forwards to another kind\'s builder', ()
 		const model = buildNodeModel(nodeMap, generatedIdTables);
 		const seatsOf = (group: string): unknown[] =>
 			model.nodes.flatMap((node) =>
-				'slots' in node ? node.slots.flatMap((slot) => slot.values.filter((value) => valueNameOf(value) === group).map((value) => value.seat)) : []
+				'slots' in node ? node.slots.flatMap((slot) => slot.values.filter((value) => valueNameOf(value) === group).map((value) => (value.kind === 'node-ref' ? value.seat : undefined))) : []
 			);
 		const mounts = { count_quantifier_group: 'countQuantifierGroup', unicode_property_value_expression_group: 'unicodePropertyValueExpressionGroup' };
 		for (const [group, mount] of Object.entries(mounts)) {

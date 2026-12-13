@@ -1,5 +1,5 @@
 import { byCodepoint, camel, compositionOf, declaredFlags, derive, envelopeTargets, lineageOf, readVocabulary, readVocabularySource, resolveRoutes, VOCABULARY_DIR } from '@sittir/codegen/bindings';
-import type { GrammarName } from '@sittir/codegen/grammars';
+import type { GrammarName } from '@sittir/model/grammars';
 import { loadInputs } from '../inventory/index.ts';
 import { plan, under, type Plan } from '../vocabulary/plan.ts';
 

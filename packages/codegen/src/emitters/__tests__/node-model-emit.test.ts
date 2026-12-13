@@ -1,5 +1,5 @@
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
-import { FIELD, PATTERN, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { FIELD, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import {
 	AssembledBranch,
@@ -9,7 +9,7 @@ import {
 	type AssembledNode,
 	type SeparatedListElementRule
 } from '../../compiler/model/node-map.ts';
-import type { RenderRule, SeqRule, SimplifiedRule } from '../../types/rule.ts';
+import type { RenderRule, SeqRule, SimplifiedRule } from '@sittir/model/rule';
 import type { NodeMap } from '../../compiler/types.ts';
 import { buildNodeModel, emitNodeModel, printNodeModel } from '../node-model.ts';
 import { makeNodeMapWith, withGeneratedIdTables, withParseName, type NodeMapWithIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
@@ -30,16 +30,18 @@ describe('node-model emitter', () => {
 			)
 		);
 	it("stamps a pattern leaf that admits only the grammar's whitespace, and no other", () => {
+		const lineEndings = admittedLineEndings({ name: 'lines', rules: {}, extras: [{ type: PATTERN, value: '\\s' }] }, null);
 		const { nodeMap, generatedIdTables } = withGeneratedIdTables((kindEntries) =>
-			makeNodeMapWith(
+			({
+				...makeNodeMapWith(
 				new Map<string, AssembledNode>([
 					['line_end', new AssembledPattern('line_end', { type: PATTERN, value: '\\n+' }, { kindEntries })],
 					['name', new AssembledPattern('name', { type: PATTERN, value: '[a-z]+' }, { kindEntries })]
-				])
-			)
+				])),
+				lineEndings
+			})
 		);
-		const lineEndings = admittedLineEndings({ name: 'lines', rules: {}, extras: [{ type: PATTERN, value: '\\s' }] }, null);
-		const stamped = Object.fromEntries(buildNodeModel({ ...nodeMap, lineEndings }, generatedIdTables).nodes.map((node) => [node.kind, 'admitsOnlyWhitespace' in node ? node.admitsOnlyWhitespace : undefined]));
+		const stamped = Object.fromEntries(buildNodeModel(nodeMap, generatedIdTables).nodes.map((node) => [node.kind, 'admitsOnlyWhitespace' in node ? node.admitsOnlyWhitespace : undefined]));
 		expect(stamped).toEqual({ line_end: true, name: undefined });
 	});
 	it('serializes the canonical display family without deriving aliases again', () => {
@@ -109,7 +111,7 @@ describe('node-model emitter', () => {
 			for (const key of ['factoryName', 'hidden', 'annotations', 'isParameterless', 'stampExpression', 'interior', 'transparent', 'hasNonterminalSeparator'])
 				expect(node).not.toHaveProperty(key);
 		const slot = (model.nodes.find((node) => node.kind === 'member_list') as { slots: object[] }).slots[0]!;
-		for (const key of ['kinds', 'propertyName', 'paramName']) expect(slot).not.toHaveProperty(key);
+		for (const key of ['kinds', 'paramName']) expect(slot).not.toHaveProperty(key);
 	});
 
 	it('writes a value\'s name only where it differs from the kind it parses as', () => {

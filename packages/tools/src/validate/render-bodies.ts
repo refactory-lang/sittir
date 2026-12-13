@@ -3,9 +3,8 @@ import { join } from 'node:path';
 import { grammarPackageDir, sittirDirOf } from '@sittir/codegen/grammars';
 import type { TemplateRule } from '@sittir/types';
 import type { Body } from '@sittir/model/render-body';
-import { load } from '../codegen-surface.ts';
+import { DEDENT_TEXT, INDENT_TEXT } from '@sittir/model/spacing';
 
-const { INDENT_TEXT, DEDENT_TEXT } = await load('spacing');
 
 export function renderBodiesPath(grammar: string): string {
 	return join(sittirDirOf({ dir: grammarPackageDir(grammar) }), 'render-bodies.json');

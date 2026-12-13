@@ -1,17 +1,8 @@
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
-import {
-	NATIVE_LOADER,
-	NATIVE_TYPINGS,
-	PACKAGES_DIR,
-	assertGrammar,
-	grammarPackageDir,
-	nativeBinaryName,
-	nativeBindingDir,
-	nativePlatformPackage,
-	stableGrammars
-} from '@sittir/codegen/grammars';
+import { PACKAGES_DIR, assertGrammar, grammarPackageDir, nativeBindingDir, stableGrammars } from '@sittir/codegen/grammars';
+import { NATIVE_LOADER, NATIVE_TYPINGS, nativeBinaryName, nativePlatformPackage } from '@sittir/model/grammars';
 import { hostPlatform, platformPackageName, platformSuffix } from '@sittir/common/engine';
 import {
 	NATIVE_PACKAGES_DIR,

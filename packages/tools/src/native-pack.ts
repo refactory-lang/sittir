@@ -1,7 +1,8 @@
 import { copyFileSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, relative } from 'node:path';
 import ts from 'typescript6';
-import { NATIVE_NAPI_CONFIG, REPO_ROOT, grammarPackageDir, nativeBinaryName, nativeBindingDir, nativeCrateDir, type GrammarName } from '@sittir/codegen/grammars';
+import { REPO_ROOT, grammarPackageDir, nativeBindingDir, nativeCrateDir } from '@sittir/codegen/grammars';
+import { NATIVE_NAPI_CONFIG, nativeBinaryName, type GrammarName } from '@sittir/model/grammars';
 import { addonFileName, engineLibraryName, engineStampOf, hostPlatform, platformSuffix, stdLibrariesLinkedBy } from '@sittir/common/engine';
 import { packageBin, run } from './spawn.ts';
 

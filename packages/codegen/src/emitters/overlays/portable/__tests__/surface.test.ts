@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { modelRecord } from '../../../../__tests__/helpers/node-model-record.ts';
 import { type GrammarInput, readBindings, resolveRoutes, slotModelOf } from '../../../../bindings/index.ts';
 import { emitPortableSurface } from '../surface.ts';
 import { EMPTY_VOCABULARY } from '../../../../__tests__/helpers/vocabulary.ts';
@@ -6,7 +7,7 @@ import { EMPTY_VOCABULARY } from '../../../../__tests__/helpers/vocabulary.ts';
 const input = async (scm: string): Promise<GrammarInput> => ({
 	grammar: 'g',
 	bindings: await readBindings(scm),
-	model: slotModelOf({
+	model: slotModelOf(modelRecord({
 		nodes: [
 			{
 				kind: 'binary',
@@ -18,7 +19,7 @@ const input = async (scm: string): Promise<GrammarInput> => ({
 			{ kind: 'block', slots: [] },
 			{ kind: 'assign', slots: [] }
 		]
-	}, {}),
+	}), {}),
 	textTokens: new Set(),
 	layoutSlots: [], vocabulary: EMPTY_VOCABULARY
 });
@@ -81,7 +82,7 @@ describe('emitPortableSurface', () => {
 		const routes = resolveRoutes({
 			grammar: 'g',
 			bindings: await readBindings('(call) @expression.call'),
-			model: slotModelOf({
+			model: slotModelOf(modelRecord({
 				nodes: [
 					{ kind: 'call', slots: [] },
 					{ kind: '_call', slots: [] },
@@ -92,7 +93,7 @@ describe('emitPortableSurface', () => {
 						]
 					}
 				]
-			}, {}),
+			}), {}),
 			textTokens: new Set(),
 			layoutSlots: [], vocabulary: EMPTY_VOCABULARY
 		});

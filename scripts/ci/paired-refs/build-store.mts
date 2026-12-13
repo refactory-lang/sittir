@@ -191,13 +191,13 @@ function packedAs(label: string, stamp: object, paths: string[], context: StoreC
 async function addon(grammar: string, profile: string, built: boolean) {
 	const fromTree = (path: string) => import(pathToFileURL(join(root, path)).href);
 	const freshness = await fromTree('packages/codegen/src/scripts/native-binary-freshness.ts');
-	const { nativeBindingRelDir } = await fromTree('packages/codegen/src/grammars.ts');
+	const { nativeBindingDir } = await fromTree('packages/codegen/src/grammars.ts');
 	const recorded = built ? freshness.nativeBuildStamp(root, grammar) : undefined;
 	if (built && recorded?.profile !== profile) throw new Error(`${grammar}: no ${profile} build stamp to store`);
 	const fingerprint = recorded ? { toolchain: recorded.toolchain, config: recorded.config, inputs: recorded.inputs } : freshness.nativeBuildFingerprint(root, grammar);
 	const label = `${grammar}-${profile}-${process.platform}-${process.arch}-${sha256(JSON.stringify({ profile, ...fingerprint })).slice(0, 32)}`;
 	const stamps = relative(root, dirname(freshness.unstrippedBinaryPath(root, grammar, freshness.hostBinaryName(grammar))));
-	return { freshness, label, stamp: { label, abi: process.versions.modules }, paths: [nativeBindingRelDir(grammar), stamps] };
+	return { freshness, label, stamp: { label, abi: process.versions.modules }, paths: [relative(root, nativeBindingDir(grammar)), stamps] };
 }
 
 function compiledPaths(): string[] {

@@ -12,10 +12,6 @@ See [AGENTS.md § Wave-style decomposition before commits](../../AGENTS.md).
 
 
 
-### `packages/codegen/src/compiler/model/node-map.ts::FieldStorageKind`
-
-How a slot's values are stored on the built node: `verbatim` (values as given), `boolean`/`count`/`bitflag` (keyword presence collapsed: whether the keyword is there, how many times it occurs, which of several occur), `kindEnum` (every value is a literal arm — the slot stores kind ids), and `mixedEnum` (literal arms store their kind ids beside whole-node arms). Classified once in `emitters/shared.ts::classifyFieldStorageInfo` and cached on the slot; every storage-aware emitter reads the cached classification.
-
 ### `packages/codegen/src/compiler/model/node-map.ts::storesNodes`
 
 Whether a slot's storage can hold a node: every storage kind but `kindEnum` and those that collapse a repeat into one value (`collapsesMultiplicity`: `boolean`, `count`, `bitflag`), which hold a kind id, a flag, a number or a set of flags. A slot that stores nodes can store a coordinate past a read's depth, so its readers hydrate (a kind's shared accessors, `storedAccessor`; a wrap's native readers, `slotReadExpr`).
@@ -1092,23 +1088,6 @@ The text between the list's items: its elements slot's separator (`canonicalSepa
 	 */
 ```
 
-### `packages/codegen/src/compiler/model/node-map.ts::UnresolvedRef`
-
-```text
-/**
- * Unresolved kind reference — used during derivation, before the
- * `resolveSlotRefs` pass replaces it with the actual AssembledNode.
- * Kept in the `NodeRef.node` union so diagnostic / serialization paths
- * can surface dangling references as typed values.
- */
-```
-
-```text
-// ============================================================================
-// 2. Slot model & derivation
-// ============================================================================
-```
-
 ### `packages/codegen/src/compiler/model/node-map.ts::NodeRef`
 
 ```text
@@ -1756,25 +1735,6 @@ The public-symbol kind id link stamped on a list's separator string, or `undefin
 ```text
 // Reserved or restricted identifiers that cannot be top-level function names
 // in strict-mode TypeScript (or would shadow globals in problematic ways).
-```
-
-### `packages/codegen/src/compiler/model/node-map.ts::ModelType`
-
-```text
-/** Every shape an assembled node can take: `'envelope'` (single-symbol
- *  passthrough body), `'branch'` (a seq/choice of members), `'polymorph'`
- *  (a choice of leaf-shaped members — a node holding one union slot),
- *  `'supertype'` (`AssembledSupertype`: a collection of subtypes with no
- *  slot; never a polymorph), `'enum'` (closed set of literals),
- *  `'token'` (a single fixed literal — `AssembledKeyword`/`AssembledPunctuation`
- *  share this discriminant, distinguished by their `word` getter), `'pattern'`
- *  (open regex/text-shaped leaf), `'list'` (a repeated element with genuine
- *  per-instance separator variability). A closed
- *  union so a switch over it can be exhaustive: a new shape then fails to
- *  compile at each site that has to say something about it, rather than
- *  falling into a `default` that quietly answers for it. See
- *  `compoundModelTypeFor`/`branchClassFor` for how a rule's shape maps to
- *  `'envelope'`/`'branch'`/`'polymorph'` and its constructing class. */
 ```
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::typeName`
@@ -3044,7 +3004,10 @@ every such address in one halt.
 `origin` is the `SeamOrigin` `withDeclaredArms` recorded when a declaration
 reached the site; an undeclared site has none and plans as the fallback.
 `edgeLiterals` rides through from the `RuleSpacingSite` so the cascade paths can
-be built here as well as in `render-rules.ts`.
+be built here as well as in `render-rules.ts`. `outward` rides through the same
+way: the options table lowers an outward site's literal default to cascade
+strength, and leaves a keyword's word default or an explicit preference
+declared, since those state what the grammar's author wants at that gap.
 
 ### `packages/codegen/src/compiler/model/site-preferences.ts::collectSitePreferences`
 
@@ -3164,7 +3127,8 @@ separator or flank the kind whose rule carries the multiplicity, the slot
 the rule id maps to, the address (`spacing`) and its label, and the resolved
 default; for a token seam the kind whose seq holds the choice, the token's
 kind name as the slot, and the field name (`<token>_<side>`) as the key. Each
-site carries the address its part was minted with; nothing parses one back. A seam whose token is the kind's own
+site carries the address its part was minted with; nothing parses one back.
+A site is `outward` only when every occurrence of it is. A seam whose token is the kind's own
 display is the kind's edge, and its site is stamped `kindEdge` here, where
 that is known. Rule order is what the depth walk
 (`validateIndentDepth`, `DEPTH_SITES`) relies on: a flank's start precedes
@@ -3367,7 +3331,36 @@ left one (`tightAfter`) gets the same stamp when the left member is
 required; when the left member is optional, the right token's before seam
 goes in the absent branch (`inAbsentBranch`), rendering only when the left
 member is absent; a left member of any other multiplicity fails generation
-(`tight-boundary-shape`).
+(`tight-boundary-shape`). A right token's before seam is stamped `outward`
+when the token can be its kind's first: the seq is at the rule's left edge
+(`leftEdgeSeqIdsOf`) and every member before the token can be absent
+(`opensRule`). Such a token faces whatever precedes the node, as a kind edge
+does, so its literal default is written at cascade strength.
+
+### `packages/codegen/src/compiler/model/render-rules.ts::writesNothing`
+
+The emptiness reader `opensRule` passes to the shared law (`realizesEmpty`):
+whether a render rule can write nothing at all. A multiplicity that doesn't
+guarantee one settles it as empty, and a rule with no children writes its
+text. A seq is then empty when every member is and a choice when any arm is.
+It differs from `slotEmptiness`, which asks whether a rule realises with no
+slot value and so counts a literal as empty.
+
+### `packages/codegen/src/compiler/model/render-rules.ts::opensRule`
+
+Whether what follows these members can be the first thing their seq writes:
+each is a whitespace choice or can write nothing.
+
+### `packages/codegen/src/compiler/model/render-rules.ts::leftEdgeSeqIdsOf`
+
+The ids of the seqs whose first written thing can be the rule's first: the
+rule itself, a choice's arms, and any seq reached over members that can all be
+absent. A seq that is itself optional is left out. Its members are written
+only together, and its `optional` is pushed down onto them, so a member's own
+multiplicity can't say whether it is absent alone: the `:` of
+`optional(seq(label, ':'))` never opens its node. The seams of a choice's
+punctuation arms (`withArmSeams`, `withArmEdgeSeams`) are not stamped
+`outward`.
 
 ### `packages/codegen/src/compiler/model/render-rules.ts::edgeMember`
 
@@ -4565,51 +4558,39 @@ The one derivation of a text leaf's whole-text guard: the kind's `textPattern` w
 
 An escaped character outside a class is copied whole, so an escaped `[` (a literal bracket in a composed token pattern) does not open a class. Inside a class it also drops the escape from a character that is literal there (`+ . * ? ( ) { } | $ / "`), keeping `\\`, `\]`, `\^` and `\-` and every escape that changes meaning.
 
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::CodeRange`
-
-An inclusive range of Unicode code points, `[lo, hi]`.
-
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::MAX_CODE_POINT`
-
-The last Unicode code point, `0x10FFFF`: the top of every `CharSet`.
-
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::CharSet`
-
-An exact set of code points held as sorted, disjoint, non-adjacent `CodeRange`s. The constructor is private, so every set is built normalised through `of`; `EMPTY` and `ALL` are the two bounds. Sets are exact rather than sampled, which is what lets the automaton answer questions such as "does this state accept every character of a line" with a proof instead of a probe.
-
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::CharSet::of`
+### `packages/model/src/pattern-automaton.ts::CharSet::of`
 
 A set from any ranges: drops empty ones, sorts, and merges overlapping or touching ranges.
 
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::CharSet::chars`
+### `packages/model/src/pattern-automaton.ts::CharSet::chars`
 
 The set of the code points in a text.
 
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::CharSet::union`
+### `packages/model/src/pattern-automaton.ts::CharSet::union`
 
 The code points in either set.
 
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::CharSet::complement`
+### `packages/model/src/pattern-automaton.ts::CharSet::complement`
 
 The code points from 0 to `MAX_CODE_POINT` not in the set.
 
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::CharSet::minus`
+### `packages/model/src/pattern-automaton.ts::CharSet::minus`
 
 The code points in this set and not the other, as the complement of (complement ∪ other).
 
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::CharSet::has`
+### `packages/model/src/pattern-automaton.ts::CharSet::has`
 
 Whether a code point is in the set.
 
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::CharSet::covers`
+### `packages/model/src/pattern-automaton.ts::CharSet::covers`
 
 Whether every code point of the other set is in this one.
 
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::CharSet::isEmpty`
+### `packages/model/src/pattern-automaton.ts::CharSet::isEmpty`
 
 Whether the set has no code points.
 
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::CharSet::size`
+### `packages/model/src/pattern-automaton.ts::CharSet::size`
 
 The number of code points in the set.
 
@@ -4648,18 +4629,6 @@ Adds an empty state and returns its index.
 ### `packages/codegen/src/compiler/model/pattern-automaton.ts::NfaBuilder::fragment`
 
 A fresh start and end state with the node wired between them.
-
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::DfaEdge`
-
-A DFA transition: the set of code points it reads and the state it leads to.
-
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::DfaState`
-
-A DFA state: whether it accepts, and its outgoing edges, whose sets are disjoint.
-
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::PatternDfa`
-
-A deterministic automaton for a pattern, state 0 the start. It accepts exactly the texts that the pattern's anchored JavaScript regex (`anchoredLeafRegex`) accepts; a test checks this on every pattern of every grammar, both in `grammar.json` and in the node map's rules (render-only rules included). `[]` is empty and `[^]` is every code point, as in JavaScript.
 
 ### `packages/codegen/src/compiler/model/pattern-automaton.ts::dfaByPattern`
 
@@ -4713,14 +4682,6 @@ The template emitter's static seams and the full-form stamp (`stampFullForms`) b
 ### `packages/codegen/src/compiler/model/node-map.ts::wordCharPredicate`
 
 The grammar's word-class test for one character: the ASCII table (`wordCharAsciiTable`) over the word matcher, with a Unicode letter-or-number fallback above ASCII, and `\w` when the grammar has no word matcher. The template emitter's `isWordChar` and the full-form stamp's edge context are both this predicate.
-
-### `packages/codegen/src/compiler/model/node-map.ts::FullForm`
-
-The literal delimiters a kind's text carries around its one text content: `open` and `close`, each a `FullFormAffix`. A builder that takes the content also takes the whole text (`fullForm`).
-
-### `packages/codegen/src/compiler/model/node-map.ts::FullFormAffix`
-
-One side of a full form: the `texts` it may be spelled with (one for a fixed delimiter, several for a spelling choice), and the `slot` (a field name) that records which was typed, when there is a choice.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AbstractAssembledCompound::fullForm`
 
@@ -4920,10 +4881,6 @@ A slot's property name: its camel-cased storage name, pluralized when any value 
 
 A leaf whose text the parse carries: a pattern node, stored as its text (`$text`) and never as a kind id, so its parsed node has no slots and no wrap through the slot-bearing compounds. It is the one text-leaf fact: the set `wrapLeaf` registers and the set the node-JSON census counts. It is not the set of kinds a bare string can build (`leafTextChecks`): that set also holds lexed compounds and aliases of a pattern leaf, which have wraps, and leaves out a pattern with no text pattern of its own (an external scanner token). A fixed-text keyword or punctuation (`isFixedTextLeaf`) is stored as its kind id and is not a text leaf.
 
-### `packages/codegen/src/compiler/model/node-map.ts::storageKeyOf`
-
-A slot's storage key: its storage name with a leading `_`. The slot's `storageKey` getter and the readers of `node-model.json5` (whose slot `name` is the storage name) both derive it here.
-
 ### `packages/codegen/src/compiler/model/pattern-automaton.ts::leadingChars`
 
 The characters a pattern's accepted texts can start with: the live edges out of the start state.
@@ -4932,15 +4889,11 @@ The characters a pattern's accepted texts can start with: the live edges out of 
 
 The characters a pattern's accepted texts can end with: the edges into an accepting state that a match can still stop after. The mirror of `leadingChars`; `leafEdgesOf` reads the two to decide which layout a leaf's pattern would swallow at each edge.
 
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::shortestAccepted`
-
-The shortest text a pattern accepts, found breadth-first. The test emitter spells a delimiter leaf's sample with it, so a generated test pairs the shortest start with the shortest end (`"` with `"`, `r"` with `"`).
-
 ### `packages/codegen/src/compiler/model/pattern-automaton.ts::admitsInside`
 
 Whether some text the pattern accepts holds the literal with more text after it.
 
-### `packages/codegen/src/compiler/model/pattern-automaton.ts::CharSet::meets`
+### `packages/model/src/pattern-automaton.ts::CharSet::meets`
 
 Whether this character set shares a character with another.
 
@@ -5130,50 +5083,6 @@ The leaf text of a nonterminal's content when the content is a single literal le
 
 The role (`DelimiterFacetRole`) this slot plays in a delimiter, as the delimiter facets assign it. Undefined for a slot that plays none.
 
-### `packages/codegen/src/compiler/model/node-map.ts::DelimiterFacetRole`
-
-The role a slot plays in a delimiter: `input`, `preferred`, `run`, `mirror`, or `content`.
-
-### `packages/codegen/src/compiler/model/node-map.ts::DelimiterArm`
-
-One text a delimiter accepts as an arm: its text and whether it is confined to one line.
-
-### `packages/codegen/src/compiler/model/node-map.ts::DelimiterArm::singleLine`
-
-Whether the arm's text is confined to one line.
-
-### `packages/codegen/src/compiler/model/node-map.ts::DelimiterArm::text`
-
-The arm's delimiter text.
-
-### `packages/codegen/src/compiler/model/node-map.ts::DelimiterFacets`
-
-The facets of one delimiter: its open and close text, the arms it accepts, and its optional run, close-lead and escape spellings. The delimiter facets stamp one on a compound.
-
-### `packages/codegen/src/compiler/model/node-map.ts::DelimiterFacets::arms`
-
-The arms the delimiter accepts (`DelimiterArm`).
-
-### `packages/codegen/src/compiler/model/node-map.ts::DelimiterFacets::close`
-
-The closing text of the delimiter.
-
-### `packages/codegen/src/compiler/model/node-map.ts::DelimiterFacets::closeLead`
-
-The text that leads into the close, read before the close token.
-
-### `packages/codegen/src/compiler/model/node-map.ts::DelimiterFacets::escape`
-
-The escape text that keeps a delimiter character inside a literal, when the delimiter has one.
-
-### `packages/codegen/src/compiler/model/node-map.ts::DelimiterFacets::open`
-
-The opening text of the delimiter.
-
-### `packages/codegen/src/compiler/model/node-map.ts::DelimiterFacets::run`
-
-The repeated-character text a delimiter run is made of, when the delimiter is a run.
-
 ### `packages/codegen/src/compiler/model/node-map.ts::FreeText`
 
 The free-text facet of a compound: the leaves it covers, the index ranges it excludes, the opening texts, and an optional gate.
@@ -5333,11 +5242,11 @@ Whether a slot's values alone guarantee it is present: at least one value, and e
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::required`
 
-Set by `foldedRequired` when a slot folded from several positions is always present although its values, read one by one, do not say so. `isRequired` and `isNonEmpty` read it. `relaxToOptional` clears it.
+Whether the slot is required: the rule says so (`declaredRequired`) or every value is present.
 
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminalInit::required`
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminalInit::declaredRequired`
 
-The slot's `required` stamp (`AssembledNonterminal.required`), passed through `with`.
+The slot's `declaredRequired` stamp (`AssembledNonterminal.declaredRequired`), passed through `with`.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::SlotFoldCtx`
 
@@ -7399,10 +7308,6 @@ The key a flattened seat is named by.
 
 The function that flattens a seat.
 
-### `packages/codegen/src/compiler/model/sub-factories.ts::Seat`
-
-A seat of a node: a slot a sub-factory fills.
-
 ### `packages/codegen/src/compiler/model/sub-factories.ts::SeatSource`
 
 Where a seat's value comes from.
@@ -7411,14 +7316,6 @@ Where a seat's value comes from.
 
 The spliced envelope of a nonterminal slot, or undefined when the slot has none.
 
-### `packages/codegen/src/compiler/model/sub-factories.ts::Seat::call`
-
-The mount call the seat makes, when it has one.
-
-### `packages/codegen/src/compiler/model/sub-factories.ts::Seat::nested`
-
-The nested arms of the seat, from the seat's direct hosts.
-
 ### `packages/codegen/src/compiler/model/sub-factories.ts::mountCallOf`
 
 The portable mount call a sub-factory makes.
@@ -7426,10 +7323,6 @@ The portable mount call a sub-factory makes.
 ### `packages/codegen/src/compiler/model/sub-factories.ts::FlattenedSeat::always`
 
 `true` on a flattened seat whose members always merge into the parent rather than nesting under the key.
-
-### `packages/codegen/src/compiler/model/sub-factories.ts::Seat::always`
-
-`true` on a flatten seat that always merges its group's members into the parent rather than nesting them under the key.
 
 ### `packages/codegen/src/compiler/model/wrapper-chain.ts::WrapperChain`
 
@@ -7999,10 +7892,6 @@ The leaf kinds a text reaches through this envelope (`RecordFacts`). Throws befo
 
 The one interior part's name, or undefined (`RecordFacts`). Throws before the surface pass.
 
-### `packages/codegen/src/compiler/model/node-map.ts::SlotChain`
-
-How a hoisted slot's value is stored through its wrappers: the wrappers' storage keys and slot names in order, and `list` when the chain reads as a list.
-
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::chain`
 
 The slot's wrapper chain, undefined when the slot is not hoisted through one. The surface pass writes it; a read before that throws.
@@ -8050,10 +7939,6 @@ A registered slot's default as the factory takes it: the spelling text for a spe
 ### `packages/codegen/src/compiler/model/surface.ts::stampSlotFactoryFacts`
 
 Writes each slot's factory facts from the factory map. A slot held by two kinds is written once, holding a fact when either kind's factory reads it. A kind with factory slots and no factory shape is an error.
-
-### `packages/codegen/src/emitters/node-model.ts::separatorDefaultOf`
-
-The record's `separator` of a list's item slot: the declared separator arm as a kind id, an empty object when none is declared, undefined for every other slot.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::shownAs`
 
@@ -8247,3 +8132,55 @@ The seats of a list's elements, undefined for every other node and for a list wi
 ### `packages/codegen/src/compiler/model/node-model.ts::shownAsOf`
 
 For each storage kind, the display names it parses under other than its own, from the display unions and the field aliases. A storage that parses under its own name shows as nothing else.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::layout`
+
+Whether the node is a layout kind, stamped by the last pass from the node map's layout set.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::anon`
+
+Whether the node's kind is anonymous, stamped by the last pass from the kind entries.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::leaf`
+
+Whether the node is a leaf: a pattern, an enum or a unit.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::declaredRequired`
+
+Set by `foldedRequired` when a slot folded from several positions is always present although its values, read one by one, do not say so. `isRequired` and `isNonEmpty` read it. `relaxToOptional` clears it.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::multiple`
+
+Whether the slot holds more than one value: some value is an array.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::nonEmpty`
+
+Whether the slot holds at least one value when it holds several: the rule requires it or every array value is non-empty.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::spellings`
+
+The canonical spelling of each terminal value whose spelling differs from its text, by text; undefined when none does.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AbstractAssembledCompound::flagTokens`
+
+The tokens its flag slots hold: the anonymous texts and the named kinds whose presence sets a flag. Undefined when no slot is a flag.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AbstractAssembledCompound::slotDefaults`
+
+The value name each slot's default value takes, by the slot's property name. Undefined when no slot has a default.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledPattern::leafPattern`
+
+The pattern as the anchored literal a leaf is matched against, or undefined when the pattern has no text pattern.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::elementKinds`
+
+The parse kind names of the list's elements.
+
+### `packages/codegen/src/compiler/model/node-map.ts::NodeRef::name`
+
+The storage kind name of a node reference whose storage kind differs from its parse kind's; undefined otherwise. The last pass stamps it.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::registered`
+
+Whether the slot is a registered slot of a node that has a factory: the factory map's own answer, stamped with the slot's other factory facts when the surface is derived. It is a different fact from `registeredOption`, which is the option's form: a delimiter facet slot is registered with no option.

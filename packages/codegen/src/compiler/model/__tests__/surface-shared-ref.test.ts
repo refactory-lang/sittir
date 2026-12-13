@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildUnsurfacedNodeMap } from '../../../__tests__/helpers/synth-node-map.ts';
-import { CHOICE, FIELD, OPTIONAL, PATTERN, SEQ, STRING, SYMBOL } from '../../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, FIELD, OPTIONAL, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import type { NodeOrTerminal } from '../node-map.ts';
 import { deriveSurface } from '../surface.ts';
 

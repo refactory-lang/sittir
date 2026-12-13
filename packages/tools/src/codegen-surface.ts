@@ -89,7 +89,9 @@ const MODULES = {
 	writeFileAtomic: '../../codegen/src/util/write-file-atomic.ts',
 	vocabularyPaths: '../../codegen/src/bindings/vocabulary-paths.ts',
 	runtimeShapes: '../../codegen/src/types/runtime-shapes.ts',
-	wrapperChain: '../../codegen/src/compiler/model/wrapper-chain.ts'
+	wrapperChain: '../../codegen/src/compiler/model/wrapper-chain.ts',
+	bindingsRead: '../../codegen/src/bindings/read.ts',
+	runCodegen: '../../codegen/src/run-codegen.ts'
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -144,6 +146,8 @@ export interface CodegenSurface {
 	bind: typeof import('../../codegen/src/dsl/bind.ts');
 	runtimeShapes: typeof import('../../codegen/src/types/runtime-shapes.ts');
 	wrapperChain: typeof import('../../codegen/src/compiler/model/wrapper-chain.ts');
+	bindingsRead: typeof import('../../codegen/src/bindings/read.ts');
+	runCodegen: typeof import('../../codegen/src/run-codegen.ts');
 	nodeModel: typeof import('../../codegen/src/emitters/node-model.ts');
 	sourceParser: typeof import('../../codegen/src/transpile/source-parser.ts');
 	evaluateForDerivation: typeof import('../../codegen/src/transpile/evaluate-for-derivation.ts');
@@ -223,17 +227,8 @@ export type LinkedGrammar = ReturnType<CodegenSurface['link']['link']>;
 export type SimplifiedGrammar = ReturnType<CodegenSurface['normalize']['normalizeGrammar']>;
 export type AssembledNodeMap = ReturnType<CodegenSurface['assemble']['assemble']>;
 export type Compilation = Awaited<ReturnType<CodegenSurface['compile']['compileGrammar']>>;
-export type GrammarDiagnostic =
-	import('../../codegen/src/compiler/diagnostics/grammar-diagnostics.ts').GrammarDiagnostic;
-export type PolymorphVariantDescriptor = import('../../codegen/src/polymorph-variant.ts').PolymorphVariantDescriptor;
-export type PolymorphVariantMap = import('../../codegen/src/polymorph-variant.ts').PolymorphVariantMap;
-export type FactoryShape = import('../../codegen/src/compiler/model/factory-map.ts').FactoryShape;
 export type FactorySlotMeta = import('../../codegen/src/compiler/model/factory-map.ts').FactorySlotMeta;
-export type DelimiterFacetRole = import('../../codegen/src/compiler/model/node-map.ts').DelimiterFacetRole;
-export type SerializedNodeModel = import('../../codegen/src/emitters/node-model.ts').SerializedNodeModel;
 export type RawNodeEntry = import('../../codegen/src/validate/node-types-loader.ts').RawNodeEntry;
-export type SpelledTriviaForm = import('../../codegen/src/compiler/model/spelled-trivia.ts').SpelledTriviaForm;
-export type SpelledTriviaTable = import('../../codegen/src/compiler/model/spelled-trivia.ts').SpelledTriviaTable;
 export type LlvmTool = import('../../codegen/src/scripts/native-binary-freshness.ts').LlvmTool;
 
 // ---------------------------------------------------------------------------

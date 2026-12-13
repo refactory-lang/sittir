@@ -1,8 +1,9 @@
 import { isBlank } from '../../dsl/rule-patterns.ts';
 import { RuleWalker } from '../../dsl/rule-walker.ts';
-import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
-import type { Multiplicity, RenderRule, RuleId } from '../../types/rule.ts';
-import { guaranteesOne } from '../../types/rule.ts';
+import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import type { Multiplicity } from '@sittir/model/multiplicity';
+import type { RenderRule, RuleId } from '@sittir/model/rule';
+import { guaranteesOne } from '@sittir/model/multiplicity';
 import type { EmitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import { concreteKindsOf, isFixedTextLeaf, isMultiple, slotWrittenAt, type AssembledNode, type AssembledNonterminal } from './node-map.ts';
 import { isSeamChoice } from './render-rules.ts';
@@ -233,7 +234,7 @@ function partitionOfChoice(kind: string, choice: Extract<RenderRule, { type: 'CH
 	const ordered = arms.length < listed.length;
 	const testedOnUnrequired = arms.some((arm) => {
 		const slots = slotsIn(arm.rule);
-		const tested = slots.find((slot) => isMultiple(slot) || slot.required === true) ?? slots[0];
+		const tested = slots.find((slot) => isMultiple(slot) || slot.declaredRequired === true) ?? slots[0];
 		const required = requiredParts(arm.rule);
 		return tested !== undefined && required.length > 0 && !required.some((part) => part.includes(slotNameInBody(tested)));
 	});

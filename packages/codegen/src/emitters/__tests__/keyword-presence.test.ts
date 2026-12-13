@@ -1,6 +1,6 @@
 import { withGeneratedIdTablesNode } from '../../__tests__/helpers/node-map-fixtures.ts';
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
-import { PATTERN, STRING } from '../../types/rule-types.ts'; // @rule-type-consts
+import { PATTERN, STRING } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, it, expect } from 'vitest';
 
 import type { NodeMap } from '../../compiler/types.ts';
@@ -20,11 +20,15 @@ import {
 function makeNodeMap(nodes: [string, any][]): NodeMap {
 	return {
 		name: 'test',
+		root: null,
+		displayUnions: new Map(),
+		fixedNameLiterals: {},
 		fileTypes: [],
 		irSurface: undefined!,
 		layout: new Set(),
-		spelledTrivia: undefined,
+		spelledTrivia: null,
 		reservedWordsets: {},
+		relaxedKeywords: {},
 		polymorphVariants: {},
 		fieldAliasMap: {},
 		nodes: new Map(nodes),

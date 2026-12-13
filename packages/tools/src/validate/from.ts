@@ -13,7 +13,8 @@ import type { AnyUntypedNode } from '@sittir/types';
 import { sliceSpan, sourceSpans } from '@sittir/common';
 import { listSeparatorOf, nodeText, spanOf } from '@sittir/common/utils';
 import type { TokenInterior, TreeHandle } from '@sittir/common/utils';
-import type { FactoryShape, FactorySlotMeta } from '../codegen-surface.ts';
+import type { FactorySlotMeta } from '../codegen-surface.ts';
+import type { FactoryShape } from '@sittir/model/node-model-members';
 import { requireGrammarModule } from '../grammar-internals.ts';
 import { physicalDisplayKind, type DisplayFamilies } from './display-families.ts';
 import {

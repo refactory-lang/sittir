@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { mintInlineLiteralAliasStorage } from '../rule-transforms.ts';
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 
 type R = Rule<'evaluate'>;
 const S = (value: string) => ({ type: 'STRING', value }) as R;

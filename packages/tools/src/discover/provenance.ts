@@ -20,7 +20,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { grammarPackageDir, sittirDirOf } from '@sittir/codegen/grammars';
-import { load, type CodegenSurface } from '../codegen-surface.ts';
+import { readAnnotations } from '@sittir/model/annotations';
 
 export interface FieldProvenanceOptions {
 	grammar: string;
@@ -61,7 +61,6 @@ function collectFieldsInSubtree(node: unknown, out: Set<string>): void {
 }
 
 function walkRule(
-	readAnnotations: CodegenSurface['annotations']['readAnnotations'],
 	kind: string,
 	node: unknown,
 	path: string[],
@@ -81,22 +80,21 @@ function walkRule(
 	}
 	const n = node as { content?: unknown; members?: unknown[] };
 	if (n.content !== undefined) {
-		walkRule(readAnnotations, kind, n.content, [...path, 'content'], rows);
+		walkRule(kind, n.content, [...path, 'content'], rows);
 	}
 	if (Array.isArray(n.members)) {
-		n.members.forEach((m, i) => walkRule(readAnnotations, kind, m, [...path, String(i)], rows));
+		n.members.forEach((m, i) => walkRule(kind, m, [...path, String(i)], rows));
 	}
 }
 
 export async function run(opts: FieldProvenanceOptions): Promise<number> {
 	const gjPath = join(sittirDirOf({ dir: grammarPackageDir(opts.grammar) }), 'src', 'grammar.json');
 	const gj = JSON.parse(readFileSync(gjPath, 'utf-8')) as GrammarJson;
-	const { readAnnotations } = await load('annotations');
 
 	const rows: FieldRow[] = [];
 	for (const [kind, rule] of Object.entries(gj.rules)) {
 		if (opts.kind && kind !== opts.kind) continue;
-		walkRule(readAnnotations, kind, rule, [], rows);
+		walkRule(kind, rule, [], rows);
 	}
 
 	let filtered = rows;

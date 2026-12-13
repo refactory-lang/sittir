@@ -1,9 +1,8 @@
-import type { FlankSide, SeparatorSide, SpacingAddress } from '../../types/spacing.ts';
+import type { FlankSide, SeparatorSide, SpacingAddress } from '@sittir/model/spacing';
+import { DEDENT_TEXT, INDENT_TEXT } from '@sittir/model/spacing';
 
 export const LAYOUT_SUPERTYPE = '_layout';
 export const DEPTH_KINDS = ['indent', 'dedent'] as const;
-export const INDENT_TEXT = '\u{FDD0}\n';
-export const DEDENT_TEXT = '\u{FDD1}\n';
 export const DEPTH_BREAK = '\n';
 export function isDepthText(text: string): boolean {
 	return text === INDENT_TEXT || text === DEDENT_TEXT;

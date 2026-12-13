@@ -4,7 +4,8 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { format as oxfmtFormat } from 'oxfmt';
 import { OXFMT_EFFECTIVE_CONFIG } from '../oxfmt-config.ts';
-import { BASE_ENTRY, grammarPackages, packageRequire, type GrammarPackage } from '../grammars.ts';
+import { grammarPackages, packageRequire, type GrammarPackage } from '../grammars.ts';
+import { BASE_ENTRY } from '@sittir/model/grammars';
 
 const SHAPES_DIR = dirname(fileURLToPath(import.meta.url));
 const BASE_IMPORT = /^import raw from '([^']+)';$/m;
@@ -51,7 +52,7 @@ export async function emitGrammarShapeSource(pkg: GrammarPackage): Promise<strin
 	const slim = { name: gj.name, rules: gj.rules, supertypes: gj.supertypes ?? [] };
 	const constName = `${pkg.name}GrammarShape`;
 	const typeName = `${pkg.name.charAt(0).toUpperCase()}${pkg.name.slice(1)}GrammarShape`;
-	const source = `import type { GrammarJson } from './grammar-json.ts';\n\nexport const ${constName} = ${asciiJson(slim, 1)} as const satisfies GrammarJson;\n\nexport type ${typeName} = typeof ${constName};\n`;
+	const source = `import type { GrammarJson } from '@sittir/model/grammar-json';\n\nexport const ${constName} = ${asciiJson(slim, 1)} as const satisfies GrammarJson;\n\nexport type ${typeName} = typeof ${constName};\n`;
 	const path = grammarShapeFile(pkg.name);
 	const formatted = await oxfmtFormat(path, source, OXFMT_EFFECTIVE_CONFIG);
 	if (formatted.errors.length > 0) throw new Error(`oxfmt failed to format ${path}`);

@@ -494,45 +494,6 @@ didn't happen.
 
 The source fingerprint it records against (`sourceFingerprint`) defaults to the one taken as it starts; `runFullRegen` passes the one it took before transpiling.
 
-### `packages/codegen/src/polymorph-variant.ts::PolymorphVariantDescriptor`
-
-```text
-/**
- * (source-homonym resolution, decision 6 outcome revision — renamed, not
- * removed.) This field is the descriptor's OWN discriminated-union tag
- * (structurally identical in role to `rule.type`), not the authorship/
- * provenance homonym decision 6 targets: its two values name which of the
- * two shapes below is present. It drives live variant dispatch —
- * `packages/tools/src/validate/common.ts`'s `inferOverrideHelperVariant` /
- * `inferPolymorphVariant` (`switch (desc.definedBy)`) and
- * `read-render-parse.ts`'s `if (desc.definedBy !== 'override') continue` —
- * and the JSON serialized into node-model.json5 is this union's wire
- * format, so there is no compile-time narrowing once round-tripped.
- * Renamed from `source` → `definedBy` (decision 7 small cleanup b) so the
- * stem no longer collides with the provenance vocabulary.
- */
-```
-
-`'enrich'` when every arm of the descriptor's kind came from enrich's
-automatic variant stamping, with no `variant()` override touching any of
-them; `'override'` otherwise. `factory-map.ts`'s `collectVariantAdoptedBranches`
-computes it by ANDing every one of the kind's `VariantChild.definedBy`
-values.
-
-```text
-/**
- * Descriptor telling validators how to stamp `$variant` on a derived
- * polymorph config when the caller didn't supply it (read-derived
- * shapes, `.from()` Loose wrappers). Serialized into node-model.json5's
- * `polymorphVariants` section; consumed by `nodeToConfig` via
- * `validate/common.ts`.
- *
- * Lives in codegen — not `@sittir/types` — because the descriptor is
- * codegen/validator-internal. Consumers of `@sittir/types` should never
- * see it.
- */
-```
-
 ### `packages/codegen/src/run-codegen.ts::CodegenOptions`
 
 ```text
@@ -728,29 +689,6 @@ The tsconfig in a grammar's `.sittir` directory that type-checks only its portab
 
 The grammar registry. The set of grammars is discovered from disk — every `packages/<name>/` holding a `grammar.sittir.ts` is a grammar — so adding a grammar package is the whole registration; no list of grammar names exists anywhere else. Package, crate and upstream locations are derived from the name here and nowhere else.
 
-### `packages/codegen/src/grammars.ts::BASE_ENTRY`
-
-The per-package file that names the upstream grammar (`base.ts`). It is the
-one place a grammar's upstream package is written down: `grammar.sittir.ts`
-imports the base from it, and the shape emitter reads its `import raw from
-'<upstream grammar.js>'` line to find the matching `src/grammar.json`, so a
-grammar's runtime base and its type-level shape cannot name different sources.
-`base.ts` is loaded by Node type stripping (through tree-sitter's grammar
-run), so it holds only erasable syntax. It is a source input of the
-generated manifest (`grammarSourceInputs`).
-
-### `packages/codegen/src/grammars.ts::GRAMMAR_TSCONFIG`
-
-Each grammar package's type-check config for its entry. It extends the root config of the same name, which turns on `erasableSyntaxOnly`, and includes only the entry, so the check covers exactly the files tree-sitter loads through Node's type stripping. The root config also turns `noUncheckedIndexedAccess` off: `$` is a proxy that answers every rule name, and some names exist only through `$` itself (alias targets and supertypes the config mints), so the DSL symbol types carry a string index fallback that the flag would type `| undefined`.
-
-### `packages/codegen/src/grammars.ts::GRAMMAR_TYPECHECK_SCRIPT`
-
-The package script that type-checks the entry with `GRAMMAR_TSCONFIG`. It stays out of `type-check`, because a grammar may carry errors up to its recorded ceiling.
-
-### `packages/codegen/src/grammars.ts::GRAMMAR_TYPECHECK_CEILING`
-
-Each grammar package's type-check ceiling: a file-to-maximum map in the same shape as `examples/generated-typecheck-ceiling.json`. An entry is a count, or a `{ max, issue }` pair for errors a tracking issue owns. The grammar type-check ratchet fails above a ceiling; a count below it lowers the ceiling in the same change.
-
 ### `packages/codegen/src/grammars.ts::grammarPackages`
 
 Every grammar package under `packages/`, sorted by name, each resolved by `grammarPackage`. Cached for the process: packages are not created mid-run.
@@ -766,15 +704,6 @@ The grammars whose `package.json` sets `"sittir": { "stable": true }` — the de
 ### `packages/codegen/src/grammars.ts::isStableGrammar`
 
 Whether a grammar package on disk is marked stable (`stableGrammars`). A name with no package is not stable.
-
-### `packages/codegen/src/grammars.ts::upstreamPackage`
-
-The dependency name a grammar package declares for its upstream tree-sitter grammar: `tree-sitter-<name>`. A grammar whose upstream publishes under another name (or not on npm) declares it under this name with an `npm:` alias or a git spec.
-
-### `packages/codegen/src/grammars.ts::UPSTREAM_WASM`
-
-The upstream judge's file name in a grammar's `.sittir` directory, shared by the regen that writes it and the validators that read it.
-
 
 ### `packages/codegen/src/grammars.ts::UPSTREAM_GENERATION_CONFLICTS`
 
@@ -800,18 +729,6 @@ package's `dir`, so a package outside the repo (a bootstrap in a temp directory)
 A grammar package's `.sittir/` directory: the transpiled grammar, tree-sitter's output and the persisted
 diagnostics.
 
-### `packages/codegen/src/grammars.ts::GRAMMAR_ENTRY`
-
-The file name of a package's authored layer, layer 1, and the marker that makes a directory under `packages/` a grammar package (`grammarPackages`).
-
-### `packages/codegen/src/grammars.ts::BINDINGS_MODULE`
-
-The file name of a package's generated layer, beside its `grammar.sittir.ts`. `bindings-inventory --write` writes it from `bindings.scm` and the vocabulary (`bindings/module.ts::printBindingsModule`); where it exists it is the package's top layer.
-
-### `packages/codegen/src/grammars.ts::GRAMMAR_LAYERS`
-
-The layers a package's grammar is evaluated at: `sittir`, the authored layer 1, and `top`, the layer tree-sitter and codegen build from. Each names one file (`layerPath`), so choosing a layer is choosing the file to import; nothing in the environment changes what a file evaluates to.
-
 ### `packages/codegen/src/grammars.ts::GrammarLayer`
 
 One of `GRAMMAR_LAYERS`.
@@ -828,25 +745,9 @@ The file of one of a package's layers: `grammar.sittir.ts` for `sittir`, `topLay
 
 Where a grammar's native binding is built and loaded from: `packages/<name>/native`, inside the grammar package, because that package is what ships the binaries. It holds the napi loader (`NATIVE_LOADER`), its typings (`NATIVE_TYPINGS`) and one `<nativeBinaryName>.<platform suffix>.node` per built target. The crate (`nativeCrateDir`) holds only Rust sources and the private manifest napi reads its settings from. `nativeBindingRelDir` is the same path relative to the repo root, for messages and manifests. Every reader of the binding — the build script, the emitted `backend.ts`, the generated-file manifest, the freshness and staleness checks, the pack check — takes the location from here.
 
-### `packages/codegen/src/grammars.ts::NATIVE_LOADER`
-
-The loader's file name. It is CommonJS (`.cjs`) because the grammar package is an ES module package and napi's loader is written with `require`; `backend.ts` loads it through `createRequire`.
-
-### `packages/codegen/src/grammars.ts::NATIVE_TARGETS`
-
-The targets a release ships a binary for. One list feeds the crate manifest's `napi.targets` and the release pack check, so a target cannot be declared in one and forgotten in the other.
-
 ### `packages/codegen/src/grammars.ts::sourceAliases`
 
 Vite/vitest aliases mapping each workspace package's `exports` entries (`@sittir/<pkg>` and `@sittir/<pkg>/<subpath>`) to the matching `src/` file, derived by rewriting the `import` target's `./dist/…js` to `src/…ts`. Entries whose source file does not exist are dropped. Sorted longest-first because a string alias also matches `find + '/'` prefixes.
-
-### `packages/codegen/src/grammars.ts::grammarTypePrefix`
-
-The prefix generated TypeScript type names take from a grammar's name: its first letter capitalized (`rust` → `Rust`, `typescript` → `Typescript`), as in `RustNode`, `RustAPI` and the upstream tree-sitter config's `camelcase`. Unlike `grammarDisplayName` it reads no manifest, so every type name stays stable whatever display name a package declares.
-
-### `packages/codegen/src/grammars.ts::languageApiName`
-
-The name of a grammar's language API type, `<Prefix>API` (`RustAPI`, `TypescriptAPI`), from the same type prefix as the grammar's node union (`RustNode`). The engine and index emitters declare and export it under this name; bootstrap's `LanguageApis` entry imports it by the same name.
 
 ### `packages/codegen/src/grammars.ts::grammarDisplayName`
 
@@ -855,10 +756,6 @@ The grammar's display name, used where a generated artifact names the grammar in
 ### `packages/codegen/src/grammars.ts::grammarNodeTypeName`
 
 The name of a grammar's node union, `<Prefix>Node` (`RustNode`, `TypescriptNode`). The types emitter declares it, the engine emitter types the language API's `node` with it, and the portable surface types each guard's node by it, all through this one name.
-
-### `packages/codegen/src/grammars.ts::PORTABLE_TABLE_FILE`
-
-Where a grammar package keeps its portable build table, beside the generated build module: `portable/table.ts`. The build hook's loader, the tools' delimiter spellings and the grammar-internals module list read the table there.
 
 ### `packages/codegen/src/grammars.ts::parserNameOf`
 
@@ -871,10 +768,6 @@ The `name` of the `grammar.json` at a path.
 ### `packages/codegen/src/grammars.ts::upstreamDirOf`
 
 The real directory of the upstream package a grammar package depends on, found by walking `node_modules` up from the package. It does not use `require.resolve`, because that also searches `NODE_PATH`, and pnpm's bin shims put every hoisted package there, so a package with no upstream dependency would read another grammar's.
-
-### `packages/codegen/src/grammars.ts::GRAMMAR_SHAPE_EMIT_SCRIPT`
-
-The script that writes a grammar's shape and upstream declaration, relative to the repository root. It takes grammar names as arguments (`shapePackages`).
 
 ### `packages/codegen/src/grammars.ts::PORTABLE_FITS_TEST`
 

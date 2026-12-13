@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { grammarPackage } from '../../grammars.ts';
 import { compileGrammar } from '../compile.ts';
 import { AbstractAssembledCompound, AssembledSupertype, storageNodeOf } from '../model/node-map.ts';

@@ -1,8 +1,7 @@
-import type { ChoiceRule, FieldRule, OptionalRule, SeqRule, StringRule, SymbolRule } from './rule.ts';
-import { IMMEDIATE_TOKEN, TOKEN } from './rule-types.ts'; // @rule-type-consts
+import type { ChoiceRule, FieldRule, OptionalRule, SeqRule, StringRule, SymbolRule } from '@sittir/model/rule';
+import { IMMEDIATE_TOKEN, TOKEN } from '@sittir/model/rule-types'; // @rule-type-consts
 import { asLexed } from '../util/pattern-pieces.ts';
-
-export type RuntimeRule = { readonly type: string };
+import { isPrecWrapperType } from '@sittir/model/runtime-shapes';
 
 type SymbolLike = { type: 'SYMBOL'; name: string };
 
@@ -64,10 +63,6 @@ export function isWrapperType(t: string): boolean {
 		t === 'FIELD' ||
 		isTokenWrapperType(t)
 	);
-}
-
-export function isPrecWrapperType(t: string): boolean {
-	return t === 'PREC' || t === 'PREC_LEFT' || t === 'PREC_RIGHT' || t === 'PREC_DYNAMIC' || t === 'RESERVED';
 }
 
 export function isPrecWrapper(rule: { type: string }): boolean {

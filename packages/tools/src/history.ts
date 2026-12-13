@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 
 import { historyRecording } from './history-recording.ts';
 import type { Backend } from './run.ts';
-import type { GrammarName } from '@sittir/codegen/grammars';
+import type { GrammarName } from '@sittir/model/grammars';
 
 /** One row in `validation-history.jsonl`. */
 export interface ValidationRun {

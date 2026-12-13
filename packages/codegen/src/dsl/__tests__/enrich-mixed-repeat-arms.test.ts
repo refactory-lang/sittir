@@ -1,13 +1,13 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { enrich, type EnrichAuthoredConfig } from '../enrich.ts';
-import { readAnnotations } from '../annotations.ts';
+import { readAnnotations } from '@sittir/model/annotations';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
 import { grammarPackage } from '../../grammars.ts';
 import { evaluatePackage } from '../evaluate-package.ts';
 import { loadGeneratedIdTables } from '../../compiler/generated-metadata.ts';
 import { collectCatalogKinds } from '../../emitters/kind-discriminant.ts';
 import { readFileSync } from 'node:fs';
-import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 
 beforeAll(() => installFakeDsl());
 afterAll(() => restoreFakeDsl());

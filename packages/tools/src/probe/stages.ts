@@ -45,6 +45,7 @@
 
 import { load } from '../codegen-surface.ts';
 import { REPO_ROOT } from '@sittir/codegen/grammars';
+import { NO_JOINS } from '@sittir/model/join-seams';
 
 export interface ProbeStagesOptions {
 	grammar: string;
@@ -110,8 +111,7 @@ export async function run(opts: ProbeStagesOptions): Promise<number> {
 		try {
 			const { runTemplateEmitter } = await load('templates');
 			const { collectKindEntries } = await load('modelKindDiscriminant');
-			const { NO_JOINS } = await load('joinSeams');
-			const tpl = runTemplateEmitter({ grammar, nodeMap, kindEntries: collectKindEntries(nodeMap, generatedIdTables), joins: NO_JOINS });
+					const tpl = runTemplateEmitter({ grammar, nodeMap, kindEntries: collectKindEntries(nodeMap, generatedIdTables), joins: NO_JOINS });
 			const body = tpl.bodies.get(kind);
 			stages.emitTemplate = body ?? null;
 		} catch (e) {

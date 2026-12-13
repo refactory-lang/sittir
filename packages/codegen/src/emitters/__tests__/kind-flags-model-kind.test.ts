@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { compileGrammar } from '../../compiler/compile.ts';
-import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
+import { NO_JOINS } from '@sittir/model/join-seams';
 import { grammarPackage } from '../../grammars.ts';
 import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { planRenderOptions } from '../render-options-rs.ts';

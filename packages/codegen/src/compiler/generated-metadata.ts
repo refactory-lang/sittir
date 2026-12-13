@@ -18,7 +18,7 @@ import {
 	type ParserSymbolTable,
 	type BuiltParser
 } from '../dsl/symbol-table.ts';
-import type { GrammarJson } from '../grammar-shapes/grammar-json.ts';
+import type { GrammarJson } from '@sittir/model/grammar-json';
 
 export async function loadPackageIdTables(pkg: GrammarPackage): Promise<GeneratedIdTables> {
 	const parserCPath = join(sittirDirOf(pkg), 'src', 'parser.c');

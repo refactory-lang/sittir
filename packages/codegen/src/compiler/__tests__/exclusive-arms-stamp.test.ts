@@ -3,7 +3,7 @@ import { storageNodeOf } from '../model/node-map.ts';
 import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
 import { emitFactories } from '../../__tests__/helpers/emit-factories.ts';
 import { emitWrap } from '../../__tests__/helpers/emit-wrap.ts';
-import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { evaluatePackage } from '../../dsl/evaluate-package.ts';
 import { grammarPackage } from '../../grammars.ts';
 import { buildRuleCatalog } from '../rule-catalog.ts';

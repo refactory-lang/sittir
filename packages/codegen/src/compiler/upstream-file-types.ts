@@ -1,7 +1,5 @@
 import { upstreamGrammarEntry, type GrammarPackage } from '../grammars.ts';
 
-export const NO_FILE_TYPES: readonly string[] = Object.freeze([]);
-
 export function upstreamFileTypes(pkg: GrammarPackage): readonly string[] {
 	const { entry, configPath } = upstreamGrammarEntry(pkg);
 	const declared = entry['file-types'];

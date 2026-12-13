@@ -2,8 +2,10 @@ import { spanOf } from '@sittir/common/utils';
 import type { FactoryEntry, ReadNodeLike, SlotAccessorOf } from '../validate/common.ts';
 import { requireGrammarModule } from '../grammar-internals.ts';
 
-import { assertGrammar, type GrammarName } from '@sittir/codegen/grammars';
-import type { FactoryShape, FactorySlotMeta } from '../codegen-surface.ts';
+import { assertGrammar } from '@sittir/codegen/grammars';
+import type { GrammarName } from '@sittir/model/grammars';
+import type { FactorySlotMeta } from '../codegen-surface.ts';
+import type { FactoryShape } from '@sittir/model/node-model-members';
 
 interface ExerciseCase {
 	readonly kind: string;

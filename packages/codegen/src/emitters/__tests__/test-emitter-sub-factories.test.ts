@@ -1,16 +1,17 @@
 import type { NodeMapWithIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
-import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, it, expect } from 'vitest';
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 import type { RawGrammar } from '../../compiler/types.ts';
 import { stampAutomaticVariants } from '../../dsl/automatic-variants.ts';
 import { predictedSymbolSourceOf } from '../../dsl/symbol-table.ts';
 import { emitTests } from '../test.ts';
 import { evaluatePackage } from '../../dsl/evaluate-package.ts';
 import { grammarPackage } from '../../grammars.ts';
-import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
-import { slot, text, tokenSeam } from '../render-body.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { tokenSeam } from '../render-body.ts';
+import { slot, text } from '@sittir/model/render-body';
 
 // ---------------------------------------------------------------------------
 // Same synthetic grammar shape as overlays/polymorphs.ts's own test fixture:

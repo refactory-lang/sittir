@@ -1,5 +1,6 @@
 import { buildNodeMap, invoke, load, storageNodeOf } from '../codegen-surface.ts';
 import { loadCorpusEntries, loadLanguageForGrammar, treeParser, type TSNode } from '../validate/common.ts';
+import { textCheckAccepts } from '@sittir/model/from';
 
 export interface TextKindOverlap {
 	readonly winner: string;
@@ -36,7 +37,7 @@ export async function textKindOverlapCensus(grammar: string): Promise<TextKindOv
 	const nodeMap = await buildNodeMap(grammar);
 	const tables = await invoke('generatedMetadata', 'loadGeneratedIdTables', grammar);
 	const { collectKindEntries } = await load('modelKindDiscriminant');
-	const { leafTextChecks, textCheckAccepts } = await load('from');
+	const { leafTextChecks } = await load('from');
 	const { slotResolverKinds } = await load('modelFrom');
 	const kindEntries = collectKindEntries(nodeMap, tables);
 	const checks = leafTextChecks(nodeMap, kindEntries);

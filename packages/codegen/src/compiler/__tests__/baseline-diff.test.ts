@@ -10,7 +10,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { generate } from '../../generate.ts';
 import { stableGrammars } from '../../grammars.ts';
-import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { tmpdir } from 'node:os';
 
 const baselineDir = resolve(import.meta.dirname!, '../../../../../specs/005-five-phase-compiler/baseline');

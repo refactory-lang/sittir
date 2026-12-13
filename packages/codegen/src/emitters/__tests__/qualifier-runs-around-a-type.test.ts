@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
-import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
-import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { NO_JOINS } from '@sittir/model/join-seams';
 import { storageNodeOf } from '../../compiler/model/node-map.ts';
 import { resolveRenderRules, whitespaceTextOf } from '../../compiler/model/render-rules.ts';
 import { computeNodeSCC } from '../../compiler/scc.ts';

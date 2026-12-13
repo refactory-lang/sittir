@@ -1,13 +1,16 @@
 import { readFileSync } from 'node:fs';
+import type { PortableNodeModel } from '@sittir/model/node-model-portable';
 import { describe, expect, it } from 'vitest';
 import type { PortableBuildTable, PortableCondition } from '@sittir/types';
-import { FULL_PIPELINE_TIMEOUT } from '../../../codegen/src/__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { resolveRoutes, type ReadEntry } from '../../../codegen/src/bindings/routes.ts';
 import { compileGrammar } from '../../../codegen/src/compiler/compile.ts';
 import { loadGeneratedIdTables } from '../../../codegen/src/compiler/generated-metadata.ts';
-import { collectGeneratedKindEntries, findEntryForKindName } from '../../../codegen/src/dsl/symbol-table.ts';
+import { collectGeneratedKindEntries } from '../../../codegen/src/dsl/symbol-table.ts';
+import { findEntryForKindName } from '@sittir/model/symbol-table';
 import { collectKindEntries } from '../../../codegen/src/compiler/model/kind-discriminant.ts';
-import { PORTABLE_NODE_MODEL_FILE, grammarPackage, nodeModelPath } from '../../../codegen/src/grammars.ts';
+import { grammarPackage, nodeModelPath } from '../../../codegen/src/grammars.ts';
+import { PORTABLE_NODE_MODEL_FILE } from '@sittir/model/grammars';
 import { familyCoverageOf } from '../../../codegen/src/emitters/overlays/portable/covered.ts';
 import { distinctReadEntries } from '../../../codegen/src/emitters/overlays/portable/read-tests.ts';
 import { build as pythonTable } from '../../../python/src/portable/table.ts';
@@ -17,14 +20,9 @@ import { loadInputs } from '../../src/inventory/index.ts';
 
 type Grammar = 'python' | 'rust' | 'typescript';
 
-interface ModelKind {
-	readonly read?: readonly { readonly test: readonly PortableCondition[] }[];
-	readonly covered?: readonly { readonly path: string; readonly cases: number; readonly refinements: readonly string[]; readonly overlapping?: readonly string[] }[];
-}
-
 const tables: Readonly<Record<Grammar, PortableBuildTable>> = { python: pythonTable, rust: rustTable, typescript: typescriptTable };
 
-const modelOf = (grammar: Grammar): Readonly<Record<string, ModelKind>> => JSON.parse(readFileSync(nodeModelPath(grammar, PORTABLE_NODE_MODEL_FILE), 'utf8')).kinds;
+const modelOf = (grammar: Grammar): PortableNodeModel['kinds'] => (JSON.parse(readFileSync(nodeModelPath(grammar, PORTABLE_NODE_MODEL_FILE), 'utf8')) as PortableNodeModel).kinds;
 
 const armless = (grammar: Grammar): readonly string[] =>
 	Object.entries(tables[grammar].paths)

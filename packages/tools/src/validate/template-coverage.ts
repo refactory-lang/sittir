@@ -26,15 +26,17 @@
  * its source.
  */
 
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { NODE_MODEL_FILE, grammarPackageDir, nodeModelPath, sittirDirOf } from '@sittir/codegen/grammars';
+import { grammarPackageDir, nodeModelPath, sittirDirOf } from '@sittir/codegen/grammars';
+import { NODE_MODEL_FILE } from '@sittir/model/grammars';
 import { load } from '../codegen-surface.ts';
 import { sharedDisplayEntries, type DisplayFamilies } from './display-families.ts';
-import type { RawNodeEntry, PolymorphVariantMap } from '../codegen-surface.ts';
+import type { RawNodeEntry } from '../codegen-surface.ts';
+import type { PolymorphVariantMap } from '@sittir/model/node-model-members';
 
 const { loadRawEntries } = await load('nodeTypesLoader');
-const { isPrecWrapperType } = await load('runtimeShapes');
 import { bodyToLegacyRule, loadRenderBodies, renderBodiesPath } from './render-bodies.ts';
 import { isLeafKind, parseNodeModel, type ValidatorSkip } from './common.ts';
 import { KindCases, type CasesByKind } from './kind-cases.ts';
@@ -58,6 +60,7 @@ function loadRulesFor(grammar: string): {
 }
 
 import type { TemplateRule, TemplateRuleObject } from '@sittir/types';
+import { isPrecWrapperType } from '@sittir/model/runtime-shapes';
 
 // ---------------------------------------------------------------------------
 // Result shape
@@ -854,7 +857,7 @@ interface NodeModelFacts {
 	readonly polymorphVariants: PolymorphVariantMap;
 	readonly fieldAliasMap: Record<string, Record<string, string>>;
 	readonly modelTypes: Record<string, string>;
-	readonly unitKinds: ReadonlySet<string>;
+	readonly leafKinds: ReadonlySet<string>;
 	/** Visible kind → the model's slot names for it. */
 	readonly modelFieldsByKind: Map<string, Set<string>>;
 }
@@ -865,7 +868,7 @@ const EMPTY_NODE_MODEL_FACTS: NodeModelFacts = {
 	polymorphVariants: {},
 	fieldAliasMap: {},
 	modelTypes: {},
-	unitKinds: new Set(),
+	leafKinds: new Set(),
 	modelFieldsByKind: new Map()
 };
 
@@ -883,14 +886,12 @@ const EMPTY_NODE_MODEL_FACTS: NodeModelFacts = {
 function loadNodeModelFacts(grammar: string): NodeModelFacts {
 	const path = nodeModelPath(grammar, NODE_MODEL_FILE);
 	if (!existsSync(path)) return EMPTY_NODE_MODEL_FACTS;
-	const { factorySlots, displayUnions, polymorphVariants, fieldAliasMap, modelTypes, unitKinds, slotNames } = parseNodeModel(readFileSync(path, 'utf8'));
+	const { factorySlots, displayUnions, polymorphVariants, fieldAliasMap, modelTypes, leafKinds, slotNames } = parseNodeModel(readFileSync(path, 'utf8'));
 	const modelFieldsByKind = new Map(Object.entries(slotNames).map(([kind, names]) => [kind.replace(/^_+/, ''), new Set(names)]));
-	return { factorySlots, displayUnions, polymorphVariants, fieldAliasMap, modelTypes, unitKinds, modelFieldsByKind };
+	return { factorySlots, displayUnions, polymorphVariants, fieldAliasMap, modelTypes, leafKinds, modelFieldsByKind };
 }
 
-interface UnionSlotRoutedDiagnostic {
-	code: string;
-	ownerKind?: string;
+interface UnionSlotRoutedDiagnostic extends Pick<GrammarDiagnostic, 'code' | 'ownerKind'> {
 	details?: { unionSlot?: string; degenerateFields?: string[] };
 }
 

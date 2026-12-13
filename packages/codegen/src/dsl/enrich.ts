@@ -12,7 +12,7 @@ import { withOwnAnnotations, withAnnotations, withHoistedAnnotation } from './an
 import { EnrichCtx, enrichSymbolSource, isMintOrigin, recordMintOwner, type EnrichRuleOrigin } from './enrich-ctx.ts';
 import { ENRICH_SHAPES_KEY } from './enrich-shapes.ts';
 import { keywordRuleName } from './wire/keyword-names.ts';
-import type { Rule, AnyRule } from '../types/rule.ts';
+import type { Rule, AnyRule } from '@sittir/model/rule';
 import {
 	distributeInlineAliasChoices,
 	unaliasWordDisplays,
@@ -24,8 +24,8 @@ import {
 	type DisplayFamilies
 } from './rule-transforms.ts';
 import { isLexedBoundary, RuleWalker, SyntacticRuleWalker } from './rule-walker.ts';
-import type { GrammarJson } from '../grammar-shapes/grammar-json.ts';
-import type { EnrichRule } from '../grammar-shapes/enrich-type.ts';
+import type { GrammarJson } from '@sittir/model/grammar-json';
+import type { EnrichRule } from '@sittir/model/enrich-type';
 import {
 	isSeqType,
 	isStringType,
@@ -37,7 +37,8 @@ import {
 	isPrecWrapper,
 	typeEq
 } from '../types/runtime-shapes.ts';
-import type { PrecWrapperLike, RuntimeRule } from '../types/runtime-shapes.ts';
+import type { PrecWrapperLike } from '../types/runtime-shapes.ts';
+import type { RuntimeRule } from '@sittir/model/runtime-shapes';
 import {
 	ALIAS,
 	CHOICE,
@@ -56,7 +57,7 @@ import {
 	SUPERTYPE,
 	SYMBOL,
 	TOKEN
-} from '../types/rule-types.ts'; // @rule-type-consts
+} from '@sittir/model/rule-types'; // @rule-type-consts
 import { assertNever } from '../polymorph-variant.ts';
 import { armTopologies, degenerateArmFieldName, dslArmStage, isTopologyMixed, partitionChoiceArms } from './choice-arm-partition.ts';
 

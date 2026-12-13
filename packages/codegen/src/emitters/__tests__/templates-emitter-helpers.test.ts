@@ -1,6 +1,6 @@
-import { CHOICE, SEQ, STRING } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, SEQ, STRING } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 import { stringifyRule } from '../templates.ts';
 
 describe('stringifyRule', () => {

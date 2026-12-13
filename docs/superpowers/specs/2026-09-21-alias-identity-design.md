@@ -453,6 +453,7 @@ read from stamped facts: the model's hidden and supertype flags.
   `shorthand_property_identifier_pattern`, `statement_identifier` and
   `type_identifier`. A relaxed keyword at one of their sites reads as
   `identifier` too. The display dies at the grammar layer, so both runs agree (the maintainer chose "Grammar layer, in enrich" over sittir-only inlining at link, which would leave the parser issuing the display and sittir mapping it): an enrich step rewrites each alias whose target is a word display to the word itself, and a keyword aliased to a display becomes the word's own relaxation, keeping any `reserved(...)` at the site. The parser then issues `identifier` there, and the read needs no mapping. Link attaches each site's relaxed and reserved word lists to the word's symbol reference, once (the maintainer: "Attach the word list to the symbol ref"), and every later phase reads them from it.
+- **Where the sets are checked** (2026-12-12). Text is checked once, where it becomes a word leaf. Codegen stamps each word-leaf site with the words its context refuses: the reserved set the site takes (the global set, a named set, or the global set less the keywords the context admits by an explicit keyword arm), together with the slot's own keywords. Turning text into a leaf runs the word's pattern test and one set lookup. A node value is not checked again, since its text was checked when it was built. Not covered, by the user's ruling of 2026-12-12 ("Not covered"): a word leaf built in a looser context and then moved into a stricter slot is not refused. That covers typescript's property names, which hold any reserved word (`a.class`, `{ default: 1 }`), and `new` and `export` in expressions; rust's `static` from a `'static` lifetime; and python's `_` moved into a mapping pattern's `**` name, where python refuses it. Each is reachable only by moving a built node across contexts. Until a rust token tree reads a keyword token as its text, as rustc's `Ident` does, a token tree's identifier also admits `else`, `extern`, `in`, `move`, `ref` and `yield`, and such a leaf moved into a stricter slot is not refused either. That case closes when the macro namespace's token-tree read lands and the token tree gains those keywords' arms.
 
 **The rule.** On every low-level surface an alias over a visible kind is its storage's
 shape under the display's kind id. It has no `content` member, slot, wire
@@ -547,7 +548,8 @@ enum, per Amendment 2026-09-22.)
 - A built alias over a visible kind and a read one are byte-identical per validation
   entry.
 - No word display is a kind: a node at a word display's site reads and
-  builds as `identifier` and round-trips in both storages, and each slot
-  that holds one checks its own relaxed and reserved sets.
+  builds as `identifier` and round-trips in both storages, and text given
+  to a slot that holds one is checked against that slot's relaxed and
+  reserved sets where it becomes a leaf ("Where the sets are checked").
 - Reading shape from an `AssembledAlias` is a compile error; every such
   read goes through `storageNodeOf`.

@@ -5,9 +5,9 @@
  * functions remain in that module.
  */
 
-import { CHOICE, FIELD, OPTIONAL, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, FIELD, OPTIONAL, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, it, expect } from 'vitest';
-import type { AnyRule } from '../../types/rule.ts';
+import type { AnyRule } from '@sittir/model/rule';
 import { findRepeatFlag } from '../rule-transforms.ts';
 
 // ---------------------------------------------------------------------------

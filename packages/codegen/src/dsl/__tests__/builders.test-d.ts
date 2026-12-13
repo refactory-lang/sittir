@@ -9,7 +9,7 @@
  */
 import { describe, it, expectTypeOf } from 'vitest';
 import { structuralBuilder, attributeBuilder } from '../builders.ts';
-import type { Rule, SeqRule, FieldRule, AliasRule, StringRule, SymbolRule } from '../../types/rule.ts';
+import type { Rule, SeqRule, FieldRule, AliasRule, StringRule, SymbolRule } from '@sittir/model/rule';
 
 const evalSym = { type: 'SYMBOL', name: 'x' } as unknown as SymbolRule<'evaluate'>;
 const builtString = { type: 'STRING', value: 'x' } as unknown as StringRule<'normalize'>;

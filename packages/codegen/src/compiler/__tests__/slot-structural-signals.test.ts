@@ -9,7 +9,7 @@ import { fromForwardsToChildFactory } from '../../emitters/shared.ts';
 import { factoryTakesSpreadChildren } from '../model/shared.ts';
 import { classifyFactoryShape, isSlotBearingCompound, resolveSingleFieldFactorySlot } from '../model/shared.ts';
 import { runTemplateEmitter } from '../../emitters/templates.ts';
-import { NO_JOINS } from '../model/join-seams/index.ts';
+import { NO_JOINS } from '@sittir/model/join-seams';
 import { refersTo } from '../../emitters/render-body.ts';
 
 function buildNodeMap(rules: Record<string, unknown>) {

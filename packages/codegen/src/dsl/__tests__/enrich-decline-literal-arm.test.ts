@@ -7,7 +7,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { armsDifferOnlyByLiteralChoice } from '../rule-patterns.ts';
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 
 const sym = (name: string) => ({ type: 'SYMBOL', name }) as unknown as Rule;
 const str = (value: string) => ({ type: 'STRING', value }) as unknown as Rule;

@@ -1,9 +1,9 @@
 import { emptyChoicesWithin, withEmptyChoices } from './annotations.ts';
 import { enrichShapeDiagnostics, enrichShapesOf } from './enrich-shapes.ts';
-import type { GrammarJson, SymbolRule } from '../grammar-shapes/grammar-json.ts';
-import type { GrammarDiagnostic } from '../types/diagnostics.ts';
-import type { Rule } from '../types/rule.ts';
-import { FIELD } from '../types/rule-types.ts'; // @rule-type-consts
+import type { GrammarJson, SymbolRule } from '@sittir/model/grammar-json';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { Rule } from '@sittir/model/rule';
+import { FIELD } from '@sittir/model/rule-types'; // @rule-type-consts
 import { EMPTY_CONFLICT_RESOLUTIONS, sameConflictSet, type ConflictResolutionsInput, type ResolutionSectionInput } from './conflict-resolutions.ts';
 import {
 	enrich,
@@ -20,8 +20,10 @@ import type { ExternalRole } from '../types/ir.ts';
 import { layerRecordOf, mergedRecords, synthesizedOf, withLayerRecord, type LayerFixpoint, type LayerRecord, type LayerRecords, type StageBases } from './layer-record.ts';
 import { withRoleScope } from './primitives/role.ts';
 import { ruleCauseOf, withRuleCause, type RuleCauseDeclaration } from './primitives/rule-cause.ts';
-import { isTokenWrapperType, type RuntimeRule } from '../types/runtime-shapes.ts';
-import { isRecord, ruleOf, symbolNames, type GrammarRecord } from './rule-patterns.ts';
+import { isTokenWrapperType } from '../types/runtime-shapes.ts';
+import { type RuntimeRule } from '@sittir/model/runtime-shapes';
+import { ruleOf, symbolNames } from './rule-patterns.ts';
+import { isRecord, type GrammarRecord } from '@sittir/model/rule-patterns';
 import { spellingFieldsOf } from './primitives/spellings.ts';
 import { RuleWalker } from './rule-walker.ts';
 import type { DisplayFamilies } from './rule-transforms.ts';

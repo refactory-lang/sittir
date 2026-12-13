@@ -1522,31 +1522,6 @@ extras types cleanly.
 	 */
 ```
 
-### `packages/codegen/src/dsl/wire/wire.ts::SittirRuleFn`
-
-```text
-// LOOSE-INTERNAL / NARROW-PUBLIC split (Phase-4 resolution to the
-// contravariance wall):
-//
-// `SittirRuleFn` is the INTERNAL rules-map element type. wire's own builder
-// fns — `makeDeferredContentFn`, `buildPatchedParentFn`, `wiredPatchedParent`,
-// `patternReplacingRuleFn`, and auto-groups' `makeStaticRuleFn` — return
-// sittir's dual-runtime raw rule shapes (lowercase + sittir-only variants,
-// heterogeneous literals, typed `unknown`/`RuntimeRule`), BROADER than
-// tree-sitter's `RuleOrLiteral`, so the return MUST stay `unknown`.
-//
-// The PARAMS are `any`, NOT `unknown` — this is load-bearing. The PUBLIC
-// authoring callbacks `WireConfig.rules` exposes are narrow
-// (`($: GrammarSymbols<…>) => unknown`). A narrow `$: GrammarSymbols` fn is
-// assignable to a loose `$: any` param (any is bivariant-compatible) but NOT
-// to `$: unknown` (function params are contravariant — `unknown` demands the
-// fn accept anything, which a `GrammarSymbols`-typed `$` does not). With
-// `$: unknown` the narrow public fns wouldn't flow into
-// `WireContext.rules: Record<string, SittirRuleFn>` without a cast; `$: any`
-// lets them flow with zero cast. The internal machinery still consumes this
-// loose type unchanged.
-```
-
 ### `packages/codegen/src/dsl/wire/wire.ts::baseDeclares`
 
 Whether the base grammar (the enriched base, with or without its `grammar` wrapper) declares a property. `wire()` wraps a callback for `extras`, `externals` or `precedences` when the config defines it or the base declares it, so a rename registered while the rules evaluated reaches the base's own entries even when the config never mentions the property.
@@ -2025,10 +2000,6 @@ Resolves every reference to a renamed enrich lift through `liftNames`, over the 
 Every `liftNames` key must be a rule enrich minted, else it throws. A renamed lift that is an external throws, naming the lift (`assertNoRenamedExternal`): both runtimes read `externals` before any rule runs, so that list cannot follow the rename. The externals checked are the effective list, the names the grammar's `externals` callback returned (`WireContext.evaluatedExternals`), not the base's: a config may add an external or remove one. A reference is matched by name alone, so a reference that lost its lift metadata is still resolved. A lift whose variant was hoisted (`LiftName.hoisted`) is not a pure rename: a rule that still references it throws, naming the lift and the rule, because giving that reference the variant's name would change what the rule matches.
 
 
-### `packages/codegen/src/dsl/wire/reparse-hosts.ts::ReparseHostsConfig`
-
-The grammar's `reparseHosts` block: a template per supertype or kind whose `$r` hole takes rendered text so it parses as a whole file, the priority order between reachable supertype hosts, and the kinds whose own host applies only when a variant is adopted. It passes through wire, evaluate and generate untouched and is emitted as data; the validator and the delimiter check both read it.
-
 ### `packages/codegen/src/dsl/wire/wire.ts::WireContext::bindingEffects`
 
 The field and alias effects the layer's patch sets had, in the order they applied (`verbs/effects.ts::BindingEffect`). The layer pass resolves them per owner into its effect log (`dsl/layer.ts::resolvedEffects`).
@@ -2136,10 +2107,6 @@ Replaces every alias whose content is a listed flattened parent, bare or under p
 ### `packages/codegen/src/dsl/wire/wire.ts::SITE_EDITS_KEY`
 
 The key of the wire config's site edits, spelled as a diagnostic names it to the author (`edits`). A compiler diagnostic that tells the author to fix a site in that block names the block through this constant, so no compiler file spells the authoring surface.
-
-### `packages/codegen/src/dsl/wire/reparse-hosts.ts::assertReparseHostKeys`
-
-Every key in the `reparseHosts` block's `hosts`, `priority` and `gated` must name a kind of the grammar, or generation throws naming each unknown key and the list it sits in. A kind is a name in the node map or in the kind-id catalog, by its kind name or its parse (display) name, so a hidden supertype (`_simple_statement`) and an aliased kind (`lhs_expression`) both count. A host looked up by an unknown key never matches anything, so a misspelled key silently excluded every candidate that depended on it from the reparse lanes; the check makes that a generation error. The shared default `priority` is not checked: it lists names common to the grammars and a grammar that lacks one of them simply has no host reached through it.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::applyWirePatternReplacement` (alias-only guard)
 
@@ -2438,4 +2405,3 @@ Every named precedence a rule body carries: the string value of each `prec` wrap
 ### `packages/codegen/src/dsl/wire/wire.ts::baseCopyBody`
 
 A `copy.base` copy's body, or the refusal. It selects its part from the upstream body in upstream's names, walks it there (`reachedUpstreamMints`), and only then takes the names now (`underCurrentNames`). The walk reads only the upstream bodies, never the layer's rules, so judging a copy evaluates nothing: it follows the rules enrich minted upstream (`WireContext::upstreamMints`) through their upstream bodies and stops at any rule upstream declares, which the copy shares as the grammar has it. A body that reaches an evicted upstream rule is `edit-entry-invalid` (the rule in `details.name`). The mints a base copy reaches are recorded (`WireContext::baseCopyMints`) and judged once the layer's rules settle (`refuseChangedBaseCopyMints`). A part that reaches nothing returns undefined, `copyPartOf` having refused it.
-

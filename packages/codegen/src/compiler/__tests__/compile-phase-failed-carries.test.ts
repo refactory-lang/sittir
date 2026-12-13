@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { FIELD, REPEAT, SEQ, SYMBOL, PATTERN } from '../../types/rule-types.ts'; // @rule-type-consts
+import { FIELD, REPEAT, SEQ, SYMBOL, PATTERN } from '@sittir/model/rule-types'; // @rule-type-consts
 import { predictedRawGrammarOf, rawIdTablesOf } from '../../__tests__/helpers/linked.ts';
 
 vi.mock('../normalize.ts', async (original) => ({

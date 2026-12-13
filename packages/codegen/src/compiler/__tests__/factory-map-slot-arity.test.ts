@@ -1,9 +1,9 @@
 import { collectKindEntries } from '../model/kind-discriminant.ts';
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
-import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT1, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT1, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import { AssembledBranch, AssembledPattern, type AssembledNode } from '../model/node-map.ts';
-import type { SeqRule } from '../../types/rule.ts';
+import type { SeqRule } from '@sittir/model/rule';
 import { buildFactoryMap } from '../model/factory-map.ts';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import type { FactorySlotMeta } from '../model/factory-map.ts';

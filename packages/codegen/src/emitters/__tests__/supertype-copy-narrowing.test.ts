@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
 import { narrowedTypeText, supertypeCopyNarrowing } from '../shared.ts';
 

@@ -5,7 +5,8 @@ import { requireGrammarModule } from '../src/grammar-internals.ts';
 import { compileGrammar } from '../../codegen/src/compiler/compile.ts';
 import { grammarPackage } from '@sittir/codegen/grammars';
 import { AbstractAssembledCompound, AssembledPattern, AssembledSupertype, storageNodeOf } from '../../codegen/src/compiler/model/node-map.ts';
-import { patternDfa, shortestAccepted } from '../../codegen/src/compiler/model/pattern-automaton.ts';
+import { patternDfa } from '../../codegen/src/compiler/model/pattern-automaton.ts';
+import { shortestAccepted } from '@sittir/model/pattern-automaton';
 import { releaseTrackedEngines } from './helpers/track-engines.ts';
 
 vi.mock('@sittir/common', async (importOriginal) => (await import('./helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@sittir/common')>()));
@@ -36,7 +37,7 @@ describe.each(['rust', 'typescript'])('%s: every delimited kind, written with it
 			if (delimited === undefined) continue;
 			const members = (nodeMap.normalizedRules[nodeStorage.kind] as { members: unknown[] }).members;
 			const text = `${sampleOf(delimited.open, members[0])}test${sampleOf(delimited.close, members.at(-1))}`;
-			const template = hostTemplateFor(kind, REPARSE_HOSTS, supertypes, { root: nodeMap.root }) ?? '$r';
+			const template = hostTemplateFor(kind, REPARSE_HOSTS, supertypes, { root: nodeMap.root ?? undefined }) ?? '$r';
 			const hosted = applyHost(template, text);
 			const root = engine.parse(hosted.text);
 			expect(root.$errors, `${kind}: ${JSON.stringify(hosted.text)}`).toHaveLength(0);

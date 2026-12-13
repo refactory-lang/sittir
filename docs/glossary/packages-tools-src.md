@@ -156,10 +156,6 @@ The absolute path of every codegen module the surface can load (`MODULES`), so w
 
 What `compileGrammar` returns, as the tools see it through the codegen surface.
 
-### `packages/tools/src/codegen-surface.ts::DelimiterFacetRole`
-
-The delimiter facet role type, re-exported for the tools surface.
-
 ### `packages/tools/src/regen.ts::inPool`
 
 Runs `run` over `items` with at most `limit` running at once, keeping the results in item order.

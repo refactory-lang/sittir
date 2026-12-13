@@ -1,5 +1,5 @@
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
-import { CHOICE, PATTERN, STRING } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, PATTERN, STRING } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import { AssembledEnum, AssembledKeyword, AssembledPattern } from '../../compiler/model/node-map.ts';
 import type { AssembledNode } from '../../compiler/model/node-map.ts';

@@ -201,6 +201,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'arguments' | 'function'>;
@@ -769,6 +770,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 		};
@@ -873,6 +875,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<never, never, {}, 'types'>;
@@ -1029,6 +1032,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly statements:
@@ -1278,6 +1282,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly statements: never;
@@ -2500,6 +2505,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly value:
@@ -2827,6 +2833,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly value:
@@ -3154,6 +3161,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly value:
@@ -3481,6 +3489,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly value:
@@ -3808,6 +3817,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly value:
@@ -4135,6 +4145,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly value:
@@ -4457,6 +4468,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
@@ -4650,6 +4662,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
@@ -4843,6 +4856,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
@@ -5036,6 +5050,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
@@ -5246,6 +5261,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly statements:
@@ -5630,6 +5646,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly statements:
@@ -6014,6 +6031,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly statements:
@@ -6398,6 +6416,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly statements:
@@ -6777,6 +6796,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly statements: never;
@@ -6983,6 +7003,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly statements: never;
@@ -7189,6 +7210,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly statements: never;
@@ -7395,6 +7417,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly statements: never;
@@ -7601,6 +7624,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly statements: never;
@@ -7807,6 +7831,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly statements: never;
@@ -8013,6 +8038,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly statements: never;
@@ -8219,6 +8245,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly statements: never;
@@ -8418,6 +8445,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly value:
@@ -8920,6 +8948,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
@@ -9293,6 +9322,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
@@ -9666,6 +9696,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
@@ -10039,6 +10070,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
@@ -10237,6 +10269,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly value:
@@ -10564,6 +10597,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly value:
@@ -10891,6 +10925,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly value:
@@ -12498,6 +12533,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly value:
@@ -12821,6 +12857,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
@@ -13015,6 +13052,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
@@ -13209,6 +13247,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
@@ -13403,6 +13442,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
@@ -14161,6 +14201,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
@@ -14355,6 +14396,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
@@ -14549,6 +14591,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
@@ -14743,6 +14786,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly value: never;
@@ -15381,6 +15425,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
@@ -15450,6 +15495,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
@@ -15511,6 +15557,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
@@ -15570,6 +15617,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'indexType' | 'name' | 'type'>;
@@ -16353,6 +16401,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'name' | 'type'>;
@@ -16565,6 +16614,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'name'> | V.Form<never, never, { readonly name: 'this' }> | V.Form<'name', 'default'>;
@@ -16777,6 +16827,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'name'> | V.Form<never, never, { readonly name: 'this' }> | V.Form<'name', 'default'>;
@@ -16989,6 +17040,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'name'> | V.Form<never, never, { readonly name: 'this' }> | V.Form<'name', 'default'>;
@@ -17201,6 +17253,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'name'> | V.Form<never, never, { readonly name: 'this' }> | V.Form<'name', 'default'>;
@@ -17398,6 +17451,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 		};
@@ -17465,6 +17519,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly members:
@@ -17642,6 +17697,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'name' | 'value'>;
@@ -17703,6 +17759,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly default:
@@ -17761,6 +17818,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
@@ -17828,6 +17886,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly value:
@@ -18080,6 +18139,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly value:
@@ -18728,7 +18788,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unknown'
 				| 'void'
 				| T.LiteralType.Parsed
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed;
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'element.tuple.member': {
@@ -18792,6 +18853,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'name' | 'type'>;
@@ -18854,6 +18916,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'name' | 'type'>;
@@ -28599,6 +28662,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'arguments' | 'function'>;
@@ -28847,6 +28911,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'arguments' | 'function'>;
@@ -28963,6 +29028,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'function'>;
@@ -29160,6 +29226,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'arguments' | 'function'>;
@@ -29414,6 +29481,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'expression' | 'type'>;
@@ -29605,6 +29673,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'expression' | 'type'>;
@@ -29929,6 +29998,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'expression' | 'type'>;
@@ -29997,6 +30067,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly members:
@@ -30690,6 +30761,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly statements:
@@ -31058,6 +31130,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'function', never, {}, 'typeArguments'>;
@@ -31395,6 +31468,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly statements:
@@ -31901,6 +31975,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms:
@@ -38299,7 +38374,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unknown'
 				| 'void'
 				| T.LiteralType.Parsed
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed;
 			readonly $forms: V.Form<'element'>;
 		};
 		readonly 'type.conditional': {
@@ -38359,6 +38435,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly checkType:
@@ -38417,6 +38494,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly consequence:
@@ -38475,6 +38553,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly extendsType:
@@ -38533,6 +38612,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'alternative' | 'checkType' | 'consequence' | 'extendsType'>;
@@ -38594,6 +38674,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
@@ -38668,6 +38749,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
@@ -38742,6 +38824,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
@@ -38808,6 +38891,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'name', never, {}, 'typeArguments'>;
@@ -38877,6 +38961,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly objectType:
@@ -38929,7 +39014,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unknown'
 				| 'void'
 				| T.LiteralType.Parsed
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed;
 			readonly $forms: V.Form<'indexType' | 'objectType'>;
 		};
 		readonly 'type.infer': {
@@ -38990,6 +39076,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'name'>;
@@ -39051,6 +39138,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly right:
@@ -39109,6 +39197,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'right'>;
@@ -39197,6 +39286,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly type:
@@ -39255,6 +39345,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter'>;
@@ -39317,6 +39408,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly type:
@@ -39375,6 +39467,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter'>;
@@ -39437,6 +39530,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly type:
@@ -39495,6 +39589,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter'>;
@@ -39557,6 +39652,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly type:
@@ -39615,6 +39711,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter'>;
@@ -39677,6 +39774,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly type:
@@ -39735,6 +39833,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter'>;
@@ -39797,6 +39896,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly type:
@@ -39855,6 +39955,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter'>;
@@ -39917,6 +40018,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly type:
@@ -39975,6 +40077,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter'>;
@@ -40037,6 +40140,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly type:
@@ -40095,6 +40199,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter'>;
@@ -40157,6 +40262,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly type:
@@ -40215,6 +40321,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly typeParameter: V.Read<TypeScriptMap, 'type.declaration.type_parameter'>;
@@ -40304,7 +40411,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'unknown'
 				| 'void'
 				| T.LiteralType.Parsed
-				| T.MappedType.Parsed;
+				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed;
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'type.operator.readonly': {
@@ -40364,6 +40472,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'type'>;
@@ -40428,6 +40537,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'type'>;
@@ -40489,6 +40599,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'type'>;
@@ -40575,6 +40686,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'name'> | V.Form<'name' | 'type'>;
@@ -40682,6 +40794,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'type'>;
@@ -40689,6 +40802,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.template': {
 			readonly elements:
 				| V.Read<TypeScriptMap, 'element.template.substitution'>
+				| V.Read<TypeScriptMap, 'literal.string.escape'>
 				| V.Read<TypeScriptMap, 'literal.string.text'>;
 		};
 		readonly 'type.tuple': {
@@ -40752,6 +40866,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 		};
@@ -40812,6 +40927,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly right:
@@ -40870,6 +40986,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| 'void'
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
+				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'right'>;
@@ -70581,6 +70698,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.template': {
 			readonly elements: {
 				readonly 'element.template.substitution': 'substitution';
+				readonly 'literal.string.escape': 'escape';
 				readonly 'literal.string.text': 'text';
 			};
 		};

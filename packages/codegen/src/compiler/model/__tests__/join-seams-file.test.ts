@@ -2,7 +2,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { GrammarRule } from '../../../grammar-shapes/grammar-json.ts';
+import type { GrammarRule } from '@sittir/model/grammar-json';
 import type { ExternalRole } from '../../../types/ir.ts';
 import {
 	JOIN_SEAMS_FILE,
@@ -15,7 +15,7 @@ import {
 	type JoinStamp
 } from '../join-seams/file.ts';
 import { joinInputsHash } from '../join-seams/index.ts';
-import { CharSet } from '../pattern-automaton.ts';
+import { CharSet } from '@sittir/model/pattern-automaton';
 
 const stamp: JoinStamp = { parser: { source: 's1', wasm: 'w1' }, inputs: 'i1' };
 

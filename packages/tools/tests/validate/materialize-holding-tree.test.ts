@@ -8,7 +8,7 @@
 import { afterAll, describe, expect, it } from 'vitest';
 import { detachCoordinates } from '@sittir/common';
 import { readStored, TREE, treeTokenOf, type TreeToken } from '@sittir/common/utils';
-import { FULL_PIPELINE_TIMEOUT } from '../../../codegen/src/__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import {
 	buildReadHandle,
 	disposeNativeEngines,

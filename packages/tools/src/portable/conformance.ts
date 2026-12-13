@@ -1,7 +1,8 @@
 import { readdirSync } from 'node:fs';
 import { basename, dirname, join, relative } from 'node:path';
 import { PORTABLE_TYPED_FILE, PORTABLE_TYPED_TSCONFIG, generate, probeDiagnostics, tsrsDiagnostics, writePortableTyped, type PortableTypedOutput, type PortableTypedUnemitted, type TypeCheckDiagnostic } from '@sittir/codegen';
-import { PORTABLE_BUILD_FILE, PORTABLE_TYPE_TESTS, REPO_ROOT, grammarPackageDir, sittirDirOf, type GrammarName } from '@sittir/codegen/grammars';
+import { REPO_ROOT, grammarPackageDir, sittirDirOf } from '@sittir/codegen/grammars';
+import { PORTABLE_BUILD_FILE, PORTABLE_TYPE_TESTS, type GrammarName } from '@sittir/model/grammars';
 import { bindingGrammars } from '@sittir/codegen/bindings';
 import { vocabularyPaths } from '@sittir/common/portable';
 

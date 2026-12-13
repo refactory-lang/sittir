@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { makeAnnotations } from '../annotations.ts';
 import { withKindFacts } from '../rule-attrs.ts';
-import type { AnyRule } from '../../types/rule.ts';
+import type { AnyRule } from '@sittir/model/rule';
 
 describe('withKindFacts', () => {
 	it('takes an authored label whole over an automatic one, with no stamp left behind', () => {

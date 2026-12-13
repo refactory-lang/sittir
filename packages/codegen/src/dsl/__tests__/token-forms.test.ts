@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { canonicalRuleText, classifyTokenChoice, distributeLeafEnum, distributeTokenForms, factorSharedOptional } from '../transform/token-forms.ts';
-import type { RuntimeRule } from '../../types/runtime-shapes.ts';
+import type { RuntimeRule } from '@sittir/model/runtime-shapes';
 import { emptyChoicesOf } from '../../compiler/diagnostics/empty-choice.ts';
 
 const S = (value: string) => ({ type: 'STRING', value }) as unknown as RuntimeRule;

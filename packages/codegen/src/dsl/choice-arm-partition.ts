@@ -1,5 +1,5 @@
-import { ALIAS, CHOICE, FIELD, OPTIONAL, REPEAT, REPEAT1, SEQ, STRING, SYMBOL, TOKEN } from '../types/rule-types.ts'; // @rule-type-consts
-import type { AnyRule, SimplifiedRule, SymbolRule } from '../types/rule.ts';
+import { ALIAS, CHOICE, FIELD, OPTIONAL, REPEAT, REPEAT1, SEQ, STRING, SYMBOL, TOKEN } from '@sittir/model/rule-types'; // @rule-type-consts
+import type { AnyRule, SimplifiedRule, SymbolRule } from '@sittir/model/rule';
 import { isNonterminalRuleType, unwrapPrecAndOptional } from './rule-patterns.ts';
 
 export interface ArmStage {

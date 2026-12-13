@@ -1,5 +1,6 @@
 import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
-import { PORTABLE_SURFACE_FILE, PORTABLE_TABLE_FILE, grammarNodeTypeName, grammarTypePrefix, languageApiName, moduleSpecifier } from '../grammars.ts';
+import { PORTABLE_SURFACE_FILE, grammarNodeTypeName, moduleSpecifier } from '../grammars.ts';
+import { PORTABLE_TABLE_FILE, grammarTypePrefix, languageApiName } from '@sittir/model/grammars';
 import type { NodeMap } from '../compiler/types.ts';
 import { ownTextLeaf } from '../compiler/model/shared.ts';
 import { BUILDER_MODES, irModuleOf } from './overlays/module.ts';
@@ -27,7 +28,7 @@ export interface SpelledTriviaBuilder {
 
 export function spelledTriviaBuilders(nodeMap: NodeMap): SpelledTriviaBuilder[] {
 	const table = nodeMap.spelledTrivia;
-	if (table === undefined || 'reason' in table) return [];
+	if (table === null || 'reason' in table) return [];
 	return table.forms.flatMap((form) => {
 		const node = nodeMap.nodes.get(form.kind)!;
 		const leaf = form.opens.length === 1 && form.closes.length === 1 ? ownTextLeaf(node) : undefined;

@@ -1,4 +1,4 @@
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 import { isSymbolType } from '../../types/runtime-shapes.ts';
 import { recordAlias } from '../transform/transform.ts';
 import { wireInPathEdit } from '../wire/wire.ts';

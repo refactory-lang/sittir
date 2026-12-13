@@ -10,15 +10,19 @@ import {
 	STRING,
 	SYMBOL,
 	TOKEN
-} from '../types/rule-types.ts'; // @rule-type-consts
-import type { GrammarRule } from '../grammar-shapes/grammar-json.ts';
-import { isPrecWrapperType, isTokenWrapperType, type RuntimeRule } from '../types/runtime-shapes.ts';
-import type { AnyRule, Rule, RuleAnnotations, RuleBase, RepeatRule, Repeat1Rule, SeqRule, DelimiterMode } from '../types/rule.ts';
-import { guaranteesOne, isRepeatedMultiplicity } from '../types/rule.ts';
+} from '@sittir/model/rule-types'; // @rule-type-consts
+import type { GrammarRule } from '@sittir/model/grammar-json';
+import { isTokenWrapperType } from '../types/runtime-shapes.ts';
+import { isPrecWrapperType } from '@sittir/model/runtime-shapes';
+import { type RuntimeRule } from '@sittir/model/runtime-shapes';
+import type { AnyRule, Rule, RuleBase, RepeatRule, Repeat1Rule, SeqRule, DelimiterMode } from '@sittir/model/rule';
+import type { RuleAnnotations } from '@sittir/model/rule-annotations-brand';
+import { guaranteesOne, isRepeatedMultiplicity } from '@sittir/model/multiplicity';
 import { RuleWalker, SyntacticRuleWalker } from './rule-walker.ts';
 import { emptyChoicesAt, emptyChoicesWithin, isVisibleGroupAlias, withEmptyChoices, withoutEmptyChoices, withoutSourceKeys } from './annotations.ts';
 import { absorbIds, withId } from './rule-attrs.ts';
-import { unwrapPrec, choiceArmsOf, isInlineTokenBody, isParserHiddenName, isTerminalRootRule, rulesEqual, terminalContentOf, type SymbolSource } from './rule-patterns.ts';
+import { unwrapPrec, choiceArmsOf, isInlineTokenBody, isTerminalRootRule, rulesEqual, terminalContentOf, type SymbolSource } from './rule-patterns.ts';
+import { isParserHiddenName } from '@sittir/model/rule-patterns';
 
 export type LeafMultiplicity = 'optional' | 'single' | 'array' | 'nonEmptyArray' | undefined;
 

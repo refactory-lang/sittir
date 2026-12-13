@@ -1,7 +1,7 @@
-import type { RenderRule } from '../../types/rule.ts';
-import { guaranteesOne } from '../../types/rule.ts';
+import type { RenderRule } from '@sittir/model/rule';
+import { guaranteesOne } from '@sittir/model/multiplicity';
 import type { ReservedWordsets } from '../types.ts';
-import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import {
 	storageNodeOf,
 	AbstractAssembledCompound,
@@ -14,7 +14,8 @@ import {
 	type DelimiterEnd,
 	type FreeText
 } from './node-map.ts';
-import { CharSet, admitsInside, dfaAccepts, includesNonEmpty, leadingChars, patternDfa, shortestAccepted } from './pattern-automaton.ts';
+import { admitsInside, dfaAccepts, includesNonEmpty, leadingChars, patternDfa } from './pattern-automaton.ts';
+import { CharSet, shortestAccepted } from '@sittir/model/pattern-automaton';
 import { delimiterOwners } from './delimiter-facets.ts';
 
 function firstChars(text: string): CharSet {

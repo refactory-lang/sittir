@@ -12,7 +12,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { countContentSlots } from '../diagnostics/slot-grouping.ts';
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 
 const sym = (name: string): Rule => ({ type: 'SYMBOL', name }) as unknown as Rule;
 const str = (value: string): Rule => ({ type: 'STRING', value }) as unknown as Rule;

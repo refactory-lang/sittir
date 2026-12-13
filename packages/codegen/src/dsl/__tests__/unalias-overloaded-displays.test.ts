@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { unaliasOverloadedDisplays, type DisplayFamilies } from '../rule-transforms.ts';
 import { predictedSymbolSourceOf } from '../symbol-table.ts';
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 
 type R = Rule<'evaluate'>;
 const S = (value: string) => ({ type: 'STRING', value }) as R;

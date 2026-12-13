@@ -3,21 +3,8 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from 'node:os';
 import { dirname, join, posix, relative, sep, win32 } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import {
-	type BuildSetting,
-	assertNativeBinaryFresh,
-	hostBinaryFreshnessFor,
-	hostBinaryName,
-	linkerMapOf,
-	llvmTool,
-	nativeBuildConfig,
-	nativeBuildFingerprint,
-	nativeBuildFreshness,
-	nativeBuildStamp,
-	unstrippedBinaryPath,
-	unstrippedReleaseBinary,
-	writeNativeBuildStamp
-} from '../native-binary-freshness.ts';
+import { type BuildSetting, assertNativeBinaryFresh, hostBinaryFreshnessFor, hostBinaryName, llvmTool, nativeBuildConfig, nativeBuildFingerprint, nativeBuildFreshness, nativeBuildStamp, unstrippedBinaryPath, unstrippedReleaseBinary, writeNativeBuildStamp } from '../native-binary-freshness.ts';
+import { linkerMapOf } from '@sittir/model/native-binary-freshness';
 import { posixRelative } from '../../util/files.ts';
 
 const TOOLCHAIN = 'rustc 1.90.0 (host: aarch64-apple-darwin)';

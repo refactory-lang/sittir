@@ -1,16 +1,6 @@
-import {
-	buildFactoryNodeFromReference,
-	type FactoryDispatchArtifacts,
-	type FactoryEntry,
-	type FactoryDispatchOpts,
-	type IrEntry,
-	type IrSurface,
-	type ReadNodeLike,
-	seatKindOf,
-	type Seat,
-	type SeatTable
-} from '../validate/common.ts';
-import type { FactoryShape } from '../codegen-surface.ts';
+import { buildFactoryNodeFromReference, type FactoryDispatchArtifacts, type FactoryEntry, type FactoryDispatchOpts, type IrEntry, type IrSurface, type ReadNodeLike, seatKindOf, type SeatTable } from '../validate/common.ts';
+import { type Seat } from '@sittir/model/node-model-members';
+import type { FactoryShape } from '@sittir/model/node-model-members';
 import type { NodeTrivia as ReadTrivia, TriviaEntry } from '@sittir/types';
 import type { TriviaSides } from '@sittir/common';
 import { isStorageKey, mapTriviaEntries, sidesOf } from '@sittir/common/utils';
@@ -864,10 +854,11 @@ import {
 	type ModelFullForm
 } from '../validate/common.ts';
 import { Delimiter } from '@sittir/model/delimiter';
-import { invoke, load } from '../codegen-surface.ts';
+import { invoke } from '../codegen-surface.ts';
 import { languageByName } from '../languages.ts';
 import { outputSpellingSites, refuseRespelledOutput } from './output-spellings.ts';
 import type { GeneratedIdTables, GeneratedKindEntry } from '../codegen-surface.ts';
+import { findEntryForLiteralText } from '@sittir/model/symbol-table';
 
 function pascalCase(name: string): string {
 	const c = camelCase(name.replace(/[^A-Za-z0-9_]+/g, '_'));
@@ -1090,7 +1081,6 @@ export async function emitFactorySourceText(
 	const memberOf = (table: Record<number, string | number>, id: number): string | undefined =>
 		typeof table[id] === 'string' ? (table[id] as string) : undefined;
 	const catalog = catalogEntriesOf(await invoke('generatedMetadata', 'loadGeneratedIdTables', grammar));
-	const { findEntryForLiteralText } = await load('symbolTable');
 	const { triviaFacts, querySlots } = await requireGrammarModule(grammar, 'utils.ts');
 	const accessorOf = slotAccessorOf(querySlots, model, (id) => types.KIND_NAMES.get(id));
 	const root = materialize(readNode(handle), accessorOf) as ReadNodeLike;

@@ -16,18 +16,21 @@ import {
 } from '../dsl/bind.ts';
 import { matchesWordShape } from '../util/word-matcher.ts';
 import type { Lead } from '../dsl/verbs/effects.ts';
-import { fieldRules, fieldThrough, isEnrichedField, isRecord, OPAQUE_RULES, optionalContentOf, supertypesOf, symbolNames, unwrapPrec, type GrammarRecord } from '../dsl/rule-patterns.ts';
-import type { GrammarDiagnostic } from '../types/diagnostics.ts';
+import { fieldThrough, isEnrichedField, OPAQUE_RULES, optionalContentOf, supertypesOf, symbolNames, unwrapPrec } from '../dsl/rule-patterns.ts';
+import { fieldRules, isRecord, type GrammarRecord } from '@sittir/model/rule-patterns';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { isPrecWrapper } from '../types/runtime-shapes.ts';
 import type { EvaluatedGrammar, RawGrammar } from '../compiler/types.ts';
 import { isEnrichGroupLiftSymbol } from '../dsl/transform/transform-path.ts';
 import { groupLiftNames, isGroupLiftReference, isVisibleGroupAlias } from '../dsl/annotations.ts';
-import { type BindingFacts, type LiteralText, type SlotFact, type ModelSlot, type RefinedClaim, type SlotModel, WILDCARD, isNamedSlot, literalClaimOf } from './facts.ts';
+import { type BindingFacts, type LiteralText, type SlotFact, type RefinedClaim, type SlotModel, WILDCARD, isNamedSlot, literalClaimOf } from './facts.ts';
+import { type ModelSlot } from '@sittir/model/node-model-portable';
 import { type GrammarRoutes, type SlotRoute, formsOf, modelNode, namesEvery, slotFor, slotTargets, readsByKind } from './routes.ts';
 import { boundKindName, camel } from './names.ts';
 import { boundNameCollisions } from './vocabulary.ts';
 import { deriveLeads } from './leads.ts';
-import { isParserHiddenName, symbolFactsOf, type SymbolSource } from '../dsl/rule-patterns.ts';
+import { symbolFactsOf, type SymbolSource } from '../dsl/rule-patterns.ts';
+import { isParserHiddenName } from '@sittir/model/rule-patterns';
 import { predictedEntriesOf, renameAwareSymbolSource } from '../dsl/symbol-table.ts';
 
 export type GrammarBindingsEdit = { readonly field: string };

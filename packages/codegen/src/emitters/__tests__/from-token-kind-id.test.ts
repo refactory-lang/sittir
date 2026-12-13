@@ -4,8 +4,8 @@ import { kindIdTablesOf, makeNodeMapWith, withIdTables } from '../../__tests__/h
 import { flatten } from '../../compiler/flatten.ts';
 import { AssembledBranch, AssembledPattern, AssembledPunctuation, AssembledSupertype } from '../../compiler/model/node-map.ts';
 import type { AssembledNode } from '../../compiler/model/node-map.ts';
-import { CHOICE, FIELD, PATTERN, REPEAT, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
-import type { SeqRule } from '../../types/rule.ts';
+import { CHOICE, FIELD, PATTERN, REPEAT, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import type { SeqRule } from '@sittir/model/rule';
 import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
 
 const entries: KindEnumEntry[] = [

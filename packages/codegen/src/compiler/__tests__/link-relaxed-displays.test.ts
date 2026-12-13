@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { link } from '../link.ts';
 import { makeAnnotations } from '../../dsl/annotations.ts';
 import { canonicalRuleTree } from '../canonical-rules.ts';
-import type { Rule } from '../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 import type { RawGrammar } from '../types.ts';
 import type { GeneratedIdEntry, GeneratedIdTables } from '../../dsl/symbol-table.ts';
 

@@ -1,13 +1,13 @@
-import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
+import { NO_JOINS } from '@sittir/model/join-seams';
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
-import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT1, SEQ, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT1, SEQ, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { emittedTemplates } from './support/emitted-templates.ts';
-import { slot } from '../render-body.ts';
+import { slot } from '@sittir/model/render-body';
 import { describe, expect, it } from 'vitest';
 import { AssembledBranch, AssembledPattern } from '../../compiler/model/node-map.ts';
 import type { AssembledNode } from '../../compiler/model/node-map.ts';
 import type { NodeMap } from '../../compiler/types.ts';
-import type { SeqRule } from '../../types/rule.ts';
+import type { SeqRule } from '@sittir/model/rule';
 import { emitRenderModule } from '../render-module.ts';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { flatten } from '../../compiler/flatten.ts';

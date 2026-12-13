@@ -1,5 +1,5 @@
 import type * as TS from 'web-tree-sitter';
-import type { GrammarRule } from '../../../grammar-shapes/grammar-json.ts';
+import type { GrammarRule } from '@sittir/model/grammar-json';
 import { type ParsedTree, type ParserLanguage, treeParser, type TreeParser } from '../../../engine-loader.ts';
 
 const STATE_LINE = /state:(\d+), row:(\d+), col:(\d+)/;

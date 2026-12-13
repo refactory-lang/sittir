@@ -10,18 +10,11 @@ import { compileForGeneration, generate } from './generate.ts';
 import { surfaceCompilation, surfaceDiagnosis } from './emitters/surface/diagnostics.ts';
 import { JOIN_SEAMS_FILE } from './compiler/model/join-seams/file.ts';
 import type { Compilation } from './compiler/compile.ts';
-import {
-	GrammarDiagnosticError,
-	blockedRecords,
-	formatGrammarDiagnostics,
-	writeDiagnostics,
-	writeGrammarDiagnosticsJson,
-	fromDroppedTokens,
-	fromHelperSlotRead,
-	fromSlotGrouping,
-	type GrammarDiagnostic
-} from './compiler/diagnostics/grammar-diagnostics.ts';
-import { EmitHaltedError, type Diagnostic } from './types/diagnostics.ts';
+import { GrammarDiagnosticError, writeDiagnostics, writeGrammarDiagnosticsJson, fromDroppedTokens, fromHelperSlotRead, fromSlotGrouping } from './compiler/diagnostics/grammar-diagnostics.ts';
+import { blockedRecords, formatGrammarDiagnostics } from '@sittir/model/grammar-diagnostics';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import { EmitHaltedError } from './types/diagnostics.ts';
+import type { Diagnostic } from '@sittir/model/diagnostics';
 import { drainUnnamedChoiceSlots } from './compiler/collect-slots.ts';
 import { transpileOverrides } from './transpile/transpile-overrides.ts';
 import { pruneOrphanedPlaceholderRules } from './transpile/prune-grammar-json.ts';
@@ -29,7 +22,8 @@ import { generateWithDerivedConflicts } from './transpile/conflict-driver.ts';
 import { assertGrammarRuntimeFloor } from './transpile/tree-sitter-cli.ts';
 import { renderModuleSrcDir } from './emitters/render-module-paths.ts';
 import { manifestPath, recordNativeBuild, recordedGeneration, sourceFingerprint, writeManifestForGrammar, type SourceFingerprint } from './scripts/generated-manifest.ts';
-import { GRAMMAR_ENTRY, NODE_MODEL_FILE, REPO_ROOT, PORTABLE_BUILD_FILE, PORTABLE_FITS_TEST, PORTABLE_MAP_FILE, PORTABLE_TABLE_FILE, PORTABLE_NODE_MODEL_FILE, PORTABLE_SURFACE_FILE, grammarPackage, isGrammar, nativeCrateDir, nativeCrateRelDir, parserNameOf, sittirDirOf, type GrammarPackage } from './grammars.ts';
+import { REPO_ROOT, PORTABLE_FITS_TEST, PORTABLE_SURFACE_FILE, grammarPackage, isGrammar, nativeCrateDir, parserNameOf, sittirDirOf, type GrammarPackage } from './grammars.ts';
+import { GRAMMAR_ENTRY, NODE_MODEL_FILE, PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE, PORTABLE_TABLE_FILE, PORTABLE_NODE_MODEL_FILE, nativeCrateRelDir } from '@sittir/model/grammars';
 import { conflictResolutionsPath } from './transpile/conflict-resolutions-file.ts';
 import { nativeCrateFiles } from './emitters/native-crate.ts';
 import type { NodeMap } from './compiler/types.ts';

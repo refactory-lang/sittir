@@ -36338,7 +36338,7 @@ export const build: PortableBuildTable = {
 									leaf: 'templateChars',
 									texts: [172],
 									pattern: {
-										source: '^(?:(?:[^`\\\\$]+))$',
+										source: '^(?:(?:(?:[^`\\\\$]|\\$+[^`\\\\${])+\\$*|\\$+))$',
 										flags: 'u'
 									},
 									many: true
@@ -44231,11 +44231,11 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [341, 'elements'],
-									kinds: [172, 340],
+									kinds: [101, 172, 340],
 									leaf: 'templateChars',
 									texts: [172],
 									pattern: {
-										source: '^(?:(?:[^`\\\\$]+))$',
+										source: '^(?:(?:(?:[^`\\\\$]|\\$+[^`\\\\${])+\\$*|\\$+))$',
 										flags: 'u'
 									},
 									many: true
@@ -44462,6 +44462,7 @@ export const build: PortableBuildTable = {
 		'324': ['value'],
 		'325': ['value'],
 		'328': ['property'],
+		'341': ['elements'],
 		'347': ['property'],
 		'348': ['index'],
 		'354': ['content'],

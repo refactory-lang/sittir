@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { NEWLINE_ARMS, canonicalText, enrichWhitespace, whitespaceMemberRule } from '../whitespace.ts';
 import { nodelessExtrasRun } from '../rule-patterns.ts';
 import { enrich, getEnrichWhitespace } from '../enrich.ts';
-import { DEDENT_TEXT, INDENT_TEXT } from '../primitives/spacing.ts';
+import { DEDENT_TEXT, INDENT_TEXT } from '@sittir/model/spacing';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
 
 const S = (value: string) => ({ type: 'STRING' as const, value });

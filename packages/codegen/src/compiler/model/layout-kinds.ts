@@ -11,11 +11,14 @@ import {
 	storageKindOfRef
 } from './node-map.ts';
 import { displayNameOf } from './display-name.ts';
-import { DEDENT_TEXT, DEPTH_KINDS, INDENT_TEXT, LAYOUT_SUPERTYPE, type Layout } from '../../dsl/primitives/spacing.ts';
-import { CharSet, leadingChars, patternDfa, trailingChars } from './pattern-automaton.ts';
+import { DEPTH_KINDS, LAYOUT_SUPERTYPE, type Layout } from '../../dsl/primitives/spacing.ts';
+import { DEDENT_TEXT, INDENT_TEXT } from '@sittir/model/spacing';
+import { leadingChars, patternDfa, trailingChars } from './pattern-automaton.ts';
+import { CharSet } from '@sittir/model/pattern-automaton';
 import { lineEndingsOf } from './line-endings.ts';
-import { isRepeatedMultiplicity } from '../../types/rule.ts';
+import { isRepeatedMultiplicity } from '@sittir/model/multiplicity';
 import { INDENT_MEMBERS, NEWLINE_MEMBER, SPACE_MEMBER, TIGHT_MEMBER, canonicalText } from '../../dsl/whitespace.ts';
+import { indentProblemOf } from '@sittir/model/layout-kinds';
 
 export function declaresWhitespace(nodeMap: Pick<NodeMap, 'nodes'>): boolean {
 	return storageNodeOf(nodeMap.nodes.get(LAYOUT_SUPERTYPE)) instanceof AssembledSupertype;
@@ -119,39 +122,6 @@ export function newlineArms(nodeMap: NodeMap): readonly string[] {
 }
 
 export const PREFERRED_NEWLINE = canonicalText(NEWLINE_MEMBER);
-
-export interface IndentProblem {
-	readonly code: 'indent-undeclared' | 'indent-not-admitted';
-	readonly message: string;
-	readonly proposal: string;
-}
-
-export function indentProblemOf(chars: readonly string[], declared: string | undefined, grammar: string): IndentProblem | undefined {
-	if (chars.length === 0) {
-		return declared === undefined
-			? undefined
-			: {
-					code: 'indent-not-admitted',
-					message: `options: ${grammar} declares indent ${JSON.stringify(declared)} but its whitespace admits no indent characters`,
-					proposal: `Remove indent from the options of ${grammar}.`
-				};
-	}
-	if (declared === undefined) {
-		return {
-			code: 'indent-undeclared',
-			message: `options: ${grammar} admits indent characters ${JSON.stringify(chars)} but declares no indent`,
-			proposal: `Add indent: preference(unit) to its options, where unit is one or more of ${JSON.stringify(chars)}.`
-		};
-	}
-	if (declared === '' || ![...declared].every((c) => chars.includes(c))) {
-		return {
-			code: 'indent-not-admitted',
-			message: `options: ${grammar} indent ${JSON.stringify(declared)} is not one or more of ${JSON.stringify(chars)}`,
-			proposal: `Declare indent: preference(unit) with a unit made of ${JSON.stringify(chars)}.`
-		};
-	}
-	return undefined;
-}
 
 export function indentUnitOf(nodeMap: NodeMap, declared: string | undefined, grammar: string): string {
 	const problem = indentProblemOf(indentChars(nodeMap), declared, grammar);

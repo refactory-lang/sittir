@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { collectingEmitDiagnostics, EmitCollector, emitShapeFailure } from '../emit-diagnostics.ts';
 import { assertOneUntaggedSlot } from '../../../emitters/node-projection.ts';
-import { EmitHaltedError, type GrammarDiagnostic } from '../../../types/diagnostics.ts';
+import { EmitHaltedError } from '../../../types/diagnostics.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 
 const fail = (code: string, ownerKind: string) => emitShapeFailure({ code, ownerKind, message: `${ownerKind} is broken` });
 

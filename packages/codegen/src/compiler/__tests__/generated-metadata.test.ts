@@ -8,7 +8,8 @@ import { join } from 'node:path';
 import { grammarPackage, sittirDirOf } from '../../grammars.ts';
 import { deriveGeneratedIdTablesFromParserCSource, loadPackageIdTables } from '../generated-metadata.ts';
 import { treeShapeOf } from '../../engine-loader.ts';
-import { collectGeneratedKindEntries, findEntryForLiteralText, reservedWordset } from '../../dsl/symbol-table.ts';
+import { collectGeneratedKindEntries, reservedWordset } from '../../dsl/symbol-table.ts';
+import { findEntryForLiteralText } from '@sittir/model/symbol-table';
 
 describe('generated metadata', () => {
 	it.skip('derives generated IDs and C names from generated parser.c', async () => {

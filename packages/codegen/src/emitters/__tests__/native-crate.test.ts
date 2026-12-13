@@ -2,18 +2,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { subset } from 'semver';
 import { describe, expect, it } from 'vitest';
-import {
-	NATIVE_NAPI_CONFIG,
-	NATIVE_TARGETS,
-	NODE_ENGINES,
-	allGrammars,
-	grammarPackage,
-	grammarPackageDir,
-	nativeCrateDir,
-	nodeRangeOfNodeApi,
-	parserNameOf,
-	workspaceNodeApiLevel
-} from '../../grammars.ts';
+import { allGrammars, grammarPackage, grammarPackageDir, nativeCrateDir, nodeRangeOfNodeApi, parserNameOf, workspaceNodeApiLevel } from '../../grammars.ts';
+import { NATIVE_NAPI_CONFIG, NATIVE_TARGETS, NODE_ENGINES } from '@sittir/model/grammars';
 import { nativeCrateFiles } from '../native-crate.ts';
 
 const nativeFloor = nodeRangeOfNodeApi(workspaceNodeApiLevel());

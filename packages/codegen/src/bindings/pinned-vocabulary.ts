@@ -4,11 +4,11 @@ import type {
 	ExportStatementDefaultDeclarationDefaultKw,
 	ExpressionStatement,
 	ExportStatementDefaultFrom,
-	ExtendsTypeClause,
 	GenericType,
 	InterfaceDeclaration,
 	LookupType,
 	PropertySignature,
+	QualifiedIdentifier,
 	TypeAliasDeclaration,
 	TypeParameter,
 	UnionType
@@ -97,7 +97,7 @@ function collect(statements: readonly Statement[], scope: readonly string[], out
 				if (kind !== undefined) throw new Error(`vocabulary: the kind ${kind.path} is declared inside the module augmentation ${source.text(name)}; declare a kind in a namespace`);
 				continue;
 			}
-			collect(node.body()?.statements() ?? [], [...scope, identifier(name, [K.Identifier, K.NestedIdentifier], source)], out, source);
+			collect(node.body()?.statements() ?? [], [...scope, identifier(name, [K.Identifier, K.QualifiedIdentifier], source)], out, source);
 			continue;
 		}
 		if (node.$type === K.InterfaceDeclaration) declare(node, scope, out, source);
@@ -108,9 +108,9 @@ function collect(statements: readonly Statement[], scope: readonly string[], out
 type AliasType =
 	| ReturnType<LookupType.Parsed['indexType']>
 	| ReturnType<TypeAliasDeclaration.Parsed['value']>
-	| ReturnType<NonNullable<ReturnType<GenericType.Parsed['typeArguments']>>['types']>[number]
+	| ReturnType<GenericType.Parsed['typeArguments']>[number]
 	| ReturnType<UnionType.Parsed['right']>
-	| ReturnType<NonNullable<ReturnType<TypeParameter.Parsed['default']>>['type']>
+	| ReturnType<TypeParameter.Parsed['default']>
 	| Annotation;
 
 function stringIndex(index: AliasType | undefined, source: Source): string | undefined {
@@ -123,7 +123,7 @@ function stringIndex(index: AliasType | undefined, source: Source): string | und
 function textsPath(type: AliasType | undefined, source: Source): string | undefined {
 	const { K, text } = source;
 	if (!isNode(type) || type.$type !== K.GenericType || text(type.name()) !== TEXT) return undefined;
-	return stringIndex(type.typeArguments()?.types()[1], source);
+	return stringIndex(type.typeArguments()[1], source);
 }
 
 function flagNames(type: AliasType | undefined, source: Source): string[] {
@@ -138,7 +138,7 @@ function aliasTarget(value: AliasType, source: Source): string | undefined {
 	const { K, text } = source;
 	if (!isNode(value) || value.$type !== K.GenericType) return undefined;
 	const name = value.name();
-	if (name.$type !== K.NestedTypeIdentifier) return undefined;
+	if (name.$type !== K.QualifiedIdentifier) return undefined;
 	const spelled = text(name);
 	return spelled.startsWith('V.') ? spelled.slice(2) : undefined;
 }
@@ -156,7 +156,7 @@ function declareText(declaration: TypeAliasDeclaration.Parsed, scope: readonly s
 		return;
 	}
 	const flagged = isNode(value) && value.$type === K.GenericType && text(value.name()) === FLAGGED ? value : undefined;
-	const [looked, named] = flagged === undefined ? [value, undefined] : (flagged.typeArguments()?.types() ?? []);
+	const [looked, named] = flagged === undefined ? [value, undefined] : flagged.typeArguments();
 	const path = textsPath(looked, source);
 	if (path === undefined) return;
 	const flags = flagged === undefined ? [] : flagNames(named, source).sort();
@@ -178,9 +178,9 @@ function declare(declaration: InterfaceDeclaration.Parsed, scope: readonly strin
 	const slots: DeclaredSlot[] = [];
 	for (const member of declaration.body().members() ?? []) {
 		if (member.$type !== K.PropertySignature) continue;
-		const name = identifier(member.name(), [K.PropertyIdentifier], source);
-		const typed = member.type();
-		const annotation = typed?.type();
+		const name = identifier(member.name(), [K.Identifier], source);
+		const annotation = member.type();
+		const typed = annotation;
 		if (name === '$path') {
 			path = kindPath(declaration, annotation, source);
 			continue;
@@ -190,7 +190,7 @@ function declare(declaration: InterfaceDeclaration.Parsed, scope: readonly strin
 			optional: member.optional(),
 			type: annotation === undefined ? 'any' : text(annotation),
 			...arityOf(annotation, source),
-			flag: isNode(annotation) && annotation.$type === K.TypeIdentifier && text(annotation) === FLAG,
+			flag: isNode(annotation) && annotation.$type === K.Identifier && text(annotation) === FLAG,
 			references: typed === undefined ? [] : references(typed, source),
 			...(typed !== undefined && slotted(typed, source) ? { slotted: true as const } : {}),
 			literals: annotation === undefined ? [] : (stringLiterals(annotation, source) ?? []),
@@ -216,10 +216,10 @@ function kindPath(declaration: InterfaceDeclaration.Parsed, annotation: Annotati
 	if (!isNode(annotation)) return undefined;
 	const name = text(declaration.name());
 	if (annotation.$type === K.LiteralType && stringIndex(annotation, source) !== undefined) throw new Error(`vocabulary: ${name} spells its $path; declare it as a type parameter whose default is its path`);
-	if (annotation.$type !== K.TypeIdentifier) return undefined;
+	if (annotation.$type !== K.Identifier) return undefined;
 	const parameter = text(annotation);
-	const declared = (declaration.typeParameters()?.elements().items() ?? []).find((at) => text(at.name()) === parameter);
-	const path = stringIndex(declared?.default()?.type(), source);
+	const declared = (declaration.typeParameters() ?? []).find((at) => text(at.name()) === parameter);
+	const path = stringIndex(declared?.default(), source);
 	if (path === undefined) throw new Error(`vocabulary: ${name} declares $path as ${parameter}, which is no type parameter whose default is its path`);
 	return path;
 }
@@ -230,9 +230,18 @@ function propertyName(member: PropertySignature.Parsed, source: Source): string 
 	return typeof name !== 'number' && (name.$type === K.StringSingle || name.$type === K.StringDouble) ? text(name).slice(1, -1) : text(name);
 }
 
-function vocabularyReference(heritage: ExtendsTypeClause.Parsed, source: Source, within?: Span): string | undefined {
-	const { K, engine, text, span } = source;
-	for (const name of engine.query(heritage).$descendants.ofType(K.NestedTypeIdentifier)) {
+function qualifiedNames(heritage: Heritage, source: Source): QualifiedIdentifier.Parsed[] {
+	const { K, engine } = source;
+	return heritage.flatMap((type) => {
+		if (!isNode(type)) return [];
+		if (type.$type === K.QualifiedIdentifier) return [type, ...engine.query(type).$descendants.ofType(K.QualifiedIdentifier)];
+		return type.$type === K.GenericType ? [...engine.query(type).$descendants.ofType(K.QualifiedIdentifier)] : [];
+	});
+}
+
+function vocabularyReference(heritage: Heritage, source: Source, within?: Span): string | undefined {
+	const { text, span } = source;
+	for (const name of qualifiedNames(heritage, source)) {
 		const at = span(name);
 		if (within !== undefined && (at === undefined || at.start < within.start || at.end > within.end)) continue;
 		const reference = text(name);
@@ -243,7 +252,7 @@ function vocabularyReference(heritage: ExtendsTypeClause.Parsed, source: Source,
 
 type PropertySignatureType = NonNullable<ReturnType<PropertySignature.Parsed['type']>>;
 
-type Annotation = ReturnType<PropertySignatureType['type']>;
+type Annotation = PropertySignatureType;
 
 function arrayType(type: Annotation | undefined, source: Source): boolean {
 	const { K } = source;
@@ -277,42 +286,44 @@ function stringLiterals(type: AliasType, source: Source): string[] | undefined {
 	return isNode(literal) && (literal.$type === K.StringSingle || literal.$type === K.StringDouble) ? [text(literal).slice(1, -1)] : undefined;
 }
 
-type HeritageType = ReturnType<ExtendsTypeClause.Parsed['types']>[number];
+type Heritage = NonNullable<ReturnType<InterfaceDeclaration.Parsed['extendsTypeClause']>>;
 
-function refinedValue(heritage: ExtendsTypeClause.Parsed, source: Source): string | undefined {
+type HeritageType = Heritage[number];
+
+function refinedValue(heritage: Heritage, source: Source): string | undefined {
 	const { K, text } = source;
-	for (const type of [heritage.types()].flat()) {
+	for (const type of heritage) {
 		if (!isNode(type) || type.$type !== K.GenericType || text(type.name()) !== REFINED_BY) continue;
-		const value = type.typeArguments()?.types()[1];
+		const value = type.typeArguments()[1];
 		const within = isNode(value) ? source.span(value) : undefined;
 		return within === undefined ? undefined : vocabularyReference(heritage, source, within);
 	}
 	return undefined;
 }
 
-function restatedKeys(heritage: ExtendsTypeClause.Parsed | undefined, source: Source): string[] {
+function restatedKeys(heritage: Heritage | undefined, source: Source): string[] {
 	const { K, text } = source;
 	if (heritage === undefined) return [];
-	return [heritage.types()].flat().flatMap((type: HeritageType) => {
+	return heritage.flatMap((type: HeritageType) => {
 		if (!isNode(type) || type.$type !== K.GenericType || text(type.name()) !== SUB_KIND_OF) return [];
-		const keys = type.typeArguments()?.types()[1];
+		const keys = type.typeArguments()[1];
 		return keys === undefined ? [] : (stringLiterals(keys, source) ?? []);
 	});
 }
 
-function heritageNames(heritage: ExtendsTypeClause.Parsed | undefined, source: Source): string[] {
+function heritageNames(heritage: Heritage | undefined, source: Source): string[] {
 	const { K, text } = source;
-	return heritage === undefined ? [] : [heritage.types()].flat().flatMap((type: HeritageType) => (!isNode(type) ? [] : [text(type.$type === K.GenericType ? type.name() : type)]));
+	return heritage === undefined ? [] : heritage.flatMap((type: HeritageType) => (!isNode(type) ? [] : [text(type.$type === K.GenericType ? type.name() : type)]));
 }
 
 function markerKey(declaration: InterfaceDeclaration.Parsed, source: Source): string | undefined {
 	const { K, text } = source;
 	const [member, ...rest] = declaration.body().members() ?? [];
 	if (member === undefined || rest.length > 0 || member.$type !== K.PropertySignature) return undefined;
-	const annotation = member.type()?.type();
+	const annotation = member.type();
 	if (!isNode(annotation) || annotation.$type !== K.LiteralType || text(annotation) !== 'true') return undefined;
 	const name = member.name();
-	if (typeof name === 'number' || name.$type === K.PropertyIdentifier) return text(name);
+	if (typeof name === 'number' || name.$type === K.Identifier) return text(name);
 	return name.$type === K.StringSingle || name.$type === K.StringDouble ? text(name).slice(1, -1) : undefined;
 }
 
@@ -322,16 +333,23 @@ function exportedFrom(statement: ExportStatementDefaultFrom.Parsed, source: Sour
 	return isNode(star) && star.$type === K.ExportStatementDefaultFromStarFrom ? text(star.source()).slice(1, -1) : undefined;
 }
 
+function genericTypesIn(typed: PropertySignatureType, source: Source): GenericType.Parsed[] {
+	const { K, engine } = source;
+	if (!isNode(typed)) return [];
+	const below = (engine.query as (node: object) => { readonly $descendants: { ofType(kind: number): Iterable<GenericType.Parsed> } })(typed).$descendants.ofType(K.GenericType);
+	return typed.$type === K.GenericType ? [typed, ...below] : [...below];
+}
+
 function slotted(typed: PropertySignatureType, source: Source): boolean {
-	const { K, engine, text } = source;
-	return [...engine.query(typed).$descendants.ofType(K.GenericType)].some((generic) => text(generic.name()) === SLOT);
+	const { text } = source;
+	return genericTypesIn(typed, source).some((generic) => text(generic.name()) === SLOT);
 }
 
 function references(typed: PropertySignatureType, source: Source): string[] {
-	const { K, engine, text } = source;
-	return [...engine.query(typed).$descendants.ofType(K.GenericType)].flatMap((generic) => {
+	const { K, text } = source;
+	return genericTypesIn(typed, source).flatMap((generic) => {
 		const name = generic.name();
-		const spelled = name.$type === K.NestedTypeIdentifier ? text(name) : '';
+		const spelled = name.$type === K.QualifiedIdentifier ? text(name) : '';
 		return spelled.startsWith('V.') ? [spelled.slice(2)] : [];
 	});
 }

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { type GrammarInput, type ModelNode, type ModelSlot, type Vocabulary, type VocabularySlot, canonicalFacts, derive, envelopeTargets, formsOf, readBindings, resolveFlags, resolveRoutes, unenteredForms, vocabularyDiagnostics } from '../index.ts';
+import type { ModelSlot } from '@sittir/model/node-model-portable';
+import { type GrammarInput, type ModelNode, type Vocabulary, type VocabularySlot, canonicalFacts, derive, envelopeTargets, formsOf, readBindings, resolveFlags, resolveRoutes, unenteredForms, vocabularyDiagnostics } from '../index.ts';
 import { guaranteedBy, writesText } from '../routes.ts';
 import { isNamedSlot } from '../facts.ts';
 import { EMPTY_VOCABULARY } from '../../__tests__/helpers/vocabulary.ts';

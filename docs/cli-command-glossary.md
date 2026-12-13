@@ -680,6 +680,22 @@ Time built trees in interleaved A/B process pairs under a fixed sampling policy,
 pnpm exec tsx packages/cli/src/cli.ts tool paired-refs <versions> [options]
 ```
 
+### `tool rebuild-gaps`
+
+Rebuild each top-level item of the generated files through the pinned builders and list what does not come back equal
+
+**Options**
+
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
+- `--file <path>` — one generated file, relative to the repository root
+- `--json` — print the report as one JSON line
+
+**Example**
+
+```sh
+pnpm exec tsx packages/cli/src/cli.ts tool rebuild-gaps [options]
+```
+
 ### `tool paired-reference`
 
 Create or update the master reference tree paired-refs measures as `reference`: a locked worktree, installed and built

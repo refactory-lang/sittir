@@ -9,7 +9,7 @@ import { runTemplateEmitter } from '../../../emitters/templates.ts';
 import { assemble, AssembleCtx, hydrateSlotRefs } from '../../assemble.ts';
 import { normalizeGrammar } from '../../normalize.ts';
 import { deriveSurface } from '../surface.ts';
-import { NO_JOINS } from '../join-seams/index.ts';
+import { NO_JOINS } from '@sittir/model/join-seams';
 
 const sym = (name: string) => ({ type: 'SYMBOL', name });
 const str = (value: string) => ({ type: 'STRING', value });

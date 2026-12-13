@@ -1,6 +1,6 @@
-import { NO_JOINS } from '../../../codegen/src/compiler/model/join-seams/index.ts';
+import { NO_JOINS } from '@sittir/model/join-seams';
 import type { GeneratedKindEntry } from '../../../codegen/src/dsl/symbol-table.ts';
-import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '../../../codegen/src/types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,14 +9,15 @@ import { describe, expect, it } from 'vitest';
 
 import { AssembledBranch, AssembledKeyword, AssembledPattern, stampConfigFacts } from '../../../codegen/src/compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../../../codegen/src/dsl/symbol-table.ts';
-import type { RenderRule, SimplifiedRule } from '../../../codegen/src/types/rule.ts';
+import type { RenderRule, SimplifiedRule } from '@sittir/model/rule';
 import type { NodeMap } from '../../../codegen/src/compiler/types.ts';
 import { emitRenderModule } from '../../../codegen/src/emitters/render-module.ts';
 import { emittedTemplates } from '../../../codegen/src/emitters/__tests__/support/emitted-templates.ts';
-import { concat, gate, slot, text } from '../../../codegen/src/emitters/render-body.ts';
+import { concat, gate, slot, text } from '@sittir/model/render-body';
 import { fixturesOutputPath } from '../validate/parity-fixtures.ts';
-import { makeNodeMapWith, withGeneratedIdTables } from '../../../codegen/src/__tests__/helpers/node-map-fixtures.ts';
-import { nativeCrateRelDir, stableGrammars } from '../../../codegen/src/grammars.ts';
+import { FIXTURE_LINE_ENDINGS, makeNodeMapWith, withGeneratedIdTables } from '../../../codegen/src/__tests__/helpers/node-map-fixtures.ts';
+import { stableGrammars } from '../../../codegen/src/grammars.ts';
+import { nativeCrateRelDir } from '@sittir/model/grammars';
 
 const repoRoot = fileURLToPath(new URL('../../../..', import.meta.url)).replace(/\/$/, '');
 
@@ -45,7 +46,9 @@ function makeMinimalNodeMap(kindEntries: readonly GeneratedKindEntry[]): NodeMap
 		nodes,
 		normalizedRules: { function_item: nameRenderRule },
 		externals: [],
-		word: undefined
+		word: undefined,
+		lineEndings: FIXTURE_LINE_ENDINGS,
+		fixedNameLiterals: {}
 	} as unknown as NodeMap;
 }
 
@@ -67,7 +70,9 @@ function makeRequiredChildrenNodeMap(kindEntries: readonly GeneratedKindEntry[])
 		nodes,
 		normalizedRules: { required_child_parent: parentRenderRule },
 		externals: [],
-		word: undefined
+		word: undefined,
+		lineEndings: FIXTURE_LINE_ENDINGS,
+		fixedNameLiterals: {}
 	} as unknown as NodeMap;
 }
 
@@ -94,7 +99,9 @@ function makeOptionalChildrenNodeMap(kindEntries: readonly GeneratedKindEntry[])
 		nodes,
 		normalizedRules: { optional_child_parent: parentRenderRule },
 		externals: [],
-		word: undefined
+		word: undefined,
+		lineEndings: FIXTURE_LINE_ENDINGS,
+		fixedNameLiterals: {}
 	} as unknown as NodeMap;
 }
 
@@ -121,7 +128,9 @@ function makeRepeatedChildrenNodeMap(kindEntries: readonly GeneratedKindEntry[])
 		nodes,
 		normalizedRules: { repeated_child_parent: parentRenderRule },
 		externals: [],
-		word: undefined
+		word: undefined,
+		lineEndings: FIXTURE_LINE_ENDINGS,
+		fixedNameLiterals: {}
 	} as unknown as NodeMap;
 }
 
@@ -151,7 +160,9 @@ function makeOptionalRepeatedChildrenNodeMap(kindEntries: readonly GeneratedKind
 		nodes,
 		normalizedRules: { optional_repeated_child_parent: parentRenderRule },
 		externals: [],
-		word: undefined
+		word: undefined,
+		lineEndings: FIXTURE_LINE_ENDINGS,
+		fixedNameLiterals: {}
 	} as unknown as NodeMap;
 }
 
@@ -170,7 +181,9 @@ function makeTokenOnlyChildrenNodeMap(kindEntries: readonly GeneratedKindEntry[]
 		nodes,
 		normalizedRules: { token_child_parent: parentRenderRule },
 		externals: [],
-		word: undefined
+		word: undefined,
+		lineEndings: FIXTURE_LINE_ENDINGS,
+		fixedNameLiterals: {}
 	} as unknown as NodeMap;
 }
 

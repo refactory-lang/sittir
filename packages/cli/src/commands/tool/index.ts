@@ -38,6 +38,7 @@ import { phantomKinds } from './phantom-kinds.ts';
 import { portableAdmission } from './portable-admission.ts';
 import { portableConformance } from './portable-conformance.ts';
 import { probeKind } from './probe-kind.ts';
+import { rebuildGaps } from './rebuild-gaps.ts';
 import { probeParity } from './probe-parity.ts';
 import { probeStages } from './probe-stages.ts';
 import { probeValidate } from './probe-validate.ts';
@@ -95,6 +96,7 @@ export const toolModules: readonly CommandModule[] = [
 	outputGate,
 	overrideCensus,
 	pairedRefs,
+	rebuildGaps,
 	pairedReference,
 	phantomKinds,
 	portableAdmission,

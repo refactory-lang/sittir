@@ -23,10 +23,10 @@
 import type { AnyUntypedNode, NodeTrivia } from '@sittir/types';
 import { isNode, listSeparatorOf, nodeText, placeOf, spanOf, spelledMember } from '@sittir/common/utils';
 import type { TreeHandle } from '@sittir/common/utils';
-import type { FactoryShape, FactorySlotMeta } from '../codegen-surface.ts';
+import type { FactorySlotMeta } from '../codegen-surface.ts';
+import type { FactoryShape } from '@sittir/model/node-model-members';
 import { load } from '../codegen-surface.ts';
 
-const { storageKeyOf } = await load('modelNodeMap');
 import { requireGrammarModule, type FactoryEntry } from '../grammar-internals.ts';
 import { deriveRuleKinds } from './render-bodies.ts';
 
@@ -77,6 +77,7 @@ import { KindCases, type CasesByKind } from './kind-cases.ts';
 import { leafTextDiff, leafTextsOf } from './leaf-text.ts';
 import { sourceSpans } from '@sittir/common';
 import { measureRoundtrip, type RoundtripProfile } from './roundtrip-profile.ts';
+import { storageKeyOf } from '@sittir/model/node-map';
 
 /**
  * Which factory surface a run builds through: `raw` calls each kind's raw

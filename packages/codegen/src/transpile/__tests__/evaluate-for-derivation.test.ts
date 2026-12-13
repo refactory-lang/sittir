@@ -2,10 +2,12 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
-import { grammarPackage, type GrammarName } from '../../grammars.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { grammarPackage } from '../../grammars.ts';
+import type { GrammarName } from '@sittir/model/grammars';
 import { sourceChain } from '../../dsl/conflict-resolutions.ts';
-import { canonical, evaluateForDerivation, grammarHash, type GrammarDerivationInputs } from '../evaluate-for-derivation.ts';
+import { evaluateForDerivation, grammarHash, type GrammarDerivationInputs } from '../evaluate-for-derivation.ts';
+import { canonical } from '@sittir/model/evaluate-for-derivation';
 import { treeSitterCliVersion } from '../tree-sitter-cli.ts';
 import { treeSitterPruned } from '../prune-grammar-json.ts';
 

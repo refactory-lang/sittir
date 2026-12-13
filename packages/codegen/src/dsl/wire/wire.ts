@@ -1,14 +1,16 @@
+import type { SittirRuleFn } from '@sittir/model/wire';
 import { renameRefs, type AliasSite, type CopyEffect, type Effect, type Lead, type RecordedAlias, type RecordedBindingEffect } from '../verbs/effects.ts';
 import { copyNameOf, enlistWholeCopies, mintLists, VerbRefusal } from '../verbs/copy.ts';
 import { withHoistedAnnotation } from '../annotations.ts';
-import { isPrecWrapperType, type RuntimeRule } from '../../types/runtime-shapes.ts';
-import type { AnyRule } from '../../types/rule.ts';
-import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
+import { isPrecWrapperType } from '@sittir/model/runtime-shapes';
+import { type RuntimeRule } from '@sittir/model/runtime-shapes';
+import type { AnyRule } from '@sittir/model/rule';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { RuleWalker } from '../rule-walker.ts';
 import { transform as transformFn, withDirectVariants } from '../transform/transform.ts';
 import { isPreference, type PreferencePlaceholder } from '../primitives/preference.ts';
 import { INDENT_KEY, LABELS_KEY, type OptionsConfig } from './options-block.ts';
-import type { ReparseHostsConfig } from './reparse-hosts.ts';
+import type { ReparseHostsConfig } from '@sittir/model/reparse-hosts';
 import type { IsPreferencePath } from '../primitives/preference-path.ts';
 import { parseSpacingAddress } from '../primitives/spacing.ts';
 import { isFieldPlaceholder } from '../primitives/field.ts';
@@ -35,7 +37,8 @@ import { assertNoRenamedExternal, liftRenames, resolveLiftNames, type LiftName }
 import { divergeSharedLifts } from './shared-lifts.ts';
 import { foldedDisplays } from './hidden-displays.ts';
 import { keywordRuleName, resolveKeywordNames, spelledKeywordRuleName } from './keyword-names.ts';
-import { aliasOf, isBlank, isComplexBody, isParserHiddenName, onlyAliasedSymbols, rulesEqual, precedenceEntryOf, symbolNames, unwrapPrec, type SymbolSource } from '../rule-patterns.ts';
+import { aliasOf, isBlank, isComplexBody, onlyAliasedSymbols, rulesEqual, precedenceEntryOf, symbolNames, unwrapPrec, type SymbolSource } from '../rule-patterns.ts';
+import { isParserHiddenName } from '@sittir/model/rule-patterns';
 import { predictedSymbolSourceOf } from '../symbol-table.ts';
 import { getEnrichElementSupertypes, getEnrichFieldBackings, getEnrichHiddenSubsequences, getEnrichMints, getEnrichRuleOrigins, getEnrichTextTokens, getEnrichVisibleSubsequenceSources, getEnrichWhitespace, nativeRuleFn, type AuthoredFieldSite, type GrammarResult } from '../enrich.ts';
 import type { WhitespaceCollision } from '../whitespace.ts';
@@ -54,11 +57,12 @@ import { relabelledArm, seedAutomaticVariants, withoutAutomaticVariants, without
 import { polymorphVisibleName } from '../arm-names.ts';
 import { extrasClosure } from '../extras.ts';
 import { collectSymbolRefs } from '../../util/reachable-rules.ts';
-import type { GrammarJson, GrammarRule, SymbolRule, AuthoringRule } from '../../grammar-shapes/grammar-json.ts';
+import type { GrammarJson, GrammarRule, SymbolRule } from '@sittir/model/grammar-json';
+import type { AuthoringRule } from '../../grammar-shapes/authoring-rule.ts';
 import type { IsPath, TransformPatchMap } from '../../grammar-shapes/path-type.ts';
 import { ruleCauseOf, type RuleCauseDeclaration } from '../primitives/rule-cause.ts';
 import { baseRulesOf, VERIFIED_TREE_SITTER } from '../shared.ts';
-import { STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 
 export type RenderAsConfig = ($: Record<string, AuthoringRule>) => Record<string, unknown>;
 
@@ -1159,7 +1163,6 @@ export interface WiredOpts {
 	readonly __wireContext__?: WireContext;
 }
 
-export type SittirRuleFn = ($: any, previous?: any) => unknown;
 type RuleFn = SittirRuleFn;
 type DollarFn<T> = (this: unknown, $: unknown, previous?: T) => T;
 

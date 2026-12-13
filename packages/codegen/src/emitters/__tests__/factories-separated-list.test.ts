@@ -16,7 +16,7 @@ import { stampConfigFacts } from '../../compiler/model/node-map.ts';
 
 import { collectGeneratedKindEntries } from '../../dsl/symbol-table.ts';
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
-import { CHOICE, PATTERN, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, PATTERN, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import { emitFactories } from '../../__tests__/helpers/emit-factories.ts';
 import {
@@ -28,7 +28,7 @@ import {
 	type SeparatedListElementRule,
 	storageNodeOf
 } from '../../compiler/model/node-map.ts';
-import type { RenderRule, SimplifiedRule } from '../../types/rule.ts';
+import type { RenderRule, SimplifiedRule } from '@sittir/model/rule';
 import {kindIdTablesOf, makeNodeMapWith, withIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
 

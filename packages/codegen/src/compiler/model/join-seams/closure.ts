@@ -1,4 +1,4 @@
-import type { GrammarRule } from '../../../grammar-shapes/grammar-json.ts';
+import type { GrammarRule } from '@sittir/model/grammar-json';
 import {
 	ENTRY,
 	type Entries,

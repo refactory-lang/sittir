@@ -1,6 +1,6 @@
 import { ruleListParts } from '../dsl/rule-patterns.ts';
 import { diagnoseStage } from './diagnostics/grammar-diagnostics.ts';
-import type { GrammarDiagnostic } from '../types/diagnostics.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import type { EvaluationStages, RuleCatalog, StageEvaluation } from './types.ts';
 
 export interface StageDiagnosis {

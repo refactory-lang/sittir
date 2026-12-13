@@ -3,7 +3,7 @@ import type { NodeMap } from '../compiler/types.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { snakeToCamel } from '../compiler/model/node-map.ts';
 import { admitsDepth, type RenderRules } from '../compiler/model/render-rules.ts';
-import { findEntryForKindName, findEntryForLiteralText, type KindEntryLike } from '../dsl/symbol-table.ts';
+import { findEntryForKindName, findEntryForLiteralText, type KindEntryLike } from '@sittir/model/symbol-table';
 import { supertypeMembersByDisplayName, type SupertypeMembers } from '../compiler/model/supertype-members.ts';
 import { displayedKinds } from '../compiler/model/display-name.ts';
 import {

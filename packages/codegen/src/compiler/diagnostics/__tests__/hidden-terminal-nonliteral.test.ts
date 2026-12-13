@@ -4,7 +4,7 @@ import type { RawGrammar } from '../../types.ts';
 import { evaluatePackage } from '../../../dsl/evaluate-package.ts';
 import { diagnoseEvaluationStages } from '../../stage.ts';
 import { allGrammars, grammarPackage } from '../../../grammars.ts';
-import type { Rule } from '../../../types/rule.ts';
+import type { Rule } from '@sittir/model/rule';
 
 type R = Rule<'evaluate'>;
 const pattern = (value: string) => ({ type: 'PATTERN', value }) as unknown as R;

@@ -6726,14 +6726,14 @@ export interface TemplateType {
 
 export interface TemplateLiteralType {
 	readonly $type: TSKindId.TemplateLiteralType;
-	readonly _elements: readonly (TemplateChars | TemplateType)[];
+	readonly _elements: readonly (TemplateChars | EscapeSequence | TemplateType)[];
 	readonly __slotNames__?: {
 		readonly _elements: 'elements';
 	};
 	readonly __slotHints__?: {
-		readonly elements: SlotHint<(T.TemplateChars | T.TemplateType)[], false, true>;
+		readonly elements: SlotHint<(T.TemplateChars | T.EscapeSequence | T.TemplateType)[], false, true>;
 	};
-	readonly elements: () => readonly (TemplateChars | TemplateType)[];
+	readonly elements: () => readonly (TemplateChars | EscapeSequence | TemplateType)[];
 }
 
 export interface InferType {
@@ -22664,17 +22664,27 @@ export namespace TemplateLiteralType {
 	}
 	export type Loose = LooseFor<TSKindId.TemplateLiteralType>;
 	export type LooseConfig = LooseConfigFor<TSKindId.TemplateLiteralType>;
-	export type BuildArgs = [...children: Admit<(T.TemplateChars | T.TemplateType)[]>];
+	export type BuildArgs = [...children: Admit<(T.TemplateChars | T.EscapeSequence | T.TemplateType)[]>];
 	export type LooseArgs =
 		| [
 				...children: (
 					| T.TemplateLiteralType.Loose
-					| LooseValue<T.TemplateChars | T.TemplateType, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					| LooseValue<
+							T.TemplateChars | T.EscapeSequence | T.TemplateType,
+							T.LeafScalarMap,
+							T.LeafStringMap,
+							T.NamespaceMap
+					  >
 				)[]
 		  ]
 		| [
 				children: Readonly<
-					LooseValue<T.TemplateChars | T.TemplateType, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]
+					LooseValue<
+						T.TemplateChars | T.EscapeSequence | T.TemplateType,
+						T.LeafScalarMap,
+						T.LeafStringMap,
+						T.NamespaceMap
+					>[]
 				>
 		  ];
 	export type Kind = TSKindId.TemplateLiteralType;

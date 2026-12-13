@@ -1,6 +1,6 @@
-import type { SerializedNodeModel } from '../codegen-surface.ts';
+import type { NodeModelRecord } from '@sittir/model/node-model';
 
-export type DisplayFamilies = SerializedNodeModel['displayUnions'];
+export type DisplayFamilies = NodeModelRecord['displayUnions'];
 
 export function displayStorageKinds(display: string, families: DisplayFamilies): readonly string[] {
 	const members = families[display]?.filter((member) => !member.literal).map((member) => member.storage) ?? [];

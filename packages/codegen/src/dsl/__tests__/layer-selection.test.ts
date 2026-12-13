@@ -3,11 +3,13 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { BINDINGS_FILE } from '../../bindings/facts.ts';
-import { REGENERATE_BINDINGS_COMMAND, StaleBindingsError } from '../../bindings/hash.ts';
-import { BINDINGS_MODULE, GRAMMAR_ENTRY, grammarPackage, layerPath, topLayerPath } from '../../grammars.ts';
+import { StaleBindingsError } from '../../bindings/hash.ts';
+import { REGENERATE_BINDINGS_COMMAND } from '@sittir/model/hash';
+import { grammarPackage, layerPath, topLayerPath } from '../../grammars.ts';
+import { BINDINGS_MODULE, GRAMMAR_ENTRY } from '@sittir/model/grammars';
 import { compileForGeneration } from '../../generate.ts';
 import { evaluate } from '../evaluate.ts';
-import { NO_FILE_TYPES } from '../../compiler/upstream-file-types.ts';
+import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
 import { writeSittirGrammarPackage } from '../../__tests__/helpers/sittir-grammar.ts';
 
 const evaluations = vi.hoisted(() => ({ count: 0 }));

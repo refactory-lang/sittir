@@ -2,21 +2,12 @@ import type { LayerRecords } from '../layer-record.ts';
 import type { DisplayFamilies } from '../rule-transforms.ts';
 import { isPreference } from '../primitives/preference.ts';
 import { formatPreferencePath, parsePreferencePath } from '../primitives/preference-path.ts';
-import { fieldNames, fieldThrough, isRecord, subtypeNames, supertypesOf, transparentReach, type GrammarRecord } from '../rule-patterns.ts';
+import { fieldThrough, subtypeNames, supertypesOf, transparentReach } from '../rule-patterns.ts';
+import { fieldNames, isRecord, type GrammarRecord } from '@sittir/model/rule-patterns';
 import { LABELS_KEY } from '../wire/options-block.ts';
 import { groupLiftNames } from '../annotations.ts';
 import { REPARSE_HOST_PRIORITY } from '../wire/reparse-hosts.ts';
-
-export interface LeadWithin {
-	readonly field: string | null;
-	readonly admits: readonly LeadMatch[];
-}
-
-export interface LeadMatch {
-	readonly kind: string;
-	readonly within?: LeadWithin;
-	readonly as?: string;
-}
+import type { LeadMatch } from '@sittir/model/effects';
 
 export interface Lead {
 	readonly list: string;

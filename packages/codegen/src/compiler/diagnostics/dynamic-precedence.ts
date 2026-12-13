@@ -1,5 +1,5 @@
 import { sourceChain } from '../../dsl/conflict-resolutions.ts';
-import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import type { RawGrammar } from '../types.ts';
 import { authoredRuleNames } from './rule-causes.ts';
 

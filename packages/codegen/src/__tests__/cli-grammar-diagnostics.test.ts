@@ -14,7 +14,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { runCodegenCli } from '../run-codegen.ts';
-import type { GrammarDiagnostic } from '../compiler/diagnostics/grammar-diagnostics.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 
 /** Build a minimal-but-valid GrammarDiagnostic for preflight gate tests. */
 function makeDiagnostic(code: string, opts: { canProceed?: boolean; ownerKind?: string } = {}): GrammarDiagnostic {

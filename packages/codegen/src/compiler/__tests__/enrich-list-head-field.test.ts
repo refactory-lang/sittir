@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
 import { unwrapPrec } from '../../dsl/rule-patterns.ts';
-import { FIELD, REPEAT, SEQ, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { FIELD, REPEAT, SEQ, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { grammarPackage } from '../../grammars.ts';
 import { evaluateSittirGrammar } from '../../__tests__/helpers/sittir-grammar.ts';
 import type { RawGrammar } from '../types.ts';

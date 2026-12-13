@@ -1,9 +1,9 @@
-import type { RenderRule } from '../../types/rule.ts';
+import type { RenderRule } from '@sittir/model/rule';
 import { withGeneratedIdTablesNode, withParseName } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { describe, it, expect } from 'vitest';
 import { emitConsts } from '../consts.ts';
 import type { NodeMap } from '../../compiler/types.ts';
-import { CHOICE, PATTERN, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, PATTERN, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import {
 	AssembledBranch,
 	AssembledPattern,
@@ -19,11 +19,15 @@ const BODY: RenderRule = { type: SYMBOL, name: 'x' };
 function makeNodeMap(nodes: [string, AssembledNode][]): NodeMap {
 	return {
 		name: 'test',
+		root: null,
+		displayUnions: new Map(),
+		fixedNameLiterals: {},
 		fileTypes: [],
 		irSurface: undefined!,
 		layout: new Set(),
-		spelledTrivia: undefined,
+		spelledTrivia: null,
 		reservedWordsets: {},
+		relaxedKeywords: {},
 		polymorphVariants: {},
 		fieldAliasMap: {},
 		nodes: new Map(nodes),

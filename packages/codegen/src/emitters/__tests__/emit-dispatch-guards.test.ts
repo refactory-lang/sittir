@@ -3,7 +3,8 @@ import { dispatchNodeMapByTaxonomy, type NodeDispatchEmitters } from '../emit.ts
 import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { EmitCollector, emitShapeFailure } from '../../compiler/diagnostics/emit-diagnostics.ts';
 import { assemblePredicted, predictedRawGrammarOf } from '../../__tests__/helpers/linked.ts';
-import { EmitHaltedError, type GrammarDiagnostic } from '../../types/diagnostics.ts';
+import { EmitHaltedError } from '../../types/diagnostics.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 
 const S = (value: string) => ({ type: 'STRING', value });
 const sym = (name: string) => ({ type: 'SYMBOL', name });

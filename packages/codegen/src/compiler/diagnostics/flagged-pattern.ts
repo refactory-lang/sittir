@@ -1,4 +1,4 @@
-import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import type { FlaggedPattern, RawGrammar } from '../types.ts';
 import { positionsWithin, rulePositionsOf, type RuleNode } from './rule-positions.ts';
 

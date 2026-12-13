@@ -1,7 +1,8 @@
-import { isBlankVariantName } from '../../dsl/primitives/variant.ts';
+import { isBlankVariantName } from '@sittir/model/variant';
 import type { PortableMountCall } from '@sittir/types';
 import type { NodeMap } from '../types.ts';
-import { EmitHaltedError, type GrammarDiagnostic } from '../../types/diagnostics.ts';
+import { EmitHaltedError } from '../../types/diagnostics.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import {
 	storageNodeOf,
 	AbstractAssembledCompound,
@@ -23,6 +24,7 @@ import { lowerCamelCase } from './casing.ts';
 import type { KindEnumEntry } from './kind-discriminant.ts';
 import { valueStorageOf } from './field-storage.ts';
 import { exportedIrKeyOf } from './surface.ts';
+import type { Seat } from '@sittir/model/node-model-members';
 
 export interface ValueArm {
 	readonly via: 'value';
@@ -461,16 +463,6 @@ export function tupleSeatOf(node: AssembledNode, nodeMap: NodeMap): readonly Fla
 		seats.push({ slot, group });
 	}
 	return seats;
-}
-
-export interface Seat {
-	readonly kind: string;
-	readonly shape: 'arm' | 'flatten' | 'elements' | 'tuple' | 'forwarded';
-	readonly mount?: string;
-	readonly seated?: true;
-	readonly call?: PortableMountCall;
-	readonly nested?: Readonly<Record<string, PortableMountCall>>;
-	readonly always?: true;
 }
 
 export interface SeatSource {

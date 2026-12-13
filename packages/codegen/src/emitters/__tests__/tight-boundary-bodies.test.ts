@@ -3,8 +3,8 @@ import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../..
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { computeNodeSCC } from '../../compiler/scc.ts';
 import { resolveRenderRules, whitespaceTextOf } from '../../compiler/model/render-rules.ts';
-import { NO_JOINS, type JoinFacts } from '../../compiler/model/join-seams/index.ts';
-import type { RuleId } from '../../types/rule.ts';
+import { NO_JOINS, type JoinFacts } from '@sittir/model/join-seams';
+import type { RuleId } from '@sittir/model/rule';
 import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { runTemplateEmitter, stampStaticSpacing } from '../templates.ts';
 import type { Body } from '@sittir/model/render-body';

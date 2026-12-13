@@ -25,44 +25,24 @@ import type {
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { Delimiter } from '@sittir/model/delimiter';
 import { builtSlots, builtSteps, buildsOnlyItem, holds, portablePathHasFacts, readableEntries, textBuilt } from '@sittir/common/engine';
-import type { ChildTest, GrammarRoutes, SlotRoute, ReadEntry, SlotStep } from '../../../bindings/routes.ts';
+import type { ChildTest, GrammarRoutes, SlotRoute, ReadEntry } from '../../../bindings/routes.ts';
+import type { SlotStep } from '@sittir/model/node-model-portable';
 import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, heldSteps, modelNode, mountHoldersOf, portableClaims, reachedBy, shownSlots, spelledMemberText, VALUE, valueTokensOf, writesText, type Guaranteed, type MountHolder } from '../../../bindings/routes.ts';
 import { slotSubjectOf, tableReadEntries, type PortableFactRecord } from './read-tests.ts';
 import { portableSpelledFactOf } from './spelled-facts.ts';
 import type { Body } from '@sittir/model/render-body';
 import { nodeSlotShapeOf } from '../../render-module.ts';
-import type { ModelMount, ModelSlot, SlotModel, TemplateFact } from '../../../bindings/facts.ts';
+import type { SlotModel, TemplateFact } from '../../../bindings/facts.ts';
+import type { ModelMount, ModelSlot } from '@sittir/model/node-model-portable';
 import type { VocabularyScalar } from '../../../bindings/vocabulary.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { forwardedTargetKind } from '../../../compiler/model/shared.ts';
-import { CHOICE, SEQ, STRING } from '../../../types/rule-types.ts'; // @rule-type-consts
-import {
-	AbstractAssembledCompound,
-	AssembledLexedPattern,
-	AssembledPattern,
-	AssembledSupertype,
-	buildableMembersOf,
-	hasOptionalElements,
-	isDelimiterToken,
-	isMultiple,
-	isNodeRef,
-	isNonEmpty,
-	isRequired,
-	isTerminalValue,
-	memberOf as canonicalMemberOf,
-	slotFilledWhenOmitted,
-	storageKeyOf,
-	storageKindOfRef,
-	storageKindOfValue,
-	storageNodeOf,
-	surfaceNodeOf,
-	valueParseKindsOf,
-	type AssembledNode,
-	type AssembledNonterminal,
-	type NodeRef
-} from '../../../compiler/model/node-map.ts';
+import { CHOICE, SEQ, STRING } from '@sittir/model/rule-types'; // @rule-type-consts
+import { AbstractAssembledCompound, AssembledLexedPattern, AssembledPattern, AssembledSupertype, buildableMembersOf, hasOptionalElements, isDelimiterToken, isMultiple, isNodeRef, isNonEmpty, isRequired, isTerminalValue, memberOf as canonicalMemberOf, slotFilledWhenOmitted, storageKindOfRef, storageKindOfValue, storageNodeOf, surfaceNodeOf, valueParseKindsOf, type AssembledNode, type AssembledNonterminal, type NodeRef } from '../../../compiler/model/node-map.ts';
+import { storageKeyOf } from '@sittir/model/node-map';
 import { wrapperChainFor } from '../../../compiler/model/wrapper-chain.ts';
-import { includesNonEmpty, patternDfa, type PatternDfa } from '../../../compiler/model/pattern-automaton.ts';
+import { includesNonEmpty, patternDfa } from '../../../compiler/model/pattern-automaton.ts';
+import type { PatternDfa } from '@sittir/model/pattern-automaton';
 import { slotResolverKinds } from '../../../compiler/model/from.ts';
 import { interiorSlotGuards, collidesWithEarlier, interiorTextForm, type RoutedTextForm, numberSlotsSpellValue, readsEveryInteger, wholeTextPattern } from '../../interior.ts';
 import { DECIMAL_PARTS, kindNumberShape, numberSpelling, numericSlotShape, slotPattern, wholeTextShape, type NumberShape } from '../../../compiler/model/interior.ts';

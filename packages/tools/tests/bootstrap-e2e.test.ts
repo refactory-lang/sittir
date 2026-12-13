@@ -16,7 +16,7 @@ import { GrammarDiagnosticError } from '../../codegen/src/compiler/diagnostics/g
 import { generate } from '../../codegen/src/generate.ts';
 import { surfaceCompilation, surfaceDiagnosis } from '../../codegen/src/emitters/surface/diagnostics.ts';
 import type { GeneratedIdTables } from '../../codegen/src/dsl/symbol-table.ts';
-import type { GrammarDiagnostic } from '../../codegen/src/types/diagnostics.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { grammarPackageFiles, type GrammarTemplateVars } from '../src/bootstrap/templates.ts';
 
 const codegenRequire = createRequire(resolve(__dirname, '../../codegen/package.json'));

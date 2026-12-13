@@ -55,7 +55,8 @@
  *   1  at least one DRIFT found (stale commit or predicate regression)
  */
 
-import { assertGrammar, stableGrammars, type GrammarName } from '@sittir/codegen/grammars';
+import { assertGrammar, stableGrammars } from '@sittir/codegen/grammars';
+import type { GrammarName } from '@sittir/model/grammars';
 import { load, buildSimplifiedGrammar, storageNodeOf } from '../codegen-surface.ts';
 import { loadNodeModel } from '../validate/common.ts';
 

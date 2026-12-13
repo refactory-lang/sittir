@@ -10,7 +10,8 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
-import type { AuthoringRule, ChoiceRule, GrammarRule, SeqRule, SymbolRule } from '../codegen/src/grammar-shapes/grammar-json.ts';
+import type { AuthoringRule } from '../codegen/src/grammar-shapes/authoring-rule.ts';
+import type { ChoiceRule, GrammarRule, SeqRule, SymbolRule } from '@sittir/model/grammar-json';
 import {
 	field,
 	alias,
@@ -75,6 +76,11 @@ const USING_IDENTIFIER_WITNESSES = [
 	{ text: 'x = using;\n', form: ['using'], kind: 'primary_expression' },
 	{ text: 'f(using);\n', form: ['using'], kind: 'primary_expression' },
 	{ text: 'x = using.y;\n', form: ['using'], kind: 'primary_expression' }
+] as const;
+const TEMPLATE_LITERAL_TYPE_ESCAPE_WITNESSES = [
+	{ text: 'type A = `\\\\${string}`;\n', form: ['`', { symbol: 'escape_sequence' }, { symbol: 'template_type' }, '`'], kind: 'template_literal_type' },
+	{ text: 'type A = `\\${string}`;\n', form: ['`', { symbol: 'escape_sequence' }, { symbol: 'template_type' }, '`'], kind: 'template_literal_type' },
+	{ text: 'type A = `${string}\\n${number}`;\n', form: ['`', { symbol: 'template_type' }, { symbol: 'escape_sequence' }, { symbol: 'template_type' }, '`'], kind: 'template_literal_type' }
 ] as const;
 const RESERVED_SHORTHAND = 'ECMAScript 13.2.5 PropertyDefinition: the shorthand is an IdentifierReference, which excludes every ReservedWord';
 const RESERVED_BINDING = 'ECMAScript 14.3.3 BindingProperty: the shorthand is a SingleNameBinding, whose BindingIdentifier excludes every ReservedWord';
@@ -828,6 +834,9 @@ export default grammar(enrich(base), wire({
 			const [point, leadingPoint, scientific, digits] = decimal.members;
 			return token(choice(hex, point, leadingPoint, scientific, seq('0', /0*[1-7][0-7]*/), digits, ...radixes));
 		}),
+		template_literal_type: reauthored('rejects-valid-syntax', TEMPLATE_LITERAL_TYPE_ESCAPE_WITNESSES, ($) =>
+			seq('`', field('elements', repeat(choice(alias($._template_chars, $.string_fragment), $.escape_sequence, $.template_type))), '`')
+		),
 		primary_expression: reauthored('rejects-valid-syntax', USING_IDENTIFIER_WITNESSES, ($, original) =>
 			choice(choice(...original.members[0].members, alias('using', $.identifier)), ...original.members.slice(1))
 		),
@@ -1127,7 +1136,7 @@ export default grammar(enrich(base), wire({
 	renderAs: (_$) => ({
 		html_comment: /<!--[\s\S]*?-->/,
 		jsx_text: /[^{}<>]+/,
-		_template_chars: token.immediate(/[^`\\$]+/),
+		_template_chars: token.immediate(/(?:[^`\\$]|\$+[^`\\${])+\$*|\$+/),
 		_automatic_semicolon: string('\n'),
 		_function_signature_automatic_semicolon: string('\n')
 	}),

@@ -1950,7 +1950,7 @@ const _K57: readonly string[] = [
 	'mapped_type',
 	'infer_type'
 ];
-const _K58: readonly string[] = ['template_type'];
+const _K58: readonly string[] = ['escape_sequence', 'template_type'];
 const _K59: readonly string[] = ['identifier', 'this', 'predefined_type'];
 const _K60: readonly string[] = [
 	'type_query_subscript_expression',
@@ -6804,7 +6804,7 @@ export function coerceToTemplateLiteralType(
 		return Array.isArray(v) ? v : [v];
 	})();
 	return F.buildTemplateLiteralType(
-		...(_resolveMany<T.TemplateChars | T.TemplateType>(_elems, _K33, _K58) as unknown as Parameters<
+		...(_resolveMany<T.TemplateChars | T.EscapeSequence | T.TemplateType>(_elems, _K33, _K58) as unknown as Parameters<
 			typeof F.buildTemplateLiteralType
 		>)
 	);

@@ -1,9 +1,10 @@
 import { regexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import type { AssembledAlias } from '../compiler/model/node-map.ts';
-import { findOwnKindEntry } from '../dsl/symbol-table.ts';
+import { findOwnKindEntry } from '@sittir/model/symbol-table';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
-import type { AuthoredCompound, FullForm } from '../compiler/model/node-map.ts';
+import type { AuthoredCompound } from '../compiler/model/node-map.ts';
+import type { FullForm } from '@sittir/model/node-model-members';
 import type { NodeMap } from '../compiler/types.ts';
 import { builtFromText } from './built-from-text.ts';
 import { hasOptionalElements, isBuilderTextLeaf, isSupertypeCopy } from '../compiler/model/node-map.ts';
@@ -53,6 +54,7 @@ import { keywordPresenceKind, resolveFieldStorageInfo } from '../compiler/model/
 import { siblingLeads } from '../compiler/model/spelled-trivia.ts';
 import type { TriviaSibling } from '../compiler/model/spelled-trivia.ts';
 import { bareSlotKinds, slotResolverKinds } from '../compiler/model/from.ts';
+import type { TextKindCheck } from '@sittir/model/from';
 
 export interface EmitFromConfig extends InnerSideCtx {
 	grammar: string;
@@ -1234,18 +1236,8 @@ interface LeafRegistry {
 	readonly textChecks: readonly TextKindCheck[];
 }
 
-export interface TextKindCheck {
-	readonly kind: string;
-	readonly values?: readonly string[];
-	readonly pattern?: RegExp;
-}
-
 export function leafTextChecks(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly TextKindCheck[] {
 	return buildLeafRegistryEntries(nodeMap, kindEntries).textChecks;
-}
-
-export function textCheckAccepts(check: TextKindCheck, text: string): boolean {
-	return check.values !== undefined ? check.values.includes(text) : check.pattern?.test(text) === true;
 }
 
 function buildLeafRegistryEntries(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): LeafRegistry {

@@ -1,4 +1,4 @@
-import type { GrammarJson } from './grammar-json.ts';
+import type { GrammarJson } from '@sittir/model/grammar-json';
 
 export const pythonGrammarShape = {
 	name: 'python',

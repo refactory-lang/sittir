@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, it, expect, vi } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 
 vi.mock('../generated-metadata.ts', async () => {
 	const actual = await vi.importActual<typeof import('../generated-metadata.ts')>('../generated-metadata.ts');

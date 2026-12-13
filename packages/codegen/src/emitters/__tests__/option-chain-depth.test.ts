@@ -8,7 +8,7 @@ import { resolveRenderRules, whitespaceTextOf } from '../../compiler/model/rende
 import { collectSitePreferences } from '../../compiler/model/site-preferences.ts';
 import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { stampStaticSpacing } from '../templates.ts';
-import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
+import { NO_JOINS } from '@sittir/model/join-seams';
 import { emitAll, type EmitAllResult } from '../emit.ts';
 import { probeDiagnostics, type TypeCheckDiagnostic } from '../../typecheck.ts';
 import { REPO_ROOT } from '../../grammars.ts';

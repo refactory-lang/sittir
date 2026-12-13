@@ -6,7 +6,8 @@ import { normalizeGrammar } from '../compiler/normalize.ts';
 import { assemble, AssembleCtx } from '../compiler/assemble.ts';
 import { loadGeneratedIdTables } from '../compiler/generated-metadata.ts';
 import { projectSlotNaming, storageNodeOf, type AssembledNonterminal } from '../compiler/model/node-map.ts';
-import { assertGrammar, grammarPackage, stableGrammars, type GrammarName } from '../grammars.ts';
+import { assertGrammar, grammarPackage, stableGrammars } from '../grammars.ts';
+import type { GrammarName } from '@sittir/model/grammars';
 import { evaluatePackage } from '../dsl/evaluate-package.ts';
 
 

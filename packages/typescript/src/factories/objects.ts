@@ -173,7 +173,7 @@ export const _leafRe_buildIdentifier =
 export const _leafRe_buildNumberDecimal = /^(?:(?:[0-9](_?[0-9])*))$/u;
 export const _leafRe_buildHtmlComment = /^(?:(?:<!--[\x09-\x0D\x20\x00-\x08\x0E-\x1F\x21-\u{10FFFF}]*?-->))$/u;
 export const _leafRe_buildJsxText = /^(?:(?:[^{}<>]+))$/u;
-export const _leafRe_buildTemplateChars = /^(?:(?:[^`\\$]+))$/u;
+export const _leafRe_buildTemplateChars = /^(?:(?:(?:[^`\\$]|\$+[^`\\${])+\$*|\$+))$/u;
 export const _slotRe_buildHashBangLine_content = /^(?:[^\x0A]*)$/u;
 export const _slotRe_buildEscapeSequence_content =
 	/^(?:(?:(?:[^xu0-7])|(?:[0-7]{1,3})|(?:x[0-9a-fA-F]{2})|(?:u[0-9a-fA-F]{4})|(?:u\{[0-9a-fA-F]+\})|(?:[\r?][\n\u2028\u2029])))$/u;
@@ -11186,11 +11186,11 @@ export function objectTemplateType$with$type(this: WithMembers, ...args: unknown
 	return callSetter(this, 'type', args);
 }
 
-export function buildTemplateLiteralType<A extends Admit<(T.TemplateChars | T.TemplateType)[]>>(
+export function buildTemplateLiteralType<A extends Admit<(T.TemplateChars | T.EscapeSequence | T.TemplateType)[]>>(
 	...children: A & RefuseUndeclared<A>
 ): T.TemplateLiteralType.Bound;
 export function buildTemplateLiteralType(
-	...children: Admit<(T.TemplateChars | T.TemplateType)[]>
+	...children: Admit<(T.TemplateChars | T.EscapeSequence | T.TemplateType)[]>
 ): T.TemplateLiteralType.Bound {
 	currentHandle()?.admit?.(TSKindId.TemplateLiteralType, children);
 	const _elements = children;
@@ -11222,7 +11222,7 @@ function buildTemplateLiteralType$with(node: Held, setter: string, args: readonl
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'elements':
-			return applySetter(args, (...vs: Admit<T.TemplateChars | T.TemplateType>[]) =>
+			return applySetter(args, (...vs: Admit<T.TemplateChars | T.EscapeSequence | T.TemplateType>[]) =>
 				rebuilt(node, handle, () => buildTemplateLiteralType(...restItems('elements', vs)))
 			);
 	}

@@ -1,11 +1,9 @@
 import { existsSync, readFileSync } from 'node:fs';
+import type { PortableNodeModel } from '@sittir/model/node-model-portable';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { PORTABLE_NODE_MODEL_FILE, grammarPackage, grammarPackages, sittirDirOf } from '../grammars.ts';
-
-interface PortableNodeModel {
-	readonly kinds: Readonly<Record<string, { readonly read?: readonly { readonly vocab: string; readonly test: unknown }[] }>>;
-}
+import { grammarPackage, grammarPackages, sittirDirOf } from '../grammars.ts';
+import { PORTABLE_NODE_MODEL_FILE } from '@sittir/model/grammars';
 
 function repeatedReads(grammar: string): string[] {
 	const path = join(sittirDirOf(grammarPackage(grammar)), PORTABLE_NODE_MODEL_FILE);

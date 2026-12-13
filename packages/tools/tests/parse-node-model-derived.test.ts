@@ -10,28 +10,29 @@ const MODEL = JSON.stringify({
 			modelType: 'branch',
 			typeName: 'Call',
 			factoryShape: 'config',
+			slotDefaults: { arguments: 'spread' },
 			slots: [
 				{
 					name: 'function',
-					accessor: 'function',
+					propertyName: 'function',
 					required: true,
 					multiple: false,
 					nonEmpty: false,
-					storage: 'verbatim',
+					storageInfo: 'verbatim',
 					values: [{ kind: 'node-ref', multiplicity: 'single', parseKind: 'identifier' }]
 				},
 				{
 					name: 'argument',
-					accessor: 'arguments',
+					propertyName: 'arguments',
 					required: false,
 					multiple: true,
 					nonEmpty: false,
-					storage: 'verbatim',
+					storageInfo: 'verbatim',
 					registered: true,
-					optionDefault: 'comma',
+					optionDefaultArm: 'comma',
 					values: [
 						{ kind: 'node-ref', multiplicity: 'array', name: '_expression', parseKind: 'expression' },
-						{ kind: 'node-ref', multiplicity: 'array', parseKind: 'spread', default: true }
+						{ kind: 'node-ref', multiplicity: 'array', parseKind: 'spread' }
 					]
 				}
 			]
@@ -40,7 +41,7 @@ const MODEL = JSON.stringify({
 			kind: '_hidden_envelope',
 			modelType: 'envelope',
 			typeName: 'HiddenEnvelope',
-			slots: [{ name: 'identifier', accessor: 'identifier', required: true, multiple: false, nonEmpty: false, storage: 'verbatim', values: [{ kind: 'node-ref', multiplicity: 'single', parseKind: 'identifier' }] }]
+			slots: [{ name: 'identifier', propertyName: 'identifier', required: true, multiple: false, nonEmpty: false, storageInfo: 'verbatim', values: [{ kind: 'node-ref', multiplicity: 'single', parseKind: 'identifier' }] }]
 		}
 	]
 });
@@ -50,7 +51,7 @@ describe('parseNodeModel derives what the node model leaves out', () => {
 		expect(parseNodeModel(MODEL).slotKinds.call).toEqual({ function: ['identifier'], arguments: ['_expression', 'spread'] });
 	});
 
-	it('reads a default value\'s name the same way', () => {
+	it('reads the slot defaults the record writes', () => {
 		expect(parseNodeModel(MODEL).slotDefaults.call).toEqual({ arguments: 'spread' });
 	});
 

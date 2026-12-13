@@ -4,11 +4,12 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { formattablePaths } from '../src/bootstrap/grammar.ts';
-import { allGrammars, BINDINGS_MODULE, GRAMMAR_ENTRY, grammarPackage, grammarPackageDir, grammarRequire, REPO_ROOT, topLayerPath } from '@sittir/codegen/grammars';
+import { allGrammars, grammarPackage, grammarPackageDir, grammarRequire, REPO_ROOT, topLayerPath } from '@sittir/codegen/grammars';
+import { BINDINGS_MODULE, GRAMMAR_ENTRY } from '@sittir/model/grammars';
 import { evaluate } from '../../codegen/src/dsl/evaluate.ts';
-import { NO_FILE_TYPES } from '../../codegen/src/compiler/upstream-file-types.ts';
-import { BOOTSTRAP_INDENT_UNIT } from '@sittir/codegen/grammars';
-import { indentProblemOf } from '../../codegen/src/compiler/model/layout-kinds.ts';
+import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
+import { BOOTSTRAP_INDENT_UNIT } from '@sittir/model/grammars';
+import { indentProblemOf } from '@sittir/model/layout-kinds';
 import { grammarPackageFiles } from '../src/bootstrap/templates.ts';
 import { ensureConflictResolutions } from '../../codegen/src/transpile/conflict-resolutions-file.ts';
 

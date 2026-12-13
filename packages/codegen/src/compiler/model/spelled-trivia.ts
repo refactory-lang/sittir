@@ -1,19 +1,12 @@
 import { asciiJson } from '../../util/generated-source.ts';
 import type { NodeMap } from '../types.ts';
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
-import {
-	storageNodeOf,
-	AbstractAssembledCompound,
-	AssembledPolymorph,
-	AssembledSupertype,
-	isNodeRef,
-	storageKindOfRef,
-	type AssembledNode,
-	type FullFormAffix
-} from './node-map.ts';
+import { storageNodeOf, AbstractAssembledCompound, AssembledPolymorph, AssembledSupertype, isNodeRef, storageKindOfRef, type AssembledNode } from './node-map.ts';
+import { type FullFormAffix } from '@sittir/model/node-model-members';
 import { leadingRegex } from './leaf-pattern.ts';
 import { escapeRegexLiteral } from '../../util/word-matcher.ts';
 import { exportedIrKeyOf } from './surface.ts';
+import type { SpelledTriviaForm, SpelledTriviaTable } from '@sittir/model/node-model-members';
 
 export const COMMENT_IR_KEY = 'comment';
 
@@ -63,14 +56,6 @@ export function defaultTriviaForm(nodeMap: NodeMap): TriviaForm | undefined {
 		siblings: siblingLeads(nodeMap, arm)
 	};
 }
-
-export interface SpelledTriviaForm {
-	readonly kind: string;
-	readonly opens: readonly string[];
-	readonly closes: readonly string[];
-}
-
-export type SpelledTriviaTable = { readonly forms: readonly SpelledTriviaForm[] } | { readonly reason: string };
 
 export function spelledTriviaTable(nodeMap: NodeMap): SpelledTriviaTable | undefined {
 	const comment = [...nodeMap.nodes.values()].find((node) => exportedIrKeyOf(node) === COMMENT_IR_KEY);

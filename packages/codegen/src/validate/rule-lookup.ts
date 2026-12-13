@@ -1,5 +1,6 @@
 import type { NodeMap } from '../compiler/types.ts';
-import type { AssembledAlias, AssembledNode, ModelType } from '../compiler/model/node-map.ts';
+import type { AssembledAlias, AssembledNode } from '../compiler/model/node-map.ts';
+import type { ModelType } from '@sittir/model/node-model-members';
 import { isFixedTextLeaf, isNodeRef, storageKindOfRef, storageNodeOf } from '../compiler/model/node-map.ts';
 
 export type RenderKindPath = 'template' | 'text' | 'dispatch' | 'none';

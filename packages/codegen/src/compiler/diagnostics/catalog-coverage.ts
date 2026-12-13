@@ -2,7 +2,7 @@ import type { NodeMap } from '../types.ts';
 import { tokenBodyOwners } from '../../dsl/rule-transforms.ts';
 import { isTerminalRootRule } from '../../dsl/rule-patterns.ts';
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
-import type { AnyRule } from '../../types/rule.ts';
+import type { AnyRule } from '@sittir/model/rule';
 import { storageNodeOf, AssembledLexedPattern, AssembledSupertype, isNodeRef, isUnresolvedRef } from '../model/node-map.ts';
 
 export interface CatalogCoverageSite {

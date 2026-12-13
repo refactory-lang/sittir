@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { linkPredicted } from '../../__tests__/helpers/linked.ts';
-import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { deriveVariantChildren } from '../model/variant-children.ts';
 import { polymorphVisibleName } from '../../dsl/arm-names.ts';
 import { evaluatePackage } from '../../dsl/evaluate-package.ts';

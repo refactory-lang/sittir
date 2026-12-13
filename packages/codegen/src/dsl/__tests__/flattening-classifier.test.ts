@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { dropFlattenedParentAliases, wire } from '../wire/wire.ts';
 import { variant } from '../primitives/variant.ts';
 import { evaluateWired, installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
-import type { GrammarJson } from '../../grammar-shapes/grammar-json.ts';
+import type { GrammarJson } from '@sittir/model/grammar-json';
 import { baseOf } from '../../__tests__/helpers/empty-base.ts';
 
 type RuleFn = (this: unknown, $: unknown, previous?: unknown) => unknown;

@@ -1,10 +1,10 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from './helpers/timeouts.ts';
+import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { allGrammars, grammarPackage } from '../grammars.ts';
 import { evaluatePackage } from '../dsl/evaluate-package.ts';
-import { isParserHiddenName } from '../dsl/rule-patterns.ts';
+import { isParserHiddenName } from '@sittir/model/rule-patterns';
 import { kindTypeName, lowerCamelCase } from '../compiler/model/casing.ts';
 
 const escaped = (text: string): string => text.replace(/[$]/g, '\\$&');

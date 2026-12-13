@@ -1,6 +1,6 @@
-import type { AnyRule } from '../types/rule.ts';
+import type { AnyRule } from '@sittir/model/rule';
 import type { DiagnosticSink } from '../types/diagnostics.ts';
-import { SYMBOL } from '../types/rule-types.ts'; // @rule-type-consts
+import { SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { isTokenWrapperType } from '../types/runtime-shapes.ts';
 
 export function isLexedBoundary(rule: { readonly type: string }): boolean {
