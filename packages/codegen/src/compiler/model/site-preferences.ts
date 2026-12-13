@@ -63,6 +63,7 @@ export interface SitePreference {
 	readonly edgeLiterals?: readonly string[];
 	readonly edgeArm?: EdgeArm;
 	readonly kindEdge?: true;
+	readonly outward?: true;
 }
 
 export interface SiteCandidate {
@@ -213,6 +214,7 @@ function resolveSitePreferences(config: SitePreferencesConfig, requireHit: boole
 				source: 'spacing',
 				spacing: site.spacing,
 				...(site.origin === undefined ? {} : { origin: site.origin }),
+				...(site.outward === undefined ? {} : { outward: site.outward }),
 				...(site.seat === undefined ? {} : { seat: site.seat }),
 				...(site.path === undefined ? {} : { path: site.path }),
 				...(site.edgeLiterals === undefined ? {} : { edgeLiterals: site.edgeLiterals }),
