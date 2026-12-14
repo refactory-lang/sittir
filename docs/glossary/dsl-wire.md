@@ -658,9 +658,7 @@ The `groups:` entries whose hidden rule (`_<key>`) no rule of a layer's final ru
 
 ### `packages/codegen/src/dsl/wire/wire.ts::buildVisibleExternalsRewritingFn`
 
-```text
-/** Wrap a rule fn so its return value has visibleExternals refs rewritten. */
-```
+A rule fn whose result records its authored aliases of externals (`recordAuthoredExternalAliases`) and has its references to the externals `WireContext.visibleAs` makes visible rewritten into named aliases, reading the record when the rule is evaluated.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::stampHoistedFn`
 
@@ -673,10 +671,7 @@ rule that serves as a pattern is an ordinary rule, and is not stamped.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::applyWireVisibleExternalsRewrite`
 
-Wraps every rule fn (authored and injected passthroughs) so the SYMBOL references its body makes to a
-`visibleExternals:` name are rewritten into named visible aliases. The names are the keys of the bodies the config
-evaluated to, with enrich's whitespace bodies (`withEnrichedWhitespace`). Every layer's wire applies it, over its
-base's rules too, so it must be idempotent.
+Wraps every rule fn (authored and injected passthroughs) so the SYMBOL references its body makes to an external the `renderAs:` record makes visible (`WireContext.visibleAs`) are rewritten into named visible aliases. The wrapper reads the record when the rule is evaluated, since wire settles it over the externals list the runtime's `externals` call returns (`evaluatingExternals`), which a layer may extend. Nothing is wrapped when the base has no externals, the record is empty and the layer appends none. Every layer's wire applies it, over its base's rules too, so it must be idempotent.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::withEnrichedWhitespace`
 
@@ -1553,7 +1548,7 @@ minted whitespace bodies.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::evaluatingExternals`
 
-Wire's `externals` callback, always present. The runtime calls it once, before it reads any rule, and wire evaluates the config there: it applies the config's `externals` callback (or passes the base's list through), records the names on `WireContext.evaluatedExternals`, builds a `$` over the rule callbacks' names, the base's rules and the externals (`layerSymbols`), evaluates the lists (`evaluateWireLists`), calls every rule callback once in key order with the base body wire holds (a rule a copy evaluated sooner gives the body it gave then, `evaluateLayerRule`), sets no body for a callback that returns its own named copy (`isOwnCopyReference`), appends each deposit no callback is declared for and no base rule holds (a kind a callback minted inline, such as a direct `variant` arm) as a rule of its own, in the order the deposits were made, and runs the whole-grammar operations over the bodies. A key of `WireContext.editedMints` that no callback has minted a body for by its turn is refused instead (`refuseEditSite`) and has no body. A second call is refused.
+Wire's `externals` callback, always present. The runtime calls it once, before it reads any rule, and wire evaluates the config there: it applies the config's `externals` callback (or passes the base's list through), records the names on `WireContext.evaluatedExternals`, settles the `renderAs:` visibility record over them (`visibleAsOf`, so an external a layer appends is made visible as an upstream one is, before any rule body reads the record), builds a `$` over the rule callbacks' names, the base's rules and the externals (`layerSymbols`), evaluates the lists (`evaluateWireLists`), calls every rule callback once in key order with the base body wire holds (a rule a copy evaluated sooner gives the body it gave then, `evaluateLayerRule`), sets no body for a callback that returns its own named copy (`isOwnCopyReference`), appends each deposit no callback is declared for and no base rule holds (a kind a callback minted inline, such as a direct `variant` arm) as a rule of its own, in the order the deposits were made, and runs the whole-grammar operations over the bodies. A key of `WireContext.editedMints` that no callback has minted a body for by its turn is refused instead (`refuseEditSite`) and has no body. A second call is refused.
 
 A whole-grammar operation sees every body at once, so its result does not depend on the order the runtime calls the rules in. The lift rename is one (`resolveLiftNames`); it refuses a renamed lift among the externals. Keyword rule naming is another (`keyword-names.ts::resolveKeywordNames`). The externals are returned unchanged: an external is never renamed.
 
@@ -1635,7 +1630,7 @@ The body of every rule callback as the entry evaluated it, in key order, then ea
 
 ### `packages/codegen/src/dsl/wire/wire.ts::WireContext::evaluatedExternals`
 
-The names the grammar's `externals` callback returned, set when the runtime calls wire's entry. Lift-name resolution, which the entry runs after the rule callbacks, refuses a renamed lift among them.
+The names the grammar's `externals` callback returned, set when the runtime calls wire's entry. Lift-name resolution, which the entry runs after the rule callbacks, refuses a renamed lift among them. The `renderAs:` visibility record is settled over them, and an authored alias of any of them outside `renderAs:` is recorded (`recordAuthoredExternalAliases`), so an external a layer appends is treated as an upstream one.
 
 ### `packages/codegen/src/dsl/wire/lift-names.ts::assertNoRenamedExternal`
 

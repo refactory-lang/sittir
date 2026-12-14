@@ -46,7 +46,8 @@ function diagnose(input: {
 			renderAs:
 				input.renderAs === undefined
 					? undefined
-					: Object.fromEntries(input.renderAs.map((n) => [n, { type: 'BLANK' } as never]))
+					: Object.fromEntries(input.renderAs.map((n) => [n, { type: 'BLANK' } as never])),
+			externals: [...input.enriched.externalNames].map((name) => ({ type: 'SYMBOL' as const, name }))
 		},
 		enriched: input.enriched,
 		upstream:
@@ -637,7 +638,8 @@ describe('unverifiedRuleNames counts a vocabulary helper only when every rule re
 			undeclaredRules: [],
 			references,
 			stages: { raw: { grammar: { rules: Object.fromEntries(upstream.map((name) => [name, {}])) } } },
-			splitFrom
+			splitFrom,
+			externals: []
 		}) as never;
 
 	it('does not count a helper reached only through verified rules', () => {
@@ -891,7 +893,8 @@ describe('a helper that serves a witnessed reauthoring', () => {
 			undeclaredRules: [],
 			references,
 			stages: { raw: { grammar: { rules: Object.fromEntries(upstream.map((name) => [name, {}])) } } },
-			splitFrom
+			splitFrom,
+			externals: []
 		}) as never;
 	const judged = (input: never) =>
 		codesOf(diagnoseRuleCauses({ grammar: 'synth', raw: input, enriched: enriched({ ruleNames: new Set(['block']) }) })).filter((code) => code.startsWith('vocabulary-serves-'));

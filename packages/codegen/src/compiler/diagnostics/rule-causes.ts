@@ -38,7 +38,6 @@ import { patternAccepts } from '../../types/runtime-shapes.ts';
 import type { RawGrammar, ReservedWordsets } from '../types.ts';
 import { reservedWordset } from '../../dsl/symbol-table.ts';
 import { GLOBAL_WORDSET } from '../model/reserved-wordsets.ts';
-import { mappedName } from '../../dsl/bind.ts';
 import type { StageDiagnosis } from '../stage.ts';
 import type { WhitespaceCollision } from '../../dsl/whitespace.ts';
 
@@ -102,7 +101,7 @@ const RENDER_AS_ALIAS_MESSAGES: Readonly<Record<RenderAsAliasProblemKind, (name:
 
 export interface RuleCausesInput {
 	readonly grammar: string;
-	readonly raw: Pick<RawGrammar, 'ruleCauses' | 'undeclaredRules' | 'renderAs' | 'renamedFrom' | 'whitespaceCollisions' | 'visibleAs' | 'externalAliases' | 'renderAsProblems'> &
+	readonly raw: Pick<RawGrammar, 'ruleCauses' | 'undeclaredRules' | 'renderAs' | 'externals' | 'whitespaceCollisions' | 'visibleAs' | 'externalAliases' | 'renderAsProblems'> &
 		Partial<Pick<RawGrammar, 'references' | 'stages' | 'reservedCauses' | 'undeclaredReserved'>>;
 	readonly enriched?: StageDiagnosis;
 	readonly upstream?: UpstreamGrammar;
@@ -264,15 +263,16 @@ export function diagnoseRuleCauses(input: RuleCausesInput): GrammarDiagnostic[] 
 			)
 		)
 	];
+	const externals = new Set(ruleListParts(raw.externals).names);
 	for (const name of Object.keys(raw.renderAs ?? {})) {
 		if (Object.hasOwn(raw.visibleAs ?? {}, name)) continue;
-		if (enriched.externalNames.has(mappedName(raw.renamedFrom, name))) continue;
+		if (externals.has(name)) continue;
 		out.push(
 			blocking(
 				grammar,
 				'render-only-not-external',
 				name,
-				`renderAs: '${name}' is not an upstream external. A parser rule renders from its own body; delete the entry, or re-author the rule in rules: with reauthored(cause, body)`
+				`renderAs: '${name}' is not an external of the grammar. A parser rule renders from its own body; delete the entry, or re-author the rule in rules: with reauthored(cause, body)`
 			)
 		);
 	}

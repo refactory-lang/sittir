@@ -106,8 +106,8 @@ export interface WireContext {
 	readonly refineDefaults: Map<string, string>;
 	readonly groups?: GroupsConfig;
 	readonly renderAs?: Readonly<Record<string, unknown>>;
-	readonly visibleAs?: Readonly<Record<string, string>>;
-	readonly renderAsProblems?: readonly RenderAsAliasProblem[];
+	visibleAs?: Readonly<Record<string, string>>;
+	renderAsProblems?: readonly RenderAsAliasProblem[];
 	readonly externalNames: ReadonlySet<string>;
 	readonly upstreamAliasKeys: ReadonlySet<string>;
 	readonly upstreamAliasSites: readonly ExternalAliasSite[];
@@ -1189,12 +1189,9 @@ export function wireImpl(cfg: WireConfig<any>, base: unknown, source: unknown, l
 	const externalNames = baseExternalNames(baseArg);
 	const { renderAs, minted, whitespaceCollisions } = withEnrichedWhitespace(declared.renderAs, base);
 	const upstreamSites = upstreamAliasSitesOf(baseRuleBodiesOf(baseArg), externalNames);
-	const { visibleAs, problems: renderAsProblems } = visibleAsOf(renderAs, {
-		externals: externalNames,
-		minted,
-		upstreamSites,
-		entryAliases: { names: declared.names, anonymous: declared.anonymous }
-	});
+	const visibilityOver = (externals: ReadonlySet<string>) =>
+		visibleAsOf(renderAs, { externals, minted, upstreamSites, entryAliases: { names: declared.names, anonymous: declared.anonymous } });
+	const { visibleAs, problems: renderAsProblems } = visibilityOver(externalNames);
 	assertNoSpacingAddressPatches(cfg.edits ?? {}, knownRuleNames(cfg, baseArg));
 	assertNoDeclaredGroupPatches(cfg.edits ?? {}, cfg.groups);
 	const context: WireContext = {
@@ -1274,7 +1271,7 @@ export function wireImpl(cfg: WireConfig<any>, base: unknown, source: unknown, l
 	wrapAllRuleFns(outRules, context);
 	memoizeLayerRules(outRules, context);
 	applyWirePatternReplacement(outRules, context.authoredRuleNames, declared.patterns, context);
-	applyWireVisibleExternalsRewrite(outRules, context);
+	applyWireVisibleExternalsRewrite(outRules, context, cfg.externals !== undefined);
 
 	if (baseArg) {
 		for (const name of getEnrichHiddenSubsequences(base)) {
@@ -1289,7 +1286,12 @@ export function wireImpl(cfg: WireConfig<any>, base: unknown, source: unknown, l
 		applyWirePatternReplacement(outRules, context.authoredRuleNames, declared.patterns, context);
 	}
 	recordAliasTargets(outRules, context);
-	const externals = evaluatingExternals(cfg, outRules, { base: baseArg, context }, [
+	const settleVisibility = (evaluated: ReadonlySet<string>): void => {
+		const settled = visibilityOver(evaluated);
+		context.visibleAs = settled.visibleAs;
+		context.renderAsProblems = settled.problems;
+	};
+	const externals = evaluatingExternals(cfg, outRules, { base: baseArg, context }, settleVisibility, [
 		(bodies) =>
 			divergeSharedLifts(bodies, context.liftEditors, context.baseRuleBodies, context.symbols(), (name, holder) => {
 				recordDepositOwner(context, name, holder);
@@ -1425,6 +1427,7 @@ function evaluatingExternals(
 	cfg: WireConfig<any>,
 	rules: Readonly<Record<string, RuleFn>>,
 	ctx: WireEntryCtx,
+	settleVisibility: (externals: ReadonlySet<string>) => void,
 	operations: readonly ((bodies: Map<string, unknown>) => void)[]
 ): DollarFn<unknown> {
 	const { context } = ctx;
@@ -1435,6 +1438,7 @@ function evaluatingExternals(
 		const value = user === undefined ? previous : user.call(this, $, previous);
 		context.evaluatedExternals = symbolNamesOf(value);
 		assertNoRenamedExternal(context.evaluatedExternals, context.liftNames);
+		settleVisibility(context.evaluatedExternals);
 		const symbols = layerSymbols(
 			new Set([...callbacks.map(([name]) => name), ...Object.keys(context.baseRuleBodies), ...context.evaluatedExternals])
 		);
@@ -2448,16 +2452,16 @@ function stampHoistedFn(fn: RuleFn): RuleFn {
 }
 
 function recordAuthoredExternalAliases(ruleName: string, result: unknown, context: WireContext): void {
-	for (const site of externalAliasSitesOf(result, context.externalNames)) {
+	for (const site of externalAliasSitesOf(result, context.evaluatedExternals)) {
 		if (!context.upstreamAliasKeys.has(externalAliasKey(site))) context.externalAliases.set(`${ruleName}\0${externalAliasKey(site)}`, { rule: ruleName, ...site });
 	}
 }
 
-function buildVisibleExternalsRewritingFn(ruleName: string, fn: RuleFn, context: WireContext, hiddenToVisible: ReadonlyMap<string, string>): RuleFn {
+function buildVisibleExternalsRewritingFn(ruleName: string, fn: RuleFn, context: WireContext): RuleFn {
 	return function visibleExternalsRewritingRuleFn($, previous) {
 		const result = fn($, previous);
 		recordAuthoredExternalAliases(ruleName, result, context);
-		return rewriteVisibleExternalRefsRt(result, hiddenToVisible);
+		return rewriteVisibleExternalRefsRt(result, new Map(Object.entries(context.visibleAs ?? {})));
 	};
 }
 
@@ -2480,11 +2484,10 @@ function withEnrichedWhitespace(
 	return { renderAs: { ...declared, ...bodies }, minted: new Set(Object.keys(bodies)), whitespaceCollisions };
 }
 
-function applyWireVisibleExternalsRewrite(rules: Record<string, RuleFn>, context: WireContext): void {
-	const hiddenToVisible = new Map(Object.entries(context.visibleAs ?? {}));
-	if (hiddenToVisible.size === 0 && context.externalNames.size === 0) return;
+function applyWireVisibleExternalsRewrite(rules: Record<string, RuleFn>, context: WireContext, appendsExternals: boolean): void {
+	if (Object.keys(context.visibleAs ?? {}).length === 0 && context.externalNames.size === 0 && !appendsExternals) return;
 	for (const [name, fn] of Object.entries(rules)) {
-		rules[name] = buildVisibleExternalsRewritingFn(name, fn, context, hiddenToVisible);
+		rules[name] = buildVisibleExternalsRewritingFn(name, fn, context);
 	}
 }
 

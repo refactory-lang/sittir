@@ -673,8 +673,10 @@ the declaration or deletion that resolves it:
   compile. Judged without the enriched stage.
 - `rule-cause-missing`: a `rules:` entry with a bare body, judged without the
   enriched stage, or a `reauthored` entry that declares no cause.
-- `render-only-not-external`: a `renderAs:` key that is not an upstream
-  external, as the evaluated externals list spells it.
+- `render-only-not-external`: a `renderAs:` key that names none of the
+  grammar's externals, as its evaluated externals list spells them: an
+  upstream external and one a grammar layer appends both pass, and a
+  parser rule is refused.
 - `vocabulary-replaces-upstream`: a `vocabulary` entry named like an upstream
   rule.
 - `rule-cause-mismatch`: a cause of a `reauthored` entry (each is judged on
