@@ -1,9 +1,9 @@
 {
 	"parser": {
-		"source": "55d8c1788dd69e4a3b0f16178f2cd0dbaf531f9b392f2ebd24cb6a82214b7fca",
-		"wasm": "c64cf80624077153a72c3de960fd7f1bd70449fca52e7066ada5ec692f594eab"
+		"source": "69b00c4b7cda111befca125f25b5d2b89dc99410e933e84078dffbc9133e842e",
+		"wasm": "3d84878bea5616b056a05c26cf3daeb0d0cb08f9ad53dc333b2163a9f450fe4c"
 	},
-	"inputs": "c480da49c8ef80a2163c228fe6a7f29ab80d718305b6328b225251e954f9ca65",
+	"inputs": "4e08d9148621f3a0b7f0f8c3124ed1a1aca4af3f5cd748bf420206ef05db0a9d",
 	"seams": [
 		{"seam":"_expressions:members.0","next":"proven"},
 		{"seam":"_expressions:members.1","next":"proven"},
@@ -66,7 +66,7 @@
 		{"seam":"assignment_expression:members.2","next":"proven"},
 		{"seam":"assignment_pattern:members.0","next":"proven"},
 		{"seam":"assignment_pattern:members.1","previous":"proven"},
-		{"seam":"assignment_pattern:members.2","next":"unproven"},
+		{"seam":"assignment_pattern:members.2","next":"proven"},
 		{"seam":"augmented_assignment_expression:members.2","next":"proven"},
 		{"seam":"await_expression:members.1","next":"proven"},
 		{"seam":"binary_expression_default:members.0/members.2","next":"proven"},
@@ -398,9 +398,9 @@
 		"yield_expression_delegate"
 	],
 	"blocked": [
-		{"seam":"flow_maybe_type:members.1","pair":"?.","states":[2,3,193,210,212,213,215,227],"reasons":["spaced text has a parse error at the seam","the instance lexed the token in another state"]},
-		{"seam":"flow_maybe_type:members.1","pair":"??","states":[2,3,193,210,212,213,215,227],"reasons":["spaced text has a parse error at the seam","the instance lexed the token in another state"]},
-		{"seam":"regex:members.1","pair":"/=","states":[2,3,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,126,133,144,145,151,152,155,509,510,511,512],"reasons":["the tight text does not parse as built"]}
+		{"seam":"flow_maybe_type:members.1","pair":"?.","states":[2,3,212,233,234,235,236,237,241],"reasons":["spaced text has a parse error at the seam","the instance lexed the token in another state"]},
+		{"seam":"flow_maybe_type:members.1","pair":"??","states":[2,3,212,233,234,235,236,237,241],"reasons":["spaced text has a parse error at the seam","the instance lexed the token in another state"]},
+		{"seam":"regex:members.1","pair":"/=","states":[2,3,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,139,147,157,164,166,167,170,171,567,568,570,571],"reasons":["the tight text does not parse as built"]}
 	],
 	"tight": [
 		{"seam":"string_double:members.1/content","previous":"\"","next":"\\a","witness":"built","reason":"the space lexes into the next token"},

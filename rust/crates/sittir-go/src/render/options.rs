@@ -1576,12 +1576,12 @@ pub const LEAF_EDGES: &[u16] = &[
 
 /// (kind, `<slot>_delimiter` key, allowed delimiters, default delimiters), in site order.
 pub static DELIMITER_SITES: &[(&str, &str, Delimiter, Delimiter)] = &[
-    ("argument_list_elements", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("literal_value_elements", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("parameter_list_elements", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("type_elems", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("type_parameter_declarations", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("types", "item_delimiter", Delimiter(2), Delimiter(0)),
+    ("argument_list_elements", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("literal_value_elements", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("parameter_list_elements", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("type_elems", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("type_parameter_declarations", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("types", "item_delimiter", Delimiter(6), Delimiter(0)),
 ];
 
 pub const INDENT_KIND: KindId = KindId(130);
@@ -2852,6 +2852,8 @@ pub fn defaults() -> ResolvedOptions {
         separator_sites: SEPARATOR_SITES,
         token_seams: TOKEN_SEAMS,
         sites: SITE_SPECS,
+        allowed,
+        width: None,
         newline: "\n".to_string(),
         indent: "    ".to_string(),
     }
@@ -4557,6 +4559,7 @@ impl ::sittir_core::options::OptionSites for Sites {
         dedent: DEDENT_KIND,
         indent_chars: " \t",
         newline_arms: &["\n", "\r\n"],
+        width: false,
     };
 }
 

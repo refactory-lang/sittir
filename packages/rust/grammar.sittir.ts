@@ -203,6 +203,7 @@ export default grammar(enrich(base), wire({
 
 		match_block_arms: ($) => seq(field('arms', repeat($.match_arm)), field('arms', $.last_match_arm))
 	},
+	layout: { newline: 'lists' },
 	options: {
 		indent: preference('    '),
 		body: { before: preference('indent'), after: preference('dedent') },
@@ -215,8 +216,16 @@ export default grammar(enrich(base), wire({
 			'item:/separator/","/after': preference('newline'),
 			'item:/delimiter': preference('Delimiter.Trailing')
 		},
+		// One element is a parenthesized type or pattern, and a comma after it
+		// makes a tuple.
+		types: { 'item:/delimiter': preference('Delimiter.None') },
+		tuple_pattern_elements: { 'item:/delimiter': preference('Delimiter.None') },
+		// rustc refuses a comma after a struct literal's base and after a struct
+		// pattern's rest, which are the last element of these lists.
+		field_initializer_list_elements: { 'item:/delimiter': preference('Delimiter.None') },
 
 		_: {
+			'item:/delimiter': preference('Delimiter.TrailingIfBroken'),
 			'_/separator/"+"/before': preference('space'),
 			'_/separator/"+"/after': preference('space'),
 			'"("/before': preference('tight'),
@@ -270,7 +279,11 @@ export default grammar(enrich(base), wire({
 		captured_pattern: { '"@"/after': preference('space') },
 		negative_literal: { '"-"/after': preference('tight') },
 		parameters_elements_receiver_group: { '","/after': preference('space') },
-		struct_pattern_elements: { 'item:/start': preference('space'), 'item:/end': preference('space') },
+		struct_pattern_elements: {
+			'item:/start': preference('space'),
+			'item:/end': preference('space'),
+			'item:/delimiter': preference('Delimiter.None')
+		},
 		macro_invocation: { '"!"/before': preference('tight'), '"!"/after': preference('tight') },
 		inner_attribute_item: { '"!"/before': preference('tight') },
 		attributed_enum_variant: { 'attribute_item:/end': preference('newline') },
@@ -290,6 +303,8 @@ export default grammar(enrich(base), wire({
 			'statements:/(function_item)/after': preference('blankline'),
 			'statements:/(struct_item_brace)/after': preference('blankline'),
 			'statements:/(enum_item)/after': preference('blankline'),
+			'statements:/(_)/run/after': preference('blank'),
+			'statements:/(attribute_item)/run/after': preference('blank'),
 			'statements:/(impl_item_body)/after': preference('blankline'),
 			'statements:/(trait_item)/after': preference('blankline'),
 			'statements:/(mod_item_inline)/after': preference('blankline'),

@@ -181,6 +181,9 @@ describe('post-evaluate invariant', () => {
 				// `rules:` entries' reauthored / vocabulary declarations and the
 				// bare bodies — read by the rule-cause diagnostics.
 				'ruleCauses',
+				// The grammar's `layout` declaration — read by the render-module and
+				// options emitters to admit the `width` option.
+				'layout',
 				'undeclaredRules',
 				'whitespaceCollisions',
 				// Every site edit by owner, path and placeholder form — read by the

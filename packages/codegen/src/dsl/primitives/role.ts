@@ -4,17 +4,17 @@ import { isSymbolLike } from '../../types/runtime-shapes.ts';
 
 let currentRoles: Map<string, ExternalRole> | null = null;
 
-const VALID_ROLE_NAMES = new Set(['indent', 'dedent', 'newline'] as const);
+const VALID_ROLE_NAMES: ReadonlySet<ExternalRole['role']> = new Set(['indent', 'dedent', 'newline', 'sentinel']);
 
-export function role(symbol: Rule, roleName: 'indent' | 'dedent' | 'newline'): Rule {
+export function role(symbol: Rule, roleName: ExternalRole['role']): Rule {
 	if (!isSymbolLike(symbol)) {
 		throw new Error(
 			`role(): first argument must be a symbol reference (e.g. $._indent), got ${JSON.stringify(symbol)}`
 		);
 	}
-	if (!VALID_ROLE_NAMES.has(roleName as 'indent' | 'dedent' | 'newline')) {
+	if (!VALID_ROLE_NAMES.has(roleName)) {
 		throw new Error(
-			`role(): second argument must be one of 'indent' | 'dedent' | 'newline', got ${JSON.stringify(roleName)}`
+			`role(): second argument must be one of ${[...VALID_ROLE_NAMES].map((name) => `'${name}'`).join(' | ')}, got ${JSON.stringify(roleName)}`
 		);
 	}
 	if (currentRoles !== null) {

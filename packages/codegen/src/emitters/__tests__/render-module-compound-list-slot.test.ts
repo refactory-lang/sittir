@@ -72,7 +72,7 @@ describe("a compound kind's list slot renders its own separator and delimiters",
 		const view = listViewOf(emitted, 'member');
 		expect(view).toContain('token: ",",');
 		expect(view).toContain('leading: true,');
-		expect(view).toContain('trailing: false,');
+		expect(view).toContain('trailing: ::sittir_core::view::Trailing::No,');
 	});
 
 	it('writes the separator after the last item when the slot carries a mandatory trailing delimiter', () => {
@@ -86,7 +86,7 @@ describe("a compound kind's list slot renders its own separator and delimiters",
 		const view = listViewOf(emitted, 'label');
 		expect(view).toContain('token: ":",');
 		expect(view).toContain('leading: false,');
-		expect(view).toContain('trailing: true,');
+		expect(view).toContain('trailing: ::sittir_core::view::Trailing::Always,');
 	});
 
 	it("does not give a list slot without a separator another slot's separator", () => {
@@ -101,7 +101,7 @@ describe("a compound kind's list slot renders its own separator and delimiters",
 		const statements = listViewOf(emitted, 'statements');
 		expect(statements).toContain('token: "",');
 		expect(statements).toContain('leading: false,');
-		expect(statements).toContain('trailing: false,');
+		expect(statements).toContain('trailing: ::sittir_core::view::Trailing::No,');
 	});
 
 	it('refuses an optional delimiter on a compound kind, which has no field to record it per node', () => {

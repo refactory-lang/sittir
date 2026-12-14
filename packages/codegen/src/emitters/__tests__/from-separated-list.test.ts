@@ -155,7 +155,7 @@ describe('from emitter — separatedList', () => {
 		const row = looseRow(nodeMap);
 
 		expect(emit(nodeMap)).toContain(TAKES_ITS_ROW);
-		expect(row.startsWith('[options: ListOptions<{ separator: TSKindId.Comma | TSKindId.Semi; delimiter?: Delimiter.None | Delimiter.Trailing }>, element: ')).toBe(true);
+		expect(row.startsWith('[options: ListOptions<{ separator: TSKindId.Comma | TSKindId.Semi; delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>, element: ')).toBe(true);
 		expect(row).not.toMatch(/(^|\| )\[element: /);
 	});
 

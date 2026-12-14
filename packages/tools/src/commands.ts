@@ -20,7 +20,7 @@ import { appendHistory, commitHistory, readHistory, type ValidationRun } from '.
 import { readTestHistory } from './test-history.ts';
 import { warnIfNativeBinaryStale } from './native-staleness.ts';
 import type { NodeStorage } from '@sittir/types';
-import { cachedNativeEngineProfile, unvalidatedBuild, useValidationNodeStorage, validationStorage, type ValidatorSkip } from './validate/common.ts';
+import { cachedNativeEngineProfile, unvalidatedBuild, useValidationNodeStorage, useValidationRenderOptions, validationStorage, type ValidationRenderOptions, type ValidatorSkip } from './validate/common.ts';
 import type { ReadRenderParseFailure } from './validate/read-render-parse.ts';
 import { readGrammarDiagnostics } from './validate/grammar-diagnostics-file.ts';
 import { diffValidationReports, formatReportDiff, readComparableReport, reportMoved } from './validate/report-diff.ts';
@@ -343,7 +343,8 @@ export function resolveCliEntryArgs(): { tsxBin: string; cliPath: string } {
  */
 export async function spawnIsolatedGrammarWorker(
 	grammar: GrammarName,
-	nodeStorage: NodeStorage = 'object'
+	nodeStorage: NodeStorage = 'object',
+	render?: ValidationRenderOptions
 ): Promise<{
 	status: 'ok' | 'crashed' | 'error';
 	stdout: string;
@@ -355,6 +356,7 @@ export async function spawnIsolatedGrammarWorker(
 	// Build child argv: validate counts <grammar> --_isolate-worker (native-only;
 	// the `validate` CLI no longer accepts --backend).
 	const childArgs = [cliPath, 'validate', 'counts', grammar, '--_isolate-worker', '--node-storage', nodeStorage];
+	if (render !== undefined) childArgs.push('--render-options', JSON.stringify(render));
 
 	return new Promise((resolve) => {
 		const childEnv: NodeJS.ProcessEnv = {
@@ -633,10 +635,11 @@ export function enforceCodeCeilings(grammars: readonly GrammarName[], report: Va
 export async function runCountsCli(
 	args: string[],
 	backendMode: CliBackend = 'native',
-	options: { recursive?: boolean; isolate?: boolean; isolateWorker?: boolean; nodeStorage?: NodeStorage } = {}
+	options: { recursive?: boolean; isolate?: boolean; isolateWorker?: boolean; nodeStorage?: NodeStorage; render?: ValidationRenderOptions } = {}
 ): Promise<void> {
-	const { isolate = false, isolateWorker = false, nodeStorage = 'object' } = options;
+	const { isolate = false, isolateWorker = false, nodeStorage = 'object', render } = options;
 	useValidationNodeStorage(nodeStorage);
+	useValidationRenderOptions(render);
 
 	// When running as an isolation worker, activate the progress breadcrumb
 	// env var so that read-render-parse.ts emits per-kind lines to stderr.
@@ -659,7 +662,7 @@ export async function runCountsCli(
 		// every worker's (or crash's) entries and performs exactly one merged write below.
 		const validatorFailuresByGrammar: Record<string, ValidatorDiagnostic[]> = {};
 		for (const grammar of grammars) {
-			const result = await spawnIsolatedGrammarWorker(grammar, nodeStorage);
+			const result = await spawnIsolatedGrammarWorker(grammar, nodeStorage, render);
 			if (result.status === 'ok') {
 				const { entries, remaining } = extractIsolateReportJson(result.stdout);
 				if (remaining) process.stdout.write(remaining);

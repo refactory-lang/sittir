@@ -54,7 +54,7 @@ it('engine options set the spacing of a built separated list and per-call option
 		tight
 			.render(args, { argumentsElements: { item: { separator: { comma: { after: rs.kinds.Newline } } } } })
 			.toString()
-	).toBe('(a,\nb)');
+	).toBe('(a,\nb,)');
 });
 
 it('a built list with no delimiter takes the engine option, a per-call option overrides it, and a delimiter set on the list wins over both', async () => {

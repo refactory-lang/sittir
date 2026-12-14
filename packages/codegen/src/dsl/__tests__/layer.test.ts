@@ -361,7 +361,7 @@ describe('an edits key that names no rule', () => {
 
 describe('a config key wire does not know', () => {
 	const KNOWN =
-		'name, rules, edits, resolutions, supertypes, inline, extras, externals, word, conflicts, precedences, reserved, groups, options, renderAs, reparseHosts, factoryInline, expectDiagnostics, expectTestFailures, contexts, generated';
+		'name, rules, edits, resolutions, supertypes, inline, extras, externals, word, conflicts, precedences, reserved, groups, options, layout, renderAs, reparseHosts, factoryInline, expectDiagnostics, expectTestFailures, contexts, generated';
 
 	it('is config-key-unknown on the record, naming the key and every known key, and the key has no effect', async () => {
 		await withDslGlobals(async () => {

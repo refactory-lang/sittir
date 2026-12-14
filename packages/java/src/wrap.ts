@@ -9551,8 +9551,11 @@ function wrapResources$with(node: Held, setter: string, args: readonly unknown[]
 				TSKindId.Resource
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapResources({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapResources({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`resources has no $with.${setter}`);
@@ -9646,8 +9649,11 @@ function wrapElementValues$with(node: Held, setter: string, args: readonly unkno
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapElementValues({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapElementValues({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`element_values has no $with.${setter}`);
@@ -9750,8 +9756,11 @@ function wrapEnumConstants$with(node: Held, setter: string, args: readonly unkno
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapEnumConstants({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapEnumConstants({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`enum_constants has no $with.${setter}`);
@@ -9979,8 +9988,11 @@ function wrapVariableInitializers$with(node: Held, setter: string, args: readonl
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapVariableInitializers({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapVariableInitializers({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`variable_initializers has no $with.${setter}`);

@@ -1,0 +1,26 @@
+import { completeNodeMap } from '../compile.ts';
+import { describe, expect, it } from 'vitest';
+import { diagnosePredicted } from '../../__tests__/helpers/linked.ts';
+import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
+import { renderAsEntryRecords } from '../../emitters/surface/diagnostics.ts';
+
+const UPSTREAM = {
+	extras: '/\\s/',
+	externals: '$._here',
+	rules: "source: ($) => repeat(choice($.word, $.pair)), pair: ($) => seq('(', optional($._here), $.word, ')')"
+};
+
+describe('a sentinel: an external the scanner never emits, read for where it is valid', () => {
+	it('leaves no kind, reference or diagnostic in the model', async () => {
+		const raw = await evaluateTempGrammar(UPSTREAM, "externals: ($, previous) => { role($._here, 'sentinel'); return previous; }");
+		const collected = diagnosePredicted(raw);
+		completeNodeMap(collected, raw.name);
+		const found = [...collected.diagnostics, ...renderAsEntryRecords(collected.nodeMap, collected.linked, raw)];
+
+		expect(raw.externalRoles?.get('_here')).toEqual({ role: 'sentinel' });
+		expect(found.filter((d) => d.code === 'hidden-terminal-nonliteral' || d.code === 'render-as-entry-missing')).toEqual([]);
+		expect(collected.linked.rules['_here']).toBeUndefined();
+		expect(collected.nodeMap.nodes.has('_here')).toBe(false);
+		expect(JSON.stringify(collected.linked.rules['pair'])).not.toContain('_here');
+	}, 60_000);
+});

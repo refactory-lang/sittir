@@ -336,12 +336,7 @@ describe('render options on nodes', () => {
 	it('a list fills its own fields from its own site indices; its owner only recurses', async () => {
 		const src = await getTypescriptNodeRs();
 		const listFill = prepareBody(src, 'FormalParametersElements');
-		expect(listFill).toContain(
-			'::sittir_core::prepare::Setting::fill(&mut parts.item_separator_space_before, overlay, ctx.options.site_arm(options::SITE_FORMAL_PARAMETERS_ELEMENTS_ITEM_SEPARATOR_SPACE_BEFORE).arm);'
-		);
-		expect(listFill).toContain(
-			'::sittir_core::prepare::Setting::fill(&mut parts.item_separator_space_after, overlay, ctx.options.site_arm(options::SITE_FORMAL_PARAMETERS_ELEMENTS_ITEM_SEPARATOR_SPACE_AFTER).arm);'
-		);
+		expect(listFill).not.toContain('SEPARATOR_SPACE');
 		expect(listFill).toMatch(
 			/let delimiter = ::sittir_core::prepare::source_trailing_delimiter\(::sittir_core::prepare::LayoutTarget::sides\(&parts\.layout, overlay\)\.as_ref\(\), ::sittir_core::types::KindId\(\d+\), ctx\.options\.delimiter_at\(options::DELIM_FORMAL_PARAMETERS_ELEMENTS_ITEM\), ctx\);\n\s*::sittir_core::prepare::Setting::fill\(&mut parts\.delimiter, overlay, delimiter\);/
 		);
@@ -358,8 +353,12 @@ describe('render options on nodes', () => {
 		const src = await getTypescriptNodeRs();
 		const fn = src.slice(src.indexOf('fn render_formal_parameters_elements<'));
 		const view = fn.slice(0, fn.indexOf('\n}\n'));
-		expect(view).toContain('before: node.item_separator_space_before().unwrap_or(KindId::BLANK),');
-		expect(view).toContain('after: node.item_separator_space_after().unwrap_or(KindId::BLANK),');
+		expect(view).toContain(
+			'before: SeparatorSpacing { stamped: node.item_separator_space_before(), site: Some(options::SITE_FORMAL_PARAMETERS_ELEMENTS_ITEM_SEPARATOR_SPACE_BEFORE) },'
+		);
+		expect(view).toContain(
+			'after: SeparatorSpacing { stamped: node.item_separator_space_after(), site: Some(options::SITE_FORMAL_PARAMETERS_ELEMENTS_ITEM_SEPARATOR_SPACE_AFTER) },'
+		);
 		expect(view).toMatch(/token: (match node\.separator_kind \{|",",)/);
 		expect(src).not.toMatch(/ListView \{[^}]*\bseparator: /);
 	});
@@ -377,7 +376,7 @@ describe('render options on nodes', () => {
 		expect(render).toMatch(
 			/w\.edge\(::sittir_core::types::KindId\(\d+\), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges\(node\.layout\(\)\)\.before\);\s*\n\s*w\.text\("\("\)\?;\s*\n\s*w\.site_at\(options::SITE_ARGUMENTS_LPAREN_AFTER\);/
 		);
-		expect(src).toContain('    w.finish()?;');
+		expect(src).toContain('::sittir_core::render::write_root(ctx, ');
 		const binary = extractStructBody(src, 'BinaryExpressionNode');
 		expect(binary).not.toContain('pub operator_before: Option<KindId>,');
 		expect(binary).not.toContain('pub operator_after: Option<KindId>,');
@@ -439,7 +438,7 @@ describe('render options on nodes', () => {
 		expect(blockFn.slice(0, blockFn.indexOf('\n}\n'))).toMatch(
 			/w\.edge\(::sittir_core::types::KindId\(\d+\), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges\(node\.layout\(\)\)\.before\);/
 		);
-		expect(src).toContain('.with_sources(ctx.sources).with_options(ctx.options)');
+		expect(src).toContain('::sittir_core::render::write_root(ctx, &GRAMMAR_WORD_MATCHER, &options::WHITESPACE, document, root)');
 		expect(src).not.toMatch(/t\.\w+_after\.get_or_insert/);
 	});
 });
@@ -462,14 +461,15 @@ describe('the typed sink replaces the mark-based Display path', () => {
 		expect(body).toContain('\n    #[node(verbatim)]\n    Verbatim(VerbatimNode),');
 	});
 
-	it("gives a list slot's gaps its stored layout before the list site and the seats fill them", async () => {
+	it("gives a list slot's gaps its stored layout before the seats fill them", async () => {
 		const nodeRs = await getRustTemplatesRs();
 		const body = prepareBody(nodeRs, 'ArgumentsElements');
 		expect(body).toContain(
 			'{ let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_item"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref()); }'
 		);
-		// The stored layout is set first: the list site and the seats fill only the gaps it left unset.
-		expect(body.indexOf('SlotTarget::fill_gaps')).toBeLessThan(body.indexOf('ctx.options.site_arm('));
+		// The stored layout is set first: the seats fill only the gaps it left unset, and the view
+		// resolves the list's separator sites as it writes.
+		expect(body).not.toContain('SEPARATOR_SPACE');
 		expect(body.indexOf('SlotTarget::fill_gaps')).toBeLessThan(body.indexOf('SeatSlot::fill_seats'));
 		expect(nodeRs).not.toContain('fill_list_gaps');
 		expect(nodeRs).not.toContain('fn source_gap(');
@@ -489,9 +489,7 @@ describe('the typed sink replaces the mark-based Display path', () => {
 		expect(nodeRs).toContain(
 			"pub fn render_node_dispatch(node: &RenderRoot, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<Vec<u8>, ::sittir_core::render::RenderError> {"
 		);
-		expect(nodeRs).toContain(
-			'::sittir_core::spacing::SpacingWriter::new(&mut s, &GRAMMAR_WORD_MATCHER).with_table(&options::WHITESPACE).with_indent(&ctx.options.indent).with_sources(ctx.sources)'
-		);
+		expect(nodeRs).toContain('::sittir_core::render::write_root(ctx, &GRAMMAR_WORD_MATCHER, &options::WHITESPACE, ');
 	});
 
 	it("renders each struct through a body generic over the node's fields trait", async () => {
@@ -555,14 +553,12 @@ describe('the typed sink replaces the mark-based Display path', () => {
 		expect(nodeRs).toContain(
 			"fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {"
 		);
-		expect(nodeRs).toMatch(/::sittir_core::prepare::Setting::fill\(&mut parts\.\w+, overlay, ctx\.options\.site_arm\(options::/);
+		expect(nodeRs).toMatch(/ctx\.options\.delimiter_at\(options::DELIM_/);
 		expect(nodeRs).toContain('        prepare_function_item(self, &mut (), ctx)\n');
 		expect(nodeRs).toContain(
 			"pub fn render_node_dispatch(node: &RenderRoot, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<Vec<u8>, ::sittir_core::render::RenderError> {"
 		);
-		expect(nodeRs).toContain(
-			'::sittir_core::spacing::SpacingWriter::new(&mut s, &GRAMMAR_WORD_MATCHER).with_table(&options::WHITESPACE).with_indent(&ctx.options.indent).with_sources(ctx.sources).with_options(ctx.options)'
-		);
+		expect(nodeRs).toContain('::sittir_core::render::write_root(ctx, &GRAMMAR_WORD_MATCHER, &options::WHITESPACE, document, root)');
 		expect(nodeRs).toContain('render_root(ctx, |w| ::sittir_core::view::KindTest::kind_in(node, w, kind::ROOT_KINDS), |w| node.render(w))');
 		expect(nodeRs).toContain('    with_record_node(root, reads, built, store, ctx, |node| render_root(ctx, |_| ::sittir_core::view::KindOf::kind_in(node, kind::ROOT_KINDS), |w| node.render(w)))\n');
 		expect(nodeRs).toContain('    with_record_node(root, reads, built, store, ctx, |node| node.render(w))\n');
@@ -619,7 +615,7 @@ describe('the typed sink replaces the mark-based Display path', () => {
 			nodeRs.indexOf('fn render_block<'),
 			nodeRs.indexOf('fn render_block<') + 2000
 		);
-		expect(block).toMatch(/after: node\.statements_separator_space\(\)\.unwrap_or\(KindId::BLANK\),/);
+		expect(block).toMatch(/after: SeparatorSpacing \{ stamped: node\.statements_separator_space\(\), site: Some\(options::SITE_\w+\) \},/);
 		expect(block).toMatch(/w\.site_at\(options::SITE_\w+_LBRACE_AFTER\);/);
 		expect(block).toContain('w.text("{")?;');
 		expect(block).toContain('statements.render(w)?;');

@@ -140,7 +140,8 @@ After the last sample, `capture()` runs again. A tree whose fingerprint moved du
     - or all fall inside it, which is no difference larger than δ.
   - **Inconclusive:** two more pairs, up to nine in all. Then the row is decided by the median pair ratio and its seeded bootstrap range against the band. A range that straddles a band edge is reported inconclusive at δ, never resolved by more runs.
   - δ for a row is the larger of the row's declared δ and the machine's current noise floor for that row (below).
-  - A row is decided once. Its series stops at the check that decides it, so the ratios, median and range it reports are the pairs that decided it, while a row still undecided runs on; the receipts keep every pair.
+  - **A row is decided on every pair that ran for it** (the user, 2026-12-14: "Use every pair"). The rows of one worker share its pairs, so the worker runs on while any of its rows is undecided, and a row that looked decided at three is decided again on the pairs it ran since, by the final rule above. The ratios, median and range a row reports are all its pairs.
+  - **A difference on a borrowed floor needs all nine pairs** (the same answer). A row judged by another grammar's floor (below) that would be called slower or larger before nine pairs stays undecided until nine. A row called equal or faster may still end at three.
 - **The A/A control:**
   - Each comparison starts and ends with one A/A pair (its base against itself) for each worker kind the run plans, on that kind's first planned grammar.
   - Its ratios go in the run's receipts and in a noise-floor history kept per machine, under the tool's state directory locally and the run's artifact in CI.

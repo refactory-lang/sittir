@@ -19,7 +19,7 @@ import type { PolymorphVariantMap } from '@sittir/model/node-model-members';
 import type { ExternalRole } from '../types/ir.ts';
 export type { ExternalRole };
 export type { OptionsConfig } from '../dsl/wire/options-block.ts';
-import type { OptionsConfig } from '../dsl/wire/options-block.ts';
+import type { OptionsConfig, LayoutConfig } from '../dsl/wire/options-block.ts';
 import type { BindingEffect } from '../dsl/verbs/effects.ts';
 import type { ReparseHostsConfig } from '@sittir/model/reparse-hosts';
 import type { RuleCauseDeclaration } from '../dsl/primitives/rule-cause.ts';
@@ -159,6 +159,7 @@ export interface RawGrammar {
 	readonly upstreamAliasSites?: readonly ExternalAliasSite[];
 	readonly whitespaceCollisions?: readonly WhitespaceCollision[];
 	readonly options?: OptionsConfig;
+	readonly layout?: LayoutConfig;
 	readonly bindingEffects?: readonly BindingEffect[];
 	readonly expectDiagnostics?: Readonly<Record<string, readonly string[]>>;
 	readonly expectTestFailures?: Readonly<Record<string, string>>;

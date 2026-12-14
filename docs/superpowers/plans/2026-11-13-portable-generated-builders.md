@@ -247,6 +247,12 @@ What the census checked, so the task needs no new probe:
 
 ### Task 5: The projection emitter
 
+**Status:** Step 1 is half done: sittir-prototype's `feat/portable-project` picks each node's path as today's classifier does on every stored record of the corpus, in typescript in both storages and in python in arena storage. Python in object storage throws, and its test is red, because of the low-level read and not the emitter: a walk that takes every step by `storedSlotRead` reaches an `import_statement` with no `READ_TREE`, and the generated native reader of `names` (`packages/codegen/src/emitters/wrap.ts`) asserts that it has one. Normal accessors and the classifier don't reach it (checked on the python, rust and typescript corpora, 2026-12-14). The reader's PR fixes it first, since the generated reader walks stored slots. The slots, the getter case and its size are left. Executor: sittir-tooling from here on, once its PR that decides a benchmark row on every pair is open and the two finished runs are re-read (the user, 2026-12-14: "Yes, after the runner PR"), so that sittir-prototype goes back to the arena. It starts from that branch. It covers every grammar with bindings, Go and Java included, where this task says three.
+
+Until Task 6 lands, `portable/table.ts` is still shipped and still walked at run time, which the spec rules out. So from here on:
+- A build fix goes into the generated build only, not into the interpreter. Where the generated build is ahead, the comparison test lists the structure, as it lists `INTERPRETER_REFUSES`.
+- A read fix goes into the read routes codegen derives, which both readers take. It touches the interpreter only where the read would otherwise be wrong until this task lands.
+
 **Files:**
 - Create: `packages/codegen/src/emitters/overlays/portable/emit-project.ts`
 - Generated: `packages/<lang>/src/portable/project.ts`
@@ -260,6 +266,8 @@ What the census checked, so the task needs no new probe:
 - [ ] **Step 4: Measure** parse against parse-with-projection over the corpus, per grammar and storage, and put the ratios in the PR body. They don't gate.
 
 ### Task 6: The portable engine and the removals
+
+**Status:** not started. Executor: sittir-engine-api, as its own PR once Task 5 has merged and the generated build leaves no path out. On `master` on 2026-12-14 it leaves out 414 (`portable-emit-unfit-slot` rows: python 46, rust 133, typescript 74, go 95, java 66). 112 of them, in Go and Java, are claims on a slot the vocabulary doesn't declare: sittir-design settles those with the Go and Java claim coverage. sittir-engine-api closes the other 302 in one PR, after the second vocabulary tooling PR.
 
 **Files:**
 - Modify: `packages/common/src/create-engine.ts` (`api: 'portable'`), the generated descriptor's portable entry
@@ -275,6 +283,8 @@ What the census checked, so the task needs no new probe:
 - [ ] **Step 3: Three-way verification,** plus the workspace type-check. Commit.
 
 ### Task 7: Gates and ratchets
+
+**Status:** not started. Executor: sittir-engine-api, in Task 6's PR.
 
 - [ ] **Step 1: Retire the conformance mirror** (`tool portable-conformance` and its ceilings). The generated modules' type-check replaces it.
   - The mirror is today the only check of `packages/<lang>/tests/*.portable.test-d.ts`, which each package's `tsconfig.json` excludes. Those files move into a type-check lane the workspace type-check runs, and that lane fails if any of them is excluded from it, so retiring the mirror leaves no type test unchecked.

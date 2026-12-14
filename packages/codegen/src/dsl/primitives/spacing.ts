@@ -14,7 +14,7 @@ export type Whitespace = string;
 export type Layout = string;
 export const EMPTY_SEPARATOR_TOKEN = 'empty';
 export const DELIMITER_LABEL = 'delimiter';
-export const DELIMITER_ARMS = ['Delimiter.None', 'Delimiter.Leading', 'Delimiter.Trailing', 'Delimiter.Both'] as const;
+export const DELIMITER_ARMS = ['Delimiter.None', 'Delimiter.Leading', 'Delimiter.Trailing', 'Delimiter.Both', 'Delimiter.TrailingIfBroken'] as const;
 
 export function isDelimiterArm(value: string): boolean {
 	return (DELIMITER_ARMS as readonly string[]).includes(value);

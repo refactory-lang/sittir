@@ -9,6 +9,7 @@ static ADDRESSES: &[AddressNode] = &[AddressNode::Branch {
     path: "(a)",
     children: &[
         AddressNode::Spacing { key: "x", sites: &[SiteRef { site: SiteId(0), path: "(a)/x" }, SiteRef { site: SiteId(1), path: "(a)/y:/x" }] },
+        AddressNode::Spacing { key: "z", sites: &[SiteRef { site: SiteId(1), path: "(a)/z" }] },
         AddressNode::Delimiter { key: "d", sites: &[SiteRef { site: FlankId(0), path: "(a)/d" }] },
     ],
 }];
@@ -34,7 +35,15 @@ impl OptionSites for Sites {
         dedent: KindId(21),
         indent_chars: " \t",
         newline_arms: &["\n", "\r\n", "\r"],
+        width: false,
     };
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+struct WidthSites;
+
+impl OptionSites for WidthSites {
+    const TABLES: OptionTables = OptionTables { width: true, ..Sites::TABLES };
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -65,14 +74,14 @@ fn resolve(json: &str) -> Result<ResolvedOptions, String> {
 #[test]
 fn a_leaf_sets_every_site_it_names() {
     let table = resolve(r#"{ "a": { "x": 7 } }"#).unwrap();
-    assert_eq!(table.spacing, vec![SeamArm { arm: KindId(7), strength: SeamStrength::Declared }; 2]);
+    assert_eq!(table.spacing, vec![SeamArm { arm: KindId(7), strength: SeamStrength::Named }; 2]);
     assert_eq!(table.delimiter, vec![Delimiter::NONE]);
 }
 
 #[test]
-fn a_value_set_to_the_default_arm_still_writes_at_declared_strength() {
+fn a_value_set_to_the_default_arm_is_still_named() {
     let table = resolve(r#"{ "a": { "x": 1 } }"#).unwrap();
-    assert_eq!(table.spacing, vec![SeamArm { arm: KindId(1), strength: SeamStrength::Declared }; 2]);
+    assert_eq!(table.spacing, vec![SeamArm { arm: KindId(1), strength: SeamStrength::Named }; 2]);
     assert_eq!(resolve("{}").unwrap().spacing, vec![SeamArm { arm: KindId(1), strength: SeamStrength::Fallback }; 2]);
 }
 
@@ -176,4 +185,26 @@ fn an_unbalanced_indent_is_refused() {
 #[test]
 fn no_options_leaves_the_base() {
     assert_eq!(resolve("{}"), Ok(base()));
+}
+
+#[test]
+fn resolve_records_each_site_the_options_object_names() {
+    let named = resolve(r#"{ "a": { "z": 1 } }"#).unwrap();
+    assert!(named.is_named(SiteId(1)), "a default arm the caller names is named");
+    assert!(!named.is_named(SiteId(0)));
+    let defaults = resolve("{}").unwrap();
+    assert!(!defaults.is_named(SiteId(0)) && !defaults.is_named(SiteId(1)));
+    assert!(!base().is_named(SiteId(0)));
+}
+
+#[test]
+fn width_is_read_as_a_positive_column_count_where_the_grammar_admits_it() {
+    let resolve = |json: &str| {
+        let serde_json::Value::Object(obj) = serde_json::from_str(json).unwrap() else { panic!("not an object") };
+        Options::<WidthSites>::read(&obj)?.resolve(&base()).map(|table| table.width)
+    };
+    assert_eq!(resolve("{}"), Ok(None));
+    assert_eq!(resolve(r#"{ "layout": { "width": 80 } }"#), Ok(Some(80)));
+    let refused = Err("options: layout/width is not a positive column count".to_string());
+    assert_eq!(resolve(r#"{ "layout": { "width": 0 } }"#), refused);
 }
