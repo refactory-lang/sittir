@@ -2251,8 +2251,27 @@ const _K51: readonly string[] = ['line_comment_doc_outer', 'line_comment_doc_inn
 const _K52: readonly string[] = ['block_comment_regular'];
 const _K53: readonly string[] = ['block_comment_doc_outer', 'block_comment_doc_inner'];
 const _K54: readonly string[] = ['metavariable', 'type_parameter', 'lifetime_parameter', 'const_parameter'];
-const _K55: readonly string[] = ['lifetime'];
-const _K56: readonly string[] = [
+const _K55: readonly string[] = [
+	'parameter',
+	'variadic_parameter',
+	'abstract_type',
+	'reference_type',
+	'metavariable',
+	'pointer_type_const',
+	'pointer_type_mut',
+	'generic_type',
+	'qualified_identifier',
+	'tuple_type',
+	'array_type',
+	'function_type_trait_form',
+	'function_type_fn_form',
+	'macro_invocation',
+	'dynamic_type',
+	'bounded_type',
+	'removed_trait_bound'
+];
+const _K56: readonly string[] = ['lifetime'];
+const _K57: readonly string[] = [
 	'unit_type',
 	'identifier',
 	'never_type',
@@ -2261,7 +2280,7 @@ const _K56: readonly string[] = [
 	'boolean_literal',
 	'float_literal'
 ];
-const _K57: readonly string[] = [
+const _K58: readonly string[] = [
 	'abstract_type',
 	'reference_type',
 	'metavariable',
@@ -2292,8 +2311,8 @@ const _K57: readonly string[] = [
 	'integer_literal_octal',
 	'block'
 ];
-const _K58: readonly string[] = ['shorthand_field_initializer', 'field_initializer', 'base_field_initializer'];
-const _K59: readonly string[] = [
+const _K59: readonly string[] = ['shorthand_field_initializer', 'field_initializer', 'base_field_initializer'];
+const _K60: readonly string[] = [
 	'string_literal',
 	'raw_string_literal',
 	'char_literal_escaped_simple',
@@ -2326,8 +2345,8 @@ const _K59: readonly string[] = [
 	'closure_expression_block',
 	'closure_expression_expr'
 ];
-const _K60: readonly string[] = ['remaining_field_pattern'];
-const _K61: readonly string[] = [
+const _K61: readonly string[] = ['remaining_field_pattern'];
+const _K62: readonly string[] = [
 	'attributed_element',
 	'unary_expression',
 	'reference_expression_raw_const',
@@ -2385,11 +2404,11 @@ const _K61: readonly string[] = [
 	'range_expression_upper_bounded',
 	'range_expression_unbounded'
 ];
-const _K62: readonly string[] = ['qualified_identifier', 'generic_type'];
-const _K63: readonly string[] = ['impl_item_positive_clause', 'impl_item_negative_clause'];
-const _K64: readonly string[] = ['self_module', 'super', 'crate'];
-const _K65: readonly string[] = ['visibility_modifier_pub_scope_in_path'];
-const _K66: readonly string[] = [
+const _K63: readonly string[] = ['qualified_identifier', 'generic_type'];
+const _K64: readonly string[] = ['impl_item_positive_clause', 'impl_item_negative_clause'];
+const _K65: readonly string[] = ['self_module', 'super', 'crate'];
+const _K66: readonly string[] = ['visibility_modifier_pub_scope_in_path'];
+const _K67: readonly string[] = [
 	'unsafe_block',
 	'async_block',
 	'gen_block',
@@ -2402,13 +2421,13 @@ const _K66: readonly string[] = [
 	'for_expression',
 	'const_block'
 ];
-const _K67: readonly string[] = [
+const _K68: readonly string[] = [
 	'non_special_token',
 	'delim_token_tree_paren',
 	'delim_token_tree_bracket',
 	'delim_token_tree_brace'
 ];
-const _K68: readonly string[] = [
+const _K69: readonly string[] = [
 	'char_literal_empty',
 	'boolean_literal',
 	'float_literal',
@@ -2417,7 +2436,7 @@ const _K68: readonly string[] = [
 	'crate',
 	'identifier'
 ];
-const _K69: readonly string[] = [
+const _K70: readonly string[] = [
 	'string_literal',
 	'raw_string_literal',
 	'char_literal_escaped_simple',
@@ -2432,25 +2451,6 @@ const _K69: readonly string[] = [
 	'negative_literal',
 	'metavariable',
 	'qualified_identifier'
-];
-const _K70: readonly string[] = [
-	'parameter',
-	'variadic_parameter',
-	'abstract_type',
-	'reference_type',
-	'metavariable',
-	'pointer_type_const',
-	'pointer_type_mut',
-	'generic_type',
-	'qualified_identifier',
-	'tuple_type',
-	'array_type',
-	'function_type_trait_form',
-	'function_type_fn_form',
-	'macro_invocation',
-	'dynamic_type',
-	'bounded_type',
-	'removed_trait_bound'
 ];
 const _K71: readonly string[] = ['match_arm_with_comma', 'match_arm_block_ending', 'last_match_arm'];
 const _K72: readonly string[] = [
@@ -8222,7 +8222,22 @@ export function coerceToParametersElements(
 		...(_listElements(
 			_rest,
 			'attributed_parameter',
-			(els) => els,
+			(els) =>
+				listStorage(
+					els == null ? [] : Array.isArray(els) ? els : [els],
+					(_e: _LooseFieldInput) =>
+						_keywordOf(_e, [['_', TSKindId.Underscore] as const]) ??
+						coerceMixedEnumStorage(
+							_resolveKindEnum(_e, [TSKindId.Underscore], () =>
+								_resolveOne<T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type>(
+									_e,
+									_K14,
+									_K55
+								)
+							),
+							[['_', TSKindId.Underscore] as const]
+						)
+				),
 			[
 				'attributed_parameter',
 				'unit_type',
@@ -8365,7 +8380,7 @@ export function coerceToUseBoundsElements(
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildUseBoundsElements>;
 	return (F.buildUseBoundsElements as (...args: unknown[]) => ReturnType<typeof F.buildUseBoundsElements>)(
 		options,
-		...(_listElements(_rest, undefined, (els) => _resolveMany<T.Lifetime | T.Identifier>(els, _K16, _K55), [
+		...(_listElements(_rest, undefined, (els) => _resolveMany<T.Lifetime | T.Identifier>(els, _K16, _K56), [
 			'identifier',
 			'lifetime'
 		]) as unknown as NonEmptyArray<Admit<T.Lifetime | T.Identifier>>)
@@ -8397,7 +8412,7 @@ export function coerceToTypeArgumentsElements(
 			(els) =>
 				listStorage(
 					_resolveKindEnumItems(els, [], (_v) =>
-						_resolveMany<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>(_v, _K56, _K57)
+						_resolveMany<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>(_v, _K57, _K58)
 					),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
@@ -8655,7 +8670,7 @@ export function coerceToFieldInitializerListElements(
 		...(_listElements(
 			_rest,
 			undefined,
-			(els) => _resolveMany<T.ShorthandFieldInitializer | T.FieldInitializer | T.BaseFieldInitializer>(els, _K2, _K58),
+			(els) => _resolveMany<T.ShorthandFieldInitializer | T.FieldInitializer | T.BaseFieldInitializer>(els, _K2, _K59),
 			['shorthand_field_initializer', 'field_initializer', 'base_field_initializer']
 		) as unknown as NonEmptyArray<Admit<T.ShorthandFieldInitializer | T.FieldInitializer | T.BaseFieldInitializer>>)
 	);
@@ -8685,7 +8700,7 @@ export function coerceToTuplePatternElements(
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.Pattern | T.ClosureExpression>(_v, _K23, _K59)),
+					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.Pattern | T.ClosureExpression>(_v, _K23, _K60)),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
 			[
@@ -8822,7 +8837,7 @@ export function coerceToStructPatternElements(
 			(els) =>
 				listStorage(
 					_resolveKindEnumItems(els, [TSKindId.RemainingFieldPattern], (_v) =>
-						_resolveMany<T.FieldPattern | TSKindId.RemainingFieldPattern>(_v, _K60, _super_field_pattern)
+						_resolveMany<T.FieldPattern | TSKindId.RemainingFieldPattern>(_v, _K61, _super_field_pattern)
 					),
 					(item) => coerceMixedEnumStorage(item, [['..', TSKindId.RemainingFieldPattern] as const])
 				),
@@ -8953,7 +8968,7 @@ export function coerceToArrayExpressionListElements(
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.AttributedElement | T.Expression>(_v, _K12, _K61)),
+					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.AttributedElement | T.Expression>(_v, _K12, _K62)),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
 			[
@@ -9048,7 +9063,7 @@ export function coerceToTupleExpressionElements(
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.AttributedElement | T.Expression>(_v, _K12, _K61)),
+					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.AttributedElement | T.Expression>(_v, _K12, _K62)),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
 			[
@@ -9819,7 +9834,7 @@ export function coerceToReferenceExpressionBare(
 export function resolveImplItemPositiveClause_trait(
 	value: T.ImplItemPositiveClause.LooseConfig['trait']
 ): Admit<T.ImplItemPositiveClause['_trait']> {
-	return _resolveOne<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>(value, _K16, _K62);
+	return _resolveOne<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>(value, _K16, _K63);
 }
 
 export function coerceToImplItemPositiveClause<const I extends T.ImplItemPositiveClause.Loose>(
@@ -9836,7 +9851,7 @@ export function coerceToImplItemPositiveClause(
 		_resolveOne<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>(
 			configFieldOr(input, 'trait', () => input, TSKindId.ImplItemPositiveClause),
 			_K16,
-			_K62
+			_K63
 		)
 	);
 }
@@ -9844,7 +9859,7 @@ export function coerceToImplItemPositiveClause(
 export function resolveImplItemNegativeClause_trait(
 	value: T.ImplItemNegativeClause.LooseConfig['trait']
 ): Admit<T.ImplItemNegativeClause['_trait']> {
-	return _resolveOne<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>(value, _K16, _K62);
+	return _resolveOne<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>(value, _K16, _K63);
 }
 
 export function coerceToImplItemNegativeClause<const I extends T.ImplItemNegativeClause.Loose>(
@@ -9861,7 +9876,7 @@ export function coerceToImplItemNegativeClause(
 		_resolveOne<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>(
 			configFieldOr(input, 'trait', () => input, TSKindId.ImplItemNegativeClause),
 			_K16,
-			_K62
+			_K63
 		)
 	);
 }
@@ -9893,7 +9908,7 @@ export function resolveImplItemBody_traitClause(
 	return _resolveOne<T.ImplItemPositiveClause | T.ImplItemNegativeClause>(
 		value,
 		_K2,
-		_K63,
+		_K64,
 		'impl_item_positive_clause'
 	);
 }
@@ -9962,7 +9977,7 @@ export function resolveImplItemSemi_traitClause(
 	return _resolveOne<T.ImplItemPositiveClause | T.ImplItemNegativeClause>(
 		value,
 		_K2,
-		_K63,
+		_K64,
 		'impl_item_positive_clause'
 	);
 }
@@ -10071,8 +10086,8 @@ export function resolveVisibilityModifierPubScope_content(
 				_resolveKindEnum(value, [TSKindId.SelfModule, TSKindId.Super, TSKindId.Crate], () =>
 					_resolveOne<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.VisibilityModifierPubScopeInPath>(
 						value,
-						_K64,
-						_K65
+						_K65,
+						_K66
 					)
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
@@ -10102,8 +10117,8 @@ export function coerceToVisibilityModifierPubScope(
 						() =>
 							_resolveOne<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.VisibilityModifierPubScopeInPath>(
 								configFieldOr(input, 'content', () => input, TSKindId.VisibilityModifierPubScope),
-								_K64,
-								_K65
+								_K65,
+								_K66
 							)
 					),
 					[
@@ -10757,7 +10772,7 @@ export function resolveMatchArmBlockEnding_body(
 		| T.LoopExpression
 		| T.ForExpression
 		| T.ConstBlock
-	>(value, _K2, _K66);
+	>(value, _K2, _K67);
 }
 
 export function coerceToMatchArmBlockEnding<const I extends T.MatchArmBlockEnding.Loose>(
@@ -11083,7 +11098,7 @@ export function coerceToDelimTokenTreeParen(
 	return F.buildDelimTokenTreeParen(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [TSKindId.Dollar], (_v) =>
-				_resolveMany<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(_v, _K2, _K67)
+				_resolveMany<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(_v, _K2, _K68)
 			),
 			(item) => coerceMixedEnumStorage(item, [['$', TSKindId.Dollar] as const])
 		) as unknown as Parameters<typeof F.buildDelimTokenTreeParen>)
@@ -11109,7 +11124,7 @@ export function coerceToDelimTokenTreeBracket(
 	return F.buildDelimTokenTreeBracket(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [TSKindId.Dollar], (_v) =>
-				_resolveMany<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(_v, _K2, _K67)
+				_resolveMany<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(_v, _K2, _K68)
 			),
 			(item) => coerceMixedEnumStorage(item, [['$', TSKindId.Dollar] as const])
 		) as unknown as Parameters<typeof F.buildDelimTokenTreeBracket>)
@@ -11135,7 +11150,7 @@ export function coerceToDelimTokenTreeBrace(
 	return F.buildDelimTokenTreeBrace(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [TSKindId.Dollar], (_v) =>
-				_resolveMany<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(_v, _K2, _K67)
+				_resolveMany<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(_v, _K2, _K68)
 			),
 			(item) => coerceMixedEnumStorage(item, [['$', TSKindId.Dollar] as const])
 		) as unknown as Parameters<typeof F.buildDelimTokenTreeBrace>)
@@ -11348,7 +11363,7 @@ export function resolveRangePatternUpperBounded_end(
 						| TSKindId.Crate
 						| T.Identifier
 						| T.ScopedIdentifier
-					>(value, _K68, _K69, undefined, _S1, 'RangePatternUpperBounded.end')
+					>(value, _K69, _K70, undefined, _S1, 'RangePatternUpperBounded.end')
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
 			)
@@ -11387,7 +11402,7 @@ export function resolveRangePatternBounded_start(
 						| TSKindId.Crate
 						| T.Identifier
 						| T.ScopedIdentifier
-					>(value, _K68, _K69, undefined, _S1, 'RangePatternBounded.start')
+					>(value, _K69, _K70, undefined, _S1, 'RangePatternBounded.start')
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
 			)
@@ -11420,7 +11435,7 @@ export function resolveRangePatternBounded_end(
 						| TSKindId.Crate
 						| T.Identifier
 						| T.ScopedIdentifier
-					>(value, _K68, _K69, undefined, _S1, 'RangePatternBounded.end')
+					>(value, _K69, _K70, undefined, _S1, 'RangePatternBounded.end')
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
 			)
@@ -11460,7 +11475,7 @@ export function resolveRangePatternLowerBounded_start(
 						| TSKindId.Crate
 						| T.Identifier
 						| T.ScopedIdentifier
-					>(value, _K68, _K69, undefined, _S1, 'RangePatternLowerBounded.start')
+					>(value, _K69, _K70, undefined, _S1, 'RangePatternLowerBounded.start')
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
 			)
@@ -11497,8 +11512,8 @@ export function coerceToRangePatternLowerBounded(
 								| T.ScopedIdentifier
 							>(
 								configFieldOr(input, 'start', () => input, TSKindId.RangePatternLowerBounded),
-								_K68,
 								_K69,
+								_K70,
 								undefined,
 								_S1,
 								'RangePatternLowerBounded.start'
@@ -11775,7 +11790,7 @@ export function resolveAttributedParameter_content(
 	return _keywordOr(value, [['_', TSKindId.Underscore] as const], () =>
 		coerceMixedEnumStorage(
 			_resolveKindEnum(value, [TSKindId.Underscore], () =>
-				_resolveOne<T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type>(value, _K14, _K70)
+				_resolveOne<T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type>(value, _K14, _K55)
 			),
 			[['_', TSKindId.Underscore] as const]
 		)
@@ -11904,7 +11919,7 @@ export function resolveTypeArgument_content(
 ): Admit<T.TypeArgument['_content']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>(value, _K56, _K57)
+			_resolveOne<T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>(value, _K57, _K58)
 		),
 		[]
 	);

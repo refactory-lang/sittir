@@ -617,7 +617,9 @@ Whether a cause is one of the two narrowing causes `judgeNarrowingWitnesses` jud
 
 Judges a reserved set the grammar's config declares with a cause. A set narrows what the word reads, so its cause
 must be a narrowing one (`isNarrowing`), and each is judged as a narrowing rule's is: the witness's rule upstream
-derives the form, with upstream's sets, and the authored rule of that name does not, with the grammar's own. A set
+derives the form, with upstream's sets. The authored rule of that name must derive it with upstream's sets too, and
+must not once this one set is applied over them, so a form another set or the rule itself refuses proves nothing about
+this one. A set
 declared `vocabulary`, or with a cause that does not narrow, is `rule-cause-mismatch`; one declared reauthored with no
 cause is `rule-cause-missing`, as a bare set is (`RawGrammar::undeclaredReserved`).
 
@@ -631,7 +633,9 @@ not. For each witness:
   excluding `production`, or the `ruling`, which must state its constraint in words (`statesInWords`);
 - the upstream rule named by its `kind` must derive its `form`;
 - the grammar must author a rule of that name, and that rule must not derive
-  the `form`.
+  the `form`;
+- for a reserved set, that rule must derive the `form` without the set
+  (`withoutSet`).
 The authored check also follows every rule sittir added, hidden or not (any rule
 upstream does not declare). An authored body that moves the excluded form into
 a minted variant still accepts it, so it counts as deriving it. Upstream's own

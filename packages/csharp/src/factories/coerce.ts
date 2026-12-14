@@ -13625,21 +13625,32 @@ export function coerceToListPatternElements(
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildListPatternElements>;
 	return (F.buildListPatternElements as (...args: unknown[]) => ReturnType<typeof F.buildListPatternElements>)(
 		options,
-		...(_listElements(_rest, undefined, (els) => els, [
-			'discard',
-			'constant_pattern',
-			'declaration_pattern',
-			'recursive_pattern',
-			'var_pattern',
-			'negated_pattern',
-			'parenthesized_pattern_with_designation',
-			'parenthesized_pattern',
-			'relational_pattern',
-			'or_pattern',
-			'and_pattern',
-			'list_pattern',
-			'type_pattern'
-		]) as unknown as NonEmptyArray<Admit<T.Pattern | TSKindId.DotDot>>)
+		...(_listElements(
+			_rest,
+			undefined,
+			(els) =>
+				listStorage(
+					_resolveKindEnumItems(els, [TSKindId.DotDot], (_v) =>
+						_resolveMany<T.Pattern | TSKindId.DotDot>(_v, _K34, _K35)
+					),
+					(item) => coerceMixedEnumStorage(item, [['..', TSKindId.DotDot] as const])
+				),
+			[
+				'discard',
+				'constant_pattern',
+				'declaration_pattern',
+				'recursive_pattern',
+				'var_pattern',
+				'negated_pattern',
+				'parenthesized_pattern_with_designation',
+				'parenthesized_pattern',
+				'relational_pattern',
+				'or_pattern',
+				'and_pattern',
+				'list_pattern',
+				'type_pattern'
+			]
+		) as unknown as NonEmptyArray<Admit<T.Pattern | TSKindId.DotDot>>)
 	);
 }
 

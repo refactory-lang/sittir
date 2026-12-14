@@ -81,6 +81,7 @@ function readMisfit(node: Readonly<Record<string, unknown>>, [accessor, kinds, r
 	const read = node[accessor];
 	const value = typeof read === 'function' ? (read as () => unknown).call(node) : read;
 	if (value === undefined || value === null) return required ? `its ${accessor} is absent` : undefined;
+	if (required && Array.isArray(value) && value.length === 0) return `its ${accessor} is empty`;
 	for (const item of Array.isArray(value) ? value : [value]) {
 		const type = typeof item === 'number' ? item : (item as { $type?: unknown } | null)?.$type;
 		if (typeof type === 'number' && !kinds.some((kind) => membership.isMember(kind, type))) return `its ${accessor} holds ${membership.nameOf?.(type) ?? `kind id ${type}`}`;

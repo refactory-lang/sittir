@@ -233,7 +233,9 @@ export function diagnoseRuleCauses(input: RuleCausesInput): GrammarDiagnostic[] 
 	const upstreamRules = input.upstream?.rules ?? {};
 	const nodeless = nodelessNamesOf(input.upstream ?? {});
 	const upstream = derivationOf(input.upstream ?? { rules: upstreamRules }, nodeless);
-	const authored = derivationOf(input.authored ?? { rules: {} }, (rule) => nodeless(rule) || !Object.hasOwn(upstreamRules, rule));
+	const authoredUnder = (reserved: ReservedWordsets | undefined): Derivation =>
+		derivationOf({ ...(input.authored ?? { rules: {} }), reserved }, (rule) => nodeless(rule) || !Object.hasOwn(upstreamRules, rule));
+	const authored = authoredUnder(input.authored?.reserved);
 	const collisions = (raw.whitespaceCollisions ?? []).map(({ name, site }) =>
 		blocking(grammar, 'whitespace-mint-collision', name, WHITESPACE_COLLISION_MESSAGES[site](name))
 	);
@@ -301,8 +303,12 @@ export function diagnoseRuleCauses(input: RuleCausesInput): GrammarDiagnostic[] 
 				`reserved: '${name}' has a bare list. A reserved set narrows what the word reads: declare it with reauthored('accepts-invalid-syntax', witnesses, list)`
 			)
 		);
-	for (const [name, declaration] of Object.entries(raw.reservedCauses ?? {}))
-		for (const diagnostic of judgeReservedSet(grammar, name, declaration, upstream, authored)) if (diagnostic !== undefined) out.push(diagnostic);
+	for (const [name, declaration] of Object.entries(raw.reservedCauses ?? {})) {
+		const others = input.upstream?.reserved ?? {};
+		const set = input.authored?.reserved?.[name];
+		const under = authoredUnder(set === undefined ? others : { ...others, [name]: set });
+		for (const diagnostic of judgeReservedSet(grammar, name, declaration, upstream, under, authoredUnder(others))) if (diagnostic !== undefined) out.push(diagnostic);
+	}
 	for (const [name, { serves, witnessed, linked }] of servingVerdicts(raw)) {
 		if (!witnessed)
 			out.push(
@@ -544,7 +550,8 @@ function judgeNarrowingWitnesses(
 	cause: NarrowingCause,
 	witnesses: Witnesses<OtherKindWitness> | undefined,
 	upstream: Derivation,
-	authored: Derivation
+	authored: Derivation,
+	withoutSet?: Derivation
 ): GrammarDiagnostic | undefined {
 	const { key, missing, inWords } = NARROWING_JUSTIFICATIONS[cause];
 	return judgeWitnesses(
@@ -564,6 +571,8 @@ function judgeNarrowingWitnesses(
 			if (authored.rules[witness.kind] === undefined) return `the grammar has no authored rule '${witness.kind}'`;
 			if (derivesForm(authored, witness.kind, witness.form))
 				return `the authored rule still derives the witness form through '${witness.kind}'`;
+			if (withoutSet !== undefined && !derivesForm(withoutSet, witness.kind, witness.form))
+				return `the authored rule refuses the witness form without the set, through '${witness.kind}'`;
 			return undefined;
 		}
 	);
@@ -632,7 +641,8 @@ function judgeReservedSet(
 	name: string,
 	declaration: RuleCauseDeclaration,
 	upstream: Derivation,
-	authored: Derivation
+	authored: Derivation,
+	withoutSet: Derivation
 ): readonly (GrammarDiagnostic | undefined)[] {
 	const narrowing = Object.keys(NARROWING_JUSTIFICATIONS)
 		.map((cause) => `'${cause}'`)
@@ -652,7 +662,7 @@ function judgeReservedSet(
 		];
 	return declaration.causes.map(({ cause, witnesses }) =>
 		isNarrowing(cause)
-			? judgeNarrowingWitnesses(grammar, 'reserved', name, cause, witnesses, upstream, authored)
+			? judgeNarrowingWitnesses(grammar, 'reserved', name, cause, witnesses, upstream, authored, withoutSet)
 			: blocking(
 					grammar,
 					'rule-cause-mismatch',

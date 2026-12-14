@@ -9764,9 +9764,10 @@ With no default of its own, a slot takes the default of a supertype it holds, wh
 declares one.
 
 A slot that ends a wrapper chain (`wrapper-chain.ts::endsAChain`) beside other kinds takes the one list kind it
-holds (`isListKind`), so a bare array there builds that list: a list's own slot (java's `variable_initializers`,
-rust's `use_clauses`) as well as a compound's. Where it holds two, neither is taken, and an array is refused until
-an arm is declared the default.
+lists (`isListKind`), so a bare array there builds that list: a list's own slot (java's `variable_initializers`,
+rust's `use_clauses`) as well as a compound's. Where its resolver reaches a second one, listed beside it or by a
+supertype the slot holds, neither is taken, and an array is refused until an arm is declared the default. A list kind
+only a supertype lists is never taken.
 
 ### `packages/codegen/src/emitters/from.ts::emitBareRoutingTables`
 

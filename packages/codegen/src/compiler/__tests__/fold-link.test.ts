@@ -245,6 +245,16 @@ describe('a copy shown as its source', () => {
 		await expect(refusal).rejects.toThrow(reason);
 	});
 
+	it('is refused when it holds the whole of a kind its source slot holds only a copy of', async () => {
+		const upstream = {
+			extras: '/\\s/',
+			rules: `source: ($) => repeat(choice($.outer, $.user)), user: ($) => seq('u', $.outer), outer: ($) => seq('o', $.inner), inner: ($) => seq('(', field('item', choice($.word, $.num)), ')'), num: () => /[0-9]+/`
+		};
+		const rules = (held: string) => `rules: { outer: ($) => seq('o', field('inner', replace(copy($.inner), 'item:', $.word))), user: ($) => seq('u', field('outer', replace(copy($.outer), 'inner:', ${held}))) }`;
+		const linked = (held: string) => evaluateTempGrammar(upstream, rules(held)).then((raw) => assemblePredicted(raw));
+		await expect(linked('$.inner')).rejects.toThrow(/shown-copy-not-narrowing: _outer_user is shown as outer but does not narrow it: inner holds any inner, where the source slot holds only _inner_outer/);
+	});
+
 	it("folds when it holds a copy that narrows its own source, and its read checks the held copy against that copy's narrowing", async () => {
 		const { nodeMap, kindEntries } = await assembledRowsWith(nestedHolder('$.word'), NESTED_PAIR);
 		const pair = nodeMap.nodes.get('pair')!;

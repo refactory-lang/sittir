@@ -28,7 +28,7 @@ import { finalSeatOf, DELIMITER_IMPORT, withEmptyOverload, declaredOverload, ref
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
-import { classifyFactoryShape, slotLiteralValues, resolveSingleFieldFactorySlot, lexedContentSlot, classifyFromEmission } from '../compiler/model/shared.ts';
+import { classifyFactoryShape, resolveSingleFieldFactorySlot, lexedContentSlot, classifyFromEmission } from '../compiler/model/shared.ts';
 import { admitStatement, fieldElementType, childElementType, looseFoldBuiltType, kindEnumMemberDiscriminants, keywordArmTextMapExpr, separatedListSurface, spellingTypeOf, listOptionKeys, leadingOptionsSplit, spellingKeysOf, slotStorageCoercion, splicedEnvelopeKindExprs, storageCallExpr, hoistedListKind, isListKind, wordMakerOf, wordSiteOf } from './factories.ts';
 import { listSpreadTarget } from '../compiler/model/factories.ts';
 import { refineDefaultOf } from './refine-emit.ts';
@@ -948,7 +948,7 @@ function emitSeparatedListFrom(
 	const elementKinds = slotResolverKinds(elementSlot, nodeMap);
 	const bagKinds = wrapperKind === undefined ? undefined : [wrapperKind, ...elementKinds.branchKinds];
 	const tagKinds = [...new Set([...(wrapperKind === undefined ? [] : [wrapperKind]), ...elementKinds.leafKinds, ...elementKinds.branchKinds])];
-	const resolvable = slotLiteralValues(elementSlot).length === 0;
+	const resolvable = resolvesLooseInput(elementSlot, nodeMap);
 	const resolvedElements = (varExpr: string): string =>
 		resolvable ? resolveFieldCall(varExpr, elementSlot, true, nodeMap, intern, false, elemType, kindEntries, node.typeName) : varExpr;
 
@@ -1115,8 +1115,9 @@ function defaultArmKindOf(
 	}
 	const first = flagged[0];
 	if (first !== undefined && isNodeRef(first)) return storageKindOfRef(first.node);
-	const lists = field.values.filter(isNodeRef).filter((v) => isListKind(nodeMap.nodes.get(storageKindOfRef(v.node))!, nodeMap));
-	return field.values.length > 1 && lists.length === 1 && endsAChain(nodeMap, field) ? storageKindOfRef(lists[0]!.node) : undefined;
+	const lists = slotResolverKinds(field, nodeMap).branchKinds.filter((kind) => isListKind(nodeMap.nodes.get(kind)!, nodeMap));
+	const listed = field.values.some((v) => isNodeRef(v) && storageKindOfRef(v.node) === lists[0]);
+	return field.values.length > 1 && lists.length === 1 && listed && endsAChain(nodeMap, field) ? lists[0] : undefined;
 }
 
 function buildInternedArrayResolverCall(

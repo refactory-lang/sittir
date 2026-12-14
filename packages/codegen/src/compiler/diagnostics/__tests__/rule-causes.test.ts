@@ -997,16 +997,18 @@ describe('a reserved set reauthored because upstream accepts a word the language
 		declaration = { kind: 'reauthored', causes: [{ cause: 'accepts-invalid-syntax', witnesses: witnesses as never }] },
 		authoredRules = rules,
 		authoredReserved = keywords,
-		upstreamReserved
+		upstreamReserved,
+		set = 'global'
 	}: {
 		witnesses?: readonly (typeof witness)[];
 		declaration?: RuleCauseDeclaration;
 		authoredRules?: Record<string, unknown>;
 		authoredReserved?: Record<string, readonly unknown[]>;
 		upstreamReserved?: Record<string, readonly unknown[]>;
+		set?: string;
 	} = {}) =>
 		diagnose({
-			reservedCauses: { global: declaration },
+			reservedCauses: { [set]: declaration },
 			enriched: enriched({ ruleNames: new Set(Object.keys(rules)) }),
 			upstreamRules: rules,
 			upstreamWords: { word: 'identifier', ...(upstreamReserved === undefined ? {} : { reserved: upstreamReserved }) },
@@ -1023,6 +1025,25 @@ describe('a reserved set reauthored because upstream accepts a word the language
 		expect(codesOf(ds)).toEqual(['rule-cause-mismatch:global']);
 		expect(ds[0]!.message).toContain("reserved: 'global'");
 		expect(ds[0]!.message).toContain('the authored rule still derives');
+	});
+
+	it('is a mismatch when another set refuses the word, not the set judged', () => {
+		const ds = judge({ set: 'unrelated', authoredReserved: { ...keywords, unrelated: [str('unused')] } });
+		expect(codesOf(ds)).toEqual(['rule-cause-mismatch:unrelated']);
+		expect(ds[0]!.message).toContain("reserved: 'unrelated'");
+		expect(ds[0]!.message).toContain('the authored rule still derives the witness form');
+	});
+
+	it('is a mismatch when the authored rule refuses the form with every set as upstream has it', () => {
+		const changed = { ...rules, let_declaration: seq(str('let'), str('mut'), sym('identifier'), str('='), sym('integer_literal'), str(';')) };
+		const ds = judge({ authoredRules: changed });
+		expect(codesOf(ds)).toEqual(['rule-cause-mismatch:global']);
+		expect(ds[0]!.message).toContain('the authored rule refuses the witness form without the set');
+	});
+
+	it('verifies each of two sets that both refuse the word', () => {
+		const loose = { ...rules, let_declaration: seq(str('let'), reserved('loose', sym('identifier')), str('='), sym('integer_literal'), str(';')) };
+		expect(judge({ set: 'loose', authoredRules: loose, authoredReserved: { ...keywords, loose: [str('fn')] } })).toEqual([]);
 	});
 
 	it("is a mismatch when upstream's own set already refuses the word", () => {

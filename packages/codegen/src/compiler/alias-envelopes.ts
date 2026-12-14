@@ -192,14 +192,14 @@ function decideCopyFolds(nodes: ReadonlyMap<string, AssembledNode>, shown: Reado
 	const decisions = new Map<string, CopyDecision>();
 	const deciding = new Set<string>();
 	const ctx: NodesCtx = { nodes };
-	const admitted = (slot: AssembledNonterminal): ReadonlySet<string> => {
-		const kinds = new Set<string>();
+	const admitted = (slot: AssembledNonterminal): ReadonlyMap<string, ReadonlySet<string>> => {
+		const kinds = new Map<string, Set<string>>();
 		for (const value of slot.values) {
 			const stored = storageKindOfValue(value, ctx);
 			if (stored === undefined) continue;
 			const kind = shown.has(stored) && !('refused' in decide(stored)) ? shown.get(stored)!.source.kind : stored;
 			const concrete = nodes.has(kind) ? concreteKindsOf(kind, { nodes }) : [];
-			for (const each of concrete.length === 0 ? [kind] : concrete) kinds.add(each);
+			for (const each of concrete.length === 0 ? [kind] : concrete) (kinds.get(each) ?? kinds.set(each, new Set()).get(each)!).add(kind === stored ? each : stored);
 		}
 		return kinds;
 	};
@@ -212,8 +212,11 @@ function decideCopyFolds(nodes: ReadonlyMap<string, AssembledNode>, shown: Reado
 		if (difference !== undefined) return { refused: `its shape is not the source shape: ${difference}` };
 		for (const slot of ours.slots) {
 			const whole = admitted(theirs.slots.find((each) => each.name === slot.name)!);
-			const extra = [...admitted(slot)].filter((kind) => !whole.has(kind));
+			const own = admitted(slot);
+			const extra = [...own.keys()].filter((kind) => !whole.has(kind));
 			if (extra.length > 0) return { refused: `${slot.name} admits ${extra.sort().join(', ')}, which the source slot does not` };
+			const widened = [...own].find(([kind, held]) => held.has(kind) && !whole.get(kind)!.has(kind));
+			if (widened !== undefined) return { refused: `${slot.name} holds any ${widened[0]}, where the source slot holds only ${[...whole.get(widened[0])!].sort().join(', ')}` };
 		}
 		return FOLDS;
 	};

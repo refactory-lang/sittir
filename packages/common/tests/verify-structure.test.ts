@@ -83,6 +83,14 @@ describe('verifyStructure', () => {
 		);
 	});
 
+	it('refuses an empty list where the narrowing requires an item, and takes one where it does not', () => {
+		const tree = (items: readonly unknown[]) => built(ROOT, { _tree: built(TREE, { items: () => items }) });
+		expect(() => verify(tree([]))).toThrow('Root.tree: holds _tree_root, which this tree is not: its items is empty');
+		expect(() => verify(tree([built(WORD)]))).not.toThrow();
+		const loose: StructureTable = { ...table, [TREE]: { kind: 'tree', narrowings: [['_tree_root', [['items', [WORD], false]]]] } };
+		expect(() => verifyStructure(tree([]), loose, membership, new WeakSet())).not.toThrow();
+	});
+
 	it("checks each item of a narrowed read against the fold it is of, where the read holds members of two folds", () => {
 		const root = (...items: readonly unknown[]) => built(ROOT, { _tree: built(TREE, { items }) });
 		const pair = (left: unknown) => built(PAIR, { left });

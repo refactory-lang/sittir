@@ -9042,7 +9042,25 @@ export function coerceToExportSpecifiers(
 		...(_listElements(
 			_rest,
 			'export_specifier',
-			(els) => els,
+			(els) =>
+				listStorage(
+					els == null ? [] : Array.isArray(els) ? els : [els],
+					(_e: _LooseFieldInput) =>
+						_keywordOf(_e, [['default', TSKindId.DefaultKeyword] as const]) ??
+						coerceMixedEnumStorage(
+							_resolveKindEnum(_e, [TSKindId.DefaultKeyword], () =>
+								_resolveOne<T.ExportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>(
+									_e,
+									_K3,
+									_super_string,
+									'string_double',
+									_S0,
+									'ExportSpecifiers.name'
+								)
+							),
+							[['default', TSKindId.DefaultKeyword] as const]
+						)
+				),
 			['export_specifier', 'identifier', 'string_double', 'string_single'],
 			['export_specifier', 'string_double', 'string_single']
 		) as unknown as NonEmptyArray<Admit<T.ExportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>>)
