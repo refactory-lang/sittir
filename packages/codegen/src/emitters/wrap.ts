@@ -640,7 +640,7 @@ function inlineSetters(node: AuthoredCompound | AssembledList | AssembledAlias<A
 	const kindId = kindIdRef(kindEnumEntryOf(node.kindEntry, kindEntries));
 	return nodeStorage.slots.filter((f) => !formDefined.has(f.propertyName)).map((f) => {
 		const method = f.propertyName;
-		const envelopeType = splicedEnvelopeType(f, nodeMap);
+		const envelopeType = splicedEnvelopeType(f, nodeMap, kindEntries);
 		const admitted = envelopeType === undefined ? '' : ` | ${envelopeType}`;
 		const crossed = isAuthoredCompound(node) ? armCrossingClears(node, nodeStorage.slots, f) : [];
 		const clearedKeys = clearedSlotEntries(crossed, 'storage').map((entry) => `${entry}, `).join('');

@@ -208,15 +208,18 @@ const heldBy = (nodeMap: NodeMap, kind: string, slot: string): readonly (readonl
 
 describe('a copy shown as its source', () => {
 	const PAIR = "seq('(', field('left', choice($.word, $.other)), optional(field('right', $.word)), ')')";
-	const assembledWith = async (holder: string, pair = PAIR): Promise<NodeMap> => {
+	const assembledRowsWith = async (holder: string, pair = PAIR) => {
 		const upstream = {
 			extras: '/\\s/',
 			rules: `source: ($) => repeat(choice($.holder, $.other)), holder: ($) => seq('h', $.pair), pair: ($) => ${pair}, num: () => /[0-9]+/, other: ($) => seq('o', $.pair, $.num)`
 		};
-		const { nodeMap } = assemblePredicted(await evaluateTempGrammar(upstream, `rules: { holder: ($) => ${holder} }`));
+		const { nodeMap, generatedIdTables } = assemblePredicted(await evaluateTempGrammar(upstream, `rules: { holder: ($) => ${holder} }`));
 		hydrateSlotRefs(nodeMap);
-		return nodeMap;
+		return { nodeMap, kindEntries: collectKindEntries(nodeMap, generatedIdTables) };
 	};
+	const assembledWith = async (holder: string, pair = PAIR): Promise<NodeMap> => (await assembledRowsWith(holder, pair)).nodeMap;
+	const NESTED_PAIR = "seq('(', field('left', choice($.word, $.other, $.pair)), optional(field('right', $.word)), ')')";
+	const nestedHolder = (inner: string) => `seq('h', field('pair', replace(copy($.pair), 'left:', choice($.word, $._inner)))), _inner: ($) => seq('!', replace(copy($.pair), 'left:', ${inner}))`;
 
 	it('folds into its source when it narrows it: the copy is a kind under the source, and its holder holds the source by the copy', async () => {
 		const nodeMap = await assembledWith("seq('h', field('pair', replace(copy($.pair), 'left:', $.word)))");
@@ -235,15 +238,27 @@ describe('a copy shown as its source', () => {
 			/its shape is not the source shape: 'pair' has slot 'left' \(required, one\) where '_pair_holder' has slot 'extra' \(required, one\)/
 		],
 		['holds itself', "seq('h', field('pair', replace(copy($.pair), 'left:', choice($.word, replace(copy($.pair), 'left:', $.word)))))", /left admits _pair_holder, which the source slot does not/],
-		[
-			'holds a copy that narrows its own source',
-			"seq('h', field('pair', replace(copy($.pair), 'left:', choice($.word, $._inner)))), _inner: ($) => seq('!', replace(copy($.pair), 'left:', $.word))",
-			/left holds _\w+, a copy that narrows its own source/
-		]
+		['holds a copy that widens its own source', nestedHolder('choice($.word, $.num)'), /left admits _pair_inner, which the source slot does not/]
 	])('is refused when it %s, so its author gives it a name of its own', async (_label, holder, reason) => {
-		const refusal = assembledWith(holder, "seq('(', field('left', choice($.word, $.other, $.pair)), optional(field('right', $.word)), ')')");
+		const refusal = assembledWith(holder, NESTED_PAIR);
 		await expect(refusal).rejects.toThrow(/shown-copy-not-narrowing: _pair_holder is shown as pair but does not narrow it: /);
 		await expect(refusal).rejects.toThrow(reason);
+	});
+
+	it("folds when it holds a copy that narrows its own source, and its read checks the held copy against that copy's narrowing", async () => {
+		const { nodeMap, kindEntries } = await assembledRowsWith(nestedHolder('$.word'), NESTED_PAIR);
+		const pair = nodeMap.nodes.get('pair')!;
+		expect(pair.foldedKinds?.map((kind) => kind.kind).sort()).toEqual(['_pair_holder', '_pair_inner', 'pair']);
+		const [word, pairId] = [nodeMap.nodes.get('word')!.kindId!, pair.kindId!];
+		const inner = 'a pair whose left is word';
+		const holder = `a pair whose left is word / (${inner})`;
+		expect(compoundStructureRow(pair as never, nodeMap, kindEntries)?.narrowings).toEqual(
+			expect.arrayContaining([
+				[inner, [['left', [word], true]]],
+				[holder, [['left', [word, pairId].sort((a, b) => a - b), true, [pairId, [inner]]]]]
+			])
+		);
+		expect(compoundStructureRow(nodeMap.nodes.get('holder') as never, nodeMap, kindEntries)?.folds).toEqual([[expect.any(String), 'holder.pair', pairId, [holder]]]);
 	});
 
 	it('is refused when it holds another kind of a fold than its source slot holds', async () => {
@@ -349,11 +364,20 @@ describe('a copy shown as its source', () => {
 			const { nodeMap, types, keys, kindEntries } = await keyOf(declared);
 			const dotted = nodeMap.nodes.get('dotted_name')!;
 			const copy = nodeMap.nodes.get('_dotted_name_mapping_key')!;
-			expect([copy.foldedInto, copy.userFacing, dotted.foldedKinds?.includes(copy)]).toEqual([dotted, false, true]);
+			expect([copy.foldedInto, copy.userFacing, dotted.foldedKinds?.includes(copy), copy.irKey]).toEqual([dotted, false, true, undefined]);
 			expect(types).not.toMatch(/\bDottedNameMappingKey\b/);
 			expect(keys).toContain('{ readonly $type: TSKindId.DottedName; readonly qualifier: () => Word }');
 			const word = nodeMap.nodes.get('word')!.kindId!;
 			expect(compoundStructureRow(dotted as never, nodeMap, kindEntries)?.narrowings).toEqual([[expect.any(String), [['qualifier', [word], true]]]]);
+		});
+
+		it("takes its source's model type and admits its source's envelope at the key when the choice is undeclared", async () => {
+			const { nodeMap, types } = await keyOf(false);
+			const [key, source] = [nodeMap.nodes.get('_mapping_key')!, nodeMap.nodes.get('_simple_pattern')!];
+			expect([key.foldedInto, key.irKey, key.modelType]).toEqual([source, undefined, source.modelType]);
+			const config = types.split('\n').find((line) => line.includes('export type Config = WidenSlots<ConfigFor<TSKindId.DictPattern>'));
+			expect(config).toContain('"keys": Admit<{ readonly $type: TSKindId.SimplePattern; readonly content: () => { readonly $type: TSKindId.DottedName; readonly qualifier: () => T.Word } | TSKindId.WildcardPattern | T.Num }>');
+			expect(types).not.toMatch(/\bMappingKey\b/);
 		});
 	});
 });
@@ -365,13 +389,25 @@ describe('the copies the grammars show as their source', () => {
 			const { nodeMap } = await emitReadyModel('go');
 			const pointer = nodeMap.nodes.get('pointer_type')!;
 			expect(pointer.foldedKinds?.map((kind) => kind.kind)).toEqual(['pointer_type', '_pointer_type_field_declaration_arm']);
-			expect(nodeMap.nodes.get('_pointer_type_field_declaration_arm')?.foldedInto).toBe(pointer);
+			const copy = nodeMap.nodes.get('_pointer_type_field_declaration_arm')!;
+			expect([copy.foldedInto, copy.irKey]).toEqual([pointer, undefined]);
 			expect(heldBy(nodeMap, 'field_declaration_arm', 'type')).toEqual([
 				['pointer_type', '_pointer_type_field_declaration_arm'],
 				['identifier', undefined],
 				['qualified_type', undefined],
 				['generic_type', undefined]
 			]);
+		},
+		FULL_PIPELINE_TIMEOUT
+	);
+
+	it(
+		"reads python's merged lambda body as holding a nested lambda only as lambda, the kind the merge shares with lambda_within_for_in_clause",
+		async () => {
+			const { nodeMap, kindEntries } = await emitReadyModel('python');
+			const fold = nodeMap.nodes.get('lambda_expression')!;
+			const body = compoundStructureRow(fold as never, nodeMap, kindEntries)?.narrowings?.find(([name]) => name === 'lambda')?.[1].find(([accessor]) => accessor === 'body');
+			expect(body?.[3]).toEqual([fold.kindId, ['lambda']]);
 		},
 		FULL_PIPELINE_TIMEOUT
 	);

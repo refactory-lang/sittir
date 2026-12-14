@@ -1444,7 +1444,7 @@ A render handle whose text and save are the wrapped render's, written through `w
 
 ### `packages/common/src/verify-structure.ts::checkRow`
 
-One kind's structure row checked against one node's stored values: its required slots, its single-valued and non-empty lists, its `final` list rule (`checkFinal`), its node-only slots (`rejectNonNode` and `rejectForeignKind`), its boolean, kind id and text slots (`requireScalar`), each node of a fold it stores at a narrowed position (`checkFoldPlacement`, against the fold's own row in `table`), and its choice of arms (`checkArms`). `verifyStructure` runs it on each object node it walks; a record builder runs it on the values it is about to write (`storedVerifierOf`).
+One kind's structure row checked against one node's stored values: its required slots, its single-valued and non-empty lists, its `final` list rule (`checkFinal`), its node-only slots (`rejectNonNode` and `rejectForeignKind`), its boolean, kind id and text slots (`requireScalar`), each node of a fold it stores at a narrowed position (`placementMisfit`, against the fold's own row in `table`, thrown after the slot's label), and its choice of arms (`checkArms`). `verifyStructure` runs it on each object node it walks; a record builder runs it on the values it is about to write (`storedVerifierOf`).
 
 ### `packages/common/src/engine-scope.ts::dispatched`
 
@@ -1912,13 +1912,13 @@ Walks one slot value. An array is walked item by item. An object is verified onl
 
 The values a builder's arguments give one slot: the config key for a slot that arrives by key, else the list items as the generated builder finds them (`listInput`). The hoisted-kind check and the fold placement check read a slot's values through it.
 
-### `packages/common/src/verify-structure.ts::checkFoldPlacement`
+### `packages/common/src/verify-structure.ts::placementMisfit`
 
-The run-time half of a fold position: a node of the fold stored at a slot that holds it narrowed must fit one of the grammar kinds the slot holds, read through the fold row's `narrowings`. Anything else placed there (another kind, a coordinate, text) is not its concern. A misfit throws naming the slot, the grammar kinds it holds, the fold and the first read that does not fit (`field_declaration.type: holds scoped_type_identifier, which this qualified_identifier is not: its name holds super`). It runs from `checkRow` on what a builder or a setter stores, so a positional argument and a `$with` value are checked as a config key is, and only in the `'runtime'` mode; the types refuse the same placement at compile time.
+The run-time half of a fold position: why a node of the fold `[fold, held]` names, stored at a slot or held by a narrowed read, does not fit one of the grammar kinds `held` names, read through the fold row's `narrowings`, or `undefined` when it fits. Anything else placed there (another kind, a coordinate, text) is not its concern. The reason names the grammar kinds, the fold and the first read that does not fit; `checkRow` throws it after the slot's label (`field_declaration.type: holds scoped_type_identifier, which this qualified_identifier is not: its name holds super`), and `readMisfit` gives it under the read that holds the node, so a nested misfit names each step. It runs on what a builder or a setter stores, so a positional argument and a `$with` value are checked as a config key is, and only in the `'runtime'` mode; the types refuse the same placement at compile time.
 
 ### `packages/common/src/verify-structure.ts::readMisfit`
 
-Why one read of a placed fold node does not fit a narrowing, or `undefined` when it does. The read goes through the node's accessor, so it is the same in object and arena storage; an absent read fits unless the grammar kind requires it, and each item of a list read, a node or a kind id, must be a member of one of the admitted kinds.
+Why one read of a placed fold node does not fit a narrowing, or `undefined` when it does. The read goes through the node's accessor, so it is the same in object and arena storage; an absent read fits unless the grammar kind requires it, and each item of a list read, a node or a kind id, must be a member of one of the admitted kinds. A read that names a fold of its own (its fourth element, `[fold, held]`) also places each node of that fold it holds (`placementMisfit`), so a narrowing whose slot holds another narrowing of a fold is checked at every depth.
 
 ### `packages/common/src/verify-structure.ts::checkArms`
 
@@ -1927,6 +1927,10 @@ A structure row's `arms` checked against one node's stored values: every slot th
 ### `packages/common/src/verify-structure.ts::fillsSlot`
 
 Whether a stored value fills its slot, for `checkArms`: any value but undefined, null, `false`, a count of 0 and an empty list. A builder stores an absent list as `[]`, and a flag that is off and a count of 0 hold no token, so none of them puts the node in an arm.
+
+### `packages/common/src/verify-structure.ts::NarrowingRead`
+
+One read of a fold's narrowing as the structure table holds it, `[accessor, kinds, required, fold?]`, taken from `@sittir/types`' `StructureRow['narrowings']`: what `readMisfit` checks.
 
 ### `packages/common/src/equals.ts::nodeEquals`
 

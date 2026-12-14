@@ -44,7 +44,7 @@ import {
 } from '../../types/parsekind-collisions.ts';
 import { RuleWalker } from '../../dsl/rule-walker.ts';
 import { layoutOf } from '../merge-shape.ts';
-import { copyBaseOf } from '../../dsl/automatic-variants.ts';
+import { copyBaseOf, type CopyBase } from '../../dsl/automatic-variants.ts';
 import { wordCharAsciiTable } from '../../util/word-matcher.ts';
 import type { FullForm, DelimiterFacets, DelimiterFacetRole, ModelType, SlotChain, UnresolvedRef, FieldStorageKind } from '@sittir/model/node-model-members';
 import { guaranteesOne, isRepeatedMultiplicity, isSingle } from '@sittir/model/multiplicity';
@@ -2760,10 +2760,14 @@ export interface CompoundModelTypeCtx {
 	readonly folds?: ReadonlyMap<string, readonly string[]>;
 }
 
+export interface ClassifyCompoundCtx extends CompoundModelTypeCtx {
+	readonly copyBase: CopyBase;
+}
+
 export function compoundModelTypeFor(
 	kind: string,
 	simplifiedRule: SimplifiedRule,
-	ctx: CompoundModelTypeCtx
+	ctx: ClassifyCompoundCtx
 ): CompoundModelType {
 	const body = simplifiedRule;
 	if (isAliasEnvelopeKind(kind, ctx)) return 'supertypeEnvelope';
@@ -2773,7 +2777,7 @@ export function compoundModelTypeFor(
 		return 'envelope';
 	if (body.type === CHOICE && body.members.length > 0 && body.members.every(isLeafShapedMember)) {
 		if (body.fieldName !== undefined && ctx.variantParents?.has(kind) !== true) return 'branch';
-		return isAliasedHiddenStorage(kind, ctx.kindEntries) ? 'envelope' : 'polymorph';
+		return isAliasedHiddenStorage(ctx.copyBase(kind), ctx.kindEntries) ? 'envelope' : 'polymorph';
 	}
 	return 'branch';
 }
@@ -2810,7 +2814,7 @@ export function aliasEnvelopeOf(ref: { readonly aliasedTo?: string }, ctx: Compo
 export function aliasEnvelopeStorageIdOf(ref: { readonly aliasedTo?: string; readonly aliasedToId?: number; readonly kindId?: number }, ctx: CompoundModelTypeCtx): number | undefined {
 	return ref.aliasedTo !== undefined && foldOf(ctx.simplifiedRules[ref.aliasedTo]) !== undefined ? ref.kindId : ref.aliasedToId;
 }
-export function branchClassFor(kind: string, simplifiedRule: SimplifiedRule, ctx: CompoundModelTypeCtx): CompoundClass {
+export function branchClassFor(kind: string, simplifiedRule: SimplifiedRule, ctx: ClassifyCompoundCtx): CompoundClass {
 	return COMPOUND_CLASS_BY_MODEL_TYPE[compoundModelTypeFor(kind, simplifiedRule, ctx)];
 }
 

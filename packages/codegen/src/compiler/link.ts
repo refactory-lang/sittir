@@ -1895,7 +1895,7 @@ function classifyHiddenChoiceRule(
 
 	if (
 		!isShownConcreteKind(name, ctx.kindEntries) &&
-		((shape === 'supertype' && !isAliasedHiddenStorage(name, ctx.kindEntries)) || supertypes.has(name))
+		((shape === 'supertype' && !isAliasedHiddenStorage(ctx.copyBase(name), ctx.kindEntries)) || supertypes.has(name))
 	) {
 		const flatMembers = flattenNestedChoiceMembers(rule.members);
 		const subtypes = collectSubtypeRefs(rule, ctx);

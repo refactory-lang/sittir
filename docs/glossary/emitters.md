@@ -13496,15 +13496,15 @@ The site mark an enum member's own arm places on one side, none where the member
 
 ### `packages/codegen/src/emitters/factories.ts::splicedEnvelopeAdmission`
 
-The admission expression for a spliced envelope slot: `admitSplicedEnvelope<stored type>(value, [envelope kind id, content key, envelope name], '<Kind>.<property>')`, which takes a value that is the envelope as the envelope's content. `admitSplicedEnvelope` returns its type argument, and the argument is the slot's stored type (`storedSlotType`), so the admitted value keeps the type its storage expression gave it, and a list slot's value reaches `storeList` as a list. A slot with no envelope returns the value expression as given. The factories (`admittedSlotInput`) and the wrap's setters (`inlineSetters`) both print it.
+The admission expression for a spliced envelope slot: `admitSplicedEnvelope<stored type>(value, [envelope kind id, content key, envelope name], '<Kind>.<property>')`, which takes a value that is the envelope as the envelope's content. The envelope is the one the slot shows (`splicedDisplayOf`): a copy folded into its source envelope is admitted under the source's kind id and name. `admitSplicedEnvelope` returns its type argument, and the argument is the slot's stored type (`storedSlotType`), so the admitted value keeps the type its storage expression gave it, and a list slot's value reaches `storeList` as a list. A slot with no envelope returns the value expression as given. The factories (`admittedSlotInput`) and the wrap's setters (`inlineSetters`) both print it.
 
 ### `packages/codegen/src/emitters/factories.ts::splicedEnvelopeKindExprs`
 
-The kind expressions a spliced envelope admits.
+The kind expressions a spliced envelope admits: those of the envelope the slot shows (`splicedDisplayOf`), so a copy folded into its source admits the source's kinds.
 
 ### `packages/codegen/src/emitters/factories.ts::splicedEnvelopeType`
 
-The type a spliced envelope slot takes, or undefined when it has no envelope.
+The type a spliced envelope slot takes, `Admit<…>` of its envelope, or undefined when it has no envelope. A copy folded into its source envelope has no type of its own, so it is admitted as its source narrowed by the copy (`types.ts::foldMemberTypeText`).
 
 ### `packages/codegen/src/emitters/factories.ts::widenSlotInputs`
 
@@ -14274,7 +14274,7 @@ The exact return type of a fold's loose builder for its input type parameter, wr
 
 ### `packages/codegen/src/emitters/factories.ts::foldPlacementsOf`
 
-A slot's `folds` entries in the structure table: for each fold the slot holds narrowed (`foldHoldingsOf`), the slot's storage key, the fold's kind id and the names of the grammar kinds under it the slot holds. The entry is keyed by storage because `common/src/verify-structure.ts::checkRow` reads it off the stored values, of an object node and of a record about to be written alike. A fold held whole, or held under every kind under it, gets no entry, since any node of it fits. The reads each grammar kind narrows live once on the fold's own row (`foldNarrowingRows`), so a fold reached through a supertype that many slots hold costs each of them one short entry.
+A slot's `folds` entries in the structure table: for each fold the slot holds narrowed (`foldsHeldBy`), the slot's storage key and label before the fold's kind id and the names of the grammar kinds under it the slot holds. The entry is keyed by storage because `common/src/verify-structure.ts::checkRow` reads it off the stored values, of an object node and of a record about to be written alike. The reads each grammar kind narrows live once on the fold's own row (`foldNarrowingRows`), so a fold reached through a supertype that many slots hold costs each of them one short entry.
 
 ### `packages/codegen/src/emitters/factories.ts::foldNarrowingRows`
 
@@ -14286,7 +14286,7 @@ What a slot holds of each fold it reaches, directly or through the supertypes am
 
 ### `packages/codegen/src/emitters/factories.ts::foldReadsUnder`
 
-The run-time reads of one narrowing record: for each accessor it narrows, the kind ids the grammar kind's own slot admits (its node kinds and, for a slot stored as kind ids, those ids) and whether that slot is required. A fold slot the grammar kind lacks reads as no kinds and not required, so it must be absent. A slot whose kinds cannot all be resolved to ids is left out, unchecked, rather than refusing what it may admit. These are the kinds a slot stores, and the run-time check reads the fold's accessor, so they agree only where the accessor returns the stored node: a narrowed accessor the fold reads through a wrapper (`surface/wrapper-chain.ts::wrapperChainFor`), which returns the wrapper's items, stops generation instead of emitting a check that compares the wrong values.
+The run-time reads of one narrowing record: for each accessor it narrows, the kind ids the grammar kind's own slot admits (its node kinds and, for a slot stored as kind ids, those ids) and whether that slot is required. A fold slot the grammar kind lacks reads as no kinds and not required, so it must be absent. A slot whose kinds cannot all be resolved to ids is left out, unchecked, rather than refusing what it may admit. These are the kinds a slot stores, and the run-time check reads the fold's accessor, so they agree only where the accessor returns the stored node: a narrowed accessor the fold reads through a wrapper (`surface/wrapper-chain.ts::wrapperChainFor`), which returns the wrapper's items, stops generation instead of emitting a check that compares the wrong values. When the grammar kind's slot holds a narrowed fold that the fold's slot of that name does not hold alike (`foldsHeldBy` of each), the read carries it as a fourth element, `[fold, held]`, and the run-time check places each node of that fold the read holds through that fold's row (`common/src/verify-structure.ts::placementMisfit`). A copy holding another copy of its source is checked so at every depth, and so is a merge's member: python's merged `lambda` reads `body` with `[lambda_expression, ['lambda']]`, since a lambda nested in a plain lambda's body is the plain form, while `lambda_within_for_in_clause` shares its kind id. A fold both slots hold alike needs no element, since the fold's own row places it on every node of the fold. A read that would hold narrowed kinds of two folds stops generation, since a read carries one.
 
 ### `packages/codegen/src/emitters/factories.ts::AdmittedSlot`
 
@@ -14298,7 +14298,7 @@ The `AdmittedSlot` of one model slot: its property name and its storage key.
 
 ### `packages/codegen/src/emitters/factories.ts::narrowingNameOf`
 
-The name a fold member goes by in the structure table, as the holder's `folds` entry lists it and the fold's `narrowings` row keys it, and as the run-time refusal prints it (`common/src/verify-structure.ts::checkFoldPlacement`). A `merge` member is its grammar kind's name. A copy folded into its source (`compiler/model/node-map.ts::isFoldedCopy`) has no name the user ever meets, so it is named by what it holds, from the same reads the row records (`foldReadsUnder`): `a pointer_type whose type is identifier / generic_type / qualified_type`, kinds in id order, `or absent` after an optional read. A kind id with no kind entry throws, since the read could not be named.
+The name a fold member goes by in the structure table, as the holder's `folds` entry lists it and the fold's `narrowings` row keys it, and as the run-time refusal prints it (`common/src/verify-structure.ts::placementMisfit`). A `merge` member is its grammar kind's name. A copy folded into its source (`compiler/model/node-map.ts::isFoldedCopy`) has no name the user ever meets, so it is named by what it holds, from the same reads the row records (`foldReadsUnder`): `a pointer_type whose type is identifier / generic_type / qualified_type`, kinds in id order, `or absent` after an optional read. A read that holds a narrowed fold names that fold's kind by the narrowings it holds, in parentheses (`a pair whose left is word / (a pair whose left is word)`), so two copies that differ only in what they hold nested are not given one name. A kind id with no kind entry throws, since the read could not be named.
 
 ### `packages/codegen/src/emitters/factories.ts::checkedSlotInput`
 
@@ -14347,6 +14347,18 @@ The type parameters of a word kind's leaf builders: `<const W extends string>`, 
 ### `packages/codegen/src/emitters/factories.ts::finalRowsOf`
 
 The structure row of a slot's final seat (`finalSeatOf`), or none when it has no final seat: its storage key, its label, and the kind ids of its rest and last seats. A compound slot (`compoundStructureRow`) and a list's elements (`listStructureRow`) row their final seat with it, and `common/src/verify-structure.ts::checkFinal` checks it in the `'runtime'` mode: an element before the last of a kind only the last takes is refused.
+
+### `packages/codegen/src/emitters/factories.ts::splicedDisplayOf`
+
+The envelope a spliced slot shows: its spliced envelope (`splicedEnvelopeOf`), or, for a copy folded into its source envelope, the source (`foldedInto`). A folded copy is never a node of its own, so the run-time admission and the kinds a slot admits name the source.
+
+### `packages/codegen/src/emitters/factories.ts::foldsHeldBy`
+
+What a slot holds narrowed of each fold it reaches (`foldHoldingsOf`), as `[fold, held]`: the fold's kind id and the names (`narrowingNameOf`) of the grammar kinds under it the slot holds. A fold held whole, held under every kind under it, or with no kind id is left out, since any node of it fits. A holder's row lists each with the slot (`foldPlacementsOf`); a narrowing read carries the one its fold's slot does not hold alike (`foldReadsUnder`).
+
+### `packages/codegen/src/emitters/factories.ts::NarrowingRead`
+
+One read of a fold's narrowing as the structure table writes it, `[accessor, kinds, required, fold?]`, taken from `@sittir/types`' `StructureRow['narrowings']`, so the emitter writes the type the run-time check reads (`foldReadsUnder`, `narrowingNameOf`).
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 

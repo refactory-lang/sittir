@@ -1568,7 +1568,7 @@ function emitNamespaceSugarBlock(
 	const { nodeMap } = ctx;
 	lines.push(`export namespace ${node.typeName} {`);
 	const declaredDefault = refineDefaultOf(nodeMap, kind);
-	const fullConfig = widenSlotInputs(omitRegistered(`ConfigFor<${nsKey}>`, storageNodeOf(node)), node, nodeMap);
+	const fullConfig = widenSlotInputs(omitRegistered(`ConfigFor<${nsKey}>`, storageNodeOf(node)), node, nodeMap, kindEntries);
 	if (refineInfo && refineInfo.forms.length > 0) {
 		emitRefineFormSubNamespaces(lines, node, refineInfo, nsKey, ctx, kindEntries);
 		if (declaredDefault !== undefined) {
@@ -1594,13 +1594,13 @@ function emitNamespaceSugarBlock(
 		lines.push(`  export type Parsed = BoundFor<${nsKey}>;`);
 	}
 	const looseConfig = omitRegistered(`LooseConfigFor<${nsKey}>`, storageNodeOf(node));
-	const widenedLooseConfig = widenSlotInputs(looseConfig, node, nodeMap);
+	const widenedLooseConfig = widenSlotInputs(looseConfig, node, nodeMap, kindEntries);
 	const looseWidened = widenedLooseConfig === looseConfig ? '' : ` | ${widenedLooseConfig}`;
 	const bareInterior = bareInteriorText(kind, node);
 	const bareText = bareInterior === undefined ? '' : ' | string';
 	const bareShape = kindNumberShape(kind, node);
 	const bareSlot = fromBareInput(node, nodeMap) === 'value' ? bareValueSlot(node, nodeMap) : undefined;
-	const bareEnvelope = bareSlot === undefined ? undefined : splicedEnvelopeType(bareSlot, nodeMap);
+	const bareEnvelope = bareSlot === undefined ? undefined : splicedEnvelopeType(bareSlot, nodeMap, kindEntries);
 	const looseFull = omitRegistered(`LooseFor<${nsKey}>`, storageNodeOf(node));
 	const looseHead =
 		declaredDefault === undefined

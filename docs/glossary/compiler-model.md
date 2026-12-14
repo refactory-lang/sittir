@@ -2260,7 +2260,7 @@ A leaf-shaped choice over hidden storage that the parser shows under an alias
 (`isAliasedHiddenStorage`: typescript `_lhs_expression`, python
 `_simple_pattern`) is an `'envelope'`, not a `'polymorph'`: the parser issues a
 node for the display, so the kind is a real container whose one slot is the
-choice, and a built value nests the same way a read one does.
+choice, and a built value nests the same way a read one does. A copy has no alias of its own, so it asks the question of its root source (`ctx.copyBase`): a copy of such a choice is an envelope like its source.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::CompoundModelTypeCtx`
 
@@ -7448,7 +7448,7 @@ Resolves every node's builder path and alternates from its `OwnerRoutes`. The bu
 
 ### `packages/codegen/src/compiler/model/spliced-envelopes.ts::splicedEnvelopesOf`
 
-The nonterminal slots a spliced envelope applies to, each with its envelope kind, across the whole node map. An envelope counts only when the plan exports it.
+The nonterminal slots a spliced envelope applies to, each with its envelope kind, across the whole node map. An envelope counts only when the plan exports it. A copy folded into its source envelope has no export of its own, so it counts by its source's (`foldedInto`); the slot still names the copy, which the factories admit as the source narrowed (`factories.ts::splicedEnvelopeType`).
 
 ### `packages/codegen/src/compiler/model/spelled-trivia.ts::COMMENT_IR_KEY`
 
@@ -8243,3 +8243,7 @@ The values of a slot written in two parts in sequence: the earlier part's values
 ### `packages/codegen/src/compiler/model/node-map.ts::sequenceValues`
 
 The values of a slot merged from two same-named parts written in sequence (`mergedSlot`): `sequencedValues` over the two parts' values.
+
+### `packages/codegen/src/compiler/model/node-map.ts::ClassifyCompoundCtx`
+
+What classifying a compound reads (`compoundModelTypeFor`, `branchClassFor`): the `CompoundModelTypeCtx`, and `copyBase`, which resolves a copy to its root source, so a copy takes the class its source's parser facts give it. The other readers of `CompoundModelTypeCtx` look up aliases and storages, which a copy has of its own, and do not take it.

@@ -1,6 +1,6 @@
 import { emitShapeFailure, type EmitShapeFailure } from './diagnostics/emit-diagnostics.ts';
 import { collapseRenamesOf, ownedVariants, variantChildrenOfGrammar, type VariantChild } from './model/variant-children.ts';
-import { copyBaseOf } from '../dsl/automatic-variants.ts';
+import { copyBaseOf, type CopyBase } from '../dsl/automatic-variants.ts';
 import { storageNodeOf, AssembledAlias, isHiddenPunctuationLeaf, kindIdentityOf, ownedSlotsOf, unwrittenPassFacts } from './model/node-map.ts';
 import { linkFolds } from './alias-envelopes.ts';
 import { irKeyOfTypeName, lowerCamelCase } from './model/casing.ts';
@@ -75,6 +75,7 @@ import {
 	aliasEnvelopeOf,
 	aliasEnvelopeStorageIdOf,
 	compoundModelTypeFor,
+	type ClassifyCompoundCtx,
 	type CompoundModelTypeCtx,
 	type KindFacts
 } from './model/node-map.ts';
@@ -186,6 +187,7 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 			seated,
 			simplifiedRules: normalized.rules,
 			kindEntries,
+			copyBase,
 			folds: normalized.folds
 		});
 		const variantChildKinds = variantChildrenByParent.get(kind);
@@ -221,7 +223,7 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 			case 'envelope':
 			case 'polymorph':
 			case 'supertypeEnvelope': {
-				const compoundCtx: CompoundModelTypeCtx = { simplifiedRules: normalized.rules, kindEntries, variantParents, folds: normalized.folds };
+				const compoundCtx: ClassifyCompoundCtx = { simplifiedRules: normalized.rules, kindEntries, copyBase, variantParents, folds: normalized.folds };
 				const CompoundClass = modelType === 'lexedPattern' ? AssembledLexedPattern : branchClassFor(kind, simplifiedRule, compoundCtx);
 				const aliasEntry = CompoundClass === AssembledSupertypeEnvelope ? findEntryForKindName(kindEntries, kind) : undefined;
 				const aliasTypeId = aliasEntry !== undefined ? (aliasEntry.parseId ?? aliasEntry.id) : undefined;
@@ -1161,12 +1163,14 @@ export function classifyNode(
 		seated?: boolean;
 		simplifiedRules?: Readonly<Record<string, SimplifiedRule>>;
 		kindEntries: readonly GeneratedKindEntry[];
+		copyBase?: CopyBase;
 		folds?: ReadonlyMap<string, readonly string[]>;
 	}
 ): ModelType | undefined {
-	const compoundCtx: CompoundModelTypeCtx = {
+	const compoundCtx: ClassifyCompoundCtx = {
 		simplifiedRules: opts.simplifiedRules ?? {},
 		kindEntries: opts.kindEntries,
+		copyBase: opts.copyBase ?? copyBaseOf(undefined),
 		variantParents: opts.variantParents,
 		folds: opts.folds
 	};

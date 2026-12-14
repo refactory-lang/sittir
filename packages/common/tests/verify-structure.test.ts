@@ -16,6 +16,8 @@ const SLICE = 10;
 const DOTTED = 11;
 const KEYED = 12;
 const WORD = 13;
+const PAIR = 14;
+const HOLDER = 15;
 
 const membership: KindMembership = { isMember: (kind, type) => kind === type, membersOf: (kind) => [kind] };
 
@@ -30,6 +32,14 @@ const table: StructureTable = {
 	[INPUT]: { kind: 'input', arms: [[[['_value', 'value'], ['_eq', 'eq']], ['_value']], [[['_arguments', 'arguments'], ['_dots', 'dots']], ['_arguments']]] },
 	[DOTTED]: { kind: 'dotted_name', narrowings: [['_dotted_name_key', [['qualifier', [WORD], true]]]] },
 	[KEYED]: { kind: 'keyed', folds: [['_key', 'Keyed.key', DOTTED, ['_dotted_name_key']]] },
+	[PAIR]: {
+		kind: 'pair',
+		narrowings: [
+			['_pair_inner', [['left', [WORD], true]]],
+			['_pair_holder', [['left', [WORD, PAIR], true, [PAIR, ['_pair_inner']]]]]
+		]
+	},
+	[HOLDER]: { kind: 'holder', folds: [['_pair', 'Holder.pair', PAIR, ['_pair_holder']]] },
 	[SLICE]: { kind: 'slice', arms: [[[['_start', 'start'], ['_end', 'end']], []], [[['_start', 'start'], ['_end', 'end'], ['_capacity', 'capacity']], ['_end', '_capacity']]] },
 	[LITERAL]: {
 		kind: 'literal',
@@ -59,6 +69,14 @@ describe('verifyStructure', () => {
 		const dotted = (slots: Record<string, unknown>) => built(DOTTED, slots);
 		expect(() => verify(built(KEYED, { _key: dotted({ qualifier: built(WORD), name: built(WORD) }) }))).not.toThrow();
 		expect(() => verify(built(KEYED, { _key: dotted({ name: built(WORD) }) }))).toThrow('Keyed.key: holds _dotted_name_key, which this dotted_name is not: its qualifier is absent');
+	});
+
+	it("checks a narrowed read that holds another fold's member against that member's narrowing", () => {
+		const pair = (left: unknown) => built(PAIR, { left });
+		expect(() => verify(built(HOLDER, { _pair: pair(pair(built(WORD))) }))).not.toThrow();
+		expect(() => verify(built(HOLDER, { _pair: pair(pair(pair(built(WORD)))) }))).toThrow(
+			`Holder.pair: holds _pair_holder, which this pair is not: its left holds _pair_inner, which this pair is not: its left holds kind id ${PAIR}`
+		);
 	});
 
 	it('refuses a required slot that holds no value, naming the slot and the kind', () => {

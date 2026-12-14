@@ -50,18 +50,15 @@ function withSlotMultiplicities(layout: unknown, multiplicities: ReadonlyMap<str
 	return Object.fromEntries(Object.entries(layout).map(([key, value]) => [key, relaxed && key === 'multiplicity' ? multiplicities.get(slot) : withSlotMultiplicities(value, multiplicities)]));
 }
 
-export function asSourceHolds({ source, copy }: { readonly source: MergeShape; readonly copy: MergeShape }): { readonly shape: MergeShape; readonly required: readonly string[] } {
+export function asSourceHolds({ source, copy }: { readonly source: MergeShape; readonly copy: MergeShape }): MergeShape {
 	const optional = new Set(source.slots.filter((slot) => !slot.required).map((slot) => slot.name));
 	const required = copy.slots.filter((slot) => slot.required && optional.has(slot.name)).map((slot) => slot.name);
-	if (required.length === 0) return { shape: copy, required };
+	if (required.length === 0) return copy;
 	const held = slotMultiplicities(source.template);
 	return {
-		shape: {
-			...copy,
-			slots: copy.slots.map((slot) => (required.includes(slot.name) ? { ...slot, required: false } : slot)),
-			template: withSlotMultiplicities(copy.template, new Map(required.flatMap((name) => (held.has(name) ? [[name, held.get(name)] as const] : []))))
-		},
-		required
+		...copy,
+		slots: copy.slots.map((slot) => (required.includes(slot.name) ? { ...slot, required: false } : slot)),
+		template: withSlotMultiplicities(copy.template, new Map(required.flatMap((name) => (held.has(name) ? [[name, held.get(name)] as const] : []))))
 	};
 }
 
