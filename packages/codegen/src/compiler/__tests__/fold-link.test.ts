@@ -16,7 +16,8 @@ import { joinArmOf, ruleJoinArm } from '../model/join-seams/index.ts';
 import { NO_JOINS } from '@sittir/model/join-seams';
 import { collectSitePreferences, registerOptions } from '../model/site-preferences.ts';
 import { AbstractAssembledCompound, foldedKindOf, isNodeRef, storageKindOfRef, storageNodeOf, type AssembledNode, type NodeOrTerminal } from '../model/node-map.ts';
-import { builtTypeSurfaceOf } from '../../emitters/factories.ts';
+import { builtTypeSurfaceOf, compoundStructureRow } from '../../emitters/factories.ts';
+import { emitTypesModules } from '../../emitters/types.ts';
 import { collectKindEntries } from '../model/kind-discriminant.ts';
 import type { NodeMap, RawGrammar } from '../types.ts';
 
@@ -312,6 +313,47 @@ describe('a copy shown as its source', () => {
 			expect(copy).toMatch(/^_pair_/);
 			expect(held).toEqual([['pair', copy]]);
 			expect(items).toBe('NonEmptyArray<{ readonly $type: TSKindId.Pair; readonly key: () => T.Word }>');
+		});
+	});
+
+	describe('inside a copy of a hidden choice', () => {
+		const UPSTREAM = {
+			extras: '/\\s/',
+			rules: [
+				'source: ($) => repeat(choice($.dict_pattern, $.case_pattern))',
+				'case_pattern: ($) => choice(alias($._simple_pattern, $.simple_pattern), $.keyword_pattern)',
+				"keyword_pattern: ($) => seq('kw', $.word, '=', $._simple_pattern)",
+				'_simple_pattern: ($) => choice($.dotted_name, $.list_pattern, alias($._wildcard_pattern, $.wildcard_pattern), $.num)',
+				"_wildcard_pattern: () => '_'",
+				"list_pattern: ($) => seq('[', $.case_pattern, ']')",
+				"dotted_name: ($) => seq(field('qualifier', optional(seq($.word, '.'))), field('name', $.word))",
+				"dict_pattern: ($) => seq('{', optional(seq($._key_value_pattern, repeat(seq(',', $._key_value_pattern)))), '}')",
+				"_key_value_pattern: ($) => seq(field('key', $._simple_pattern), ':', field('value', $.case_pattern))",
+				'num: () => /[0-9]+/'
+			].join(', ')
+		};
+		const KEY = "edit(copy('_simple_pattern', { name: '_mapping_key' }), { '0': edit(copy('dotted_name'), { 'qualifier:': seq($.word, '.') }), '.': narrow.except(match('list_pattern')) })";
+		const keyOf = async (declared: boolean) => {
+			const bindings = `rules: { _mapping_key: ($) => ${KEY}, _key_value_pattern: ($) => seq(field('key', $._mapping_key), ':', field('value', $.case_pattern)) }`;
+			const { nodeMap, generatedIdTables } = assemblePredicted(await evaluateTempGrammar({ ...UPSTREAM, ...(declared ? { supertypes: '$._simple_pattern' } : {}) }, '', { bindings }));
+			const modules = emitTypesModules({ grammar: 'demo', nodeMap, generatedIdTables } as never) as unknown as Record<string, unknown>;
+			const types = Object.values(modules).map((module) => (typeof module === 'string' ? module : JSON.stringify(module))).join('\n');
+			const keys = types.split('\n').find((line) => line.trim().startsWith('readonly keys: () =>'))!;
+			return { nodeMap, types, keys, kindEntries: collectKindEntries(nodeMap, generatedIdTables) };
+		};
+
+		it.each([
+			['declared', true],
+			['undeclared', false]
+		])('folds into its source when the choice is %s, read as the source narrowed with no name of its own', async (_label, declared) => {
+			const { nodeMap, types, keys, kindEntries } = await keyOf(declared);
+			const dotted = nodeMap.nodes.get('dotted_name')!;
+			const copy = nodeMap.nodes.get('_dotted_name_mapping_key')!;
+			expect([copy.foldedInto, copy.userFacing, dotted.foldedKinds?.includes(copy)]).toEqual([dotted, false, true]);
+			expect(types).not.toMatch(/\bDottedNameMappingKey\b/);
+			expect(keys).toContain('{ readonly $type: TSKindId.DottedName; readonly qualifier: () => Word }');
+			const word = nodeMap.nodes.get('word')!.kindId!;
+			expect(compoundStructureRow(dotted as never, nodeMap, kindEntries)?.narrowings).toEqual([[expect.any(String), [['qualifier', [word], true]]]]);
 		});
 	});
 });

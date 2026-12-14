@@ -1643,6 +1643,8 @@ the arm's rule), stamped where the ref is first built and copied onto the
 supertype's subtype `NodeRef`s, so consumers read `variant` / `variantOf`
 from the model instead of recovering them from the subtype's name.
 
+A subtype also carries its parse kind id (`dsl/symbol-table.ts::parseKindIdOf`) and, for a copy, the source it copies (`copyOf`, which link's `stampCopyRefs` stamps on a supertype's subtypes as on any reference), as a slot's reference does, so `alias-envelopes.ts::shownCopiesOf` weighs a copy a supertype lists as one a slot holds.
+
 ### `packages/codegen/src/compiler/model/node-map.ts::NodeBackedRef`
 
 ```text

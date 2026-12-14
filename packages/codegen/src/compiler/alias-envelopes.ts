@@ -158,7 +158,7 @@ type CopyDecision = { readonly narrows: boolean } | { readonly refused: string }
 function* slotRefsOf(nodes: ReadonlyMap<string, AssembledNode>): Generator<NodeBackedRef> {
 	for (const node of nodes.values()) {
 		if (node.modelType === 'alias') continue;
-		const held = [...node.slots.map((slot) => slot.values), ...(node instanceof AssembledList ? [node.elements] : [])];
+		const held = [...node.slots.map((slot) => slot.values), ...(node instanceof AssembledList ? [node.elements] : []), ...(node instanceof AssembledSupertype ? [node.subtypes] : [])];
 		for (const values of held) for (const value of values) if (isNodeRef(value)) yield value;
 	}
 }
@@ -177,13 +177,6 @@ function shownCopiesOf(nodes: ReadonlyMap<string, AssembledNode>): ReadonlyMap<s
 
 function compoundOf(node: StorageNode): AbstractAssembledCompound | undefined {
 	return node instanceof AbstractAssembledCompound ? node : undefined;
-}
-
-function supertypeListing(kind: string, nodes: ReadonlyMap<string, AssembledNode>): string | undefined {
-	return [...nodes.values()].find((node) => {
-		const nodeStorage = storageNodeOf(node);
-		return nodeStorage instanceof AssembledSupertype && nodeStorage.subtypeNames.includes(kind);
-	})?.kind;
 }
 
 function decideCopyFolds(nodes: ReadonlyMap<string, AssembledNode>, shown: ReadonlyMap<string, ShownCopy>): ReadonlyMap<string, CopyDecision> {
@@ -208,8 +201,6 @@ function decideCopyFolds(nodes: ReadonlyMap<string, AssembledNode>, shown: Reado
 	const decisionOf = ({ copy, source }: ShownCopy): CopyDecision => {
 		const [ours, theirs] = [compoundOf(copy), compoundOf(source)];
 		if (ours === undefined || theirs === undefined) return { refused: 'it is not a compound like its source' };
-		const listing = supertypeListing(copy.kind, nodes);
-		if (listing !== undefined) return { refused: `the supertype ${listing} lists it` };
 		const held = asSourceHolds({ source: shapeOf(source), copy: shapeOf(copy) });
 		const difference = mergeDifference(shapeOf(source), held.shape);
 		if (difference !== undefined) return { refused: `its shape is not the source shape: ${difference}` };

@@ -1151,7 +1151,7 @@ export function foldPositionTypes(
 	return new Map([...foldPositionsOf(values, narrowing, nodeMap)].map(([fold, members]) => [`${prefix}${fold.typeName}`, members.map((member) => foldMemberTypeText(member, nodeMap, kindEntries, narrowing, prefix))] as const));
 }
 
-function foldMemberTypeText(member: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], narrowing: FoldNarrowing, prefix: string): string {
+export function foldMemberTypeText(member: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], narrowing: FoldNarrowing, prefix: string): string {
 	return isFoldedCopy(member) ? narrowingTypeText(member, narrowedSlotsOf(member, nodeMap, kindEntries, narrowing, prefix), nodeMap, kindEntries) : `${prefix}${member.typeName}`;
 }
 
@@ -1263,7 +1263,7 @@ function slotTypeParts(
 		if (comp.kind === 'literal') {
 			if (literalPart !== undefined) parts.push(literalPart(comp));
 		} else if (comp.kind === 'nodeKind') {
-			parts.push(nodeTypeText(comp.rawKind, comp.value, nodeMap, prefix));
+			parts.push(nodeTypeText(comp.rawKind, comp.value, nodeMap, prefix, narrowing === undefined || kindEntries === undefined ? undefined : (member) => foldMemberTypeText(member, nodeMap, kindEntries, narrowing, prefix)));
 		} else if (missing) {
 			missingKindTypes.set(comp.rawKind, comp.value);
 			parts.push(`${prefix}${comp.value}`);

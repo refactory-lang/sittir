@@ -43,7 +43,7 @@ import type { SimplifiedGrammar, NodeMap, SignaturePool } from './types.ts';
 import { supertypeKindsOf } from './normalize.ts';
 import type { RuleId } from '@sittir/model/rule';
 import { RuleWalker } from '../dsl/rule-walker.ts';
-import { collectGeneratedKindEntries, type GeneratedIdTables, type GeneratedKindEntry, isSurfaceHiddenKind, seatedOf, supertypeArmsOf } from '../dsl/symbol-table.ts';
+import { collectGeneratedKindEntries, type GeneratedIdTables, type GeneratedKindEntry, isSurfaceHiddenKind, parseKindIdOf, seatedOf, supertypeArmsOf } from '../dsl/symbol-table.ts';
 import { findEntryForKindName, findEntryForLiteralText, findOwnKindEntry } from '@sittir/model/symbol-table';
 import type { AssembledNode, AssembledNonterminal, NodeOrTerminal, SubtypeRef } from './model/node-map.ts';
 import type { UnresolvedRef } from '@sittir/model/node-model-members';
@@ -455,6 +455,11 @@ function kindShapeMismatch(kind: string, expected: string, found: string): Assem
 	};
 }
 
+function parseFactsOf(rule: SymbolRule | SupertypeRule['subtypes'][number]): Pick<SubtypeRef, 'parseKindId' | 'copyOf'> {
+	const parseKindId = parseKindIdOf(rule);
+	return { ...(parseKindId === undefined ? {} : { parseKindId }), ...(rule.copyOf === undefined ? {} : { copyOf: rule.copyOf }) };
+}
+
 function relaxedFactsOf(rule: { readonly relaxedKeywords?: readonly string[] }): Pick<SubtypeRef, 'relaxedKeywords'> {
 	return rule.relaxedKeywords === undefined ? {} : { relaxedKeywords: rule.relaxedKeywords };
 }
@@ -468,7 +473,9 @@ function resolveSupertypeSubtypes(
 	const refOf = (s: SymbolRule | SupertypeRule['subtypes'][number]): SubtypeRef => {
 		const display = aliasEnvelopeOf(s, compoundCtx);
 		const armFacts = armOf(s.literal === undefined ? s : { ...s, resolvedKind: s.name }, compoundCtx);
-		return display !== undefined ? { name: display, storageKindId: aliasEnvelopeStorageIdOf(s, compoundCtx), ...armFacts } : { name: s.name, storageKindId: s.kindId, ...relaxedFactsOf(s), ...armFacts };
+		return display !== undefined
+			? { name: display, storageKindId: aliasEnvelopeStorageIdOf(s, compoundCtx), ...armFacts }
+			: { name: s.name, storageKindId: s.kindId, ...parseFactsOf(s), ...relaxedFactsOf(s), ...armFacts };
 	};
 	const subtypes: SubtypeRef[] =
 		rule.type === SUPERTYPE

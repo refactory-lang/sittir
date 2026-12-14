@@ -7304,23 +7304,19 @@ What `decideCopyFolds` decides for a copy shown under its source's name: it fold
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::slotRefsOf`
 
-Each node reference a slot holds, over every node but an alias, whose slots are its storage's. A list's elements are its content slot (`emitters/wrap.ts::buildSeparatedListContentSlot`), a values array derived apart from its other slots, so their references are among them: a copy a list holds as its item is found as shown and folded like one a slot holds.
+Each node reference a node holds, over every node but an alias, whose slots are its storage's: its slots' values; a list's elements, which are its content slot (`emitters/wrap.ts::buildSeparatedListContentSlot`), a values array derived apart from its other slots; and a supertype's subtypes. A copy any of them holds is found as shown, folded and pointed at its source alike, so a copy a supertype lists, declared or inferred, folds as one a slot holds.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::shownCopiesOf`
 
-The copies shown under their source's name, by copy. A slot shows a copy as its source when its reference to the copy names the source (`node-map.ts::NodeRef::copyOf`) and is parsed as the source's kind id, and the copy is split from that source (`splitFrom`), visible, and not left to `node-map.ts::isNamelessCopy` (a supertype copy, or a copy whose kind id implies its text). Neither side is an alias.
+The copies shown under their source's name, by copy, over every reference `slotRefsOf` reaches: a slot, a list's elements or a supertype's subtypes. A holder shows a copy as its source when its reference to the copy names the source (`node-map.ts::NodeRef::copyOf`) and is parsed as the source's kind id, and the copy is split from that source (`splitFrom`), visible, and not left to `node-map.ts::isNamelessCopy` (a supertype copy, or a copy whose kind id implies its text). Neither side is an alias.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::compoundOf`
 
 A node as a compound, or undefined: a shown copy folds only where it and its source are compounds.
 
-### `packages/codegen/src/compiler/alias-envelopes.ts::supertypeListing`
-
-The supertype that lists a kind among its subtypes, if any. A copy a supertype lists is refused as a fold (`decideCopyFolds`).
-
 ### `packages/codegen/src/compiler/alias-envelopes.ts::decideCopyFolds`
 
-Decides, for each copy shown under its source's name, whether it folds into its source (`CopyDecision`). A copy folds only when it and its source are compounds (`compoundOf`), no supertype lists it (`supertypeListing`), its shape is the source's as the source holds it (`merge-shape.ts::asSourceHolds`, then `mergeDifference` over `shapeOf`, the check a `merge`'s kinds take), a slot it requires where the source holds it optional counting as narrowing, and no slot widens the source: each slot admits only kinds the source's slot of that name admits. Kinds are compared as concrete kinds (`node-map.ts::concreteKindsOf`), and a value under a fold as the kind it holds there (`node-map.ts::foldedKindOf`, through the node map in a `NodesCtx`, since the references are not resolved yet). A copy a slot holds counts as its source when it folds, and one that narrows its own source refuses the fold of the copy holding it. A copy reached again while it is being decided holds itself; it counts as its own kind there, so the copy holding it is refused for admitting it. These two refusals keep a copy's narrowing from ever referring to itself, so its type can be written inline (`emitters/types.ts::foldMemberTypeText`). An option on the copy needs no check here: an address naming a kind under a fold names no site (`option-address-invalid`).
+Decides, for each copy shown under its source's name, whether it folds into its source (`CopyDecision`). A copy folds only when it and its source are compounds (`compoundOf`), its shape is the source's as the source holds it (`merge-shape.ts::asSourceHolds`, then `mergeDifference` over `shapeOf`, the check a `merge`'s kinds take), a slot it requires where the source holds it optional counting as narrowing, and no slot widens the source: each slot admits only kinds the source's slot of that name admits. Kinds are compared as concrete kinds (`node-map.ts::concreteKindsOf`), and a value under a fold as the kind it holds there (`node-map.ts::foldedKindOf`, through the node map in a `NodesCtx`, since the references are not resolved yet). A copy a slot holds counts as its source when it folds, and one that narrows its own source refuses the fold of the copy holding it. A copy reached again while it is being decided holds itself; it counts as its own kind there, so the copy holding it is refused for admitting it. These two refusals keep a copy's narrowing from ever referring to itself, so its type can be written inline (`emitters/types.ts::foldMemberTypeText`). An option on the copy needs no check here: an address naming a kind under a fold names no site (`option-address-invalid`).
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::linkCopyFolds`
 

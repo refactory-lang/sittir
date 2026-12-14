@@ -14086,7 +14086,7 @@ How a supertype copy narrows the supertype it copies: the `source`, the first no
 
 ### `packages/codegen/src/emitters/shared.ts::subtypeNodesOf`
 
-A supertype node's subtypes as nodes, each name resolved as written or with a leading underscore, as the supertype unions resolve them. A node that is no supertype has none.
+A supertype node's subtypes as nodes: a subtype held by a folded copy as that copy (`compiler/model/node-map.ts::foldedKindOf`), any other by its name as written or with a leading underscore, as the supertype unions resolve them. A node that is no supertype has none.
 
 ### `packages/codegen/src/emitters/shared.ts::leafKindsOf`
 
@@ -14106,7 +14106,7 @@ A kind's `SupertypeCopyNarrowing` (`narrowingOf`), derived once per node map and
 
 ### `packages/codegen/src/emitters/shared.ts::narrowedTypeText`
 
-A supertype copy's type as TypeScript prints it: `Exclude<Source, A | B>` over the kinds it leaves out, or the source alone when it leaves none, then `| C` for each kind it adds. It is parenthesised when it adds any, so an array suffix applies to the whole. Every name takes `prefix`, the one the module names types by: `''` in types.ts, `'T.'` elsewhere. A kind that is no supertype copy has none.
+A supertype copy's type as TypeScript prints it: `Exclude<Source, A | B>` over the kinds it leaves out, or the source alone when it leaves none, then `| C` for each kind it adds. It is parenthesised when it adds any, so an array suffix applies to the whole. Every name takes `prefix`, the one the module names types by: `''` in types.ts, `'T.'` elsewhere. A member held by a folded copy (`compiler/model/node-map.ts::foldedKindOf`) counts as the copy: its source is left out and the copy added, written by `foldMemberText` as its fold narrowing (`types.ts::foldMemberTypeText`), never by its own name; with no writer (a refusal message), the copy prints as its fold's display. A kind that is no supertype copy has none.
 
 ### `packages/codegen/src/emitters/shared.ts::subtypesThroughCopies`
 
@@ -14114,11 +14114,15 @@ A supertype's subtype names with each supertype copy replaced by the copy's own 
 
 ### `packages/codegen/src/emitters/shared.ts::nodeTypeText`
 
-The type a node slot value prints as: a supertype copy narrowed (`narrowedTypeText`), else the kind's type name under `prefix`, or the kind's quoted name when the type name is no identifier. The slot printers of the types and factories emitters share it.
+The type a node slot value prints as: a supertype copy narrowed (`narrowedTypeText`), else the kind's type name under `prefix`, or the kind's quoted name when the type name is no identifier. The slot printers of the types and factories emitters share it, and pass `foldMemberText` for a folded copy a supertype copy includes (`narrowedTypeText`).
 
 ### `packages/codegen/src/emitters/shared.ts::refusingTypeParam`
 
 The name of the type parameter a refusing parameter infers its value as: `A` for a rest parameter, else `V`. `refusingParam` declares it, and a fold builder's return type (`factories.ts::foldBuiltType`, through `foldReadsOf` and the separated-list builder) reads the same parameter, which is how a fold builder returns the type of its input.
+
+### `packages/codegen/src/emitters/shared.ts::FoldMemberText`
+
+Writes one kind under a fold where a supertype copy includes it (`narrowedTypeText`). The types and factories emitters pass `types.ts::foldMemberTypeText` bound to their kind table, fold narrowings and prefix, so the supertype copy and a slot holding the copy directly write the same narrowing.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::isNamelessCopy`
 

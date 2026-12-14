@@ -17,7 +17,7 @@ import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import type { InnerSideCtx } from '../compiler/model/trivia.ts';
 import { relaxedKeywordsOf, wordLeafKinds } from '../compiler/model/reserved-wordsets.ts';
-import { foldNarrowingsOf, foldPositionsOf, foldPositionTypes, type FoldNarrowing } from './types.ts';
+import { foldMemberTypeText, foldNarrowingsOf, foldPositionsOf, foldPositionTypes, type FoldNarrowing } from './types.ts';
 import { interiorSlotGuards, numberInputType, numberTextArgs, numericLiteralSignature, numericConfigSlots, numericSlotKeys, optionalGroupPeers, numericSlotInputs } from './interior.ts';
 import { numericLeafShape, numericSlotShape } from '../compiler/model/interior.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
@@ -626,7 +626,7 @@ export function childElementType(
 				const visible = nodeMap.nodes.get(storage.kind.slice(1));
 				if (visible) ref = visible;
 			}
-			parts.add(nodeTypeText(storage.kind, ref.typeName, nodeMap, 'T.'));
+			parts.add(nodeTypeText(storage.kind, ref.typeName, nodeMap, 'T.', (member) => foldMemberTypeText(member, nodeMap, kindEntries, narrowing, 'T.')));
 		}
 	}
 	if (parts.size === 0) return 'never';
@@ -1256,7 +1256,7 @@ export function fieldElementType(
 				parts.push(...members);
 				continue;
 			}
-			parts.push(storage.missing ? `T.${storage.typeName}` : nodeTypeText(storage.kind, storage.typeName, nodeMap, 'T.'));
+			parts.push(storage.missing ? `T.${storage.typeName}` : nodeTypeText(storage.kind, storage.typeName, nodeMap, 'T.', (member) => foldMemberTypeText(member, nodeMap, kindEntries, narrowing, 'T.')));
 			continue;
 		}
 		for (const text of textStoragesOf(storage)) {

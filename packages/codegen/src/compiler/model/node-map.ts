@@ -256,6 +256,8 @@ export type NodeOrTerminal = NodeRef;
 export interface SubtypeRef extends ArmFacts {
 	readonly name: string;
 	readonly storageKindId?: number;
+	readonly parseKindId?: number;
+	readonly copyOf?: string;
 	readonly relaxedKeywords?: readonly string[];
 }
 

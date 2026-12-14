@@ -1080,7 +1080,10 @@ function stampCopyRefs(rules: Record<string, Rule<'link'>>, copyBase: CopyBase):
 		const base = copyBase(node.name);
 		return base === node.name ? node : { ...node, copyOf: base };
 	};
-	for (const [name, rule] of Object.entries(rules)) rules[name] = visit(copyRefWalker.map(rule, visit));
+	for (const [name, rule] of Object.entries(rules)) {
+		const mapped = visit(copyRefWalker.map(rule, visit));
+		rules[name] = mapped.type === SUPERTYPE ? { ...mapped, subtypes: mapped.subtypes.map((subtype) => visit(subtype) as typeof subtype) } : mapped;
+	}
 }
 
 function stampLinkMintedVisibility(rules: Record<string, Rule<'link'>>, ctx: LinkCtx): void {

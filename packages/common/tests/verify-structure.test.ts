@@ -13,6 +13,9 @@ const NEWLINE = 7;
 const ARMS = 8;
 const INPUT = 9;
 const SLICE = 10;
+const DOTTED = 11;
+const KEYED = 12;
+const WORD = 13;
 
 const membership: KindMembership = { isMember: (kind, type) => kind === type, membersOf: (kind) => [kind] };
 
@@ -25,6 +28,8 @@ const table: StructureTable = {
 		nodeOnly: [['_callee', 'Call.callee', 'a built Name', [NAME]], ['_arguments', 'Call.arguments', 'a built Name', [NAME, BLOCK]]]
 	},
 	[INPUT]: { kind: 'input', arms: [[[['_value', 'value'], ['_eq', 'eq']], ['_value']], [[['_arguments', 'arguments'], ['_dots', 'dots']], ['_arguments']]] },
+	[DOTTED]: { kind: 'dotted_name', narrowings: [['_dotted_name_key', [['qualifier', [WORD], true]]]] },
+	[KEYED]: { kind: 'keyed', folds: [['_key', 'Keyed.key', DOTTED, ['_dotted_name_key']]] },
 	[SLICE]: { kind: 'slice', arms: [[[['_start', 'start'], ['_end', 'end']], []], [[['_start', 'start'], ['_end', 'end'], ['_capacity', 'capacity']], ['_end', '_capacity']]] },
 	[LITERAL]: {
 		kind: 'literal',
@@ -48,6 +53,12 @@ describe('verifyStructure', () => {
 	it('accepts a node that satisfies its row, and a kind with no row', () => {
 		expect(() => verify(built(CALL, { _callee: name(), _arguments: [name()] }))).not.toThrow();
 		expect(() => verify(name())).not.toThrow();
+	});
+
+	it('refuses a node at a fold position that lacks a read its narrowing requires', () => {
+		const dotted = (slots: Record<string, unknown>) => built(DOTTED, slots);
+		expect(() => verify(built(KEYED, { _key: dotted({ qualifier: built(WORD), name: built(WORD) }) }))).not.toThrow();
+		expect(() => verify(built(KEYED, { _key: dotted({ name: built(WORD) }) }))).toThrow('Keyed.key: holds _dotted_name_key, which this dotted_name is not: its qualifier is absent');
 	});
 
 	it('refuses a required slot that holds no value, naming the slot and the kind', () => {

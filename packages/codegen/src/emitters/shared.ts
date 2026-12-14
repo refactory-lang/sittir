@@ -6,6 +6,8 @@ import type { NodeMap } from '../compiler/types.ts';
 import {
 	AssembledSupertypeEnvelope,
 	storageNodeOf,
+	foldedKindOf,
+	isFoldedCopy,
 	concreteKindsOf,
 	isBuilderlessPunctuationLeaf,
 	spelledReadOf,
@@ -757,8 +759,9 @@ const supertypeCopyNarrowings = new WeakMap<NodeMap, Map<string, SupertypeCopyNa
 function subtypeNodesOf(node: AssembledNode, nodeMap: NodeMap): AssembledNode[] {
 	const nodeStorage = storageNodeOf(node);
 	if (!(nodeStorage instanceof AssembledSupertype)) return [];
-	return nodeStorage.subtypeNames.flatMap((name) => {
-		const subtype = nodeMap.nodes.get(name) ?? nodeMap.nodes.get(`_${name}`);
+	return nodeStorage.subtypes.flatMap((ref) => {
+		const name = storageKindOfRef(ref.node);
+		const subtype = foldedKindOf(ref, nodeMap) ?? nodeMap.nodes.get(name) ?? nodeMap.nodes.get(`_${name}`);
 		return subtype === undefined ? [] : [subtype];
 	});
 }
@@ -806,10 +809,16 @@ export function supertypeCopyNarrowing(kind: string, nodeMap: NodeMap): Supertyp
 	return known.get(kind);
 }
 
-export function narrowedTypeText(kind: string, nodeMap: NodeMap, prefix: string): string | undefined {
+export type FoldMemberText = (member: AssembledNode) => string;
+
+export function narrowedTypeText(kind: string, nodeMap: NodeMap, prefix: string, foldMemberText?: FoldMemberText): string | undefined {
 	const narrowing = supertypeCopyNarrowing(kind, nodeMap);
 	if (narrowing === undefined) return undefined;
-	const named = (member: string): string => `${prefix}${nodeMap.nodes.get(member)!.typeName}`;
+	const named = (member: string): string => {
+		const node = nodeMap.nodes.get(member)!;
+		if (!isFoldedCopy(node)) return `${prefix}${node.typeName}`;
+		return foldMemberText === undefined ? `${prefix}${node.foldedInto!.typeName}` : foldMemberText(node);
+	};
 	const kept = narrowing.excluding.length === 0 ? named(narrowing.source) : `Exclude<${named(narrowing.source)}, ${narrowing.excluding.map(named).join(' | ')}>`;
 	const members = [kept, ...narrowing.including.map(named)];
 	return members.length === 1 ? kept : `(${members.join(' | ')})`;
@@ -827,8 +836,8 @@ export function subtypesThroughCopies(subtypeNames: readonly string[], nodeMap: 
 	];
 }
 
-export function nodeTypeText(kind: string, typeName: string, nodeMap: NodeMap, prefix: string): string {
-	return narrowedTypeText(kind, nodeMap, prefix) ?? (isValidIdent(typeName) ? `${prefix}${typeName}` : asciiJson(kind));
+export function nodeTypeText(kind: string, typeName: string, nodeMap: NodeMap, prefix: string, foldMemberText?: FoldMemberText): string {
+	return narrowedTypeText(kind, nodeMap, prefix, foldMemberText) ?? (isValidIdent(typeName) ? `${prefix}${typeName}` : asciiJson(kind));
 }
 
 export function pruneUnusedImports(lines: readonly string[], names: readonly string[]): string[] {
