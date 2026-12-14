@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task by task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Status:** approved by the user 2026-12-13; implemented by sittir-implement and in review.
+**Status:** approved by the user 2026-12-13; implemented by sittir-implement and merged on 2026-12-14 as 03e2abe5d. Its full paired session on the final head is still running: a row it finds slower in arena storage is fixed in a PR of its own.
 
 **Goal:** Run options, a `width` option with the `group` rule, and `Delimiter.TrailingIfBroken`, so a built node's layout comes from options alone, at no cost and no byte changed when they are unset.
 
