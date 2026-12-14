@@ -79,10 +79,14 @@ The boundary edge meets the next item's `before` edge at the gap, and the seam l
 The October note also named a `breaking` key to select the rule. With `group` as its only value it is left out until a second rule ships (the user, 2026-12-13: "Leave it out for now").
 
 **Which gaps may break.** The writer may turn a gap into a line break only when all of these hold:
-- the gap is a separated list's head gap (before its first item), a gap after one of its separators, or its tail gap (after its last item);
+- the gap is a separated list's head gap (before its first item), a gap after one of its separators, or its tail gap (after its last item). A list with no separator token between its items, like a source file's statements, never breaks;
+- the gap has text on both sides, so a list rendered on its own has no head or tail break;
+- the gap doesn't follow a separator that is itself a line break;
 - the gap's site admits `_newline`;
 - no mark that met at the gap was set explicitly: by a stamp on the node, or by an options object that named the site;
 - the gap's site isn't typescript's line-sensitive position (after `return`, `break`, `continue` or `throw`, before a postfix `++` or `--`). None of those is a list gap. The legality gate below proves that for every case.
+
+A gap the language allows a break in stays eligible where tree-sitter-typescript misreads or rejects the break. The grammar's scanner and rule are patched instead: `let⏎x = 1` reads as a declaration (`misreads-valid-syntax`), and `({a⏎}: Foo) => T` parses (`rejects-valid-syntax`). The object pattern's sentinel sits before every object pattern's `}`, and grows typescript's parser by about a tenth (parser.c 11.51 → 12.62 MB, parser.wasm 1.94 → 2.12 MB) with no measurable parse-time cost. The user kept it over a closing-brace gap that takes no newline (2026-12-13: "Keep the fix"). A placement in function types alone would take a hidden copy of every rule on the way down to the pattern.
 
 `Options::resolve` records which sites the options object named, one bit per site.
 
@@ -102,11 +106,13 @@ A node rendered on its own is laid out from column 0, as its indentation already
 | `send(alpha, beta)` | unset | `send(alpha, beta)` |
 | same | 12 | `send(⏎    alpha,⏎    beta⏎)` |
 | `f(g(a, b), c)` | 12 | `f(⏎    g(a, b),⏎    c⏎)`: the outer list breaks, the inner one fits its new line |
-| `send(alpha, beta)` with `(arguments)/","/after` set by the caller | 12 | `send(alpha, beta)`: an explicit site isn't adjusted |
+| `send(alpha, beta)` with `(arguments)/","/after` set by the caller | 12 | `send(⏎    alpha, beta⏎)`: an explicit site isn't adjusted, so the separator gap keeps the caller's space, and the head and tail still break |
 
 ## The conditional trailing separator
 
-`Delimiter` gains `TrailingIfBroken` (4, beside `Leading` 1 and `Trailing` 2). It applies only where the grammar spells an optional trailing separator, the condition `Trailing` already has. A list with it writes the trailing separator when the list is broken, by the writer or as written, and not when it is flat. Rust's bracketed lists take it as their default. Without a width, that changes bytes only for a list that is broken as written.
+`Delimiter` gains `TrailingIfBroken` (4, beside `Leading` 1 and `Trailing` 2). It applies only where the grammar spells an optional trailing separator, the condition `Trailing` already has. A list with it writes the trailing separator when the list is broken, by the writer or as written, and not when it is flat. Without a width, a list is broken as written by a line break after its opening or after one of its separators. A break before its closing delimiter alone leaves it flat, since the writer has passed the separator's place before that gap resolves, so `foo(a, b⏎)` keeps no trailing comma (the user, 2026-12-14). With a width, the break output holds the line, so that break makes the list broken as written. Every rust list whose grammar spells an optional trailing separator takes it as its default, with two exceptions. Struct field declarations and enum variants keep `Trailing`, as they had before. Tuple types and tuple patterns keep `None`, because there a trailing comma is not neutral: it turns a parenthesized form into a one-element tuple. Struct expressions' and struct patterns' field lists keep `None` too, because rustc refuses a comma after their base (`S { a: 1, ..b }`) or rest (`S { a, .. }`), each of which can only come last. All of these are comma lists; `where` predicates are the one unbracketed list, and rustfmt writes their trailing comma too. Without a width, that changes bytes only for a list that is broken as written.
+
+A rebuild emitter states no delimiter for a list its source wrote without a trailing separator. The default writes none while the list stays flat, and a list rustfmt left without one is flat. A list written broken without a trailing separator rebuilds with one when it breaks, a semantically neutral difference. A list written with one keeps `Trailing`.
 
 | built | delimiter | `width` | output |
 |---|---|---|---|
@@ -146,13 +152,13 @@ flowchart LR
 1. `render.layout.width` in rust's and typescript's `Options`, admitted by `layout: { newline: 'lists' }` in their grammars.
 2. Run sites, `<list path>/(K)/run/after`, wherever a grammar declares them.
 3. `Delimiter.TrailingIfBroken`.
-4. Rust's bracketed lists default to `TrailingIfBroken`.
+4. Rust's lists with an optional trailing separator default to `TrailingIfBroken`, except struct fields and enum variants (`Trailing`), and tuple types and patterns and struct expressions' and patterns' field lists (`None`).
 5. A node rendered on its own is laid out by width, from column 0.
 
 ## Verification
 
 - **Unset is unchanged.** With no width and no run site set, every generated render and every validation row is byte-identical, and the paired benchmark shows no regression beyond its A/A floor.
-- **Legality.** Breaking every eligible gap of every list in every validator case, in rust and typescript, leaves every validation count unchanged.
+- **Legality.** Breaking every eligible gap of every list in every validator case, in rust and typescript, leaves every validation count unchanged, except round-trip matches that differ only by the trailing separator `TrailingIfBroken` writes in a broken list. Each of those is listed with that cause.
 - **Runs.** Unit tests:
   - a boundary takes its run;
   - a same-kind gap keeps its seat;
@@ -168,7 +174,7 @@ flowchart LR
   - an explicit site isn't adjusted;
   - a tab counts 2;
   - a node rendered on its own starts at column 0.
-- **Trailing separator.** A flat list writes none, a broken one writes one, and a list broken as written without a width writes one.
+- **Trailing separator.** A flat list writes none, a broken one writes one, and a list broken as written without a width writes one; without a width, a list whose only break is before its closing delimiter writes none.
 - **The census** (`sittir tool rebuild-gaps`) with the emitters' options: rust's bracketed lists and calls, and the blank-line differences, are counted before and after. Each item still differing is listed with its cause.
 
 ## Left to the plan

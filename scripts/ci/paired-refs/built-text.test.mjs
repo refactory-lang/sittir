@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 
 const BUILT_TEXT = new URL('./built-text.mjs', import.meta.url).href;
-const KINDS = ['literal', 'placed', 'parsed', 'linked'];
+const KINDS = ['literal', 'placed', 'parsed', 'edited'];
 
 // V8 serves an identical `new Function` source from one compilation, whose
 // functions share one feedback vector, so a kind's loops see only that kind's

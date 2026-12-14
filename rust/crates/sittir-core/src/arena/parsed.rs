@@ -60,7 +60,7 @@ pub fn runs_agree<G: RecordGrammar, N: RecordCells>(parsed: &Records<'_, G>, roo
             && runs.edge(run, crate::options::Side::Before).map(|kid| kid.index) == placed.first().copied()
             && runs.edge(run, crate::options::Side::After).map(|kid| kid.index) == placed.last().copied()
             && match runs.site(run) {
-                Some(super::NodeSite::Record(at)) => cells_name_rows::<N>(&mut runs, built, at, G::KIND_BITS).map_err(|refusal| refusal.to_string())?,
+                Some(super::NodeSite::Record(at)) => cells_name_rows::<N>(&mut runs, built, at).map_err(|refusal| refusal.to_string())?,
                 _ => true,
             };
         agree[row.0 as usize] = same;
@@ -134,22 +134,37 @@ pub fn aligned_kids<G: crate::engine::EngineGrammar>(grammar: G, records: &mut d
 }
 
 /// Whether each leaf and unit cell of the record at `at` in `arena` names a
-/// node of `runs` by its holder's run (`RunNodes::row_index`): a leaf one of
-/// the cell's span.
-fn cells_name_rows<N: RecordCells>(runs: &mut super::RunNodes<'_>, arena: &dyn ArenaRead, at: Address, bits: u32) -> Result<bool, super::ArenaError> {
-    let cells = parsed_cells::<N>(arena, at, bits)?;
+/// node of `runs`: by the row of its holder's run that records its site
+/// (`RunNodes::row_index`), or a leaf no row describes by its site
+/// (`NodeSite::Leaf`); a leaf one of its `TextRef`'s kind and span, a unit
+/// one only where a row records its site.
+fn cells_name_rows<N: RecordCells>(runs: &mut super::RunNodes<'_>, arena: &dyn ArenaRead, at: Address) -> Result<bool, super::ArenaError> {
+    let cells = super::view::parsed_cells(arena, at, N::shape)?;
     let own = runs.index_of(at)?;
-    for cell in cells {
+    let mut rows = super::side::HolderRows::new(arena, at);
+    for (shape, item, cell) in cells {
+        let site = super::site::CellSite { word: shape.word, item };
         let named = match cell {
-            Cell::ParsedLeaf { kind, span, row } => {
-                let index = runs.row_index(at, row.0)?;
-                let kid = runs.kid(index);
-                kid.span() == span && kid.display == kind && (index == own || runs.parent(index).is_some())
+            Cell::Leaf { kind, text, .. } => {
+                let index = match rows.site_index(site)? {
+                    Some(row) => Some(runs.row_index(at, row.0)?),
+                    None => runs.index_at(super::NodeSite::Leaf(crate::trivia_store::Site { holder: at, word: shape.word, item: crate::types::ItemIndex(item) })),
+                };
+                match (index, super::text_span(arena.text_ref_at(text)?)) {
+                    (Some(index), Some(span)) => {
+                        let kid = runs.kid(index);
+                        kid.span() == span && kid.display == kind && (index == own || runs.parent(index).is_some())
+                    }
+                    _ => false,
+                }
             }
-            Cell::Unit { kind, row: Some(row) } => {
-                let index = runs.row_index(at, row.0)?;
-                (!runs.missing(index) || runs.kid(index).display == kind) && (index == own || runs.parent(index).is_some())
-            }
+            Cell::Unit { kind } if kind != KindId::BLANK => match rows.site_index(site)? {
+                Some(row) => {
+                    let index = runs.row_index(at, row.0)?;
+                    (!runs.missing(index) || runs.kid(index).display == kind) && (index == own || runs.parent(index).is_some())
+                }
+                None => true,
+            },
             _ => true,
         };
         if !named {
@@ -157,12 +172,6 @@ fn cells_name_rows<N: RecordCells>(runs: &mut super::RunNodes<'_>, arena: &dyn A
         }
     }
     Ok(true)
-}
-
-/// The cells of the parsed record at `at` in `arena`, as its kind's shape
-/// lays them out: each slot's, a list slot's each item's.
-fn parsed_cells<N: RecordCells>(arena: &dyn ArenaRead, at: Address, bits: u32) -> Result<Vec<Cell>, super::ArenaError> {
-    Ok(super::view::parsed_cells(arena, at, N::shape, bits)?.into_iter().map(|(_, _, cell)| cell).collect())
 }
 
 /// A grammar's render of a record: its generated `render_record`. Its
@@ -177,7 +186,7 @@ pub trait RecordGrammar: EngineGrammar<Trivia: super::WriteCell<<Self as EngineG
     /// # Errors
     ///
     /// What the record's prepare or render refuses.
-    fn render_record(self, root: CellAt, reads: Option<&dyn ArenaRead>, built: &dyn ArenaRead, store: &TriviaStore<Self::Trivia>, ctx: &RenderContext<'_>) -> Result<String, RenderError>;
+    fn render_record(self, root: CellAt, reads: Option<&dyn ArenaRead>, built: &dyn ArenaRead, store: &TriviaStore<Self::Trivia>, ctx: &RenderContext<'_>) -> Result<Vec<u8>, RenderError>;
 
     /// Writes the built record `root` names into `w` as a trivia entry in
     /// the side that holds it: prepared into a fresh overlay of its own over
@@ -197,7 +206,7 @@ pub trait RecordGrammar: EngineGrammar<Trivia: super::WriteCell<<Self as EngineG
     /// # Errors
     ///
     /// What resolving the node's bytes or writing them refuses.
-    fn render_source(self, at: crate::slot::NodeIdOrCoordinate<'_>, ctx: &RenderContext<'_>) -> Result<String, RenderError>;
+    fn render_source(self, at: crate::slot::NodeIdOrCoordinate<'_>, ctx: &RenderContext<'_>) -> Result<Vec<u8>, RenderError>;
 
     /// The storage key and item of the slot a record of `kind` holds the
     /// site `word`, `item` of (`PrepareRecord::slot_key` of the grammar's

@@ -3,13 +3,13 @@
 #![cfg(feature = "arena")]
 
 use sittir_core::arena::side::{RunEntry, SideRecord};
-use sittir_core::arena::{header_of, Address, ArenaRead, BodySlot, Cell, CellWord, EdgePart, HydrateNode, ListCell, NodeSite, Placed, RecordCells, RecordGrammar, RecordShape};
+use sittir_core::arena::site::{site_row, CellSite};
+use sittir_core::arena::{header_of, text_span, Address, ArenaRead, BodySlot, Cell, EdgePart, HydrateNode, NodeSite, Placed, RecordCells, RecordGrammar, RecordShape};
 use sittir_core::engine::{Backing, Descendant, Engine, EngineGrammar, ParsedTree, Records};
 use sittir_core::layout::SlotLayout;
 use sittir_core::options::ResolvedOptions;
 use sittir_core::render::SourceTable as _;
 use sittir_core::slot::{ChangedEdges, NodeIdOrCoordinate};
-use sittir_core::render::RenderSink as _;
 use sittir_core::spacing::{SpacingWriter, WordMatcher};
 use sittir_core::trivia_table::TriviaSide;
 use sittir_core::types::{Delimiter, KindId, NodeIndex, Span};
@@ -28,32 +28,18 @@ fn side_of(arena: &dyn ArenaRead, at: Address) -> SideRecord {
     SideRecord::read(arena, Address(arena.words(at, 2).expect("a header")[1])).expect("a side record")
 }
 
-fn record_of(arena: &dyn ArenaRead, root: Address, kind: KindId) -> Address {
-    let mut pending = vec![root];
-    while let Some(at) = pending.pop() {
-        if header_of(arena.words(at, 1).expect("a header")[0], sittir_core::record::PARSED_KIND_BITS).0 == kind {
-            return at;
-        }
-        pending.extend(side_of(arena, at).run.iter().filter_map(|entry| if let RunEntry::Record { at, .. } = *entry { Some(at) } else { None }));
-    }
-    panic!("no record of kind {kind:?}");
+fn record_of<N: RecordCells>(arena: &dyn ArenaRead, root: Address, kind: KindId) -> Address {
+    sittir_parity_tests::records_under(arena, root, N::shape).into_iter().find(|&at| header_of(arena.words(at, 1).expect("a header")[0]).0 == kind).unwrap_or_else(|| panic!("no record of kind {kind:?}"))
 }
 
-fn cells_of<G: RecordGrammar, N: RecordCells>(arena: &dyn ArenaRead, at: Address) -> Vec<Cell> {
-    let kind = header_of(arena.words(at, 1).expect("a header")[0], sittir_core::record::PARSED_KIND_BITS).0;
+fn cells_of<N: RecordCells>(arena: &dyn ArenaRead, at: Address) -> Vec<(CellSite, Cell)> {
+    let kind = header_of(arena.words(at, 1).expect("a header")[0]).0;
     let shape = N::shape(kind).expect("a record shape");
     let words = arena.words(at, shape.words).expect("a record");
     let mut cells = Vec::new();
-    for cell in shape.cells {
-        let held = &words[cell.word as usize..(cell.word + cell.width) as usize];
-        match cell.run {
-            None => cells.push(Cell::decode_parsed(held, *cell, at, arena, G::KIND_BITS).expect("a cell")),
-            Some(width) if held[0] != 0 => {
-                for item in ListCell::of_word(CellWord(held[0]), arena).expect("a list").items(arena, width).expect("its items") {
-                    cells.push(Cell::decode_parsed(item, *cell, at, arena, G::KIND_BITS).expect("an item"));
-                }
-            }
-            Some(_) => {}
+    for &cell in shape.cells {
+        for (item, value) in (0..).zip(sittir_parity_tests::slot_cells(arena, words, cell)) {
+            cells.push((CellSite { word: cell.word, item }, Cell::decode(value, arena).expect("a cell")));
         }
     }
     cells
@@ -64,18 +50,19 @@ fn a_read_writes_no_fixed_token_row() {
     use sittir_typescript::render::{kind_ids as kind, options, AnyNode};
     use sittir_typescript::TypeScriptGrammar as Grammar;
     let arguments = read::<Grammar, AnyNode, _>(Grammar, options::defaults, "f(a, b)\n", |arena, root| {
-        let at = record_of(arena, root, kind::ARGUMENTS);
-        let named: Vec<u32> = cells_of::<Grammar, AnyNode>(arena, at).iter().filter_map(|cell| if let Cell::ParsedLeaf { row, .. } = cell { Some(row.0) } else { None }).collect();
+        let at = record_of::<AnyNode>(arena, root, kind::ARGUMENTS);
+        let named: Vec<Option<u32>> = cells_of::<AnyNode>(arena, at).into_iter().filter(|(_, cell)| matches!(cell, Cell::Leaf { .. })).map(|(site, _)| site_row(arena, at, site).ok()).collect();
         (side_of(arena, at).run.len(), named)
     });
-    assert_eq!(arguments, (2, vec![2, 6]));
+    assert_eq!(arguments, (0, vec![None, None]), "the parentheses and the comma have no row, and the two leaves their cells state none");
 }
 
 #[test]
 fn a_read_holds_a_unit_by_its_kind() {
     fn units<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, options: fn() -> ResolvedOptions, source: &str, holder: KindId) -> Vec<Option<u32>> {
         read::<G, N, _>(grammar, options, source, |arena, root| {
-            cells_of::<G, N>(arena, record_of(arena, root, holder)).iter().filter_map(|cell| if let Cell::Unit { row, .. } = cell { Some(row.map(|row| row.0)) } else { None }).collect()
+            let at = record_of::<N>(arena, root, holder);
+            cells_of::<N>(arena, at).into_iter().filter(|(_, cell)| matches!(cell, Cell::Unit { .. })).map(|(site, _)| site_row(arena, at, site).ok()).collect()
         })
     }
     assert_eq!(units::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults, "fn f(x: u8) {}\n", sittir_rust::render::kind_ids::PARAMETER), [None]);
@@ -393,7 +380,7 @@ fn line_starts_agree<G: RecordGrammar + Copy, N: HydrateNode>(name: &str, gramma
         let mut nodes = tree.nodes();
         for (same, kid) in same_nodes::<G, _>(tree, records) {
             let Some(id) = records.node_names().and_then(|names| names.name(kid.index)) else { continue };
-            let by_position = sittir_core::engine::line_starts_inside_tokens(&mut nodes, same.index, source);
+            let by_position = sittir_core::engine::line_starts_inside_tokens(&mut nodes, same.index, source.as_bytes());
             assert_eq!(by_position, held.line_starts_inside_tokens(NodeIdOrCoordinate::of(id)), "{name} {source:?}: at {kid:?}");
             compared += 1;
         }
@@ -455,20 +442,22 @@ fn a_token_read_by_its_interior_keeps_the_lines_inside_it() {
         assert!(line_starts_agree::<G, N>(name, grammar, options, source) > 0, "{name}: the source holds nodes");
         over_tree_and_records::<G, N>(grammar, options, source, |tree, _| {
             let nodes = &mut tree.nodes();
-            assert!(!sittir_core::engine::line_starts_inside_tokens(nodes, NodeIndex::ROOT, source).is_empty(), "{name}: a line starts inside the token");
+            assert!(!sittir_core::engine::line_starts_inside_tokens(nodes, NodeIndex::ROOT, source.as_bytes()).is_empty(), "{name}: a line starts inside the token");
         });
     }
     each_grammar!(check);
 }
 
-/// What holds a placed side: its kind and span, none for a unit, which a
-/// read without rows knows by its cell alone, or for a flag's keyword, which
-/// it knows by its holder's bit.
+/// What holds a placed side: its kind and span, for a leaf no row describes
+/// its `TextRef`'s, and no span for a unit, which a read without rows knows
+/// by its cell alone, or for a flag's keyword, which it knows by its
+/// holder's bit.
 fn holder_of<G: RecordGrammar, N: RecordCells>(arena: &dyn ArenaRead, site: NodeSite) -> (KindId, Option<Span>) {
     match site {
         NodeSite::Record(at) => {
             let side = side_of(arena, at);
-            (side.node.expect("a parsed record's facts").kind, side.at.map(|row| row.span))
+            let kind = side.node.map_or_else(|| header_of(arena.words(at, 1).expect("a header")[0]).0, |facts| facts.kind);
+            (kind, side.at.and_then(text_span))
         }
         NodeSite::Row { holder, word } => {
             let mut at = 0;
@@ -482,20 +471,20 @@ fn holder_of<G: RecordGrammar, N: RecordCells>(arena: &dyn ArenaRead, site: Node
                 RunEntry::Record { at, .. } => holder_of::<G, N>(arena, NodeSite::Record(at)),
             }
         }
-        NodeSite::Unit(site) => {
-            let kind = header_of(arena.words(site.holder, 1).expect("a header")[0], sittir_core::record::PARSED_KIND_BITS).0;
+        NodeSite::Leaf(site) | NodeSite::Unit(site) => {
+            let kind = header_of(arena.words(site.holder, 1).expect("a header")[0]).0;
             let shape = N::shape(kind).expect("a record shape");
             let words = arena.words(site.holder, shape.words).expect("a record");
-            let cell = *shape.cells.iter().find(|cell| cell.word == site.word).expect("the unit's cell");
-            let held = &words[cell.word as usize..(cell.word + cell.width) as usize];
-            let value = match cell.run {
-                None => Cell::decode_parsed(held, cell, site.holder, arena, G::KIND_BITS),
-                Some(width) => Cell::decode_parsed(ListCell::of_word(CellWord(held[0]), arena).expect("a list").items(arena, width).expect("its items").nth(site.item.0 as usize).expect("the unit's item"), cell, site.holder, arena, G::KIND_BITS),
-            };
-            (value.expect("a cell").kind().expect("a unit's kind"), None)
+            let cell = *shape.cells.iter().find(|cell| cell.word == site.word).expect("the site's cell");
+            let held = sittir_parity_tests::slot_cells(arena, words, cell);
+            let value = Cell::decode(*held.get(site.item.0 as usize).expect("the site's item"), arena);
+            match value.expect("a cell") {
+                Cell::Leaf { kind, text, .. } => (kind, text_span(arena.text_ref_at(text).expect("a leaf's TextRef"))),
+                unit => (unit.kind().expect("a unit's kind"), None),
+            }
         }
         NodeSite::Flag { holder, word, bit } => {
-            let kind = header_of(arena.words(holder, 1).expect("a header")[0], sittir_core::record::PARSED_KIND_BITS).0;
+            let kind = header_of(arena.words(holder, 1).expect("a header")[0]).0;
             let shape = N::shape(kind).expect("a record shape");
             let keyword = shape.order.iter().find_map(|part| match *part {
                 BodySlot::Flag { word: at, bit: held, tokens, .. } if at == word && held == bit => tokens.first().copied(),
@@ -529,7 +518,7 @@ fn rendered<G: RecordGrammar + Copy, N: HydrateNode>(grammar: G, options: fn() -
     let mut engine = Engine::new(grammar, options()).expect("an engine");
     let root = engine.parse_records::<N>(source).expect("a read").root.expect("a root record");
     let (built, options) = (engine.written().built(), engine.options().clone());
-    engine.render_at(&built, root, ChangedEdges::default(), &options, false, |_| Ok(())).expect("a render")
+    sittir_parity_tests::rendered_text(engine.render_at(&built, root, ChangedEdges::default(), &options, false, |_| Ok(())).expect("a render"))
 }
 
 #[test]
@@ -566,13 +555,13 @@ fn written_between_commas<G: RecordGrammar + Copy, N: HydrateNode>(grammar: G, o
         let id = records.node_names().and_then(|names| names.name(held.index)).expect("a named record");
         let write = |sources: &dyn sittir_core::render::SourceTable, at: NodeIdOrCoordinate<'_>| {
             let options = options();
-            let mut out = String::new();
+            let mut out = Vec::new();
             let mut writer = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(grammar.whitespace().0).with_indent(&options.indent).with_sources(sources).with_options(&options);
             writer.text(",").expect("the comma");
             at.write_between_edges(&mut writer, false).expect("the slice");
             writer.text(",").expect("the comma");
             writer.finish().expect("the render");
-            out
+            String::from_utf8(out).unwrap()
         };
         written = (write(&tree.seating(), (&coordinate).into()), write(&records.seating(), NodeIdOrCoordinate::of(id)));
     });

@@ -48,9 +48,9 @@ export function leafText(this: LeafHandle): string {
 	if (arena === undefined) throw new Error('a leaf handle names no built arena');
 	if (this[RELEASE_COUNT] !== arena.releaseCount) {
 		refuseReleasedLeaf(this, arena);
-		return arena.entryText(this.$entry);
+		return arena.textOfBuilt(this.$textRef);
 	}
-	return arena.entryText(this.$entry);
+	return arena.textOfBuilt(this.$textRef);
 }
 
 function literalRender(this: LeafLiteral): string {

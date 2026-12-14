@@ -17,7 +17,7 @@ use sittir_core::render::RenderError;
 use sittir_core::slot::ChangedEdges;
 use sittir_core::types::NodeIndex;
 use sittir_core::SlotValue;
-use sittir_parity_tests::{apart_only_beside_a_quote, edge_chains, edge_sources, load_fixtures, OverRead, ParityFixture};
+use sittir_parity_tests::{apart_only_beside_a_quote, edge_chains, edge_sources, load_fixtures, NativeRender, OverRead, ParityFixture};
 
 /// How a source's records render alike.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -29,9 +29,6 @@ enum Alike {
     /// The model reads no root of the source.
     Unread,
 }
-
-/// A grammar's native render of a root (`render_node_parts`).
-type NativeRender<N> = fn(SlotValue<N>, &RenderContext<'_>) -> Result<(sittir_core::types::Source, String), RenderError>;
 
 /// One grammar's two renders: a native root's, and a record's.
 struct Renders<G: EngineGrammar, N> {
@@ -59,7 +56,7 @@ impl<G: RecordGrammar, N: ReadNode + WriteCell<G::Trivia> + HydrateNode + Record
         let through = sittir_core::render::ThroughTemplates(&seating);
         let table: &dyn sittir_core::render::SourceTable = if templates { &through } else { &seating };
         let ctx = RenderContext::new(options, table);
-        Some((self.native)(SlotValue::Node(node), &ctx).map(|(_, text)| text).map_err(|e| format!("native: {e}")))
+        Some((self.native)(SlotValue::Node(node), &ctx).map(|(_, text)| sittir_parity_tests::rendered_text(text)).map_err(|e| format!("native: {e}")))
     }
 
     /// An engine that read `tree`'s source and kept no tree.
@@ -127,7 +124,7 @@ impl<G: RecordGrammar, N: ReadNode + WriteCell<G::Trivia> + HydrateNode + Record
     /// when `templates` is set.
     fn node_alike(&self, tree: &ParsedTree<G>, over: &OverRead<G>, index: NodeIndex, options: &ResolvedOptions, templates: bool) -> Result<NodeAlike, String> {
         let node = sittir_core::engine::node_at_index(tree.tree(), index).expect("a node at every index");
-        let at = format!("node {index} ({} {:?})", node.kind(), &tree.source()[sittir_core::types::Span::of(&node).range()]);
+        let at = format!("node {index} ({} {:?})", node.kind(), &sittir_parity_tests::source_str(tree)[sittir_core::types::Span::of(&node).range()]);
         let Some(&written) = over.records.get(&index) else { return Ok(NodeAlike::Unread) };
         let native = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| self.native(tree, index, options, templates)));
         if matches!(native, Ok(None)) {

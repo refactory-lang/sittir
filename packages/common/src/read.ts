@@ -50,6 +50,8 @@ export interface RecordWords {
 	readonly format: CellFormat;
 	/** The words of the chunk `address` lies in, holding at least `length` words from it. */
 	words(address: number, length: number): ChunkWords;
+	/** The words of the TextRef chunk `address` lies in, a read's or a builder's; `undefined` for a chunk of any other kind. */
+	textRefs(address: number): ChunkWords | undefined;
 }
 
 const INDEX_RANGE = 2 ** 32;

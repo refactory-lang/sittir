@@ -290,6 +290,13 @@ impl TriviaText {
         Self { kind, text: text.to_owned(), span: None, before: None, after: None }
     }
 
+    /// The entry of `kind` with the text `text` holds, each bad sequence
+    /// replaced (`utf8::string`), and nothing else.
+    #[must_use]
+    pub fn of_bytes(kind: KindId, text: &[u8]) -> Self {
+        Self { kind, text: crate::utf8::string(text), span: None, before: None, after: None }
+    }
+
     /// Whether the entry writes itself verbatim with the whitespace a caller
     /// gave it, in place of any seam.
     #[must_use]
@@ -301,8 +308,8 @@ impl TriviaText {
     /// and `at` where a snapshot places it; an entry no snapshot places is a
     /// live read's, and keeps the bytes it spans.
     #[must_use]
-    pub fn of_source(kind: KindId, source: &str, span: crate::types::Span, at: Option<crate::points::PointSpan>) -> Self {
-        Self { kind, text: source[span.range()].to_owned(), span: at, before: None, after: None }
+    pub fn of_source(kind: KindId, source: crate::utf8::Text<'_>, span: crate::types::Span, at: Option<crate::points::PointSpan>) -> Self {
+        Self { kind, text: source.slice(span.range()).owned(), span: at, before: None, after: None }
     }
 }
 
@@ -311,7 +318,7 @@ impl TriviaText {
     /// entry renders: an `ERROR` as its text between the seams the options
     /// write beside it, its last token joining what follows; any other
     /// between its kind's edges, holding the line end its kind leaves.
-    pub(crate) fn write(kind: KindId, text: &str, w: &mut dyn RenderSink) -> RenderResult {
+    pub(crate) fn write(kind: KindId, text: &[u8], w: &mut dyn RenderSink) -> RenderResult {
         if kind == KindId::ERROR {
             if !text.is_empty() {
                 w.join_arm(crate::render::JoinArm::NEXT);
@@ -329,9 +336,9 @@ impl TriviaText {
 impl Render for TriviaText {
     fn render(&self, w: &mut dyn RenderSink) -> RenderResult {
         if self.verbatim() {
-            return w.verbatim(self.before.as_deref(), &self.text, self.after.as_deref());
+            return w.verbatim(self.before.as_deref().map(str::as_bytes), self.text.as_bytes(), self.after.as_deref().map(str::as_bytes));
         }
-        Self::write(self.kind, &self.text, w)
+        Self::write(self.kind, self.text.as_bytes(), w)
     }
 }
 

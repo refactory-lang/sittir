@@ -19,6 +19,7 @@ serde = { workspace = true }
 serde_json = { workspace = true }
 
 [dev-dependencies]
+sittir-core = { path = "../sittir-core", features = ["read-counts"] }
 sittir-typescript = { path = "../sittir-typescript", default-features = false }
 sittir-python = { path = "../sittir-python", default-features = false }
 sittir-regex = { path = "../sittir-regex", default-features = false }

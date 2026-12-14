@@ -49,14 +49,14 @@ fn rt_with_sites(value: &dyn Render) -> String {
         sites: SITES,
         ..ResolvedOptions::default()
     };
-    let mut out = String::new();
+    let mut out = Vec::new();
     let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident())
         .with_table(&TABLE)
         .with_indent("    ")
         .with_options(&options);
     value.render(&mut w).unwrap();
     w.finish().unwrap();
-    out
+    String::from_utf8(out).unwrap()
 }
 
 struct Word(&'static str);

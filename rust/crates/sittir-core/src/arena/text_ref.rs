@@ -9,6 +9,8 @@ use crate::types::KindId;
 /// The bits of a head's length field, below its kind.
 pub const LENGTH_BITS: u32 = 16;
 
+const _: () = assert!(KindId::BITS + LENGTH_BITS == u32::BITS, "a head is its kind above its length field");
+
 /// The length field of a whole string: its length is its pool entry's.
 pub const WHOLE: u16 = 0xFFFF;
 
@@ -41,6 +43,16 @@ impl TextRef {
         }
     }
 
+    /// This `TextRef`'s text as a `TextRef` of `kind`: the same entry, and
+    /// the same span of it for a slice.
+    #[must_use]
+    pub const fn with_kind(self, kind: KindId) -> TextRef {
+        match self {
+            TextRef::Whole { entry, .. } => TextRef::Whole { kind, entry },
+            TextRef::Slice { entry, offset, len, .. } => TextRef::Slice { kind, entry, offset, len },
+        }
+    }
+
     /// The pool entry this `TextRef` names.
     #[must_use]
     pub const fn entry(&self) -> Address {
@@ -57,6 +69,12 @@ impl TextRef {
             TextRef::Slice { len, .. } if len > MOST_SLICE_BYTES => 4,
             TextRef::Slice { .. } => 3,
         }
+    }
+
+    /// The kind of the `TextRef` whose head is `head`.
+    #[must_use]
+    pub const fn kind_of(head: u32) -> KindId {
+        KindId((head >> LENGTH_BITS) as u16)
     }
 
     /// The words of the `TextRef` whose head is `head`.
@@ -98,7 +116,7 @@ impl TextRef {
             #[allow(clippy::cast_possible_truncation, reason = "a TextRef read is at most 4 words")]
             return Err(ArenaError::OutOfBounds { chunk: 0, word: words.len() as u32, len: wanted - words.len() as u32 });
         };
-        let kind = KindId((first >> LENGTH_BITS) as u16);
+        let kind = TextRef::kind_of(first);
         let entry = Address(words[1]).record()?;
         match length_field(first) {
             WHOLE => Ok(TextRef::Whole { kind, entry }),

@@ -83,6 +83,15 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 		expect(result.byEntry?.map((entry) => entry.name)).toEqual(['49153 parsed items']);
 	});
 
+	it('builds and renders each commented list, the same render in both node storages', () => {
+		const object = run({ kind: 'commented-list', grammar: 'rust', storage: 'object', warmupMs: 0, count: 1 });
+		const arena = run({ kind: 'commented-list', grammar: 'rust', storage: 'arena', warmupMs: 0, count: 2 });
+		expect(arena.rows['commented-list.800 commented items.buildMs']).toHaveLength(2);
+		expect(arena.rows['commented-list.6400 commented items.renderMs']).toHaveLength(2);
+		expect(arena.byEntry?.map((entry) => entry.name)).toEqual(['800 commented items', '1600 commented items', '3200 commented items', '6400 commented items']);
+		expect(arena.signature).toBe(object.signature);
+	});
+
 	it('measures retained and held memory once, in bytes, with heap and external apart', () => {
 		const retained = run({ kind: 'memory', grammar: 'rust', storage: 'object', warmupMs: 0, count: 1 });
 		expect(retained.rows['memory.heapUsedBytes']![0]).toBeGreaterThan(0);
