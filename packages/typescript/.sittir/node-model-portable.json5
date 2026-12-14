@@ -14713,6 +14713,17 @@
       ],
       "slots": [
         {
+          "name": "type",
+          "route": "slot",
+          "slot": "type",
+          "path": [
+            {
+              "owner": "type_assertion",
+              "slot": "type"
+            }
+          ]
+        },
+        {
           "name": "expression",
           "route": "slot",
           "slot": "expression",
@@ -14720,31 +14731,6 @@
             {
               "owner": "type_assertion",
               "slot": "expression"
-            }
-          ]
-        },
-        {
-          "name": "type",
-          "route": "nested",
-          "via": [
-            {
-              "field": null,
-              "kind": "type_arguments",
-              "after": null,
-              "anchor": null
-            }
-          ],
-          "parent": "type_arguments",
-          "slot": "types",
-          "multiple": false,
-          "path": [
-            {
-              "owner": "type_assertion",
-              "slot": "type_arguments"
-            },
-            {
-              "owner": "type_arguments",
-              "slot": "types"
             }
           ]
         }

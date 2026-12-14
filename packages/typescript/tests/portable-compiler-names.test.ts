@@ -52,7 +52,8 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['C12', 'function f(x): asserts x is string {}\n', 'type.predicate', { name: 'x', type: 'string', $modifiers: ['asserts'] }, ['content', '$flags']],
 	['C12', 'function f(x): asserts x {}\n', 'type.predicate', { name: 'x', $modifiers: ['asserts'] }, ['content', 'type', '$flags']],
 	['C12', 'function f(x): x is string {}\n', 'type.predicate', { name: 'x', type: 'string' }, ['$modifiers', '$flags']],
-	['C13', 'declare function f(): void;\n', 'file', { statements: [{ $path: 'declaration.function.signature', name: 'f', $modifiers: ['ambient'] }] }, []]
+	['C13', 'declare function f(): void;\n', 'file', { statements: [{ $path: 'declaration.function.signature', name: 'f', $modifiers: ['ambient'] }] }, []],
+	['Y27', 'let y = <A>x;\n', 'expression.cast.assertion.angle_bracket', { type: 'A', expression: 'x' }, ['typeArguments']]
 ];
 
 const refused: ReadonlyArray<readonly [row: string, source: string]> = [
@@ -60,7 +61,9 @@ const refused: ReadonlyArray<readonly [row: string, source: string]> = [
 	['C9', 'import j from "a" with { ...x };\n'],
 	['C9', 'import j from "a" with { m() {} };\n'],
 	['C9', 'import j from "a" with { [k]: "json" };\n'],
-	['C9', 'import j from "a" with { 1: "json" };\n']
+	['C9', 'import j from "a" with { 1: "json" };\n'],
+	['Y27', 'let y = <A, B>x;\n'],
+	['Y27', 'let y = <A,>x;\n']
 ];
 
 const normalized: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>, built: string]> = [

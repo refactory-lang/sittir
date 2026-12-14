@@ -8770,15 +8770,28 @@
         "type": "SEQ",
         "members": [
           {
-            "type": "FIELD",
-            "name": "type_arguments",
-            "content": {
-              "type": "SYMBOL",
-              "name": "type_arguments"
-            },
-            "annotations": {
-              "fieldSource": "enriched"
-            }
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "<"
+              },
+              {
+                "type": "FIELD",
+                "name": "type",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "type"
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
+              },
+              {
+                "type": "STRING",
+                "value": ">"
+              }
+            ]
           },
           {
             "type": "FIELD",

@@ -902,7 +902,7 @@ const attribute_call$283_typeArguments$item = (value: attribute_call$283_typeArg
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -914,9 +914,9 @@ const attribute_call$283_typeArguments$item = (value: attribute_call$283_typeArg
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -937,7 +937,7 @@ const attribute_call$283_typeArguments$item = (value: attribute_call$283_typeArg
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -951,6 +951,8 @@ const attribute_call$283_typeArguments$item = (value: attribute_call$283_typeArg
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -4043,7 +4045,7 @@ const clause_implements$308_types = (value: clause_implements$308_types$Item) =>
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -4055,9 +4057,9 @@ const clause_implements$308_types = (value: clause_implements$308_types$Item) =>
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -4078,7 +4080,7 @@ const clause_implements$308_types = (value: clause_implements$308_types$Item) =>
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -4092,6 +4094,8 @@ const clause_implements$308_types = (value: clause_implements$308_types$Item) =>
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -10815,7 +10819,7 @@ const declaration_member_signature_construct$366_type = (
 			case 'const':
 				return b.typeAnnotation(67);
 			case 'never':
-				return b.typeAnnotation(122);
+				return b.typeAnnotation(124);
 			case 'number':
 				return b.typeAnnotation(39);
 			case 'object':
@@ -10827,9 +10831,9 @@ const declaration_member_signature_construct$366_type = (
 			case 'this':
 				return b.typeAnnotation(514);
 			case 'unique symbol':
-				return b.typeAnnotation(120);
+				return b.typeAnnotation(122);
 			case 'unknown':
-				return b.typeAnnotation(121);
+				return b.typeAnnotation(123);
 			case 'void':
 				return b.typeAnnotation(78);
 			default:
@@ -10850,7 +10854,7 @@ const declaration_member_signature_construct$366_type = (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -10864,6 +10868,8 @@ const declaration_member_signature_construct$366_type = (
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -15234,7 +15240,7 @@ const declaration_module_property$397_type = (value: declaration_module_property
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -15246,9 +15252,9 @@ const declaration_module_property$397_type = (value: declaration_module_property
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -15269,7 +15275,7 @@ const declaration_module_property$397_type = (value: declaration_module_property
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -15283,6 +15289,8 @@ const declaration_module_property$397_type = (value: declaration_module_property
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -16314,7 +16322,7 @@ const declaration_parameter$324_type = (value: declaration_parameter$324_type$It
 			case 'const':
 				return b.typeAnnotation(67);
 			case 'never':
-				return b.typeAnnotation(122);
+				return b.typeAnnotation(124);
 			case 'number':
 				return b.typeAnnotation(39);
 			case 'object':
@@ -16326,9 +16334,9 @@ const declaration_parameter$324_type = (value: declaration_parameter$324_type$It
 			case 'this':
 				return b.typeAnnotation(514);
 			case 'unique symbol':
-				return b.typeAnnotation(120);
+				return b.typeAnnotation(122);
 			case 'unknown':
-				return b.typeAnnotation(121);
+				return b.typeAnnotation(123);
 			case 'void':
 				return b.typeAnnotation(78);
 			default:
@@ -16349,7 +16357,7 @@ const declaration_parameter$324_type = (value: declaration_parameter$324_type$It
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -16363,6 +16371,8 @@ const declaration_parameter$324_type = (value: declaration_parameter$324_type$It
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -17399,7 +17409,7 @@ const declaration_parameter$325_type = (value: declaration_parameter$325_type$It
 			case 'const':
 				return b.typeAnnotation(67);
 			case 'never':
-				return b.typeAnnotation(122);
+				return b.typeAnnotation(124);
 			case 'number':
 				return b.typeAnnotation(39);
 			case 'object':
@@ -17411,9 +17421,9 @@ const declaration_parameter$325_type = (value: declaration_parameter$325_type$It
 			case 'this':
 				return b.typeAnnotation(514);
 			case 'unique symbol':
-				return b.typeAnnotation(120);
+				return b.typeAnnotation(122);
 			case 'unknown':
-				return b.typeAnnotation(121);
+				return b.typeAnnotation(123);
 			case 'void':
 				return b.typeAnnotation(78);
 			default:
@@ -17434,7 +17444,7 @@ const declaration_parameter$325_type = (value: declaration_parameter$325_type$It
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -17448,6 +17458,8 @@ const declaration_parameter$325_type = (value: declaration_parameter$325_type$It
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -18479,7 +18491,7 @@ const declaration_parameter_private$324_type = (value: declaration_parameter_pri
 			case 'const':
 				return b.typeAnnotation(67);
 			case 'never':
-				return b.typeAnnotation(122);
+				return b.typeAnnotation(124);
 			case 'number':
 				return b.typeAnnotation(39);
 			case 'object':
@@ -18491,9 +18503,9 @@ const declaration_parameter_private$324_type = (value: declaration_parameter_pri
 			case 'this':
 				return b.typeAnnotation(514);
 			case 'unique symbol':
-				return b.typeAnnotation(120);
+				return b.typeAnnotation(122);
 			case 'unknown':
-				return b.typeAnnotation(121);
+				return b.typeAnnotation(123);
 			case 'void':
 				return b.typeAnnotation(78);
 			default:
@@ -18514,7 +18526,7 @@ const declaration_parameter_private$324_type = (value: declaration_parameter_pri
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -18528,6 +18540,8 @@ const declaration_parameter_private$324_type = (value: declaration_parameter_pri
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -19564,7 +19578,7 @@ const declaration_parameter_private$325_type = (value: declaration_parameter_pri
 			case 'const':
 				return b.typeAnnotation(67);
 			case 'never':
-				return b.typeAnnotation(122);
+				return b.typeAnnotation(124);
 			case 'number':
 				return b.typeAnnotation(39);
 			case 'object':
@@ -19576,9 +19590,9 @@ const declaration_parameter_private$325_type = (value: declaration_parameter_pri
 			case 'this':
 				return b.typeAnnotation(514);
 			case 'unique symbol':
-				return b.typeAnnotation(120);
+				return b.typeAnnotation(122);
 			case 'unknown':
-				return b.typeAnnotation(121);
+				return b.typeAnnotation(123);
 			case 'void':
 				return b.typeAnnotation(78);
 			default:
@@ -19599,7 +19613,7 @@ const declaration_parameter_private$325_type = (value: declaration_parameter_pri
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -19613,6 +19627,8 @@ const declaration_parameter_private$325_type = (value: declaration_parameter_pri
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -20644,7 +20660,7 @@ const declaration_parameter_protected$324_type = (value: declaration_parameter_p
 			case 'const':
 				return b.typeAnnotation(67);
 			case 'never':
-				return b.typeAnnotation(122);
+				return b.typeAnnotation(124);
 			case 'number':
 				return b.typeAnnotation(39);
 			case 'object':
@@ -20656,9 +20672,9 @@ const declaration_parameter_protected$324_type = (value: declaration_parameter_p
 			case 'this':
 				return b.typeAnnotation(514);
 			case 'unique symbol':
-				return b.typeAnnotation(120);
+				return b.typeAnnotation(122);
 			case 'unknown':
-				return b.typeAnnotation(121);
+				return b.typeAnnotation(123);
 			case 'void':
 				return b.typeAnnotation(78);
 			default:
@@ -20679,7 +20695,7 @@ const declaration_parameter_protected$324_type = (value: declaration_parameter_p
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -20693,6 +20709,8 @@ const declaration_parameter_protected$324_type = (value: declaration_parameter_p
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -21729,7 +21747,7 @@ const declaration_parameter_protected$325_type = (value: declaration_parameter_p
 			case 'const':
 				return b.typeAnnotation(67);
 			case 'never':
-				return b.typeAnnotation(122);
+				return b.typeAnnotation(124);
 			case 'number':
 				return b.typeAnnotation(39);
 			case 'object':
@@ -21741,9 +21759,9 @@ const declaration_parameter_protected$325_type = (value: declaration_parameter_p
 			case 'this':
 				return b.typeAnnotation(514);
 			case 'unique symbol':
-				return b.typeAnnotation(120);
+				return b.typeAnnotation(122);
 			case 'unknown':
-				return b.typeAnnotation(121);
+				return b.typeAnnotation(123);
 			case 'void':
 				return b.typeAnnotation(78);
 			default:
@@ -21764,7 +21782,7 @@ const declaration_parameter_protected$325_type = (value: declaration_parameter_p
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -21778,6 +21796,8 @@ const declaration_parameter_protected$325_type = (value: declaration_parameter_p
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -22809,7 +22829,7 @@ const declaration_parameter_public$324_type = (value: declaration_parameter_publ
 			case 'const':
 				return b.typeAnnotation(67);
 			case 'never':
-				return b.typeAnnotation(122);
+				return b.typeAnnotation(124);
 			case 'number':
 				return b.typeAnnotation(39);
 			case 'object':
@@ -22821,9 +22841,9 @@ const declaration_parameter_public$324_type = (value: declaration_parameter_publ
 			case 'this':
 				return b.typeAnnotation(514);
 			case 'unique symbol':
-				return b.typeAnnotation(120);
+				return b.typeAnnotation(122);
 			case 'unknown':
-				return b.typeAnnotation(121);
+				return b.typeAnnotation(123);
 			case 'void':
 				return b.typeAnnotation(78);
 			default:
@@ -22844,7 +22864,7 @@ const declaration_parameter_public$324_type = (value: declaration_parameter_publ
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -22858,6 +22878,8 @@ const declaration_parameter_public$324_type = (value: declaration_parameter_publ
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -23894,7 +23916,7 @@ const declaration_parameter_public$325_type = (value: declaration_parameter_publ
 			case 'const':
 				return b.typeAnnotation(67);
 			case 'never':
-				return b.typeAnnotation(122);
+				return b.typeAnnotation(124);
 			case 'number':
 				return b.typeAnnotation(39);
 			case 'object':
@@ -23906,9 +23928,9 @@ const declaration_parameter_public$325_type = (value: declaration_parameter_publ
 			case 'this':
 				return b.typeAnnotation(514);
 			case 'unique symbol':
-				return b.typeAnnotation(120);
+				return b.typeAnnotation(122);
 			case 'unknown':
-				return b.typeAnnotation(121);
+				return b.typeAnnotation(123);
 			case 'void':
 				return b.typeAnnotation(78);
 			default:
@@ -23929,7 +23951,7 @@ const declaration_parameter_public$325_type = (value: declaration_parameter_publ
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -23943,6 +23965,8 @@ const declaration_parameter_public$325_type = (value: declaration_parameter_publ
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -24901,7 +24925,7 @@ const declaration_parameter_receiver$481_type = (value: declaration_parameter_re
 			case 'const':
 				return b.typeAnnotation(67);
 			case 'never':
-				return b.typeAnnotation(122);
+				return b.typeAnnotation(124);
 			case 'number':
 				return b.typeAnnotation(39);
 			case 'object':
@@ -24913,9 +24937,9 @@ const declaration_parameter_receiver$481_type = (value: declaration_parameter_re
 			case 'this':
 				return b.typeAnnotation(514);
 			case 'unique symbol':
-				return b.typeAnnotation(120);
+				return b.typeAnnotation(122);
 			case 'unknown':
-				return b.typeAnnotation(121);
+				return b.typeAnnotation(123);
 			case 'void':
 				return b.typeAnnotation(78);
 			default:
@@ -24936,7 +24960,7 @@ const declaration_parameter_receiver$481_type = (value: declaration_parameter_re
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -24950,6 +24974,8 @@ const declaration_parameter_receiver$481_type = (value: declaration_parameter_re
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -25264,7 +25290,7 @@ const declaration_type_parameter$363_bounds = (value: declaration_type_parameter
 			case 'const':
 				return b.constraint(67);
 			case 'never':
-				return b.constraint(122);
+				return b.constraint(124);
 			case 'number':
 				return b.constraint(39);
 			case 'object':
@@ -25276,9 +25302,9 @@ const declaration_type_parameter$363_bounds = (value: declaration_type_parameter
 			case 'this':
 				return b.constraint(514);
 			case 'unique symbol':
-				return b.constraint(120);
+				return b.constraint(122);
 			case 'unknown':
-				return b.constraint(121);
+				return b.constraint(123);
 			case 'void':
 				return b.constraint(78);
 			default:
@@ -25299,7 +25325,7 @@ const declaration_type_parameter$363_bounds = (value: declaration_type_parameter
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -25313,6 +25339,8 @@ const declaration_type_parameter$363_bounds = (value: declaration_type_parameter
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -25590,7 +25618,7 @@ const declaration_type_parameter$363_default = (value: declaration_type_paramete
 			case 'const':
 				return b.defaultType(67);
 			case 'never':
-				return b.defaultType(122);
+				return b.defaultType(124);
 			case 'number':
 				return b.defaultType(39);
 			case 'object':
@@ -25602,9 +25630,9 @@ const declaration_type_parameter$363_default = (value: declaration_type_paramete
 			case 'this':
 				return b.defaultType(514);
 			case 'unique symbol':
-				return b.defaultType(120);
+				return b.defaultType(122);
 			case 'unknown':
-				return b.defaultType(121);
+				return b.defaultType(123);
 			case 'void':
 				return b.defaultType(78);
 			default:
@@ -25625,7 +25653,7 @@ const declaration_type_parameter$363_default = (value: declaration_type_paramete
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -25639,6 +25667,8 @@ const declaration_type_parameter$363_default = (value: declaration_type_paramete
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -25982,7 +26012,7 @@ const declaration_type_type_alias$321_value = (value: declaration_type_type_alia
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -25994,9 +26024,9 @@ const declaration_type_type_alias$321_value = (value: declaration_type_type_alia
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -26017,7 +26047,7 @@ const declaration_type_type_alias$321_value = (value: declaration_type_type_alia
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -26031,6 +26061,8 @@ const declaration_type_type_alias$321_value = (value: declaration_type_type_alia
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -26393,7 +26425,7 @@ const declaration_variable$437_type = (value: declaration_variable$437_type$Item
 			case 'const':
 				return b.typeAnnotation(67);
 			case 'never':
-				return b.typeAnnotation(122);
+				return b.typeAnnotation(124);
 			case 'number':
 				return b.typeAnnotation(39);
 			case 'object':
@@ -26405,9 +26437,9 @@ const declaration_variable$437_type = (value: declaration_variable$437_type$Item
 			case 'this':
 				return b.typeAnnotation(514);
 			case 'unique symbol':
-				return b.typeAnnotation(120);
+				return b.typeAnnotation(122);
 			case 'unknown':
-				return b.typeAnnotation(121);
+				return b.typeAnnotation(123);
 			case 'void':
 				return b.typeAnnotation(78);
 			default:
@@ -26428,7 +26460,7 @@ const declaration_variable$437_type = (value: declaration_variable$437_type$Item
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -26442,6 +26474,8 @@ const declaration_variable$437_type = (value: declaration_variable$437_type$Item
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -27382,7 +27416,7 @@ const declaration_variable$438_type = (value: declaration_variable$438_type$Item
 			case 'const':
 				return b.typeAnnotation(67);
 			case 'never':
-				return b.typeAnnotation(122);
+				return b.typeAnnotation(124);
 			case 'number':
 				return b.typeAnnotation(39);
 			case 'object':
@@ -27394,9 +27428,9 @@ const declaration_variable$438_type = (value: declaration_variable$438_type$Item
 			case 'this':
 				return b.typeAnnotation(514);
 			case 'unique symbol':
-				return b.typeAnnotation(120);
+				return b.typeAnnotation(122);
 			case 'unknown':
-				return b.typeAnnotation(121);
+				return b.typeAnnotation(123);
 			case 'void':
 				return b.typeAnnotation(78);
 			default:
@@ -27417,7 +27451,7 @@ const declaration_variable$438_type = (value: declaration_variable$438_type$Item
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -27431,6 +27465,8 @@ const declaration_variable$438_type = (value: declaration_variable$438_type$Item
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -27943,7 +27979,7 @@ const declaration_variable_pattern$437_type = (value: declaration_variable_patte
 			case 'const':
 				return b.typeAnnotation(67);
 			case 'never':
-				return b.typeAnnotation(122);
+				return b.typeAnnotation(124);
 			case 'number':
 				return b.typeAnnotation(39);
 			case 'object':
@@ -27955,9 +27991,9 @@ const declaration_variable_pattern$437_type = (value: declaration_variable_patte
 			case 'this':
 				return b.typeAnnotation(514);
 			case 'unique symbol':
-				return b.typeAnnotation(120);
+				return b.typeAnnotation(122);
 			case 'unknown':
-				return b.typeAnnotation(121);
+				return b.typeAnnotation(123);
 			case 'void':
 				return b.typeAnnotation(78);
 			default:
@@ -27978,7 +28014,7 @@ const declaration_variable_pattern$437_type = (value: declaration_variable_patte
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -27992,6 +28028,8 @@ const declaration_variable_pattern$437_type = (value: declaration_variable_patte
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -29787,7 +29825,7 @@ const element_template_substitution$340_type = (value: element_template_substitu
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -29799,9 +29837,9 @@ const element_template_substitution$340_type = (value: element_template_substitu
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -29822,7 +29860,7 @@ const element_template_substitution$340_type = (value: element_template_substitu
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 339, 341, 342, 343, 344, 351, 352, 353, 354, 356, 357,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 339, 341, 342, 343, 344, 351, 352, 353, 354, 356, 357,
 					359, 368, 369, 371, 372, 395, 514
 				]
 			)
@@ -30063,7 +30101,7 @@ const element_tuple_member$333_type = (value: element_tuple_member$333_type$Item
 			case 'const':
 				return b.typeAnnotation(67);
 			case 'never':
-				return b.typeAnnotation(122);
+				return b.typeAnnotation(124);
 			case 'number':
 				return b.typeAnnotation(39);
 			case 'object':
@@ -30075,9 +30113,9 @@ const element_tuple_member$333_type = (value: element_tuple_member$333_type$Item
 			case 'this':
 				return b.typeAnnotation(514);
 			case 'unique symbol':
-				return b.typeAnnotation(120);
+				return b.typeAnnotation(122);
 			case 'unknown':
-				return b.typeAnnotation(121);
+				return b.typeAnnotation(123);
 			case 'void':
 				return b.typeAnnotation(78);
 			default:
@@ -30098,7 +30136,7 @@ const element_tuple_member$333_type = (value: element_tuple_member$333_type$Item
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -30112,6 +30150,8 @@ const element_tuple_member$333_type = (value: element_tuple_member$333_type$Item
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -30409,7 +30449,7 @@ const element_tuple_member_optional$334_type = (value: element_tuple_member_opti
 			case 'const':
 				return b.typeAnnotation(67);
 			case 'never':
-				return b.typeAnnotation(122);
+				return b.typeAnnotation(124);
 			case 'number':
 				return b.typeAnnotation(39);
 			case 'object':
@@ -30421,9 +30461,9 @@ const element_tuple_member_optional$334_type = (value: element_tuple_member_opti
 			case 'this':
 				return b.typeAnnotation(514);
 			case 'unique symbol':
-				return b.typeAnnotation(120);
+				return b.typeAnnotation(122);
 			case 'unknown':
-				return b.typeAnnotation(121);
+				return b.typeAnnotation(123);
 			case 'void':
 				return b.typeAnnotation(78);
 			default:
@@ -30444,7 +30484,7 @@ const element_tuple_member_optional$334_type = (value: element_tuple_member_opti
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -30458,6 +30498,8 @@ const element_tuple_member_optional$334_type = (value: element_tuple_member_opti
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -76826,7 +76868,7 @@ const expression_call$420_typeArguments$item = (value: expression_call$420_typeA
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -76838,9 +76880,9 @@ const expression_call$420_typeArguments$item = (value: expression_call$420_typeA
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -76861,7 +76903,7 @@ const expression_call$420_typeArguments$item = (value: expression_call$420_typeA
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -76875,6 +76917,8 @@ const expression_call$420_typeArguments$item = (value: expression_call$420_typeA
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -79085,7 +79129,7 @@ const expression_call$422_typeArguments$item = (value: expression_call$422_typeA
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -79097,9 +79141,9 @@ const expression_call$422_typeArguments$item = (value: expression_call$422_typeA
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -79120,7 +79164,7 @@ const expression_call$422_typeArguments$item = (value: expression_call$422_typeA
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -79134,6 +79178,8 @@ const expression_call$422_typeArguments$item = (value: expression_call$422_typeA
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -80334,7 +80380,7 @@ const expression_call_construct$253_typeArguments$item = (
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -80346,9 +80392,9 @@ const expression_call_construct$253_typeArguments$item = (
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -80369,7 +80415,7 @@ const expression_call_construct$253_typeArguments$item = (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -80383,6 +80429,8 @@ const expression_call_construct$253_typeArguments$item = (
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -80933,7 +80981,7 @@ const expression_call_construct_bare$253_typeArguments$item = (
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -80945,9 +80993,9 @@ const expression_call_construct_bare$253_typeArguments$item = (
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -80971,7 +81019,7 @@ const expression_call_construct_bare$253_typeArguments$item = (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -80985,6 +81033,8 @@ const expression_call_construct_bare$253_typeArguments$item = (
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -82204,7 +82254,7 @@ const expression_cast_assertion$302_type = (value: expression_cast_assertion$302
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -82216,9 +82266,9 @@ const expression_cast_assertion$302_type = (value: expression_cast_assertion$302
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -82239,7 +82289,7 @@ const expression_cast_assertion$302_type = (value: expression_cast_assertion$302
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -82253,6 +82303,8 @@ const expression_cast_assertion$302_type = (value: expression_cast_assertion$302
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -83163,336 +83215,13 @@ const expression_cast_assertion_angle_bracket$301_type = (
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
-				return b.typeArguments(b.types(38));
-			case 'boolean':
-				return b.typeArguments(b.types(40));
-			case 'const':
-				return b.typeArguments(b.types(67));
-			case 'never':
-				return b.typeArguments(b.types(122));
-			case 'number':
-				return b.typeArguments(b.types(39));
-			case 'object':
-				return b.typeArguments(b.types(44));
-			case 'string':
-				return b.typeArguments(b.types(41));
-			case 'symbol':
-				return b.typeArguments(b.types(42));
-			case 'this':
-				return b.typeArguments(b.types(514));
-			case 'unique symbol':
-				return b.typeArguments(b.types(120));
-			case 'unknown':
-				return b.typeArguments(b.types(121));
-			case 'void':
-				return b.typeArguments(b.types(78));
-			default:
-				if (
-					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-						value
-					)
-				)
-					return b.typeArguments(b.types(b.identifier(value)));
-				return b.typeArguments(b.types(b.identifier(value)));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'expression.cast.assertion.angle_bracket.type',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
-				]
-			)
-		)
-			return b.typeArguments(b.types(value));
-		return unseated('expression.cast.assertion.angle_bracket.type', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return b.typeArguments(b.types(identifier$1(value)));
-		case 'qualified':
-		case 'identifier.qualified':
-			if (
-				(value.qualifier === undefined ||
-					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
-				(value.qualifier === undefined ||
-					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
-				value.name !== undefined &&
-				value.qualifier !== undefined
-			)
-				return b.typeArguments(b.types(identifier_qualified$328(value)));
-			return b.typeArguments(b.types(identifier_qualified$315(value)));
-		case 'array':
-		case 'type.array':
-			return b.typeArguments(b.types(type_array$368(value)));
-		case 'conditional':
-		case 'type.conditional':
-			return b.typeArguments(b.types(type_conditional$343(value)));
-		case 'function':
-		case 'type.function':
-			return unbuilt('expression.cast.assertion.angle_bracket.type', value);
-		case 'constructor':
-		case 'type.function.constructor':
-			return unbuilt('expression.cast.assertion.angle_bracket.type', value);
-		case 'generic':
-		case 'type.generic':
-			return b.typeArguments(b.types(type_generic$344(value)));
-		case 'import':
-		case 'type.import':
-			return b.typeArguments(b.types(type_import$329(value)));
-		case 'indexed_access':
-		case 'type.indexed_access':
-			return b.typeArguments(b.types(type_indexed_access$353(value)));
-		case 'infer':
-		case 'type.infer':
-			return b.typeArguments(b.types(type_infer$342(value)));
-		case 'intersection':
-		case 'type.intersection':
-			return b.typeArguments(b.types(type_intersection$372(value)));
-		case 'literal':
-		case 'type.literal':
-			return b.typeArguments(b.types(type_literal$354(value)));
-		case 'mapped':
-		case 'type.mapped':
-			return b.typeArguments(b.types(type_mapped$395(value)));
-		case 'mutable':
-		case 'type.mapped.mutable':
-			return b.typeArguments(b.types(type_mapped_mutable$395(value)));
-		case 'mutable.optional':
-		case 'type.mapped.mutable.optional':
-			return unbuilt('expression.cast.assertion.angle_bracket.type', value);
-		case 'mutable.required':
-		case 'type.mapped.mutable.required':
-			return b.typeArguments(b.types(type_mapped_mutable_required$395(value)));
-		case 'mapped.optional':
-		case 'type.mapped.optional':
-			return unbuilt('expression.cast.assertion.angle_bracket.type', value);
-		case 'mapped.readonly':
-		case 'type.mapped.readonly':
-			return unbuilt('expression.cast.assertion.angle_bracket.type', value);
-		case 'readonly.optional':
-		case 'type.mapped.readonly.optional':
-			return unbuilt('expression.cast.assertion.angle_bracket.type', value);
-		case 'readonly.required':
-		case 'type.mapped.readonly.required':
-			return unbuilt('expression.cast.assertion.angle_bracket.type', value);
-		case 'mapped.required':
-		case 'type.mapped.required':
-			return b.typeArguments(b.types(type_mapped_required$395(value)));
-		case 'type.object':
-			return b.typeArguments(b.types(type_object$359(value)));
-		case 'keyof':
-		case 'type.operator.keyof':
-			return b.typeArguments(b.types(type_operator_keyof$352(value)));
-		case 'operator.readonly':
-		case 'type.operator.readonly':
-			return b.typeArguments(b.types(type_operator_readonly$370(value)));
-		case 'parenthesized':
-		case 'type.parenthesized':
-			return b.typeArguments(b.types(type_parenthesized$356(value)));
-		case 'query':
-		case 'type.query':
-			return b.typeArguments(b.types(type_query$351(value)));
-		case 'template':
-		case 'type.template':
-			return b.typeArguments(b.types(type_template$341(value)));
-		case 'tuple':
-		case 'type.tuple':
-			return b.typeArguments(b.types(type_tuple$369(value)));
-		case 'union':
-		case 'type.union':
-			return b.typeArguments(b.types(type_union$371(value)));
-		default:
-			return unbuilt('expression.cast.assertion.angle_bracket.type', value);
-	}
-};
-type expression_cast_assertion_angle_bracket$301_type$item$Item =
-	| 'any'
-	| 'boolean'
-	| 'const'
-	| 'never'
-	| 'number'
-	| 'object'
-	| 'string'
-	| 'symbol'
-	| 'this'
-	| 'unique symbol'
-	| 'unknown'
-	| 'void'
-	| Text<TypeScriptMap, 'identifier'>
-	| Text<TypeScriptMap, 'type.operator.unique'>
-	| Text<TypeScriptMap, 'type.primitive.boolean'>
-	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
-	| Text<TypeScriptMap, 'type.primitive.never'>
-	| Text<TypeScriptMap, 'type.primitive.object'>
-	| Text<TypeScriptMap, 'type.primitive.string'>
-	| Text<TypeScriptMap, 'type.primitive.symbol'>
-	| Text<TypeScriptMap, 'type.primitive.unchecked'>
-	| Text<TypeScriptMap, 'type.primitive.unknown'>
-	| Text<TypeScriptMap, 'type.primitive.void'>
-	| Text<TypeScriptMap, 'type.receiver'>
-	| BuildInput<TypeScriptMap, 'identifier'>
-	| TypeScriptMap['nodes']['identifier']
-	| BuildInput<TypeScriptMap, 'identifier.qualified'>
-	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['nodes']['identifier.qualified']
-	| BuildInput<TypeScriptMap, 'type.array'>
-	| TailInput<TypeScriptMap, 'type.array', 'array'>
-	| TypeScriptMap['nodes']['type.array']
-	| BuildInput<TypeScriptMap, 'type.conditional'>
-	| TailInput<TypeScriptMap, 'type.conditional', 'conditional'>
-	| TypeScriptMap['nodes']['type.conditional']
-	| BuildInput<TypeScriptMap, 'type.function'>
-	| TailInput<TypeScriptMap, 'type.function', 'function'>
-	| TypeScriptMap['nodes']['type.function']
-	| BuildInput<TypeScriptMap, 'type.function.constructor'>
-	| TailInput<TypeScriptMap, 'type.function.constructor', 'constructor'>
-	| TypeScriptMap['nodes']['type.function.constructor']
-	| BuildInput<TypeScriptMap, 'type.generic'>
-	| TailInput<TypeScriptMap, 'type.generic', 'generic'>
-	| TypeScriptMap['nodes']['type.generic']
-	| BuildInput<TypeScriptMap, 'type.import'>
-	| TailInput<TypeScriptMap, 'type.import', 'import'>
-	| TypeScriptMap['nodes']['type.import']
-	| BuildInput<TypeScriptMap, 'type.indexed_access'>
-	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
-	| TypeScriptMap['nodes']['type.indexed_access']
-	| BuildInput<TypeScriptMap, 'type.infer'>
-	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
-	| TypeScriptMap['nodes']['type.infer']
-	| BuildInput<TypeScriptMap, 'type.intersection'>
-	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
-	| TypeScriptMap['nodes']['type.intersection']
-	| BuildInput<TypeScriptMap, 'type.literal'>
-	| TailInput<TypeScriptMap, 'type.literal', 'literal'>
-	| TypeScriptMap['nodes']['type.literal']
-	| BuildInput<TypeScriptMap, 'type.mapped'>
-	| TailInput<TypeScriptMap, 'type.mapped', 'mapped'>
-	| TypeScriptMap['nodes']['type.mapped']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>
-	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
-	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.required', 'mutable.required'>
-	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
-	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
-	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
-	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
-	| TypeScriptMap['nodes']['type.mapped.readonly.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>
-	| TypeScriptMap['nodes']['type.mapped.required']
-	| BuildInput<TypeScriptMap, 'type.object'>
-	| TypeScriptMap['nodes']['type.object']
-	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
-	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
-	| TypeScriptMap['nodes']['type.operator.keyof']
-	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
-	| TailInput<TypeScriptMap, 'type.operator.readonly', 'operator.readonly'>
-	| TypeScriptMap['nodes']['type.operator.readonly']
-	| BuildInput<TypeScriptMap, 'type.parenthesized'>
-	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
-	| TypeScriptMap['nodes']['type.parenthesized']
-	| BuildInput<TypeScriptMap, 'type.query'>
-	| TailInput<TypeScriptMap, 'type.query', 'query'>
-	| TypeScriptMap['nodes']['type.query']
-	| BuildInput<TypeScriptMap, 'type.template'>
-	| TailInput<TypeScriptMap, 'type.template', 'template'>
-	| TypeScriptMap['nodes']['type.template']
-	| BuildInput<TypeScriptMap, 'type.tuple'>
-	| TailInput<TypeScriptMap, 'type.tuple', 'tuple'>
-	| TypeScriptMap['nodes']['type.tuple']
-	| BuildInput<TypeScriptMap, 'type.union'>
-	| TailInput<TypeScriptMap, 'type.union', 'union'>
-	| TypeScriptMap['nodes']['type.union'];
-const expression_cast_assertion_angle_bracket$301_type$item = (
-	value: expression_cast_assertion_angle_bracket$301_type$item$Item
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'any':
 				return 38;
 			case 'boolean':
 				return 40;
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -83504,9 +83233,9 @@ const expression_cast_assertion_angle_bracket$301_type$item = (
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -83530,7 +83259,7 @@ const expression_cast_assertion_angle_bracket$301_type$item = (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -83544,6 +83273,8 @@ const expression_cast_assertion_angle_bracket$301_type$item = (
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -85099,7 +84830,7 @@ const expression_cast_satisfies$303_type = (value: expression_cast_satisfies$303
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -85111,9 +84842,9 @@ const expression_cast_satisfies$303_type = (value: expression_cast_satisfies$303
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -85134,7 +84865,7 @@ const expression_cast_satisfies$303_type = (value: expression_cast_satisfies$303
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -85148,6 +84879,8 @@ const expression_cast_satisfies$303_type = (value: expression_cast_satisfies$303
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -88761,7 +88494,7 @@ const expression_instantiation$304_typeArguments$item = (
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -88773,9 +88506,9 @@ const expression_instantiation$304_typeArguments$item = (
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -88796,7 +88529,7 @@ const expression_instantiation$304_typeArguments$item = (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -88810,6 +88543,8 @@ const expression_instantiation$304_typeArguments$item = (
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -89676,7 +89411,7 @@ const expression_instantiation$350_typeArguments$item = (
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -89688,9 +89423,9 @@ const expression_instantiation$350_typeArguments$item = (
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -89711,7 +89446,7 @@ const expression_instantiation$350_typeArguments$item = (
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -89725,6 +89460,8 @@ const expression_instantiation$350_typeArguments$item = (
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -91292,7 +91029,7 @@ const expression_parenthesized$415_type = (value: expression_parenthesized$415_t
 			case 'const':
 				return b.typeAnnotation(67);
 			case 'never':
-				return b.typeAnnotation(122);
+				return b.typeAnnotation(124);
 			case 'number':
 				return b.typeAnnotation(39);
 			case 'object':
@@ -91304,9 +91041,9 @@ const expression_parenthesized$415_type = (value: expression_parenthesized$415_t
 			case 'this':
 				return b.typeAnnotation(514);
 			case 'unique symbol':
-				return b.typeAnnotation(120);
+				return b.typeAnnotation(122);
 			case 'unknown':
-				return b.typeAnnotation(121);
+				return b.typeAnnotation(123);
 			case 'void':
 				return b.typeAnnotation(78);
 			default:
@@ -91327,7 +91064,7 @@ const expression_parenthesized$415_type = (value: expression_parenthesized$415_t
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -91341,6 +91078,8 @@ const expression_parenthesized$415_type = (value: expression_parenthesized$415_t
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -121300,7 +121039,7 @@ const type_array$368_element = (value: type_array$368_element$Item) => {
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -121312,9 +121051,9 @@ const type_array$368_element = (value: type_array$368_element$Item) => {
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -121335,7 +121074,7 @@ const type_array$368_element = (value: type_array$368_element$Item) => {
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 339, 341, 343, 344, 351, 352, 353, 354, 356, 357, 359,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 339, 341, 343, 344, 351, 352, 353, 354, 356, 357, 359,
 					368, 369, 371, 372, 395, 514
 				]
 			)
@@ -121538,7 +121277,7 @@ const type_conditional$343_alternative = (value: type_conditional$343_alternativ
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -121550,9 +121289,9 @@ const type_conditional$343_alternative = (value: type_conditional$343_alternativ
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -121573,7 +121312,7 @@ const type_conditional$343_alternative = (value: type_conditional$343_alternativ
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -121587,6 +121326,8 @@ const type_conditional$343_alternative = (value: type_conditional$343_alternativ
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -121856,7 +121597,7 @@ const type_conditional$343_checkType = (value: type_conditional$343_checkType$It
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -121868,9 +121609,9 @@ const type_conditional$343_checkType = (value: type_conditional$343_checkType$It
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -121891,7 +121632,7 @@ const type_conditional$343_checkType = (value: type_conditional$343_checkType$It
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -121905,6 +121646,8 @@ const type_conditional$343_checkType = (value: type_conditional$343_checkType$It
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -122174,7 +121917,7 @@ const type_conditional$343_consequence = (value: type_conditional$343_consequenc
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -122186,9 +121929,9 @@ const type_conditional$343_consequence = (value: type_conditional$343_consequenc
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -122209,7 +121952,7 @@ const type_conditional$343_consequence = (value: type_conditional$343_consequenc
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -122223,6 +121966,8 @@ const type_conditional$343_consequence = (value: type_conditional$343_consequenc
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -122492,7 +122237,7 @@ const type_conditional$343_extendsType = (value: type_conditional$343_extendsTyp
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -122504,9 +122249,9 @@ const type_conditional$343_extendsType = (value: type_conditional$343_extendsTyp
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -122527,7 +122272,7 @@ const type_conditional$343_extendsType = (value: type_conditional$343_extendsTyp
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -122541,6 +122286,8 @@ const type_conditional$343_extendsType = (value: type_conditional$343_extendsTyp
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -122810,7 +122557,7 @@ const type_declaration_type_parameter$391_bounds = (value: type_declaration_type
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -122822,9 +122569,9 @@ const type_declaration_type_parameter$391_bounds = (value: type_declaration_type
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -122845,7 +122592,7 @@ const type_declaration_type_parameter$391_bounds = (value: type_declaration_type
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -122859,6 +122606,8 @@ const type_declaration_type_parameter$391_bounds = (value: type_declaration_type
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -123191,7 +122940,7 @@ const type_generic$344_typeArguments$item = (value: type_generic$344_typeArgumen
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -123203,9 +122952,9 @@ const type_generic$344_typeArguments$item = (value: type_generic$344_typeArgumen
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -123226,7 +122975,7 @@ const type_generic$344_typeArguments$item = (value: type_generic$344_typeArgumen
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -123240,6 +122989,8 @@ const type_generic$344_typeArguments$item = (value: type_generic$344_typeArgumen
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -123643,7 +123394,7 @@ const type_indexed_access$353_indexType = (value: type_indexed_access$353_indexT
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -123655,9 +123406,9 @@ const type_indexed_access$353_indexType = (value: type_indexed_access$353_indexT
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -123678,7 +123429,7 @@ const type_indexed_access$353_indexType = (value: type_indexed_access$353_indexT
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -123692,6 +123443,8 @@ const type_indexed_access$353_indexType = (value: type_indexed_access$353_indexT
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -123946,7 +123699,7 @@ const type_indexed_access$353_objectType = (value: type_indexed_access$353_objec
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -123958,9 +123711,9 @@ const type_indexed_access$353_objectType = (value: type_indexed_access$353_objec
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -123981,7 +123734,7 @@ const type_indexed_access$353_objectType = (value: type_indexed_access$353_objec
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 339, 341, 343, 344, 351, 352, 353, 354, 356, 357, 359,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 339, 341, 343, 344, 351, 352, 353, 354, 356, 357, 359,
 					368, 369, 371, 372, 395, 514
 				]
 			)
@@ -124212,7 +123965,7 @@ const type_infer$342_type = (value: type_infer$342_type$Item) => {
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -124224,9 +123977,9 @@ const type_infer$342_type = (value: type_infer$342_type$Item) => {
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -124247,7 +124000,7 @@ const type_infer$342_type = (value: type_infer$342_type$Item) => {
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -124261,6 +124014,8 @@ const type_infer$342_type = (value: type_infer$342_type$Item) => {
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -124530,7 +124285,7 @@ const type_intersection$372_left = (value: type_intersection$372_left$Item) => {
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -124542,9 +124297,9 @@ const type_intersection$372_left = (value: type_intersection$372_left$Item) => {
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -124565,7 +124320,7 @@ const type_intersection$372_left = (value: type_intersection$372_left$Item) => {
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -124579,6 +124334,8 @@ const type_intersection$372_left = (value: type_intersection$372_left$Item) => {
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -124848,7 +124605,7 @@ const type_intersection$372_right = (value: type_intersection$372_right$Item) =>
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -124860,9 +124617,9 @@ const type_intersection$372_right = (value: type_intersection$372_right$Item) =>
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -124883,7 +124640,7 @@ const type_intersection$372_right = (value: type_intersection$372_right$Item) =>
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -124897,6 +124654,8 @@ const type_intersection$372_right = (value: type_intersection$372_right$Item) =>
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -125323,7 +125082,7 @@ const type_mapped$395_nameType = (value: type_mapped$395_nameType$Item) => {
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -125335,9 +125094,9 @@ const type_mapped$395_nameType = (value: type_mapped$395_nameType$Item) => {
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -125358,7 +125117,7 @@ const type_mapped$395_nameType = (value: type_mapped$395_nameType$Item) => {
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -125372,6 +125131,8 @@ const type_mapped$395_nameType = (value: type_mapped$395_nameType$Item) => {
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -125641,7 +125402,7 @@ const type_mapped$395_type = (value: type_mapped$395_type$Item) => {
 			case 'const':
 				return b.typeAnnotation(67);
 			case 'never':
-				return b.typeAnnotation(122);
+				return b.typeAnnotation(124);
 			case 'number':
 				return b.typeAnnotation(39);
 			case 'object':
@@ -125653,9 +125414,9 @@ const type_mapped$395_type = (value: type_mapped$395_type$Item) => {
 			case 'this':
 				return b.typeAnnotation(514);
 			case 'unique symbol':
-				return b.typeAnnotation(120);
+				return b.typeAnnotation(122);
 			case 'unknown':
-				return b.typeAnnotation(121);
+				return b.typeAnnotation(123);
 			case 'void':
 				return b.typeAnnotation(78);
 			default:
@@ -125676,7 +125437,7 @@ const type_mapped$395_type = (value: type_mapped$395_type$Item) => {
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -125690,6 +125451,8 @@ const type_mapped$395_type = (value: type_mapped$395_type$Item) => {
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -125975,7 +125738,7 @@ const type_mapped_mutable$395_nameType = (value: type_mapped_mutable$395_nameTyp
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -125987,9 +125750,9 @@ const type_mapped_mutable$395_nameType = (value: type_mapped_mutable$395_nameTyp
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -126010,7 +125773,7 @@ const type_mapped_mutable$395_nameType = (value: type_mapped_mutable$395_nameTyp
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -126024,6 +125787,8 @@ const type_mapped_mutable$395_nameType = (value: type_mapped_mutable$395_nameTyp
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -126293,7 +126058,7 @@ const type_mapped_mutable$395_type = (value: type_mapped_mutable$395_type$Item) 
 			case 'const':
 				return b.typeAnnotation(67);
 			case 'never':
-				return b.typeAnnotation(122);
+				return b.typeAnnotation(124);
 			case 'number':
 				return b.typeAnnotation(39);
 			case 'object':
@@ -126305,9 +126070,9 @@ const type_mapped_mutable$395_type = (value: type_mapped_mutable$395_type$Item) 
 			case 'this':
 				return b.typeAnnotation(514);
 			case 'unique symbol':
-				return b.typeAnnotation(120);
+				return b.typeAnnotation(122);
 			case 'unknown':
-				return b.typeAnnotation(121);
+				return b.typeAnnotation(123);
 			case 'void':
 				return b.typeAnnotation(78);
 			default:
@@ -126328,7 +126093,7 @@ const type_mapped_mutable$395_type = (value: type_mapped_mutable$395_type$Item) 
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -126342,6 +126107,8 @@ const type_mapped_mutable$395_type = (value: type_mapped_mutable$395_type$Item) 
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -126627,7 +126394,7 @@ const type_mapped_mutable_required$395_nameType = (value: type_mapped_mutable_re
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -126639,9 +126406,9 @@ const type_mapped_mutable_required$395_nameType = (value: type_mapped_mutable_re
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -126662,7 +126429,7 @@ const type_mapped_mutable_required$395_nameType = (value: type_mapped_mutable_re
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -126676,6 +126443,8 @@ const type_mapped_mutable_required$395_nameType = (value: type_mapped_mutable_re
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -126945,7 +126714,7 @@ const type_mapped_mutable_required$395_type = (value: type_mapped_mutable_requir
 			case 'const':
 				return b.typeAnnotation(67);
 			case 'never':
-				return b.typeAnnotation(122);
+				return b.typeAnnotation(124);
 			case 'number':
 				return b.typeAnnotation(39);
 			case 'object':
@@ -126957,9 +126726,9 @@ const type_mapped_mutable_required$395_type = (value: type_mapped_mutable_requir
 			case 'this':
 				return b.typeAnnotation(514);
 			case 'unique symbol':
-				return b.typeAnnotation(120);
+				return b.typeAnnotation(122);
 			case 'unknown':
-				return b.typeAnnotation(121);
+				return b.typeAnnotation(123);
 			case 'void':
 				return b.typeAnnotation(78);
 			default:
@@ -126980,7 +126749,7 @@ const type_mapped_mutable_required$395_type = (value: type_mapped_mutable_requir
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -126994,6 +126763,8 @@ const type_mapped_mutable_required$395_type = (value: type_mapped_mutable_requir
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -127279,7 +127050,7 @@ const type_mapped_required$395_nameType = (value: type_mapped_required$395_nameT
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -127291,9 +127062,9 @@ const type_mapped_required$395_nameType = (value: type_mapped_required$395_nameT
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -127314,7 +127085,7 @@ const type_mapped_required$395_nameType = (value: type_mapped_required$395_nameT
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -127328,6 +127099,8 @@ const type_mapped_required$395_nameType = (value: type_mapped_required$395_nameT
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -127597,7 +127370,7 @@ const type_mapped_required$395_type = (value: type_mapped_required$395_type$Item
 			case 'const':
 				return b.typeAnnotation(67);
 			case 'never':
-				return b.typeAnnotation(122);
+				return b.typeAnnotation(124);
 			case 'number':
 				return b.typeAnnotation(39);
 			case 'object':
@@ -127609,9 +127382,9 @@ const type_mapped_required$395_type = (value: type_mapped_required$395_type$Item
 			case 'this':
 				return b.typeAnnotation(514);
 			case 'unique symbol':
-				return b.typeAnnotation(120);
+				return b.typeAnnotation(122);
 			case 'unknown':
-				return b.typeAnnotation(121);
+				return b.typeAnnotation(123);
 			case 'void':
 				return b.typeAnnotation(78);
 			default:
@@ -127632,7 +127405,7 @@ const type_mapped_required$395_type = (value: type_mapped_required$395_type$Item
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -127646,6 +127419,8 @@ const type_mapped_required$395_type = (value: type_mapped_required$395_type$Item
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -128133,7 +127908,7 @@ const type_operator_keyof$352_type = (value: type_operator_keyof$352_type$Item) 
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -128145,9 +127920,9 @@ const type_operator_keyof$352_type = (value: type_operator_keyof$352_type$Item) 
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -128168,7 +127943,7 @@ const type_operator_keyof$352_type = (value: type_operator_keyof$352_type$Item) 
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 339, 341, 343, 344, 351, 352, 353, 354, 356, 357, 359,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 339, 341, 343, 344, 351, 352, 353, 354, 356, 357, 359,
 					368, 369, 371, 372, 395, 514
 				]
 			)
@@ -128371,7 +128146,7 @@ const type_operator_readonly$370_type = (value: type_operator_readonly$370_type$
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -128383,9 +128158,9 @@ const type_operator_readonly$370_type = (value: type_operator_readonly$370_type$
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -128406,7 +128181,7 @@ const type_operator_readonly$370_type = (value: type_operator_readonly$370_type$
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -128420,6 +128195,8 @@ const type_operator_readonly$370_type = (value: type_operator_readonly$370_type$
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -128689,7 +128466,7 @@ const type_optional$335_type = (value: type_optional$335_type$Item) => {
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -128701,9 +128478,9 @@ const type_optional$335_type = (value: type_optional$335_type$Item) => {
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -128724,7 +128501,7 @@ const type_optional$335_type = (value: type_optional$335_type$Item) => {
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -128738,6 +128515,8 @@ const type_optional$335_type = (value: type_optional$335_type$Item) => {
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -129007,7 +128786,7 @@ const type_parenthesized$356_type = (value: type_parenthesized$356_type$Item) =>
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -129019,9 +128798,9 @@ const type_parenthesized$356_type = (value: type_parenthesized$356_type$Item) =>
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -129042,7 +128821,7 @@ const type_parenthesized$356_type = (value: type_parenthesized$356_type$Item) =>
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -129056,6 +128835,8 @@ const type_parenthesized$356_type = (value: type_parenthesized$356_type$Item) =>
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -129379,7 +129160,7 @@ const type_rest$336_type = (value: type_rest$336_type$Item) => {
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -129391,9 +129172,9 @@ const type_rest$336_type = (value: type_rest$336_type$Item) => {
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -129414,7 +129195,7 @@ const type_rest$336_type = (value: type_rest$336_type$Item) => {
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -129428,6 +129209,8 @@ const type_rest$336_type = (value: type_rest$336_type$Item) => {
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -129746,7 +129529,7 @@ const type_tuple$369_elements$item = (value: type_tuple$369_elements$item$Item) 
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -129758,9 +129541,9 @@ const type_tuple$369_elements$item = (value: type_tuple$369_elements$item$Item) 
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -129781,7 +129564,7 @@ const type_tuple$369_elements$item = (value: type_tuple$369_elements$item$Item) 
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 333, 334, 335, 336, 338, 339, 341, 342,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 333, 334, 335, 336, 338, 339, 341, 342,
 					343, 344, 351, 352, 353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -129801,6 +129584,8 @@ const type_tuple$369_elements$item = (value: type_tuple$369_elements$item$Item) 
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -130075,7 +129860,7 @@ const type_union$371_left = (value: type_union$371_left$Item) => {
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -130087,9 +129872,9 @@ const type_union$371_left = (value: type_union$371_left$Item) => {
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -130110,7 +129895,7 @@ const type_union$371_left = (value: type_union$371_left$Item) => {
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -130124,6 +129909,8 @@ const type_union$371_left = (value: type_union$371_left$Item) => {
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -130393,7 +130180,7 @@ const type_union$371_right = (value: type_union$371_right$Item) => {
 			case 'const':
 				return 67;
 			case 'never':
-				return 122;
+				return 124;
 			case 'number':
 				return 39;
 			case 'object':
@@ -130405,9 +130192,9 @@ const type_union$371_right = (value: type_union$371_right$Item) => {
 			case 'this':
 				return 514;
 			case 'unique symbol':
-				return 120;
+				return 122;
 			case 'unknown':
-				return 121;
+				return 123;
 			case 'void':
 				return 78;
 			default:
@@ -130428,7 +130215,7 @@ const type_union$371_right = (value: type_union$371_right$Item) => {
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 120, 121, 122, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
 					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
 				]
 			)
@@ -130442,6 +130229,8 @@ const type_union$371_right = (value: type_union$371_right$Item) => {
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
+				(value.qualifier === undefined ||
+					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
 					[193, 328, 329].includes(identifier_qualified$328_qualifier$kind(value.qualifier) ?? -1)) &&
 				(value.qualifier === undefined ||
@@ -131888,7 +131677,7 @@ const expression_binary_comparison_greater$404 = (
 			input.right === undefined
 				? missing('expression.binary.comparison.greater.right')
 				: expression_binary_comparison_greater$404_right(input.right),
-		operator: 124
+		operator: 112
 	});
 };
 const expression_binary_comparison_greater_equal$404 = (
@@ -131922,7 +131711,7 @@ const expression_binary_comparison_less$404 = (
 			input.right === undefined
 				? missing('expression.binary.comparison.less.right')
 				: expression_binary_comparison_less$404_right(input.right),
-		operator: 123
+		operator: 111
 	});
 };
 const expression_binary_comparison_less_equal$404 = (
@@ -132255,17 +132044,8 @@ const expression_cast_assertion_angle_bracket$301 = (
 	const unroutedSlot = unroutedIn(input, ['expression', 'type']);
 	if (unroutedSlot !== undefined) return unrouted('expression.cast.assertion.angle_bracket', unroutedSlot);
 	return b.typeAssertion({
-		expression: expression_cast_assertion_angle_bracket$301_expression(input.expression),
-		typeArguments: listed(input.type)
-			? b.typeArguments(
-					b.types(
-						...nonEmpty(
-							'expression.cast.assertion.angle_bracket.type',
-							input.type.map(expression_cast_assertion_angle_bracket$301_type$item)
-						)
-					)
-				)
-			: expression_cast_assertion_angle_bracket$301_type(input.type)
+		type: expression_cast_assertion_angle_bracket$301_type(input.type),
+		expression: expression_cast_assertion_angle_bracket$301_expression(input.expression)
 	});
 };
 const expression_cast_non_null$296 = (
@@ -133365,10 +133145,10 @@ const type_operator_readonly$370 = (
 	if (unroutedSlot !== undefined) return unrouted('type.operator.readonly', unroutedSlot);
 	return b.readonlyType(type_operator_readonly$370_type(input.type));
 };
-const type_operator_unique$120 = (input: PathInput<TypeScriptMap, 'type.operator.unique', 'unique'>) => {
+const type_operator_unique$122 = (input: PathInput<TypeScriptMap, 'type.operator.unique', 'unique'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.operator.unique', unroutedSlot);
-	return 120;
+	return 122;
 };
 const type_optional$335 = (input: PathInput<TypeScriptMap, 'type.optional'>): ReturnType<typeof b.optionalType> => {
 	const unroutedSlot = unroutedIn(input, ['type']);
@@ -133382,20 +133162,20 @@ const type_parenthesized$356 = (
 	if (unroutedSlot !== undefined) return unrouted('type.parenthesized', unroutedSlot);
 	return b.parenthesizedType(type_parenthesized$356_type(input.type));
 };
-const type_primitive$120 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
-	return 120;
-};
-const type_primitive$121 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	const unroutedSlot = unroutedIn(input, []);
-	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
-	return 121;
-};
 const type_primitive$122 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
 	return 122;
+};
+const type_primitive$123 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 123;
+};
+const type_primitive$124 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
+	const unroutedSlot = unroutedIn(input, []);
+	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
+	return 124;
 };
 const type_primitive$38 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
 	const unroutedSlot = unroutedIn(input, []);
@@ -133444,10 +133224,10 @@ const type_primitive_floating_float64$39 = (
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.floating.float64', unroutedSlot);
 	return 39;
 };
-const type_primitive_never$122 = (input: PathInput<TypeScriptMap, 'type.primitive.never', 'never'>) => {
+const type_primitive_never$124 = (input: PathInput<TypeScriptMap, 'type.primitive.never', 'never'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.never', unroutedSlot);
-	return 122;
+	return 124;
 };
 const type_primitive_object$44 = (
 	input: PathInput<TypeScriptMap, 'type.primitive.object', 'object' | 'primitive.object'>
@@ -133471,10 +133251,10 @@ const type_primitive_unchecked$38 = (input: PathInput<TypeScriptMap, 'type.primi
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.unchecked', unroutedSlot);
 	return 38;
 };
-const type_primitive_unknown$121 = (input: PathInput<TypeScriptMap, 'type.primitive.unknown', 'unknown'>) => {
+const type_primitive_unknown$123 = (input: PathInput<TypeScriptMap, 'type.primitive.unknown', 'unknown'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.unknown', unroutedSlot);
-	return 121;
+	return 123;
 };
 const type_primitive_void$78 = (input: PathInput<TypeScriptMap, 'type.primitive.void', 'void'>) => {
 	const unroutedSlot = unroutedIn(input, []);
@@ -134163,7 +133943,7 @@ const type_operator_readonly = (input: PathInput<TypeScriptMap, 'type.operator.r
 	return type_operator_readonly$370(input);
 };
 const type_operator_unique = (input: PathInput<TypeScriptMap, 'type.operator.unique'>) => {
-	return type_operator_unique$120(input);
+	return type_operator_unique$122(input);
 };
 const type_optional = (input: PathInput<TypeScriptMap, 'type.optional'>) => {
 	return type_optional$335(input);
@@ -134177,10 +133957,10 @@ const type_primitive = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
 	if (input === 'boolean') return type_primitive$40(input);
 	if (input === 'string') return type_primitive$41(input);
 	if (input === 'symbol') return type_primitive$42(input);
-	if (input === 'unique symbol') return type_primitive$120(input);
+	if (input === 'unique symbol') return type_primitive$122(input);
 	if (input === 'void') return type_primitive$78(input);
-	if (input === 'unknown') return type_primitive$121(input);
-	if (input === 'never') return type_primitive$122(input);
+	if (input === 'unknown') return type_primitive$123(input);
+	if (input === 'never') return type_primitive$124(input);
 	if (input === 'object') return type_primitive$44(input);
 	throw noFormBuildsError('typescript', 'type.primitive', input, []);
 };
@@ -134191,7 +133971,7 @@ const type_primitive_floating_float64 = (input: PathInput<TypeScriptMap, 'type.p
 	return type_primitive_floating_float64$39(input);
 };
 const type_primitive_never = (input: PathInput<TypeScriptMap, 'type.primitive.never'>) => {
-	return type_primitive_never$122(input);
+	return type_primitive_never$124(input);
 };
 const type_primitive_object = (input: PathInput<TypeScriptMap, 'type.primitive.object'>) => {
 	return type_primitive_object$44(input);
@@ -134206,7 +133986,7 @@ const type_primitive_unchecked = (input: PathInput<TypeScriptMap, 'type.primitiv
 	return type_primitive_unchecked$38(input);
 };
 const type_primitive_unknown = (input: PathInput<TypeScriptMap, 'type.primitive.unknown'>) => {
-	return type_primitive_unknown$121(input);
+	return type_primitive_unknown$123(input);
 };
 const type_primitive_void = (input: PathInput<TypeScriptMap, 'type.primitive.void'>) => {
 	return type_primitive_void$78(input);

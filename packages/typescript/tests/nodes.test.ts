@@ -785,7 +785,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('delegate.typeAssertion builds the parent', () => {
 			const node = ir.yieldExpression.delegate.typeAssertion({
-				typeArguments: [{ $type: TSKindId.Identifier, text: 'test' } as never],
+				type: { $type: TSKindId.Identifier, text: 'test' } as never,
 				expression: TSKindId.Undefined as never
 			});
 			expect(node.$type).toBe(TSKindId.YieldExpression);
@@ -1770,7 +1770,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('type_assertion', () => {
 		it('factory produces correct type', () => {
 			const node = ir.typeAssertion({
-				typeArguments: [{ $type: TSKindId.Identifier, text: 'test' } as never],
+				type: { $type: TSKindId.Identifier, text: 'test' } as never,
 				expression: TSKindId.Undefined as never
 			});
 			expect(node.$type).toBe(TSKindId.TypeAssertion);
@@ -1778,7 +1778,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.typeAssertion({
-				typeArguments: [{ $type: TSKindId.Identifier, text: 'test' } as never],
+				type: { $type: TSKindId.Identifier, text: 'test' } as never,
 				expression: TSKindId.Undefined as never
 			});
 			const rendered = node.$render!();

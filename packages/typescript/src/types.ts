@@ -162,6 +162,8 @@ export type LeafStringMap = {
 	[TSKindId.NullKeyword]: 'null';
 	[TSKindId.At]: '@';
 	[TSKindId.StaticKeyword]: 'static';
+	[TSKindId.Lt]: '<';
+	[TSKindId.Gt]: '>';
 	[TSKindId.SatisfiesKeyword]: 'satisfies';
 	[TSKindId.RequireKeyword]: 'require';
 	[TSKindId.ExtendsKeyword]: 'extends';
@@ -190,8 +192,6 @@ export type LeafStringMap = {
 	[TSKindId.UnknownKeyword]: 'unknown';
 	[TSKindId.NeverKeyword]: 'never';
 	[TSKindId.ObjectKeyword]: 'object';
-	[TSKindId.Lt]: '<';
-	[TSKindId.Gt]: '>';
 	[TSKindId.LbracePipe]: '{|';
 	[TSKindId.PipeRbrace]: '|}';
 	[TSKindId.Pipe]: '|';
@@ -351,20 +351,20 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[108, 'private_property_identifier'],
 	[109, 'undefined'],
 	[110, 'at'],
-	[111, 'satisfies_keyword'],
-	[112, 'require_keyword'],
-	[113, 'implements_keyword'],
-	[114, 'interface_keyword'],
-	[115, 'enum_keyword'],
-	[116, 'qmark'],
-	[117, 'infer_keyword'],
-	[118, 'is_keyword'],
-	[119, 'keyof_keyword'],
-	[120, 'unique'],
-	[121, 'unknown_keyword'],
-	[122, 'never_keyword'],
-	[123, 'lt'],
-	[124, 'gt'],
+	[111, 'lt'],
+	[112, 'gt'],
+	[113, 'satisfies_keyword'],
+	[114, 'require_keyword'],
+	[115, 'implements_keyword'],
+	[116, 'interface_keyword'],
+	[117, 'enum_keyword'],
+	[118, 'qmark'],
+	[119, 'infer_keyword'],
+	[120, 'is_keyword'],
+	[121, 'keyof_keyword'],
+	[122, 'unique'],
+	[123, 'unknown_keyword'],
+	[124, 'never_keyword'],
 	[125, 'lbrace_pipe'],
 	[126, 'pipe_rbrace'],
 	[127, 'pipe'],
@@ -856,20 +856,20 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[108, 'private_property_identifier'],
 	[109, 'undefined'],
 	[110, '@'],
-	[111, 'satisfies'],
-	[112, 'require'],
-	[113, 'implements'],
-	[114, 'interface'],
-	[115, 'enum'],
-	[116, '?'],
-	[117, 'infer'],
-	[118, 'is'],
-	[119, 'keyof'],
-	[120, 'unique symbol'],
-	[121, 'unknown'],
-	[122, 'never'],
-	[123, '<'],
-	[124, '>'],
+	[111, '<'],
+	[112, '>'],
+	[113, 'satisfies'],
+	[114, 'require'],
+	[115, 'implements'],
+	[116, 'interface'],
+	[117, 'enum'],
+	[118, '?'],
+	[119, 'infer'],
+	[120, 'is'],
+	[121, 'keyof'],
+	[122, 'unique symbol'],
+	[123, 'unknown'],
+	[124, 'never'],
 	[125, '{|'],
 	[126, '|}'],
 	[127, '|'],
@@ -1478,6 +1478,10 @@ export function kindIdFromName(kindName: string): TSKindId | 448 {
 			return TSKindId.Undefined;
 		case 'at':
 			return TSKindId.At;
+		case 'lt':
+			return TSKindId.Lt;
+		case 'gt':
+			return TSKindId.Gt;
 		case 'satisfies_keyword':
 			return TSKindId.SatisfiesKeyword;
 		case 'require_keyword':
@@ -1502,10 +1506,6 @@ export function kindIdFromName(kindName: string): TSKindId | 448 {
 			return TSKindId.UnknownKeyword;
 		case 'never_keyword':
 			return TSKindId.NeverKeyword;
-		case 'lt':
-			return TSKindId.Lt;
-		case 'gt':
-			return TSKindId.Gt;
 		case 'lbrace_pipe':
 			return TSKindId.LbracePipe;
 		case 'pipe_rbrace':
@@ -2434,6 +2434,10 @@ export function kindIdFromName(kindName: string): TSKindId | 448 {
 			return TSKindId.Slash;
 		case '@':
 			return TSKindId.At;
+		case '<':
+			return TSKindId.Lt;
+		case '>':
+			return TSKindId.Gt;
 		case 'satisfies':
 			return TSKindId.SatisfiesKeyword;
 		case 'require':
@@ -2458,10 +2462,6 @@ export function kindIdFromName(kindName: string): TSKindId | 448 {
 			return TSKindId.UnknownKeyword;
 		case 'never':
 			return TSKindId.NeverKeyword;
-		case '<':
-			return TSKindId.Lt;
-		case '>':
-			return TSKindId.Gt;
 		case '{|':
 			return TSKindId.LbracePipe;
 		case '|}':
@@ -5531,14 +5531,41 @@ export interface DecoratorParenthesizedExpression {
 
 export interface TypeAssertion {
 	readonly $type: TSKindId.TypeAssertion;
-	readonly _type_arguments: TypeArguments;
+	readonly _type: Type;
 	readonly _expression: Expression;
 	readonly __slotNames__?: {
-		readonly _type_arguments: 'typeArguments';
+		readonly _type: 'type';
 		readonly _expression: 'expression';
 	};
 	readonly __inputHints__?: {
-		readonly type_arguments: NonEmptyArray<Type>;
+		readonly type:
+			| KindEnum<
+					| 'any'
+					| 'number'
+					| 'boolean'
+					| 'string'
+					| 'symbol'
+					| 'unique symbol'
+					| 'void'
+					| 'unknown'
+					| 'never'
+					| 'object'
+					| 'this'
+					| 'const',
+					| TSKindId.AnyKeyword
+					| TSKindId.NumberKeyword
+					| TSKindId.BooleanKeyword
+					| TSKindId.StringKeyword
+					| TSKindId.SymbolKeyword
+					| TSKindId.Unique
+					| TSKindId.VoidKeyword
+					| TSKindId.UnknownKeyword
+					| TSKindId.NeverKeyword
+					| TSKindId.ObjectKeyword
+					| TSKindId.ThisKeyword
+					| TSKindId.ConstKeyword
+			  >
+			| Type;
 		readonly expression:
 			| KindEnum<
 					'undefined' | 'this' | 'super' | 'true' | 'false' | 'null',
@@ -5551,20 +5578,11 @@ export interface TypeAssertion {
 			  >
 			| Expression;
 	};
-	readonly __wrapperHints__?: {
-		readonly type_arguments: TypeArguments;
-	};
-	readonly __looseHints__?: {
-		readonly type_arguments: NonEmptyArray<Type> | Types;
-	};
 	readonly __slotHints__?: {
-		readonly typeArguments: SlotHint<NonNullable<T.TypeAssertion.Config>['typeArguments']>;
+		readonly type: SlotHint<NonNullable<T.TypeAssertion.Config>['type']>;
 		readonly expression: SlotHint<NonNullable<T.TypeAssertion.Config>['expression']>;
-		readonly $listSlots: {
-			readonly typeArguments: ListSlotHint<T.Type, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
-		};
 	};
-	readonly typeArguments: () => NonEmptyArray<Type>;
+	readonly type: () => Type;
 	readonly expression: () => Expression;
 }
 
@@ -13152,7 +13170,12 @@ export namespace DecoratorParenthesizedExpression {
 
 export namespace TypeAssertion {
 	export interface Hints {
-		readonly __optionsHint__?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+			readonly gt?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly lt?: { readonly after?: LayoutKindId };
+		};
 	}
 }
 
@@ -19179,6 +19202,8 @@ export type FixedTextKindId =
 	| TSKindId.NullKeyword
 	| TSKindId.At
 	| TSKindId.StaticKeyword
+	| TSKindId.Lt
+	| TSKindId.Gt
 	| TSKindId.SatisfiesKeyword
 	| TSKindId.RequireKeyword
 	| TSKindId.ExtendsKeyword
@@ -19207,8 +19232,6 @@ export type FixedTextKindId =
 	| TSKindId.UnknownKeyword
 	| TSKindId.NeverKeyword
 	| TSKindId.ObjectKeyword
-	| TSKindId.Lt
-	| TSKindId.Gt
 	| TSKindId.LbracePipe
 	| TSKindId.PipeRbrace
 	| TSKindId.Pipe

@@ -5760,7 +5760,7 @@
               },
               "_type": {
                 "$type": 327,
-                "_type": 121
+                "_type": 123
               }
             }
           }
@@ -5815,7 +5815,7 @@
           },
           "_type": {
             "$type": 327,
-            "_type": 121
+            "_type": 123
           }
         }
       }
@@ -5922,7 +5922,7 @@
         },
         "_type": {
           "$type": 327,
-          "_type": 121
+          "_type": 123
         }
       }
     },
@@ -5952,7 +5952,7 @@
       },
       "_type": {
         "$type": 327,
-        "_type": 121
+        "_type": 123
       }
     },
     "kind": "render",
@@ -5975,7 +5975,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 327,
-      "_type": 121
+      "_type": 123
     },
     "kind": "render",
     "pattern": "type_annotation",
@@ -22356,7 +22356,7 @@
                       }
                     ]
                   },
-                  "_operator": 116,
+                  "_operator": 118,
                   "_override": false,
                   "_readonly": true,
                   "_static": true,
@@ -22395,7 +22395,7 @@
                       }
                     ]
                   },
-                  "_operator": 116,
+                  "_operator": 118,
                   "_override": false,
                   "_readonly": true,
                   "_static": true,
@@ -22434,7 +22434,7 @@
                       }
                     ]
                   },
-                  "_operator": 116,
+                  "_operator": 118,
                   "_override": false,
                   "_readonly": true,
                   "_static": false,
@@ -22560,7 +22560,7 @@
                   }
                 ]
               },
-              "_operator": 116,
+              "_operator": 118,
               "_override": false,
               "_readonly": true,
               "_static": true,
@@ -22599,7 +22599,7 @@
                   }
                 ]
               },
-              "_operator": 116,
+              "_operator": 118,
               "_override": false,
               "_readonly": true,
               "_static": true,
@@ -22638,7 +22638,7 @@
                   }
                 ]
               },
-              "_operator": 116,
+              "_operator": 118,
               "_override": false,
               "_readonly": true,
               "_static": false,
@@ -22760,7 +22760,7 @@
                 }
               ]
             },
-            "_operator": 116,
+            "_operator": 118,
             "_override": false,
             "_readonly": true,
             "_static": true,
@@ -22799,7 +22799,7 @@
                 }
               ]
             },
-            "_operator": 116,
+            "_operator": 118,
             "_override": false,
             "_readonly": true,
             "_static": true,
@@ -22838,7 +22838,7 @@
                 }
               ]
             },
-            "_operator": 116,
+            "_operator": 118,
             "_override": false,
             "_readonly": true,
             "_static": false,
@@ -22986,7 +22986,7 @@
             }
           ]
         },
-        "_operator": 116,
+        "_operator": 118,
         "_override": false,
         "_readonly": true,
         "_static": true,
@@ -23043,7 +23043,7 @@
             }
           ]
         },
-        "_operator": 116,
+        "_operator": 118,
         "_override": false,
         "_readonly": true,
         "_static": true,
@@ -23100,7 +23100,7 @@
             }
           ]
         },
-        "_operator": 116,
+        "_operator": 118,
         "_override": false,
         "_readonly": true,
         "_static": false,
@@ -23236,7 +23236,7 @@
           }
         ]
       },
-      "_operator": 116,
+      "_operator": 118,
       "_override": false,
       "_readonly": true,
       "_static": true,
@@ -23289,7 +23289,7 @@
           }
         ]
       },
-      "_operator": 116,
+      "_operator": 118,
       "_override": false,
       "_readonly": true,
       "_static": true,
@@ -23342,7 +23342,7 @@
           }
         ]
       },
-      "_operator": 116,
+      "_operator": 118,
       "_override": false,
       "_readonly": true,
       "_static": false,
@@ -24387,7 +24387,7 @@
                       }
                     ]
                   },
-                  "_operator": 116,
+                  "_operator": 118,
                   "_override": false,
                   "_readonly": true,
                   "_static": false,
@@ -24660,7 +24660,7 @@
                   }
                 ]
               },
-              "_operator": 116,
+              "_operator": 118,
               "_override": false,
               "_readonly": true,
               "_static": false,
@@ -25148,7 +25148,7 @@
                 }
               ]
             },
-            "_operator": 116,
+            "_operator": 118,
             "_override": false,
             "_readonly": true,
             "_static": false,
@@ -25428,7 +25428,7 @@
             }
           ]
         },
-        "_operator": 116,
+        "_operator": 118,
         "_override": false,
         "_readonly": true,
         "_static": false,
@@ -25606,7 +25606,7 @@
           }
         ]
       },
-      "_operator": 116,
+      "_operator": 118,
       "_override": false,
       "_readonly": true,
       "_static": false,
@@ -41988,7 +41988,7 @@
               "$text": "i",
               "$type": 1
             },
-            "_operator": 123,
+            "_operator": 111,
             "_right": {
               "$type": 255,
               "_object": {
@@ -42012,7 +42012,7 @@
               "$text": "i",
               "$type": 1
             },
-            "_operator": 123,
+            "_operator": 111,
             "_right": {
               "$type": 255,
               "_object": {
@@ -42036,7 +42036,7 @@
               "$text": "i",
               "$type": 1
             },
-            "_operator": 123,
+            "_operator": 111,
             "_right": {
               "$type": 255,
               "_object": {
@@ -42080,7 +42080,7 @@
           "$text": "i",
           "$type": 1
         },
-        "_operator": 123,
+        "_operator": 111,
         "_right": {
           "$type": 255,
           "_object": {
@@ -42122,7 +42122,7 @@
           "$text": "i",
           "$type": 1
         },
-        "_operator": 123,
+        "_operator": 111,
         "_right": {
           "$type": 255,
           "_object": {
@@ -42164,7 +42164,7 @@
           "$text": "i",
           "$type": 1
         },
-        "_operator": 123,
+        "_operator": 111,
         "_right": {
           "$type": 255,
           "_object": {
@@ -42204,7 +42204,7 @@
         "$text": "i",
         "$type": 1
       },
-      "_operator": 123,
+      "_operator": 111,
       "_right": {
         "$type": 255,
         "_object": {
@@ -42242,7 +42242,7 @@
         "$text": "i",
         "$type": 1
       },
-      "_operator": 123,
+      "_operator": 111,
       "_right": {
         "$type": 255,
         "_object": {
@@ -42280,7 +42280,7 @@
         "$text": "i",
         "$type": 1
       },
-      "_operator": 123,
+      "_operator": 111,
       "_right": {
         "$type": 255,
         "_object": {
@@ -44847,7 +44847,7 @@
     "wrappedText": "type _X = C<string, Error>;"
   },
   {
-    "expectedOutput": "\n<A> b;\n<C<D>> e.f;\n",
+    "expectedOutput": "\n<A>b;\n<C<D>>e.f;\n",
     "grammar": "typescript",
     "input": {
       "$errors": [],
@@ -44861,18 +44861,9 @@
               "$text": "b",
               "$type": 1
             },
-            "_type_arguments": {
-              "$type": 358,
-              "_types": {
-                "$type": 381,
-                "_delimiter": 0,
-                "_item": [
-                  {
-                    "$text": "A",
-                    "$type": 1
-                  }
-                ]
-              }
+            "_type": {
+              "$text": "A",
+              "$type": 1
             }
           },
           "_terminator": 19
@@ -44893,225 +44884,7 @@
                 "$type": 1
               }
             },
-            "_type_arguments": {
-              "$type": 358,
-              "_types": {
-                "$type": 381,
-                "_delimiter": 0,
-                "_item": [
-                  {
-                    "$type": 344,
-                    "_name": {
-                      "$text": "C",
-                      "$type": 1
-                    },
-                    "_type_arguments": {
-                      "$type": 358,
-                      "_types": {
-                        "$type": 381,
-                        "_delimiter": 0,
-                        "_item": [
-                          {
-                            "$text": "D",
-                            "$type": 1
-                          }
-                        ]
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          },
-          "_terminator": 19
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "program",
-    "source": "\n<A>b;\n<C<D>>e.f;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(program statements: (expression_statement expression: (type_assertion type_arguments: (type_arguments (types item: (identifier))) expression: (identifier))) statements: (expression_statement expression: (type_assertion type_arguments: (type_arguments (types item: (generic_type name: (identifier) type_arguments: (type_arguments (types item: (identifier)))))) expression: (member_expression object: (identifier) property: (identifier)))))",
-    "expectedSourceOut": "\n<A> b;\n<C<D>> e.f;\n",
-    "grammar": "typescript",
-    "kind": "roundtrip",
-    "pattern": "program",
-    "sourceIn": "\n<A>b;\n<C<D>>e.f;\n",
-    "wrappedOffset": 0,
-    "wrappedText": "\n<A> b;\n<C<D>> e.f;\n"
-  },
-  {
-    "expectedOutput": "<A> b;",
-    "grammar": "typescript",
-    "input": {
-      "$type": 202,
-      "_expression": {
-        "$type": 301,
-        "_expression": {
-          "$text": "b",
-          "$type": 1
-        },
-        "_type_arguments": {
-          "$type": 358,
-          "_types": {
-            "$type": 381,
-            "_delimiter": 0,
-            "_item": [
-              {
-                "$text": "A",
-                "$type": 1
-              }
-            ]
-          }
-        }
-      },
-      "_terminator": 19
-    },
-    "kind": "render",
-    "pattern": "expression_statement",
-    "source": "\n<A>b;\n<C<D>>e.f;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (type_assertion type_arguments: (type_arguments (types item: (identifier))) expression: (identifier)))",
-    "expectedSourceOut": "<A> b;",
-    "grammar": "typescript",
-    "kind": "roundtrip",
-    "pattern": "expression_statement",
-    "sourceIn": "<A>b;",
-    "wrappedOffset": 0,
-    "wrappedText": "<A> b;"
-  },
-  {
-    "expectedOutput": "<C<D>> e.f;",
-    "grammar": "typescript",
-    "input": {
-      "$type": 202,
-      "_expression": {
-        "$type": 301,
-        "_expression": {
-          "$type": 255,
-          "_object": {
-            "$text": "e",
-            "$type": 1
-          },
-          "_operator": 62,
-          "_property": {
-            "$text": "f",
-            "$type": 1
-          }
-        },
-        "_type_arguments": {
-          "$type": 358,
-          "_types": {
-            "$type": 381,
-            "_delimiter": 0,
-            "_item": [
-              {
-                "$type": 344,
-                "_name": {
-                  "$text": "C",
-                  "$type": 1
-                },
-                "_type_arguments": {
-                  "$type": 358,
-                  "_types": {
-                    "$type": 381,
-                    "_delimiter": 0,
-                    "_item": [
-                      {
-                        "$text": "D",
-                        "$type": 1
-                      }
-                    ]
-                  }
-                }
-              }
-            ]
-          }
-        }
-      },
-      "_terminator": 19
-    },
-    "kind": "render",
-    "pattern": "expression_statement",
-    "source": "\n<A>b;\n<C<D>>e.f;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (type_assertion type_arguments: (type_arguments (types item: (generic_type name: (identifier) type_arguments: (type_arguments (types item: (identifier)))))) expression: (member_expression object: (identifier) property: (identifier))))",
-    "expectedSourceOut": "<C<D>> e.f;",
-    "grammar": "typescript",
-    "kind": "roundtrip",
-    "pattern": "expression_statement",
-    "sourceIn": "<C<D>>e.f;",
-    "wrappedOffset": 0,
-    "wrappedText": "<C<D>> e.f;"
-  },
-  {
-    "expectedOutput": "<A> b",
-    "grammar": "typescript",
-    "input": {
-      "$type": 301,
-      "_expression": {
-        "$text": "b",
-        "$type": 1
-      },
-      "_type_arguments": {
-        "$type": 358,
-        "_types": {
-          "$type": 381,
-          "_delimiter": 0,
-          "_item": [
-            {
-              "$text": "A",
-              "$type": 1
-            }
-          ]
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "type_assertion",
-    "source": "\n<A>b;\n<C<D>>e.f;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(type_assertion type_arguments: (type_arguments (types item: (identifier))) expression: (identifier))",
-    "expectedSourceOut": "<A> b",
-    "grammar": "typescript",
-    "kind": "roundtrip",
-    "pattern": "type_assertion",
-    "sourceIn": "<A>b",
-    "wrappedOffset": 8,
-    "wrappedText": "let _ = <A> b;"
-  },
-  {
-    "expectedOutput": "<C<D>> e.f",
-    "grammar": "typescript",
-    "input": {
-      "$type": 301,
-      "_expression": {
-        "$type": 255,
-        "_object": {
-          "$text": "e",
-          "$type": 1
-        },
-        "_operator": 62,
-        "_property": {
-          "$text": "f",
-          "$type": 1
-        }
-      },
-      "_type_arguments": {
-        "$type": 358,
-        "_types": {
-          "$type": 381,
-          "_delimiter": 0,
-          "_item": [
-            {
+            "_type": {
               "$type": 344,
               "_name": {
                 "$text": "C",
@@ -45131,170 +44904,79 @@
                 }
               }
             }
-          ]
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "type_assertion",
-    "source": "\n<A>b;\n<C<D>>e.f;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(type_assertion type_arguments: (type_arguments (types item: (generic_type name: (identifier) type_arguments: (type_arguments (types item: (identifier)))))) expression: (member_expression object: (identifier) property: (identifier)))",
-    "expectedSourceOut": "<C<D>> e.f",
-    "grammar": "typescript",
-    "kind": "roundtrip",
-    "pattern": "type_assertion",
-    "sourceIn": "<C<D>>e.f",
-    "wrappedOffset": 8,
-    "wrappedText": "let _ = <C<D>> e.f;"
-  },
-  {
-    "expectedOutput": "<A>",
-    "grammar": "typescript",
-    "input": {
-      "$type": 358,
-      "_types": {
-        "$type": 381,
-        "_delimiter": 0,
-        "_item": [
-          {
-            "$text": "A",
-            "$type": 1
-          }
-        ]
-      }
-    },
-    "kind": "render",
-    "pattern": "type_arguments",
-    "source": "\n<A>b;\n<C<D>>e.f;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(type_arguments (types item: (identifier)))",
-    "expectedSourceOut": "<A>",
-    "grammar": "typescript",
-    "kind": "roundtrip",
-    "pattern": "type_arguments",
-    "sourceIn": "<A>",
-    "wrappedOffset": 11,
-    "wrappedText": "type _X = C<A>;"
-  },
-  {
-    "expectedOutput": "<C<D>>",
-    "grammar": "typescript",
-    "input": {
-      "$type": 358,
-      "_types": {
-        "$type": 381,
-        "_delimiter": 0,
-        "_item": [
-          {
-            "$type": 344,
-            "_name": {
-              "$text": "C",
-              "$type": 1
-            },
-            "_type_arguments": {
-              "$type": 358,
-              "_types": {
-                "$type": 381,
-                "_delimiter": 0,
-                "_item": [
-                  {
-                    "$text": "D",
-                    "$type": 1
-                  }
-                ]
-              }
-            }
-          }
-        ]
-      }
-    },
-    "kind": "render",
-    "pattern": "type_arguments",
-    "source": "\n<A>b;\n<C<D>>e.f;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(type_arguments (types item: (generic_type name: (identifier) type_arguments: (type_arguments (types item: (identifier))))))",
-    "expectedSourceOut": "<C<D>>",
-    "grammar": "typescript",
-    "kind": "roundtrip",
-    "pattern": "type_arguments",
-    "sourceIn": "<C<D>>",
-    "wrappedOffset": 11,
-    "wrappedText": "type _X = C<C<D>>;"
-  },
-  {
-    "expectedOutput": "<D>",
-    "grammar": "typescript",
-    "input": {
-      "$type": 358,
-      "_types": {
-        "$type": 381,
-        "_delimiter": 0,
-        "_item": [
-          {
-            "$text": "D",
-            "$type": 1
-          }
-        ]
-      }
-    },
-    "kind": "render",
-    "pattern": "type_arguments",
-    "source": "\n<A>b;\n<C<D>>e.f;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(type_arguments (types item: (identifier)))",
-    "expectedSourceOut": "<D>",
-    "grammar": "typescript",
-    "kind": "roundtrip",
-    "pattern": "type_arguments",
-    "sourceIn": "<D>",
-    "wrappedOffset": 11,
-    "wrappedText": "type _X = C<D>;"
-  },
-  {
-    "expectedOutput": "A",
-    "grammar": "typescript",
-    "input": {
-      "$type": 381,
-      "_delimiter": 0,
-      "_item": [
-        {
-          "$text": "A",
-          "$type": 1
+          },
+          "_terminator": 19
         }
       ]
     },
     "kind": "render",
-    "pattern": "types",
+    "pattern": "program",
     "source": "\n<A>b;\n<C<D>>e.f;\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(types item: (identifier))",
-    "expectedSourceOut": "A",
+    "expectedReparseTree": "(program statements: (expression_statement expression: (type_assertion type: (identifier) expression: (identifier))) statements: (expression_statement expression: (type_assertion type: (generic_type name: (identifier) type_arguments: (type_arguments (types item: (identifier)))) expression: (member_expression object: (identifier) property: (identifier)))))",
+    "expectedSourceOut": "\n<A>b;\n<C<D>>e.f;\n",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "types",
-    "sourceIn": "A",
-    "wrappedOffset": 12,
-    "wrappedText": "type _X = C<A>;"
+    "pattern": "program",
+    "sourceIn": "\n<A>b;\n<C<D>>e.f;\n",
+    "wrappedOffset": 0,
+    "wrappedText": "\n<A>b;\n<C<D>>e.f;\n"
   },
   {
-    "expectedOutput": "C<D>",
+    "expectedOutput": "<A>b;",
     "grammar": "typescript",
     "input": {
-      "$type": 381,
-      "_delimiter": 0,
-      "_item": [
-        {
+      "$type": 202,
+      "_expression": {
+        "$type": 301,
+        "_expression": {
+          "$text": "b",
+          "$type": 1
+        },
+        "_type": {
+          "$text": "A",
+          "$type": 1
+        }
+      },
+      "_terminator": 19
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\n<A>b;\n<C<D>>e.f;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement expression: (type_assertion type: (identifier) expression: (identifier)))",
+    "expectedSourceOut": "<A>b;",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "<A>b;",
+    "wrappedOffset": 0,
+    "wrappedText": "<A>b;"
+  },
+  {
+    "expectedOutput": "<C<D>>e.f;",
+    "grammar": "typescript",
+    "input": {
+      "$type": 202,
+      "_expression": {
+        "$type": 301,
+        "_expression": {
+          "$type": 255,
+          "_object": {
+            "$text": "e",
+            "$type": 1
+          },
+          "_operator": 62,
+          "_property": {
+            "$text": "f",
+            "$type": 1
+          }
+        },
+        "_type": {
           "$type": 344,
           "_name": {
             "$text": "C",
@@ -45314,50 +44996,105 @@
             }
           }
         }
-      ]
+      },
+      "_terminator": 19
     },
     "kind": "render",
-    "pattern": "types",
+    "pattern": "expression_statement",
     "source": "\n<A>b;\n<C<D>>e.f;\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(types item: (generic_type name: (identifier) type_arguments: (type_arguments (types item: (identifier)))))",
-    "expectedSourceOut": "C<D>",
+    "expectedReparseTree": "(expression_statement expression: (type_assertion type: (generic_type name: (identifier) type_arguments: (type_arguments (types item: (identifier)))) expression: (member_expression object: (identifier) property: (identifier))))",
+    "expectedSourceOut": "<C<D>>e.f;",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "types",
-    "sourceIn": "C<D>",
-    "wrappedOffset": 12,
-    "wrappedText": "type _X = C<C<D>>;"
+    "pattern": "expression_statement",
+    "sourceIn": "<C<D>>e.f;",
+    "wrappedOffset": 0,
+    "wrappedText": "<C<D>>e.f;"
   },
   {
-    "expectedOutput": "D",
+    "expectedOutput": "<A>b",
     "grammar": "typescript",
     "input": {
-      "$type": 381,
-      "_delimiter": 0,
-      "_item": [
-        {
-          "$text": "D",
-          "$type": 1
-        }
-      ]
+      "$type": 301,
+      "_expression": {
+        "$text": "b",
+        "$type": 1
+      },
+      "_type": {
+        "$text": "A",
+        "$type": 1
+      }
     },
     "kind": "render",
-    "pattern": "types",
+    "pattern": "type_assertion",
     "source": "\n<A>b;\n<C<D>>e.f;\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(types item: (identifier))",
-    "expectedSourceOut": "D",
+    "expectedReparseTree": "(type_assertion type: (identifier) expression: (identifier))",
+    "expectedSourceOut": "<A>b",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "types",
-    "sourceIn": "D",
-    "wrappedOffset": 12,
-    "wrappedText": "type _X = C<D>;"
+    "pattern": "type_assertion",
+    "sourceIn": "<A>b",
+    "wrappedOffset": 8,
+    "wrappedText": "let _ = <A>b;"
+  },
+  {
+    "expectedOutput": "<C<D>>e.f",
+    "grammar": "typescript",
+    "input": {
+      "$type": 301,
+      "_expression": {
+        "$type": 255,
+        "_object": {
+          "$text": "e",
+          "$type": 1
+        },
+        "_operator": 62,
+        "_property": {
+          "$text": "f",
+          "$type": 1
+        }
+      },
+      "_type": {
+        "$type": 344,
+        "_name": {
+          "$text": "C",
+          "$type": 1
+        },
+        "_type_arguments": {
+          "$type": 358,
+          "_types": {
+            "$type": 381,
+            "_delimiter": 0,
+            "_item": [
+              {
+                "$text": "D",
+                "$type": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "type_assertion",
+    "source": "\n<A>b;\n<C<D>>e.f;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_assertion type: (generic_type name: (identifier) type_arguments: (type_arguments (types item: (identifier)))) expression: (member_expression object: (identifier) property: (identifier)))",
+    "expectedSourceOut": "<C<D>>e.f",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_assertion",
+    "sourceIn": "<C<D>>e.f",
+    "wrappedOffset": 8,
+    "wrappedText": "let _ = <C<D>>e.f;"
   },
   {
     "expectedOutput": "C<D>",
@@ -45395,6 +45132,65 @@
     "pattern": "generic_type",
     "sourceIn": "C<D>",
     "wrappedOffset": 10,
+    "wrappedText": "type _X = C<D>;"
+  },
+  {
+    "expectedOutput": "<D>",
+    "grammar": "typescript",
+    "input": {
+      "$type": 358,
+      "_types": {
+        "$type": 381,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$text": "D",
+            "$type": 1
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "type_arguments",
+    "source": "\n<A>b;\n<C<D>>e.f;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_arguments (types item: (identifier)))",
+    "expectedSourceOut": "<D>",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_arguments",
+    "sourceIn": "<D>",
+    "wrappedOffset": 11,
+    "wrappedText": "type _X = C<D>;"
+  },
+  {
+    "expectedOutput": "D",
+    "grammar": "typescript",
+    "input": {
+      "$type": 381,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$text": "D",
+          "$type": 1
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "types",
+    "source": "\n<A>b;\n<C<D>>e.f;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(types item: (identifier))",
+    "expectedSourceOut": "D",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "types",
+    "sourceIn": "D",
+    "wrappedOffset": 12,
     "wrappedText": "type _X = C<D>;"
   },
   {
@@ -64922,7 +64718,7 @@
               },
               "_type": {
                 "$type": 327,
-                "_type": 120
+                "_type": 122
               },
               "_value": {
                 "$type": 420,
@@ -65028,7 +64824,7 @@
           },
           "_type": {
             "$type": 327,
-            "_type": 120
+            "_type": 122
           },
           "_value": {
             "$type": 420,
@@ -65147,7 +64943,7 @@
       },
       "_type": {
         "$type": 327,
-        "_type": 120
+        "_type": 122
       },
       "_value": {
         "$type": 420,
@@ -65249,7 +65045,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 327,
-      "_type": 120
+      "_type": 122
     },
     "kind": "render",
     "pattern": "type_annotation",
@@ -86919,14 +86715,14 @@
           },
           "_value": {
             "$type": 343,
-            "_alternative": 122,
+            "_alternative": 124,
             "_check_type": {
               "$text": "B",
               "$type": 1
             },
             "_consequence": {
               "$type": 343,
-              "_alternative": 122,
+              "_alternative": 124,
               "_check_type": {
                 "$text": "C",
                 "$type": 1
@@ -87146,7 +86942,7 @@
           },
           "_value": {
             "$type": 343,
-            "_alternative": 122,
+            "_alternative": 124,
             "_check_type": {
               "$text": "S",
               "$type": 1
@@ -87451,14 +87247,14 @@
       },
       "_value": {
         "$type": 343,
-        "_alternative": 122,
+        "_alternative": 124,
         "_check_type": {
           "$text": "B",
           "$type": 1
         },
         "_consequence": {
           "$type": 343,
-          "_alternative": 122,
+          "_alternative": 124,
           "_check_type": {
             "$text": "C",
             "$type": 1
@@ -87732,7 +87528,7 @@
       },
       "_value": {
         "$type": 343,
-        "_alternative": 122,
+        "_alternative": 124,
         "_check_type": {
           "$text": "S",
           "$type": 1
@@ -89588,14 +89384,14 @@
     "grammar": "typescript",
     "input": {
       "$type": 343,
-      "_alternative": 122,
+      "_alternative": 124,
       "_check_type": {
         "$text": "B",
         "$type": 1
       },
       "_consequence": {
         "$type": 343,
-        "_alternative": 122,
+        "_alternative": 124,
         "_check_type": {
           "$text": "C",
           "$type": 1
@@ -89682,7 +89478,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 343,
-      "_alternative": 122,
+      "_alternative": 124,
       "_check_type": {
         "$text": "C",
         "$type": 1
@@ -89879,7 +89675,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 343,
-      "_alternative": 122,
+      "_alternative": 124,
       "_check_type": {
         "$text": "S",
         "$type": 1
@@ -93313,7 +93109,7 @@
                 "_delimiter": 0,
                 "_item": [
                   38,
-                  121,
+                  123,
                   39,
                   41,
                   78,
@@ -93397,7 +93193,7 @@
             "_delimiter": 0,
             "_item": [
               38,
-              121,
+              123,
               39,
               41,
               78,
@@ -93472,7 +93268,7 @@
           "_delimiter": 0,
           "_item": [
             38,
-            121,
+            123,
             39,
             41,
             78,
@@ -93540,7 +93336,7 @@
         "_delimiter": 0,
         "_item": [
           38,
-          121,
+          123,
           39,
           41,
           78,
@@ -93605,7 +93401,7 @@
       "_delimiter": 0,
       "_item": [
         38,
-        121,
+        123,
         39,
         41,
         78,
@@ -100517,7 +100313,7 @@
                       "$text": "i",
                       "$type": 1
                     },
-                    "_operator": 123,
+                    "_operator": 111,
                     "_right": {
                       "$text": "3",
                       "$type": 139
@@ -101347,7 +101143,7 @@
                   "$text": "i",
                   "$type": 1
                 },
-                "_operator": 123,
+                "_operator": 111,
                 "_right": {
                   "$text": "3",
                   "$type": 139
@@ -103858,7 +103654,7 @@
               "$text": "i",
               "$type": 1
             },
-            "_operator": 123,
+            "_operator": 111,
             "_right": {
               "$text": "3",
               "$type": 139
@@ -104942,7 +104738,7 @@
                 "$text": "i",
                 "$type": 1
               },
-              "_operator": 123,
+              "_operator": 111,
               "_right": {
                 "$text": "3",
                 "$type": 139
@@ -105464,7 +105260,7 @@
           "$text": "i",
           "$type": 1
         },
-        "_operator": 123,
+        "_operator": 111,
         "_right": {
           "$text": "3",
           "$type": 139
@@ -105555,7 +105351,7 @@
         "$text": "i",
         "$type": 1
       },
-      "_operator": 123,
+      "_operator": 111,
       "_right": {
         "$text": "3",
         "$type": 139

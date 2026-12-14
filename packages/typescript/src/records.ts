@@ -397,7 +397,7 @@ export const records = {
 	TypeAssertionNode: {
 		words: 4,
 		builtWords: 4,
-		type_arguments: { word: 2, width: 1, forms: 1, built: 2 },
+		type_: { word: 2, width: 1, forms: 3, built: 2 },
 		expression: { word: 3, width: 1, forms: 3, built: 3 }
 	},
 	AsExpressionNode: {

@@ -9318,8 +9318,32 @@
 			"field": "type_assertion_before"
 		},
 		{
+			"kind": "text",
+			"text": "<"
+		},
+		{
+			"kind": "seam",
+			"field": "lt_after"
+		},
+		{
 			"kind": "slot",
-			"name": "type_arguments"
+			"name": "type",
+			"join": {
+				"previous": true,
+				"next": true
+			}
+		},
+		{
+			"kind": "seam",
+			"field": "gt_before"
+		},
+		{
+			"kind": "text",
+			"text": ">"
+		},
+		{
+			"kind": "seam",
+			"field": "gt_after"
 		},
 		{
 			"kind": "slot",

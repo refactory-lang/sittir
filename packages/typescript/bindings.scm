@@ -429,7 +429,6 @@
 (satisfies_expression type_annotation: (_) @type)
 (non_null_expression) @expression.cast.non_null
 (type_assertion) @expression.cast.assertion.angle_bracket
-(type_assertion (type_arguments (_) @type))
 (instantiation_expression) @expression.instantiation
 (instantiation_expression expression: (_) @function)
 (import) @expression.call.import

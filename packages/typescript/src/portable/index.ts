@@ -7454,6 +7454,8 @@ const table: PortableTable = {
 		[TSKindId.NullKeyword]: 'null',
 		[TSKindId.At]: '@',
 		[TSKindId.StaticKeyword]: 'static',
+		[TSKindId.Lt]: '<',
+		[TSKindId.Gt]: '>',
 		[TSKindId.SatisfiesKeyword]: 'satisfies',
 		[TSKindId.RequireKeyword]: 'require',
 		[TSKindId.ExtendsKeyword]: 'extends',
@@ -7482,8 +7484,6 @@ const table: PortableTable = {
 		[TSKindId.UnknownKeyword]: 'unknown',
 		[TSKindId.NeverKeyword]: 'never',
 		[TSKindId.ObjectKeyword]: 'object',
-		[TSKindId.Lt]: '<',
-		[TSKindId.Gt]: '>',
 		[TSKindId.LbracePipe]: '{|',
 		[TSKindId.PipeRbrace]: '|}',
 		[TSKindId.Pipe]: '|',
@@ -8047,6 +8047,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 		}
 	},
 	301: {
+		type: { abstract: { types: [], kinds: [338] } },
 		expression: {
 			async: { types: [], kinds: [244, 246, 248] },
 			generator: { types: [246], kinds: [] },
@@ -8726,6 +8727,7 @@ declare module '../types.js' {
 	}
 	interface TypeAssertion {
 		readonly __slotFlags__?: {
+			readonly type: 'abstract';
 			readonly expression: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
 		};
 	}

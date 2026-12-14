@@ -10526,18 +10526,18 @@ function withDecoratorParenthesizedExpression(node: object, setter: string, args
 }
 
 export function buildTypeAssertion<
-	TypeArgumentsSlot extends T.TypeAssertion.Config['typeArguments'],
+	TypeSlot extends T.TypeAssertion.Config['type'],
 	ExpressionSlot extends T.TypeAssertion.Config['expression']
 >(
-	config: RefusingConfig<T.TypeAssertion.Config, { typeArguments: TypeArgumentsSlot; expression: ExpressionSlot }>
+	config: RefusingConfig<T.TypeAssertion.Config, { type: TypeSlot; expression: ExpressionSlot }>
 ): T.TypeAssertion.Bound;
 export function buildTypeAssertion(config: T.TypeAssertion.Config): T.TypeAssertion.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeAssertion, [config]);
-	const _type_arguments = wrapHoisted(
-		config.typeArguments,
-		(v: readonly never[]) =>
-			buildTypeArguments((buildTypes as unknown as (...items: never[]) => never)(...(v as never[]))),
-		TSKindId.TypeArguments
+	const _type = rejectReservedText(
+		kindIdStorage<NonNullable<T.TypeAssertion['_type']>>(config.type),
+		'TypeAssertion.type',
+		TSKindId.Identifier,
+		_reservedWordset_global
 	);
 	const _expression = rejectReservedText(
 		kindIdStorage<NonNullable<T.TypeAssertion['_expression']>>(config.expression),
@@ -10546,13 +10546,12 @@ export function buildTypeAssertion(config: T.TypeAssertion.Config): T.TypeAssert
 		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'type_assertion', { typeArguments: _type_arguments, expression: _expression });
+	if (handle !== undefined) admitChildren(handle, 'type_assertion', { type: _type, expression: _expression });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TypeAssertion as const, { _type_arguments, _expression });
+	handle?.verifyStored?.(TSKindId.TypeAssertion as const, { _type, _expression });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeAssertion as const);
-		storeCell(arena, record, 2, _type_arguments);
+		storeCell(arena, record, 2, _type);
 		storeCell(arena, record, 3, _expression);
 		const node = arena.view(record);
 		return node as unknown as T.TypeAssertion.Bound;
@@ -10561,11 +10560,11 @@ export function buildTypeAssertion(config: T.TypeAssertion.Config): T.TypeAssert
 
 function buildTypeAssertion$patch(source: object, config: T.TypeAssertion.Config): T.TypeAssertion.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeAssertion, [config]);
-	const _type_arguments = wrapHoisted(
-		config.typeArguments,
-		(v: readonly never[]) =>
-			buildTypeArguments((buildTypes as unknown as (...items: never[]) => never)(...(v as never[]))),
-		TSKindId.TypeArguments
+	const _type = rejectReservedText(
+		kindIdStorage<NonNullable<T.TypeAssertion['_type']>>(config.type),
+		'TypeAssertion.type',
+		TSKindId.Identifier,
+		_reservedWordset_global
 	);
 	const _expression = rejectReservedText(
 		kindIdStorage<NonNullable<T.TypeAssertion['_expression']>>(config.expression),
@@ -10574,13 +10573,12 @@ function buildTypeAssertion$patch(source: object, config: T.TypeAssertion.Config
 		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'type_assertion', { typeArguments: _type_arguments, expression: _expression });
+	if (handle !== undefined) admitChildren(handle, 'type_assertion', { type: _type, expression: _expression });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TypeAssertion as const, { _type_arguments, _expression });
+	handle?.verifyStored?.(TSKindId.TypeAssertion as const, { _type, _expression });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeAssertion as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'typeArguments', _type_arguments));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'expression', _expression));
 		const node = arena.view(record);
 		return node as unknown as T.TypeAssertion.Bound;
@@ -10588,32 +10586,32 @@ function buildTypeAssertion$patch(source: object, config: T.TypeAssertion.Config
 }
 function buildTypeAssertion$set(
 	source: object,
-	...[slot, input]: ['typeArguments', Partial<T.TypeAssertion.Config>] | ['expression', Partial<T.TypeAssertion.Config>]
+	...[slot, input]: ['type', Partial<T.TypeAssertion.Config>] | ['expression', Partial<T.TypeAssertion.Config>]
 ): T.TypeAssertion.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'typeArguments':
+			case 'type':
 			case 'expression':
 				return buildTypeAssertion$patch(source, { ...(inputs.config as T.TypeAssertion.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'typeArguments': {
+		case 'type': {
 			const config = input;
-			const _type_arguments = wrapHoisted(
-				config.typeArguments,
-				(v: readonly never[]) =>
-					buildTypeArguments((buildTypes as unknown as (...items: never[]) => never)(...(v as never[]))),
-				TSKindId.TypeArguments
+			const _type = rejectReservedText(
+				kindIdStorage<NonNullable<T.TypeAssertion['_type']>>(config.type),
+				'TypeAssertion.type',
+				TSKindId.Identifier,
+				_reservedWordset_global
 			);
 			return setSlot(
 				source,
 				TSKindId.TypeAssertion as const,
 				'type_assertion',
 				0,
-				'typeArguments',
-				_type_arguments
+				'type',
+				_type
 			) as unknown as T.TypeAssertion.Bound;
 		}
 		case 'expression': {
@@ -10638,33 +10636,9 @@ function buildTypeAssertion$set(
 function withTypeAssertion(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'typeArguments':
-			return hoistedWith(
-				node,
-				'typeArguments',
-				'_type_arguments',
-				'types',
-				false,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								args,
-								{ kind: TSKindId.TypeArguments as const, optional: false, make: buildTypeArguments },
-								(value: Admit<NonNullable<T.TypeAssertion.Config>['typeArguments']>) =>
-									buildTypeAssertion$set(node, 'typeArguments', { typeArguments: value })
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						buildTypeArguments((buildTypes as unknown as (...items: never[]) => never)(...(v as never[]))))(args)
-				],
-				TSKindId.TypeArguments
+		case 'type':
+			return applySetter(args, (value: Admit<NonNullable<T.TypeAssertion.Config>['type']>) =>
+				rebuilt(node, handle, () => buildTypeAssertion$set(node, 'type', { type: value }))
 			);
 		case 'expression':
 			return applySetter(args, (value: Admit<NonNullable<T.TypeAssertion.Config>['expression']>) =>
@@ -35083,7 +35057,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		300: [[2, 2, 1, 1, 0, '_expression']],
 		301: [
-			[2, 2, 1, 1, 0, '_type_arguments'],
+			[2, 2, 1, 3, 0, '_type'],
 			[3, 3, 1, 3, 0, '_expression']
 		],
 		302: [

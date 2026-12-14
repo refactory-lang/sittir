@@ -8739,12 +8739,12 @@
           }
         ]
       },
-      "type_arguments": {
+      "type": {
         "multiple": false,
         "required": true,
         "types": [
           {
-            "type": "type_arguments",
+            "type": "type",
             "named": true
           }
         ]

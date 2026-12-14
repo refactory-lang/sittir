@@ -7961,18 +7961,18 @@ export function objectDecoratorParenthesizedExpression$with$expression(this: Wit
 }
 
 export function buildTypeAssertion<
-	TypeArgumentsSlot extends T.TypeAssertion.Config['typeArguments'],
+	TypeSlot extends T.TypeAssertion.Config['type'],
 	ExpressionSlot extends T.TypeAssertion.Config['expression']
 >(
-	config: RefusingConfig<T.TypeAssertion.Config, { typeArguments: TypeArgumentsSlot; expression: ExpressionSlot }>
+	config: RefusingConfig<T.TypeAssertion.Config, { type: TypeSlot; expression: ExpressionSlot }>
 ): T.TypeAssertion.Bound;
 export function buildTypeAssertion(config: T.TypeAssertion.Config): T.TypeAssertion.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeAssertion, [config]);
-	const _type_arguments = wrapHoisted(
-		config.typeArguments,
-		(v: readonly never[]) =>
-			buildTypeArguments((buildTypes as unknown as (...items: never[]) => never)(...(v as never[]))),
-		TSKindId.TypeArguments
+	const _type = rejectReservedText(
+		kindIdStorage<NonNullable<T.TypeAssertion['_type']>>(config.type),
+		'TypeAssertion.type',
+		TSKindId.Identifier,
+		_reservedWordset_global
 	);
 	const _expression = rejectReservedText(
 		kindIdStorage<NonNullable<T.TypeAssertion['_expression']>>(config.expression),
@@ -7981,15 +7981,14 @@ export function buildTypeAssertion(config: T.TypeAssertion.Config): T.TypeAssert
 		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'type_assertion', { typeArguments: _type_arguments, expression: _expression });
+	if (handle !== undefined) admitChildren(handle, 'type_assertion', { type: _type, expression: _expression });
 	const node = {
 		$type: TSKindId.TypeAssertion as const,
-		_type_arguments,
+		_type,
 		_expression,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		typeArguments: objectTypeAssertion$typeArguments,
+		type: objectTypeAssertion$type,
 		expression: objectTypeAssertion$expression,
 		$render: objectRender,
 		toString: handleToString,
@@ -8004,7 +8003,7 @@ export function buildTypeAssertion(config: T.TypeAssertion.Config): T.TypeAssert
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		typeArguments: objectTypeAssertion$with$typeArguments,
+		type: objectTypeAssertion$with$type,
 		expression: objectTypeAssertion$with$expression,
 		[RECEIVER]: node
 	};
@@ -8016,33 +8015,9 @@ function buildTypeAssertion$with(node: Held, setter: string, args: readonly unkn
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.TypeAssertion.Config;
 	switch (setter) {
-		case 'typeArguments':
-			return hoistedWith(
-				node,
-				'typeArguments',
-				'_type_arguments',
-				'types',
-				false,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								args,
-								{ kind: TSKindId.TypeArguments as const, optional: false, make: buildTypeArguments },
-								(value: Admit<NonNullable<T.TypeAssertion.Config>['typeArguments']>) =>
-									buildTypeAssertion({ ...config, typeArguments: value })
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						buildTypeArguments((buildTypes as unknown as (...items: never[]) => never)(...(v as never[]))))(args)
-				],
-				TSKindId.TypeArguments
+		case 'type':
+			return applySetter(args, (value: Admit<NonNullable<T.TypeAssertion.Config>['type']>) =>
+				rebuilt(node, handle, () => buildTypeAssertion({ ...config, type: value }))
 			);
 		case 'expression':
 			return applySetter(args, (value: Admit<NonNullable<T.TypeAssertion.Config>['expression']>) =>
@@ -8051,15 +8026,14 @@ function buildTypeAssertion$with(node: Held, setter: string, args: readonly unkn
 	}
 	throw new Error(`type_assertion has no $with.${setter}`);
 }
-const objectTypeAssertion$typeArguments$hops: readonly HoistHop[] = [listElementsHop('types', 'items')];
-export function objectTypeAssertion$typeArguments(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type_arguments'), objectTypeAssertion$typeArguments$hops, true);
+export function objectTypeAssertion$type(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_type');
 }
 export function objectTypeAssertion$expression(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_expression');
 }
-export function objectTypeAssertion$with$typeArguments(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'typeArguments', args);
+export function objectTypeAssertion$with$type(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'type', args);
 }
 export function objectTypeAssertion$with$expression(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'expression', args);

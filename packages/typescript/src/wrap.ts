@@ -5953,7 +5953,7 @@ export function wrapTypeAssertion(data: T.TypeAssertion, tree: TreeHandle): T.Ty
 		...data,
 		$type: TSKindId.TypeAssertion as const,
 		$with: undefined as unknown as object,
-		typeArguments: O.objectTypeAssertion$typeArguments,
+		type: O.objectTypeAssertion$type,
 		expression: O.objectTypeAssertion$expression,
 		$render: objectRender,
 		toString: handleToString,
@@ -5972,7 +5972,7 @@ export function wrapTypeAssertion(data: T.TypeAssertion, tree: TreeHandle): T.Ty
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		typeArguments: O.objectTypeAssertion$with$typeArguments,
+		type: O.objectTypeAssertion$with$type,
 		expression: O.objectTypeAssertion$with$expression,
 		[RECEIVER]: node
 	};
@@ -5984,41 +5984,11 @@ function wrapTypeAssertion$with(node: Held, setter: string, args: readonly unkno
 	const data = node[INPUT] as T.TypeAssertion;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'typeArguments':
-			return hoistedWith(
-				node,
-				'typeArguments',
-				'_type_arguments',
-				'types',
-				false,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								args,
-								{ kind: TSKindId.TypeArguments as const, optional: false, make: RAW.buildTypeArguments },
-								(v: NonNullable<T.TypeAssertion['_type_arguments']>) =>
-									wrapTypeAssertion(
-										{
-											...$edited(data),
-											_type_arguments: admitSlot(handle, TSKindId.TypeAssertion, 'typeArguments', v)
-										},
-										tree
-									)
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						RAW.buildTypeArguments((RAW.buildTypes as unknown as (...items: never[]) => never)(...(v as never[]))))(
-						args
-					)
-				],
-				TSKindId.TypeArguments
+		case 'type':
+			return applySetter(args, (v: NonNullable<T.TypeAssertion['_type']>) =>
+				rebuilt(node, handle, () =>
+					wrapTypeAssertion({ ...$edited(data), _type: admitSlot(handle, TSKindId.TypeAssertion, 'type', v) }, tree)
+				)
 			);
 		case 'expression':
 			return applySetter(args, (v: NonNullable<T.TypeAssertion['_expression']>) =>
@@ -6031,11 +6001,6 @@ function wrapTypeAssertion$with(node: Held, setter: string, args: readonly unkno
 			);
 	}
 	throw new Error(`type_assertion has no $with.${setter}`);
-}
-
-function wrapTypeAssertion$typeArguments$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.TypeArguments>(this, '_type_arguments', tree);
 }
 
 export function wrapAsExpression(data: T.AsExpression, tree: TreeHandle): T.AsExpression.Parsed {
@@ -22284,14 +22249,11 @@ function viewDecoratorParenthesizedExpression(
 	return node as unknown as T.DecoratorParenthesizedExpression.Parsed;
 }
 
-function viewTypeAssertion$typeArguments(this: RecordHandle) {
-	return hoistRead(viewSlot<T.TypeArguments>(this, 2, 1, 1, 2), [listElementsHop('types', 'items')], true);
+function viewTypeAssertion$type(this: RecordHandle) {
+	return viewSlot<T.Type>(this, 2, 1, 3, 2);
 }
 function viewTypeAssertion$expression(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 3, 1, 3, 3);
-}
-function viewTypeAssertion$typeArguments$native(this: RecordHandle) {
-	return viewSlot<T.TypeArguments>(this, 2, 1, 1, 2);
 }
 function viewTypeAssertion(data: RecordPosition, tree: TreeHandle): T.TypeAssertion.Parsed {
 	const node = {
@@ -22301,7 +22263,7 @@ function viewTypeAssertion(data: RecordPosition, tree: TreeHandle): T.TypeAssert
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		typeArguments: viewTypeAssertion$typeArguments,
+		type: viewTypeAssertion$type,
 		expression: viewTypeAssertion$expression,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -22314,7 +22276,7 @@ function viewTypeAssertion(data: RecordPosition, tree: TreeHandle): T.TypeAssert
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { typeArguments: $with$typeArguments, expression: $with$expression, [RECEIVER]: node };
+	node.$with = { type: $with$type, expression: $with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.TypeAssertion.Parsed;
 }
@@ -30494,13 +30456,6 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return isRecordPosition(this)
 				? viewFunctionSignature$parameters$native.call(this as unknown as RecordHandle)
 				: wrapFunctionSignature$parameters$native.call(this);
-		}
-	}),
-	[TSKindId.TypeAssertion]: Object.freeze({
-		typeArguments(this: object) {
-			return isRecordPosition(this)
-				? viewTypeAssertion$typeArguments$native.call(this as unknown as RecordHandle)
-				: wrapTypeAssertion$typeArguments$native.call(this);
 		}
 	}),
 	[TSKindId.InstantiationExpression]: Object.freeze({

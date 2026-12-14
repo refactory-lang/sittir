@@ -110,6 +110,12 @@ const withoutExportAndNewArms = (rule: any): any => {
 
 const reservedShorthand = ($: unknown, member: any): any => reserved('global', member);
 
+const TYPE_ASSERTION = 'TypeScript TypeAssertion: `<` holds one Type before `>`, with no list and no trailing comma (tsc TS1005)';
+const TYPE_ASSERTION_WITNESSES = [
+	{ text: 'let y = <A, B>x;\n', form: [{ symbol: 'type_arguments' }, { symbol: 'identifier' }], kind: 'type_assertion', production: TYPE_ASSERTION },
+	{ text: 'let y = <A,>x;\n', form: [{ symbol: 'type_arguments' }, { symbol: 'identifier' }], kind: 'type_assertion', production: TYPE_ASSERTION }
+] as const;
+
 const USING_ASSIGNMENT = 'TypeScript using declaration: `using` opens a declaration statement, never an assignment target or an expression prefix (tsc TS1123)';
 const USING_ASSIGNMENT_WITNESSES = [
 	{ text: 'x = using y = 1;\n', form: ['using', { symbol: '_lhs_expression' }, '=', { symbol: 'expression' }], kind: 'assignment_expression', production: USING_ASSIGNMENT }
@@ -410,6 +416,7 @@ export default grammar(enrich(base), wire({
 		conditional_type: { '"?"/after': preference('space'), '":"/before': preference('space') },
 		index_signature: { '"["/before': preference('space') },
 		mapped_type: { '"["/before': preference('space'), '"]"/after': preference('tight') },
+		type_assertion: { '">"/after': preference('tight') },
 		mapped_type_readonly_token: { 'sign:/after': preference('tight') },
 		mapped_type_question_token: { 'sign:/after': preference('tight') },
 		for_statement: { '"("/before': preference('space'), '";"/after': preference('space'), '")"/after': preference('space') },
@@ -1045,6 +1052,7 @@ export default grammar(enrich(base), wire({
 		object: reauthored('accepts-invalid-syntax', OBJECT_SHORTHAND_WITNESSES, (_$, original) => withoutExportAndNewArms(original)),
 		object_pattern: reauthored('accepts-invalid-syntax', OBJECT_PATTERN_SHORTHAND_WITNESSES, (_$, original) => withoutExportAndNewArms(original)),
 		object_assignment_pattern: reauthored('accepts-invalid-syntax', OBJECT_ASSIGNMENT_PATTERN_WITNESSES, (_$, original) => withoutExportAndNewArms(original)),
+		type_assertion: reauthored('accepts-invalid-syntax', TYPE_ASSERTION_WITNESSES, ($, original) => replace(original, '0', seq('<', field('type', $.type), '>'))),
 
 		export_statement: reauthored(
 			[

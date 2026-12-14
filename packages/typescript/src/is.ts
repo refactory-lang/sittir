@@ -1784,11 +1784,11 @@ const _supertype_publicFieldDefinition_ids = new Set<number>([471, 472]);
 const _supertype_methodSignature_ids = new Set<number>([465, 466, 467]);
 const _supertype_abstractMethodSignature_ids = new Set<number>([468, 469, 470]);
 const _supertype_type_ids = new Set<number>([
-	240, 514, 356, 38, 39, 40, 41, 42, 120, 78, 121, 122, 44, 1, 344, 359, 368, 369, 351, 352, 354, 353, 343, 341, 372,
+	240, 514, 356, 38, 39, 40, 41, 42, 122, 78, 123, 124, 44, 1, 344, 359, 368, 369, 351, 352, 354, 353, 343, 341, 372,
 	371, 67, 395, 373, 370, 338, 342, 328, 329
 ]);
 const _supertype_primaryType_ids = new Set<number>([
-	240, 514, 356, 38, 39, 40, 41, 42, 120, 78, 121, 122, 44, 1, 344, 359, 368, 369, 351, 352, 354, 353, 343, 341, 372,
+	240, 514, 356, 38, 39, 40, 41, 42, 122, 78, 123, 124, 44, 1, 344, 359, 368, 369, 351, 352, 354, 353, 343, 341, 372,
 	371, 67, 395
 ]);
 const _supertype_classBodyMember_ids = new Set<number>([407, 408, 286, 409, 406]);
@@ -1857,7 +1857,7 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[461, _supertype_461_ids],
 	[479, _supertype_479_ids],
 	[TSKindId.AccessibilityModifier, new Set<number>([32, 33, 34])],
-	[TSKindId.PredefinedType, new Set<number>([38, 39, 40, 41, 42, 120, 78, 121, 122, 44])]
+	[TSKindId.PredefinedType, new Set<number>([38, 39, 40, 41, 42, 122, 78, 123, 124, 44])]
 ]);
 const _single = new Map<number, ReadonlySet<number>>();
 function _kinds(kind: number): ReadonlySet<number> {

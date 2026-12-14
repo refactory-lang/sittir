@@ -2229,7 +2229,7 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between primary_type, type_parameter on ',' resolved by AddConflict (upstream-declared)",
+    "message": "conflict between primary_type, type_parameter on 'extends' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
       "resolution": {
@@ -2253,9 +2253,10 @@
           "'<'",
           "identifier"
         ],
-        "lookahead": "','",
+        "lookahead": "'extends'",
         "interpretations": [
           "primary_type",
+          "type_parameter",
           "type_parameter"
         ]
       }

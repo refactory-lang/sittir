@@ -371,7 +371,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	300: [['expression', 0, undefined, '_expression']],
 	301: [
-		['typeArguments', 0, undefined, '_type_arguments'],
+		['type', 0, undefined, '_type'],
 		['expression', 1, undefined, '_expression']
 	],
 	302: [
@@ -550,7 +550,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['override', 2, 'override', '_override', 323],
 		['readonly', 3, 'readonly', '_readonly', 36],
 		['name', 4, undefined, '_name'],
-		['optional', 5, '?', '_optional', 116],
+		['optional', 5, '?', '_optional', 118],
 		['type', 6, undefined, '_type']
 	],
 	362: [['elements', 0, undefined, '_elements']],
@@ -789,7 +789,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['async', 4, 'async', '_async', 48],
 		['generator', 5, '*', '_generator', 3],
 		['name', 6, undefined, '_name'],
-		['optional', 7, '?', '_optional', 116],
+		['optional', 7, '?', '_optional', 118],
 		['typeParameters', 8, undefined, '_type_parameters'],
 		['parameters', 9, undefined, '_parameters'],
 		['returnType', 10, undefined, '_return_type'],
@@ -819,7 +819,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['async', 4, 'async', '_async', 48],
 		['generator', 5, '*', '_generator', 3],
 		['name', 6, undefined, '_name'],
-		['optional', 7, '?', '_optional', 116],
+		['optional', 7, '?', '_optional', 118],
 		['typeParameters', 8, undefined, '_type_parameters'],
 		['parameters', 9, undefined, '_parameters'],
 		['returnType', 10, undefined, '_return_type']
@@ -843,7 +843,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['override', 1, 'override', '_override', 323],
 		['generator', 2, '*', '_generator', 3],
 		['name', 3, undefined, '_name'],
-		['optional', 4, '?', '_optional', 116],
+		['optional', 4, '?', '_optional', 118],
 		['typeParameters', 5, undefined, '_type_parameters'],
 		['parameters', 6, undefined, '_parameters'],
 		['returnType', 7, undefined, '_return_type']
@@ -2163,19 +2163,18 @@ export const structure: StructureTable = Object.freeze({
 	301: {
 		kind: 'type_assertion',
 		required: [
-			['_type_arguments', 'typeArguments'],
+			['_type', 'type'],
 			['_expression', 'expression']
 		],
 		single: [
-			['_type_arguments', 'TypeAssertion.typeArguments'],
+			['_type', 'TypeAssertion.type'],
 			['_expression', 'TypeAssertion.expression']
 		],
 		nodeOnly: [
-			['_type_arguments', 'TypeAssertion.typeArguments', 'a built TypeArguments', [358]],
+			['_type', 'TypeAssertion.type', 'a built Type', [332]],
 			['_expression', 'TypeAssertion.expression', 'a built Expression', [231]]
 		],
-		hoisted: [['typeArguments', 'TypeAssertion.typeArguments', 'a built TypeArguments', [332, 358, 381]]],
-		config: ['typeArguments', 'expression']
+		config: ['type', 'expression']
 	},
 	302: {
 		kind: 'as_expression',
@@ -3324,7 +3323,7 @@ export const structure: StructureTable = Object.freeze({
 				'_operator',
 				'BinaryExpressionDefault.operator',
 				[
-					3, 72, 97, 98, 104, 123, 124, 127, 128, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159,
+					3, 72, 97, 98, 104, 111, 112, 127, 128, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159,
 					160
 				]
 			]
@@ -4167,7 +4166,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		kindIds: [
 			['_accessibility_modifier', 'PublicFieldDefinitionPlain.accessibilityModifier', [32, 33, 34]],
-			['_operator', 'PublicFieldDefinitionPlain.operator', [95, 116]]
+			['_operator', 'PublicFieldDefinitionPlain.operator', [95, 118]]
 		],
 		hoisted: [
 			['decorators', 'PublicFieldDefinitionPlain.decorators', 'a built Decorator', [1, 281, 282, 283, 300]],

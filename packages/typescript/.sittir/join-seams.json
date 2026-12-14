@@ -1,9 +1,9 @@
 {
 	"parser": {
-		"source": "4def1291b8a18fd3fe4c692e78e1b9ceb05bd52857a70f4d7a68527e2d6c40f3",
-		"wasm": "4a7caf4ab016afb5a855aae0315e45c3ac5896a92e1349bccffe3757e3a1d597"
+		"source": "ecc5c61ed7123743475b6885007adfc9f08fcd6cb8f9463826bed9a570bcc88c",
+		"wasm": "bfd8b275929f3fe915ce5f84ceaeb2c73aadceb3891b4e2cd665d20f235db739"
 	},
-	"inputs": "680804560a09c79e942fa45eeaaa7dfe88b0732bc692033ef4d6df5583e98753",
+	"inputs": "1bc7700ac738518a4ff91a21a44490568d1d2f53c47175fa488977407cb3ddd2",
 	"seams": [
 		{"seam":"_expressions:members.0","next":"proven"},
 		{"seam":"_expressions:members.1","next":"proven"},
@@ -217,6 +217,7 @@
 		{"seam":"type_arguments:members.0","next":"proven"},
 		{"seam":"type_arguments:members.1","previous":"proven","next":"proven"},
 		{"seam":"type_arguments:members.2","next":"proven"},
+		{"seam":"type_assertion:members.0/members.1","previous":"proven","next":"proven"},
 		{"seam":"type_assertion:members.1","next":"proven"},
 		{"seam":"type_predicate:members.2","next":"proven"},
 		{"seam":"types:members.1/content/members.1","next":"proven"},
@@ -390,7 +391,7 @@
 		"yield_expression_delegate"
 	],
 	"blocked": [
-		{"seam":"regex:members.1","pair":"/=","states":[2,3,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,135,142,143,144,148,149,150,151,512,513,514,515],"reasons":["the tight text does not parse as built"]}
+		{"seam":"regex:members.1","pair":"/=","states":[2,3,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,119,131,132,147,148,149,150,151,512,513,514,515],"reasons":["the tight text does not parse as built"]}
 	],
 	"tight": [
 		{"seam":"string_double:members.1/content","previous":"\"","next":"\\a","witness":"built","reason":"the space lexes into the next token"},
