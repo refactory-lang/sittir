@@ -61,6 +61,11 @@ pub struct BreakOutput<'o, W: Write + ?Sized> {
     width: usize,
     unit: String,
     lists: Vec<List>,
+    /// The lists the output has closed since its last text: a gap still to be
+    /// written may name one.
+    closed: Vec<usize>,
+    /// The entries of `lists` no gap can name, for later lists to take.
+    free: Vec<usize>,
     /// The lists open where the writer is.
     open: Vec<usize>,
     /// The lists open where the output is, behind `open` while a line is
@@ -95,6 +100,8 @@ impl<'o, W: Write + ?Sized> BreakOutput<'o, W> {
             width: usize::try_from(width).unwrap_or(usize::MAX),
             unit: unit.to_owned(),
             lists: Vec::new(),
+            closed: Vec::new(),
+            free: Vec::new(),
             open: Vec::new(),
             written_open: Vec::new(),
             places: Vec::new(),
@@ -203,6 +210,7 @@ impl<'o, W: Write + ?Sized> BreakOutput<'o, W> {
                     return Ok(());
                 }
                 self.after_break.clear();
+                self.free.append(&mut self.closed);
                 if !text.is_empty() {
                     self.blank_line = text.ends_with('\n');
                 }
@@ -231,7 +239,7 @@ impl<'o, W: Write + ?Sized> BreakOutput<'o, W> {
                 Ok(())
             }
             Event::Close(_) => {
-                self.written_open.pop();
+                self.close_written();
                 Ok(())
             }
             Event::Trailing { list, token, tail_admits_break } => {
@@ -281,6 +289,11 @@ impl<'o, W: Write + ?Sized> BreakOutput<'o, W> {
         self.write_str(&gap.text)
     }
 
+    /// Closes the innermost list open where the output is.
+    fn close_written(&mut self) {
+        self.closed.extend(self.written_open.pop());
+    }
+
     /// Takes the list places waiting for a gap, as a gap that spells nothing.
     fn settle_places(&mut self) -> fmt::Result {
         if self.places.is_empty() {
@@ -316,8 +329,13 @@ impl<W: Write + ?Sized> Output for BreakOutput<'_, W> {
     }
 
     fn list_open(&mut self) {
-        let list = self.lists.len();
-        self.lists.push(List::default());
+        let list = if let Some(list) = self.free.pop() {
+            self.lists[list] = List::default();
+            list
+        } else {
+            self.lists.push(List::default());
+            self.lists.len() - 1
+        };
         self.open.push(list);
         self.recording = true;
         self.record.push(Event::Open(list));
@@ -334,7 +352,7 @@ impl<W: Write + ?Sized> Output for BreakOutput<'_, W> {
         if self.recording {
             self.record.push(Event::Close(list));
         } else {
-            self.written_open.pop();
+            self.close_written();
         }
     }
 
@@ -349,5 +367,34 @@ impl<W: Write + ?Sized> Output for BreakOutput<'_, W> {
     fn finish(&mut self) -> fmt::Result {
         self.places.clear();
         self.flush()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::BreakOutput;
+    use crate::output::{GapFacts, ListPlace, Output};
+
+    const PLAIN: GapFacts = GapFacts { explicit: false, between_items: false };
+
+    #[test]
+    fn a_closed_lists_entry_is_taken_by_a_later_list() {
+        let mut out = String::new();
+        let mut w = BreakOutput::new(&mut out, 80, "    ");
+        w.list_open();
+        for _ in 0..100 {
+            w.list_open();
+            w.list_gap(ListPlace::Head, true);
+            w.text("a").unwrap();
+            w.list_gap(ListPlace::Tail, true);
+            w.list_close();
+            w.gap("", PLAIN).unwrap();
+            w.text(",").unwrap();
+            w.gap("\n", PLAIN).unwrap();
+        }
+        w.list_close();
+        w.finish().unwrap();
+        assert!(w.lists.len() <= 3, "{} entries for 101 lists, one open inside another", w.lists.len());
+        assert_eq!(out, "a,\n".repeat(100));
     }
 }
