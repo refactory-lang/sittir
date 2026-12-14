@@ -581,10 +581,9 @@ pub fn choice(ident: &Ident, attrs: &KindAttrs, variants: &[WireVariant<'_>]) ->
         quote!(#inner: ::sittir_core::arena::RecordView<'a, __T>,)
     });
     let refused = malformed("choice cell");
-    let mut claimed = std::collections::HashSet::new();
     let shape_arms = variants.iter().filter_map(|variant| {
         let ty = variant.payload?;
-        let kinds: Vec<&syn::Path> = variant.claims.iter().filter(|kind| claimed.insert(quote!(#kind).to_string())).collect();
+        let kinds = &variant.claims;
         (!kinds.is_empty()).then(|| quote!(#(#kinds)|* => <#ty as ::sittir_core::arena::RecordCells>::shape(kind),))
     }).collect::<Vec<_>>();
     let searched_types = variants.iter().filter(|variant| variant.claims.is_empty()).filter_map(|variant| variant.payload);
@@ -984,6 +983,21 @@ mod tests {
         assert!(has(&out, "if [kind::SELF].contains(&kind) { return ::core::result::Result::Ok(Self::SelfArm); }"));
         assert!(has(&out, "if kind == ::sittir_core::types::KindId::BLANK { return ::core::result::Result::Ok(Self::Blank); }"));
         assert!(has(&out, "if <<Box<TuplePatternNode> as ::sittir_core::arena::HasRecord>::Record<'a> as ::sittir_core::arena::RecordView<'a, __T>>::claims(kind) { return <<Box<TuplePatternNode> as ::sittir_core::arena::HasRecord>::Record<'a> as ::sittir_core::arena::RecordView<'a, __T>>::from_cell(ctx, cell, site).map(Self::TuplePattern); }"));
+    }
+
+    #[test]
+    fn a_kind_two_variants_claim_is_matched_by_both_so_the_compiler_refuses_the_second() {
+        let out = expand(&parse_quote! {
+            #[node(choice, view = PatternNodeRecord)]
+            pub enum PatternNode {
+                #[kind(kind::IDENTIFIER)]
+                Identifier(IdentifierNode),
+                #[kind(kind::IDENTIFIER, kind::TUPLE_PATTERN)]
+                TuplePattern(TuplePatternNode),
+            }
+        })
+        .expect("expands");
+        assert!(has(&out, "match kind { kind::IDENTIFIER => <IdentifierNode as ::sittir_core::arena::RecordCells>::shape(kind), kind::IDENTIFIER | kind::TUPLE_PATTERN => <TuplePatternNode as ::sittir_core::arena::RecordCells>::shape(kind),"));
     }
 
     #[test]
