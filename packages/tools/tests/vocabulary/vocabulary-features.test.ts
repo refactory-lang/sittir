@@ -464,6 +464,82 @@ describe('the sub-grammar boundaries', () => {
 	});
 });
 
+describe('a name an alias takes in place of its target’s last segment', () => {
+	const root = (name: string, members: readonly string[]): string => {
+		const path = name.toLowerCase();
+		return `export interface ${name}<G extends GrammarMap, K extends Under<'${path}'> = '${path}'> {\n\treadonly $path: K;\n}\nexport namespace ${name} {\n${members.join('\n')}\n}\n`;
+	};
+	const beneath = (name: string, members: readonly string[]): string => `export namespace ${name} {\n${members.join('\n')}\n}`;
+	const files = (aliases: Readonly<Record<string, readonly string[]>>): Record<string, string> => ({
+		'declaration.ts': root('Declaration', [
+			kindOf('Function', 'declaration.function', 'Declaration'),
+			beneath('Type', [kindOf('Class', 'declaration.type.class', 'Declaration')]),
+			...(aliases['declaration'] ?? [])
+		]),
+		'expression.ts': root('Expression', [kindOf('Function', 'expression.function', 'Expression'), kindOf('Class', 'expression.class', 'Expression'), ...(aliases['expression'] ?? [])]),
+		'pattern.ts': root('Pattern', [kindOf('Rest', 'pattern.rest', 'Pattern'), ...(aliases['pattern'] ?? [])]),
+		'statement.ts': root('Statement', [kindOf('If', 'statement.if', 'Statement'), beneath('Switch', [kindOf('Type', 'statement.switch.type', 'Statement')])]),
+		'type.ts': root('Type', [kindOf('Rest', 'type.rest', 'Type'), beneath('Expression', [kindOf('Or', 'type.expression.or', 'Type')]), ...(aliases['type'] ?? [])])
+	});
+	const planOf = async (aliases: Readonly<Record<string, readonly string[]>>) => plan(await readVocabularySource(vocabulary(files(aliases))));
+
+	it("may be the construct's own word where alias and target lie in one sub-grammar", async () => {
+		expect((await planOf({ type: [alias('Union', 'Type.Expression.Or')] })).issues).toEqual([]);
+	});
+
+	it.each([
+		['a kind beneath the namespace', 'FunctionExpression', 'Expression.Function'],
+		['a kind deeper beneath it', 'ClassExpression', 'Expression.Class'],
+		['a namespace beneath it', 'TypeSwitch', 'Statement.Switch.Type']
+	])("may depart where the target's last segment names %s", async (_, name, target) => {
+		expect((await planOf({ declaration: [alias(name, target)] })).issues).toEqual([]);
+	});
+
+	it('is reported where nothing beneath the namespace has the segment, another alias included', async () => {
+		const departs = expect.stringContaining('expression.choice: an alias path is its namespace');
+		expect((await planOf({ expression: [alias('Choice', 'Statement.If')] })).issues).toContainEqual(departs);
+		expect((await planOf({ expression: [alias('If', 'Statement.If'), alias('Choice', 'Statement.If')] })).issues).toContainEqual(departs);
+	});
+
+	it('leaves an alias between two sub-grammars reported, whatever its last word', async () => {
+		expect((await planOf({ pattern: [alias('Remaining', 'Type.Rest')] })).crossings).toEqual(['pattern.remaining: its target type.rest lies across a sub-grammar boundary']);
+	});
+});
+
+describe('one owner of a modifier, in a kind and the kinds beneath it', () => {
+	const INNER = feature('inner', 'export interface Inner {\n\treadonly inner: true;\n}', {
+		'declaration.ts': `export namespace Declaration {
+	export namespace Function {
+		export interface Inner<G extends GrammarMap, K extends Under<'declaration.function.inner'> = 'declaration.function.inner'> extends SubKindOf<V.Declaration<G>> {
+			readonly $path: K;
+		}
+	}
+}
+`
+	});
+	const flagged = (name: string, at: string, parent = ''): Record<string, string> =>
+		feature(name.toLowerCase(), `export interface ${name}${parent === '' ? '' : ` extends ${parent}`} {\n\treadonly ${name.toLowerCase()}: true;\n}`, {
+			'declaration.ts': `export namespace Declaration {\n${at.replace('FLAG', 'readonly default?: Flag;')}\n}\n`
+		});
+	const onFunction = 'export interface Function<G extends GrammarMap> {\n\tFLAG\n}';
+	const onInner = 'export namespace Function {\nexport interface Inner<G extends GrammarMap> {\n\tFLAG\n}\n}';
+	const onMethod = 'export interface Method<G extends GrammarMap> {\n\tFLAG\n}';
+
+	it('reports two, one on a kind and one on a kind beneath it, naming both', async () => {
+		expect(await issues({ ...CLEAN, ...INNER, ...flagged('Exports', onFunction), ...flagged('Specializations', onInner) })).toEqual([
+			'declaration.function.inner: Specializations declares the modifier default, and Exports declares it at declaration.function, above it'
+		]);
+	});
+
+	it('leaves a feature that extends the owner, which restates the one modifier', async () => {
+		expect(await issues({ ...CLEAN, ...INNER, ...flagged('Exports', onFunction), ...flagged('Specializations', onInner, 'Exports') })).toEqual([]);
+	});
+
+	it('leaves two owners on kinds apart from each other', async () => {
+		expect(await issues({ ...CLEAN, ...flagged('Exports', onFunction), ...flagged('Specializations', onMethod) })).toEqual([]);
+	});
+});
+
 describe('the synonym collision rule', () => {
 	const synonyms = (levels: string, flags = ''): Promise<readonly string[]> =>
 		issues({

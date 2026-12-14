@@ -51,6 +51,9 @@ export function closure(name: string, features: ReadonlyMap<string, Feature>): S
 	return out;
 }
 
+const extending = (descendant: Feature | undefined, ancestor: Feature | undefined, features: ReadonlyMap<string, Feature>): boolean =>
+	descendant !== undefined && ancestor !== undefined && closure(descendant.name, features).has(ancestor.name);
+
 export function plan(source: VocabularySource): Plan {
 	const issues: string[] = [];
 	const notes: string[] = [];
@@ -117,6 +120,7 @@ export function plan(source: VocabularySource): Plan {
 	const flags = new Map([...kinds.keys()].map((path) => [path, flagsOf(path, lines, declarations, owned)] as const));
 	const flagsAt = flagsAtOf(kinds, flags);
 	issues.push(...flagSegments(kinds, flagsAt));
+	issues.push(...flagOwners(declarations, owned, lines, features));
 	issues.push(...synonymCollisions(source.synonyms, kinds, declarations, lines, flagsAt));
 	for (const [path, slots] of owned) {
 		for (const [name, o] of slots) {
@@ -127,11 +131,9 @@ export function plan(source: VocabularySource): Plan {
 				if (by === o.feature || (by === undefined && list.every((d) => d.gated))) continue;
 				const declaring = by ?? kinds.get(other)?.feature;
 				const declarer = by?.name ?? `the kind, which ${owner(declaring)} adds,`;
-				const extending = (descendant: Feature | undefined, ancestor: Feature | undefined): boolean =>
-					descendant !== undefined && ancestor !== undefined && closure(descendant.name, features).has(ancestor.name);
-				if (lines.get(other)?.includes(path) && !extending(declaring, o.feature))
+				if (lines.get(other)?.includes(path) && !extending(declaring, o.feature, features))
 					issues.push(`${o.feature.name} owns ${name} at ${path}, and ${declarer} declares it at ${other}, which inherits it, without extending ${o.feature.name}`);
-				if (lines.get(path)?.includes(other) && !extending(o.feature, declaring))
+				if (lines.get(path)?.includes(other) && !extending(o.feature, declaring, features))
 					issues.push(`${o.feature.name} owns ${name} at ${path}, and ${declarer} declares it at ${other}, which it inherits from, and ${o.feature.name} does not extend ${owner(declaring)}`);
 			}
 		}
@@ -170,6 +172,12 @@ const lastPathSegment = (path: string): string => path.slice(path.lastIndexOf('.
 function aliasIssues(aliases: readonly VocabularyAlias[], kinds: ReadonlyMap<string, Kind>): string[] {
 	const out: string[] = [];
 	const holds = (at: string): boolean => [...kinds.keys()].some((path) => path.startsWith(`${at}.`));
+	const names = (namespace: string, segment: string): boolean =>
+		[...kinds.keys()].some((path) => path.startsWith(`${namespace}.`) && path.slice(namespace.length + 1).split('.').includes(segment));
+	const mayDepart = (alias: VocabularyAlias): boolean => {
+		const [root, segment] = [topSegment(alias.path), lastPathSegment(alias.target)];
+		return (SUB_GRAMMARS.has(root) && topSegment(alias.target) === root) || names(alias.path.slice(0, alias.path.lastIndexOf('.')), segment);
+	};
 	const ownerOf = (alias: VocabularyAlias): string => alias.feature ?? 'the base';
 	const seen = new Map<string, VocabularyAlias>();
 	for (const alias of aliases) {
@@ -182,7 +190,7 @@ function aliasIssues(aliases: readonly VocabularyAlias[], kinds: ReadonlyMap<str
 			out.push(`${alias.path}: its target ${alias.target} is neither a kind nor a namespace`);
 			continue;
 		}
-		if (lastPathSegment(alias.path) !== lastPathSegment(alias.target)) out.push(`${alias.path}: an alias path is its namespace and its target's last segment, and its target is ${alias.target}`);
+		if (lastPathSegment(alias.path) !== lastPathSegment(alias.target) && !mayDepart(alias)) out.push(`${alias.path}: an alias path is its namespace and its target's last segment, and its target is ${alias.target}`);
 		const named = alias.targetName.replace(/\.Any$/, '');
 		const expected = holds(alias.target) ? `${named}.Any` : named;
 		if (alias.targetName !== expected) out.push(`${alias.path}: its target is written V.${alias.targetName}; write V.${expected}, which covers what lies beneath ${alias.target}`);
@@ -318,6 +326,29 @@ function flagsAtOf(kinds: ReadonlyMap<string, Kind>, flags: ReadonlyMap<string, 
 		const at = kindAt(prefix);
 		return new Set(at === undefined ? [] : (flags.get(at)?.keys() ?? []));
 	};
+}
+
+function flagOwners(
+	declarations: ReadonlyMap<string, ReadonlyMap<string, readonly Declaration[]>>,
+	owned: ReadonlyMap<string, ReadonlyMap<string, Owned>>,
+	lines: ReadonlyMap<string, readonly string[]>,
+	features: ReadonlyMap<string, Feature>
+): string[] {
+	const holders = new Map<string, Map<string, Feature | undefined>>();
+	for (const [path, byName] of declarations)
+		for (const [name, list] of byName) {
+			if (!list.some((d) => d.slot.flag)) continue;
+			const at = holders.get(name) ?? new Map<string, Feature | undefined>();
+			holders.set(name, at.set(path, owned.get(path)?.get(name)?.feature ?? list.find((d) => !d.gated)?.by));
+		}
+	const beneathOnly = (path: string, above: string): boolean => path !== above && under(path, above) && lines.get(path)?.includes(above) !== true;
+	return [...holders].flatMap(([name, at]) =>
+		[...at].flatMap(([path, by]) =>
+			[...at]
+				.filter(([above, aboveBy]) => beneathOnly(path, above) && by !== aboveBy && !extending(by, aboveBy, features))
+				.map(([above, aboveBy]) => `${path}: ${owner(by)} declares the modifier ${name}, and ${owner(aboveBy)} declares it at ${above}, above it`)
+		)
+	);
 }
 
 function flagSegments(kinds: ReadonlyMap<string, Kind>, flagsAt: (prefix: string) => ReadonlySet<string>): string[] {
