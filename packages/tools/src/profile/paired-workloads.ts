@@ -9,6 +9,7 @@ import { load } from '../codegen-surface.ts';
 import { SAMPLE_SOURCE } from '../sample-source.ts';
 import { harnessScript, type NodeStorage } from './paired-gate.ts';
 import { arenaClassValues } from './paired-memory.ts';
+import { namedKinds } from './paired-inputs.ts';
 import { KINDS, fixedRowKindOf, kindOrder, stepKindOf, type HeldMode, type RebuiltShape, type WorkerKind } from './paired-kinds.ts';
 import { collectGarbage } from './storage-common.ts';
 
@@ -404,7 +405,9 @@ async function renderWorkload(request: WorkloadRequest, engine: Engine): Promise
 	const { renderModuleFixturesPath } = await load('renderModulePaths');
 	const fixtures = JSON.parse(readFileSync(join(request.tree, renderModuleFixturesPath(request.grammar)), 'utf8')) as { readonly kind: string; readonly input: object }[];
 	const inputs = fixtures.flatMap((fixture) => (fixture.kind === 'render' ? [fixture.input] : []));
-	const digest = batches.hash(inputs);
+	const types = join(request.tree, 'packages', request.grammar, 'dist', 'types.js');
+	const { KIND_NAMES } = (await import(pathToFileURL(types).href)) as { readonly KIND_NAMES: ReadonlyMap<number, string> };
+	const digest = batches.hash(namedKinds(inputs, KIND_NAMES));
 	return {
 		calibrated: true,
 		sample: () => {
