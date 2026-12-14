@@ -220,6 +220,9 @@ export default grammar(enrich(base), wire({
 		// makes a tuple.
 		types: { 'item:/delimiter': preference('Delimiter.None') },
 		tuple_pattern_elements: { 'item:/delimiter': preference('Delimiter.None') },
+		// rustc refuses a comma after a struct literal's base and after a struct
+		// pattern's rest, which are the last element of these lists.
+		field_initializer_list_elements: { 'item:/delimiter': preference('Delimiter.None') },
 
 		_: {
 			'item:/delimiter': preference('Delimiter.TrailingIfBroken'),
@@ -276,7 +279,11 @@ export default grammar(enrich(base), wire({
 		captured_pattern: { '"@"/after': preference('space') },
 		negative_literal: { '"-"/after': preference('tight') },
 		parameters_elements_receiver_group: { '","/after': preference('space') },
-		struct_pattern_elements: { 'item:/start': preference('space'), 'item:/end': preference('space') },
+		struct_pattern_elements: {
+			'item:/start': preference('space'),
+			'item:/end': preference('space'),
+			'item:/delimiter': preference('Delimiter.None')
+		},
 		macro_invocation: { '"!"/before': preference('tight'), '"!"/after': preference('tight') },
 		inner_attribute_item: { '"!"/before': preference('tight') },
 		attributed_enum_variant: { 'attribute_item:/end': preference('newline') },
