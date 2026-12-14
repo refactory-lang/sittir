@@ -110,7 +110,7 @@ A node rendered on its own is laid out from column 0, as its indentation already
 
 ## The conditional trailing separator
 
-`Delimiter` gains `TrailingIfBroken` (4, beside `Leading` 1 and `Trailing` 2). It applies only where the grammar spells an optional trailing separator, the condition `Trailing` already has. A list with it writes the trailing separator when the list is broken, by the writer or as written, and not when it is flat. Every rust list whose grammar spells an optional trailing separator takes it as its default, with two exceptions. Struct field declarations and enum variants keep `Trailing`, as they had before. Tuple types and tuple patterns keep `None`, because there a trailing comma is not neutral: it turns a parenthesized form into a one-element tuple. All of these are comma lists; `where` predicates are the one unbracketed list, and rustfmt writes their trailing comma too. Without a width, that changes bytes only for a list that is broken as written.
+`Delimiter` gains `TrailingIfBroken` (4, beside `Leading` 1 and `Trailing` 2). It applies only where the grammar spells an optional trailing separator, the condition `Trailing` already has. A list with it writes the trailing separator when the list is broken, by the writer or as written, and not when it is flat. Every rust list whose grammar spells an optional trailing separator takes it as its default, with two exceptions. Struct field declarations and enum variants keep `Trailing`, as they had before. Tuple types and tuple patterns keep `None`, because there a trailing comma is not neutral: it turns a parenthesized form into a one-element tuple. Struct expressions' and struct patterns' field lists keep `None` too, because rustc refuses a comma after their base (`S { a: 1, ..b }`) or rest (`S { a, .. }`), each of which can only come last. All of these are comma lists; `where` predicates are the one unbracketed list, and rustfmt writes their trailing comma too. Without a width, that changes bytes only for a list that is broken as written.
 
 A rebuild emitter states no delimiter for a list its source wrote without a trailing separator. The default writes none while the list stays flat, and a list rustfmt left without one is flat. A list written broken without a trailing separator rebuilds with one when it breaks, a semantically neutral difference. A list written with one keeps `Trailing`.
 
@@ -152,13 +152,13 @@ flowchart LR
 1. `render.layout.width` in rust's and typescript's `Options`, admitted by `layout: { newline: 'lists' }` in their grammars.
 2. Run sites, `<list path>/(K)/run/after`, wherever a grammar declares them.
 3. `Delimiter.TrailingIfBroken`.
-4. Rust's lists with an optional trailing separator default to `TrailingIfBroken`, except struct fields and enum variants (`Trailing`) and tuple types and patterns (`None`).
+4. Rust's lists with an optional trailing separator default to `TrailingIfBroken`, except struct fields and enum variants (`Trailing`), and tuple types and patterns and struct expressions' and patterns' field lists (`None`).
 5. A node rendered on its own is laid out by width, from column 0.
 
 ## Verification
 
 - **Unset is unchanged.** With no width and no run site set, every generated render and every validation row is byte-identical, and the paired benchmark shows no regression beyond its A/A floor.
-- **Legality.** Breaking every eligible gap of every list in every validator case, in rust and typescript, leaves every validation count unchanged.
+- **Legality.** Breaking every eligible gap of every list in every validator case, in rust and typescript, leaves every validation count unchanged, except round-trip matches that differ only by the trailing separator `TrailingIfBroken` writes in a broken list. Each of those is listed with that cause.
 - **Runs.** Unit tests:
   - a boundary takes its run;
   - a same-kind gap keeps its seat;
