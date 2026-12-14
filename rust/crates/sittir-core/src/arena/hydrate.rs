@@ -326,18 +326,17 @@ struct OpenRun {
     /// (`OpenRun::states`).
     cell: Option<CellShape>,
     /// Each child record a cell of the record names, with the cell's site,
-    /// in the order the walk writes the cells.
+    /// in the order the walk writes the cells until `leave_named_out` puts
+    /// them in address order.
     named: Vec<(CellSite, Address)>,
     /// Each node an item of the record's lists sets apart from the item
     /// after it (`Hydration::set_apart`), as this run names it, with the
     /// blank line's kind and where the item ends: the record's end names it
     /// as the written run does (`Hydration::end_apart`).
     apart: Vec<(super::NodeSite, crate::layout_kinds::LayoutKinds, u32)>,
-    /// The entries at the top of the run, and the child records the cells
-    /// name in address order with their cells' sites: room
-    /// `leave_named_out` reuses.
+    /// The entries at the top of the run, in run order: each one met with no
+    /// row open (`OpenRun::meet`).
     tops: Vec<usize>,
-    sorted: Vec<(Address, CellSite)>,
 }
 
 impl OpenRun {
@@ -345,7 +344,7 @@ impl OpenRun {
     /// whose walk ended, emptied.
     fn reopened(spare: Option<OpenRun>, at: Address, entering: Option<(NodeIndex, NodeFacts)>, own: i32, within: bool) -> OpenRun {
         let Some(mut run) = spare else {
-            return OpenRun { at, index: entering.map(|(index, _)| index), facts: entering.map(|(_, facts)| facts), entries: Vec::new(), rows: Vec::new(), last: None, early: Vec::new(), beside: Vec::new(), passes: Vec::new(), met: Vec::new(), depth: own, own, within, units: Vec::new(), numbers: Vec::new(), numbered: false, at_site: None, cell: None, named: Vec::new(), apart: Vec::new(), tops: Vec::new(), sorted: Vec::new() };
+            return OpenRun { at, index: entering.map(|(index, _)| index), facts: entering.map(|(_, facts)| facts), entries: Vec::new(), rows: Vec::new(), last: None, early: Vec::new(), beside: Vec::new(), passes: Vec::new(), met: Vec::new(), depth: own, own, within, units: Vec::new(), numbers: Vec::new(), numbered: false, at_site: None, cell: None, named: Vec::new(), apart: Vec::new(), tops: Vec::new() };
         };
         run.entries.clear();
         run.rows.clear();
@@ -357,6 +356,7 @@ impl OpenRun {
         run.numbers.clear();
         run.named.clear();
         run.apart.clear();
+        run.tops.clear();
         OpenRun { at, index: entering.map(|(index, _)| index), facts: entering.map(|(_, facts)| facts), last: None, depth: own, own, within, numbered: false, at_site: None, cell: None, ..run }
     }
 
@@ -407,25 +407,27 @@ impl OpenRun {
     fn leave_named_out(&mut self, shape: Option<super::RecordShape>, held_by_error: bool) {
         let rows = !(self.within || held_by_error || self.facts.is_some_and(|facts| facts.holds_error)) && self.beside.iter().any(|beside| beside.stated);
         let Some(shape) = shape.filter(|_| rows || !self.named.is_empty()) else { return };
-        let (mut tops, mut sorted) = (std::mem::take(&mut self.tops), std::mem::take(&mut self.sorted));
-        tops.clear();
-        sorted.clear();
-        sorted.extend(self.named.iter().map(|&(site, at)| (at, site)));
-        sorted.sort_unstable();
-        let mut entry = 0;
-        while entry < self.entries.len() {
-            tops.push(entry);
-            entry += 1 + match self.entries[entry] {
-                RunEntry::Row { inner, .. } => inner as usize,
-                RunEntry::Record { .. } => 0,
-            };
+        let tops = std::mem::take(&mut self.tops);
+        self.named.sort_unstable_by_key(|&(_, at)| at);
+        #[cfg(feature = "read-debug-checks")]
+        {
+            let mut walked = Vec::new();
+            let mut entry = 0;
+            while entry < self.entries.len() {
+                walked.push(entry);
+                entry += 1 + match self.entries[entry] {
+                    RunEntry::Row { inner, .. } => inner as usize,
+                    RunEntry::Record { .. } => 0,
+                };
+            }
+            assert_eq!(tops, walked, "the entries a run's walk met with no row open are the run's top");
         }
         let rows = rows
             && (0..self.entries.len()).all(|entry| match self.entries[entry] {
                 RunEntry::Row { facts, site, .. } if self.writes(entry) => site.is_some() && !(facts.missing || facts.holds_error || facts.extra) && tops.binary_search(&entry).is_ok(),
                 _ => true,
             });
-        let named = |at: Address| sorted.binary_search_by_key(&at, |&(at, _)| at).ok().map(|found| sorted[found].1);
+        let named = |at: Address| self.named.binary_search_by_key(&at, |&(_, at)| at).ok().map(|found| self.named[found].0);
         let site_of = |entry: usize| match self.entries[entry] {
             RunEntry::Record { at } => named(at),
             RunEntry::Row { site, .. } if self.writes(entry) => site,
@@ -463,7 +465,7 @@ impl OpenRun {
             }
             self.numbered = false;
         }
-        (self.tops, self.sorted) = (tops, sorted);
+        self.tops = tops;
     }
 
     /// Whether the entry at `entry` is a row holding a written entry.
@@ -612,6 +614,9 @@ impl OpenRun {
         }
         if let Some(found) = self.early.iter().position(|&(index, ..)| index == kid.index) {
             let (_, at, edges) = self.early.swap_remove(found);
+            if self.rows.is_empty() {
+                self.tops.push(self.entries.len());
+            }
             self.passes.extend(edges.map(|edges| (self.entries.len(), edges)));
             self.entries.push(RunEntry::Record { at });
             self.beside.push(beside);
@@ -621,6 +626,9 @@ impl OpenRun {
         let kept = self.rows.last().is_none_or(|&(open, _)| self.beside[open].kept);
         self.beside.push(Beside { kept, ..beside });
         let entry = self.entries.len();
+        if self.rows.is_empty() {
+            self.tops.push(entry);
+        }
         self.numbered = false;
         self.entries.push(RunEntry::Row { facts, span: kid.span(), inner: 0, site: None });
         self.rows.push((entry, kid.index.get() + kid.count));
@@ -1656,6 +1664,7 @@ mod tests {
         let mut run = OpenRun::reopened(None, Address(1), None, 0, false);
         for (at, &(word, item)) in (0..).zip(sites) {
             let record = Address(100 + at);
+            run.tops.push(run.entries.len());
             run.entries.push(RunEntry::Record { at: record });
             run.beside.push(beside(at));
             run.named.push((CellSite { word, item }, record));
@@ -1690,6 +1699,7 @@ mod tests {
     fn every_entry_stays_where_a_named_record_lies_below_the_run_s_top() {
         let mut run = OpenRun::reopened(None, Address(1), None, 0, false);
         let facts = NodeFacts { kind: KindId(8), field: None, alias: None, named: true, extra: false, missing: false, holds_error: false, abuts_next: false };
+        run.tops.push(0);
         run.entries.push(RunEntry::Row { facts, span: Span { start: 0, end: 4 }, inner: 1, site: None });
         run.beside.push(beside(0));
         run.entries.push(RunEntry::Record { at: Address(100) });
