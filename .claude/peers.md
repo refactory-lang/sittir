@@ -29,11 +29,17 @@ For every peer:
     - **After the user answers**, send brainstorm the user's words and the date. Brainstorm writes the ruling into the spec on master and carries it to any other peer it touches. Build on it once you have sent it. Your PR cites the spec section, not your session.
     - **Two kinds still go through brainstorm.** A merge question goes there, since brainstorm checks the base, the threads, the review section and the tree before asking. So does a question that spans peers.
 
+11. **A Codex review's broker stops when the review reports** (the user, 2026-10-19 and 2026-10-20). The Codex plugin keeps one broker per worktree, with a `codex app-server` and MCP workers under it, and it outlives the review: idle brokers pile up across runs, pin the worktree, and go stale at the next Codex upgrade, which breaks the next review. Read the review's output, then stop your tree's broker before anything else, and again before removing the tree:
+    ```
+    echo '{"hook_event_name":"SessionEnd","cwd":"<absolute worktree path>"}' | CLAUDE_PLUGIN_DATA=~/.claude/plugins/data/codex-openai-codex node ~/.claude/plugins/cache/openai-codex/codex/<version>/scripts/session-lifecycle-hook.mjs SessionEnd
+    ```
+    Without `CLAUDE_PLUGIN_DATA` the hook finds no broker and does nothing. Once the tree is gone the hook resolves the main checkout instead, so a broker left in a removed tree is stopped by its pid (`kill -TERM`, which closes its app-server), and its `state/<tree>-<hash>/broker.json` is deleted.
+
 For `sittir-brainstorm`:
 
-11. **A ruling goes into the spec first,** and the plan task if it changes the work. That includes a ruling a peer relays from the user under rule 10, recorded on the day it arrives. The message to a peer then cites the path and section; it doesn't carry the ruling as its only copy.
-12. **A new design that changes an existing spec** amends that spec, or is linked from it with the superseded sentences named.
-13. **This table changes with the work.** A row is updated in the same commit that hands a peer a new task.
+12. **A ruling goes into the spec first,** and the plan task if it changes the work. That includes a ruling a peer relays from the user under rule 10, recorded on the day it arrives. The message to a peer then cites the path and section; it doesn't carry the ruling as its only copy.
+13. **A new design that changes an existing spec** amends that spec, or is linked from it with the superseded sentences named.
+14. **This table changes with the work.** A row is updated in the same commit that hands a peer a new task.
 
 ## Bindings
 
