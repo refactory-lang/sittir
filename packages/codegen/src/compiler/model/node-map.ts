@@ -546,13 +546,22 @@ function valueKind(v: NodeOrTerminal): string | undefined {
 	return isNodeRef(v) ? storageKindOfRef(v.node) : undefined;
 }
 
-function sequenceValues([rest, last]: readonly [AssembledNonterminal, AssembledNonterminal]): NodeOrTerminal[] {
-	const settled = rest.values.map(({ final: _final, ...v }) => v as NodeOrTerminal);
+function sequencedValues([rest, last]: readonly [readonly NodeOrTerminal[], readonly NodeOrTerminal[]]): NodeOrTerminal[] {
+	const settled = rest.map(({ final: _final, ...v }) => v as NodeOrTerminal);
 	const finalSeat =
-		rest.values.every((v) => isListValue(v) && v.final !== true) &&
-		last.values.every((v) => isSingle(v.multiplicity) && isNodeRef(v)) &&
-		last.values.some((v) => !rest.values.some((r) => valueKind(r) === valueKind(v)));
-	return dedupeValues([...settled, ...(finalSeat ? last.values.map((v) => ({ ...v, final: true as const })) : last.values)]);
+		rest.every((v) => isListValue(v) && v.final !== true) &&
+		last.every((v) => isSingle(v.multiplicity) && isNodeRef(v)) &&
+		last.some((v) => !rest.some((r) => valueKind(r) === valueKind(v)));
+	return dedupeValues([...settled, ...(finalSeat ? last.map((v) => ({ ...v, final: true as const })) : last)]);
+}
+
+function sequenceValues([rest, last]: readonly [AssembledNonterminal, AssembledNonterminal]): NodeOrTerminal[] {
+	return sequencedValues([rest.values, last.values]);
+}
+
+export function finalSeatValuesOf({ values, finalKinds }: { readonly values: readonly NodeOrTerminal[]; readonly finalKinds: readonly string[] }): NodeOrTerminal[] {
+	const rest = values.filter((v) => !finalKinds.includes(valueKind(v) ?? '')).map((v) => ({ ...v, multiplicity: 'array' as const }));
+	return sequencedValues([rest, values.map((v) => ({ ...v, multiplicity: 'single' as const }))]);
 }
 
 function mergedSlot([existing, f]: readonly [AssembledNonterminal, AssembledNonterminal], ctx: SlotFoldCtx): AssembledNonterminal {
@@ -3112,6 +3121,7 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 	readonly separatorCandidateKindNames: readonly string[];
 	readonly nonEmpty: boolean;
 	readonly terminatedSeparator: boolean;
+	readonly singleElementNoTrailingKinds: readonly string[];
 	readonly separator: string | undefined;
 	resolvedDelimiterArm?: string;
 
@@ -3144,17 +3154,20 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 			},
 			rule
 		);
-		this.elements = deriveValuesForRule(
+		const elements = deriveValuesForRule(
 			rule,
 			{ ...ctx, stampArmFieldNamesAsParseName: true },
 			rule.multiplicity === 'nonEmptyArray' ? 'nonEmptyArray' : 'array'
 		);
+		const finalKinds = rule.separator?.finalKinds;
+		this.elements = finalKinds === undefined ? elements : finalSeatValuesOf({ values: elements, finalKinds });
 		this.separatorCandidates = (separatorRule === undefined ? [] : separatorArmsOf(separatorRule).tokens).map(
 			(arm): SeparatorCandidate => (arm.type === STRING ? { type: STRING, value: arm.value } : { type: SYMBOL, name: arm.name, kindId: arm.kindId })
 		);
 		this.separatorCandidateKindNames = this.separatorCandidates.map((arm) => (arm.type === STRING ? arm.value : arm.name));
 		this.nonEmpty = rule.multiplicity === 'nonEmptyArray';
 		this.terminatedSeparator = rule.separator?.terminated === true;
+		this.singleElementNoTrailingKinds = rule.separator?.singleElementNoTrailingKinds ?? [];
 		this.separator = canonicalSeparatedListField(this).separator;
 	}
 

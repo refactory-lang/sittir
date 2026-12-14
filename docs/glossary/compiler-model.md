@@ -2669,6 +2669,8 @@ all read it.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::constructor`
 
+A list whose separator stamp names `finalKinds` holds its elements as a final seat (`finalSeatValuesOf`): the kinds outside `finalKinds` before the last element, every kind at it. The element slot `collect-slots.ts::buildSlot` derives takes the same split, so `elements` and the slot agree.
+
 #### body
 
 ```text
@@ -2697,9 +2699,11 @@ required separator after the first element, so one element is that kind only
 with its trailing separator (`(x,)` is a tuple, `(x)` is not). The render
 module compiles it into the list's trailing condition: exactly one element
 renders the separator whatever the `delimiter` option says, for a built list
-and for a parsed one cut down to one element alike. With more elements the
-option decides. Nothing else reads the fact, and the factory accepts one
-element without the option.
+and for a parsed one cut down to one element alike, unless that element is of
+a kind the list writes alone (`singleElementNoTrailingKinds`). With more
+elements the option decides. The factory accepts one element without the
+option, and the bindings give a trailing-separator flag on such a list its
+items, so the flag reads the separator only from two elements on.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::startsImmediateWhenPresent`
 
@@ -8221,3 +8225,19 @@ The storage kind name of a node reference whose storage kind differs from its pa
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::registered`
 
 Whether the slot is a registered slot of a node that has a factory: the factory map's own answer, stamped with the slot's other factory facts when the surface is derived. It is a different fact from `registeredOption`, which is the option's form: a delimiter facet slot is registered with no option.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::singleElementNoTrailingKinds`
+
+The kinds a terminated list writes alone: a single element of one of them renders no separator after it (rust's `(..)`, beside `(p,)`). Read from link's separator stamp; empty for a list with none. The render module asks the single element's kind (`KindTest::kind_in`) only for a list that stamps one, so every other list's trailing condition is unchanged; a separator read from the source is still written.
+
+### `packages/codegen/src/compiler/model/node-map.ts::finalSeatValuesOf`
+
+The values of a list's element slot whose last position adds `finalKinds`: the elements before the last take the kinds outside `finalKinds`, as list values, and the last takes every kind, as the final seat (`sequencedValues`). `AssembledList`'s `elements` and its element slot (`collect-slots.ts::buildSlot`) both come from it, so every reader of either sees the same final seat.
+
+### `packages/codegen/src/compiler/model/node-map.ts::sequencedValues`
+
+The values of a slot written in two parts in sequence: the earlier part's values with no `final` stamp, then the later part's, stamped `final` when the earlier part holds only list values, the later only single node references, and the later adds a kind (a final seat). A slot merged from two same-named parts (`sequenceValues`) and a list's element slot stamped with `finalKinds` (`finalSeatValuesOf`) take their final seat here.
+
+### `packages/codegen/src/compiler/model/node-map.ts::sequenceValues`
+
+The values of a slot merged from two same-named parts written in sequence (`mergedSlot`): `sequencedValues` over the two parts' values.

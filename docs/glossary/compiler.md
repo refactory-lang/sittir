@@ -1243,6 +1243,8 @@ Relaxes a slot that some arm of its choice doesn't hold: the slot is no longer r
  */
 ```
 
+A separator stamp that names `finalKinds` makes the slot's values a final seat (`node-map.ts::finalSeatValuesOf`) before the list facts are stamped, so only the values before the last carry the separator, as in a compound final seat.
+
 #### body
 
 ```text
@@ -2213,7 +2215,10 @@ afterwards on its own. The separator's flanks come from the recognizer
   `repeat1`, with the flank the neighbouring member adds. A `tail` list is
   valid with no element (an empty `macro_rules! m {}` body), so it stays a
   plain `repeat`; it is not `terminated`, because a lone element can be the
-  unterminated tail.
+  unterminated tail. A `tail` list with a `final` position is a `repeat1` of
+  that position's rule, so every element reads as any kind the list holds,
+  and its separator carries `finalKinds`, which slot derivation reads into a
+  final seat (`finalSeatValuesOf`).
 
 The `terminated` form is not read here; it is lifted for a whole seq only, by
 `liftTerminatedList`.
@@ -5086,10 +5091,13 @@ since the parser never mints the aliased node.
 
 ### `packages/codegen/src/compiler/link.ts::liftTerminatedList`
 
-Lifts a seq that is a `terminated` separated list (a list whose first element
+Lifts a body that is a `terminated` separated list (a list whose first element
 carries a required separator) to one `repeat1` with
 `separator: { value, trailing: 'optional', terminated: true }`, kept as the
-sole member of the seq. The form is read from `separatedListBodyInfo`, the same
+sole member of a seq. The body is the list's seq, or a choice of it and
+elements written alone: then the stamp also names their kinds as
+`singleElementNoTrailingKinds`, and the choice becomes that seq.
+`liftSeparators` tries a choice here before it lifts the choice's arms. The form is read from `separatedListBodyInfo`, the same
 recognizer enrich used on the same body, so it matches either spelling (the
 suffix one and the choice one) and link holds no window of its own for it.
 

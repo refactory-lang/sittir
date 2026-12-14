@@ -626,7 +626,7 @@ The generated line that hands a call's input to the current engine handle: `curr
 
 ### `packages/codegen/src/emitters/factories.ts::listStructureRow`
 
-A separated list's structure row: a non-empty list's elements, under its content key, must hold an item (`<kind>.elements`). Its elements are also the row's one list, taken from index 0, with holes where the element slot admits them. Its elements' fold positions (`foldPlacementsOf`) and, for a list fold, its narrowings (`foldNarrowingRows`) are recorded as a compound row's are.
+A separated list's structure row: a non-empty list's elements, under its content key, must hold an item (`<kind>.elements`). Its elements are also the row's one list, taken from index 0, with holes where the element slot admits them. A list whose last element takes a kind of its own rows that final seat (`finalRowsOf`), as a compound slot does. Its elements' fold positions (`foldPlacementsOf`) and, for a list fold, its narrowings (`foldNarrowingRows`) are recorded as a compound row's are.
 
 ### `packages/codegen/src/emitters/factories.ts::structureRow`
 
@@ -2474,6 +2474,13 @@ site's `node.<site>()`). A seam is not bound as a local at all:
 `printRustBody` prints it directly as a site call; a body naming a seam the
 node has no spacing site for is an error, like a slot naming a field the
 node doesn't have.
+
+A terminated list's trailing condition renders the separator after a single
+element (`AssembledList::singleElementNeedsTrailing`), or when the read or
+built `delimiter` says so. For a list with `singleElementNoTrailingKinds` the
+single element must also not be of one of those kinds, asked through
+`KindTest::kind_in` on the list's first item: one kind compare, made only when
+the list holds one element.
 
 A required slot with a node field is its accessor's value
 (`let name = node.name();`), since a child is `Render` on its own.
@@ -9041,6 +9048,8 @@ Wraps an element type in parentheses only when it has a union at its top level. 
  */
 ```
 
+A list whose element slot has a final seat (`finalSeatOf`) types its elements as the repeated kinds, then the last (`slotListTypeOf`): `[...Admit<T.Pair>[], Admit<T.Pair | T.Rest>]` refuses a rest before a pair and a second rest at compile time. The strict, raw and storage forms all take that shape; every other list keeps `arrayTypeOf`.
+
 #### body
 
 ```text
@@ -14328,6 +14337,10 @@ The declared type a positional or list builder's refusal walks for a slot that r
 ### `packages/codegen/src/emitters/factories.ts::WORD_TEXT_PARAMS`
 
 The type parameters of a word kind's leaf builders: `<const W extends string>`, so the text a caller passes is inferred as its literal and the builder returns `LeafLiteral<Kind, W>`. A word placed in a slot is then checked against the words the slot refuses at compile time. Text known only as `string` stays `string` and is checked at run time where the word is made. The guarded builder narrows its own parameter to `W extends <reserved words> ? never : W`.
+
+### `packages/codegen/src/emitters/factories.ts::finalRowsOf`
+
+The structure row of a slot's final seat (`finalSeatOf`), or none when it has no final seat: its storage key, its label, and the kind ids of its rest and last seats. A compound slot (`compoundStructureRow`) and a list's elements (`listStructureRow`) row their final seat with it, and `common/src/verify-structure.ts::checkFinal` checks it in the `'runtime'` mode: an element before the last of a kind only the last takes is refused.
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 

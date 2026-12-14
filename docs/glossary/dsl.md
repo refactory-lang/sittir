@@ -488,9 +488,10 @@ re-run disqualifies the same bare symbols the first run did.
  */
 ```
 
-A seq that is a `terminated` separated list (`separatedListBodyInfo`) is
-returned as it is: the whole seq is the list, so the choice after its first
-element is not a set of arms to mint and nothing inside it is hoisted. Without
+A body whose choices are list positions (`choicesAreListPositions`) is
+returned as it is: a `terminated` list, in either spelling or beside elements
+written alone, or a list with a `final` position. The whole body is the list,
+so its choices are not sets of arms to mint and nothing inside it is hoisted. Without
 this the arm holding the further elements would become a kind of its own and
 the list would be split across two nodes.
 
@@ -1675,6 +1676,8 @@ literal text of a keyword-shaped rule body (STRING, TOKEN- or prec-wrapped).
  */
 ```
 
+It compares every fact the separator carries: its flanks, `terminated`, and the kinds `finalKinds` and `singleElementNoTrailingKinds` name, in order. Two lists that differ in only one of those are different lists.
+
 ### `packages/codegen/src/dsl/rule-patterns.ts::rulesEqual`
 
 ```text
@@ -2626,9 +2629,10 @@ itself a CHOICE, which `visit` recurses into so only the innermost arms are
 labelled. A choice with fewer than two non-blank members is walked but not
 labelled. A bare SYMBOL naming a hoisted choice-holding rule is labelled as
 a stand-in for that choice (`isHoistedChoiceGroup`); `SLOT_BOUNDARIES` stop
-the walk. A seq that is a `terminated` list (`separatedListBodyInfo`) is not
-entered: the choice after its first element is the list's own spelling, not a
-set of variants. The label is `labelOf(owner, armDisplayOf(core), <owner is in
+the walk. A body whose choices are list positions (`choicesAreListPositions`) is not
+entered, and this is asked before a choice is labelled: a terminated list's
+choices and a final position are the list's own spelling, not sets of
+variants. The label is `labelOf(owner, armDisplayOf(core), <owner is in
 supertypeOwners>)`, written and recorded by `withAutomaticLabel`.
 
 ### `packages/codegen/src/dsl/automatic-variants.ts::stampAutomaticVariants`
@@ -3977,6 +3981,9 @@ grammar's parser keeps the spelling its upstream wrote:
 
 `flatMembers` is the body's members as written.
 
+A `tail` list may instead end in a required last position that takes a kind
+of its own, with an optional separator after it (`final`).
+
 ### `packages/codegen/src/dsl/rule-patterns.ts::SeparatedListBodyInfo::element`
 
 ```text
@@ -3999,8 +4006,9 @@ grammar's parser keeps the spelling its upstream wrote:
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::isInlineSafe`
 
-A seq that is a `terminated` separated list (`separatedListBodyInfo`) is never
-inline-safe. Its last member is an optional ELEMENT, not an optional
+A body whose choices are list positions (`choicesAreListPositions`: a
+`terminated` list, or one with a `final` position) is never inline-safe. A
+terminated list's last member is an optional ELEMENT, not an optional
 separator, so the separator-flank test (`seqHasGenuineSeparatorVariability`)
 does not see that the list carries per-instance data (whether the last element
 has its separator); asking the form directly does. This is what makes
@@ -4089,6 +4097,14 @@ or after the last, and whether it is `mandatory` or `optional`), and `carrier`
 (the nested seq the list was written as, when it was). Link builds its
 canonical repeat from these (`separatedListAt`); the `terminated` form sets
 none of them.
+
+Two readings say what a list's positions add beyond one element kind. A
+`tail` list whose last element is required and takes a kind the repeated
+element does not, `[repeat(seq(elem, sep)), choice(elem, …), optional(sep)?]`,
+carries that last position as `final` and the kinds only it takes as
+`finalKinds` (`finalKindsOf`). A choice of a terminated list and elements
+written alone, `choice(<terminated>, $.rest)`, is that terminated list with
+`singleElementNoTrailingKinds` naming them (`terminatedBesideLoneElements`).
 
 #### body
 
@@ -9138,6 +9154,38 @@ The member indices of the empty choices (`isEmptyChoice`) that `optionalContentO
 ### `packages/codegen/src/dsl/rule-patterns.ts::canonicalRuleForm`
 
 The nested form `ruleKey` serializes: type, name, value, named flag, separator fact and children, from the fields both runtimes agree on. A blank arm (`isBlankArm`: `BLANK` or an empty `seq()`) is one `BLANK` form, and a choice with a blank arm is the `OPTIONAL` form over its other arms (`optionalContentOf` with `isBlankArm`), so the two spellings of an optional key alike. An empty `choice()` is neither: it keys as the `CHOICE` it is, and a choice holding one is not read as an optional. Tree-sitter reads an empty choice as matching nothing, so a pass that shares or replaces a body by its key (a clause-hoist or group mint, a `groups:` pattern, a list fold, `lead`) never takes a body holding `choice()` for one holding `blank()`. After the compile boundary every blank is an empty `CHOICE`, so the compile side's keys do not change.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::SeparatedListBodyInfo::final`
+
+The last position of a `tail` list when it is required and takes a kind the repeated element does not: `[repeat(seq(elem, sep)), choice(elem, …), optional(sep)?]`, python's `{"k": v, **rest}`. Link lowers the list's element as this rule, so any element reads as any kind the list holds, and stamps the kinds only it takes (`finalKinds`) for the element slot's final seat.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::SeparatedListBodyInfo::finalKinds`
+
+The kinds only the `final` position takes: each of its arms that is not the repeated element (or one of the element's arms), each a visible symbol (`finalKindsOf`). A last position that adds no kind, or adds a hidden symbol or a literal, is not this form, so the body is read as it was before: no list.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::SeparatedListBodyInfo::singleElementNoTrailingKinds`
+
+The kinds a `terminated` list writes alone with no separator after them: the body is a choice of the terminated list and those arms, each a visible symbol the list's element admits (`admitsSymbol`), as rust's `choice(<tuple form>, $.remaining_field_pattern)` makes `(..)` a one-element tuple. A choice whose other arm is no element kind is not a list. Link stamps it on the list's separator.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::visibleSymbolOf`
+
+The kind a visible symbol reference names (`refKind`), through precedence wrappers; undefined for an alias, a hidden symbol or a literal. The list readings name a kind only by a reference the slot derivation stores under that kind's own name.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::admitsSymbol`
+
+Whether a list element admits the visible symbol `name`: through fields, precedence wrappers and choice arms, and into a hidden rule or a supertype by its body (`SymbolSource.rules`), each followed once. A visible symbol other than `name` is another kind and admits nothing more.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::finalKindsOf`
+
+The kinds a last position adds to a list's repeated element: the last position is a choice holding the element (each of the element's arms, when the element is a choice), and every other arm is a visible symbol (`visibleSymbolOf`). Undefined when it adds none or adds anything else.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::terminatedBesideLoneElements`
+
+Reads a choice of one terminated list (`terminatedListOf`) and elements written alone as that list: its own reading, with `singleElementNoTrailingKinds` naming the other arms. Each other arm must be a visible symbol the list's element admits; otherwise the choice is no list. `separatedListBodyInfo` tries it first, so enrich and link read the choice the same way.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::choicesAreListPositions`
+
+Whether a list reading's choices are positions of the list itself rather than arms to choose between: a `terminated` list (its choice spelling, and a choice of it beside elements written alone) and a list with a `final` position. Enrich mints no arm and labels no variant inside such a body (`enrich.ts::applyClauseHoist`, `automatic-variants.ts::stampRuleVariants`), and an optional one is never inline-safe (`isInlineSafe`), so it hoists as a list kind of its own. Link recognizes the body as written and lowers it to one list.
 
 ### `packages/codegen/src/dsl/symbol-table.ts::CEnumEntry`
 

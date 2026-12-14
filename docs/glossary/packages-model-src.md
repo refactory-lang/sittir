@@ -1419,6 +1419,8 @@ tree-sitter's end-of-input rule, in every phase's union. It matches no text, tak
  *  position. */
 ```
 
+Beside its flanks and `terminated`, it carries the kinds a list's positions add: `finalKinds` (only its last element takes them) and `singleElementNoTrailingKinds` (a terminated list writes them alone). They ride the separator because link's list lowering is where the recognizer's reading becomes a stamp every later phase carries.
+
 ### `packages/model/src/rule.ts::FieldRule`
 
 ```text
@@ -2235,6 +2237,14 @@ The fields simplify stripped from under the rule because each held one fixed wor
 ### `packages/model/src/rule.ts::Placement`
 
 The fact that a narrow placed this string or alias at a site through a supertype: the kind the narrow is reported on (`ownerKind`), the entry's name (`entry`) and the outermost supertype. It is kept in the rule's annotation bag, so it travels with the node and reaches `grammar.json`.
+
+### `packages/model/src/rule.ts::RuleSeparator::finalKinds`
+
+The kinds only a list's last element takes. Link stamps it from the recognizer (`SeparatedListBodyInfo::finalKinds`) on a list whose element rule is its last position's; slot derivation reads it into the element slot's final seat (`finalSeatValuesOf`).
+
+### `packages/model/src/rule.ts::RuleSeparator::singleElementNoTrailingKinds`
+
+The kinds a terminated list writes alone, with no separator after a single element of one of them. Link stamps it from the recognizer (`SeparatedListBodyInfo::singleElementNoTrailingKinds`); `AssembledList::singleElementNoTrailingKinds` reads it.
 
 ### `packages/model/src/rule-annotations-brand.ts::RuleAnnotations`
 

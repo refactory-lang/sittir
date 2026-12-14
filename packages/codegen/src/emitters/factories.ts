@@ -1993,12 +1993,7 @@ export function compoundStructureRow(
 	const arrival = configFirst ? 'key' : leadingOptions === undefined ? 0 : 1;
 	const lists = stored.filter(isMultiple).map((f) => [f.propertyName, hasOptionalElements(f), arrival] as const);
 	const options = optionKeysOf(nodeStorage);
-	const final = stored.flatMap((f) => {
-		const seat = finalSeatOf(f);
-		if (seat === undefined) return [];
-		const label = `${node.kind}.${f === spreadFacts?.slot ? 'children' : f.propertyName}`;
-		return [[f.storageKey, label, slotNodeKindIds(seat.rest, nodeMap) ?? [], slotNodeKindIds(seat.last, nodeMap) ?? []] as const];
-	});
+	const final = stored.flatMap((f) => finalRowsOf(f, f.storageKey, `${node.kind}.${f === spreadFacts?.slot ? 'children' : f.propertyName}`, nodeMap));
 	const hoisted = stored.flatMap((f) => {
 		const chain = wrapperChainFor(nodeMap, node.kind, f.name);
 		const kinds = chain === undefined ? undefined : hoistedKindIds(chain, nodeMap);
@@ -2177,11 +2172,17 @@ export function admitStatement(
 	return [`  currentHandle()?.admit?.(${kindDiscriminantExpr(kind, nodeMap, kindEntries)}, ${args}${keys});`];
 }
 
+function finalRowsOf(slot: AssembledNonterminal, storageKey: string, label: string, nodeMap: NodeMap): NonNullable<StructureRow['final']> {
+	const seat = finalSeatOf(slot);
+	return seat === undefined ? [] : [[storageKey, label, slotNodeKindIds(seat.rest, nodeMap) ?? [], slotNodeKindIds(seat.last, nodeMap) ?? []]];
+}
+
 export function listStructureRow(node: AssembledList | AssembledAlias<AssembledList>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): StructureRow | undefined {
 	const nodeStorage = storageNodeOf(node);
 	const elements = canonicalSeparatedListField(nodeStorage);
 	return structureRow(node.kind, {
 		nonEmpty: nodeStorage.nonEmpty ? [[listContentStorageKey(nodeStorage), `${node.kind}.elements`]] : [],
+		final: finalRowsOf(elements, listContentStorageKey(nodeStorage), `${node.kind}.elements`, nodeMap),
 		...slotStorageChecks([[elements, listContentStorageKey(nodeStorage)]], node.typeName, nodeMap),
 		folds: foldPlacementsOf(elements, listContentStorageKey(nodeStorage), `${node.kind}.elements`, nodeMap, kindEntries),
 		narrowings: foldNarrowingRows(node, nodeMap, kindEntries),
@@ -3438,18 +3439,22 @@ export function separatedListSurface(
 	}
 	const strictElemType = admitNodes(elemType);
 	const elemTypeForArray = strictElemType;
-	const elementsType = arrayTypeOf(nodeStorage.nonEmpty, strictElemType, 'mutable');
+	const seated = finalSeatOf(contentSlot) !== undefined;
+	const listType = (whole: string, seat: (slot: AssembledNonterminal) => string): string =>
+		seated ? slotListTypeOf(contentSlot, seat, 'mutable') : arrayTypeOf(nodeStorage.nonEmpty, whole, 'mutable');
+	const storageOf = (slot: AssembledNonterminal): string => fieldElementType(slot, nodeMap, kindEntries);
+	const rawOf = (slot: AssembledNonterminal): string => withAdmittedTypes(storageOf(slot), slot, nodeMap);
 	return {
 		elemType,
 		storageElemType: baseElemType,
 		elemTypeForArray,
 		strictElemType,
 		looseElemTypeForArray: parenthesizeUnion(looseElemType),
-		elementsType,
-		rawElementsType: arrayTypeOf(nodeStorage.nonEmpty, elemType, 'mutable'),
+		elementsType: listType(strictElemType, (slot) => admitNodes(rawOf(slot))),
+		rawElementsType: listType(elemType, rawOf),
 		...listOptionParts(nodeStorage, nodeMap, kindEntries),
 		wrapper,
-		storageElementsType: arrayTypeOf(nodeStorage.nonEmpty, baseElemType, 'mutable')
+		storageElementsType: listType(baseElemType, storageOf)
 	};
 }
 
