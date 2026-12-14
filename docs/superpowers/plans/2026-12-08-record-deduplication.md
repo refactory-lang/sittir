@@ -335,7 +335,7 @@ The rest is Task 19, the next PR from master (the user, 2026-12-12: "Land the ga
 
 ### Task 19: The commented list's build, continued
 
-**Status:** not started; the next PR from master after the deduplication PR merges (the user, 2026-12-12: "Land the gain, continue next"). Arena storage slower than object storage on any workflow is a defect (the user, 2026-11-09).
+**Status:** Step 1 is done and Step 2 is in work on `perf/commented-list-build`. The user picked "B + C, keep the ruling" on 2026-12-14, knowing that neither reaches object storage's time and that "the 1× placement" is designed separately (Steps 3 and 4). The task follows the deduplication PR (the user, 2026-12-12: "Land the gain, continue next"). Arena storage slower than object storage on any workflow is a defect (the user, 2026-11-09).
 
 After Task 18, arena's build of Task 17's list is about 6× object storage's at every N, as on master (×5.8 to ×6.6 at 800 to 6,400 items on the PR's paired session at `c0164ff7d`). A profile of 120 such builds before Task 18's Step 4 (882 ms with the coercion both storages share) names what is left past that step's 154 ms:
 
@@ -345,12 +345,27 @@ After Task 18, arena's build of Task 17's list is about 6× object storage's at 
 
 One site of Task 18 Step 4's second fill stays, outside this list's build (not measured). When `carriedSlot` gives a built owner a parsed node's identity, `Arena.#rebuilt` views the copy with an empty child cache, so the owner's list is viewed and filled again. Seeding that cache isn't free. The arena can't tell a list owner from its view tables. It can't reuse the source handle's cache for any kind either, because a cached leaf handle names its old holder's site. So the view tables would need a stamped per-kind fact saying whether the kind owns a list, read on every rebuild.
 
-- [ ] **Step 1: A design note before any code,** each option with its measured success-path cost and the ratio it reaches. The user picks.
+- [x] **Step 1: A design note before any code,** each option with its measured success-path cost and the ratio it reaches. The user picks.
   - Items filled lazily remove the fill, and reverse the 2026-10-29 ruling. They would also remove the rebuild's second fill.
   - A cheaper per-leaf text reference.
   - Fewer site writes.
   - The rebuild's owner view seeded from a stamped list-owner fact, if lazy items are not picked.
-- [ ] **Step 2 onward** follow the pick, red first, on Task 17's row: arena's build at most 1× object storage's within the A/A floor at every N.
+
+  The note's profile, on master `655306e04`: 61 builds of 6,400 commented items in rust. The machine was under heavy load, so it gives shares and not times. Placing each leaf (`leafTextRef`) is 40% of arena's build, the owner's item fill 20%, the site writes (`#holdSites` and `#writeSites`) 15%, and the coercion 14%. The estimates below scale those shares onto the paired ×6.2, and none is prototyped:
+
+  | option | estimate |
+  |---|---|
+  | A. items filled lazily | ×5.0 |
+  | B. the holder's own site and the head of its side rows read once per build, not once per leaf | ×5.5 |
+  | C. site rows written and held in one pass | ×5.7 |
+  | D. the rebuild's owner view seeded | none on this row |
+  | B + C (picked) | ×5.0 |
+  | A + B + C | **×3.8** |
+
+  ×5.0 is the sum of B's and C's savings; the question the user answered said ×4.6. A stays out, so the 2026-10-29 ruling on a list's own elements stands.
+- [ ] **Step 2: B and C,** red first, with no cost on any path that has no comments. The paired session shows the commented list's build faster than master's arena and no other row worse. This step doesn't have to reach 1×.
+- [ ] **Step 3: A design note for the 1× placement,** right after Step 2 and before Task 16, because the row is still a defect. Arena writes a cell and copies each leaf's comment sides where object storage keeps a reference. The option to cost first is a placement that reads the sides through from the read's holder at render (not checked). The user picks.
+- [ ] **Step 4:** follow the pick, red first, on Task 17's row: arena's build at most 1× object storage's within the A/A floor at every N.
 
 ### Task 20: The read's finish
 
