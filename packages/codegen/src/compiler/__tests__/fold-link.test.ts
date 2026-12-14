@@ -229,11 +229,6 @@ describe('a copy shown as its source', () => {
 	it.each([
 		['admits a kind its source slot does not', "seq('h', field('pair', replace(copy($.pair), 'left:', choice($.word, $.num))))", /left admits num, which the source slot does not/],
 		[
-			'requires a slot its source holds as optional',
-			"seq('h', field('pair', replace(copy($.pair), '2', field('right', $.word))))",
-			/its shape is not the source shape: 'pair' has slot 'right' \(optional, one\) where '_pair_holder' has slot 'right' \(required, one\)/
-		],
-		[
 			'holds a slot its source does not',
 			"seq('h', field('pair', replace(copy($.pair), '3', seq(')', field('extra', $.num)))))",
 			/its shape is not the source shape: 'pair' has slot 'left' \(required, one\) where '_pair_holder' has slot 'extra' \(required, one\)/
@@ -261,6 +256,12 @@ describe('a copy shown as its source', () => {
 		await expect(refusal).rejects.toThrow(/shown-copy-not-narrowing: _pair_holder is shown as pair but does not narrow it: left admits inner_b, which the source slot does not/);
 	});
 
+
+	it('folds when it requires a slot its source holds as optional, since requiring it narrows the source', async () => {
+		const nodeMap = await assembledWith("seq('h', field('pair', replace(copy($.pair), '2', field('right', $.word))))");
+		expect(nodeMap.nodes.get('_pair_holder')!.foldedInto).toBe(nodeMap.nodes.get('pair'));
+		expect(heldBy(nodeMap, 'holder', 'pair')).toEqual([['pair', '_pair_holder']]);
+	});
 
 	describe('two copies of one source in one slot', () => {
 		const foldOf = async (pair: string) => {

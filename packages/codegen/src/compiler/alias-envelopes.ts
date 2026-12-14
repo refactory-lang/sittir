@@ -7,7 +7,7 @@ import { findEntryForKindName } from '@sittir/model/symbol-table';
 import type { DisplayUnions } from '@sittir/model/node-model-members';
 import { withOwnAnnotations } from '../dsl/annotations.ts';
 import { absorbAlignedIds, reownRuleIds, withKindFacts } from '../dsl/rule-attrs.ts';
-import { mergeDifference, type MergeShape } from './merge-shape.ts';
+import { asSourceHolds, mergeDifference, type MergeShape } from './merge-shape.ts';
 import { AbstractAssembledCompound, AssembledList, AssembledSupertype, aliasContentRefs, concreteKindsOf, foldedKindOf, isAliasEnvelopeKind, isMultiple, isNamelessCopy, isNodeRef, isRequired, isUnresolvedRef, storageKindOfRef, storageKindOfValue, storageNodeOf, type AssembledNode, type AssembledNonterminal, type NodeBackedRef, type NodeOrTerminal, type NodesCtx, type StorageNode } from './model/node-map.ts';
 import { type UnresolvedRef } from '@sittir/model/node-model-members';
 
@@ -210,9 +210,10 @@ function decideCopyFolds(nodes: ReadonlyMap<string, AssembledNode>, shown: Reado
 		if (ours === undefined || theirs === undefined) return { refused: 'it is not a compound like its source' };
 		const listing = supertypeListing(copy.kind, nodes);
 		if (listing !== undefined) return { refused: `the supertype ${listing} lists it` };
-		const difference = mergeDifference(shapeOf(source), shapeOf(copy));
+		const held = asSourceHolds({ source: shapeOf(source), copy: shapeOf(copy) });
+		const difference = mergeDifference(shapeOf(source), held.shape);
 		if (difference !== undefined) return { refused: `its shape is not the source shape: ${difference}` };
-		let narrows = false;
+		let narrows = held.required.length > 0;
 		for (const slot of ours.slots) {
 			const own = admitted(slot);
 			if (own.nested !== undefined) return { refused: `${slot.name} holds ${own.nested}, a copy that narrows its own source` };
