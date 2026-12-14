@@ -7,11 +7,7 @@
 // or its render differ from those of a built leaf of the same kind and text
 // placed the same way), both, or only its text, kind and span. Whether the
 // placed node $equals the read's is recorded apart, as an observation. Object
-// storage is the oracle: its answers equal the records', except the rows named
-// in EXCEPTIONS, where a comment owned by the replaced value goes with it in
-// object storage and stays in records (trivia-ownership design, Placement rule:
-// a comment on the replaced value's row is that value's trailing, and replacing
-// it takes the comment with it).
+// storage is the oracle: its answers equal the records'.
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { sharedEngine } from '@sittir/common/testing';
@@ -117,8 +113,7 @@ const PATHS: readonly Path[] = [
 
 const rowKey = (source: string, slot: Slot, path: Path): string => `${JSON.stringify(source)} ${SLOTS[slot].what} ${path.name}`;
 
-const CARRIES = PATHS.find((path) => path.name.includes('carries'))!;
-const EXCEPTIONS: readonly string[] = (['name', 'body'] as const).map((slot) => rowKey(SOURCES[0]!, slot, CARRIES));
+const EXCEPTIONS: readonly string[] = [];
 
 function rowsOf(rs: Engine): { readonly rows: Record<string, unknown>; readonly equals: Record<string, boolean> } {
 	const rows: Record<string, unknown> = {};

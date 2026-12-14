@@ -94,7 +94,7 @@ The handle a parsed tree is bound to: an `EngineHandle` that also carries the en
 
 ### `packages/common/src/engine-scope.ts::hydrateStored`
 
-A coordinate a built node stores, as the parsed node it names: the coordinate's tree token selects the engine that read it, and that engine's generated `hydrate` reads and wraps it, so what a built holder, a parsed holder and a query return are `$equals` one another. Any other value passes through unchanged. A coordinate is refused rather than returned raw: one that holds no token (a copy, `assertHoldsTree`), one whose engine was disposed or whose tree was released (the message names the tree), and one read through an engine of another language. A factory resolves a list owner's read stub through it before sizing the list, the builder accessors through `hydrateStoredSlot` and `hydrateStoredSlots`, and a trivia reader through `hydrateTriviaEntry`.
+A coordinate a built node stores, as the parsed node it names: the coordinate's tree token selects the engine that read it, and that engine's generated `hydrate` reads and wraps it, so what a built holder, a parsed holder and a query return are `$equals` one another. Any other value passes through unchanged. A coordinate is refused rather than returned raw: one that holds no token (a copy, `assertHoldsTree`), one whose engine was disposed or whose tree was released (the message names the tree), and one read through an engine of another language. A factory resolves a list owner's read stub through it before sizing the list, a built node's slots through `objectSlot` and `objectSlots`, and a trivia reader through `hydrateTriviaEntry`.
 
 ### `packages/common/src/utils.ts::isNodeValue`
 
@@ -116,21 +116,13 @@ The one write-back for a single slot: the slot's value hydrated by `hydrateOne`,
 
 `hydrateSlotBy` for a list slot: every item hydrated once, the slot then holding the frozen items (`hydratedLists`). A slot that holds one element rather than an array goes through `hydrateSlotBy`.
 
-### `packages/common/src/utils.ts::hydrateSlotWith`
+### `packages/common/src/stored-slot.ts::hydrateSlotWith`
 
 A wrapped node's single-slot accessor: `hydrateSlotBy` with `hydrateWith`.
 
-### `packages/common/src/utils.ts::hydrateSlotsWith`
+### `packages/common/src/stored-slot.ts::hydrateSlotsWith`
 
 A wrapped node's list-slot accessor: `hydrateSlotsBy` with `hydrateWith`.
-
-### `packages/common/src/stored-slot.ts::hydrateStoredSlot`
-
-A built node's single-slot accessor: `hydrateSlotBy` with `hydrateStored`, so a coordinate it stores becomes the node every route returns.
-
-### `packages/common/src/stored-slot.ts::hydrateStoredSlots`
-
-A built node's list-slot accessor: `hydrateSlotsBy` with `hydrateStored`.
 
 ### `packages/common/src/tree-token.ts::registerTree`
 
@@ -1774,7 +1766,7 @@ Spells a number in a builder's decimal parts, scientific or not, or returns `und
 
 ### `packages/common/src/stored-slot.ts::storedSlotRead`
 
-The slot `accessor` of a node whose own slot is stored under `storage`, as the tree stores it and not as a hoisted accessor returns it: the native read when the node's tree registered one, the record view's accessor for a record position (only hoisted slots have a native read), else what a built node stores under `storage`, hydrated, and `undefined` when it stores none. `many` picks the list read; it defaults to whether the stored value is an array. The portable reader and the classifier read claimed wrappers through it.
+The slot `accessor` of a node whose own slot is stored under `storage`, as the tree stores it and not as a hoisted accessor returns it: the native read when the node's tree registered one, the record view's accessor for a record position (only hoisted slots have a native read), else what an object node stores under `storage`, hydrated as its accessor hydrates it (`objectSlot`, `objectSlots`), and `undefined` when it stores none. A slot keeps what its first read hydrates, so this read and the accessor must hydrate alike: a parsed node's stored children are native data until one of them wraps them. A parsed object node (one that holds its read tree) has no native read, so it is not looked up. `many` picks the list read; it defaults to whether the stored value is an array. The portable reader and the classifier read claimed wrappers through it.
 
 ### `packages/common/src/hoist-read.ts::HoistHop`
 
@@ -1860,21 +1852,21 @@ The sides a source holder's leaf view holds, when the copy took that view's lite
 
 `$text` of an object leaf. A built leaf's view answers its literal's text (`LEAF_TEXT`). A parsed leaf answers the text of the data it was read from (`[INPUT]`, `textOf`); it reads the held data because `textOf` of the node itself calls `$text`.
 
-### `packages/common/src/utils.ts::objectSlot`
+### `packages/common/src/stored-slot.ts::objectSlot`
 
-Slot `key` of an object node as its kind's shared accessor reads it, tested on each call by whether the node holds the tree it was read from (`[READ_TREE]`). A parsed node hydrates the slot through the generated `hydrate` of the engine its tree is bound to (`hydrateOn`, looked up only when a value is wrapped); a built node hydrates its stored value (`hydrateStoredSlot`). Either way the result is written back into the slot. It lives here, not in a grammar's modules, so the objects module that holds the shared members imports nothing from its wrap module.
+Slot `key` of an object node as its kind's shared accessor reads it, tested on each call by whether the node holds the tree it was read from (`[READ_TREE]`). A parsed node hydrates the slot through the generated `hydrate` of the engine its tree is bound to (`hydrateOn`, looked up only when a value is wrapped); a built node hydrates its stored value (`hydrateStored`), so a coordinate it stores becomes the node every route returns. Either way the result is written back into the slot. It is the one place that choice is made: every read of an object node's slot, the stored read's included, comes through it. It lives here, not in a grammar's modules, so the objects module that holds the shared members imports nothing from its wrap module.
 
-### `packages/common/src/utils.ts::objectSlots`
+### `packages/common/src/stored-slot.ts::objectSlots`
 
 `objectSlot` for a slot that holds a list: each stored item hydrated the same way, parsed or built.
 
 ### `packages/common/src/utils.ts::objectHop`
 
-One hop of an object node's hoisted read: the wrapper's slot, read the way the wrapper's own origin reads it. A parsed wrapper reads it through its tree (`objectSlot`, `objectSlots`); a built one, or an arena view placed in a built node, reads it as `storedSlotRead` does.
+One hop of an object node's hoisted read: the wrapper's slot, read the way the wrapper's own origin reads it, parsed, built or an arena view placed in a built node (`storedSlotRead`).
 
 ### `packages/common/src/utils.ts::holdBuiltItems`
 
-Fills a built object-storage list's index slots from the elements stored under `key`, hydrated as its items accessor hydrates them (`hydrateStoredSlots`), so `list[i]`, iteration and the accessor hand back the same object, a placed leaf's view included; with a wrapper, an index slot holds a wrapper that carries only its content as that content (`collapseWrapper`). A list storing nothing under `key` gets no index slots. Because the slots are plain data a node holds from its build, a placed leaf's view is made here, at build, not on first read.
+Fills a built object-storage list's index slots from the elements stored under `key`, hydrated as its items accessor hydrates them (`objectSlots`), so `list[i]`, iteration and the accessor hand back the same object, a placed leaf's view included; with a wrapper, an index slot holds a wrapper that carries only its content as that content (`collapseWrapper`). A list storing nothing under `key` gets no index slots. Because the slots are plain data a node holds from its build, a placed leaf's view is made here, at build, not on first read.
 
 ### `packages/common/src/verify-structure.ts::checkHoisted`
 
