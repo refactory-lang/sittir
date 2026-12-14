@@ -348,6 +348,29 @@ struct OpenRun {
     stated: bool,
 }
 
+/// Room a read's hydration reuses from the reads before it on one engine:
+/// runs whose walks ended, emptied, at most `RUNS` of them, each vector
+/// holding room for at most `ITEMS` items.
+#[derive(Default)]
+pub struct HydrationRoom {
+    #[allow(clippy::vec_box, reason = "a run is a few hundred bytes, which a walk would otherwise move each time it opens and closes one")]
+    spare: Vec<Box<OpenRun>>,
+}
+
+impl HydrationRoom {
+    const RUNS: usize = 64;
+    const ITEMS: usize = 64;
+
+    /// Keeps `runs`, whose walks ended, for the next read, as far as the
+    /// room's bounds allow.
+    fn keep(&mut self, runs: impl IntoIterator<Item = Box<OpenRun>>) {
+        for mut run in runs.into_iter().take(Self::RUNS.saturating_sub(self.spare.len())) {
+            run.trim(Self::ITEMS);
+            self.spare.push(run);
+        }
+    }
+}
+
 impl OpenRun {
     /// The run of the record at `at`, its vectors those of `spare`, a run
     /// whose walk ended, emptied.
@@ -369,6 +392,21 @@ impl OpenRun {
         (run.at, run.index, run.facts, run.last) = (at, entering.map(|(index, _)| index), entering.map(|(_, facts)| facts), None);
         (run.depth, run.own, run.within, run.numbered, run.at_site, run.cell, run.stated) = (own, own, within, false, None, None, false);
         run
+    }
+
+    /// Gives back each vector's room past `items` items.
+    fn trim(&mut self, items: usize) {
+        self.entries.shrink_to(items);
+        self.rows.shrink_to(items);
+        self.early.shrink_to(items);
+        self.met.shrink_to(items);
+        self.beside.shrink_to(items);
+        self.passes.shrink_to(items);
+        self.units.shrink_to(items);
+        self.numbers.shrink_to(items);
+        self.named.shrink_to(items);
+        self.apart.shrink_to(items);
+        self.tops.shrink_to(items);
     }
 
     /// Whether the record's slot and its kind state every fact of its node,
@@ -1624,14 +1662,16 @@ impl<T: HydrateNode, const A: bool> HydrateSlot for NonEmptyVec<Option<SlotValue
 ///
 /// What the hydration refuses; what it wrote before stays written.
 #[allow(clippy::too_many_arguments, reason = "the walk's inputs and the two lists it hands back")]
-pub fn hydrate_whole<N: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, read: Option<Address>, kinds: crate::trivia_table::SurfaceKinds, named_kind: fn(KindId) -> bool, into: &mut dyn HydrateInto, placed: &mut Vec<Placed>, apart: &mut Vec<(super::NodeSite, crate::layout_kinds::LayoutKinds)>) -> Result<Option<Address>, HydrateError> {
+pub fn hydrate_whole<N: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, read: Option<Address>, kinds: crate::trivia_table::SurfaceKinds, named_kind: fn(KindId) -> bool, into: &mut dyn HydrateInto, placed: &mut Vec<Placed>, apart: &mut Vec<(super::NodeSite, crate::layout_kinds::LayoutKinds)>, room: &mut HydrationRoom) -> Result<Option<Address>, HydrateError> {
     crate::read::goto(cursor, NodeIndex::ROOT);
     let places = kinds.named_extras || cursor.node().has_error();
-    let records = &mut Hydration { extras: Some(extra_walk::<N>), read, kinds: Some(kinds), stamp: Some(ctx.decided_kind), text: ctx.source.as_bytes(), places, starts: Some(Vec::new()), named_kind, ..Hydration::new(into) };
+    let records = &mut Hydration { extras: Some(extra_walk::<N>), read, kinds: Some(kinds), stamp: Some(ctx.decided_kind), text: ctx.source.as_bytes(), places, starts: Some(Vec::new()), named_kind, spare: std::mem::take(&mut room.spare), ..Hydration::new(into) };
     records.meet(cursor)?;
     ctx.begin_read();
     ctx.at = None;
-    let root = N::hydrate(cursor, ctx, records)?;
+    let root = N::hydrate(cursor, ctx, records);
+    room.keep(records.spare.drain(..).chain(records.open.drain(..)));
+    let root = root?;
     placed.append(&mut records.placed);
     apart.append(&mut records.apart);
     Ok(match root {
@@ -1728,6 +1768,21 @@ mod tests {
         run.beside.push(Beside { top: false, ..beside(1) });
         run.named.push((CellSite { word: 2, item: 0 }, Address(100)));
         assert_eq!(left_out(run, shape(1, &[0])), [false; 2]);
+    }
+
+    #[test]
+    fn a_room_keeps_a_bounded_number_of_runs_each_holding_bounded_room() {
+        let mut room = HydrationRoom::default();
+        let runs = (0..2 * HydrationRoom::RUNS).map(|at| {
+            let mut run = OpenRun::reopened(None, Address(crate::types::narrow(at)), None, 0, false);
+            run.entries.reserve(4 * HydrationRoom::ITEMS);
+            run.beside.reserve(4 * HydrationRoom::ITEMS);
+            run.met.reserve(4 * HydrationRoom::ITEMS);
+            run
+        });
+        room.keep(runs);
+        assert_eq!(room.spare.len(), HydrationRoom::RUNS);
+        assert!(room.spare.iter().all(|run| run.entries.capacity() <= HydrationRoom::ITEMS && run.beside.capacity() <= HydrationRoom::ITEMS && run.met.capacity() <= HydrationRoom::ITEMS));
     }
 
     #[test]

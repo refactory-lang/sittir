@@ -3008,6 +3008,9 @@ pub struct Engine<G: EngineGrammar> {
     /// The sides a write set on any node this engine renders, shared with
     /// every tree it parses.
     written: TriviaStore<G::Trivia>,
+    /// The room each read's hydration reuses from the reads before it.
+    #[cfg(feature = "arena")]
+    room: crate::arena::HydrationRoom,
 }
 
 impl<G: EngineGrammar> Engine<G> {
@@ -3039,6 +3042,8 @@ impl<G: EngineGrammar> Engine<G> {
             parser,
             options,
             written,
+            #[cfg(feature = "arena")]
+            room: crate::arena::HydrationRoom::default(),
         })
     }
 
@@ -3203,7 +3208,7 @@ impl<G: EngineGrammar> Engine<G> {
             root
         } else {
             let (mut placed, mut apart) = (Vec::new(), Vec::new());
-            let root = match crate::arena::hydrate_whole::<N>(&mut tree.walk(), &mut ctx, Some(read), grammar.surface_kinds(), G::named_kind, &mut writer, &mut placed, &mut apart) {
+            let root = match crate::arena::hydrate_whole::<N>(&mut tree.walk(), &mut ctx, Some(read), grammar.surface_kinds(), G::named_kind, &mut writer, &mut placed, &mut apart, &mut self.room) {
                 Ok(root) => root,
                 Err(refusal) => return Err(refused(writer, refusal)),
             };
