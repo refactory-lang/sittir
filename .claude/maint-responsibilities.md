@@ -44,9 +44,11 @@ Bookkeeping edits are docs commits to master: pathspec commits, pushed by litera
 
 ## 4. Resources and peer health
 
-- **Disk under 20 GiB free, or memory pressure under 20% free:** find what grew, by how much and since when, and its owner. Then bring brainstorm a reclaim proposal. Deleting anything needs the owner's or the maintainer's yes. Never act on processes.
+- **Disk under 20 GiB free, or memory pressure under 20% free:** find what grew, by how much and since when, and its owner. Then bring brainstorm a reclaim proposal. Deleting anything needs the owner's or the maintainer's yes. Never act on processes, except the Codex brokers below.
 - **Stalled peer:** one with an assigned item and no commit or file change in its active tree for 30+ minutes. Nudge it, and report it to brainstorm if it stays stalled.
 - **Uncommitted work:** non-generated changes older than about 30 minutes while the owner is idle. Nudge the owner.
+- **Codex review brokers, on every pass** (the user, 2026-10-17 and 2026-10-20). List each `app-server-broker.mjs serve` process with its working directory (`lsof -a -p <pid> -d cwd`). A broker whose directory is a sittir worktree that no longer exists, or a finished one, maint stops: `kill -TERM <pid>`, which closes its app-server, then delete its `~/.claude/plugins/data/codex-openai-codex/state/<tree>-<hash>/broker.json`. A broker idle in a live tree is its owner's to stop (peers rule 11): nudge the owner. A broker with a review in flight is never touched. Brokers outside sittir are the maintainer's.
+- **Finished trees outside `scratchpad/`, on every pass** (the user, 2026-10-18): the sweep covers sittir checkouts under `~/.codex/worktrees` and pinned builds under `scratchpad/bootstrap/` other than the current pin (`bootstrap.json`). Removing an old pin's build is the maintainer's call: report it with its size.
 
 ## 5. Limits
 
