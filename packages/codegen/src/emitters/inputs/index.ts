@@ -1,8 +1,10 @@
 import type { PortableBuildTable } from '@sittir/types';
 import type { PortableEmitCode, PortableEmitInput } from './portable-build.ts';
+import type { ProjectionEmitInput } from './portable-project.ts';
 
 export interface EmitInputs {
 	'src/portable/build.ts': PortableEmitInput<PortableBuildTable>;
+	'src/portable/project.ts': ProjectionEmitInput;
 }
 
 export type EmitModule = keyof EmitInputs;

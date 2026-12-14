@@ -1777,6 +1777,42 @@ Whether a structure states a member as an arm's `spelled` test spells it: the wo
 
 Whether a seat holds a node of kind id `kind`: the seat lists the kind, or the kind is a fold whose members (the build table's `folds`) include one the seat lists. The portable build places a value by `seatTakes` first and falls back to the first seat that holds its kind, so a fold's node finds the seat of the kind it builds as.
 
+### `packages/common/src/portable/project-values.ts::PresentKeyword`
+
+A keyword slot's value as the generated reader sees it: the keyword's text and kind, standing for a slot that reads `true`.
+
+### `packages/common/src/portable/project-values.ts::PresentKeyword::constructor`
+
+Takes the keyword's text and its kind, `undefined` when the keyword has no kind of its own.
+
+### `packages/common/src/portable/project-values.ts::accessedValues`
+
+A slot's values read through its public accessor, without nulls. The generated reader reads keyword, blank and spelled slots this way.
+
+### `packages/common/src/portable/project-values.ts::storedValues`
+
+A slot's values read from its storage key the way a stored-slot read hydrates them, without nulls. The generated reader reads every other slot this way, so it sees a list slot's wrapper records that the public accessor reads past.
+
+### `packages/common/src/portable/project-values.ts::keywordValues`
+
+A keyword slot's values: one `PresentKeyword` for each item that reads `true`.
+
+### `packages/common/src/portable/project-values.ts::valueText`
+
+A value's text: a keyword's text, a string, a kind's fixed text, or a node's source text, else its rendered text when the node was built and its engine is live.
+
+### `packages/common/src/portable/project-values.ts::valueKinds`
+
+The kinds a value is: a keyword's kind, a kind id, or a node's `$type`.
+
+### `packages/common/src/portable/project-values.ts::delimitersOf`
+
+The delimiter a list item is stamped with, as a one-item list, else none.
+
+### `packages/common/src/portable/project-values.ts::anchoredValues`
+
+The values a step's anchor admits: the first, the last, the only one (none when there are several), or all of them.
+
 ### `packages/common/src/portable/read.ts::PortableCarry`
 
 What a read carries past the structure: unclaimed, a scalar or text, or a set of flags.

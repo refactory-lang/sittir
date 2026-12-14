@@ -4,6 +4,7 @@ import type { EmitDiagnostic, EmitInputs, EmitModule, EmitOutput, EmitRequest } 
 import { PinnedGap } from './code.ts';
 import type { PinnedBuilders, PinnedRustBuilders } from './engine.ts';
 import { emitPortableBuild } from './portable-build.ts';
+import { emitPortableProjection } from './portable-project.ts';
 
 export interface EmitBuilt {
 	readonly root: object;
@@ -13,7 +14,8 @@ export interface EmitBuilt {
 export type PinnedEmitter<M extends EmitModule> = (build: M extends `${string}.rs` ? PinnedRustBuilders : PinnedBuilders, input: EmitInputs[M], pin: string) => EmitBuilt;
 
 export const EMITTERS: { readonly [M in EmitModule]: PinnedEmitter<M> } = {
-	'src/portable/build.ts': emitPortableBuild
+	'src/portable/build.ts': emitPortableBuild,
+	'src/portable/project.ts': emitPortableProjection
 };
 
 export async function emitInProcess<M extends EmitModule>(request: EmitRequest<M>): Promise<EmitOutput> {
