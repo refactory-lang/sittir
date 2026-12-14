@@ -52,7 +52,7 @@ fn node_at_span_finds_the_first_node_a_pre_order_walk_meets_with_that_span_and_k
             }
         }
         let work = LayoutWorkCounter::default();
-        let mut navigation = TreeNodes::new(&tree, source, &work);
+        let mut navigation = TreeNodes::new(&tree, source.as_bytes(), &work);
         for node in &nodes {
             let span = Span::of(node);
             for kind in [grammar_id(node), display_id(node)] {
@@ -73,7 +73,7 @@ fn a_clean_parse_has_no_error_regions() {
 }
 
 fn regions_of(language: &tree_sitter::Language, source: &str) -> Vec<ErrorRegion> {
-    sittir_core::error_regions(&mut TreeNodes::new(&parse_tree(language, source), source, &LayoutWorkCounter::default()))
+    sittir_core::error_regions(&mut TreeNodes::new(&parse_tree(language, source), source.as_bytes(), &LayoutWorkCounter::default()))
 }
 
 fn region(kind: ErrorRegionKind, start: u32, end: u32) -> ErrorRegion {
@@ -117,7 +117,7 @@ fn tree_nodes_answer_missing_and_error_holding_as_the_tree_does() {
     let source = "def f(:\n    pass\nx = )\n";
     let tree = parse_tree(&tree_sitter_python::LANGUAGE.into(), source);
     let work = LayoutWorkCounter::default();
-    let mut nodes = TreeNodes::new(&tree, source, &work);
+    let mut nodes = TreeNodes::new(&tree, source.as_bytes(), &work);
     let count = descendant_count(&tree.root_node());
     let (mut missing, mut holding) = (0, 0);
     for index in (0..count).rev().chain(0..count) {
@@ -139,7 +139,7 @@ fn a_lone_error_token_holds_an_error() {
     let source = "x = 1 $ 2\n";
     let tree = parse_tree(&tree_sitter_python::LANGUAGE.into(), source);
     let work = LayoutWorkCounter::default();
-    let mut nodes = TreeNodes::new(&tree, source, &work);
+    let mut nodes = TreeNodes::new(&tree, source.as_bytes(), &work);
     let lone: Vec<u32> = (0..descendant_count(&tree.root_node()))
         .filter(|&index| node_at_index(&tree, NodeIndex::new(index)).is_some_and(|node| node.is_error() && !node.has_error()))
         .collect();

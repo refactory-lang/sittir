@@ -156,12 +156,12 @@ fn call(name: &'static str, args: Vec<SlotValue<Node>>) -> Node {
 }
 
 fn laid_out(node: &Node, options: &ResolvedOptions, unit: &str, width: u32) -> String {
-    let mut out = String::new();
+    let mut out = Vec::new();
     let mut breaking = BreakOutput::new(&mut out, width, unit);
     let mut w = SpacingWriter::new(&mut breaking, WordMatcher::default_ident()).with_table(&TABLE).with_indent(unit).with_options(options);
     node.render(&mut w).unwrap();
     w.finish().unwrap();
-    out
+    String::from_utf8(out).unwrap()
 }
 
 fn at(node: &Node, width: u32) -> String {
@@ -220,24 +220,24 @@ fn trailing_if_broken_writes_it_on_a_list_broken_as_written_under_a_width() {
 
 #[test]
 fn trailing_if_broken_writes_it_on_a_list_broken_as_written_without_a_width() {
-    let mut out = String::new();
+    let mut out = Vec::new();
     let options = options_over(SITES);
     let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(&TABLE).with_indent("    ").with_options(&options);
     Node::Array(vec![word("a"), SlotValue::Node(Node::OnNewLine("b"))]).render(&mut w).unwrap();
     Node::Array(vec![word("c"), word("d")]).render(&mut w).unwrap();
     w.finish().unwrap();
-    assert_eq!(out, "[a,\nb,][c, d]");
+    assert_eq!(String::from_utf8(out).unwrap(), "[a,\nb,][c, d]");
 }
 
 #[test]
 fn a_line_break_inside_an_item_does_not_break_the_list_around_it() {
     let inner = SlotValue::Node(Node::Array(vec![word("a"), SlotValue::Node(Node::OnNewLine("b"))]));
-    let mut out = String::new();
+    let mut out = Vec::new();
     let options = options_over(SITES);
     let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(&TABLE).with_indent("    ").with_options(&options);
     Node::Array(vec![inner, word("c")]).render(&mut w).unwrap();
     w.finish().unwrap();
-    assert_eq!(out, "[[a,\nb,], c]");
+    assert_eq!(String::from_utf8(out).unwrap(), "[[a,\nb,], c]");
 }
 
 #[test]
@@ -294,8 +294,8 @@ fn a_node_rendered_on_its_own_starts_at_column_zero() {
 
 #[test]
 fn a_broken_gap_writes_the_configured_line_ending() {
-    let spelled = sittir_core::line_endings::spell(at(&send(), 12), "\r\n");
-    assert_eq!(spelled, "send(\r\n    alpha,\r\n    beta\r\n)");
+    let spelled = sittir_core::line_endings::spell(at(&send(), 12).into_bytes(), "\r\n");
+    assert_eq!(String::from_utf8(spelled).unwrap(), "send(\r\n    alpha,\r\n    beta\r\n)");
 }
 
 #[test]
@@ -323,12 +323,12 @@ fn what_follows_a_list_on_its_line_counts_against_it() {
 }
 
 fn flat(node: &Node) -> String {
-    let mut out = String::new();
+    let mut out = Vec::new();
     let options = options_over(SITES);
     let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(&TABLE).with_indent("    ").with_options(&options);
     node.render(&mut w).unwrap();
     w.finish().unwrap();
-    out
+    String::from_utf8(out).unwrap()
 }
 
 #[test]

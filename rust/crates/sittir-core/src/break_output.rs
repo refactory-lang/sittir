@@ -4,8 +4,6 @@
 //! line does not fit, or that already breaks in one of its own gaps, writes
 //! each gap it may as a line break.
 
-use std::fmt::{self, Write};
-
 use crate::output::{GapFacts, ListPlace, Output};
 
 /// One list the writer opened, by its place in `BreakOutput::lists`.
@@ -35,7 +33,7 @@ struct Place {
 
 #[derive(Debug)]
 struct Gap {
-    text: String,
+    text: Vec<u8>,
     explicit: bool,
     places: Vec<Place>,
     /// The list in whose own gap this comment's line break stands.
@@ -44,7 +42,7 @@ struct Gap {
 
 #[derive(Debug)]
 enum Event {
-    Text(String),
+    Text(Vec<u8>),
     Gap(Gap),
     Indent(usize),
     Open(usize),
@@ -56,8 +54,8 @@ enum Event {
 
 /// An [`Output`] that breaks lists to keep lines within `width` columns, a
 /// tab counting two. Lines are measured from column 0.
-pub struct BreakOutput<'o, W: Write + ?Sized> {
-    out: &'o mut W,
+pub struct BreakOutput<'o> {
+    out: &'o mut Vec<u8>,
     width: usize,
     unit: String,
     lists: Vec<List>,
@@ -89,12 +87,13 @@ pub struct BreakOutput<'o, W: Write + ?Sized> {
     blank_line: bool,
 }
 
-fn columns(text: &str) -> usize {
-    text.chars().map(|c| if c == '\t' { 2 } else { 1 }).sum()
+/// The columns `text` takes: one a character, two a tab.
+fn columns(text: &[u8]) -> usize {
+    crate::utf8::chars(text).map(|c| if c == '\t' { 2 } else { 1 }).sum()
 }
 
-impl<'o, W: Write + ?Sized> BreakOutput<'o, W> {
-    pub fn new(out: &'o mut W, width: u32, unit: &str) -> Self {
+impl<'o> BreakOutput<'o> {
+    pub fn new(out: &'o mut Vec<u8>, width: u32, unit: &str) -> Self {
         Self {
             out,
             width: usize::try_from(width).unwrap_or(usize::MAX),
@@ -118,26 +117,26 @@ impl<'o, W: Write + ?Sized> BreakOutput<'o, W> {
 
     /// Whether `gap` is written as a line break its list makes.
     fn breaking(&self, gap: &Gap) -> Option<Place> {
-        if gap.explicit || gap.text.contains('\n') {
+        if gap.explicit || gap.text.contains(&b'\n') {
             return None;
         }
         gap.places.iter().rev().copied().find(|place| place.admits_break && self.lists[place.list].broken)
     }
 
-    fn push(&mut self, event: Event) -> fmt::Result {
+    fn push(&mut self, event: Event) {
         if !self.recording {
-            return self.write(&event);
+            self.write(&event);
+            return;
         }
         let ends_line = match &event {
-            Event::Text(text) => text.contains('\n'),
-            Event::Gap(gap) => gap.text.contains('\n') || self.breaking(gap).is_some(),
+            Event::Text(text) => text.contains(&b'\n'),
+            Event::Gap(gap) => gap.text.contains(&b'\n') || self.breaking(gap).is_some(),
             _ => false,
         };
         self.record.push(event);
         if ends_line {
-            self.flush()?;
+            self.flush();
         }
-        Ok(())
     }
 
     /// The columns the line reaches if the list opened at `at` in `record`
@@ -147,12 +146,12 @@ impl<'o, W: Write + ?Sized> BreakOutput<'o, W> {
         let mut closed = false;
         for event in &record[at + 1..] {
             match event {
-                Event::Text(text) => match text.split_once('\n') {
-                    Some((first, _)) => return column + columns(first),
+                Event::Text(text) => match text.iter().position(|&byte| byte == b'\n') {
+                    Some(end) => return column + columns(&text[..end]),
                     None => column += columns(text),
                 },
                 Event::Gap(gap) => {
-                    let ends = gap.text.contains('\n')
+                    let ends = gap.text.contains(&b'\n')
                         || (!gap.explicit
                             && gap.places.iter().any(|place| {
                                 let other = &self.lists[place.list];
@@ -170,7 +169,7 @@ impl<'o, W: Write + ?Sized> BreakOutput<'o, W> {
         column
     }
 
-    fn flush(&mut self) -> fmt::Result {
+    fn flush(&mut self) {
         self.recording = false;
         let mut record = std::mem::take(&mut self.record);
         for at in 0..record.len() {
@@ -181,11 +180,10 @@ impl<'o, W: Write + ?Sized> BreakOutput<'o, W> {
                 entry.decided = true;
                 entry.open_depth = self.depth;
             }
-            self.write(&record[at])?;
+            self.write(&record[at]);
         }
         record.clear();
         self.record = record;
-        Ok(())
     }
 
     /// The levels the broken lists open where the output is add to the
@@ -194,27 +192,27 @@ impl<'o, W: Write + ?Sized> BreakOutput<'o, W> {
         lists.iter().map(|&list| &self.lists[list]).filter(|list| list.breaks_a_gap && !list.grammar_indents && !list.opens_the_output).count()
     }
 
-    fn write_str(&mut self, text: &str) -> fmt::Result {
-        match text.rsplit_once('\n') {
-            Some((_, last)) => self.column = columns(last),
+    fn write_bytes(&mut self, text: &[u8]) {
+        match text.iter().rposition(|&byte| byte == b'\n') {
+            Some(end) => self.column = columns(&text[end + 1..]),
             None => self.column += columns(text),
         }
         self.started |= !text.is_empty();
-        self.out.write_str(text)
+        self.out.extend_from_slice(text);
     }
 
-    fn write(&mut self, event: &Event) -> fmt::Result {
+    fn write(&mut self, event: &Event) {
         match event {
             Event::Text(text) => {
-                if std::mem::take(&mut self.broke) && text == " " {
-                    return Ok(());
+                if std::mem::take(&mut self.broke) && text == b" " {
+                    return;
                 }
                 self.after_break.clear();
                 self.free.append(&mut self.closed);
                 if !text.is_empty() {
-                    self.blank_line = text.ends_with('\n');
+                    self.blank_line = text.ends_with(b"\n");
                 }
-                self.write_str(text)
+                self.write_bytes(text);
             }
             Event::Gap(gap) => self.write_gap(gap),
             &Event::Indent(depth) => {
@@ -228,32 +226,27 @@ impl<'o, W: Write + ?Sized> BreakOutput<'o, W> {
                 let levels = depth + self.added_levels(&self.written_open);
                 for _ in 0..levels {
                     let unit = std::mem::take(&mut self.unit);
-                    let written = self.write_str(&unit);
+                    self.write_bytes(unit.as_bytes());
                     self.unit = unit;
-                    written?;
                 }
-                Ok(())
             }
             &Event::Open(list) => {
                 self.written_open.push(list);
-                Ok(())
             }
             Event::Close(_) => {
                 self.close_written();
-                Ok(())
             }
             Event::Trailing { list, token, tail_admits_break } => {
                 let list = &self.lists[*list];
                 if list.written_break || list.breaks_a_gap || (list.broken && *tail_admits_break) {
                     self.blank_line = false;
-                    self.write_str(token)?;
+                    self.write_bytes(token.as_bytes());
                 }
-                Ok(())
             }
         }
     }
 
-    fn write_gap(&mut self, gap: &Gap) -> fmt::Result {
+    fn write_gap(&mut self, gap: &Gap) {
         self.broke = false;
         self.after_break.clear();
         let breaking = self.breaking(gap);
@@ -274,9 +267,10 @@ impl<'o, W: Write + ?Sized> BreakOutput<'o, W> {
             };
             self.blank_line = true;
             self.broke = true;
-            return self.write_str(&break_text);
+            self.write_bytes(break_text.as_bytes());
+            return;
         }
-        if gap.text.contains('\n') {
+        if gap.text.contains(&b'\n') {
             self.depth = 0;
             for list in gap.places.iter().map(|place| place.list).chain(gap.between_items_of) {
                 self.lists[list].breaks_a_gap = true;
@@ -284,9 +278,9 @@ impl<'o, W: Write + ?Sized> BreakOutput<'o, W> {
             self.after_break.clone_from(&gap.places);
         }
         if !gap.text.is_empty() {
-            self.blank_line = gap.text.ends_with('\n');
+            self.blank_line = gap.text.ends_with(b"\n");
         }
-        self.write_str(&gap.text)
+        self.write_bytes(&gap.text);
     }
 
     /// Closes the innermost list open where the output is.
@@ -295,37 +289,36 @@ impl<'o, W: Write + ?Sized> BreakOutput<'o, W> {
     }
 
     /// Takes the list places waiting for a gap, as a gap that spells nothing.
-    fn settle_places(&mut self) -> fmt::Result {
-        if self.places.is_empty() {
-            return Ok(());
+    fn settle_places(&mut self) {
+        if !self.places.is_empty() {
+            self.gap(b"", GapFacts { explicit: false, between_items: false });
         }
-        self.gap("", GapFacts { explicit: false, between_items: false })
     }
 }
 
-impl<W: Write + ?Sized> Output for BreakOutput<'_, W> {
+impl Output for BreakOutput<'_> {
     const LAYS_OUT: bool = true;
 
-    fn text(&mut self, s: &str) -> fmt::Result {
-        self.settle_places()?;
-        self.push(Event::Text(s.to_owned()))
+    fn text(&mut self, s: &[u8]) {
+        self.settle_places();
+        self.push(Event::Text(s.to_vec()));
     }
 
-    fn gap(&mut self, text: &str, facts: GapFacts) -> fmt::Result {
+    fn gap(&mut self, text: &[u8], facts: GapFacts) {
         let places = std::mem::take(&mut self.places);
         let between_items_of = self.open.last().copied().filter(|_| facts.between_items);
-        if text.contains('\n') {
+        if text.contains(&b'\n') {
             for list in places.iter().map(|place| place.list).chain(between_items_of) {
                 let list = &mut self.lists[list];
                 list.written_break = true;
                 list.broken = true;
             }
         }
-        self.push(Event::Gap(Gap { text: text.to_owned(), explicit: facts.explicit, places, between_items_of }))
+        self.push(Event::Gap(Gap { text: text.to_vec(), explicit: facts.explicit, places, between_items_of }));
     }
 
-    fn indent(&mut self, _: &str, depth: usize) -> fmt::Result {
-        self.push(Event::Indent(depth))
+    fn indent(&mut self, _: &str, depth: usize) {
+        self.push(Event::Indent(depth));
     }
 
     fn list_open(&mut self) {
@@ -356,17 +349,16 @@ impl<W: Write + ?Sized> Output for BreakOutput<'_, W> {
         }
     }
 
-    fn trailing_if_broken(&mut self, token: &str, tail_admits_break: bool) -> fmt::Result {
-        match self.open.last() {
-            Some(&list) => self.push(Event::Trailing { list, token: token.to_owned(), tail_admits_break }),
-            None => Ok(()),
+    fn trailing_if_broken(&mut self, token: &str, tail_admits_break: bool) {
+        if let Some(&list) = self.open.last() {
+            self.push(Event::Trailing { list, token: token.to_owned(), tail_admits_break });
         }
     }
 
     /// Nothing follows a list place still waiting here, so it is no gap.
-    fn finish(&mut self) -> fmt::Result {
+    fn finish(&mut self) {
         self.places.clear();
-        self.flush()
+        self.flush();
     }
 }
 
@@ -379,22 +371,22 @@ mod tests {
 
     #[test]
     fn a_closed_lists_entry_is_taken_by_a_later_list() {
-        let mut out = String::new();
+        let mut out = Vec::new();
         let mut w = BreakOutput::new(&mut out, 80, "    ");
         w.list_open();
         for _ in 0..100 {
             w.list_open();
             w.list_gap(ListPlace::Head, true);
-            w.text("a").unwrap();
+            w.text(b"a");
             w.list_gap(ListPlace::Tail, true);
             w.list_close();
-            w.gap("", PLAIN).unwrap();
-            w.text(",").unwrap();
-            w.gap("\n", PLAIN).unwrap();
+            w.gap(b"", PLAIN);
+            w.text(b",");
+            w.gap(b"\n", PLAIN);
         }
         w.list_close();
-        w.finish().unwrap();
+        w.finish();
         assert!(w.lists.len() <= 3, "{} entries for 101 lists, one open inside another", w.lists.len());
-        assert_eq!(out, "a,\n".repeat(100));
+        assert_eq!(out, "a,\n".repeat(100).into_bytes());
     }
 }

@@ -16,6 +16,7 @@ import type {
 	NodeCoordinate
 } from '@sittir/types';
 import { inTreeEngine } from './engine-scope.ts';
+import type { CellSite } from './record-cell.ts';
 import type { TreeHandle } from './read.ts';
 import { treeOf } from './tree-token.ts';
 import { handleArenaOf } from './built-ref.ts';
@@ -34,8 +35,14 @@ export interface DescendantWalk {
 	readonly depth?: number;
 }
 
+export interface NamedLeaf {
+	readonly $node: number;
+	readonly $site: CellSite;
+	readonly $textRef: number;
+}
+
 export interface DescendantBatch {
-	readonly items: readonly (NodeCoordinate | number)[];
+	readonly items: readonly (NodeCoordinate | NamedLeaf | number)[];
 	readonly resume: readonly number[] | null;
 	readonly origin: NodeAddress;
 }
@@ -392,7 +399,7 @@ function* batches(
 			...(resume === undefined ? {} : { resume }),
 			...(source.depth === undefined ? {} : { depth: source.depth })
 		});
-		yield batch.items.map((item) => (typeof item === 'number' ? entryOfItem(item) : entryOfCoordinate(item, tree, hooks)));
+		yield batch.items.map((item) => (typeof item === 'number' ? entryOfItem(item) : '$textRef' in item ? entryOfLeaf(item, tree, hooks) : entryOfCoordinate(item, tree, hooks)));
 		if (batch.resume === null) return;
 		from = batch.origin;
 		resume = batch.resume;
@@ -466,6 +473,16 @@ function entryOfCoordinate(coordinate: NodeCoordinate, tree: TreeHandle, hooks: 
 		kind: coordinate.$type,
 		address: coordinateAddress(coordinate),
 		hydrate: () => inTreeEngine(tree, () => hydrateWith(coordinate, tree, hooks.wrap))
+	};
+}
+
+function entryOfLeaf(leaf: NamedLeaf, tree: TreeHandle, hooks: QueryHooks): Entry {
+	const arena = tree.arena;
+	if (arena === undefined) throw new Error(`a query named the leaf at word ${leaf.$site[0]} of the record at ${leaf.$node} by its TextRef, but its tree has no arena`);
+	return {
+		kind: arena.textRefSlice(leaf.$textRef).kind,
+		address: { $node: leaf.$node, $site: leaf.$site },
+		hydrate: () => inTreeEngine(tree, () => hydrateWith(arena.named(leaf), tree, hooks.wrap))
 	};
 }
 

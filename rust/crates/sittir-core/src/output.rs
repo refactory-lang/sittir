@@ -1,8 +1,6 @@
 //! Where the writer's resolved writes go: the text of a leaf or a fixed
 //! token, a resolved gap, a line's indentation, and the lists a gap belongs to.
 
-use std::fmt;
-
 /// What is known of a resolved gap: whether its spelling was asked for by the
 /// caller or the node, and whether it is a comment's line break standing in the
 /// open list's own gap.
@@ -20,14 +18,14 @@ pub enum ListPlace {
     Tail,
 }
 
-/// The receiver of a [`crate::spacing::SpacingWriter`]'s writes. Every
-/// `fmt::Write` writes them as they come.
+/// The receiver of a [`crate::spacing::SpacingWriter`]'s writes, as bytes. A
+/// `Vec<u8>` takes them as they come.
 pub trait Output {
     /// Whether this output arranges lists, so the writer must report them.
     const LAYS_OUT: bool;
-    fn text(&mut self, s: &str) -> fmt::Result;
-    fn gap(&mut self, text: &str, facts: GapFacts) -> fmt::Result;
-    fn indent(&mut self, unit: &str, depth: usize) -> fmt::Result;
+    fn text(&mut self, s: &[u8]);
+    fn gap(&mut self, text: &[u8], facts: GapFacts);
+    fn indent(&mut self, unit: &str, depth: usize);
     fn list_open(&mut self);
     /// The next gap is the open list's `place`, whose site takes a line break
     /// when `admits_break`.
@@ -35,26 +33,25 @@ pub trait Output {
     fn list_close(&mut self);
     /// The open list asks for its trailing separator, ahead of a tail gap that
     /// takes a line break when `tail_admits_break`.
-    fn trailing_if_broken(&mut self, token: &str, tail_admits_break: bool) -> fmt::Result;
-    fn finish(&mut self) -> fmt::Result;
+    fn trailing_if_broken(&mut self, token: &str, tail_admits_break: bool);
+    fn finish(&mut self);
 }
 
-impl<W: fmt::Write + ?Sized> Output for W {
+impl Output for Vec<u8> {
     const LAYS_OUT: bool = false;
 
-    fn text(&mut self, s: &str) -> fmt::Result {
-        self.write_str(s)
+    fn text(&mut self, s: &[u8]) {
+        self.extend_from_slice(s);
     }
 
-    fn gap(&mut self, text: &str, _: GapFacts) -> fmt::Result {
-        self.write_str(text)
+    fn gap(&mut self, text: &[u8], _: GapFacts) {
+        self.extend_from_slice(text);
     }
 
-    fn indent(&mut self, unit: &str, depth: usize) -> fmt::Result {
+    fn indent(&mut self, unit: &str, depth: usize) {
         for _ in 0..depth {
-            self.write_str(unit)?;
+            self.extend_from_slice(unit.as_bytes());
         }
-        Ok(())
     }
 
     fn list_open(&mut self) {}
@@ -63,11 +60,7 @@ impl<W: fmt::Write + ?Sized> Output for W {
 
     fn list_close(&mut self) {}
 
-    fn trailing_if_broken(&mut self, _: &str, _: bool) -> fmt::Result {
-        Ok(())
-    }
+    fn trailing_if_broken(&mut self, _: &str, _: bool) {}
 
-    fn finish(&mut self) -> fmt::Result {
-        Ok(())
-    }
+    fn finish(&mut self) {}
 }

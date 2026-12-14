@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { cellFormatOf } from '@sittir/common/engine';
 import { coordinateOf, treeOf } from '@sittir/common/utils';
 import { getActiveBackend as pythonBackend } from '../../python/src/backend.ts';
 import { getActiveBackend as rustBackend } from '../../rust/src/backend.ts';
@@ -63,12 +62,6 @@ describe('a built node that holds a parsed node', () => {
 		expect(before).toContain('// why');
 		rs.release(root);
 		expect(rs.render(built).toString()).toBe(before);
-	});
-});
-
-describe('a link record', () => {
-	it('takes 5 words', () => {
-		expect(cellFormatOf(addon())?.linkWords).toBe(5);
 	});
 });
 

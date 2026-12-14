@@ -6,13 +6,13 @@ import { arenaRefOf } from './built-ref.ts';
 import { undoIfFillFails } from './list-fills.ts';
 import { treeOf } from './tree-token.ts';
 import { treeArena, treeNativeSlots, treeSlotTable, treeStructureTable } from './engine-scope.ts';
-import { decodeBuiltCell, type Arena, type SourceText } from './built-arena.ts';
+import { type Arena } from './built-arena.ts';
 import { builderInputs, type BuilderInputs } from './builder-inputs.ts';
 import {
+	decodeCell,
 	decodeListCell,
-	decodeParsedCell,
 	decodeSideDelimiter,
-	decodeSideRow,
+	decodeSideSpan,
 	decodeSideSeparatorKind,
 	headerKind,
 	sideListSettingOffset,
@@ -78,27 +78,27 @@ function sideWordsAt(records: RecordWords, side: number): { readonly words: Chun
 	const mask = head[start]!;
 	const { format } = records;
 	const held = [format.sideDelimiter, format.sideSeparatorKind].filter((bit) => (mask & bit) !== 0);
-	const length = held.reduce((most, bit) => Math.max(most, sideListSettingOffset(mask, format, bit) + 1), sideListSettingOffset(mask, format, format.sideDelimiter));
+	const length = held.reduce((most, bit) => Math.max(most, sideListSettingOffset(head, start, mask, format, bit) + 1), sideListSettingOffset(head, start, mask, format, format.sideDelimiter));
 	return wordsAt(records, side, length);
 }
 
-/** The header kind of the record a read left at `at` of the built arena `tree`, with the span and the coordinate's kind its side record stamps. */
-function parsedRow(tree: TreeHandle, at: number): { readonly kind: number; readonly span: ByteSpan; readonly stamped: number } {
+/** The header kind of the record a read left at `at` of the built arena `tree`, with the span its side record holds. */
+function parsedSpan(tree: TreeHandle, at: number): { readonly kind: number; readonly span: ByteSpan } {
 	const records = recordsOf(tree);
 	const { words, start } = wordsAt(records, at, 2);
 	const kind = headerKind(words[start]!, records.format);
 	const side = sideUnderRows(records, words[start + 1]!);
 	if (side === 0) throw new Error(`a read's record of kind ${kind} names no side record, so no span`);
 	const sides = sideWordsAt(records, side);
-	const row = decodeSideRow(sides.words, sides.start, records.format);
-	if (row === undefined) throw new Error(`the side record of a read's record of kind ${kind} holds no span`);
-	return { kind, span: row.span, stamped: row.kind };
+	const span = decodeSideSpan(sides.words, sides.start, records.format);
+	if (span === undefined) throw new Error(`the side record of a read's record of kind ${kind} holds no span`);
+	return { kind, span: span.span };
 }
 
 /** The record a read left at `at` of the built arena `tree` is, as a position: its kind, and its coordinate, which names it by its address. */
 export function parsedPosition(tree: TreeHandle, at: number): RecordPosition {
-	const { kind, span, stamped } = parsedRow(tree, at);
-	return positionAt(tree, at, kind, { $node: at, $span: span, $type: stamped } as unknown as NodeCoordinate);
+	const { kind, span } = parsedSpan(tree, at);
+	return positionAt(tree, at, kind, { $node: at, $span: span, $type: kind } as unknown as NodeCoordinate);
 }
 
 function positionAt(tree: TreeHandle, at: number, kind: number, coordinate: NodeCoordinate): RecordPosition {
@@ -156,22 +156,17 @@ export function rowTrivia(node: RecordPosition, wrap: (data: object, tree: TreeH
 	return (rowOf(node, wrap).$trivia as Members)[side]!(...items);
 }
 
-/** The node the cell at `site` of the read's record at `holder` names, a node with no record of its own, or, with no site, the content sharing the record's own row, as read data: its kind, its text, which it takes from the arena when asked, and its coordinate, which names it by its holder and site. */
-export function parsedLeaf(arena: Arena, holder: number, kind: number, span: ByteSpan, site: CellSite | undefined, words: ChunkWords, checked: number | undefined): ReadOutput {
-	const at = site === undefined ? { $node: holder, $span: span, $type: parsedRow(arena.tree, holder).stamped, [RELEASE_COUNT]: checked ?? -1 } : { $node: holder, $site: site, $span: span, $type: kind, [RELEASE_COUNT]: checked ?? -1 };
-	let kept: SourceText | string | undefined;
+/** The node the cell at `site` of the read's record at `holder` names, a node with no record of its own, or, with no site, the content sharing the record's own row, as read data: its kind, its text, which it takes from the arena when asked, from `source` when its caller read the entry from its TextRef, and its coordinate, which names it by its holder and site. */
+export function parsedLeaf(arena: Arena, holder: number, kind: number, span: ByteSpan, site: CellSite | undefined, words: ChunkWords, checked: number | undefined, source?: number): ReadOutput {
+	const at = site === undefined ? { $node: holder, $span: span, $type: parsedSpan(arena.tree, holder).kind, [RELEASE_COUNT]: checked ?? -1 } : { $node: holder, $site: site, $span: span, $type: kind, [RELEASE_COUNT]: checked ?? -1 };
+	let kept: string | undefined;
 	const text = (): string => {
 		const count = arena.releaseCount;
 		if (at[RELEASE_COUNT] !== count) {
 			arena.refuseReleasedRead(holder, words);
 			at[RELEASE_COUNT] = count;
 		}
-		if (typeof kept === 'string') return kept;
-		if (kept === undefined) {
-			kept = arena.sourceText(arena.sourceOf(holder, words), holder);
-			return arena.spanText(kept, holder, span);
-		}
-		return (kept = (' ' + arena.spanText(kept, holder, span)).slice(1));
+		return (kept ??= arena.spanText(arena.sourceText(source ?? arena.sourceOf(holder, words), holder), holder, span));
 	};
 	const leaf = asReadOutput({ $type: kind, $text: text, $_layout: { at: at as unknown as NodeCoordinate }, $words: words });
 	holdParsedTree(leaf, arena.token);
@@ -184,82 +179,67 @@ function cellData(holder: RecordPosition, cell: RecordCell, word: number, item: 
 	switch (cell.form) {
 		case 'absent':
 			return undefined;
-		case 'parsedLeaf':
-			return parsedLeaf(arena, holder.$at, cell.kind, cell.span, cell.row === 1 ? undefined : [word, item], positionWords(holder), arena.releaseCount);
-		case 'parsedText':
-			return arena.readText(holder.$at, cell.span);
+		case 'leaf': {
+			if (!arena.parsed(holder.$at)) return arena.leafAt(cell.kind, cell.text, holder.$at, word, item, positionWords(holder));
+			const { entry, span } = arena.textRefSlice(cell.text);
+			return parsedLeaf(arena, holder.$at, cell.kind, span, arena.namesOwnNode(holder.$at, word, item) ? undefined : [word, item], positionWords(holder), arena.releaseCount, entry);
+		}
+		case 'text':
+			return arena.textOf(cell.text);
 		case 'child':
 			return arena.node(cell.at);
 		case 'unit':
 			return cell.kind;
-		case 'builtLeaf':
-			return arena.leafAt(cell.kind, cell.offset, holder.$at, word, item, positionWords(holder));
-		case 'builtText':
-			return arena.entryText(arena.entryAt(cell.offset).entry);
-		case 'linkedLeaf':
-			return arena.linkedLeaf(cell);
 	}
 }
 
-/** The value of the one-cell slot whose parsed cell is at `word`, `width` words holding `forms`, and whose built cell is `built`, of the record `holder` is at, as read data. */
-export function recordSlot(holder: RecordPosition, word: number, width: number, forms: number, built: number): unknown {
-	return cellData(holder, slotCell(holder, word, width, forms, built), word, 0);
+/** The value of the one-cell slot whose cell is at `word` of the record `holder` is at, as read data. */
+export function recordSlot(holder: RecordPosition, word: number): unknown {
+	return cellData(holder, slotCell(holder, word), word, 0);
 }
 
-export function recordPresent(holder: RecordPosition, word: number, width: number, forms: number, built: number): boolean {
-	return slotCell(holder, word, width, forms, built).form !== 'absent';
+export function recordPresent(holder: RecordPosition, word: number): boolean {
+	return slotCell(holder, word).form !== 'absent';
 }
 
-function builtLayout(holder: RecordPosition): Arena | undefined {
+function slotCell(holder: RecordPosition, word: number): RecordCell {
+	const { words, start, records } = holderWords(holder, word + 1);
+	return decodeCell(records, words[start + word]!);
+}
+
+/** The list the cell at `word` of a holder names. */
+function listOf(holder: RecordPosition, word: number): { readonly records: RecordWords; readonly run: number; readonly len: number } {
+	const { words, start, records } = holderWords(holder, word + 1);
+	const runs = builtArena(holder) ?? records;
+	return { records: runs, ...decodeListCell(runs, words[start + word]!) };
+}
+
+function builtArena(holder: RecordPosition): Arena | undefined {
 	const arena = holder.$tree.arena;
 	return arena === undefined || arena.parsed(holder.$at) ? undefined : arena;
-}
-
-function slotCell(holder: RecordPosition, word: number, width: number, forms: number, built: number): RecordCell {
-	const arena = builtLayout(holder);
-	if (arena !== undefined) {
-		const { words, start } = holderWords(holder, built + 1);
-		return decodeBuiltCell(arena, words[start + built]!);
-	}
-	const { words, start, records } = holderWords(holder, word + width);
-	return decodeParsedCell(records, holder.$at, words.subarray(0, start + word + width), start + word, forms);
-}
-
-/** The list one word of a holder names: the built cell `built` of a built record, else the parsed cell at `word`. */
-function listOf(holder: RecordPosition, word: number, built: number): { readonly records: RecordWords; readonly run: number; readonly len: number } {
-	const arena = builtLayout(holder);
-	const at = arena === undefined ? word : built;
-	const { words, start, records } = holderWords(holder, at + 1);
-	const runs = arena ?? records;
-	return { records: runs, ...decodeListCell(runs, words[start + at]!) };
 }
 
 function itemData(holder: RecordPosition, cell: RecordCell, word: number, item: number): unknown {
 	return cell.form === 'absent' ? null : cellData(holder, cell, word, item);
 }
 
-/** The items of the list slot whose parsed cell is at `word`, each item's cell `run` words holding `forms`, and whose built cell is `built`, of the record `holder` is at, each as read data. */
-export function recordSlots(holder: RecordPosition, word: number, width: number, run: number | undefined, forms: number, built: number, hydrate?: (value: unknown) => unknown): readonly unknown[] {
+/** The items of the slot whose cell is at `word` of the record `holder` is at, a list's when `run` says its cell names a run of item cells, each as read data. */
+export function recordSlots(holder: RecordPosition, word: number, run: boolean, hydrate?: (value: unknown) => unknown): readonly unknown[] {
 	const mapped = (value: unknown): unknown => hydrate === undefined ? value : hydrate(value);
-	if (run === undefined) {
-		const value = recordSlot(holder, word, width, forms, built);
+	if (!run) {
+		const value = recordSlot(holder, word);
 		return value === undefined ? [] : [mapped(value)];
 	}
-	const arena = builtLayout(holder);
-	const list = listOf(holder, word, built);
+	const list = listOf(holder, word);
 	if (list.len === 0) return [];
-	if (arena !== undefined) {
-		const items = wordsAt(arena, list.run, list.len);
-		return Array.from({ length: list.len }, (_, n) => mapped(itemData(holder, decodeBuiltCell(arena, items.words[items.start + n]!), word, n)));
-	}
-	const items = wordsAt(list.records, list.run, list.len * run);
-	return Array.from({ length: list.len }, (_, n) => mapped(itemData(holder, decodeParsedCell(list.records, holder.$at, items.words, items.start + n * run, forms), word, n)));
+	const items = wordsAt(list.records, list.run, list.len);
+	return Array.from({ length: list.len }, (_, n) => mapped(itemData(holder, decodeCell(list.records, items.words[items.start + n]!), word, n)));
 }
 
-/** The number of items the list slot whose parsed cell is at `word` and whose built cell is `built` of the record `holder` is at holds. */
-export function recordLength(holder: RecordPosition, word: number, width: number, run: number | undefined, forms: number, built: number): number {
-	if (run === undefined) return recordPresent(holder, word, width, forms, built) ? 1 : 0;
-	return listOf(holder, word, built).len;
+/** The number of items the slot whose cell is at `word` of the record `holder` is at holds, a list's when `run` says its cell names a run of item cells. */
+export function recordLength(holder: RecordPosition, word: number, run: boolean): number {
+	if (!run) return recordPresent(holder, word) ? 1 : 0;
+	return listOf(holder, word).len;
 }
 
 /** How many times the counted keyword whose word is at the generated `word` offset of the record `holder` is at occurs. */

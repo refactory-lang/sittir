@@ -48,13 +48,12 @@ export function kindConstants(
 
 export const UNIT_KIND_BITS = 14;
 
-export function kindBitsOf(constants: readonly KindConstant[]): number {
+function refuseKindsPastUnitCell(constants: readonly KindConstant[]): void {
 	const largest = Math.max(0, ...constants.flatMap(({ id }) => (id === ERROR_KIND_ID ? [] : [id])));
 	const bits = Math.ceil(Math.log2(largest + 2));
 	if (bits > UNIT_KIND_BITS) {
 		throw new Error(`kind_ids.rs: kind ${largest} needs ${bits} bits, past the ${UNIT_KIND_BITS} a unit cell holds its kind in`);
 	}
-	return bits;
 }
 
 export function relaxedWordTokenIds(nodeMap: NodeMap, entries: readonly KindEnumEntry[]): number[] {
@@ -139,8 +138,8 @@ export function emitKindIdRust(config: EmitKindIdRustConfig): string {
 
 	const constants = kindConstants(entries);
 	for (const { name, id } of constants) lines.push(`pub const ${name}: KindId = KindId(${id});`);
-	lines.push('', `/// The bits a packed kind field takes: the least that holds every kind id below all-ones, which is \`ERROR\`.`);
-	lines.push(`pub const KIND_BITS: u32 = ${kindBitsOf(constants)};`);
+	refuseKindsPastUnitCell(constants);
+	lines.push('');
 	const errorEntry = errorKindEntry(entries, `kind_ids.rs for ${grammar}`);
 	lines.push(`const _: () = assert!(${kindConstName(errorEntry)}.get() == KindId::ERROR.get());`);
 	lines.push('');

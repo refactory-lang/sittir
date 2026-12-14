@@ -50,14 +50,14 @@ fn rt_with_sites(value: &dyn Render) -> String {
         sites: SITES,
         ..ResolvedOptions::default()
     };
-    let mut out = String::new();
+    let mut out = Vec::new();
     let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident())
         .with_table(&TABLE)
         .with_indent("    ")
         .with_options(&options);
     value.render(&mut w).unwrap();
     w.finish().unwrap();
-    out
+    String::from_utf8(out).unwrap()
 }
 
 struct Word(&'static str);
@@ -342,17 +342,13 @@ struct Calls(Vec<String>, Vec<bool>);
 
 impl Output for Calls {
     const LAYS_OUT: bool = true;
-    fn text(&mut self, s: &str) -> std::fmt::Result {
-        self.0.push(s.to_string());
-        Ok(())
+    fn text(&mut self, s: &[u8]) {
+        self.0.push(String::from_utf8_lossy(s).into_owned());
     }
-    fn gap(&mut self, _: &str, facts: GapFacts) -> std::fmt::Result {
+    fn gap(&mut self, _: &[u8], facts: GapFacts) {
         self.1.push(facts.explicit);
-        Ok(())
     }
-    fn indent(&mut self, _: &str, _: usize) -> std::fmt::Result {
-        Ok(())
-    }
+    fn indent(&mut self, _: &str, _: usize) {}
     fn list_open(&mut self) {
         self.0.push("open".to_string());
     }
@@ -362,12 +358,8 @@ impl Output for Calls {
     fn list_close(&mut self) {
         self.0.push("close".to_string());
     }
-    fn trailing_if_broken(&mut self, _: &str, _: bool) -> std::fmt::Result {
-        Ok(())
-    }
-    fn finish(&mut self) -> std::fmt::Result {
-        Ok(())
-    }
+    fn trailing_if_broken(&mut self, _: &str, _: bool) {}
+    fn finish(&mut self) {}
 }
 
 #[test]

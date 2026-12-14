@@ -4,7 +4,7 @@ import { cellFormatOf, packedSite, unpackedSite, type NodeIdFormat } from '../sr
 import { getActiveBackend } from '../../rust/src/backend.ts';
 
 const fixture = JSON.parse(readFileSync(new URL('../../../rust/crates/sittir-core/src/arena/cell-forms.json', import.meta.url), 'utf8')) as {
-	readonly linkLimits: { readonly read: readonly { readonly site: readonly [number, number] | null; readonly words: readonly number[] }[] };
+	readonly packedSites: readonly { readonly site: readonly [number, number] | null; readonly packed: number }[];
 };
 
 function nodeIdFormat(): NodeIdFormat {
@@ -16,11 +16,11 @@ function nodeIdFormat(): NodeIdFormat {
 }
 
 describe('a packed site', () => {
-	it("packs and unpacks each site at the limits of a node's id as a link record holds it", () => {
+	it("packs and unpacks each site at the limits of a node's id as the native codec packs it", () => {
 		const format = nodeIdFormat();
-		for (const { site, words } of fixture.linkLimits.read) {
-			expect(packedSite(site ?? undefined, format)).toBe(words[2]);
-			if (site !== null) expect(unpackedSite(words[2]!, format)).toEqual(site);
+		for (const { site, packed } of fixture.packedSites) {
+			expect(packedSite(site ?? undefined, format)).toBe(packed);
+			if (site !== null) expect(unpackedSite(packed, format)).toEqual(site);
 		}
 	});
 
