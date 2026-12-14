@@ -812,6 +812,10 @@ export default grammar(enrich(base), wire({
 		[$.for_initializer_let_const_kind, $.primary_expression]
 	],
 	extras: ($, previous) => [...(previous ?? [])],
+	reserved: {
+		global: ($, previous) => [...(previous ?? []), 'enum'],
+		properties: ($, previous) => previous ?? []
+	},
 	expectDiagnostics: {
 		'unclassifiable-shape': ['public_field_definition_plain'],
 		'rule-reauthored-without-cause': ['object_type']

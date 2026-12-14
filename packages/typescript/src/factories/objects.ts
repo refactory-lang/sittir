@@ -126,7 +126,8 @@ export const _reservedWordset_global: ReadonlySet<string> = new Set<string>([
 	'var',
 	'void',
 	'while',
-	'with'
+	'with',
+	'enum'
 ]);
 export const _reservedWordset_global_without_export_new: ReadonlySet<string> = new Set<string>([
 	'break',
@@ -161,7 +162,8 @@ export const _reservedWordset_global_without_export_new: ReadonlySet<string> = n
 	'var',
 	'void',
 	'while',
-	'with'
+	'with',
+	'enum'
 ]);
 export const _leafRe_buildUnescapedDoubleStringFragment = /^(?:(?:[^"\\\r\n]+))$/u;
 export const _leafRe_buildUnescapedSingleStringFragment = /^(?:(?:[^'\\\r\n]+))$/u;
