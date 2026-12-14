@@ -10305,230 +10305,6 @@ export function objectTypeAnnotation$with$type(this: WithMembers, ...args: unkno
 	return callSetter(this, 'type', args);
 }
 
-export function buildTypeQueryMemberExpressionInTypeAnnotation<
-	ObjectSlot extends T.TypeQueryMemberExpressionInTypeAnnotation.Config['object'],
-	PropertySlot extends T.TypeQueryMemberExpressionInTypeAnnotation.Config['property']
->(
-	config: RefusingConfig<
-		T.TypeQueryMemberExpressionInTypeAnnotation.Config,
-		{ object: ObjectSlot; property: PropertySlot }
-	>
-): T.TypeQueryMemberExpressionInTypeAnnotation.Bound;
-export function buildTypeQueryMemberExpressionInTypeAnnotation(
-	config: T.TypeQueryMemberExpressionInTypeAnnotation.Config
-): T.TypeQueryMemberExpressionInTypeAnnotation.Bound {
-	currentHandle()?.admit?.(TSKindId.TypeQueryMemberExpressionInTypeAnnotation, [config]);
-	const _object = kindIdStorage<NonNullable<T.TypeQueryMemberExpressionInTypeAnnotation['_object']>>(config.object);
-	const _property = rejectReservedText(
-		config.property,
-		'TypeQueryMemberExpressionInTypeAnnotation.property',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'type_query_member_expression_in_type_annotation', { object: _object, property: _property });
-	const node = {
-		$type: TSKindId.TypeQueryMemberExpressionInTypeAnnotation as const,
-		_object,
-		_property,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		object: objectTypeQueryMemberExpressionInTypeAnnotation$object,
-		property: objectTypeQueryMemberExpressionInTypeAnnotation$property,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildTypeQueryMemberExpressionInTypeAnnotation$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		object: objectTypeQueryMemberExpressionInTypeAnnotation$with$object,
-		property: objectTypeQueryMemberExpressionInTypeAnnotation$with$property,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.TypeQueryMemberExpressionInTypeAnnotation.Bound;
-}
-
-function buildTypeQueryMemberExpressionInTypeAnnotation$with(
-	node: Held,
-	setter: string,
-	args: readonly unknown[]
-): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.TypeQueryMemberExpressionInTypeAnnotation.Config;
-	switch (setter) {
-		case 'object':
-			return applySetter(
-				args,
-				(value: Admit<NonNullable<T.TypeQueryMemberExpressionInTypeAnnotation.Config>['object']>) =>
-					rebuilt(node, handle, () => buildTypeQueryMemberExpressionInTypeAnnotation({ ...config, object: value }))
-			);
-		case 'property':
-			return applySetter(args, (value: Admit<T.PrivatePropertyIdentifier | T.Identifier>) =>
-				rebuilt(node, handle, () => buildTypeQueryMemberExpressionInTypeAnnotation({ ...config, property: value }))
-			);
-	}
-	throw new Error(`type_query_member_expression_in_type_annotation has no $with.${setter}`);
-}
-export function objectTypeQueryMemberExpressionInTypeAnnotation$object(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return objectSlot(this, '_object');
-}
-export function objectTypeQueryMemberExpressionInTypeAnnotation$property(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return objectSlot(this, '_property');
-}
-export function objectTypeQueryMemberExpressionInTypeAnnotation$with$object(
-	this: WithMembers,
-	...args: unknown[]
-): unknown {
-	return callSetter(this, 'object', args);
-}
-export function objectTypeQueryMemberExpressionInTypeAnnotation$with$property(
-	this: WithMembers,
-	...args: unknown[]
-): unknown {
-	return callSetter(this, 'property', args);
-}
-
-export function buildTypeQueryCallExpressionInTypeAnnotation<
-	FunctionSlot extends T.TypeQueryCallExpressionInTypeAnnotation.Config['function'],
-	ArgumentsSlot extends T.TypeQueryCallExpressionInTypeAnnotation.Config['arguments']
->(
-	config: RefusingConfig<
-		T.TypeQueryCallExpressionInTypeAnnotation.Config,
-		{ function: FunctionSlot; arguments: ArgumentsSlot }
-	>
-): T.TypeQueryCallExpressionInTypeAnnotation.Bound;
-export function buildTypeQueryCallExpressionInTypeAnnotation(
-	config: T.TypeQueryCallExpressionInTypeAnnotation.Config
-): T.TypeQueryCallExpressionInTypeAnnotation.Bound {
-	currentHandle()?.admit?.(TSKindId.TypeQueryCallExpressionInTypeAnnotation, [config]);
-	const _function = kindIdStorage<NonNullable<T.TypeQueryCallExpressionInTypeAnnotation['_function']>>(config.function);
-	const _arguments = orDefault(
-		wrapHoisted(
-			config.arguments,
-			(v: readonly never[]) =>
-				v.length === 0
-					? buildArguments()
-					: (buildArguments as unknown as (...items: never[]) => never)(...(v as never[])),
-			TSKindId.Arguments
-		),
-		() => buildArguments()
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'type_query_call_expression_in_type_annotation', {
-			function: _function,
-			arguments: _arguments
-		});
-	const node = {
-		$type: TSKindId.TypeQueryCallExpressionInTypeAnnotation as const,
-		_function,
-		_arguments,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		function: objectTypeQueryCallExpressionInTypeAnnotation$function,
-		arguments: objectTypeQueryCallExpressionInTypeAnnotation$arguments,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildTypeQueryCallExpressionInTypeAnnotation$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		function: objectTypeQueryCallExpressionInTypeAnnotation$with$function,
-		arguments: objectTypeQueryCallExpressionInTypeAnnotation$with$arguments,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.TypeQueryCallExpressionInTypeAnnotation.Bound;
-}
-
-function buildTypeQueryCallExpressionInTypeAnnotation$with(
-	node: Held,
-	setter: string,
-	args: readonly unknown[]
-): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.TypeQueryCallExpressionInTypeAnnotation.Config;
-	switch (setter) {
-		case 'function':
-			return applySetter(
-				args,
-				(value: Admit<NonNullable<T.TypeQueryCallExpressionInTypeAnnotation.Config>['function']>) =>
-					rebuilt(node, handle, () => buildTypeQueryCallExpressionInTypeAnnotation({ ...config, function: value }))
-			);
-		case 'arguments':
-			return hoistedWith(
-				node,
-				'arguments',
-				'_arguments',
-				'elements',
-				false,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(
-						args,
-						(value: Admit<NonNullable<T.TypeQueryCallExpressionInTypeAnnotation.Config>['arguments']>) =>
-							rebuilt(node, handle, () => buildTypeQueryCallExpressionInTypeAnnotation({ ...config, arguments: value }))
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? buildArguments()
-							: (buildArguments as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.Arguments
-			);
-	}
-	throw new Error(`type_query_call_expression_in_type_annotation has no $with.${setter}`);
-}
-export function objectTypeQueryCallExpressionInTypeAnnotation$function(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return objectSlot(this, '_function');
-}
-const objectTypeQueryCallExpressionInTypeAnnotation$arguments$hops: readonly HoistHop[] = [
-	objectHop('elements', '_elements', true)
-];
-export function objectTypeQueryCallExpressionInTypeAnnotation$arguments(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return hoistRead(objectSlot(this, '_arguments'), objectTypeQueryCallExpressionInTypeAnnotation$arguments$hops, true);
-}
-export function objectTypeQueryCallExpressionInTypeAnnotation$with$function(
-	this: WithMembers,
-	...args: unknown[]
-): unknown {
-	return callSetter(this, 'function', args);
-}
-export function objectTypeQueryCallExpressionInTypeAnnotation$with$arguments(
-	this: WithMembers,
-	...args: unknown[]
-): unknown {
-	return callSetter(this, 'arguments', args);
-}
-
 export function buildAsserts<V extends Admit<T.TypePredicate | T.Identifier | TSKindId.This>>(
 	value: V & RefuseUndeclared<V>
 ): T.Asserts.Bound;
@@ -11884,110 +11660,6 @@ export function objectTypeQuerySubscriptExpression$with$index(this: WithMembers,
 	return callSetter(this, 'index', args);
 }
 
-export function buildTypeQueryCallExpression<V extends Admit<T.Arguments>>(
-	...value: [value?: V] & RefuseUndeclared<V>
-): ReturnType<typeof _buildTypeQueryCallExpression>;
-export function buildTypeQueryCallExpression<A extends Admit<((T.Expression | T.SpreadElement) | null)[]>>(
-	...children: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildTypeQueryCallExpression>;
-export function buildTypeQueryCallExpression(...args: unknown[]) {
-	if (args.length === 0 || args[0] === undefined) {
-		return _buildTypeQueryCallExpression(
-			(buildArguments as (...a: unknown[]) => unknown)(...args.slice(1)) as Parameters<
-				typeof _buildTypeQueryCallExpression
-			>[0]
-		);
-	}
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildTypeQueryCallExpression(args[0] as Parameters<typeof _buildTypeQueryCallExpression>[0]);
-	}
-	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.Arguments as const);
-	const builtSelf =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.TypeQueryCallExpression as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
-	) {
-		throw new TypeError(
-			'TypeQueryCallExpression: a built node carries its own options; pass them when the node is built'
-		);
-	}
-	return built && args[1] === undefined
-		? _buildTypeQueryCallExpression(args[0] as Parameters<typeof _buildTypeQueryCallExpression>[0])
-		: _buildTypeQueryCallExpression(
-				(buildArguments as (...a: unknown[]) => unknown)(...args) as Parameters<typeof _buildTypeQueryCallExpression>[0]
-			);
-}
-function _buildTypeQueryCallExpression(value?: Admit<T.Arguments>): T.TypeQueryCallExpression.Bound {
-	const _arguments = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'type_query_call_expression', { arguments: _arguments });
-	const node = {
-		$type: TSKindId.TypeQueryCallExpression as const,
-		_arguments,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		arguments: objectTypeQueryCallExpression$arguments,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildTypeQueryCallExpression$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { arguments: objectTypeQueryCallExpression$with$arguments, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.TypeQueryCallExpression.Bound;
-}
-
-function buildTypeQueryCallExpression$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'arguments':
-			return hoistedWith(
-				node,
-				'arguments',
-				'_arguments',
-				'elements',
-				false,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.Arguments>>) =>
-						rebuilt(node, handle, () => _buildTypeQueryCallExpression(value))
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? buildArguments()
-							: (buildArguments as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.Arguments
-			);
-	}
-	throw new Error(`type_query_call_expression has no $with.${setter}`);
-}
-const objectTypeQueryCallExpression$arguments$hops: readonly HoistHop[] = [objectHop('elements', '_elements', true)];
-export function objectTypeQueryCallExpression$arguments(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_arguments'), objectTypeQueryCallExpression$arguments$hops, true);
-}
-export function objectTypeQueryCallExpression$with$arguments(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'arguments', args);
-}
-
 export function buildTypeQueryInstantiationExpression<
 	FunctionSlot extends T.TypeQueryInstantiationExpression.Config['function'],
 	TypeArgumentsSlot extends T.TypeQueryInstantiationExpression.Config['typeArguments']
@@ -12002,12 +11674,7 @@ export function buildTypeQueryInstantiationExpression(
 ): T.TypeQueryInstantiationExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeQueryInstantiationExpression, [config]);
 	const _function = rejectReservedText(
-		rejectKeywordText(
-			kindIdStorage<NonNullable<T.TypeQueryInstantiationExpression['_function']>>(config.function),
-			'TypeQueryInstantiationExpression.function',
-			TSKindId.Identifier,
-			['import']
-		),
+		config.function,
 		'TypeQueryInstantiationExpression.function',
 		TSKindId.Identifier,
 		_reservedWordset_global
@@ -12058,8 +11725,10 @@ function buildTypeQueryInstantiationExpression$with(node: Held, setter: string, 
 	const config = node[INPUT] as T.TypeQueryInstantiationExpression.Config;
 	switch (setter) {
 		case 'function':
-			return applySetter(args, (value: Admit<NonNullable<T.TypeQueryInstantiationExpression.Config>['function']>) =>
-				rebuilt(node, handle, () => buildTypeQueryInstantiationExpression({ ...config, function: value }))
+			return applySetter(
+				args,
+				(value: Admit<T.Identifier | T.TypeQueryMemberExpression | T.TypeQuerySubscriptExpression>) =>
+					rebuilt(node, handle, () => buildTypeQueryInstantiationExpression({ ...config, function: value }))
 			);
 		case 'typeArguments':
 			return hoistedWith(
@@ -12123,7 +11792,7 @@ export function buildTypeQuery<
 	V extends Admit<
 		| T.TypeQuerySubscriptExpression
 		| T.TypeQueryMemberExpression
-		| T.TypeQueryCallExpression
+		| T.ImportType
 		| T.TypeQueryInstantiationExpression
 		| T.Identifier
 		| TSKindId.This
@@ -12133,7 +11802,7 @@ export function buildTypeQuery(
 	value: Admit<
 		| T.TypeQuerySubscriptExpression
 		| T.TypeQueryMemberExpression
-		| T.TypeQueryCallExpression
+		| T.ImportType
 		| T.TypeQueryInstantiationExpression
 		| T.Identifier
 		| TSKindId.This
@@ -12185,7 +11854,7 @@ function buildTypeQuery$with(node: Held, setter: string, args: readonly unknown[
 						NonNullable<
 							| T.TypeQuerySubscriptExpression
 							| T.TypeQueryMemberExpression
-							| T.TypeQueryCallExpression
+							| T.ImportType
 							| T.TypeQueryInstantiationExpression
 							| T.Identifier
 							| TSKindId.This
@@ -15631,6 +15300,318 @@ export function objectImportAttributeElements$with$items(this: WithMembers, ...a
 }
 export function objectImportAttributeElements$with$delimiter(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'delimiter', args);
+}
+
+export function buildImportTypeAttributes(): T.EmptyImportTypeAttributes;
+export function buildImportTypeAttributes<V extends Admit<T.ImportAttributeElements>>(
+	...value: [value?: V, options?: T.ImportTypeAttributes.Options] & RefuseUndeclared<V>
+): ReturnType<typeof _buildImportTypeAttributes>;
+export function buildImportTypeAttributes(...args: unknown[]) {
+	if (args[0] === undefined) {
+		return _buildImportTypeAttributes(
+			args[0] as unknown as Parameters<typeof _buildImportTypeAttributes>[0],
+			args[1] as never
+		);
+	}
+	const prebuilt =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ImportAttributeElements as const);
+	if (
+		args.slice(1).some((arg) => arg !== undefined) &&
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ImportTypeAttributes as const)
+	) {
+		throw new TypeError('ImportTypeAttributes: a built node carries its own options; pass them when the node is built');
+	}
+	return prebuilt
+		? _buildImportTypeAttributes(args[0] as Parameters<typeof _buildImportTypeAttributes>[0], args[1] as never)
+		: _buildImportTypeAttributes(
+				(buildImportAttributeElements as (...a: unknown[]) => unknown)(args[0]) as Parameters<
+					typeof _buildImportTypeAttributes
+				>[0],
+				args[1] as never
+			);
+}
+function _buildImportTypeAttributes(
+	value?: Admit<T.ImportAttributeElements>,
+	options?: T.ImportTypeAttributes.Options
+): T.ImportTypeAttributes.Bound {
+	const _elements = hydrateStored(value);
+	const _trailing_comma = coerceKindEnumStorage<NonNullable<T.ImportTypeAttributes['_trailing_comma']>>(
+		blankArmStored(options?.trailingComma),
+		[[',', TSKindId.Comma] as const]
+	);
+	const listView = ownerView(_elements, '_item');
+	if (listView.length === undefined) refuseParsedStub('_elements');
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'import_type_attributes', { elements: _elements, trailingComma: _trailing_comma });
+	const node = {
+		$type: TSKindId.ImportTypeAttributes as const,
+		_elements,
+		_trailing_comma,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		elements: objectImportTypeAttributes$elements,
+		trailingComma: objectImportTypeAttributes$trailingComma,
+		length: listView.length,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: listOption(listView.list, 'delimiter', undefined),
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: value,
+		[OPTIONS]: options,
+		[WITH]: buildImportTypeAttributes$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		elements: objectImportTypeAttributes$with$elements,
+		trailingComma: objectImportTypeAttributes$with$trailingComma,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
+	holdListItems(node, heldItems(listView.list));
+	return node as unknown as T.ImportTypeAttributes.Bound;
+}
+
+function buildImportTypeAttributes$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const value = node[INPUT] as Admit<NonNullable<T.ImportAttributeElements>> | undefined;
+	const options = node[OPTIONS] as T.ImportTypeAttributes.Options;
+	switch (setter) {
+		case 'elements':
+			return hoistedWith(
+				node,
+				'elements',
+				'_elements',
+				'items',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.ImportAttributeElements as const, optional: true, make: buildImportAttributeElements },
+								(value?: Admit<NonNullable<T.ImportAttributeElements>>) => _buildImportTypeAttributes(value, options)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (buildImportAttributeElements as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.ImportAttributeElements
+			);
+		case 'trailingComma':
+			return applySetter(args, (spelling: TSKindId.Comma | null) =>
+				rebuilt(node, handle, () => _buildImportTypeAttributes(value, { ...options, trailingComma: spelling }))
+			);
+	}
+	throw new Error(`import_type_attributes has no $with.${setter}`);
+}
+const objectImportTypeAttributes$elements$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
+export function objectImportTypeAttributes$elements(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_elements'), objectImportTypeAttributes$elements$hops, true);
+}
+export function objectImportTypeAttributes$trailingComma(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return blankArmRead(this._trailing_comma);
+}
+export function objectImportTypeAttributes$with$elements(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'elements', args);
+}
+export function objectImportTypeAttributes$with$trailingComma(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'trailingComma', args);
+}
+
+export function buildImportType<
+	SourceSlot extends T.ImportType.Config['source'],
+	AttributesSlot extends T.ImportType.Config['attributes'],
+	QualifierSlot extends T.ImportType.Config['qualifier'],
+	TypeArgumentsSlot extends T.ImportType.Config['typeArguments']
+>(
+	config: RefusingConfig<
+		T.ImportType.Config,
+		{ source: SourceSlot; attributes: AttributesSlot; qualifier: QualifierSlot; typeArguments: TypeArgumentsSlot }
+	>
+): T.ImportType.Bound;
+export function buildImportType(config: T.ImportType.Config): T.ImportType.Bound {
+	currentHandle()?.admit?.(TSKindId.ImportType, [config]);
+	const _source = config.source;
+	const _attributes = config.attributes;
+	const _qualifier = config.qualifier;
+	const _type_arguments = wrapHoisted(
+		config.typeArguments,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: buildTypeArguments((buildTypes as unknown as (...items: never[]) => never)(...(v as never[]))),
+		TSKindId.TypeArguments
+	);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'import_type', {
+			source: _source,
+			attributes: _attributes,
+			qualifier: _qualifier,
+			typeArguments: _type_arguments
+		});
+	const node = {
+		$type: TSKindId.ImportType as const,
+		_source,
+		_attributes,
+		_qualifier,
+		_type_arguments,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		source: objectImportType$source,
+		attributes: objectImportType$attributes,
+		qualifier: objectImportType$qualifier,
+		typeArguments: objectImportType$typeArguments,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildImportType$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		source: objectImportType$with$source,
+		attributes: objectImportType$with$attributes,
+		qualifier: objectImportType$with$qualifier,
+		typeArguments: objectImportType$with$typeArguments,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ImportType.Bound;
+}
+
+function buildImportType$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.ImportType.Config;
+	switch (setter) {
+		case 'source':
+			return applySetter(args, (value: Admit<T.String>) =>
+				rebuilt(node, handle, () => buildImportType({ ...config, source: value }))
+			);
+		case 'attributes':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.ImportTypeAttributes as const, optional: true, make: buildImportTypeAttributes },
+						(value?: Admit<T.ImportTypeAttributes>) => buildImportType({ ...config, attributes: value })
+					)
+				)
+			);
+		case 'qualifier':
+			return applySetter(args, (value?: Admit<T.Identifier | T.QualifiedIdentifier>) =>
+				rebuilt(node, handle, () => buildImportType({ ...config, qualifier: value }))
+			);
+		case 'typeArguments':
+			return hoistedWith(
+				node,
+				'typeArguments',
+				'_type_arguments',
+				'types',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.TypeArguments as const, optional: true, make: buildTypeArguments },
+								(value?: Admit<NonNullable<T.ImportType.Config>['typeArguments']>) =>
+									buildImportType({ ...config, typeArguments: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: buildTypeArguments((buildTypes as unknown as (...items: never[]) => never)(...(v as never[]))))(args)
+				],
+				TSKindId.TypeArguments
+			);
+	}
+	throw new Error(`import_type has no $with.${setter}`);
+}
+export function objectImportType$source(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_source');
+}
+export function objectImportType$attributes(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_attributes');
+}
+export function objectImportType$qualifier(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_qualifier');
+}
+const objectImportType$typeArguments$hops: readonly HoistHop[] = [listElementsHop('types', 'items')];
+export function objectImportType$typeArguments(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_type_arguments'), objectImportType$typeArguments$hops, true);
+}
+export function objectImportType$with$source(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'source', args);
+}
+export function objectImportType$with$attributes(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'attributes', args);
+}
+export function objectImportType$with$qualifier(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'qualifier', args);
+}
+export function objectImportType$with$typeArguments(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'typeArguments', args);
 }
 
 export function buildMappedTypeTypeParameter<
@@ -25186,8 +25167,6 @@ export type FluentKindMap = {
 	required_parameter: T.RequiredParameter.Bound;
 	optional_parameter: T.OptionalParameter.Bound;
 	type_annotation: T.TypeAnnotation.Bound;
-	type_query_member_expression_in_type_annotation: T.TypeQueryMemberExpressionInTypeAnnotation.Bound;
-	type_query_call_expression_in_type_annotation: T.TypeQueryCallExpressionInTypeAnnotation.Bound;
 	asserts: T.Asserts.Bound;
 	asserts_annotation: T.AssertsAnnotation.Bound;
 	tuple_parameter: T.TupleParameter.Bound;
@@ -25204,7 +25183,6 @@ export type FluentKindMap = {
 	type_predicate_annotation: T.TypePredicateAnnotation.Bound;
 	type_query_member_expression: T.TypeQueryMemberExpression.Bound;
 	type_query_subscript_expression: T.TypeQuerySubscriptExpression.Bound;
-	type_query_call_expression: T.TypeQueryCallExpression.Bound;
 	type_query_instantiation_expression: T.TypeQueryInstantiationExpression.Bound;
 	type_query: T.TypeQuery.Bound;
 	index_type_query: T.IndexTypeQuery.Bound;
@@ -25238,6 +25216,8 @@ export type FluentKindMap = {
 	index_signature_arm: T.IndexSignatureArm.Bound;
 	_get_accessor_signature: T.GetAccessorSignature.Bound;
 	import_attribute_elements: T.ImportAttributeElements.Bound;
+	import_type_attributes: T.ImportTypeAttributes.Bound;
+	import_type: T.ImportType.Bound;
 	mapped_type_type_parameter: T.MappedTypeTypeParameter.Bound;
 	mapped_type_readonly_token: T.MappedTypeReadonlyToken.Bound;
 	mapped_type_question_token: T.MappedTypeQuestionToken.Bound;
@@ -25463,8 +25443,6 @@ export const _factoryMap = {
 	required_parameter: buildRequiredParameter,
 	optional_parameter: buildOptionalParameter,
 	type_annotation: buildTypeAnnotation,
-	type_query_member_expression_in_type_annotation: buildTypeQueryMemberExpressionInTypeAnnotation,
-	type_query_call_expression_in_type_annotation: buildTypeQueryCallExpressionInTypeAnnotation,
 	asserts: buildAsserts,
 	asserts_annotation: buildAssertsAnnotation,
 	tuple_parameter: buildTupleParameter,
@@ -25481,7 +25459,6 @@ export const _factoryMap = {
 	type_predicate_annotation: buildTypePredicateAnnotation,
 	type_query_member_expression: buildTypeQueryMemberExpression,
 	type_query_subscript_expression: buildTypeQuerySubscriptExpression,
-	type_query_call_expression: buildTypeQueryCallExpression,
 	type_query_instantiation_expression: buildTypeQueryInstantiationExpression,
 	type_query: buildTypeQuery,
 	index_type_query: buildIndexTypeQuery,
@@ -25515,6 +25492,8 @@ export const _factoryMap = {
 	index_signature_arm: buildIndexSignatureArm,
 	_get_accessor_signature: buildGetAccessorSignature,
 	import_attribute_elements: buildImportAttributeElements,
+	import_type_attributes: buildImportTypeAttributes,
+	import_type: buildImportType,
 	mapped_type_type_parameter: buildMappedTypeTypeParameter,
 	mapped_type_readonly_token: buildMappedTypeReadonlyToken,
 	mapped_type_question_token: buildMappedTypeQuestionToken,

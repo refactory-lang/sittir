@@ -188,34 +188,23 @@ describe('the portable read', () => {
 		expect(typescript.is.portable.identifier('default')).toBe(true);
 	});
 
-	it('reads an import type as its one source string, a member of it as a qualified name, and builds each back', () => {
+	it('reads an import type as one node that holds its source string, its attributes and the name after it, and builds each back', () => {
 		const typeOf = (source: string) => ((firstOf(source) as Read).declarators as readonly Read[])[0]!.type;
-		const imported = { $path: 'type.import', source: { $path: 'literal.string', elements: ['./m'] } };
+		const imported = { $path: 'type.import', source: { $path: 'literal.string', elements: ['./m'] }, typeArguments: [] };
 		expect(typeOf('let a: import("./m");')).toEqual(imported);
-		expect(typeOf('let b: import("./m").T;')).toEqual({ $path: 'identifier.qualified', qualifier: imported, name: 'T' });
-		expect(typeOf('let c: import("./m").A.B;')).toEqual({ $path: 'identifier.qualified', qualifier: { $path: 'identifier.qualified', qualifier: imported, name: 'A' }, name: 'B' });
+		expect(typeOf('let b: import("./m").T;')).toEqual({ ...imported, qualifier: 'T' });
+		expect(typeOf('let c: import("./m").A.B;')).toEqual({ ...imported, qualifier: { $path: 'identifier.qualified', qualifier: 'A', name: 'B' } });
 		expect(typeOf('let d: typeof import("./m");')).toEqual({ $path: 'type.query', expression: imported });
-		for (const source of ['let a: import("./m");', 'let b: import("./m").T;', 'let c: import("./m").A.B;', 'let d: typeof import("./m");']) expect(roundTrip(source)).toBe(`${source}\n`);
+		expect(typeOf('let e: typeof import("./m", { with: {} });')).toEqual({ $path: 'type.query', expression: { ...imported, attributes: { $path: 'clause.import.attribute', elements: [] } } });
+		for (const source of ['let a: import("./m");', 'let b: import("./m").T;', 'let c: import("./m").A.B;', 'let d: typeof import("./m");', 'let e: typeof import("./m", { with: {} });']) expect(roundTrip(source)).toBe(`${source}\n`);
 	});
 
-	it('carries an import type whose argument is not one string', () => {
-		for (const source of ['let f: import(x);', 'let g: typeof import("./m", { with: {} });']) {
-			const carried: unknown[] = [];
-			runtime.read(runtime.engine.parse(source), (_, carry) => carried.push(carry));
-			expect(carried).toEqual([{ reason: 'unclaimed' }]);
-		}
-	});
-
-	it('reads a typeof operand as the entity name it is, a qualified name over an identifier, this or an import type, and builds each back', () => {
+	it('reads a typeof operand as the entity name it is, a qualified name over an identifier or this, or an import type, and builds each back', () => {
 		const queried = (source: string) => (((firstOf(source) as Read).declarators as readonly Read[])[0]!.type as Read).expression;
 		expect(queried('let a: typeof Person.P;')).toEqual({ $path: 'identifier.qualified', qualifier: 'Person', name: 'P' });
 		expect(queried('let b: typeof this.colors;')).toEqual({ $path: 'identifier.qualified', qualifier: 'this', name: 'colors' });
 		expect(queried('let c: typeof f<T>;')).toEqual({ $path: 'expression.instantiation', function: 'f', typeArguments: ['T'] });
-		expect(queried('let d: typeof import("./m").T;')).toEqual({
-			$path: 'identifier.qualified',
-			qualifier: { $path: 'type.import', source: { $path: 'literal.string', elements: ['./m'] } },
-			name: 'T'
-		});
+		expect(queried('let d: typeof import("./m").T;')).toEqual({ $path: 'type.import', source: { $path: 'literal.string', elements: ['./m'] }, qualifier: 'T', typeArguments: [] });
 		for (const source of ['let a: typeof Person.P;', 'let b: typeof this.colors;', 'let c: typeof f<T>;', 'let d: typeof import("./m").T;', 'let e: A.B;', 'let f: import("./m").T;'])
 			expect(roundTrip(source)).toBe(`${source}\n`);
 	});

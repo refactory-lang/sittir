@@ -1146,6 +1146,10 @@
         "named": true
       },
       {
+        "type": "import_type",
+        "named": true
+      },
+      {
         "type": "index_type_query",
         "named": true
       },
@@ -1339,14 +1343,6 @@
       },
       {
         "type": "readonly_type",
-        "named": true
-      },
-      {
-        "type": "type_query_call_expression_in_type_annotation",
-        "named": true
-      },
-      {
-        "type": "type_query_member_expression_in_type_annotation",
         "named": true
       }
     ]
@@ -5370,6 +5366,82 @@
     }
   },
   {
+    "type": "import_type",
+    "named": true,
+    "fields": {
+      "attributes": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "import_type_attributes",
+            "named": true
+          }
+        ]
+      },
+      "qualifier": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "qualified_identifier",
+            "named": true
+          }
+        ]
+      },
+      "source": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      },
+      "type_arguments": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type_arguments",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "import_type_attributes",
+    "named": true,
+    "fields": {
+      "elements": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "import_attribute_elements",
+            "named": true
+          }
+        ]
+      },
+      "trailing_comma": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": ",",
+            "named": false
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "index_signature",
     "named": true,
     "fields": {
@@ -8933,11 +9005,11 @@
             "named": true
           },
           {
-            "type": "this",
+            "type": "import_type",
             "named": true
           },
           {
-            "type": "type_query_call_expression",
+            "type": "this",
             "named": true
           },
           {
@@ -8957,62 +9029,6 @@
     }
   },
   {
-    "type": "type_query_call_expression",
-    "named": true,
-    "fields": {
-      "arguments": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "arguments",
-            "named": true
-          }
-        ]
-      },
-      "function": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "import",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "type_query_call_expression_in_type_annotation",
-    "named": true,
-    "fields": {
-      "arguments": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "arguments",
-            "named": true
-          }
-        ]
-      },
-      "function": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "import",
-            "named": true
-          },
-          {
-            "type": "type_query_member_expression_in_type_annotation",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
     "type": "type_query_instantiation_expression",
     "named": true,
     "fields": {
@@ -9022,10 +9038,6 @@
         "types": [
           {
             "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "import",
             "named": true
           },
           {
@@ -9067,53 +9079,11 @@
             "named": true
           },
           {
-            "type": "type_query_call_expression",
-            "named": true
-          },
-          {
             "type": "type_query_member_expression",
             "named": true
           },
           {
             "type": "type_query_subscript_expression",
-            "named": true
-          }
-        ]
-      },
-      "property": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "private_property_identifier",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "type_query_member_expression_in_type_annotation",
-    "named": true,
-    "fields": {
-      "object": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "import",
-            "named": true
-          },
-          {
-            "type": "type_query_call_expression_in_type_annotation",
-            "named": true
-          },
-          {
-            "type": "type_query_member_expression_in_type_annotation",
             "named": true
           }
         ]
@@ -9166,10 +9136,6 @@
           },
           {
             "type": "this",
-            "named": true
-          },
-          {
-            "type": "type_query_call_expression",
             "named": true
           },
           {

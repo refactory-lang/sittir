@@ -2320,44 +2320,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('type_query_member_expression_in_type_annotation', () => {
-		it('factory produces correct type', () => {
-			const node = ir.typeQueryMemberExpressionInTypeAnnotation({
-				object: TSKindId.Import as never,
-				property: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			expect(node.$type).toBe(TSKindId.TypeQueryMemberExpressionInTypeAnnotation);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.typeQueryMemberExpressionInTypeAnnotation({
-				object: TSKindId.Import as never,
-				property: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('type_query_call_expression_in_type_annotation', () => {
-		it('factory produces correct type', () => {
-			const node = ir.typeQueryCallExpressionInTypeAnnotation({
-				function: TSKindId.Import as never,
-				arguments: [TSKindId.Undefined as never]
-			});
-			expect(node.$type).toBe(TSKindId.TypeQueryCallExpressionInTypeAnnotation);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.typeQueryCallExpressionInTypeAnnotation({
-				function: TSKindId.Import as never,
-				arguments: [TSKindId.Undefined as never]
-			});
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
 	describe('asserts', () => {
 		it('factory produces correct type', () => {
 			const node = ir.asserts({ $type: TSKindId.Identifier, text: 'test' } as never);
@@ -2695,23 +2657,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('type_query_call_expression', () => {
-		it('factory produces correct type', () => {
-			const node = ir.typeQueryCallExpression({ $type: TSKindId.Arguments, elements: [] } as never);
-			expect(node.$type).toBe(TSKindId.TypeQueryCallExpression);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.typeQueryCallExpression({ $type: TSKindId.Arguments, elements: [] } as never);
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
 	describe('type_query_instantiation_expression', () => {
 		it('factory produces correct type', () => {
 			const node = ir.typeQueryInstantiationExpression({
-				function: TSKindId.Import as never,
+				function: { $type: TSKindId.Identifier, text: 'test' } as never,
 				typeArguments: [{ $type: TSKindId.Identifier, text: 'test' } as never]
 			});
 			expect(node.$type).toBe(TSKindId.TypeQueryInstantiationExpression);
@@ -2719,7 +2668,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.typeQueryInstantiationExpression({
-				function: TSKindId.Import as never,
+				function: { $type: TSKindId.Identifier, text: 'test' } as never,
 				typeArguments: [{ $type: TSKindId.Identifier, text: 'test' } as never]
 			});
 			const rendered = node.$render!();
@@ -3345,6 +3294,31 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				]
 			);
 			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('import_type_attributes', () => {
+		it('factory produces correct type', () => {
+			const node = ir.importTypeAttributes();
+			expect(node.$type).toBe(TSKindId.ImportTypeAttributes);
+			expectBuiltNode(node);
+		});
+		it('render does not throw on minimal config', () => {
+			const node = ir.importTypeAttributes();
+			expect(() => node.$render!()).not.toThrow();
+		});
+	});
+
+	describe('import_type', () => {
+		it('factory produces correct type', () => {
+			const node = ir.importType({ source: { $type: TSKindId.StringDouble, elements: [] } as never });
+			expect(node.$type).toBe(TSKindId.ImportType);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.importType({ source: { $type: TSKindId.StringDouble, elements: [] } as never });
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
 		});
 	});
 

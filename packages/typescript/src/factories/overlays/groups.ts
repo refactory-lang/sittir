@@ -51,8 +51,6 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly readonly: Builders['buildReadonlyType'];
 		readonly constructor: Builders['buildConstructorType'];
 		readonly infer: Builders['buildInferType'];
-		readonly queryMemberExpressionInAnnotation: Builders['buildTypeQueryMemberExpressionInTypeAnnotation'];
-		readonly queryCallExpressionInAnnotation: Builders['buildTypeQueryCallExpressionInTypeAnnotation'];
 	};
 	readonly primaryType: {
 		readonly parenthesized: Builders['buildParenthesizedType'];
@@ -72,6 +70,7 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly intersection: Overlay.Routes<Builders>['intersectionType'];
 		readonly union: Overlay.Routes<Builders>['unionType'];
 		readonly mapped: Builders['buildMappedType'];
+		readonly import: Builders['buildImportType'];
 	};
 	readonly layout: {
 		readonly tight: typeof F.buildTight;

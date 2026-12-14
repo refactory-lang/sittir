@@ -1,9 +1,9 @@
 {
 	"parser": {
-		"source": "397d02851737661350f19365c378d35d3381d90b6337c4349213d253a45b27dd",
-		"wasm": "f1f04a14d110c0408885ed6e29c83621e0276d7fd86f738eb4fae1beb0f8643c"
+		"source": "51cbcc99ef5580ad54e831e7a7702aa3645d222025106ba313267190c76da505",
+		"wasm": "591b2ff809cf8660dc646e357a175ae49ca3d56f5ec647a07f6acad8e0aee116"
 	},
-	"inputs": "cb2d234c8602467f190f3bf6f422b3a41d0926714783ff574ed9abb41cad1546",
+	"inputs": "60f2775be0558f10798a517872b0ad0057d77d18a2fabb5ffd4deed9cf9c47f5",
 	"seams": [
 		{"seam":"_expressions:members.0","next":"proven"},
 		{"seam":"_expressions:members.1","next":"proven"},
@@ -26,7 +26,7 @@
 		{"seam":"_parameter_name_set_accessor_signature:members.4","next":"proven"},
 		{"seam":"_parameter_name_set_accessor_signature:members.4/members.0","next":"proven"},
 		{"seam":"_type_query_instantiation_expression:members.1","next":"proven"},
-		{"seam":"abstract_class_declaration:members.6","next":"proven"},
+		{"seam":"abstract_class_declaration:members.6","next":"unproven"},
 		{"seam":"ambient_declaration_module:members.4","next":"proven"},
 		{"seam":"arguments:members.1","next":"proven"},
 		{"seam":"arguments:members.1/members.0","next":"proven"},
@@ -107,8 +107,8 @@
 		{"seam":"binary_expression_in:members.2","next":"proven"},
 		{"seam":"call_expression_call:members.1","next":"proven"},
 		{"seam":"call_expression_call:members.1/members.0","next":"proven"},
-		{"seam":"class:members.5","next":"proven"},
-		{"seam":"class_declaration:members.5","next":"proven"},
+		{"seam":"class:members.5","next":"unproven"},
+		{"seam":"class_declaration:members.5","next":"unproven"},
 		{"seam":"computed_property_name:members.1","next":"proven"},
 		{"seam":"conditional_type:members.2","next":"proven"},
 		{"seam":"conditional_type:members.3","next":"proven"},
@@ -150,6 +150,8 @@
 		{"seam":"implements_clause:members.1","next":"proven"},
 		{"seam":"implements_clause:members.1/members.0","next":"proven"},
 		{"seam":"implements_clause:members.1/members.1/content/members.1","next":"proven"},
+		{"seam":"import_type:members.6","next":"proven"},
+		{"seam":"import_type:members.6/members.0","next":"proven"},
 		{"seam":"index_signature_arm:members.2","next":"proven"},
 		{"seam":"index_type_query:members.1","next":"proven"},
 		{"seam":"index_type_query:members.1/members.0","next":"proven"},
@@ -327,6 +329,7 @@
 		"gt",
 		"implements_clause",
 		"import_attribute_elements",
+		"import_type",
 		"index_signature",
 		"index_signature_arm",
 		"index_type_query",
@@ -406,7 +409,7 @@
 		"yield_expression_delegate"
 	],
 	"blocked": [
-		{"seam":"regex:members.1","pair":"/=","states":[2,3,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,108,109,110,111,112,113,114,115,116,117,118,119,120,123,125,147,150,151,152,512,513,514,515],"reasons":["the tight text does not parse as built"]}
+		{"seam":"regex:members.1","pair":"/=","states":[2,3,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,137,138,477,478,479,480],"reasons":["the tight text does not parse as built"]}
 	],
 	"tight": [
 		{"seam":"string_double:members.1/content","previous":"\"","next":"\\a","witness":"built","reason":"the space lexes into the next token"},

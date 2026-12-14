@@ -515,18 +515,6 @@ export const records = {
 		value: { word: 7, width: 1, forms: 3, built: 7 }
 	},
 	TypeAnnotationNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, forms: 3, built: 2 } },
-	TypeQueryMemberExpressionInTypeAnnotationNode: {
-		words: 4,
-		builtWords: 4,
-		object: { word: 2, width: 1, forms: 3, built: 2 },
-		property: { word: 3, width: 1, forms: 1, built: 3 }
-	},
-	TypeQueryCallExpressionInTypeAnnotationNode: {
-		words: 4,
-		builtWords: 4,
-		function: { word: 2, width: 1, forms: 3, built: 2 },
-		arguments: { word: 3, width: 1, forms: 1, built: 3 }
-	},
 	AssertsNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 3, built: 2 } },
 	AssertsAnnotationNode: { words: 3, builtWords: 3, asserts: { word: 2, width: 1, forms: 1, built: 2 } },
 	TupleParameterNode: {
@@ -594,11 +582,10 @@ export const records = {
 		optional_chain: { word: 2, bit: 0 },
 		index: { word: 4, width: 1, forms: 3, built: 4 }
 	},
-	TypeQueryCallExpressionNode: { words: 3, builtWords: 3, arguments: { word: 2, width: 1, forms: 1, built: 2 } },
 	TypeQueryInstantiationExpressionNode: {
 		words: 4,
 		builtWords: 4,
-		function: { word: 2, width: 1, forms: 3, built: 2 },
+		function: { word: 2, width: 1, forms: 1, built: 2 },
 		type_arguments: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	TypeQueryNode: { words: 3, builtWords: 3, expression: { word: 2, width: 1, forms: 3, built: 2 } },
@@ -701,6 +688,20 @@ export const records = {
 	},
 	GetAccessorSignatureNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, forms: 1, built: 2 } },
 	ImportAttributeElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
+	ImportTypeAttributesNode: {
+		words: 4,
+		builtWords: 4,
+		elements: { word: 2, width: 1, forms: 1, built: 2 },
+		trailing_comma: { word: 3, width: 1, forms: 18, built: 3 }
+	},
+	ImportTypeNode: {
+		words: 6,
+		builtWords: 6,
+		source: { word: 2, width: 1, forms: 1, built: 2 },
+		attributes: { word: 3, width: 1, forms: 1, built: 3 },
+		qualifier: { word: 4, width: 1, forms: 1, built: 4 },
+		type_arguments: { word: 5, width: 1, forms: 1, built: 5 }
+	},
 	MappedTypeTypeParameterNode: {
 		words: 4,
 		builtWords: 4,

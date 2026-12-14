@@ -109,6 +109,8 @@ const withoutExportAndNewArms = (rule: any): any => {
 	return rule.content === undefined ? rule : { ...rule, content: withoutExportAndNewArms(rule.content) };
 };
 
+const IDENTIFIER_NAME_WORDS = ['break', 'case', 'catch', 'class', 'const', 'continue', 'debugger', 'default', 'delete', 'do', 'else', 'export', 'extends', 'false', 'finally', 'for', 'function', 'if', 'import', 'in', 'instanceof', 'new', 'null', 'return', 'super', 'switch', 'this', 'throw', 'true', 'try', 'typeof', 'var', 'void', 'while', 'with', 'get', 'set', 'async', 'await', 'static', 'let'] as const;
+
 const reservedShorthand = ($: unknown, member: any): any => reserved('global', member);
 
 const TYPE_ASSERTION = 'TypeScript TypeAssertion: `<` holds one Type before `>`, with no list and no trailing comma (tsc TS1005)';
@@ -275,6 +277,26 @@ const LEGACY_OCTAL_WITNESSES = [
 	}
 ] as const;
 
+const IMPORT_TYPE = 'TypeScript ImportType (parseImportType): `import` `(` a string literal, then optional ImportAttributes, `)`, an optional `.` EntityName and optional TypeArguments; no other argument, call or optional chain (tsc TS1005, TS1141)';
+const IMPORT_TYPE_REFUSED = [
+	{ text: 'export let a: import.x;\n', form: [':', { symbol: 'import' }, '.', { symbol: 'identifier' }], kind: 'type_annotation', production: IMPORT_TYPE },
+	{ text: 'export let a: import(m);\n', form: [':', { symbol: 'import' }, { symbol: 'arguments' }], kind: 'type_annotation', production: IMPORT_TYPE },
+	{ text: 'export let a: import("m").f("n").x;\n', form: [':', { symbol: 'import' }, { symbol: 'arguments' }, '.', { symbol: 'identifier' }, { symbol: 'arguments' }, '.', { symbol: 'identifier' }], kind: 'type_annotation', production: IMPORT_TYPE }
+] as const;
+const IMPORT_TYPE_ACCEPTED = [
+	{ text: 'let a: import("m").X<string>;\n', form: [{ symbol: 'import' }, { symbol: 'arguments' }, '.', { symbol: 'identifier' }, { symbol: 'type_arguments' }], kind: 'primary_type' },
+	{ text: 'let a: import("m").default;\n', form: [{ symbol: 'import' }, { symbol: 'arguments' }, '.', 'default'], kind: 'primary_type' },
+	{ text: 'let a: import("m").x[];\n', form: [{ symbol: 'import' }, { symbol: 'arguments' }, '.', { symbol: 'identifier' }, '[', ']'], kind: 'array_type' }
+] as const;
+const TYPE_QUERY_IMPORT_MEMBER_WITNESSES = [
+	{ text: 'export let a: typeof import("m")?.x;\n', form: ['typeof', { symbol: '_type_query_call_expression' }, '?.', { symbol: 'identifier' }], kind: 'type_query', production: IMPORT_TYPE }
+] as const;
+const TYPE_QUERY_IMPORT_SUBSCRIPT_WITNESSES = [
+	{ text: 'export let a: typeof import("m")?.["x"];\n', form: ['typeof', { symbol: '_type_query_call_expression' }, '?.', '[', { symbol: 'string' }, ']'], kind: 'type_query', production: IMPORT_TYPE }
+] as const;
+const TYPE_QUERY_IMPORT_INSTANTIATION_WITNESSES = [
+	{ text: 'export let a: typeof import<string>;\n', form: ['typeof', { symbol: 'import' }, { symbol: 'type_arguments' }], kind: 'type_query', production: IMPORT_TYPE }
+] as const;
 const KEYOF_OPERAND_WITNESSES = [
 	{ text: 'type A = keyof readonly B[];\n', form: ['keyof', { symbol: 'readonly_type' }], kind: 'index_type_query' },
 	{ text: 'type A<T> = T extends keyof infer U ? U : never;\n', form: ['keyof', { symbol: 'infer_type' }], kind: 'index_type_query' }
@@ -306,7 +328,21 @@ function typeList($: Readonly<Record<string, SymbolRule<string>>>, operator: str
 	return choice(prec.right(level, seq(type, repeat1(next))), prec.right(level, seq(operator, type, repeat(next))));
 }
 
+const typeQueryObject = ($: Readonly<Record<string, SymbolRule<string>>>) =>
+	choice(
+		$.identifier,
+		$.this,
+		alias($._type_query_subscript_expression, $.type_query_subscript_expression),
+		alias($._type_query_member_expression, $.type_query_member_expression)
+	);
+
 const rankedRule = (entry: PrecedenceEntry): string | undefined => (entry.type === 'SYMBOL' ? entry.name : undefined);
+
+const IMPORT_CHAIN_RULES: ReadonlySet<string> = new Set([
+	'_type_query_member_expression_in_type_annotation',
+	'_type_query_call_expression_in_type_annotation',
+	'_type_query_call_expression'
+]);
 
 const typeLevels = ($: Readonly<Record<string, SymbolRule<string>>>, entry: PrecedenceEntry): (string | PrecedenceEntry)[] => {
 	switch (rankedRule(entry)) {
@@ -387,6 +423,11 @@ export default grammar(enrich(base), wire({
 		method_definition_plain: { 'optional:/before': preference('tight') },
 		public_field_definition_plain: { '"?"/before': preference('tight'), '"!"/before': preference('tight') },
 		setter_parameters: { 'trailing_comma:': preference('blank') },
+		import_type_attributes: {
+			'trailing_comma:': preference('blank'),
+			'"{"/after': preference('space'),
+			'"}"/before': preference('space')
+		},
 		variable_declarator_definite: { '"!"/before': preference('tight') },
 		optional_tuple_parameter: { '"?"/before': preference('tight') },
 		optional_type: { '"?"/before': preference('tight') },
@@ -473,7 +514,6 @@ export default grammar(enrich(base), wire({
 		formal_parameters_elements_receiver_group: { '","/after': preference('space') },
 		yield_expression_delegate: { before: preference('tight'), '"*"/after': preference('space') },
 		receiver_parameter_declaration: { 'name:/after': preference('tight') },
-		type_query_call_expression: { 'function:/after': preference('tight') },
 		decorator: { '"@"/after': preference('tight') },
 		generator_function: { '"*"/before': preference('tight') },
 		lexical_declaration: { after: preference('space') },
@@ -848,9 +888,9 @@ export default grammar(enrich(base), wire({
 		intersection_type: { 0: variant('list', { default: true }), 1: variant('prefix') }
 	},
 	precedences: ($, previous) => [
-		...(previous ?? []).map((level) =>
-			level.some((entry) => rankedRule(entry) === 'union_type') ? level.flatMap((entry) => typeLevels($, entry)) : level
-		),
+		...(previous ?? [])
+			.filter((level) => !level.some((entry) => IMPORT_CHAIN_RULES.has(rankedRule(entry) ?? '')))
+			.map((level) => (level.some((entry) => rankedRule(entry) === 'union_type') ? level.flatMap((entry) => typeLevels($, entry)) : level)),
 		[$.union_type_prefix, $.union_type_list],
 		[$.intersection_type_prefix, $.intersection_type_list],
 		[$.for_initializer_let_const_kind, $.primary_expression]
@@ -965,9 +1005,30 @@ export default grammar(enrich(base), wire({
 			[
 				['accepts-invalid-syntax', FLOW_TYPE_WITNESSES],
 				['semantic-gap', MAPPED_OBJECT_WITNESSES],
-				['rejects-valid-syntax', MAPPED_TEMPLATE_WITNESSES]
+				['rejects-valid-syntax', [...MAPPED_TEMPLATE_WITNESSES, ...IMPORT_TYPE_ACCEPTED]]
 			],
-			($, original) => choice(edit(original, { '.': narrow.except(match('existential_type'), match('flow_maybe_type')) }), $.mapped_type)
+			($, original) => choice(edit(original, { '.': narrow.except(match('existential_type'), match('flow_maybe_type')) }), $.mapped_type, $.import_type)
+		),
+		type: reauthored('accepts-invalid-syntax', IMPORT_TYPE_REFUSED, ($, original) =>
+			edit(original, { '.': narrow.except(match('type_query_member_expression_in_type_annotation'), match('type_query_call_expression_in_type_annotation')) })
+		),
+		import_type_attributes: vocabulary(($) =>
+			seq('{', 'with', ':', '{', optional(field('elements', alias($._import_attribute_elements, $.import_attribute_elements))), '}', optional(field('trailing_comma', ',')), '}')
+		),
+		_import_type_attributes_argument: vocabulary(($) => seq(',', field('attributes', $.import_type_attributes))),
+		_import_type_qualifier: vocabulary(($) => seq('.', field('qualifier', choice($._identifier_name, $.nested_identifier)))),
+		import_type: vocabulary(($) =>
+			prec.right(
+				seq(
+					'import',
+					'(',
+					field('source', $.string),
+					optional($._import_type_attributes_argument),
+					')',
+					optional($._import_type_qualifier),
+					optional(field('type_arguments', $.type_arguments))
+				)
+			)
 		),
 		index_signature: reauthored('accepts-invalid-syntax', [...INDEX_SIGNATURE_WITNESSES, ...MAPPED_SEPARATOR_WITNESSES], ($, original) =>
 			edit(original, { 0: optional(field('readonly', 'readonly')), 2: narrow.except(match('mapped_type_clause')), 4: field('type', $.type_annotation) })
@@ -991,7 +1052,16 @@ export default grammar(enrich(base), wire({
 				'}'
 			)
 		),
-		_type_query_call_expression: reauthored('accepts-invalid-syntax', TYPE_QUERY_CALL_WITNESSES, ($) => seq(field('function', $.import), field('arguments', $.arguments))),
+		type_query: reauthored('accepts-invalid-syntax', TYPE_QUERY_CALL_WITNESSES, ($, original) => replace(original, '1/2', $.import_type)),
+		_type_query_member_expression: reauthored('accepts-invalid-syntax', TYPE_QUERY_IMPORT_MEMBER_WITNESSES, ($, original) =>
+			edit(original, { 'object:': typeQueryObject($) })
+		),
+		_type_query_subscript_expression: reauthored('accepts-invalid-syntax', TYPE_QUERY_IMPORT_SUBSCRIPT_WITNESSES, ($, original) =>
+			edit(original, { 'object:': typeQueryObject($) })
+		),
+		_type_query_instantiation_expression: reauthored('accepts-invalid-syntax', TYPE_QUERY_IMPORT_INSTANTIATION_WITNESSES, ($, original) =>
+			edit(original, { 'function:': narrow.except(match('import')) })
+		),
 		abstract_method_signature: reauthored('accepts-invalid-syntax', ABSTRACT_METHOD_SIGNATURE_WITNESSES, ($, original) =>
 			accessorArms($, original, { override: 2, dropped: [], kind: 3, optional: 5, signature: 6 })
 		),
@@ -1053,6 +1123,7 @@ export default grammar(enrich(base), wire({
 			)
 		})),
 
+		_identifier_name: vocabulary(($) => reserved('properties', choice($.identifier, ...IDENTIFIER_NAME_WORDS.map((word) => alias(word, $.identifier))))),
 		member_expression: reauthored(
 			'rejects-valid-syntax',
 			[
@@ -1062,22 +1133,7 @@ export default grammar(enrich(base), wire({
 					kind: 'member_expression'
 				}
 			],
-			($, original) => {
-				const keywordProperties = ['break', 'case', 'catch', 'class', 'const', 'continue', 'debugger', 'default', 'delete', 'do', 'else', 'export', 'extends', 'false', 'finally', 'for', 'function', 'if', 'import', 'in', 'instanceof', 'new', 'null', 'return', 'super', 'switch', 'this', 'throw', 'true', 'try', 'typeof', 'var', 'void', 'while', 'with', 'get', 'set', 'async', 'await', 'static', 'let'];
-				const widenWord = (rule: any): any => {
-					if (rule.type === 'SYMBOL' && rule.name === 'identifier') return choice(rule, ...keywordProperties.map((value) => alias(value, $.identifier)));
-					if (Array.isArray(rule.members)) return { ...rule, members: rule.members.map(widenWord) };
-					if (rule.content !== undefined) return { ...rule, content: widenWord(rule.content) };
-					return rule;
-				};
-				const widen = (rule: any): any => {
-					if (rule.type === 'FIELD' && rule.name === 'property') return { ...rule, content: widenWord(rule.content) };
-					if (Array.isArray(rule.members)) return { ...rule, members: rule.members.map(widen) };
-					if (rule.content !== undefined) return { ...rule, content: widen(rule.content) };
-					return rule;
-				};
-				return widen(original);
-			}
+			($, original) => edit(original, { 'property:': choice($.private_property_identifier, $._identifier_name) })
 		),
 
 		decorator_member_expression: reauthored(

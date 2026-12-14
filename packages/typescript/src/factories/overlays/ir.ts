@@ -106,8 +106,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly requiredParameter: Builders['buildRequiredParameter'];
 	readonly optionalParameter: Builders['buildOptionalParameter'];
 	readonly typeAnnotation: Builders['buildTypeAnnotation'];
-	readonly typeQueryMemberExpressionInTypeAnnotation: Builders['buildTypeQueryMemberExpressionInTypeAnnotation'];
-	readonly typeQueryCallExpressionInTypeAnnotation: Builders['buildTypeQueryCallExpressionInTypeAnnotation'];
 	readonly asserts: Overlay.Routes<Builders>['asserts'];
 	readonly assertsAnnotation: Builders['buildAssertsAnnotation'];
 	readonly tupleParameter: Builders['buildTupleParameter'];
@@ -124,7 +122,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly typePredicateAnnotation: Builders['buildTypePredicateAnnotation'];
 	readonly typeQueryMemberExpression: Overlay.Routes<Builders>['typeQueryMemberExpression'];
 	readonly typeQuerySubscriptExpression: Builders['buildTypeQuerySubscriptExpression'];
-	readonly typeQueryCallExpression: Builders['buildTypeQueryCallExpression'];
 	readonly typeQueryInstantiationExpression: Builders['buildTypeQueryInstantiationExpression'];
 	readonly typeQuery: Builders['buildTypeQuery'];
 	readonly indexTypeQuery: Builders['buildIndexTypeQuery'];
@@ -154,6 +151,8 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly typeParametersElements: Builders['buildTypeParametersElements'];
 	readonly tupleTypeMembers: Builders['buildTupleTypeMembers'];
 	readonly importAttributeElements: Builders['buildImportAttributeElements'];
+	readonly importTypeAttributes: Builders['buildImportTypeAttributes'];
+	readonly importType: Builders['buildImportType'];
 	readonly mappedTypeTypeParameter: Builders['buildMappedTypeTypeParameter'];
 	readonly mappedTypeReadonlyToken: Builders['buildMappedTypeReadonlyToken'];
 	readonly mappedTypeQuestionToken: Builders['buildMappedTypeQuestionToken'];
@@ -1432,8 +1431,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		requiredParameter: $at('buildRequiredParameter'),
 		optionalParameter: $at('buildOptionalParameter'),
 		typeAnnotation: $at('buildTypeAnnotation'),
-		typeQueryMemberExpressionInTypeAnnotation: $at('buildTypeQueryMemberExpressionInTypeAnnotation'),
-		typeQueryCallExpressionInTypeAnnotation: $at('buildTypeQueryCallExpressionInTypeAnnotation'),
 		asserts: asserts,
 		assertsAnnotation: $at('buildAssertsAnnotation'),
 		tupleParameter: $at('buildTupleParameter'),
@@ -1450,7 +1447,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		typePredicateAnnotation: $at('buildTypePredicateAnnotation'),
 		typeQueryMemberExpression: typeQueryMemberExpression,
 		typeQuerySubscriptExpression: $at('buildTypeQuerySubscriptExpression'),
-		typeQueryCallExpression: $at('buildTypeQueryCallExpression'),
 		typeQueryInstantiationExpression: $at('buildTypeQueryInstantiationExpression'),
 		typeQuery: $at('buildTypeQuery'),
 		indexTypeQuery: $at('buildIndexTypeQuery'),
@@ -1480,6 +1476,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		typeParametersElements: $at('buildTypeParametersElements'),
 		tupleTypeMembers: $at('buildTupleTypeMembers'),
 		importAttributeElements: $at('buildImportAttributeElements'),
+		importTypeAttributes: $at('buildImportTypeAttributes'),
+		importType: $at('buildImportType'),
 		mappedTypeTypeParameter: $at('buildMappedTypeTypeParameter'),
 		mappedTypeReadonlyToken: $at('buildMappedTypeReadonlyToken'),
 		mappedTypeQuestionToken: $at('buildMappedTypeQuestionToken'),
@@ -1650,9 +1648,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			function: $at('buildFunctionType'),
 			readonly: $at('buildReadonlyType'),
 			constructor: $at('buildConstructorType'),
-			infer: $at('buildInferType'),
-			queryMemberExpressionInAnnotation: $at('buildTypeQueryMemberExpressionInTypeAnnotation'),
-			queryCallExpressionInAnnotation: $at('buildTypeQueryCallExpressionInTypeAnnotation')
+			infer: $at('buildInferType')
 		} as const),
 		primaryType: Object.freeze({
 			parenthesized: $at('buildParenthesizedType'),
@@ -1671,7 +1667,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			templateLiteral: $at('buildTemplateLiteralType'),
 			intersection: intersectionType,
 			union: unionType,
-			mapped: $at('buildMappedType')
+			mapped: $at('buildMappedType'),
+			import: $at('buildImportType')
 		} as const),
 		layout: Object.freeze({
 			tight: F.buildTight,

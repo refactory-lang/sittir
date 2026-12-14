@@ -126,12 +126,6 @@ export const buildOverrideModifier = O.buildOverrideModifier;
 export const buildRequiredParameter = dispatched(() => backend().buildRequiredParameter);
 export const buildOptionalParameter = dispatched(() => backend().buildOptionalParameter);
 export const buildTypeAnnotation = dispatched(() => backend().buildTypeAnnotation);
-export const buildTypeQueryMemberExpressionInTypeAnnotation = dispatched(
-	() => backend().buildTypeQueryMemberExpressionInTypeAnnotation
-);
-export const buildTypeQueryCallExpressionInTypeAnnotation = dispatched(
-	() => backend().buildTypeQueryCallExpressionInTypeAnnotation
-);
 export const buildAsserts = dispatched(() => backend().buildAsserts);
 export const buildAssertsAnnotation = dispatched(() => backend().buildAssertsAnnotation);
 export const buildTupleParameter = dispatched(() => backend().buildTupleParameter);
@@ -148,7 +142,6 @@ export const buildTypePredicate = dispatched(() => backend().buildTypePredicate)
 export const buildTypePredicateAnnotation = dispatched(() => backend().buildTypePredicateAnnotation);
 export const buildTypeQueryMemberExpression = dispatched(() => backend().buildTypeQueryMemberExpression);
 export const buildTypeQuerySubscriptExpression = dispatched(() => backend().buildTypeQuerySubscriptExpression);
-export const buildTypeQueryCallExpression = dispatched(() => backend().buildTypeQueryCallExpression);
 export const buildTypeQueryInstantiationExpression = dispatched(() => backend().buildTypeQueryInstantiationExpression);
 export const buildTypeQuery = dispatched(() => backend().buildTypeQuery);
 export const buildIndexTypeQuery = dispatched(() => backend().buildIndexTypeQuery);
@@ -184,6 +177,8 @@ export const buildCatchClauseGroup = dispatched(() => backend().buildCatchClause
 export const buildIndexSignatureArm = dispatched(() => backend().buildIndexSignatureArm);
 export const buildGetAccessorSignature = dispatched(() => backend().buildGetAccessorSignature);
 export const buildImportAttributeElements = dispatched(() => backend().buildImportAttributeElements);
+export const buildImportTypeAttributes = dispatched(() => backend().buildImportTypeAttributes);
+export const buildImportType = dispatched(() => backend().buildImportType);
 export const buildMappedTypeTypeParameter = dispatched(() => backend().buildMappedTypeTypeParameter);
 export const buildMappedTypeReadonlyToken = dispatched(() => backend().buildMappedTypeReadonlyToken);
 export const buildMappedTypeQuestionToken = dispatched(() => backend().buildMappedTypeQuestionToken);
@@ -422,8 +417,6 @@ export const _factoryMap = {
 	required_parameter: buildRequiredParameter,
 	optional_parameter: buildOptionalParameter,
 	type_annotation: buildTypeAnnotation,
-	type_query_member_expression_in_type_annotation: buildTypeQueryMemberExpressionInTypeAnnotation,
-	type_query_call_expression_in_type_annotation: buildTypeQueryCallExpressionInTypeAnnotation,
 	asserts: buildAsserts,
 	asserts_annotation: buildAssertsAnnotation,
 	tuple_parameter: buildTupleParameter,
@@ -440,7 +433,6 @@ export const _factoryMap = {
 	type_predicate_annotation: buildTypePredicateAnnotation,
 	type_query_member_expression: buildTypeQueryMemberExpression,
 	type_query_subscript_expression: buildTypeQuerySubscriptExpression,
-	type_query_call_expression: buildTypeQueryCallExpression,
 	type_query_instantiation_expression: buildTypeQueryInstantiationExpression,
 	type_query: buildTypeQuery,
 	index_type_query: buildIndexTypeQuery,
@@ -474,6 +466,8 @@ export const _factoryMap = {
 	index_signature_arm: buildIndexSignatureArm,
 	_get_accessor_signature: buildGetAccessorSignature,
 	import_attribute_elements: buildImportAttributeElements,
+	import_type_attributes: buildImportTypeAttributes,
+	import_type: buildImportType,
 	mapped_type_type_parameter: buildMappedTypeTypeParameter,
 	mapped_type_readonly_token: buildMappedTypeReadonlyToken,
 	mapped_type_question_token: buildMappedTypeQuestionToken,

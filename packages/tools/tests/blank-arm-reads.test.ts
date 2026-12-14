@@ -50,6 +50,7 @@ const CHOSE_NONE: Readonly<Record<string, Readonly<Record<string, string>>>> = {
 		'ForDeclarationUsingKind.terminator': 'for (using x of y) {}',
 		'FunctionDeclaration.terminator': 'function f() {} x',
 		'GeneratorFunctionDeclaration.terminator': 'function* g() {} x',
+		'ImportTypeAttributes.trailing_comma': 'let a: import("m", { with: { a: "b" } }).x;',
 		'SetterParameters.trailing_comma': 'class C { set x(v) {} }',
 		'StatementBlock.terminator': '{} x'
 	}

@@ -37,7 +37,7 @@ const CASES = {
 		['pub(self /*c*/) fn f() {}\n', 'self', '(self /*c*/)']
 	],
 	typescript: [
-		["let x: typeof import /*c*/ ('a');\n", 'import', "import('a')"],
+		["let x = import /*c*/ ('a');\n", 'import', "import /*c*/('a')"],
 		['function f(this /*c*/: T) {}\n', 'this', 'this: T'],
 		['a?. /*c*/ [0];\n', '?.', 'a?. /*c*/[0]'],
 		['a /*c*/ ?.[0];\n', '?.', 'a /*c*/?.[0]'],
@@ -53,7 +53,6 @@ const ARENA_REBUILDS: Readonly<Record<string, string>> = {
 	'fn f(x: *mut /*c*/ u8) {}\n': '*mut /*c*/ u8',
 	'fn f() { let y = &raw mut /*c*/ x; }\n': '&raw mut /*c*/ x',
 	'extern crate /*c*/ foo;\n': 'extern crate /*c*/ foo;',
-	"let x: typeof import /*c*/ ('a');\n": "import /*c*/ ('a')",
 	'function f(this /*c*/: T) {}\n': 'this /*c*/ : T'
 };
 

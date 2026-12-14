@@ -70,7 +70,23 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['Y29', 'type A = new () => B | C;\n', 'type.function.constructor', { type: { $path: 'type.union', types: ['B', 'C'] } }, []],
 	['Y29', 'type A = new () => B extends C ? D : E;\n', 'type.function.constructor', { type: { $path: 'type.conditional' } }, []],
 	['Y30', 'type A = keyof readonly B[];\n', 'type.operator.keyof', { type: { $path: 'type.operator.readonly' } }, []],
-	['Y30', 'type A<T> = T extends keyof infer U ? U : never;\n', 'type.operator.keyof', { type: { $path: 'type.infer', name: 'U' } }, []]
+	['Y30', 'type A<T> = T extends keyof infer U ? U : never;\n', 'type.operator.keyof', { type: { $path: 'type.infer', name: 'U' } }, []],
+	['Y12', 'let a: import("m").x;\n', 'type.import', { source: { $path: 'literal.string', elements: ['m'] }, qualifier: 'x' }, ['$flags']],
+	['Y12', 'let a: import("m").x.y;\n', 'type.import', { source: { $path: 'literal.string', elements: ['m'] }, qualifier: { $path: 'identifier.qualified', qualifier: 'x', name: 'y' } }, []],
+	['Y12', 'let a: import("m").X<string>;\n', 'type.import', { qualifier: 'X', typeArguments: ['string'] }, []],
+	['Y12', 'let a: import("m").x[];\n', 'type.array', { element: { $path: 'type.import', qualifier: 'x' } }, []],
+	['Y12', 'let a: import("m").default;\n', 'type.import', { qualifier: 'default' }, []],
+	['Y12', 'let a: import("m", { with: { "resolution-mode": "import" } }).x;\n', 'type.import', { attributes: { $path: 'clause.import.attribute', elements: [{ $path: 'element.pair', key: { $path: 'literal.string' } }] }, qualifier: 'x' }, []],
+	['Y12', 'type T = typeof import("m").x;\n', 'type.query', { expression: { $path: 'type.import', qualifier: 'x' } }, []],
+	['Y12', 'type T = typeof import("m").f<string>;\n', 'type.query', { expression: { $path: 'type.import', qualifier: 'f', typeArguments: ['string'] } }, []],
+	['Y12', 'type T = typeof import("m").x["k"];\n', 'type.indexed_access', { objectType: { $path: 'type.query', expression: { $path: 'type.import', qualifier: 'x' } } }, []],
+	['Y33', 'let a: A.default;\n', 'identifier.qualified', { qualifier: 'A', name: 'default' }, []],
+	['Y33', 'let a: A.in.T;\n', 'identifier.qualified', { qualifier: { $path: 'identifier.qualified', qualifier: 'A', name: 'in' }, name: 'T' }, []],
+	['Y33', 'let a: A.default<B>;\n', 'type.generic', { name: { $path: 'identifier.qualified', qualifier: 'A', name: 'default' }, typeArguments: ['B'] }, []],
+	['Y33', 'let a: typeof b.default;\n', 'type.query', { expression: { $path: 'identifier.qualified', qualifier: 'b', name: 'default' } }, []],
+	['Y33', 'namespace a.default {}\n', 'declaration.module', { name: { $path: 'identifier.qualified', qualifier: 'a', name: 'default' } }, []],
+	['Y33', 'class C implements A.default {}\n', 'declaration.type.class', { implements: [{ $path: 'identifier.qualified', qualifier: 'A', name: 'default' }] }, []],
+	['Y33', 'let a: import("m").x.default;\n', 'type.import', { qualifier: { $path: 'identifier.qualified', qualifier: 'x', name: 'default' } }, []]
 ];
 
 const refused: ReadonlyArray<readonly [row: string, source: string]> = [
@@ -86,7 +102,15 @@ const refused: ReadonlyArray<readonly [row: string, source: string]> = [
 	['Y27', 'let y = <A,>x;\n'],
 	['Y24', 'let enum = 1;\n'],
 	['Y24', 'let x = enum;\n'],
-	['Y24', 'function enum() {}\n']
+	['Y24', 'function enum() {}\n'],
+	['Y12', 'let a: import.x;\n'],
+	['Y12', 'let a: import("m").f("n").x;\n'],
+	['Y12', 'let a: import(m);\n'],
+	['Y12', 'let a: typeof import("m")?.x;\n'],
+	['Y12', 'let a: import("m", { assert: { a: "b" } }).x;\n'],
+	['Y33', 'import a = B.default;\n'],
+	['Y33', 'import a = B.default.c;\n'],
+	['Y33', 'let a: default.x;\n']
 ];
 
 const accepted: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>]> = [
@@ -147,8 +171,11 @@ describe.each(Object.entries(engines))('typescript reads take the compiler names
 		[{ $path: 'type.union', types: ['B', 'C', 'D'] }, 'B | C | D'],
 		[{ $path: 'type.union', types: ['B'] }, '| B'],
 		[{ $path: 'type.intersection', types: ['B', 'C'] }, 'B & C'],
-		[{ $path: 'type.intersection', types: ['B'] }, '& B']
-	])('Y15: %j builds %s', async (structure, text) => {
+		[{ $path: 'type.intersection', types: ['B'] }, '& B'],
+		[{ $path: 'type.import', source: { $path: 'literal.string', elements: ['m'] } }, 'import("m")'],
+		[{ $path: 'type.import', source: { $path: 'literal.string', elements: ['m'] }, qualifier: 'x' }, 'import("m").x'],
+		[{ $path: 'type.import', source: { $path: 'literal.string', elements: ['m'] }, qualifier: { $path: 'identifier.qualified', qualifier: 'x', name: 'y' }, typeArguments: ['string'] }, 'import("m").x.y<string>']
+	])('%j builds %s', async (structure, text) => {
 		const { build } = await runtime;
 		expect(String(engine.render(build(structure as never) as never))).toBe(text);
 	});

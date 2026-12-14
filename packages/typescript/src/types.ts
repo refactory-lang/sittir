@@ -78,7 +78,7 @@ export type LeafStringMap = {
 	[TSKindId.OptionalChainMarker]: '?.';
 	[TSKindId.MetaPropertyNewTarget]: 'new.target';
 	[TSKindId.MetaPropertyImportMeta]: 'import.meta';
-	[452]: '()';
+	[454]: '()';
 	[TSKindId.AutomaticSemicolon]: '\n';
 	[TSKindId.FunctionSignatureAutomaticSemicolon]: '\n';
 	[TSKindId.ThisType]: 'this';
@@ -307,68 +307,68 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[64, 'function_keyword'],
 	[65, 'eq_gt'],
 	[66, 'qmark_dot'],
-	[67, 'const_keyword'],
-	[68, 'delete_keyword'],
-	[69, 'extends_keyword'],
-	[70, 'false_keyword'],
-	[71, 'in_keyword'],
-	[72, 'instanceof_keyword'],
-	[73, 'null_keyword'],
-	[74, 'super_keyword'],
-	[75, 'this_keyword'],
-	[76, 'true_keyword'],
-	[77, 'typeof_keyword'],
-	[78, 'void_keyword'],
-	[79, 'plus_eq'],
-	[80, 'dash_eq'],
-	[81, 'star_eq'],
-	[82, 'slash_eq'],
-	[83, 'percent_eq'],
-	[84, 'caret_eq'],
-	[85, 'amp_eq'],
-	[86, 'pipe_eq'],
-	[87, 'gt_gt_eq'],
-	[88, 'gt_gt_gt_eq'],
-	[89, 'lt_lt_eq'],
-	[90, 'star_star_eq'],
-	[91, 'amp_amp_eq'],
-	[92, 'pipe_pipe_eq'],
-	[93, 'qmark_qmark_eq'],
-	[94, 'dot_dot_dot'],
-	[95, 'bang'],
-	[96, 'tilde'],
-	[97, 'dash'],
-	[98, 'plus'],
-	[99, 'unescaped_double_string_fragment'],
-	[100, 'unescaped_single_string_fragment'],
-	[101, 'escape_sequence'],
-	[102, 'bquote'],
-	[103, 'dollar_lbrace'],
-	[104, 'slash'],
-	[105, 'slash2'],
-	[106, 'regex_pattern'],
-	[107, 'regex_flags'],
-	[108, 'private_property_identifier'],
-	[109, 'undefined'],
-	[110, 'at'],
-	[111, 'lt'],
-	[112, 'gt'],
-	[113, 'satisfies_keyword'],
-	[114, 'require_keyword'],
-	[115, 'implements_keyword'],
-	[116, 'interface_keyword'],
-	[117, 'enum_keyword'],
-	[118, 'qmark'],
-	[119, 'infer_keyword'],
-	[120, 'is_keyword'],
-	[121, 'keyof_keyword'],
-	[122, 'unique'],
-	[123, 'unknown_keyword'],
-	[124, 'never_keyword'],
-	[125, 'lbrace_pipe'],
-	[126, 'pipe_rbrace'],
-	[127, 'abstract_keyword'],
-	[128, 'of_keyword'],
+	[67, 'plus_eq'],
+	[68, 'dash_eq'],
+	[69, 'star_eq'],
+	[70, 'slash_eq'],
+	[71, 'percent_eq'],
+	[72, 'caret_eq'],
+	[73, 'amp_eq'],
+	[74, 'pipe_eq'],
+	[75, 'gt_gt_eq'],
+	[76, 'gt_gt_gt_eq'],
+	[77, 'lt_lt_eq'],
+	[78, 'star_star_eq'],
+	[79, 'amp_amp_eq'],
+	[80, 'pipe_pipe_eq'],
+	[81, 'qmark_qmark_eq'],
+	[82, 'dot_dot_dot'],
+	[83, 'bang'],
+	[84, 'tilde'],
+	[85, 'dash'],
+	[86, 'plus'],
+	[87, 'typeof_keyword'],
+	[88, 'void_keyword'],
+	[89, 'delete_keyword'],
+	[90, 'unescaped_double_string_fragment'],
+	[91, 'unescaped_single_string_fragment'],
+	[92, 'escape_sequence'],
+	[93, 'bquote'],
+	[94, 'dollar_lbrace'],
+	[95, 'slash'],
+	[96, 'slash2'],
+	[97, 'regex_pattern'],
+	[98, 'regex_flags'],
+	[99, 'private_property_identifier'],
+	[100, 'this_keyword'],
+	[101, 'super_keyword'],
+	[102, 'true_keyword'],
+	[103, 'false_keyword'],
+	[104, 'null_keyword'],
+	[105, 'undefined'],
+	[106, 'at'],
+	[107, 'lt'],
+	[108, 'gt'],
+	[109, 'const_keyword'],
+	[110, 'satisfies_keyword'],
+	[111, 'require_keyword'],
+	[112, 'extends_keyword'],
+	[113, 'implements_keyword'],
+	[114, 'interface_keyword'],
+	[115, 'enum_keyword'],
+	[116, 'qmark'],
+	[117, 'infer_keyword'],
+	[118, 'is_keyword'],
+	[119, 'keyof_keyword'],
+	[120, 'unique'],
+	[121, 'unknown_keyword'],
+	[122, 'never_keyword'],
+	[123, 'lbrace_pipe'],
+	[124, 'pipe_rbrace'],
+	[125, 'abstract_keyword'],
+	[126, 'in_keyword'],
+	[127, 'of_keyword'],
+	[128, 'instanceof_keyword'],
 	[129, 'global_keyword'],
 	[130, 'comment_line'],
 	[131, 'comment_block'],
@@ -498,7 +498,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[255, 'member_expression'],
 	[256, 'subscript_expression'],
 	[257, '_lhs_expression'],
-	[519, '_lhs_expression'],
+	[521, '_lhs_expression'],
 	[258, 'assignment_expression'],
 	[259, '_augmented_assignment_lhs'],
 	[260, 'augmented_assignment_expression'],
@@ -569,184 +569,186 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[325, 'optional_parameter'],
 	[326, '_parameter_name'],
 	[327, 'type_annotation'],
-	[328, 'type_query_member_expression_in_type_annotation'],
-	[329, 'type_query_call_expression_in_type_annotation'],
-	[330, 'asserts'],
-	[331, 'asserts_annotation'],
-	[332, 'type'],
-	[333, 'tuple_parameter'],
-	[334, 'optional_tuple_parameter'],
-	[335, 'optional_type'],
-	[336, 'rest_type'],
-	[337, '_tuple_type_member'],
-	[338, 'constructor_type'],
-	[339, 'primary_type'],
-	[340, 'template_type'],
-	[341, 'template_literal_type'],
-	[342, 'infer_type'],
-	[343, 'conditional_type'],
-	[344, 'generic_type'],
-	[345, 'type_predicate'],
-	[346, 'type_predicate_annotation'],
-	[347, 'type_query_member_expression'],
-	[348, 'type_query_subscript_expression'],
-	[349, 'type_query_call_expression'],
-	[350, 'type_query_instantiation_expression'],
-	[351, 'type_query'],
-	[352, 'index_type_query'],
-	[353, 'lookup_type'],
-	[354, 'literal_type'],
-	[355, '_number'],
-	[356, 'parenthesized_type'],
-	[357, 'predefined_type'],
-	[358, 'type_arguments'],
-	[359, 'object_type'],
-	[360, 'call_signature'],
-	[361, 'property_signature'],
-	[362, 'type_parameters'],
-	[363, 'type_parameter'],
-	[364, 'default_type'],
-	[365, 'constraint'],
-	[366, 'construct_signature'],
-	[367, 'index_signature'],
-	[368, 'array_type'],
-	[369, 'tuple_type'],
-	[370, 'readonly_type'],
-	[371, 'union_type'],
-	[372, 'intersection_type'],
-	[373, 'function_type'],
-	[374, 'export_specifiers'],
-	[375, 'import_specifiers'],
-	[376, '_class_body_member'],
-	[377, 'formal_parameters_elements'],
-	[378, 'enum_body_element_name'],
-	[379, '_enum_body_element'],
-	[380, 'enum_body_elements'],
-	[381, 'types'],
-	[382, 'type_parameters_elements'],
-	[383, 'tuple_type_members'],
-	[384, 'import_clause_group'],
-	[385, 'catch_clause_group'],
-	[386, 'index_signature_arm'],
-	[387, '_get_accessor_signature'],
-	[388, '_set_accessor_signature'],
-	[389, '_for_initializer'],
-	[390, 'import_attribute_elements'],
-	[391, 'mapped_type_type_parameter'],
-	[392, '_mapped_type_name_type'],
-	[393, 'mapped_type_readonly_token'],
-	[394, 'mapped_type_question_token'],
-	[395, 'mapped_type'],
-	[396, 'ambient_declaration_global'],
-	[397, 'ambient_declaration_module'],
-	[398, 'for_declaration'],
-	[399, 'for_binding'],
-	[400, 'object_type_content'],
-	[401, 'literal_type_negative_number'],
-	[402, 'number_bigint'],
-	[403, 'binary_expression_in'],
-	[404, 'binary_expression_default'],
-	[405, 'default_case_label'],
-	[406, 'empty_member'],
-	[407, 'class_body_member_method'],
-	[408, 'class_body_member_method_sig'],
-	[409, 'class_body_member_declaration'],
-	[410, 'import_statement_clause_from'],
-	[411, 'yield_expression_delegate'],
-	[412, 'optional_chain_marker'],
-	[413, 'import_specifier_name'],
-	[414, 'import_specifier_as'],
-	[415, 'parenthesized_expression_typed'],
-	[416, 'parenthesized_expression_sequence'],
-	[417, 'export_statement_default'],
-	[418, 'export_statement_equals_export'],
-	[419, 'export_statement_namespace_export'],
-	[420, 'call_expression_call'],
-	[421, 'call_expression_template_call'],
-	[422, 'call_expression_member'],
-	[423, 'string_double'],
-	[424, 'string_single'],
-	[425, 'update_expression_postfix'],
-	[426, 'update_expression_prefix'],
-	[427, 'arrow_function_parameter'],
-	[428, 'class_heritage_extends_clause'],
-	[429, 'import_clause_default_import'],
-	[430, 'export_statement_default_from'],
-	[431, 'export_statement_default_declaration'],
-	[432, 'export_statement_default_from_star_from'],
-	[433, 'export_statement_default_from_ns_from'],
-	[434, 'export_statement_default_from_clause_from'],
-	[435, 'export_statement_default_declaration_default_kw'],
-	[436, 'export_statement_default_declaration_default_kw_value'],
-	[437, 'variable_declarator_plain'],
-	[438, 'variable_declarator_definite'],
-	[439, 'meta_property_new_target'],
-	[440, 'meta_property_import_meta'],
-	[441, 'for_declaration_var_kind'],
-	[442, 'for_declaration_let_const_kind'],
-	[443, 'for_declaration_using_kind'],
-	[444, 'for_initializer_let_const_kind'],
-	[445, 'for_initializer_var_kind'],
-	[446, 'for_initializer_using_kind'],
-	[447, 'union_type_list'],
-	[448, 'union_type_prefix'],
-	[449, 'intersection_type_list'],
-	[450, 'intersection_type_prefix'],
-	[452, '_formal_parameters_get_accessor_signature'],
-	[453, 'setter_parameters'],
-	[454, 'setter_parameter'],
-	[466, 'method_definition_plain'],
-	[467, 'method_definition_getter'],
-	[468, 'method_definition_setter'],
-	[469, 'method_signature_plain'],
-	[470, 'method_signature_getter'],
-	[471, 'method_signature_setter'],
-	[472, 'abstract_method_signature_plain'],
-	[473, 'abstract_method_signature_getter'],
-	[474, 'abstract_method_signature_setter'],
-	[475, 'public_field_definition_plain'],
-	[476, 'public_field_definition_accessor'],
-	[477, '_for_header_arm1_for_declaration'],
-	[478, '_for_header_arm2_for_declaration'],
-	[479, '_for_header_arm3_for_declaration'],
-	[480, '_for_binding_name'],
-	[481, 'constructor_declaration'],
-	[484, '_parameter_name_receiver'],
-	[485, 'receiver_parameter_declaration'],
-	[486, '_parameter_name_formal_parameter'],
-	[487, 'formal_parameters_elements_receiver'],
-	[488, 'formal_parameters_elements_receiver_group'],
-	[489, 'program_repeat1'],
-	[490, 'variable_declaration_repeat1'],
-	[491, 'switch_body_repeat1'],
-	[492, 'switch_case_repeat1'],
-	[493, 'object_repeat1'],
-	[494, 'object_pattern_repeat1'],
-	[495, 'array_repeat1'],
-	[496, 'array_pattern_repeat1'],
-	[497, 'class_repeat1'],
-	[498, 'sequence_expression_repeat1'],
-	[499, 'template_string_repeat1'],
-	[500, 'class_body_repeat1'],
-	[501, 'extends_clause_repeat1'],
-	[502, 'implements_clause_repeat1'],
-	[503, 'extends_type_clause_repeat1'],
-	[504, 'template_literal_type_repeat1'],
-	[505, 'export_specifiers_repeat1'],
-	[506, 'import_specifiers_repeat1'],
-	[507, 'formal_parameters_elements_repeat1'],
-	[508, 'enum_body_elements_repeat1'],
-	[509, 'types_repeat1'],
-	[510, 'type_parameters_elements_repeat1'],
-	[511, 'tuple_type_members_repeat1'],
-	[512, '_import_attribute_elements_repeat1'],
-	[513, 'object_type_content_repeat1'],
-	[514, 'string_double_repeat1'],
-	[515, 'string_single_repeat1'],
-	[516, 'union_type_list_repeat1'],
-	[517, 'intersection_type_list_repeat1'],
-	[518, 'interface_body'],
-	[520, 'this_type'],
+	[328, 'asserts'],
+	[329, 'asserts_annotation'],
+	[330, 'type'],
+	[331, 'tuple_parameter'],
+	[332, 'optional_tuple_parameter'],
+	[333, 'optional_type'],
+	[334, 'rest_type'],
+	[335, '_tuple_type_member'],
+	[336, 'constructor_type'],
+	[337, 'primary_type'],
+	[338, 'template_type'],
+	[339, 'template_literal_type'],
+	[340, 'infer_type'],
+	[341, 'conditional_type'],
+	[342, 'generic_type'],
+	[343, 'type_predicate'],
+	[344, 'type_predicate_annotation'],
+	[345, 'type_query_member_expression'],
+	[346, 'type_query_subscript_expression'],
+	[347, 'type_query_instantiation_expression'],
+	[348, 'type_query'],
+	[349, 'index_type_query'],
+	[350, 'lookup_type'],
+	[351, 'literal_type'],
+	[352, '_number'],
+	[353, 'parenthesized_type'],
+	[354, 'predefined_type'],
+	[355, 'type_arguments'],
+	[356, 'object_type'],
+	[357, 'call_signature'],
+	[358, 'property_signature'],
+	[359, 'type_parameters'],
+	[360, 'type_parameter'],
+	[361, 'default_type'],
+	[362, 'constraint'],
+	[363, 'construct_signature'],
+	[364, 'index_signature'],
+	[365, 'array_type'],
+	[366, 'tuple_type'],
+	[367, 'readonly_type'],
+	[368, 'union_type'],
+	[369, 'intersection_type'],
+	[370, 'function_type'],
+	[371, 'export_specifiers'],
+	[372, 'import_specifiers'],
+	[373, '_class_body_member'],
+	[374, 'formal_parameters_elements'],
+	[375, 'enum_body_element_name'],
+	[376, '_enum_body_element'],
+	[377, 'enum_body_elements'],
+	[378, 'types'],
+	[379, 'type_parameters_elements'],
+	[380, 'tuple_type_members'],
+	[381, 'import_clause_group'],
+	[382, 'catch_clause_group'],
+	[383, 'index_signature_arm'],
+	[384, '_get_accessor_signature'],
+	[385, '_set_accessor_signature'],
+	[386, '_for_initializer'],
+	[387, 'import_attribute_elements'],
+	[388, 'import_type_attributes'],
+	[389, '_import_type_attributes_argument'],
+	[390, '_import_type_qualifier'],
+	[391, 'import_type'],
+	[392, 'mapped_type_type_parameter'],
+	[393, '_mapped_type_name_type'],
+	[394, 'mapped_type_readonly_token'],
+	[395, 'mapped_type_question_token'],
+	[396, 'mapped_type'],
+	[397, '_identifier_name'],
+	[398, 'ambient_declaration_global'],
+	[399, 'ambient_declaration_module'],
+	[400, 'for_declaration'],
+	[401, 'for_binding'],
+	[402, 'object_type_content'],
+	[403, 'literal_type_negative_number'],
+	[404, 'number_bigint'],
+	[405, 'binary_expression_in'],
+	[406, 'binary_expression_default'],
+	[407, 'default_case_label'],
+	[408, 'empty_member'],
+	[409, 'class_body_member_method'],
+	[410, 'class_body_member_method_sig'],
+	[411, 'class_body_member_declaration'],
+	[412, 'import_statement_clause_from'],
+	[413, 'yield_expression_delegate'],
+	[414, 'optional_chain_marker'],
+	[415, 'import_specifier_name'],
+	[416, 'import_specifier_as'],
+	[417, 'parenthesized_expression_typed'],
+	[418, 'parenthesized_expression_sequence'],
+	[419, 'export_statement_default'],
+	[420, 'export_statement_equals_export'],
+	[421, 'export_statement_namespace_export'],
+	[422, 'call_expression_call'],
+	[423, 'call_expression_template_call'],
+	[424, 'call_expression_member'],
+	[425, 'string_double'],
+	[426, 'string_single'],
+	[427, 'update_expression_postfix'],
+	[428, 'update_expression_prefix'],
+	[429, 'arrow_function_parameter'],
+	[430, 'class_heritage_extends_clause'],
+	[431, 'import_clause_default_import'],
+	[432, 'export_statement_default_from'],
+	[433, 'export_statement_default_declaration'],
+	[434, 'export_statement_default_from_star_from'],
+	[435, 'export_statement_default_from_ns_from'],
+	[436, 'export_statement_default_from_clause_from'],
+	[437, 'export_statement_default_declaration_default_kw'],
+	[438, 'export_statement_default_declaration_default_kw_value'],
+	[439, 'variable_declarator_plain'],
+	[440, 'variable_declarator_definite'],
+	[441, 'meta_property_new_target'],
+	[442, 'meta_property_import_meta'],
+	[443, 'for_declaration_var_kind'],
+	[444, 'for_declaration_let_const_kind'],
+	[445, 'for_declaration_using_kind'],
+	[446, 'for_initializer_let_const_kind'],
+	[447, 'for_initializer_var_kind'],
+	[448, 'for_initializer_using_kind'],
+	[449, 'union_type_list'],
+	[450, 'union_type_prefix'],
+	[451, 'intersection_type_list'],
+	[452, 'intersection_type_prefix'],
+	[454, '_formal_parameters_get_accessor_signature'],
+	[455, 'setter_parameters'],
+	[456, 'setter_parameter'],
+	[468, 'method_definition_plain'],
+	[469, 'method_definition_getter'],
+	[470, 'method_definition_setter'],
+	[471, 'method_signature_plain'],
+	[472, 'method_signature_getter'],
+	[473, 'method_signature_setter'],
+	[474, 'abstract_method_signature_plain'],
+	[475, 'abstract_method_signature_getter'],
+	[476, 'abstract_method_signature_setter'],
+	[477, 'public_field_definition_plain'],
+	[478, 'public_field_definition_accessor'],
+	[479, '_for_header_arm1_for_declaration'],
+	[480, '_for_header_arm2_for_declaration'],
+	[481, '_for_header_arm3_for_declaration'],
+	[482, '_for_binding_name'],
+	[483, 'constructor_declaration'],
+	[486, '_parameter_name_receiver'],
+	[487, 'receiver_parameter_declaration'],
+	[488, '_parameter_name_formal_parameter'],
+	[489, 'formal_parameters_elements_receiver'],
+	[490, 'formal_parameters_elements_receiver_group'],
+	[491, 'program_repeat1'],
+	[492, 'variable_declaration_repeat1'],
+	[493, 'switch_body_repeat1'],
+	[494, 'switch_case_repeat1'],
+	[495, 'object_repeat1'],
+	[496, 'object_pattern_repeat1'],
+	[497, 'array_repeat1'],
+	[498, 'array_pattern_repeat1'],
+	[499, 'class_repeat1'],
+	[500, 'sequence_expression_repeat1'],
+	[501, 'template_string_repeat1'],
+	[502, 'class_body_repeat1'],
+	[503, 'extends_clause_repeat1'],
+	[504, 'implements_clause_repeat1'],
+	[505, 'extends_type_clause_repeat1'],
+	[506, 'template_literal_type_repeat1'],
+	[507, 'export_specifiers_repeat1'],
+	[508, 'import_specifiers_repeat1'],
+	[509, 'formal_parameters_elements_repeat1'],
+	[510, 'enum_body_elements_repeat1'],
+	[511, 'types_repeat1'],
+	[512, 'type_parameters_elements_repeat1'],
+	[513, 'tuple_type_members_repeat1'],
+	[514, '_import_attribute_elements_repeat1'],
+	[515, 'object_type_content_repeat1'],
+	[516, 'string_double_repeat1'],
+	[517, 'string_single_repeat1'],
+	[518, 'union_type_list_repeat1'],
+	[519, 'intersection_type_list_repeat1'],
+	[520, 'interface_body'],
+	[522, 'this_type'],
 	[65535, 'ERROR']
 ]);
 
@@ -818,68 +820,68 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[64, 'function'],
 	[65, '=>'],
 	[66, '?.'],
-	[67, 'const'],
-	[68, 'delete'],
-	[69, 'extends'],
-	[70, 'false'],
-	[71, 'in'],
-	[72, 'instanceof'],
-	[73, 'null'],
-	[74, 'super'],
-	[75, 'this'],
-	[76, 'true'],
-	[77, 'typeof'],
-	[78, 'void'],
-	[79, '+='],
-	[80, '-='],
-	[81, '*='],
-	[82, '/='],
-	[83, '%='],
-	[84, '^='],
-	[85, '&='],
-	[86, '|='],
-	[87, '>>='],
-	[88, '>>>='],
-	[89, '<<='],
-	[90, '**='],
-	[91, '&&='],
-	[92, '||='],
-	[93, '??='],
-	[94, '...'],
-	[95, '!'],
-	[96, '~'],
-	[97, '-'],
-	[98, '+'],
-	[99, 'string_fragment'],
-	[100, 'string_fragment'],
-	[101, 'escape_sequence'],
-	[102, '`'],
-	[103, '${'],
-	[104, '/'],
-	[105, '/'],
-	[106, 'regex_pattern'],
-	[107, 'regex_flags'],
-	[108, 'private_property_identifier'],
-	[109, 'undefined'],
-	[110, '@'],
-	[111, '<'],
-	[112, '>'],
-	[113, 'satisfies'],
-	[114, 'require'],
-	[115, 'implements'],
-	[116, 'interface'],
-	[117, 'enum'],
-	[118, '?'],
-	[119, 'infer'],
-	[120, 'is'],
-	[121, 'keyof'],
-	[122, 'unique symbol'],
-	[123, 'unknown'],
-	[124, 'never'],
-	[125, '{|'],
-	[126, '|}'],
-	[127, 'abstract'],
-	[128, 'of'],
+	[67, '+='],
+	[68, '-='],
+	[69, '*='],
+	[70, '/='],
+	[71, '%='],
+	[72, '^='],
+	[73, '&='],
+	[74, '|='],
+	[75, '>>='],
+	[76, '>>>='],
+	[77, '<<='],
+	[78, '**='],
+	[79, '&&='],
+	[80, '||='],
+	[81, '??='],
+	[82, '...'],
+	[83, '!'],
+	[84, '~'],
+	[85, '-'],
+	[86, '+'],
+	[87, 'typeof'],
+	[88, 'void'],
+	[89, 'delete'],
+	[90, 'string_fragment'],
+	[91, 'string_fragment'],
+	[92, 'escape_sequence'],
+	[93, '`'],
+	[94, '${'],
+	[95, '/'],
+	[96, '/'],
+	[97, 'regex_pattern'],
+	[98, 'regex_flags'],
+	[99, 'private_property_identifier'],
+	[100, 'this'],
+	[101, 'super'],
+	[102, 'true'],
+	[103, 'false'],
+	[104, 'null'],
+	[105, 'undefined'],
+	[106, '@'],
+	[107, '<'],
+	[108, '>'],
+	[109, 'const'],
+	[110, 'satisfies'],
+	[111, 'require'],
+	[112, 'extends'],
+	[113, 'implements'],
+	[114, 'interface'],
+	[115, 'enum'],
+	[116, '?'],
+	[117, 'infer'],
+	[118, 'is'],
+	[119, 'keyof'],
+	[120, 'unique symbol'],
+	[121, 'unknown'],
+	[122, 'never'],
+	[123, '{|'],
+	[124, '|}'],
+	[125, 'abstract'],
+	[126, 'in'],
+	[127, 'of'],
+	[128, 'instanceof'],
 	[129, 'global'],
 	[130, 'comment_line'],
 	[131, 'comment_block'],
@@ -1009,7 +1011,7 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[255, 'member_expression'],
 	[256, 'subscript_expression'],
 	[257, '_lhs_expression'],
-	[519, 'lhs_expression'],
+	[521, 'lhs_expression'],
 	[258, 'assignment_expression'],
 	[259, '_augmented_assignment_lhs'],
 	[260, 'augmented_assignment_expression'],
@@ -1080,184 +1082,186 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[325, 'optional_parameter'],
 	[326, '_parameter_name'],
 	[327, 'type_annotation'],
-	[328, 'type_query_member_expression_in_type_annotation'],
-	[329, 'type_query_call_expression_in_type_annotation'],
-	[330, 'asserts'],
-	[331, 'asserts_annotation'],
-	[332, 'type'],
-	[333, 'tuple_parameter'],
-	[334, 'optional_tuple_parameter'],
-	[335, 'optional_type'],
-	[336, 'rest_type'],
-	[337, '_tuple_type_member'],
-	[338, 'constructor_type'],
-	[339, 'primary_type'],
-	[340, 'template_type'],
-	[341, 'template_literal_type'],
-	[342, 'infer_type'],
-	[343, 'conditional_type'],
-	[344, 'generic_type'],
-	[345, 'type_predicate'],
-	[346, 'type_predicate_annotation'],
-	[347, 'type_query_member_expression'],
-	[348, 'type_query_subscript_expression'],
-	[349, 'type_query_call_expression'],
-	[350, 'type_query_instantiation_expression'],
-	[351, 'type_query'],
-	[352, 'index_type_query'],
-	[353, 'lookup_type'],
-	[354, 'literal_type'],
-	[355, '_number'],
-	[356, 'parenthesized_type'],
-	[357, 'predefined_type'],
-	[358, 'type_arguments'],
-	[359, 'object_type'],
-	[360, 'call_signature'],
-	[361, 'property_signature'],
-	[362, 'type_parameters'],
-	[363, 'type_parameter'],
-	[364, 'default_type'],
-	[365, 'constraint'],
-	[366, 'construct_signature'],
-	[367, 'index_signature'],
-	[368, 'array_type'],
-	[369, 'tuple_type'],
-	[370, 'readonly_type'],
-	[371, 'union_type'],
-	[372, 'intersection_type'],
-	[373, 'function_type'],
-	[374, 'export_specifiers'],
-	[375, 'import_specifiers'],
-	[376, '_class_body_member'],
-	[377, 'formal_parameters_elements'],
-	[378, 'enum_body_element_name'],
-	[379, '_enum_body_element'],
-	[380, 'enum_body_elements'],
-	[381, 'types'],
-	[382, 'type_parameters_elements'],
-	[383, 'tuple_type_members'],
-	[384, 'import_clause_group'],
-	[385, 'catch_clause_group'],
-	[386, 'index_signature_arm'],
-	[387, '_get_accessor_signature'],
-	[388, '_set_accessor_signature'],
-	[389, '_for_initializer'],
-	[390, 'import_attribute_elements'],
-	[391, 'mapped_type_type_parameter'],
-	[392, '_mapped_type_name_type'],
-	[393, 'mapped_type_readonly_token'],
-	[394, 'mapped_type_question_token'],
-	[395, 'mapped_type'],
-	[396, 'ambient_declaration_global'],
-	[397, 'ambient_declaration_module'],
-	[398, 'for_declaration'],
-	[399, 'for_binding'],
-	[400, 'object_type_content'],
-	[401, 'literal_type_negative_number'],
-	[402, 'number_bigint'],
-	[403, 'binary_expression_in'],
-	[404, 'binary_expression_default'],
-	[405, 'default_case_label'],
-	[406, 'empty_member'],
-	[407, 'class_body_member_method'],
-	[408, 'class_body_member_method_sig'],
-	[409, 'class_body_member_declaration'],
-	[410, 'import_statement_clause_from'],
-	[411, 'yield_expression_delegate'],
-	[412, 'optional_chain_marker'],
-	[413, 'import_specifier_name'],
-	[414, 'import_specifier_as'],
-	[415, 'parenthesized_expression_typed'],
-	[416, 'parenthesized_expression_sequence'],
-	[417, 'export_statement_default'],
-	[418, 'export_statement_equals_export'],
-	[419, 'export_statement_namespace_export'],
-	[420, 'call_expression_call'],
-	[421, 'call_expression_template_call'],
-	[422, 'call_expression_member'],
-	[423, 'string_double'],
-	[424, 'string_single'],
-	[425, 'update_expression_postfix'],
-	[426, 'update_expression_prefix'],
-	[427, 'arrow_function_parameter'],
-	[428, 'class_heritage_extends_clause'],
-	[429, 'import_clause_default_import'],
-	[430, 'export_statement_default_from'],
-	[431, 'export_statement_default_declaration'],
-	[432, 'export_statement_default_from_star_from'],
-	[433, 'export_statement_default_from_ns_from'],
-	[434, 'export_statement_default_from_clause_from'],
-	[435, 'export_statement_default_declaration_default_kw'],
-	[436, 'export_statement_default_declaration_default_kw_value'],
-	[437, 'variable_declarator_plain'],
-	[438, 'variable_declarator_definite'],
-	[439, 'meta_property_new_target'],
-	[440, 'meta_property_import_meta'],
-	[441, 'for_declaration_var_kind'],
-	[442, 'for_declaration_let_const_kind'],
-	[443, 'for_declaration_using_kind'],
-	[444, 'for_initializer_let_const_kind'],
-	[445, 'for_initializer_var_kind'],
-	[446, 'for_initializer_using_kind'],
-	[447, 'union_type_list'],
-	[448, 'union_type_prefix'],
-	[449, 'intersection_type_list'],
-	[450, 'intersection_type_prefix'],
-	[452, 'formal_parameters'],
-	[453, 'setter_parameters'],
-	[454, 'setter_parameter'],
-	[466, 'method_definition_plain'],
-	[467, 'method_definition_getter'],
-	[468, 'method_definition_setter'],
-	[469, 'method_signature_plain'],
-	[470, 'method_signature_getter'],
-	[471, 'method_signature_setter'],
-	[472, 'abstract_method_signature_plain'],
-	[473, 'abstract_method_signature_getter'],
-	[474, 'abstract_method_signature_setter'],
-	[475, 'public_field_definition_plain'],
-	[476, 'public_field_definition_accessor'],
-	[477, '_for_header_arm1_for_declaration'],
-	[478, '_for_header_arm2_for_declaration'],
-	[479, '_for_header_arm3_for_declaration'],
-	[480, '_for_binding_name'],
-	[481, 'constructor_declaration'],
-	[484, '_parameter_name_receiver'],
-	[485, 'receiver_parameter_declaration'],
-	[486, '_parameter_name_formal_parameter'],
-	[487, 'formal_parameters_elements_receiver'],
-	[488, 'formal_parameters_elements_receiver_group'],
-	[489, 'program_repeat1'],
-	[490, 'variable_declaration_repeat1'],
-	[491, 'switch_body_repeat1'],
-	[492, 'switch_case_repeat1'],
-	[493, 'object_repeat1'],
-	[494, 'object_pattern_repeat1'],
-	[495, 'array_repeat1'],
-	[496, 'array_pattern_repeat1'],
-	[497, 'class_repeat1'],
-	[498, 'sequence_expression_repeat1'],
-	[499, 'template_string_repeat1'],
-	[500, 'class_body_repeat1'],
-	[501, 'extends_clause_repeat1'],
-	[502, 'implements_clause_repeat1'],
-	[503, 'extends_type_clause_repeat1'],
-	[504, 'template_literal_type_repeat1'],
-	[505, 'export_specifiers_repeat1'],
-	[506, 'import_specifiers_repeat1'],
-	[507, 'formal_parameters_elements_repeat1'],
-	[508, 'enum_body_elements_repeat1'],
-	[509, 'types_repeat1'],
-	[510, 'type_parameters_elements_repeat1'],
-	[511, 'tuple_type_members_repeat1'],
-	[512, '_import_attribute_elements_repeat1'],
-	[513, 'object_type_content_repeat1'],
-	[514, 'string_double_repeat1'],
-	[515, 'string_single_repeat1'],
-	[516, 'union_type_list_repeat1'],
-	[517, 'intersection_type_list_repeat1'],
-	[518, 'interface_body'],
-	[520, 'this_type'],
+	[328, 'asserts'],
+	[329, 'asserts_annotation'],
+	[330, 'type'],
+	[331, 'tuple_parameter'],
+	[332, 'optional_tuple_parameter'],
+	[333, 'optional_type'],
+	[334, 'rest_type'],
+	[335, '_tuple_type_member'],
+	[336, 'constructor_type'],
+	[337, 'primary_type'],
+	[338, 'template_type'],
+	[339, 'template_literal_type'],
+	[340, 'infer_type'],
+	[341, 'conditional_type'],
+	[342, 'generic_type'],
+	[343, 'type_predicate'],
+	[344, 'type_predicate_annotation'],
+	[345, 'type_query_member_expression'],
+	[346, 'type_query_subscript_expression'],
+	[347, 'type_query_instantiation_expression'],
+	[348, 'type_query'],
+	[349, 'index_type_query'],
+	[350, 'lookup_type'],
+	[351, 'literal_type'],
+	[352, '_number'],
+	[353, 'parenthesized_type'],
+	[354, 'predefined_type'],
+	[355, 'type_arguments'],
+	[356, 'object_type'],
+	[357, 'call_signature'],
+	[358, 'property_signature'],
+	[359, 'type_parameters'],
+	[360, 'type_parameter'],
+	[361, 'default_type'],
+	[362, 'constraint'],
+	[363, 'construct_signature'],
+	[364, 'index_signature'],
+	[365, 'array_type'],
+	[366, 'tuple_type'],
+	[367, 'readonly_type'],
+	[368, 'union_type'],
+	[369, 'intersection_type'],
+	[370, 'function_type'],
+	[371, 'export_specifiers'],
+	[372, 'import_specifiers'],
+	[373, '_class_body_member'],
+	[374, 'formal_parameters_elements'],
+	[375, 'enum_body_element_name'],
+	[376, '_enum_body_element'],
+	[377, 'enum_body_elements'],
+	[378, 'types'],
+	[379, 'type_parameters_elements'],
+	[380, 'tuple_type_members'],
+	[381, 'import_clause_group'],
+	[382, 'catch_clause_group'],
+	[383, 'index_signature_arm'],
+	[384, '_get_accessor_signature'],
+	[385, '_set_accessor_signature'],
+	[386, '_for_initializer'],
+	[387, 'import_attribute_elements'],
+	[388, 'import_type_attributes'],
+	[389, '_import_type_attributes_argument'],
+	[390, '_import_type_qualifier'],
+	[391, 'import_type'],
+	[392, 'mapped_type_type_parameter'],
+	[393, '_mapped_type_name_type'],
+	[394, 'mapped_type_readonly_token'],
+	[395, 'mapped_type_question_token'],
+	[396, 'mapped_type'],
+	[397, '_identifier_name'],
+	[398, 'ambient_declaration_global'],
+	[399, 'ambient_declaration_module'],
+	[400, 'for_declaration'],
+	[401, 'for_binding'],
+	[402, 'object_type_content'],
+	[403, 'literal_type_negative_number'],
+	[404, 'number_bigint'],
+	[405, 'binary_expression_in'],
+	[406, 'binary_expression_default'],
+	[407, 'default_case_label'],
+	[408, 'empty_member'],
+	[409, 'class_body_member_method'],
+	[410, 'class_body_member_method_sig'],
+	[411, 'class_body_member_declaration'],
+	[412, 'import_statement_clause_from'],
+	[413, 'yield_expression_delegate'],
+	[414, 'optional_chain_marker'],
+	[415, 'import_specifier_name'],
+	[416, 'import_specifier_as'],
+	[417, 'parenthesized_expression_typed'],
+	[418, 'parenthesized_expression_sequence'],
+	[419, 'export_statement_default'],
+	[420, 'export_statement_equals_export'],
+	[421, 'export_statement_namespace_export'],
+	[422, 'call_expression_call'],
+	[423, 'call_expression_template_call'],
+	[424, 'call_expression_member'],
+	[425, 'string_double'],
+	[426, 'string_single'],
+	[427, 'update_expression_postfix'],
+	[428, 'update_expression_prefix'],
+	[429, 'arrow_function_parameter'],
+	[430, 'class_heritage_extends_clause'],
+	[431, 'import_clause_default_import'],
+	[432, 'export_statement_default_from'],
+	[433, 'export_statement_default_declaration'],
+	[434, 'export_statement_default_from_star_from'],
+	[435, 'export_statement_default_from_ns_from'],
+	[436, 'export_statement_default_from_clause_from'],
+	[437, 'export_statement_default_declaration_default_kw'],
+	[438, 'export_statement_default_declaration_default_kw_value'],
+	[439, 'variable_declarator_plain'],
+	[440, 'variable_declarator_definite'],
+	[441, 'meta_property_new_target'],
+	[442, 'meta_property_import_meta'],
+	[443, 'for_declaration_var_kind'],
+	[444, 'for_declaration_let_const_kind'],
+	[445, 'for_declaration_using_kind'],
+	[446, 'for_initializer_let_const_kind'],
+	[447, 'for_initializer_var_kind'],
+	[448, 'for_initializer_using_kind'],
+	[449, 'union_type_list'],
+	[450, 'union_type_prefix'],
+	[451, 'intersection_type_list'],
+	[452, 'intersection_type_prefix'],
+	[454, 'formal_parameters'],
+	[455, 'setter_parameters'],
+	[456, 'setter_parameter'],
+	[468, 'method_definition_plain'],
+	[469, 'method_definition_getter'],
+	[470, 'method_definition_setter'],
+	[471, 'method_signature_plain'],
+	[472, 'method_signature_getter'],
+	[473, 'method_signature_setter'],
+	[474, 'abstract_method_signature_plain'],
+	[475, 'abstract_method_signature_getter'],
+	[476, 'abstract_method_signature_setter'],
+	[477, 'public_field_definition_plain'],
+	[478, 'public_field_definition_accessor'],
+	[479, '_for_header_arm1_for_declaration'],
+	[480, '_for_header_arm2_for_declaration'],
+	[481, '_for_header_arm3_for_declaration'],
+	[482, '_for_binding_name'],
+	[483, 'constructor_declaration'],
+	[486, '_parameter_name_receiver'],
+	[487, 'receiver_parameter_declaration'],
+	[488, '_parameter_name_formal_parameter'],
+	[489, 'formal_parameters_elements_receiver'],
+	[490, 'formal_parameters_elements_receiver_group'],
+	[491, 'program_repeat1'],
+	[492, 'variable_declaration_repeat1'],
+	[493, 'switch_body_repeat1'],
+	[494, 'switch_case_repeat1'],
+	[495, 'object_repeat1'],
+	[496, 'object_pattern_repeat1'],
+	[497, 'array_repeat1'],
+	[498, 'array_pattern_repeat1'],
+	[499, 'class_repeat1'],
+	[500, 'sequence_expression_repeat1'],
+	[501, 'template_string_repeat1'],
+	[502, 'class_body_repeat1'],
+	[503, 'extends_clause_repeat1'],
+	[504, 'implements_clause_repeat1'],
+	[505, 'extends_type_clause_repeat1'],
+	[506, 'template_literal_type_repeat1'],
+	[507, 'export_specifiers_repeat1'],
+	[508, 'import_specifiers_repeat1'],
+	[509, 'formal_parameters_elements_repeat1'],
+	[510, 'enum_body_elements_repeat1'],
+	[511, 'types_repeat1'],
+	[512, 'type_parameters_elements_repeat1'],
+	[513, 'tuple_type_members_repeat1'],
+	[514, '_import_attribute_elements_repeat1'],
+	[515, 'object_type_content_repeat1'],
+	[516, 'string_double_repeat1'],
+	[517, 'string_single_repeat1'],
+	[518, 'union_type_list_repeat1'],
+	[519, 'intersection_type_list_repeat1'],
+	[520, 'interface_body'],
+	[522, 'this_type'],
 	[65535, 'ERROR']
 ]);
 
@@ -1268,7 +1272,7 @@ export const KIND_LITERAL_TEXT: ReadonlyMap<number, string> = new Map([
 	[171, '\n']
 ]);
 
-export function kindIdFromName(kindName: string): TSKindId | 452 {
+export function kindIdFromName(kindName: string): TSKindId | 454 {
 	switch (kindName) {
 		case 'identifier':
 			return TSKindId.Identifier;
@@ -1402,30 +1406,6 @@ export function kindIdFromName(kindName: string): TSKindId | 452 {
 			return TSKindId.EqGt;
 		case 'qmark_dot':
 			return TSKindId.QmarkDot;
-		case 'const_keyword':
-			return TSKindId.ConstKeyword;
-		case 'delete_keyword':
-			return TSKindId.DeleteKeyword;
-		case 'extends_keyword':
-			return TSKindId.ExtendsKeyword;
-		case 'false_keyword':
-			return TSKindId.FalseKeyword;
-		case 'in_keyword':
-			return TSKindId.InKeyword;
-		case 'instanceof_keyword':
-			return TSKindId.InstanceofKeyword;
-		case 'null_keyword':
-			return TSKindId.NullKeyword;
-		case 'super_keyword':
-			return TSKindId.SuperKeyword;
-		case 'this_keyword':
-			return TSKindId.ThisKeyword;
-		case 'true_keyword':
-			return TSKindId.TrueKeyword;
-		case 'typeof_keyword':
-			return TSKindId.TypeofKeyword;
-		case 'void_keyword':
-			return TSKindId.VoidKeyword;
 		case 'plus_eq':
 			return TSKindId.PlusEq;
 		case 'dash_eq':
@@ -1466,6 +1446,12 @@ export function kindIdFromName(kindName: string): TSKindId | 452 {
 			return TSKindId.Dash;
 		case 'plus':
 			return TSKindId.Plus;
+		case 'typeof_keyword':
+			return TSKindId.TypeofKeyword;
+		case 'void_keyword':
+			return TSKindId.VoidKeyword;
+		case 'delete_keyword':
+			return TSKindId.DeleteKeyword;
 		case 'unescaped_double_string_fragment':
 			return TSKindId.UnescapedDoubleStringFragment;
 		case 'unescaped_single_string_fragment':
@@ -1486,6 +1472,16 @@ export function kindIdFromName(kindName: string): TSKindId | 452 {
 			return TSKindId.RegexFlags;
 		case 'private_property_identifier':
 			return TSKindId.PrivatePropertyIdentifier;
+		case 'this_keyword':
+			return TSKindId.ThisKeyword;
+		case 'super_keyword':
+			return TSKindId.SuperKeyword;
+		case 'true_keyword':
+			return TSKindId.TrueKeyword;
+		case 'false_keyword':
+			return TSKindId.FalseKeyword;
+		case 'null_keyword':
+			return TSKindId.NullKeyword;
 		case 'undefined':
 			return TSKindId.Undefined;
 		case 'at':
@@ -1494,10 +1490,14 @@ export function kindIdFromName(kindName: string): TSKindId | 452 {
 			return TSKindId.Lt;
 		case 'gt':
 			return TSKindId.Gt;
+		case 'const_keyword':
+			return TSKindId.ConstKeyword;
 		case 'satisfies_keyword':
 			return TSKindId.SatisfiesKeyword;
 		case 'require_keyword':
 			return TSKindId.RequireKeyword;
+		case 'extends_keyword':
+			return TSKindId.ExtendsKeyword;
 		case 'implements_keyword':
 			return TSKindId.ImplementsKeyword;
 		case 'interface_keyword':
@@ -1524,8 +1524,12 @@ export function kindIdFromName(kindName: string): TSKindId | 452 {
 			return TSKindId.PipeRbrace;
 		case 'abstract_keyword':
 			return TSKindId.AbstractKeyword;
+		case 'in_keyword':
+			return TSKindId.InKeyword;
 		case 'of_keyword':
 			return TSKindId.OfKeyword;
+		case 'instanceof_keyword':
+			return TSKindId.InstanceofKeyword;
 		case 'global_keyword':
 			return TSKindId.GlobalKeyword;
 		case 'comment_line':
@@ -1924,10 +1928,6 @@ export function kindIdFromName(kindName: string): TSKindId | 452 {
 			return TSKindId._ParameterName;
 		case 'type_annotation':
 			return TSKindId.TypeAnnotation;
-		case 'type_query_member_expression_in_type_annotation':
-			return TSKindId.TypeQueryMemberExpressionInTypeAnnotation;
-		case 'type_query_call_expression_in_type_annotation':
-			return TSKindId.TypeQueryCallExpressionInTypeAnnotation;
 		case 'asserts':
 			return TSKindId.Asserts;
 		case 'asserts_annotation':
@@ -1966,8 +1966,6 @@ export function kindIdFromName(kindName: string): TSKindId | 452 {
 			return TSKindId.TypeQueryMemberExpression;
 		case 'type_query_subscript_expression':
 			return TSKindId.TypeQuerySubscriptExpression;
-		case 'type_query_call_expression':
-			return TSKindId.TypeQueryCallExpression;
 		case 'type_query_instantiation_expression':
 			return TSKindId.TypeQueryInstantiationExpression;
 		case 'type_query':
@@ -2050,6 +2048,14 @@ export function kindIdFromName(kindName: string): TSKindId | 452 {
 			return TSKindId.ForInitializer;
 		case 'import_attribute_elements':
 			return TSKindId.ImportAttributeElements;
+		case 'import_type_attributes':
+			return TSKindId.ImportTypeAttributes;
+		case '_import_type_attributes_argument':
+			return TSKindId._ImportTypeAttributesArgument;
+		case '_import_type_qualifier':
+			return TSKindId._ImportTypeQualifier;
+		case 'import_type':
+			return TSKindId.ImportType;
 		case 'mapped_type_type_parameter':
 			return TSKindId.MappedTypeTypeParameter;
 		case '_mapped_type_name_type':
@@ -2060,6 +2066,8 @@ export function kindIdFromName(kindName: string): TSKindId | 452 {
 			return TSKindId.MappedTypeQuestionToken;
 		case 'mapped_type':
 			return TSKindId.MappedType;
+		case '_identifier_name':
+			return TSKindId._IdentifierName;
 		case 'ambient_declaration_global':
 			return TSKindId.AmbientDeclarationGlobal;
 		case 'ambient_declaration_module':
@@ -2171,7 +2179,7 @@ export function kindIdFromName(kindName: string): TSKindId | 452 {
 		case 'intersection_type_prefix':
 			return TSKindId.IntersectionTypePrefix;
 		case '_formal_parameters_get_accessor_signature':
-			return 452;
+			return 454;
 		case 'setter_parameters':
 			return TSKindId.SetterParameters;
 		case 'setter_parameter':
@@ -2394,20 +2402,6 @@ export function kindIdFromName(kindName: string): TSKindId | 452 {
 			return TSKindId.EqGt;
 		case '?.':
 			return TSKindId.QmarkDot;
-		case 'const':
-			return TSKindId.ConstKeyword;
-		case 'delete':
-			return TSKindId.DeleteKeyword;
-		case 'extends':
-			return TSKindId.ExtendsKeyword;
-		case 'in':
-			return TSKindId.InKeyword;
-		case 'instanceof':
-			return TSKindId.InstanceofKeyword;
-		case 'typeof':
-			return TSKindId.TypeofKeyword;
-		case 'void':
-			return TSKindId.VoidKeyword;
 		case '+=':
 			return TSKindId.PlusEq;
 		case '-=':
@@ -2448,6 +2442,12 @@ export function kindIdFromName(kindName: string): TSKindId | 452 {
 			return TSKindId.Dash;
 		case '+':
 			return TSKindId.Plus;
+		case 'typeof':
+			return TSKindId.TypeofKeyword;
+		case 'void':
+			return TSKindId.VoidKeyword;
+		case 'delete':
+			return TSKindId.DeleteKeyword;
 		case 'string_fragment':
 			return TSKindId.UnescapedDoubleStringFragment;
 		case '`':
@@ -2462,10 +2462,14 @@ export function kindIdFromName(kindName: string): TSKindId | 452 {
 			return TSKindId.Lt;
 		case '>':
 			return TSKindId.Gt;
+		case 'const':
+			return TSKindId.ConstKeyword;
 		case 'satisfies':
 			return TSKindId.SatisfiesKeyword;
 		case 'require':
 			return TSKindId.RequireKeyword;
+		case 'extends':
+			return TSKindId.ExtendsKeyword;
 		case 'implements':
 			return TSKindId.ImplementsKeyword;
 		case 'interface':
@@ -2492,8 +2496,12 @@ export function kindIdFromName(kindName: string): TSKindId | 452 {
 			return TSKindId.PipeRbrace;
 		case 'abstract':
 			return TSKindId.AbstractKeyword;
+		case 'in':
+			return TSKindId.InKeyword;
 		case 'of':
 			return TSKindId.OfKeyword;
+		case 'instanceof':
+			return TSKindId.InstanceofKeyword;
 		case 'global':
 			return TSKindId.GlobalKeyword;
 		case '&&':
@@ -2786,9 +2794,7 @@ export enum TypeKind {
 	FunctionType = 'function_type',
 	ReadonlyType = 'readonly_type',
 	ConstructorType = 'constructor_type',
-	InferType = 'infer_type',
-	TypeQueryMemberExpressionInTypeAnnotation = 'type_query_member_expression_in_type_annotation',
-	TypeQueryCallExpressionInTypeAnnotation = 'type_query_call_expression_in_type_annotation'
+	InferType = 'infer_type'
 }
 
 export enum TupleTypeMemberKind {
@@ -2818,7 +2824,8 @@ export enum PrimaryTypeKind {
 	IntersectionType = 'intersection_type',
 	UnionType = 'union_type',
 	ConstKeyword = 'const_keyword',
-	MappedType = 'mapped_type'
+	MappedType = 'mapped_type',
+	ImportType = 'import_type'
 }
 
 export enum UnionTypeKind {
@@ -6449,62 +6456,6 @@ export interface TypeAnnotation {
 	readonly type: () => Type;
 }
 
-export interface TypeQueryMemberExpressionInTypeAnnotation {
-	readonly $type: TSKindId.TypeQueryMemberExpressionInTypeAnnotation;
-	readonly _object:
-		| TSKindId.Import
-		| TypeQueryMemberExpressionInTypeAnnotation
-		| TypeQueryCallExpressionInTypeAnnotation;
-	readonly _property: PrivatePropertyIdentifier | Identifier;
-	readonly __slotNames__?: {
-		readonly _object: 'object';
-		readonly _property: 'property';
-	};
-	readonly __inputHints__?: {
-		readonly object:
-			| KindEnum<'import', TSKindId.Import | TSKindId.ImportKeyword>
-			| TypeQueryMemberExpressionInTypeAnnotation
-			| TypeQueryCallExpressionInTypeAnnotation;
-	};
-	readonly __slotHints__?: {
-		readonly object: SlotHint<NonNullable<T.TypeQueryMemberExpressionInTypeAnnotation.Config>['object']>;
-		readonly property: SlotHint<T.PrivatePropertyIdentifier | T.Identifier>;
-	};
-	readonly object: () =>
-		| TSKindId.Import
-		| TypeQueryMemberExpressionInTypeAnnotation
-		| TypeQueryCallExpressionInTypeAnnotation;
-	readonly property: () => PrivatePropertyIdentifier | Identifier;
-}
-
-export interface TypeQueryCallExpressionInTypeAnnotation {
-	readonly $type: TSKindId.TypeQueryCallExpressionInTypeAnnotation;
-	readonly _function: TSKindId.Import | TypeQueryMemberExpressionInTypeAnnotation;
-	readonly _arguments: Arguments;
-	readonly __slotNames__?: {
-		readonly _function: 'function';
-		readonly _arguments: 'arguments';
-	};
-	readonly __inputHints__?: {
-		readonly function:
-			| KindEnum<'import', TSKindId.Import | TSKindId.ImportKeyword>
-			| TypeQueryMemberExpressionInTypeAnnotation;
-		readonly arguments: readonly (Expression | SpreadElement | null)[];
-	};
-	readonly __wrapperHints__?: {
-		readonly arguments: Arguments;
-	};
-	readonly __looseHints__?: {
-		readonly arguments: readonly (Expression | SpreadElement)[];
-	};
-	readonly __slotHints__?: {
-		readonly function: SlotHint<NonNullable<T.TypeQueryCallExpressionInTypeAnnotation.Config>['function']>;
-		readonly arguments: SlotHint<NonNullable<T.TypeQueryCallExpressionInTypeAnnotation.Config>['arguments']>;
-	};
-	readonly function: () => TSKindId.Import | TypeQueryMemberExpressionInTypeAnnotation;
-	readonly arguments: () => readonly (Expression | SpreadElement | null)[];
-}
-
 export interface Asserts {
 	readonly $type: TSKindId.Asserts;
 	readonly _content: TypePredicate | Identifier | TSKindId.This;
@@ -7122,12 +7073,7 @@ export interface TypePredicateAnnotation {
 
 export interface TypeQueryMemberExpression {
 	readonly $type: TSKindId.TypeQueryMemberExpression;
-	readonly _object:
-		| Identifier
-		| TSKindId.This
-		| TypeQuerySubscriptExpression
-		| TypeQueryMemberExpression
-		| TypeQueryCallExpression;
+	readonly _object: Identifier | TSKindId.This | TypeQuerySubscriptExpression | TypeQueryMemberExpression;
 	readonly _operator: TSKindId.Dot | TSKindId.QmarkDot;
 	readonly _property: PrivatePropertyIdentifier | Identifier;
 	readonly __slotNames__?: {
@@ -7140,8 +7086,7 @@ export interface TypeQueryMemberExpression {
 			| KindEnum<'this', TSKindId.This | TSKindId.ThisKeyword>
 			| Identifier
 			| TypeQuerySubscriptExpression
-			| TypeQueryMemberExpression
-			| TypeQueryCallExpression;
+			| TypeQueryMemberExpression;
 		readonly operator: KindEnum<'.' | '?.', TSKindId.Dot | TSKindId.QmarkDot>;
 	};
 	readonly __slotHints__?: {
@@ -7149,24 +7094,14 @@ export interface TypeQueryMemberExpression {
 		readonly operator: SlotHint<NonNullable<T.TypeQueryMemberExpression.Config>['operator']>;
 		readonly property: SlotHint<T.PrivatePropertyIdentifier | T.Identifier>;
 	};
-	readonly object: () =>
-		| Identifier
-		| TSKindId.This
-		| TypeQuerySubscriptExpression
-		| TypeQueryMemberExpression
-		| TypeQueryCallExpression;
+	readonly object: () => Identifier | TSKindId.This | TypeQuerySubscriptExpression | TypeQueryMemberExpression;
 	readonly operator: () => TSKindId.Dot | TSKindId.QmarkDot;
 	readonly property: () => PrivatePropertyIdentifier | Identifier;
 }
 
 export interface TypeQuerySubscriptExpression {
 	readonly $type: TSKindId.TypeQuerySubscriptExpression;
-	readonly _object:
-		| Identifier
-		| TSKindId.This
-		| TypeQuerySubscriptExpression
-		| TypeQueryMemberExpression
-		| TypeQueryCallExpression;
+	readonly _object: Identifier | TSKindId.This | TypeQuerySubscriptExpression | TypeQueryMemberExpression;
 	readonly _optional_chain: boolean;
 	readonly _index:
 		| TSKindId.AnyKeyword
@@ -7191,8 +7126,7 @@ export interface TypeQuerySubscriptExpression {
 			| KindEnum<'this', TSKindId.This | TSKindId.ThisKeyword>
 			| Identifier
 			| TypeQuerySubscriptExpression
-			| TypeQueryMemberExpression
-			| TypeQueryCallExpression;
+			| TypeQueryMemberExpression;
 		readonly optional_chain?: BaseBooleanKeyword<'?.'>;
 		readonly index:
 			| KindEnum<
@@ -7225,12 +7159,7 @@ export interface TypeQuerySubscriptExpression {
 		readonly optionalChain: SlotHint<NonNullable<T.TypeQuerySubscriptExpression.Config>['optionalChain'], true>;
 		readonly index: SlotHint<NonNullable<T.TypeQuerySubscriptExpression.Config>['index']>;
 	};
-	readonly object: () =>
-		| Identifier
-		| TSKindId.This
-		| TypeQuerySubscriptExpression
-		| TypeQueryMemberExpression
-		| TypeQueryCallExpression;
+	readonly object: () => Identifier | TSKindId.This | TypeQuerySubscriptExpression | TypeQueryMemberExpression;
 	readonly optionalChain: () => boolean;
 	readonly index: () =>
 		| TSKindId.AnyKeyword
@@ -7247,41 +7176,15 @@ export interface TypeQuerySubscriptExpression {
 		| Number;
 }
 
-export interface TypeQueryCallExpression {
-	readonly $type: TSKindId.TypeQueryCallExpression;
-	readonly _arguments: Arguments;
-	readonly __slotNames__?: {
-		readonly _arguments: 'arguments';
-	};
-	readonly __inputHints__?: {
-		readonly arguments: readonly (Expression | SpreadElement | null)[];
-	};
-	readonly __wrapperHints__?: {
-		readonly arguments: Arguments;
-	};
-	readonly __looseHints__?: {
-		readonly arguments: readonly (Expression | SpreadElement)[];
-	};
-	readonly __slotHints__?: {
-		readonly arguments: SlotHint<NonNullable<T.Arguments>>;
-	};
-	readonly arguments: () => readonly (Expression | SpreadElement | null)[];
-}
-
 export interface TypeQueryInstantiationExpression {
 	readonly $type: TSKindId.TypeQueryInstantiationExpression;
-	readonly _function: TSKindId.Import | Identifier | TypeQueryMemberExpression | TypeQuerySubscriptExpression;
+	readonly _function: Identifier | TypeQueryMemberExpression | TypeQuerySubscriptExpression;
 	readonly _type_arguments: TypeArguments;
 	readonly __slotNames__?: {
 		readonly _function: 'function';
 		readonly _type_arguments: 'typeArguments';
 	};
 	readonly __inputHints__?: {
-		readonly function:
-			| KindEnum<'import', TSKindId.Import | TSKindId.ImportKeyword>
-			| Identifier
-			| TypeQueryMemberExpression
-			| TypeQuerySubscriptExpression;
 		readonly type_arguments: NonEmptyArray<Type>;
 	};
 	readonly __wrapperHints__?: {
@@ -7291,13 +7194,13 @@ export interface TypeQueryInstantiationExpression {
 		readonly type_arguments: NonEmptyArray<Type> | Types;
 	};
 	readonly __slotHints__?: {
-		readonly function: SlotHint<NonNullable<T.TypeQueryInstantiationExpression.Config>['function']>;
+		readonly function: SlotHint<T.Identifier | T.TypeQueryMemberExpression | T.TypeQuerySubscriptExpression>;
 		readonly typeArguments: SlotHint<NonNullable<T.TypeQueryInstantiationExpression.Config>['typeArguments']>;
 		readonly $listSlots: {
 			readonly typeArguments: ListSlotHint<T.Type, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
 		};
 	};
-	readonly function: () => TSKindId.Import | Identifier | TypeQueryMemberExpression | TypeQuerySubscriptExpression;
+	readonly function: () => Identifier | TypeQueryMemberExpression | TypeQuerySubscriptExpression;
 	readonly typeArguments: () => NonEmptyArray<Type>;
 }
 
@@ -7306,7 +7209,7 @@ export interface TypeQuery {
 	readonly _expression:
 		| TypeQuerySubscriptExpression
 		| TypeQueryMemberExpression
-		| TypeQueryCallExpression
+		| ImportType
 		| TypeQueryInstantiationExpression
 		| Identifier
 		| TSKindId.This;
@@ -7318,7 +7221,7 @@ export interface TypeQuery {
 			| KindEnum<'this', TSKindId.This | TSKindId.ThisKeyword>
 			| TypeQuerySubscriptExpression
 			| TypeQueryMemberExpression
-			| TypeQueryCallExpression
+			| ImportType
 			| TypeQueryInstantiationExpression
 			| Identifier;
 	};
@@ -7327,7 +7230,7 @@ export interface TypeQuery {
 			NonNullable<
 				| T.TypeQuerySubscriptExpression
 				| T.TypeQueryMemberExpression
-				| T.TypeQueryCallExpression
+				| T.ImportType
 				| T.TypeQueryInstantiationExpression
 				| T.Identifier
 				| TSKindId.This
@@ -7337,7 +7240,7 @@ export interface TypeQuery {
 	readonly expression: () =>
 		| TypeQuerySubscriptExpression
 		| TypeQueryMemberExpression
-		| TypeQueryCallExpression
+		| ImportType
 		| TypeQueryInstantiationExpression
 		| Identifier
 		| TSKindId.This;
@@ -8424,6 +8327,74 @@ export interface ImportAttributeElements {
 		readonly $listView: ListViewHint<T.Pair, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
 	};
 	readonly items: () => NonEmptyArray<Pair>;
+}
+
+export interface ImportTypeAttributes {
+	readonly $type: TSKindId.ImportTypeAttributes;
+	readonly _elements?: ImportAttributeElements;
+	readonly _trailing_comma?: TSKindId.Comma | 0;
+	readonly __slotNames__?: {
+		readonly _elements: 'elements';
+		readonly _trailing_comma: 'trailingComma';
+	};
+	readonly __inputHints__?: {
+		readonly elements?: readonly Pair[] | undefined;
+		readonly trailing_comma?: KindEnum<',', TSKindId.Comma>;
+	};
+	readonly __wrapperHints__?: {
+		readonly elements: ImportAttributeElements;
+	};
+	readonly __looseHints__?: {
+		readonly elements?: NonEmptyArray<Pair> | ImportAttributeElements;
+	};
+	readonly __slotHints__?: {
+		readonly elements: SlotHint<NonNullable<T.ImportAttributeElements>, true>;
+		readonly trailingComma: SlotHint<NonNullable<T.ImportTypeAttributes.Options>['trailingComma'], true>;
+		readonly $listView: ListViewHint<T.Pair, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+		readonly $listSlots: {
+			readonly elements: ListSlotHint<T.Pair, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+		};
+	};
+	readonly elements: () => readonly Pair[] | undefined;
+	readonly trailingComma: () => NonNullable<T.ImportTypeAttributes.Options>['trailingComma'] | undefined;
+}
+
+export interface ImportType {
+	readonly $type: TSKindId.ImportType;
+	readonly _source: String;
+	readonly _attributes?: ImportTypeAttributes;
+	readonly _qualifier?: Identifier | QualifiedIdentifier;
+	readonly _type_arguments?: TypeArguments;
+	readonly __slotNames__?: {
+		readonly _source: 'source';
+		readonly _attributes: 'attributes';
+		readonly _qualifier: 'qualifier';
+		readonly _type_arguments: 'typeArguments';
+	};
+	readonly __inputHints__?: {
+		readonly type_arguments?: readonly Type[] | undefined;
+	};
+	readonly __wrapperHints__?: {
+		readonly type_arguments: TypeArguments;
+	};
+	readonly __looseHints__?: {
+		readonly attributes?: NonEmptyArray<Pair>;
+		readonly type_arguments?: NonEmptyArray<Type> | Types;
+	};
+	readonly __slotHints__?: {
+		readonly source: SlotHint<T.String>;
+		readonly attributes: SlotHint<T.ImportTypeAttributes, true>;
+		readonly qualifier: SlotHint<T.Identifier | T.QualifiedIdentifier, true>;
+		readonly typeArguments: SlotHint<NonNullable<T.ImportType.Config>['typeArguments'], true>;
+		readonly $listSlots: {
+			readonly attributes: ListSlotHint<T.Pair, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+			readonly typeArguments: ListSlotHint<T.Type, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+		};
+	};
+	readonly source: () => String;
+	readonly attributes: () => ImportTypeAttributes | undefined;
+	readonly qualifier: () => Identifier | QualifiedIdentifier | undefined;
+	readonly typeArguments: () => readonly Type[] | undefined;
 }
 
 export interface MappedTypeTypeParameter {
@@ -11588,14 +11559,7 @@ export type AbstractMethodSignature =
 	| AbstractMethodSignatureGetter
 	| AbstractMethodSignatureSetter;
 
-export type Type =
-	| PrimaryType
-	| FunctionType
-	| ReadonlyType
-	| ConstructorType
-	| InferType
-	| TypeQueryMemberExpressionInTypeAnnotation
-	| TypeQueryCallExpressionInTypeAnnotation;
+export type Type = PrimaryType | FunctionType | ReadonlyType | ConstructorType | InferType;
 
 export type PrimaryType =
 	| ParenthesizedType
@@ -11616,7 +11580,8 @@ export type PrimaryType =
 	| IntersectionType
 	| UnionType
 	| ConstKeyword
-	| MappedType;
+	| MappedType
+	| ImportType;
 
 export type UnionType = UnionTypeList | UnionTypePrefix;
 
@@ -11928,8 +11893,6 @@ export interface OptionsHintMap {
 	requiredParameter: RequiredParameter.Hints;
 	optionalParameter: OptionalParameter.Hints;
 	typeAnnotation: TypeAnnotation.Hints;
-	typeQueryMemberExpressionInTypeAnnotation: TypeQueryMemberExpressionInTypeAnnotation.Hints;
-	typeQueryCallExpressionInTypeAnnotation: TypeQueryCallExpressionInTypeAnnotation.Hints;
 	asserts: Asserts.Hints;
 	assertsAnnotation: AssertsAnnotation.Hints;
 	tupleParameter: TupleParameter.Hints;
@@ -11946,7 +11909,6 @@ export interface OptionsHintMap {
 	typePredicateAnnotation: TypePredicateAnnotation.Hints;
 	typeQueryMemberExpression: TypeQueryMemberExpression.Hints;
 	typeQuerySubscriptExpression: TypeQuerySubscriptExpression.Hints;
-	typeQueryCallExpression: TypeQueryCallExpression.Hints;
 	typeQueryInstantiationExpression: TypeQueryInstantiationExpression.Hints;
 	typeQuery: TypeQuery.Hints;
 	indexTypeQuery: IndexTypeQuery.Hints;
@@ -11978,6 +11940,8 @@ export interface OptionsHintMap {
 	indexSignatureArm: IndexSignatureArm.Hints;
 	getAccessorSignature: GetAccessorSignature.Hints;
 	importAttributeElements: ImportAttributeElements.Hints;
+	importTypeAttributes: ImportTypeAttributes.Hints;
+	importType: ImportType.Hints;
 	mappedTypeTypeParameter: MappedTypeTypeParameter.Hints;
 	mappedTypeReadonlyToken: MappedTypeReadonlyToken.Hints;
 	mappedTypeQuestionToken: MappedTypeQuestionToken.Hints;
@@ -13335,6 +13299,7 @@ export namespace ImplementsClause {
 				readonly false?: { readonly after?: LayoutKindId };
 				readonly functionType?: { readonly after?: LayoutKindId };
 				readonly genericType?: { readonly after?: LayoutKindId };
+				readonly importType?: { readonly after?: LayoutKindId };
 				readonly indexTypeQuery?: { readonly after?: LayoutKindId };
 				readonly inferType?: { readonly after?: LayoutKindId };
 				readonly intersectionTypeList?: { readonly after?: LayoutKindId };
@@ -13357,8 +13322,6 @@ export namespace ImplementsClause {
 				readonly true?: { readonly after?: LayoutKindId };
 				readonly tupleType?: { readonly after?: LayoutKindId };
 				readonly typeQuery?: { readonly after?: LayoutKindId };
-				readonly typeQueryCallExpressionInTypeAnnotation?: { readonly after?: LayoutKindId };
-				readonly typeQueryMemberExpressionInTypeAnnotation?: { readonly after?: LayoutKindId };
 				readonly undefined?: { readonly after?: LayoutKindId };
 				readonly unionTypeList?: { readonly after?: LayoutKindId };
 				readonly unionTypePrefix?: { readonly after?: LayoutKindId };
@@ -13548,22 +13511,6 @@ export namespace TypeAnnotation {
 	}
 }
 
-export namespace TypeQueryMemberExpressionInTypeAnnotation {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: LayoutKindId;
-			readonly before?: LayoutKindId;
-			readonly dot?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-		};
-	}
-}
-
-export namespace TypeQueryCallExpressionInTypeAnnotation {
-	export interface Hints {
-		readonly __optionsHint__?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-	}
-}
-
 export namespace Asserts {
 	export interface Hints {
 		readonly __optionsHint__?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
@@ -13711,16 +13658,6 @@ export namespace TypeQuerySubscriptExpression {
 			readonly lbrack?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 			readonly qmarkDot?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 			readonly rbrack?: { readonly before?: LayoutKindId };
-		};
-	}
-}
-
-export namespace TypeQueryCallExpression {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: LayoutKindId;
-			readonly before?: LayoutKindId;
-			readonly function?: { readonly after?: LayoutKindId };
 		};
 	}
 }
@@ -14015,6 +13952,7 @@ export namespace Types {
 				readonly false?: { readonly after?: LayoutKindId };
 				readonly functionType?: { readonly after?: LayoutKindId };
 				readonly genericType?: { readonly after?: LayoutKindId };
+				readonly importType?: { readonly after?: LayoutKindId };
 				readonly indexTypeQuery?: { readonly after?: LayoutKindId };
 				readonly inferType?: { readonly after?: LayoutKindId };
 				readonly intersectionTypeList?: { readonly after?: LayoutKindId };
@@ -14037,8 +13975,6 @@ export namespace Types {
 				readonly true?: { readonly after?: LayoutKindId };
 				readonly tupleType?: { readonly after?: LayoutKindId };
 				readonly typeQuery?: { readonly after?: LayoutKindId };
-				readonly typeQueryCallExpressionInTypeAnnotation?: { readonly after?: LayoutKindId };
-				readonly typeQueryMemberExpressionInTypeAnnotation?: { readonly after?: LayoutKindId };
 				readonly undefined?: { readonly after?: LayoutKindId };
 				readonly unionTypeList?: { readonly after?: LayoutKindId };
 				readonly unionTypePrefix?: { readonly after?: LayoutKindId };
@@ -14079,6 +14015,7 @@ export namespace TupleTypeMembers {
 				readonly false?: { readonly after?: LayoutKindId };
 				readonly functionType?: { readonly after?: LayoutKindId };
 				readonly genericType?: { readonly after?: LayoutKindId };
+				readonly importType?: { readonly after?: LayoutKindId };
 				readonly indexTypeQuery?: { readonly after?: LayoutKindId };
 				readonly inferType?: { readonly after?: LayoutKindId };
 				readonly intersectionTypeList?: { readonly after?: LayoutKindId };
@@ -14105,8 +14042,6 @@ export namespace TupleTypeMembers {
 				readonly tupleParameter?: { readonly after?: LayoutKindId };
 				readonly tupleType?: { readonly after?: LayoutKindId };
 				readonly typeQuery?: { readonly after?: LayoutKindId };
-				readonly typeQueryCallExpressionInTypeAnnotation?: { readonly after?: LayoutKindId };
-				readonly typeQueryMemberExpressionInTypeAnnotation?: { readonly after?: LayoutKindId };
 				readonly undefined?: { readonly after?: LayoutKindId };
 				readonly unionTypeList?: { readonly after?: LayoutKindId };
 				readonly unionTypePrefix?: { readonly after?: LayoutKindId };
@@ -14166,6 +14101,35 @@ export namespace ImportAttributeElements {
 				};
 				readonly start?: LayoutKindId;
 			};
+		};
+	}
+}
+
+export namespace ImportTypeAttributes {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+			readonly colon?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly comma?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly lbrace?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly rbrace?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly trailingComma?: TSKindId.Comma | null;
+			readonly withKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+		};
+	}
+}
+
+export namespace ImportType {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+			readonly comma?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly dot?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly importKeyword?: { readonly after?: LayoutKindId };
+			readonly lparen?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly rparen?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 		};
 	}
 }
@@ -14712,6 +14676,7 @@ export namespace UnionTypeList {
 				readonly false?: { readonly after?: LayoutKindId };
 				readonly functionType?: { readonly after?: LayoutKindId };
 				readonly genericType?: { readonly after?: LayoutKindId };
+				readonly importType?: { readonly after?: LayoutKindId };
 				readonly indexTypeQuery?: { readonly after?: LayoutKindId };
 				readonly inferType?: { readonly after?: LayoutKindId };
 				readonly intersectionTypeList?: { readonly after?: LayoutKindId };
@@ -14734,8 +14699,6 @@ export namespace UnionTypeList {
 				readonly true?: { readonly after?: LayoutKindId };
 				readonly tupleType?: { readonly after?: LayoutKindId };
 				readonly typeQuery?: { readonly after?: LayoutKindId };
-				readonly typeQueryCallExpressionInTypeAnnotation?: { readonly after?: LayoutKindId };
-				readonly typeQueryMemberExpressionInTypeAnnotation?: { readonly after?: LayoutKindId };
 				readonly undefined?: { readonly after?: LayoutKindId };
 				readonly unionTypeList?: { readonly after?: LayoutKindId };
 				readonly unionTypePrefix?: { readonly after?: LayoutKindId };
@@ -14757,6 +14720,7 @@ export namespace UnionTypePrefix {
 				readonly false?: { readonly after?: LayoutKindId };
 				readonly functionType?: { readonly after?: LayoutKindId };
 				readonly genericType?: { readonly after?: LayoutKindId };
+				readonly importType?: { readonly after?: LayoutKindId };
 				readonly indexTypeQuery?: { readonly after?: LayoutKindId };
 				readonly inferType?: { readonly after?: LayoutKindId };
 				readonly intersectionTypeList?: { readonly after?: LayoutKindId };
@@ -14779,8 +14743,6 @@ export namespace UnionTypePrefix {
 				readonly true?: { readonly after?: LayoutKindId };
 				readonly tupleType?: { readonly after?: LayoutKindId };
 				readonly typeQuery?: { readonly after?: LayoutKindId };
-				readonly typeQueryCallExpressionInTypeAnnotation?: { readonly after?: LayoutKindId };
-				readonly typeQueryMemberExpressionInTypeAnnotation?: { readonly after?: LayoutKindId };
 				readonly undefined?: { readonly after?: LayoutKindId };
 				readonly unionTypeList?: { readonly after?: LayoutKindId };
 				readonly unionTypePrefix?: { readonly after?: LayoutKindId };
@@ -14802,6 +14764,7 @@ export namespace IntersectionTypeList {
 				readonly false?: { readonly after?: LayoutKindId };
 				readonly functionType?: { readonly after?: LayoutKindId };
 				readonly genericType?: { readonly after?: LayoutKindId };
+				readonly importType?: { readonly after?: LayoutKindId };
 				readonly indexTypeQuery?: { readonly after?: LayoutKindId };
 				readonly inferType?: { readonly after?: LayoutKindId };
 				readonly intersectionTypeList?: { readonly after?: LayoutKindId };
@@ -14824,8 +14787,6 @@ export namespace IntersectionTypeList {
 				readonly true?: { readonly after?: LayoutKindId };
 				readonly tupleType?: { readonly after?: LayoutKindId };
 				readonly typeQuery?: { readonly after?: LayoutKindId };
-				readonly typeQueryCallExpressionInTypeAnnotation?: { readonly after?: LayoutKindId };
-				readonly typeQueryMemberExpressionInTypeAnnotation?: { readonly after?: LayoutKindId };
 				readonly undefined?: { readonly after?: LayoutKindId };
 				readonly unionTypeList?: { readonly after?: LayoutKindId };
 				readonly unionTypePrefix?: { readonly after?: LayoutKindId };
@@ -14847,6 +14808,7 @@ export namespace IntersectionTypePrefix {
 				readonly false?: { readonly after?: LayoutKindId };
 				readonly functionType?: { readonly after?: LayoutKindId };
 				readonly genericType?: { readonly after?: LayoutKindId };
+				readonly importType?: { readonly after?: LayoutKindId };
 				readonly indexTypeQuery?: { readonly after?: LayoutKindId };
 				readonly inferType?: { readonly after?: LayoutKindId };
 				readonly intersectionTypeList?: { readonly after?: LayoutKindId };
@@ -14869,8 +14831,6 @@ export namespace IntersectionTypePrefix {
 				readonly true?: { readonly after?: LayoutKindId };
 				readonly tupleType?: { readonly after?: LayoutKindId };
 				readonly typeQuery?: { readonly after?: LayoutKindId };
-				readonly typeQueryCallExpressionInTypeAnnotation?: { readonly after?: LayoutKindId };
-				readonly typeQueryMemberExpressionInTypeAnnotation?: { readonly after?: LayoutKindId };
 				readonly undefined?: { readonly after?: LayoutKindId };
 				readonly unionTypeList?: { readonly after?: LayoutKindId };
 				readonly unionTypePrefix?: { readonly after?: LayoutKindId };
@@ -16614,34 +16574,6 @@ export interface TypeAnnotationNs extends NodeNs<
 	readonly BuildArgs: TypeAnnotation.BuildArgs;
 	readonly LooseArgs: TypeAnnotation.LooseArgs;
 }
-export interface TypeQueryMemberExpressionInTypeAnnotationNs extends NodeNs<
-	TypeQueryMemberExpressionInTypeAnnotation,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	TypeQueryMemberExpressionInTypeAnnotation.Bound,
-	never,
-	TSKindId.TypeQueryMemberExpressionInTypeAnnotation,
-	TypeQueryMemberExpressionInTypeAnnotation.Parsed,
-	never
-> {
-	readonly BuildArgs: TypeQueryMemberExpressionInTypeAnnotation.BuildArgs;
-	readonly LooseArgs: TypeQueryMemberExpressionInTypeAnnotation.LooseArgs;
-}
-export interface TypeQueryCallExpressionInTypeAnnotationNs extends NodeNs<
-	TypeQueryCallExpressionInTypeAnnotation,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	TypeQueryCallExpressionInTypeAnnotation.Bound,
-	never,
-	TSKindId.TypeQueryCallExpressionInTypeAnnotation,
-	TypeQueryCallExpressionInTypeAnnotation.Parsed,
-	never
-> {
-	readonly BuildArgs: TypeQueryCallExpressionInTypeAnnotation.BuildArgs;
-	readonly LooseArgs: TypeQueryCallExpressionInTypeAnnotation.LooseArgs;
-}
 export interface AssertsNs extends NodeNs<
 	Asserts,
 	LeafScalarMap,
@@ -16866,21 +16798,6 @@ export interface TypeQuerySubscriptExpressionNs extends NodeNs<
 > {
 	readonly BuildArgs: TypeQuerySubscriptExpression.BuildArgs;
 	readonly LooseArgs: TypeQuerySubscriptExpression.LooseArgs;
-}
-export interface TypeQueryCallExpressionNs extends NodeNs<
-	TypeQueryCallExpression,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	TypeQueryCallExpression.Bound,
-	'arguments',
-	TSKindId.TypeQueryCallExpression,
-	TypeQueryCallExpression.Parsed,
-	never,
-	never
-> {
-	readonly BuildArgs: TypeQueryCallExpression.BuildArgs;
-	readonly LooseArgs: TypeQueryCallExpression.LooseArgs;
 }
 export interface TypeQueryInstantiationExpressionNs extends NodeNs<
 	TypeQueryInstantiationExpression,
@@ -17343,6 +17260,34 @@ export interface ImportAttributeElementsNs extends NodeNs<
 > {
 	readonly BuildArgs: ImportAttributeElements.BuildArgs;
 	readonly LooseArgs: ImportAttributeElements.LooseArgs;
+}
+export interface ImportTypeAttributesNs extends NodeNs<
+	ImportTypeAttributes,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	ImportTypeAttributes.Bound,
+	'elements',
+	TSKindId.ImportTypeAttributes,
+	ImportTypeAttributes.Parsed,
+	EmptyImportTypeAttributes
+> {
+	readonly BuildArgs: ImportTypeAttributes.BuildArgs;
+	readonly LooseArgs: ImportTypeAttributes.LooseArgs;
+}
+export interface ImportTypeNs extends NodeNs<
+	ImportType,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	ImportType.Bound,
+	never,
+	TSKindId.ImportType,
+	ImportType.Parsed,
+	never
+> {
+	readonly BuildArgs: ImportType.BuildArgs;
+	readonly LooseArgs: ImportType.LooseArgs;
 }
 export interface MappedTypeTypeParameterNs extends NodeNs<
 	MappedTypeTypeParameter,
@@ -18695,8 +18640,6 @@ export interface NamespaceMap {
 	[TSKindId.RequiredParameter]: RequiredParameterNs;
 	[TSKindId.OptionalParameter]: OptionalParameterNs;
 	[TSKindId.TypeAnnotation]: TypeAnnotationNs;
-	[TSKindId.TypeQueryMemberExpressionInTypeAnnotation]: TypeQueryMemberExpressionInTypeAnnotationNs;
-	[TSKindId.TypeQueryCallExpressionInTypeAnnotation]: TypeQueryCallExpressionInTypeAnnotationNs;
 	[TSKindId.Asserts]: AssertsNs;
 	[TSKindId.AssertsAnnotation]: AssertsAnnotationNs;
 	[TSKindId.TupleParameter]: TupleParameterNs;
@@ -18713,7 +18656,6 @@ export interface NamespaceMap {
 	[TSKindId.TypePredicateAnnotation]: TypePredicateAnnotationNs;
 	[TSKindId.TypeQueryMemberExpression]: TypeQueryMemberExpressionNs;
 	[TSKindId.TypeQuerySubscriptExpression]: TypeQuerySubscriptExpressionNs;
-	[TSKindId.TypeQueryCallExpression]: TypeQueryCallExpressionNs;
 	[TSKindId.TypeQueryInstantiationExpression]: TypeQueryInstantiationExpressionNs;
 	[TSKindId.TypeQuery]: TypeQueryNs;
 	[TSKindId.IndexTypeQuery]: IndexTypeQueryNs;
@@ -18747,6 +18689,8 @@ export interface NamespaceMap {
 	[TSKindId.IndexSignatureArm]: IndexSignatureArmNs;
 	[TSKindId.GetAccessorSignature]: GetAccessorSignatureNs;
 	[TSKindId.ImportAttributeElements]: ImportAttributeElementsNs;
+	[TSKindId.ImportTypeAttributes]: ImportTypeAttributesNs;
+	[TSKindId.ImportType]: ImportTypeNs;
 	[TSKindId.MappedTypeTypeParameter]: MappedTypeTypeParameterNs;
 	[TSKindId.MappedTypeReadonlyToken]: MappedTypeReadonlyTokenNs;
 	[TSKindId.MappedTypeQuestionToken]: MappedTypeQuestionTokenNs;
@@ -18974,8 +18918,6 @@ export interface BoundByKindId {
 	[TSKindId.RequiredParameter]: RequiredParameter.Bound;
 	[TSKindId.OptionalParameter]: OptionalParameter.Bound;
 	[TSKindId.TypeAnnotation]: TypeAnnotation.Bound;
-	[TSKindId.TypeQueryMemberExpressionInTypeAnnotation]: TypeQueryMemberExpressionInTypeAnnotation.Bound;
-	[TSKindId.TypeQueryCallExpressionInTypeAnnotation]: TypeQueryCallExpressionInTypeAnnotation.Bound;
 	[TSKindId.Asserts]: Asserts.Bound;
 	[TSKindId.AssertsAnnotation]: AssertsAnnotation.Bound;
 	[TSKindId.TupleParameter]: TupleParameter.Bound;
@@ -18992,7 +18934,6 @@ export interface BoundByKindId {
 	[TSKindId.TypePredicateAnnotation]: TypePredicateAnnotation.Bound;
 	[TSKindId.TypeQueryMemberExpression]: TypeQueryMemberExpression.Bound;
 	[TSKindId.TypeQuerySubscriptExpression]: TypeQuerySubscriptExpression.Bound;
-	[TSKindId.TypeQueryCallExpression]: TypeQueryCallExpression.Bound;
 	[TSKindId.TypeQueryInstantiationExpression]: TypeQueryInstantiationExpression.Bound;
 	[TSKindId.TypeQuery]: TypeQuery.Bound;
 	[TSKindId.IndexTypeQuery]: IndexTypeQuery.Bound;
@@ -19026,6 +18967,8 @@ export interface BoundByKindId {
 	[TSKindId.IndexSignatureArm]: IndexSignatureArm.Bound;
 	[TSKindId.GetAccessorSignature]: GetAccessorSignature.Bound;
 	[TSKindId.ImportAttributeElements]: ImportAttributeElements.Bound;
+	[TSKindId.ImportTypeAttributes]: ImportTypeAttributes.Bound;
+	[TSKindId.ImportType]: ImportType.Bound;
 	[TSKindId.MappedTypeTypeParameter]: MappedTypeTypeParameter.Bound;
 	[TSKindId.MappedTypeReadonlyToken]: MappedTypeReadonlyToken.Bound;
 	[TSKindId.MappedTypeQuestionToken]: MappedTypeQuestionToken.Bound;
@@ -19225,8 +19168,6 @@ export interface ParsedByKindId {
 	[TSKindId.RequiredParameter]: RequiredParameter.Parsed;
 	[TSKindId.OptionalParameter]: OptionalParameter.Parsed;
 	[TSKindId.TypeAnnotation]: TypeAnnotation.Parsed;
-	[TSKindId.TypeQueryMemberExpressionInTypeAnnotation]: TypeQueryMemberExpressionInTypeAnnotation.Parsed;
-	[TSKindId.TypeQueryCallExpressionInTypeAnnotation]: TypeQueryCallExpressionInTypeAnnotation.Parsed;
 	[TSKindId.Asserts]: Asserts.Parsed;
 	[TSKindId.AssertsAnnotation]: AssertsAnnotation.Parsed;
 	[TSKindId.TupleParameter]: TupleParameter.Parsed;
@@ -19243,7 +19184,6 @@ export interface ParsedByKindId {
 	[TSKindId.TypePredicateAnnotation]: TypePredicateAnnotation.Parsed;
 	[TSKindId.TypeQueryMemberExpression]: TypeQueryMemberExpression.Parsed;
 	[TSKindId.TypeQuerySubscriptExpression]: TypeQuerySubscriptExpression.Parsed;
-	[TSKindId.TypeQueryCallExpression]: TypeQueryCallExpression.Parsed;
 	[TSKindId.TypeQueryInstantiationExpression]: TypeQueryInstantiationExpression.Parsed;
 	[TSKindId.TypeQuery]: TypeQuery.Parsed;
 	[TSKindId.IndexTypeQuery]: IndexTypeQuery.Parsed;
@@ -19277,6 +19217,8 @@ export interface ParsedByKindId {
 	[TSKindId.IndexSignatureArm]: IndexSignatureArm.Parsed;
 	[TSKindId.GetAccessorSignature]: GetAccessorSignature.Parsed;
 	[TSKindId.ImportAttributeElements]: ImportAttributeElements.Parsed;
+	[TSKindId.ImportTypeAttributes]: ImportTypeAttributes.Parsed;
+	[TSKindId.ImportType]: ImportType.Parsed;
 	[TSKindId.MappedTypeTypeParameter]: MappedTypeTypeParameter.Parsed;
 	[TSKindId.MappedTypeReadonlyToken]: MappedTypeReadonlyToken.Parsed;
 	[TSKindId.MappedTypeQuestionToken]: MappedTypeQuestionToken.Parsed;
@@ -19391,7 +19333,7 @@ export type FixedTextKindId =
 	| TSKindId.OptionalChainMarker
 	| TSKindId.MetaPropertyNewTarget
 	| TSKindId.MetaPropertyImportMeta
-	| 452
+	| 454
 	| TSKindId.AutomaticSemicolon
 	| TSKindId.FunctionSignatureAutomaticSemicolon
 	| TSKindId.Space
@@ -19648,8 +19590,6 @@ export interface TypeKeyOf {
 	[TSKindId.RequiredParameter]: 'requiredParameter';
 	[TSKindId.OptionalParameter]: 'optionalParameter';
 	[TSKindId.TypeAnnotation]: 'typeAnnotation';
-	[TSKindId.TypeQueryMemberExpressionInTypeAnnotation]: 'typeQueryMemberExpressionInTypeAnnotation';
-	[TSKindId.TypeQueryCallExpressionInTypeAnnotation]: 'typeQueryCallExpressionInTypeAnnotation';
 	[TSKindId.Asserts]: 'asserts';
 	[TSKindId.AssertsAnnotation]: 'assertsAnnotation';
 	[TSKindId.TupleParameter]: 'tupleParameter';
@@ -19666,7 +19606,6 @@ export interface TypeKeyOf {
 	[TSKindId.TypePredicateAnnotation]: 'typePredicateAnnotation';
 	[TSKindId.TypeQueryMemberExpression]: 'typeQueryMemberExpression';
 	[TSKindId.TypeQuerySubscriptExpression]: 'typeQuerySubscriptExpression';
-	[TSKindId.TypeQueryCallExpression]: 'typeQueryCallExpression';
 	[TSKindId.TypeQueryInstantiationExpression]: 'typeQueryInstantiationExpression';
 	[TSKindId.TypeQuery]: 'typeQuery';
 	[TSKindId.IndexTypeQuery]: 'indexTypeQuery';
@@ -19700,6 +19639,8 @@ export interface TypeKeyOf {
 	[TSKindId.IndexSignatureArm]: 'indexSignatureArm';
 	[TSKindId.GetAccessorSignature]: 'getAccessorSignature';
 	[TSKindId.ImportAttributeElements]: 'importAttributeElements';
+	[TSKindId.ImportTypeAttributes]: 'importTypeAttributes';
+	[TSKindId.ImportType]: 'importType';
 	[TSKindId.MappedTypeTypeParameter]: 'mappedTypeTypeParameter';
 	[TSKindId.MappedTypeReadonlyToken]: 'mappedTypeReadonlyToken';
 	[TSKindId.MappedTypeQuestionToken]: 'mappedTypeQuestionToken';
@@ -22762,62 +22703,6 @@ export namespace TypeAnnotation {
 	export type LooseArgs = [value: T.TypeAnnotation.Loose];
 	export type Kind = TSKindId.TypeAnnotation;
 }
-export namespace TypeQueryMemberExpressionInTypeAnnotation {
-	export type Config = ConfigFor<TSKindId.TypeQueryMemberExpressionInTypeAnnotation>;
-	export interface Bound
-		extends BoundOf<T.TypeQueryMemberExpressionInTypeAnnotation, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.TypeQueryMemberExpressionInTypeAnnotation['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed
-		extends
-			ParsedOf<T.TypeQueryMemberExpressionInTypeAnnotation, ParsedByKindId>,
-			NodeMethodsOf,
-			HoldsSource,
-			HoldsTree {
-		readonly $type: T.TypeQueryMemberExpressionInTypeAnnotation['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.TypeQueryMemberExpressionInTypeAnnotation['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.TypeQueryMemberExpressionInTypeAnnotation>;
-	export type LooseConfig = LooseConfigFor<TSKindId.TypeQueryMemberExpressionInTypeAnnotation>;
-	export type BuildArgs = [config: ConfigOf<T.TypeQueryMemberExpressionInTypeAnnotation>];
-	export type LooseArgs = [config: T.TypeQueryMemberExpressionInTypeAnnotation.Loose];
-	export type Kind = TSKindId.TypeQueryMemberExpressionInTypeAnnotation;
-}
-export namespace TypeQueryCallExpressionInTypeAnnotation {
-	export type Config = ConfigFor<TSKindId.TypeQueryCallExpressionInTypeAnnotation>;
-	export interface Bound
-		extends BoundOf<T.TypeQueryCallExpressionInTypeAnnotation, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.TypeQueryCallExpressionInTypeAnnotation['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed
-		extends ParsedOf<T.TypeQueryCallExpressionInTypeAnnotation, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.TypeQueryCallExpressionInTypeAnnotation['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.TypeQueryCallExpressionInTypeAnnotation['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.TypeQueryCallExpressionInTypeAnnotation>;
-	export type LooseConfig = LooseConfigFor<TSKindId.TypeQueryCallExpressionInTypeAnnotation>;
-	export type BuildArgs = [config: ConfigOf<T.TypeQueryCallExpressionInTypeAnnotation>];
-	export type LooseArgs = [config: T.TypeQueryCallExpressionInTypeAnnotation.Loose];
-	export type Kind = TSKindId.TypeQueryCallExpressionInTypeAnnotation;
-}
 export namespace Asserts {
 	export type Config = ConfigFor<TSKindId.Asserts>;
 	export interface Bound extends BoundOf<T.Asserts, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -23228,31 +23113,6 @@ export namespace TypeQuerySubscriptExpression {
 	export type LooseArgs = [config: T.TypeQuerySubscriptExpression.Loose];
 	export type Kind = TSKindId.TypeQuerySubscriptExpression;
 }
-export namespace TypeQueryCallExpression {
-	export type Config = ConfigFor<TSKindId.TypeQueryCallExpression>;
-	export interface Bound extends BoundOf<T.TypeQueryCallExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.TypeQueryCallExpression['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed
-		extends ParsedOf<T.TypeQueryCallExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.TypeQueryCallExpression['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.TypeQueryCallExpression['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.TypeQueryCallExpression>;
-	export type LooseConfig = LooseConfigFor<TSKindId.TypeQueryCallExpression>;
-	export type BuildArgs = [value?: Admit<T.Arguments>] | T.Arguments.BuildArgs;
-	export type LooseArgs = [value?: T.TypeQueryCallExpression.Loose] | T.Arguments.LooseArgs;
-	export type Kind = TSKindId.TypeQueryCallExpression;
-}
 export namespace TypeQueryInstantiationExpression {
 	export type Config = ConfigFor<TSKindId.TypeQueryInstantiationExpression>;
 	export interface Bound
@@ -23303,7 +23163,7 @@ export namespace TypeQuery {
 		value: Admit<
 			| T.TypeQuerySubscriptExpression
 			| T.TypeQueryMemberExpression
-			| T.TypeQueryCallExpression
+			| T.ImportType
 			| T.TypeQueryInstantiationExpression
 			| T.Identifier
 			| TSKindId.This
@@ -24398,6 +24258,56 @@ export namespace ImportAttributeElements {
 	type NonEmptySlots = Proven<
 		[KeyRefusesEmpty<Config, 'items'>, KeyRefusesEmpty<LooseConfig, 'items'>, SetterRefusesEmpty<Bound, 'items'>]
 	>;
+}
+export namespace ImportTypeAttributes {
+	export type Config = OmitEach<ConfigFor<TSKindId.ImportTypeAttributes>, 'trailingComma'>;
+	export type Options = { readonly trailingComma?: TSKindId.Comma | null };
+	export interface Bound extends BoundOf<T.ImportTypeAttributes, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.ImportTypeAttributes['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed
+		extends ParsedOf<T.ImportTypeAttributes, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.ImportTypeAttributes['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<
+			this,
+			ParsedByKindId,
+			PortableQueryIds<PortableReads>,
+			KindMembers,
+			FixedTextKindId
+		>;
+		readonly $snapshot: () => Snapshot<T.ImportTypeAttributes['$type']>;
+	}
+	export type Loose = OmitEach<LooseFor<TSKindId.ImportTypeAttributes>, 'trailingComma'> | LooseConfig;
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.ImportTypeAttributes>, 'trailingComma'> & Options;
+	export type BuildArgs = [value?: Admit<T.ImportAttributeElements>, options?: T.ImportTypeAttributes.Options];
+	export type LooseArgs = [value?: T.ImportTypeAttributes.Loose, options?: T.ImportTypeAttributes.Options];
+	export type Kind = TSKindId.ImportTypeAttributes;
+}
+export namespace ImportType {
+	export type Config = ConfigFor<TSKindId.ImportType>;
+	export interface Bound extends BoundOf<T.ImportType, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.ImportType['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed extends ParsedOf<T.ImportType, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.ImportType['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<
+			this,
+			ParsedByKindId,
+			PortableQueryIds<PortableReads>,
+			KindMembers,
+			FixedTextKindId
+		>;
+		readonly $snapshot: () => Snapshot<T.ImportType['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.ImportType>;
+	export type LooseConfig = LooseConfigFor<TSKindId.ImportType>;
+	export type BuildArgs = [config: ConfigOf<T.ImportType>];
+	export type LooseArgs = [config: T.ImportType.Loose];
+	export type Kind = TSKindId.ImportType;
 }
 export namespace MappedTypeTypeParameter {
 	export type Config = ConfigFor<TSKindId.MappedTypeTypeParameter>;
@@ -27484,7 +27394,10 @@ export interface TypescriptTypeMap extends GrammarTypeMap {
 		| { readonly node: EnumBody.Parsed; readonly empty: EmptyEnumBody.Parsed }
 		| { readonly node: TupleType; readonly empty: EmptyTupleType }
 		| { readonly node: TupleType.Bound; readonly empty: EmptyTupleType }
-		| { readonly node: TupleType.Parsed; readonly empty: EmptyTupleType.Parsed };
+		| { readonly node: TupleType.Parsed; readonly empty: EmptyTupleType.Parsed }
+		| { readonly node: ImportTypeAttributes; readonly empty: EmptyImportTypeAttributes }
+		| { readonly node: ImportTypeAttributes.Bound; readonly empty: EmptyImportTypeAttributes }
+		| { readonly node: ImportTypeAttributes.Parsed; readonly empty: EmptyImportTypeAttributes.Parsed };
 	readonly trivia: Comment | HtmlComment | Layout;
 }
 
@@ -27602,5 +27515,13 @@ export interface EmptyTupleType extends TupleType.Bound {
 export namespace EmptyTupleType {
 	export type Parsed = TupleType.Parsed & {
 		readonly $trivia: TriviaSetterOf<EmptyTupleType.Parsed> & InnerTrivia<EmptyTupleType.Parsed>;
+	};
+}
+export interface EmptyImportTypeAttributes extends ImportTypeAttributes.Bound {
+	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+}
+export namespace EmptyImportTypeAttributes {
+	export type Parsed = ImportTypeAttributes.Parsed & {
+		readonly $trivia: TriviaSetterOf<EmptyImportTypeAttributes.Parsed> & InnerTrivia<EmptyImportTypeAttributes.Parsed>;
 	};
 }
