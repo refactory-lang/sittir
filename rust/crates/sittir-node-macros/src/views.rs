@@ -598,6 +598,7 @@ pub fn choice(ident: &Ident, attrs: &KindAttrs, variants: &[WireVariant<'_>]) ->
                 let _ = (kind, named);
                 false #(|| <#listed_types as ::sittir_core::arena::RecordCells>::listed(kind, named))*
             }
+            #[deny(unreachable_patterns)]
             fn shape(kind: ::sittir_core::types::KindId) -> ::core::option::Option<::sittir_core::arena::RecordShape> {
                 match kind {
                     #(#shape_arms)*
@@ -978,7 +979,7 @@ mod tests {
         .expect("expands");
         assert!(has(&out, "pub enum PatternNodeRecord<'a> { Identifier(<IdentifierNode as ::sittir_core::arena::HasRecord>::Record<'a>), TuplePattern(<Box<TuplePatternNode> as ::sittir_core::arena::HasRecord>::Record<'a>), Wildcard(::sittir_core::options::Edges), SelfArm, Blank, Verbatim(<VerbatimNode as ::sittir_core::arena::HasRecord>::Record<'a>), }"));
         assert!(has(&out, "impl ::sittir_core::arena::HasRecord for PatternNode { type Record<'a> = PatternNodeRecord<'a>; }"));
-        assert!(has(&out, "fn shape(kind: ::sittir_core::types::KindId) -> ::core::option::Option<::sittir_core::arena::RecordShape> { match kind { kind::IDENTIFIER => <IdentifierNode as ::sittir_core::arena::RecordCells>::shape(kind), kind::TUPLE_PATTERN => <Box<TuplePatternNode> as ::sittir_core::arena::RecordCells>::shape(kind), _ => ::core::option::Option::None.or_else(|| <VerbatimNode as ::sittir_core::arena::RecordCells>::shape(kind)), } }"));
+        assert!(has(&out, "#[deny(unreachable_patterns)] fn shape(kind: ::sittir_core::types::KindId) -> ::core::option::Option<::sittir_core::arena::RecordShape> { match kind { kind::IDENTIFIER => <IdentifierNode as ::sittir_core::arena::RecordCells>::shape(kind), kind::TUPLE_PATTERN => <Box<TuplePatternNode> as ::sittir_core::arena::RecordCells>::shape(kind), _ => ::core::option::Option::None.or_else(|| <VerbatimNode as ::sittir_core::arena::RecordCells>::shape(kind)), } }"));
         assert!(has(&out, "if [kind::WILDCARD, kind::OTHER].contains(&kind) { return ::core::result::Result::Ok(Self::Wildcard(ctx.prepared().unit_edges(site))); }"));
         assert!(has(&out, "if [kind::SELF].contains(&kind) { return ::core::result::Result::Ok(Self::SelfArm); }"));
         assert!(has(&out, "if kind == ::sittir_core::types::KindId::BLANK { return ::core::result::Result::Ok(Self::Blank); }"));
@@ -997,6 +998,7 @@ mod tests {
             }
         })
         .expect("expands");
+        assert!(has(&out, "#[deny(unreachable_patterns)] fn shape(kind: ::sittir_core::types::KindId)"));
         assert!(has(&out, "match kind { kind::IDENTIFIER => <IdentifierNode as ::sittir_core::arena::RecordCells>::shape(kind), kind::IDENTIFIER | kind::TUPLE_PATTERN => <TuplePatternNode as ::sittir_core::arena::RecordCells>::shape(kind),"));
     }
 
