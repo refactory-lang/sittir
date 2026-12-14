@@ -267,7 +267,7 @@ Until Task 6 lands, `portable/table.ts` is still shipped and still walked at run
 
 ### Task 6: The portable engine and the removals
 
-**Status:** not started. Executor: sittir-engine-api, as its own PR once Task 5 and the second vocabulary tooling PR have merged. That tooling PR closes the paths the generated build still leaves out. On `master` on 2026-12-14 those are `portable-emit-unfit-slot` rows: python 46, rust 133, typescript 74, go 95, java 66.
+**Status:** not started. Executor: sittir-engine-api, as its own PR once Task 5 has merged and the generated build leaves no path out. On `master` on 2026-12-14 it leaves out 414 (`portable-emit-unfit-slot` rows: python 46, rust 133, typescript 74, go 95, java 66). 112 of them, in Go and Java, are claims on a slot the vocabulary doesn't declare: sittir-design settles those with the Go and Java claim coverage. sittir-engine-api closes the other 302 in one PR, after the second vocabulary tooling PR.
 
 **Files:**
 - Modify: `packages/common/src/create-engine.ts` (`api: 'portable'`), the generated descriptor's portable entry
