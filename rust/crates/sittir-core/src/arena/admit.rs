@@ -28,11 +28,41 @@ pub struct RecordShape {
     /// Whether a node of this kind is one token, its own text: with no child
     /// its span is that token, where another kind's span holds fixed tokens.
     pub own_text: bool,
+    /// For each word of the record, the place in `order` of the cell at that
+    /// word (`RecordShape::rank_words`); none past the words a kind ranks.
+    pub ranks: &'static [u32],
 }
 
 impl RecordShape {
     /// No cells and no render-body facts, for a struct update to fill.
-    pub const BARE: Self = Self { words: 0, cells: &[], order: &[], edges: [&[], &[]], own_text: false };
+    pub const BARE: Self = Self { words: 0, cells: &[], order: &[], edges: [&[], &[]], own_text: false, ranks: &[] };
+
+    /// The rank `rank_words` gives a word no cell of `order` is at, and one
+    /// two of its cells are at.
+    pub const UNRANKED: u32 = u32::MAX;
+    pub const RANKED_TWICE: u32 = u32::MAX - 1;
+
+    /// Fills `ranks`, word for word, with the place in `order` of the cell at
+    /// each word, `UNRANKED` where no cell is and `RANKED_TWICE` where two
+    /// are. The derive stamps each kind's at compile time.
+    pub const fn rank_words(&self, ranks: &mut [u32]) {
+        let mut word = 0;
+        while word < ranks.len() {
+            ranks[word] = Self::UNRANKED;
+            word += 1;
+        }
+        let mut rank = 0;
+        while rank < self.order.len() {
+            if let BodySlot::Cell(cell) = self.order[rank] {
+                let cell = cell as usize;
+                if cell < self.cells.len() && (self.cells[cell].word as usize) < ranks.len() {
+                    let held = &mut ranks[self.cells[cell].word as usize];
+                    *held = if *held == Self::UNRANKED { crate::types::narrow(rank) } else { Self::RANKED_TWICE };
+                }
+            }
+            rank += 1;
+        }
+    }
 }
 
 /// A slot a kind's render body writes: an index into `RecordShape::cells`,
@@ -119,6 +149,34 @@ impl<N: RecordCells + ?Sized> RecordCells for Box<N> {
     }
     fn shape(kind: KindId) -> Option<RecordShape> {
         N::shape(kind)
+    }
+}
+
+/// A grammar's record shapes by kind id, filled once, on first use, from the
+/// search over its node's types (`RecordCells::shape`): a lookup by kind
+/// costs an index, not a search. A kind past the table is searched.
+pub struct KindShapes(std::sync::LazyLock<Box<[Option<RecordShape>]>>);
+
+impl KindShapes {
+    /// The table `fill` fills on first use.
+    #[must_use]
+    pub const fn new(fill: fn() -> Box<[Option<RecordShape>]>) -> Self {
+        Self(std::sync::LazyLock::new(fill))
+    }
+
+    /// The shape `search` finds for each kind id below `kinds`.
+    #[must_use]
+    pub fn fill(kinds: usize, search: fn(KindId) -> Option<RecordShape>) -> Box<[Option<RecordShape>]> {
+        (0..u16::try_from(kinds).unwrap_or(u16::MAX)).map(|kind| search(KindId(kind))).collect()
+    }
+
+    /// The shape of `kind`: its row of the table, else what `search` finds.
+    #[must_use]
+    pub fn get(&self, kind: KindId, search: fn(KindId) -> Option<RecordShape>) -> Option<RecordShape> {
+        match self.0.get(usize::from(kind.0)) {
+            Some(shape) => *shape,
+            None => search(kind),
+        }
     }
 }
 
@@ -252,6 +310,26 @@ mod tests {
 
     fn pair(image: &mut BuiltImage, child: Address) -> Address {
         image.record(PAIR, 3, &[(2, cell(child))])
+    }
+
+    #[test]
+    fn a_grammar_s_table_gives_each_kind_the_shape_its_search_finds_and_searches_past_its_end() {
+        static SHAPES: KindShapes = KindShapes::new(|| KindShapes::fill(9, shape));
+        for kind in (0..12).map(KindId).chain([KindId::ERROR]) {
+            assert_eq!(SHAPES.get(kind, shape).map(|found| (found.words, found.cells.len())), shape(kind).map(|found| (found.words, found.cells.len())), "kind {}", kind.0);
+        }
+    }
+
+    #[test]
+    fn a_kind_s_words_rank_at_compile_time_by_the_place_of_their_cells_in_its_render_body() {
+        const CELLS: &[CellShape] = &[CellShape { word: 2, ..CellShape::BARE }, CellShape { word: 3, ..CellShape::BARE }, CellShape { word: 4, ..CellShape::BARE }];
+        const SHAPE: RecordShape = RecordShape { words: 6, cells: CELLS, order: &[BodySlot::Cell(1), BodySlot::Count { word: 5, kind: KindId(3), tokens: &[], field: None }, BodySlot::Cell(0), BodySlot::Cell(2), BodySlot::Cell(2)], ..RecordShape::BARE };
+        const RANKS: [u32; 6] = {
+            let mut ranks = [0; 6];
+            SHAPE.rank_words(&mut ranks);
+            ranks
+        };
+        assert_eq!(RANKS, [RecordShape::UNRANKED, RecordShape::UNRANKED, 2, 0, RecordShape::RANKED_TWICE, RecordShape::UNRANKED]);
     }
 
     #[test]

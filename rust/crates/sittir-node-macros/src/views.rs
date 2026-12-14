@@ -451,7 +451,15 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
         let (node, _) = held(field.ty).ok_or_else(|| syn::Error::new_spanned(field.ty, "an envelope's content holds a `SlotValue<…>`"))?;
         quote!(#accepts.then(|| <#node as ::sittir_core::arena::RecordCells>::shape(kind)).flatten())
     } else {
-        quote!(#accepts.then_some(::sittir_core::arena::RecordShape { words: #words, cells: &[#(#cells),*], order: &[#(#order),*], edges: [&[#(#before),*], &[#(#after),*]], own_text: #own_text }))
+        quote!(#accepts.then_some({
+            const UNRANKED: ::sittir_core::arena::RecordShape = ::sittir_core::arena::RecordShape { words: #words, cells: &[#(#cells),*], order: &[#(#order),*], edges: [&[#(#before),*], &[#(#after),*]], own_text: #own_text, ranks: &[] };
+            const RANKS: [u32; #words as usize] = {
+                let mut ranks = [0; #words as usize];
+                UNRANKED.rank_words(&mut ranks);
+                ranks
+            };
+            ::sittir_core::arena::RecordShape { ranks: &RANKS, ..UNRANKED }
+        }))
     };
     let refusal = format!(
         "`{ident}`, of kind `{}`, has a record of {words} words, header included, past `sittir_core::types::NodeId::SITE_WORDS`, the most words a record takes in arena storage, where a node's name gives a cell's word `NodeId::WORD_BITS` bits: give the kind fewer cells, or widen `NodeId::WORD_BITS`",
@@ -862,7 +870,8 @@ mod tests {
         .expect("expands");
         let claims = "(kind == kind::FUNCTION_ITEM || kind == kind::METHOD)";
         assert!(has(&out, &format!("fn claims(kind: ::sittir_core::types::KindId) -> bool {{ {claims} }}")));
-        assert!(has(&out, &format!("{claims}.then_some(::sittir_core::arena::RecordShape {{ words: 3u32, cells:")));
+        assert!(has(&out, &format!("{claims}.then_some({{ const UNRANKED: ::sittir_core::arena::RecordShape = ::sittir_core::arena::RecordShape {{ words: 3u32, cells:")));
+        assert!(has(&out, "const RANKS: [u32; 3u32 as usize] = { let mut ranks = [0; 3u32 as usize]; UNRANKED.rank_words(&mut ranks); ranks }; ::sittir_core::arena::RecordShape { ranks: &RANKS, ..UNRANKED }"));
         assert!(has(&out, &format!("::sittir_core::arena::Cell::Child {{ kind, at, changed }} if {claims} =>")));
         assert!(has(&out, "__layout: layout, __words: words, __at: at, kind: kind,"));
         assert!(has(&out, "fn kind(&self) -> KindId { self.kind }"));

@@ -44,6 +44,14 @@ describe('every grammar crate holds the generated crate files', () => {
 	}
 });
 
+describe("a grammar crate's record shapes", () => {
+	it('are found by kind in a table filled once from the search over its node types, which still answers past the table', () => {
+		const lib = nativeCrateFiles('rust').find((file) => file.path === 'src/lib.rs')!.contents;
+		expect(lib).toContain('static SHAPES: sittir_core::arena::KindShapes = sittir_core::arena::KindShapes::new(|| sittir_core::arena::KindShapes::fill(crate::language().node_kind_count(), <AnyNode as sittir_core::arena::RecordCells>::shape));');
+		expect(lib).toContain('SHAPES.get(kind, <AnyNode as sittir_core::arena::RecordCells>::shape)');
+	});
+});
+
 describe('a grammar addon links the shared engine', () => {
 	const files = nativeCrateFiles('python');
 	const buildScript = files.find((file) => file.path === 'build.rs')!.contents;

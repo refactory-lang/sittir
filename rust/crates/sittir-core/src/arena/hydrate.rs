@@ -333,25 +333,19 @@ struct OpenRun {
     /// blank line's kind and where the item ends: the record's end names it
     /// as the written run does (`Hydration::end_apart`).
     apart: Vec<(super::NodeSite, crate::layout_kinds::LayoutKinds, u32)>,
-    /// The entries at the top of the run, the child records the cells name
-    /// in address order with their cells' sites, and the rank of each cell's
-    /// word in the render body's order: room `leave_named_out` reuses.
+    /// The entries at the top of the run, and the child records the cells
+    /// name in address order with their cells' sites: room
+    /// `leave_named_out` reuses.
     tops: Vec<usize>,
     sorted: Vec<(Address, CellSite)>,
-    ranks: Vec<u32>,
 }
-
-/// The rank `OpenRun::leave_named_out` gives a word no cell of the render
-/// body's order is at, and one two of its cells are at.
-const UNRANKED: u32 = u32::MAX;
-const RANKED_TWICE: u32 = u32::MAX - 1;
 
 impl OpenRun {
     /// The run of the record at `at`, its vectors those of `spare`, a run
     /// whose walk ended, emptied.
     fn reopened(spare: Option<OpenRun>, at: Address, entering: Option<(NodeIndex, NodeFacts)>, own: i32, within: bool) -> OpenRun {
         let Some(mut run) = spare else {
-            return OpenRun { at, index: entering.map(|(index, _)| index), facts: entering.map(|(_, facts)| facts), entries: Vec::new(), rows: Vec::new(), last: None, early: Vec::new(), beside: Vec::new(), passes: Vec::new(), met: Vec::new(), depth: own, own, within, units: Vec::new(), numbers: Vec::new(), numbered: false, at_site: None, cell: None, named: Vec::new(), apart: Vec::new(), tops: Vec::new(), sorted: Vec::new(), ranks: Vec::new() };
+            return OpenRun { at, index: entering.map(|(index, _)| index), facts: entering.map(|(_, facts)| facts), entries: Vec::new(), rows: Vec::new(), last: None, early: Vec::new(), beside: Vec::new(), passes: Vec::new(), met: Vec::new(), depth: own, own, within, units: Vec::new(), numbers: Vec::new(), numbered: false, at_site: None, cell: None, named: Vec::new(), apart: Vec::new(), tops: Vec::new(), sorted: Vec::new() };
         };
         run.entries.clear();
         run.rows.clear();
@@ -413,10 +407,9 @@ impl OpenRun {
     fn leave_named_out(&mut self, shape: Option<super::RecordShape>, held_by_error: bool) {
         let rows = !(self.within || held_by_error || self.facts.is_some_and(|facts| facts.holds_error)) && self.beside.iter().any(|beside| beside.stated);
         let Some(shape) = shape.filter(|_| rows || !self.named.is_empty()) else { return };
-        let (mut tops, mut sorted, mut ranks) = (std::mem::take(&mut self.tops), std::mem::take(&mut self.sorted), std::mem::take(&mut self.ranks));
+        let (mut tops, mut sorted) = (std::mem::take(&mut self.tops), std::mem::take(&mut self.sorted));
         tops.clear();
         sorted.clear();
-        ranks.clear();
         sorted.extend(self.named.iter().map(|&(site, at)| (at, site)));
         sorted.sort_unstable();
         let mut entry = 0;
@@ -438,17 +431,9 @@ impl OpenRun {
             RunEntry::Row { site, .. } if self.writes(entry) => site,
             RunEntry::Row { .. } => None,
         };
-        ranks.resize(shape.words as usize, UNRANKED);
-        for (rank, part) in (0..).zip(shape.order) {
-            if let super::BodySlot::Cell(cell) = *part {
-                if let Some(held) = shape.cells.get(usize::from(cell)).and_then(|cell| ranks.get_mut(cell.word as usize)) {
-                    *held = if *held == UNRANKED { rank } else { RANKED_TWICE };
-                }
-            }
-        }
         let mut last = None;
-        let in_order = tops.iter().filter_map(|&entry| site_of(entry)).all(|site| match ranks.get(site.word as usize) {
-            Some(&rank) if rank < RANKED_TWICE && last.is_none_or(|last| last <= (rank, site.item)) => {
+        let in_order = tops.iter().filter_map(|&entry| site_of(entry)).all(|site| match shape.ranks.get(site.word as usize) {
+            Some(&rank) if rank < super::RecordShape::RANKED_TWICE && last.is_none_or(|last| last <= (rank, site.item)) => {
                 last = Some((rank, site.item));
                 true
             }
@@ -478,7 +463,7 @@ impl OpenRun {
             }
             self.numbered = false;
         }
-        (self.tops, self.sorted, self.ranks) = (tops, sorted, ranks);
+        (self.tops, self.sorted) = (tops, sorted);
     }
 
     /// Whether the entry at `entry` is a row holding a written entry.
@@ -1653,7 +1638,10 @@ mod tests {
     fn shape(cells: u32, order: &[u8]) -> RecordShape {
         let cells: &'static [CellShape] = Box::leak((0..cells).map(|cell| CellShape { word: 2 + cell, key: "_cell", ..CellShape::BARE }).collect::<Vec<_>>().into_boxed_slice());
         let order: &'static [BodySlot] = Box::leak(order.iter().map(|&cell| BodySlot::Cell(cell)).collect::<Vec<_>>().into_boxed_slice());
-        RecordShape { words: 2 + u32::try_from(cells.len()).expect("a few cells"), cells, order, ..RecordShape::BARE }
+        let unranked = RecordShape { words: 2 + u32::try_from(cells.len()).expect("a few cells"), cells, order, ..RecordShape::BARE };
+        let mut ranks = vec![0; unranked.words as usize];
+        unranked.rank_words(&mut ranks);
+        RecordShape { ranks: Box::leak(ranks.into_boxed_slice()), ..unranked }
     }
 
     /// What placing reads of a child at `at` of a run, written.
