@@ -23,6 +23,7 @@ export async function emitInProcess<M extends EmitModule>(request: EmitRequest<M
 	const emitter: PinnedEmitter<M> = EMITTERS[module];
 	try {
 		const { root, diagnostics } = emitter(engine.build as unknown as Parameters<PinnedEmitter<M>>[0], request.input, readPin());
+		if (diagnostics.some(({ code }) => code === 'emit-pinned-gap')) return { diagnostics };
 		return { text: String((engine.render as (node: object) => unknown).call(engine, root)), diagnostics };
 	} catch (error) {
 		if (!(error instanceof PinnedGap)) throw error;

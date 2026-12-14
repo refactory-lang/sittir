@@ -14436,4 +14436,4 @@ Each module's pinned emitter.
 
 ### `packages/codegen/src/emitters/pinned/index.ts::emitInProcess`
 
-Emits one module in the current process: it loads the pinned build, opens an engine of the module's language, runs the module's emitter and renders what it built. A pinned gap the emitter throws becomes an `emit-pinned-gap` diagnostic with no text; any other error propagates. The engine is disposed when the call returns. The pinned child calls it for its `emit` mode, through `EMITTERS_ENTRY`.
+Emits one module in the current process: it loads the pinned build, opens an engine of the module's language, runs the module's emitter and renders what it built. A pinned gap gives no text: one the emitter throws becomes an `emit-pinned-gap` diagnostic, and one it reports for a part it left out is returned with the others. Any other error propagates. The engine is disposed when the call returns. The pinned child calls it for its `emit` mode, through `EMITTERS_ENTRY`.

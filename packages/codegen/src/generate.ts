@@ -104,9 +104,12 @@ const emitMessage = ({ module, path, slot, message }: EmitDiagnostic): string =>
 export async function emitGenerated<M extends EmitModule>(grammar: string, request: EmitRequest<M>): Promise<Emitted> {
 	const { text, diagnostics } = await emitModule(request);
 	const gaps = diagnostics.filter(({ code }) => code === 'emit-pinned-gap');
-	if (text !== undefined && gaps.length === 0) return { text, diagnostics };
-	const blocked = gaps.map((gap): GrammarDiagnostic => ({ scope: 'grammar', grammar, code: gap.code, severity: 'error', canProceed: false, message: emitMessage(gap) }));
-	throw new GrammarDiagnosticError(blocked, blocked);
+	if (gaps.length > 0) {
+		const blocked = gaps.map((gap): GrammarDiagnostic => ({ scope: 'grammar', grammar, code: gap.code, severity: 'error', canProceed: false, message: emitMessage(gap) }));
+		throw new GrammarDiagnosticError(blocked, blocked);
+	}
+	if (text === undefined) throw new Error(`the emitter of ${request.module} returned no text and reported no pinned gap`);
+	return { text, diagnostics };
 }
 
 export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {

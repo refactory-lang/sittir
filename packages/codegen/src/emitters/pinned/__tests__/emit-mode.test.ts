@@ -6,11 +6,13 @@ import { REPO_ROOT } from '../../../grammars.ts';
 import type { EmitInputs } from '../../inputs/index.ts';
 import { emitProbe, emitThroughPin, runThroughPin } from './support.ts';
 
-const gap = vi.hoisted(() => ({ code: 'emit-pinned-gap' as const, module: 'src/portable/build.ts' as const, message: "the pinned builders can't express b.probe" }));
+const gap = { code: 'emit-pinned-gap' as const, module: 'src/portable/build.ts' as const, message: "the pinned builders can't express b.probe" };
+
+const emitted = vi.hoisted(() => ({ output: { diagnostics: [] as object[] } }));
 
 vi.mock('../../../bindings/read.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('../../../bindings/read.ts')>()),
-	emitModule: async () => ({ diagnostics: [gap] })
+	emitModule: async () => emitted.output
 }));
 
 const PASS_STATEMENT: EmitInputs['src/portable/build.ts'] = {
@@ -70,6 +72,16 @@ import { PinnedGap } from ${JSON.stringify(join(REPO_ROOT, 'packages/codegen/src
 		expect(output.diagnostics.map((at) => [at.code, at.module])).toEqual([['emit-pinned-gap', 'src/portable/build.ts']]);
 	}, 150_000);
 
+	it('gives no text when the emitter reports a pinned gap it left a path out for', () => {
+		const setup = `
+const build = EMITTERS['src/portable/build.ts'];
+(EMITTERS as Record<string, unknown>)['src/portable/build.ts'] = (...args: Parameters<typeof build>) => ({ ...build(...args), diagnostics: [${JSON.stringify(gap)}] });
+`;
+		const output = runThroughPin(emitProbe('src/portable/build.ts', PASS_STATEMENT, setup));
+		expect(output.diagnostics).toEqual([gap]);
+		expect(output.text).toBeUndefined();
+	}, 150_000);
+
 	it('returns a result larger than a pipe holds', () => {
 		const setup = `
 import { PinnedGap } from ${JSON.stringify(join(REPO_ROOT, 'packages/codegen/src/emitters/pinned/code.ts'))};
@@ -82,7 +94,17 @@ import { PinnedGap } from ${JSON.stringify(join(REPO_ROOT, 'packages/codegen/src
 
 describe('a gap in an emitted module', () => {
 	it('fails generation, so nothing is written', async () => {
+		emitted.output = { diagnostics: [gap] };
 		const { generate } = await import('../../../generate.ts');
 		await expect(generate({ grammar: 'python', outputDir: join(tmpdir(), 'sittir-emit-gap', 'src') })).rejects.toThrow('emit-pinned-gap');
 	}, 300_000);
+});
+
+describe('an emit with no text and no gap', () => {
+	it('fails as a bug of the emitter, naming the module', async () => {
+		emitted.output = { diagnostics: [] };
+		const { emitGenerated } = await import('../../../generate.ts');
+		const request = { module: 'src/portable/build.ts' as const, file: 'packages/probe/src/portable/build.ts', input: PASS_STATEMENT };
+		await expect(emitGenerated('python', request)).rejects.toThrow('the emitter of src/portable/build.ts returned no text and reported no pinned gap');
+	}, 60_000);
 });

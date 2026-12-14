@@ -407,7 +407,7 @@ The portable build emitter moves in as its first module. `portable/build.ts` sta
   - It throws `GrammarDiagnosticError` with `emit-pinned-gap` (`severity: 'error'`, `canProceed: false`) when `text` is absent or any diagnostic has that code.
   - It returns the other diagnostics, which `generate()` reports as it reports the portable module's today.
 - Produces, in `packages/codegen/src/emitters/pinned/__tests__/support.ts`:
-  - `emitThroughPin<M extends EmitModule>(module: M, input: EmitInputs[M]): Promise<EmitOutput>`. It runs `emitInProcess` in a child process under `tsconfig.pinned.json`, as `ascii-text.test.ts` runs its probe.
+  - `emitThroughPin<M extends EmitModule>(module: M, input: EmitInputs[M]): EmitOutput`. It runs `emitInProcess` in a child process under `tsconfig.pinned.json` and waits for it (`spawnSync`), as `ascii-text.test.ts` runs its probe.
 
 - [x] **Step 1: Write the failing memo tests.**
   - Two reads with inputs `a` then `b` under one slot leave exactly one file in `<dir>/emit/`, and the second runs its `run`.
