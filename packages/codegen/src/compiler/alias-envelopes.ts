@@ -155,16 +155,17 @@ interface ShownCopy {
 
 type CopyDecision = { readonly narrows: boolean } | { readonly refused: string };
 
-function* slotRefsOf(nodes: ReadonlyMap<string, AssembledNode>): Generator<readonly [AssembledNonterminal, NodeBackedRef]> {
+function* slotRefsOf(nodes: ReadonlyMap<string, AssembledNode>): Generator<NodeBackedRef> {
 	for (const node of nodes.values()) {
 		if (node.modelType === 'alias') continue;
-		for (const slot of node.slots) for (const value of slot.values) if (isNodeRef(value)) yield [slot, value];
+		const held = [...node.slots.map((slot) => slot.values), ...(node instanceof AssembledList ? [node.elements] : [])];
+		for (const values of held) for (const value of values) if (isNodeRef(value)) yield value;
 	}
 }
 
 function shownCopiesOf(nodes: ReadonlyMap<string, AssembledNode>): ReadonlyMap<string, ShownCopy> {
 	const shown = new Map<string, ShownCopy>();
-	for (const [, ref] of slotRefsOf(nodes)) {
+	for (const ref of slotRefsOf(nodes)) {
 		if (ref.copyOf === undefined) continue;
 		const [copy, source] = [nodes.get(storageKindOfRef(ref.node)), nodes.get(ref.copyOf)];
 		if (copy === undefined || source === undefined || copy.modelType === 'alias' || source.modelType === 'alias') continue;
@@ -246,7 +247,7 @@ function linkCopyFolds(nodes: ReadonlyMap<string, AssembledNode>): void {
 		copy.userFacing = false;
 		source.foldedKinds = [...(source.foldedKinds ?? [source]), copy];
 	}
-	for (const [, ref] of slotRefsOf(nodes)) {
+	for (const ref of slotRefsOf(nodes)) {
 		const fold = shown.get(storageKindOfRef(ref.node));
 		if (fold === undefined) continue;
 		const held = ref as { node: AssembledNode | UnresolvedRef; copyOf?: string };

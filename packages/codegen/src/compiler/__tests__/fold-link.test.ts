@@ -15,7 +15,9 @@ import { hydrateSlotRefs } from '../assemble.ts';
 import { joinArmOf, ruleJoinArm } from '../model/join-seams/index.ts';
 import { NO_JOINS } from '@sittir/model/join-seams';
 import { collectSitePreferences, registerOptions } from '../model/site-preferences.ts';
-import { AbstractAssembledCompound, foldedKindOf, isNodeRef, storageKindOfRef, storageNodeOf, type AssembledNode } from '../model/node-map.ts';
+import { AbstractAssembledCompound, foldedKindOf, isNodeRef, storageKindOfRef, storageNodeOf, type AssembledNode, type NodeOrTerminal } from '../model/node-map.ts';
+import { builtTypeSurfaceOf } from '../../emitters/factories.ts';
+import { collectKindEntries } from '../model/kind-discriminant.ts';
 import type { NodeMap, RawGrammar } from '../types.ts';
 
 const SYM = (name: string) => ({ type: 'SYMBOL', name });
@@ -258,6 +260,41 @@ describe('a copy shown as its source', () => {
 			const { copies, held } = await foldOf("seq('(', field('left', choice($.word, $.other)), field('right', choice($.word, $.num)), ')')");
 			expect(copies).toHaveLength(2);
 			expect(held).toEqual(copies.map((copy) => ['pair', copy]));
+		});
+	});
+
+	describe('as the item of a list', () => {
+		const UPSTREAM = {
+			extras: '/\\s/',
+			rules: [
+				'source: ($) => repeat(choice($.attrs, $.object))',
+				"attrs: ($) => seq('with', '{', '}')",
+				"object: ($) => seq('{', optional(seq($.pair, repeat(seq(',', $.pair)))), '}')",
+				"pair: ($) => seq(field('key', choice($.word, $.num)), ':', field('value', $.word))",
+				'word: () => /[a-z]+/',
+				'num: () => /[0-9]+/'
+			].join(', ')
+		};
+		const ITEM = "field('item', replace(copy($.pair), 'key:', $.word))";
+		const listOf = async (tail: string) => {
+			const config = `rules: { _attr_elements: ($) => seq(${ITEM}, repeat(seq(',', ${ITEM}))${tail}), attrs: ($) => seq('with', '{', optional(field('elements', alias($._attr_elements, $.attr_elements))), '}') }`;
+			const { nodeMap, generatedIdTables } = assemblePredicted(await evaluateTempGrammar(UPSTREAM, config));
+			const list = nodeMap.nodes.get('attr_elements')!;
+			const copy = nodeMap.nodes.get('pair')!.foldedKinds?.find((kind) => kind.kind !== 'pair');
+			const values = (storageNodeOf(list) as { readonly elements?: readonly NodeOrTerminal[] }).elements ?? storageNodeOf(list).slots.flatMap((slot) => slot.values);
+			const held = values.flatMap((value) => (isNodeRef(value) ? [[storageKindOfRef(value.node), foldedKindOf(value, { nodes: nodeMap.nodes })?.kind] as const] : []));
+			const items = builtTypeSurfaceOf(list, nodeMap, collectKindEntries(nodeMap, generatedIdTables))!.setters[0]!.input;
+			return { copy: copy?.kind, held, items };
+		};
+
+		it.each([
+			['with no trailing separator', ''],
+			['with a trailing separator', ", optional(',')"]
+		])('holds the source by the copy, its items the source narrowed, %s', async (_label, tail) => {
+			const { copy, held, items } = await listOf(tail);
+			expect(copy).toMatch(/^_pair_/);
+			expect(held).toEqual([['pair', copy]]);
+			expect(items).toBe('NonEmptyArray<{ readonly $type: TSKindId.Pair; readonly key: () => T.Word }>');
 		});
 	});
 });

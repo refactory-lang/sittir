@@ -7300,7 +7300,7 @@ What `decideCopyFolds` decides for a copy shown under its source's name: it fold
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::slotRefsOf`
 
-Each node reference a slot holds, with the slot, over every node but an alias, whose slots are its storage's.
+Each node reference a slot holds, over every node but an alias, whose slots are its storage's. A list's elements are its content slot (`emitters/wrap.ts::buildSeparatedListContentSlot`), a values array derived apart from its other slots, so their references are among them: a copy a list holds as its item is found as shown and folded like one a slot holds.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::shownCopiesOf`
 
