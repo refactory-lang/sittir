@@ -1,8 +1,9 @@
 import { hydrateStored } from './engine-scope.ts';
-import { isRecordPosition } from './handle.ts';
+import { isRecordPosition, type Held } from './handle.ts';
 import { viewOfLiteral } from './leaf-literal.ts';
 import { undoIfFillFails } from './list-fills.ts';
 import { nativeSlotReader } from './record-view.ts';
+import { objectSlot, objectSlots } from './utils.ts';
 
 export type HydrateOne = (value: unknown) => unknown;
 
@@ -43,5 +44,5 @@ export function storedSlotRead(node: object, accessor: string, storage: string, 
 	if (native !== undefined) return native.call(node);
 	if (isRecordPosition(node)) return (node as unknown as Record<string, (() => unknown) | undefined>)[accessor]?.call(node);
 	if (!(storage in node)) return undefined;
-	return many ? hydrateStoredSlots(node, storage) : hydrateStoredSlot(node, storage);
+	return many ? objectSlots(node as Held, storage) : objectSlot(node as Held, storage);
 }

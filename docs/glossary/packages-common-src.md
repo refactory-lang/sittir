@@ -1913,7 +1913,7 @@ Spells a number in a builder's decimal parts, scientific or not, or returns `und
 
 ### `packages/common/src/stored-slot.ts::storedSlotRead`
 
-The slot `accessor` of a node whose own slot is stored under `storage`, as the tree stores it and not as a hoisted accessor returns it: the native read when the node's tree registered one, the record view's accessor for a record position (only hoisted slots have a native read), else what a built node stores under `storage`, hydrated, and `undefined` when it stores none. `many` picks the list read; it defaults to whether the stored value is an array. The portable reader and the classifier read claimed wrappers through it.
+The slot `accessor` of a node whose own slot is stored under `storage`, as the tree stores it and not as a hoisted accessor returns it: the native read when the node's tree registered one, the record view's accessor for a record position (only hoisted slots have a native read), else what the node stores under `storage`, hydrated as its accessor hydrates it (`objectSlot`, `objectSlots`): a parsed node's stored records are wrapped on its tree and a built node's coordinates are followed; `undefined` when it stores none. `many` picks the list read; it defaults to whether the stored value is an array. The portable reader and the classifier read claimed wrappers through it.
 
 ### `packages/common/src/hoist-read.ts::HoistHop`
 
