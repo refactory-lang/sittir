@@ -1,4 +1,4 @@
-import { isAscii, unicodeEscape } from '../../../../util/generated-source.ts';
+import { isAscii, unicodeEscape } from '../../util/generated-source.ts';
 import type { PinnedBuilders } from './engine.ts';
 
 export type B = PinnedBuilders;

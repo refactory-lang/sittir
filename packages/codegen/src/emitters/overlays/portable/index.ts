@@ -21,7 +21,7 @@ import { grammarMapName, scalarInputsOf, VOCABULARY_MODULE, type ScalarInput } f
 import type { ExactSet } from './exact.ts';
 import type { PortableBuildTable } from '@sittir/types';
 import { readsEmptyWhenAbsent } from '@sittir/common/engine';
-import type { PortableEmitInput, PortableEmitSlot } from '../../../bindings/portable-emit-input.ts';
+import type { PortableEmitInput, PortableEmitSlot } from '../../inputs/portable-build.ts';
 import { foldNarrowingsOf } from '../../types.ts';
 
 export interface PortableOutputs {

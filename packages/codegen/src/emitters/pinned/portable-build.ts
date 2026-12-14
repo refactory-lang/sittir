@@ -1,6 +1,6 @@
-import { GENERATED_HEADER_TEXT, asciiJson } from '../../../../util/generated-source.ts';
-import { loadPinnedBuild } from '../../../../bootstrap/pinned.ts';
-import { readPin } from '../../../../bootstrap/bootstrap.ts';
+import { GENERATED_HEADER_TEXT, asciiJson } from '../../util/generated-source.ts';
+import { loadPinnedBuild } from '../../bootstrap/pinned.ts';
+import { readPin } from '../../bootstrap/bootstrap.ts';
 import type {
 	PortableBuildArm,
 	PortableBuildPath,
@@ -11,9 +11,9 @@ import type {
 	PortablePickTest,
 	PortableSeat,
 	PortableSpelledFact
-} from '../../../../../../types/src/portable-build.ts';
+} from '../../../../types/src/portable-build.ts';
 import { PinnedGap, Unfit, codeKit, pinnedGapsOf, regexOf, type B, type Built, type Expression, type Primary, type Argument, type Operand, type Statement, type Consequence, type TypeNode } from './code.ts';
-import type { PortableEmitDiagnostic, PortableEmitInput, PortableEmitOutput, PortableEmitSlot, PortableOwnTextClaim } from '../../../../bindings/portable-emit-input.ts';
+import type { PortableEmitDiagnostic, PortableEmitInput, PortableEmitOutput, PortableEmitSlot, PortableOwnTextClaim } from '../inputs/portable-build.ts';
 
 type Presence = Extract<PortablePickTest, { readonly absent: readonly string[] }>;
 

@@ -11,7 +11,7 @@ import { type BindingFacts, type BindingPattern, type BindingsRoundTrip, Binding
 import type { Declared, FeatureIndex } from './vocabulary.ts';
 import type { PortableBuildTable } from '@sittir/types';
 import type { RebuildFileInput, RebuiltFileItem } from './pinned-rebuild.ts';
-import type { PortableEmitInput, PortableEmitOutput } from './portable-emit-input.ts';
+import type { PortableEmitInput, PortableEmitOutput } from '../emitters/inputs/portable-build.ts';
 
 export const PINNED_READER_MARKER = '\u0000sittir-pinned-reader\u0000';
 
@@ -61,7 +61,7 @@ const requireFromHere = createRequire(import.meta.url);
 
 export const CHILD_ENTRY = fileURLToPath(new URL('./pinned-reader.child.ts', import.meta.url));
 
-export const EMITTER_ENTRY = new URL('../emitters/overlays/portable/emit/build.ts', import.meta.url);
+export const EMITTER_ENTRY = new URL('../emitters/pinned/portable-build.ts', import.meta.url);
 
 const CHILD_TSCONFIG = fileURLToPath(new URL('../../tsconfig.pinned.json', import.meta.url));
 

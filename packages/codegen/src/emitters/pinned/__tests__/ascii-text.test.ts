@@ -3,9 +3,9 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { REPO_ROOT } from '../../../../../grammars.ts';
-import { bootstrapDir, isBootstrapped } from '../../../../../bootstrap/bootstrap.ts';
-import { isAscii } from '../../../../../util/generated-source.ts';
+import { REPO_ROOT } from '../../../grammars.ts';
+import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
+import { isAscii } from '../../../util/generated-source.ts';
 import { regexOf, stringOf } from '../code.ts';
 
 type Builders = Parameters<typeof stringOf>[0];
@@ -45,7 +45,7 @@ describe('the portable build emitter writes text past ASCII as escapes', () => {
 
 const PROBE = `
 import { loadPinnedBuild } from ${JSON.stringify(join(REPO_ROOT, 'packages/codegen/src/bootstrap/pinned.ts'))};
-import { regexOf, stringOf } from ${JSON.stringify(join(REPO_ROOT, 'packages/codegen/src/emitters/overlays/portable/emit/code.ts'))};
+import { regexOf, stringOf } from ${JSON.stringify(join(REPO_ROOT, 'packages/codegen/src/emitters/pinned/code.ts'))};
 const pinned = await loadPinnedBuild();
 const engine = await pinned.common.createEngine(pinned.typescript.default);
 const out = [stringOf(engine.build, ${JSON.stringify(TEXT)}), regexOf(engine.build, new RegExp(${JSON.stringify(PATTERN.source)}, 'u'))].map((node) => String(engine.render(node)));
