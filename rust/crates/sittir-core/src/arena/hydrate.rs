@@ -108,11 +108,13 @@ type ExtraWalk = fn(&mut TreeCursor<'_>, &mut ReadCtx<'_>, &mut Hydration<'_>, &
 pub struct Hydration<'a> {
     tree: &'a mut dyn HydrateInto,
     extras: Option<ExtraWalk>,
-    /// The records whose walks are open, outermost first, each with the
-    /// run of its children as its walk has met them, boxed so that opening
-    /// and closing a walk moves no run.
-    #[allow(clippy::vec_box, reason = "a run is a few hundred bytes, which a walk would otherwise move each time it opens and closes one")]
-    open: Vec<Box<OpenRun>>,
+    /// The runs of the records whose walks are open, outermost first, each
+    /// the run of its children as its walk has met them, and past them the
+    /// runs whose walks ended, kept in place for their vectors' room
+    /// (`OpenRun::reset`).
+    runs: Vec<OpenRun>,
+    /// How many of `runs` are open.
+    open: usize,
     /// The node the last `meet` met.
     met: Option<NodeFacts>,
     /// The node and its descendant index the walk about to draft a record
@@ -147,10 +149,6 @@ pub struct Hydration<'a> {
     /// whitespace (`SurfaceKinds::named_extras`) or the tree holds an
     /// `ERROR`.
     places: bool,
-    /// The runs whose walks ended, kept for their vectors' room
-    /// (`OpenRun::reopened`).
-    #[allow(clippy::vec_box, reason = "a run is a few hundred bytes, which a walk would otherwise move each time it opens and closes one")]
-    spare: Vec<Box<OpenRun>>,
     /// Where the walk keeps the read's root's starts (`SideRecord::starts`),
     /// in the order it placed each side and set each item apart.
     starts: Option<Vec<u32>>,
@@ -349,49 +347,50 @@ struct OpenRun {
 }
 
 /// Room a read's hydration reuses from the reads before it on one engine:
-/// runs whose walks ended, emptied, at most `RUNS` of them, each vector
-/// holding room for at most `ITEMS` items.
+/// the runs its walks used, at most `RUNS` of them, each vector holding
+/// room for at most `ITEMS` items.
 #[derive(Default)]
 pub struct HydrationRoom {
-    #[allow(clippy::vec_box, reason = "a run is a few hundred bytes, which a walk would otherwise move each time it opens and closes one")]
-    spare: Vec<Box<OpenRun>>,
+    runs: Vec<OpenRun>,
 }
 
 impl HydrationRoom {
     const RUNS: usize = 64;
     const ITEMS: usize = 64;
 
-    /// Keeps `runs`, whose walks ended, for the next read, as far as the
-    /// room's bounds allow.
-    fn keep(&mut self, runs: impl IntoIterator<Item = Box<OpenRun>>) {
-        for mut run in runs.into_iter().take(Self::RUNS.saturating_sub(self.spare.len())) {
+    /// Keeps `runs`, a read's, for the next read, as far as the room's
+    /// bounds allow.
+    fn keep(&mut self, mut runs: Vec<OpenRun>) {
+        runs.truncate(Self::RUNS);
+        for run in &mut runs {
             run.trim(Self::ITEMS);
-            self.spare.push(run);
         }
+        self.runs = runs;
     }
 }
 
 impl OpenRun {
-    /// The run of the record at `at`, its vectors those of `spare`, a run
-    /// whose walk ended, emptied.
-    fn reopened(spare: Option<Box<OpenRun>>, at: Address, entering: Option<(NodeIndex, NodeFacts)>, own: i32, within: bool) -> Box<OpenRun> {
-        let Some(mut run) = spare else {
-            return Box::new(OpenRun { at, index: entering.map(|(index, _)| index), facts: entering.map(|(_, facts)| facts), entries: Vec::new(), rows: Vec::new(), last: None, early: Vec::new(), beside: Vec::new(), passes: Vec::new(), met: Vec::new(), depth: own, own, within, units: Vec::new(), numbers: Vec::new(), numbered: false, at_site: None, cell: None, named: Vec::new(), apart: Vec::new(), tops: Vec::new(), stated: false });
-        };
-        run.entries.clear();
-        run.rows.clear();
-        run.early.clear();
-        run.beside.clear();
-        run.passes.clear();
-        run.met.clear();
-        run.units.clear();
-        run.numbers.clear();
-        run.named.clear();
-        run.apart.clear();
-        run.tops.clear();
-        (run.at, run.index, run.facts, run.last) = (at, entering.map(|(index, _)| index), entering.map(|(_, facts)| facts), None);
-        (run.depth, run.own, run.within, run.numbered, run.at_site, run.cell, run.stated) = (own, own, within, false, None, None, false);
-        run
+    /// The run of the record at `at`.
+    fn new(at: Address, entering: Option<(NodeIndex, NodeFacts)>, own: i32, within: bool) -> OpenRun {
+        OpenRun { at, index: entering.map(|(index, _)| index), facts: entering.map(|(_, facts)| facts), entries: Vec::new(), rows: Vec::new(), last: None, early: Vec::new(), beside: Vec::new(), passes: Vec::new(), met: Vec::new(), depth: own, own, within, units: Vec::new(), numbers: Vec::new(), numbered: false, at_site: None, cell: None, named: Vec::new(), apart: Vec::new(), tops: Vec::new(), stated: false }
+    }
+
+    /// This run, whose walk ended, emptied in place as the run of the record
+    /// at `at`, keeping its vectors' room.
+    fn reset(&mut self, at: Address, entering: Option<(NodeIndex, NodeFacts)>, own: i32, within: bool) {
+        self.entries.clear();
+        self.rows.clear();
+        self.early.clear();
+        self.beside.clear();
+        self.passes.clear();
+        self.met.clear();
+        self.units.clear();
+        self.numbers.clear();
+        self.named.clear();
+        self.apart.clear();
+        self.tops.clear();
+        (self.at, self.index, self.facts, self.last) = (at, entering.map(|(index, _)| index), entering.map(|(_, facts)| facts), None);
+        (self.depth, self.own, self.within, self.numbered, self.at_site, self.cell, self.stated) = (own, own, within, false, None, None, false);
     }
 
     /// Gives back each vector's room past `items` items.
@@ -460,17 +459,17 @@ impl OpenRun {
         self.named.sort_unstable_by_key(|&(_, at)| at);
         #[cfg(feature = "read-debug-checks")]
         {
-            let mut walked = Vec::new();
-            let mut entry = 0;
+            let (mut entry, mut kept) = (0, tops.iter());
             while entry < self.entries.len() {
-                walked.push(entry);
-                entry += 1 + match self.entries[entry] {
+                assert_eq!(kept.next().map(|&(top, _)| top), Some(entry), "the entries a run's walk met with no row open are the run's top");
+                let inside = match self.entries[entry] {
                     RunEntry::Row { inner, .. } => inner as usize,
                     RunEntry::Record { .. } => 0,
                 };
+                assert!(self.beside[entry].top && self.beside[entry + 1..entry + 1 + inside].iter().all(|beside| !beside.top), "an entry is marked at the top where it is one");
+                entry += 1 + inside;
             }
-            assert!(tops.iter().map(|&(entry, _)| entry).eq(walked), "the entries a run's walk met with no row open are the run's top");
-            assert!((0..self.entries.len()).all(|entry| self.beside[entry].top == tops.iter().any(|&(top, _)| top == entry)), "an entry is marked at the top where it is one");
+            assert!(kept.next().is_none(), "the entries a run's walk met with no row open are the run's top");
         }
         let rows = rows
             && (0..self.entries.len()).all(|entry| match self.entries[entry] {
@@ -924,7 +923,7 @@ impl<'a> Hydration<'a> {
     /// A hydration into `tree` whose walks hold no extra: `hydrate_into`
     /// makes the one a walk writes records through.
     pub(crate) fn new(tree: &'a mut dyn HydrateInto) -> Self {
-        Self { tree, extras: None, open: Vec::new(), met: None, entering: None, met_at: None, read: None, kinds: None, errors: Vec::new(), stamp: None, placed: Vec::new(), text: b"", apart: Vec::new(), places: false, spare: Vec::new(), starts: None, named_kind: |_| false, slot: None }
+        Self { tree, extras: None, runs: Vec::new(), open: 0, met: None, entering: None, met_at: None, read: None, kinds: None, errors: Vec::new(), stamp: None, placed: Vec::new(), text: b"", apart: Vec::new(), places: false, starts: None, named_kind: |_| false, slot: None }
     }
 
     /// The levels a node of `kind` opens (1), closes (-1) or neither, as
@@ -982,7 +981,7 @@ impl<'a> Hydration<'a> {
         let node = self.entering.map(|(index, _)| index).or(self.met_at);
         let cell = self.slot.take().filter(|&(_, child)| node == Some(child)).map(|(cell, _)| cell);
         let draft = self.open_record(kind, words)?;
-        if let Some(open) = self.open.last_mut() {
+        if let Some(open) = self.runs[..self.open].last_mut() {
             open.cell = cell;
         }
         Ok(draft)
@@ -998,9 +997,12 @@ impl<'a> Hydration<'a> {
         self.tree.words_mut(at, 1)?[0] = super::header(kind, 0);
         let entering = self.entering.take().or_else(|| self.met_at.zip(self.met));
         let own = entering.map_or(0, |(_, facts)| self.depth_of(facts.kind));
-        let within = self.open.last().is_some_and(|open| open.within) || entering.is_some_and(|(_, facts)| facts.extra || facts.kind == KindId::ERROR);
-        let run = OpenRun::reopened(self.spare.pop(), at, entering, own, within);
-        self.open.push(run);
+        let within = self.runs[..self.open].last().is_some_and(|open| open.within) || entering.is_some_and(|(_, facts)| facts.extra || facts.kind == KindId::ERROR);
+        match self.runs.get_mut(self.open) {
+            Some(run) => run.reset(at, entering, own, within),
+            None => self.runs.push(OpenRun::new(at, entering, own, within)),
+        }
+        self.open += 1;
         Ok(Draft { at, words })
     }
 
@@ -1020,7 +1022,7 @@ impl<'a> Hydration<'a> {
         let none = crate::slot::ChangedEdges::default();
         match value {
             Hydrated::Record { at, .. } => {
-                if let Some(open) = self.open.iter_mut().rfind(|open| open.at == draft.at) {
+                if let Some(open) = self.runs[..self.open].iter_mut().rfind(|open| open.at == draft.at) {
                     open.named.push((site, at));
                 }
                 CellWord::of(at, none)
@@ -1031,7 +1033,7 @@ impl<'a> Hydration<'a> {
                 CellWord::of(self.tree.text_ref(kind, span)?, none)
             }
             Hydrated::Unit { kind, row } => {
-                if let Some(row) = row.filter(|&row| self.open.iter().rfind(|open| open.at == draft.at).is_none_or(|open| open.index != Some(row))) {
+                if let Some(row) = row.filter(|&row| self.runs[..self.open].iter().rfind(|open| open.at == draft.at).is_none_or(|open| open.index != Some(row))) {
                     self.describe(draft, row, site, None)?;
                 }
                 CellWord::unit(kind)
@@ -1048,7 +1050,7 @@ impl<'a> Hydration<'a> {
     fn describe(&mut self, draft: Draft, row: NodeIndex, site: CellSite, leaf: Option<(KindId, CellShape)>) -> Result<(), ArenaError> {
         let (text, named_kind) = (self.text, self.named_kind);
         let outside = ArenaError::Malformed { what: "cell row outside its holder's run", word: row.0 };
-        let open = self.open.iter_mut().rfind(|open| open.at == draft.at).ok_or(outside.clone())?;
+        let open = self.runs[..self.open].iter_mut().rfind(|open| open.at == draft.at).ok_or(outside.clone())?;
         if open.index == Some(row) {
             open.at_site = Some(site);
             return Ok(());
@@ -1070,7 +1072,7 @@ impl<'a> Hydration<'a> {
     /// name it.
     fn note_unit(&mut self, draft: Draft, value: Hydrated, word: u32, item: usize) {
         let Hydrated::Unit { row: Some(row), .. } = value else { return };
-        let Some(open) = self.open.iter_mut().rfind(|open| open.at == draft.at) else { return };
+        let Some(open) = self.runs[..self.open].iter_mut().rfind(|open| open.at == draft.at) else { return };
         if open.index != Some(row) {
             if let Some(entry) = open.entry_of(row).filter(|&entry| !open.writes(entry)) {
                 open.units.push((entry, word, crate::types::ItemIndex(crate::types::narrow(item))));
@@ -1084,7 +1086,7 @@ impl<'a> Hydration<'a> {
     /// inside it.
     fn took(&mut self, value: &Hydrated) {
         let &Hydrated::Unit { row: Some(row), .. } = value else { return };
-        let Some(open) = self.open.last_mut() else { return };
+        let Some(open) = self.runs[..self.open].last_mut() else { return };
         if open.index != Some(row) {
             if let Some(entry) = open.entry_of(row).filter(|&entry| !open.keeps_unit_row(entry)) {
                 open.drop_from(entry);
@@ -1151,7 +1153,7 @@ impl<'a> Hydration<'a> {
     /// exposes, ends that side with the blank line's kind, which the
     /// record's end writes (`end_apart`).
     fn set_apart(&mut self, draft: Draft, items: &[Option<Hydrated>]) {
-        let Some(open) = self.open.iter_mut().rfind(|open| open.at == draft.at) else { return };
+        let Some(open) = self.runs[..self.open].iter_mut().rfind(|open| open.at == draft.at) else { return };
         let mut unsearched = 0;
         let mut before: Option<usize> = None;
         for item in items.iter().flatten() {
@@ -1180,18 +1182,18 @@ impl<'a> Hydration<'a> {
     /// # Errors
     ///
     /// What reading or writing an item record's header refuses.
-    fn end_apart(&mut self, run: &mut OpenRun) -> Result<(), ArenaError> {
+    fn end_apart(run: &mut OpenRun, starts: &mut Option<Vec<u32>>, kept: &mut Vec<(super::NodeSite, crate::layout_kinds::LayoutKinds)>, tree: &mut dyn HydrateInto) -> Result<(), ArenaError> {
         let apart = std::mem::take(&mut run.apart);
         for &(site, kind, start) in &apart {
             let Some(site) = run.written_site(site) else { continue };
-            if let Some(starts) = &mut self.starts {
+            if let Some(starts) = starts {
                 starts.push(start);
             }
             let super::NodeSite::Record(at) = site else {
-                self.apart.push((site, kind));
+                kept.push((site, kind));
                 continue;
             };
-            super::rewrite_layout(self.tree.words_mut(at, 1)?, |layout| layout.trailing = kind)?;
+            super::rewrite_layout(tree.words_mut(at, 1)?, |layout| layout.trailing = kind)?;
         }
         run.apart = apart;
         run.apart.clear();
@@ -1213,7 +1215,7 @@ impl<'a> Hydration<'a> {
         let aside = kid.entry();
         let kind = if kid.error() { KindId::ERROR } else { facts.stamped_kind() };
         let beside = Beside { kind: kid.grammar, holder: kid.holder(), aside, extra: aside.then_some(kind), span: kid.span(), fixed_token_or_presence: false, presence: None, kept: true, top: false, stated: false, in_cell: false };
-        if let Some(open) = self.open.last_mut() {
+        if let Some(open) = self.runs[..self.open].last_mut() {
             open.meet(&kid, facts, depth, beside);
         }
         self.met = Some(facts);
@@ -1232,7 +1234,7 @@ impl<'a> Hydration<'a> {
     /// slots `presences`) has no cell, so no side is placed on it.
     /// No row is written for that node or for a separator.
     pub fn role(&mut self, route: crate::read::Route, presences: &[Option<crate::read::Presence>]) {
-        let Some(open) = self.open.last_mut() else { return };
+        let Some(open) = self.runs[..self.open].last_mut() else { return };
         let fixed = route.keeps_as_fixed_token_or_presence(presences);
         if fixed {
             if let Some(beside) = open.beside.last_mut() {
@@ -1334,27 +1336,27 @@ impl<'a> Hydration<'a> {
     ///
     /// What the arena refuses.
     pub fn finish(&mut self, draft: Draft, span: Span, side: SideRecord, kind: KindId) -> Result<Hydrated, HydrateError> {
-        let opened = |open: &[Box<OpenRun>], at: Address| open.iter().rposition(|open| open.at == at);
+        let opened = |open: &[OpenRun], at: Address| open.iter().rposition(|open| open.at == at);
         while let Some(&(error, _, error_span)) = self.errors.last() {
-            if opened(&self.open, error.at) <= opened(&self.open, draft.at) {
+            if opened(&self.runs[..self.open], error.at) <= opened(&self.runs[..self.open], draft.at) {
                 break;
             }
             self.errors.pop();
             self.finish(error, error_span, parsed_side(None, None), KindId::ERROR)?;
         }
         let at = Some(self.tree.span(span)?);
-        let run = self.open.iter().rposition(|open| open.at == draft.at).and_then(|found| {
-            self.open.truncate(found + 1);
-            self.open.pop()
-        });
-        let names_read = if run.is_some() { self.read.is_some() } else { side.read.is_some() };
+        let found = opened(&self.runs[..self.open], draft.at);
+        let names_read = if found.is_some() { self.read.is_some() } else { side.read.is_some() };
         let held_by_error = !self.errors.is_empty();
-        let side = match run {
-            Some(mut run) => {
+        let side = match found {
+            Some(found) => {
+                self.open = found;
+                let (holders, ended) = self.runs.split_at_mut(found);
+                let run = &mut ended[0];
                 run.close_to(u32::MAX);
                 run.leave_named_out(self.tree.shape(kind), held_by_error);
                 run.number();
-                self.end_apart(&mut run)?;
+                Self::end_apart(run, &mut self.starts, &mut self.apart, &mut *self.tree)?;
                 let edges = if self.places {
                     let from = self.placed.len();
                     run.placed(self.kinds, self.text, &mut self.placed);
@@ -1365,7 +1367,7 @@ impl<'a> Hydration<'a> {
                 } else {
                     None
                 };
-                let holder = self.open.last_mut();
+                let holder = holders.last_mut();
                 let parent = holder.as_ref().map(|holder| holder.at);
                 if let Some(holder) = holder {
                     holder.name(run.index, draft.at, run.depth, run.own, edges);
@@ -1385,7 +1387,6 @@ impl<'a> Hydration<'a> {
                 let record = SideRecord { at, parent, held_by_error, node, read: self.read, depth: run.depth, run: entries, at_site: run.at_site, ..side };
                 let at = record.write_in(&mut *self.tree);
                 run.entries = record.run;
-                self.spare.push(run);
                 at?
             }
             None => SideRecord { at, ..side }.write_in(&mut *self.tree)?,
@@ -1665,12 +1666,12 @@ impl<T: HydrateNode, const A: bool> HydrateSlot for NonEmptyVec<Option<SlotValue
 pub fn hydrate_whole<N: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, read: Option<Address>, kinds: crate::trivia_table::SurfaceKinds, named_kind: fn(KindId) -> bool, into: &mut dyn HydrateInto, placed: &mut Vec<Placed>, apart: &mut Vec<(super::NodeSite, crate::layout_kinds::LayoutKinds)>, room: &mut HydrationRoom) -> Result<Option<Address>, HydrateError> {
     crate::read::goto(cursor, NodeIndex::ROOT);
     let places = kinds.named_extras || cursor.node().has_error();
-    let records = &mut Hydration { extras: Some(extra_walk::<N>), read, kinds: Some(kinds), stamp: Some(ctx.decided_kind), text: ctx.source.as_bytes(), places, starts: Some(Vec::new()), named_kind, spare: std::mem::take(&mut room.spare), ..Hydration::new(into) };
+    let records = &mut Hydration { extras: Some(extra_walk::<N>), read, kinds: Some(kinds), stamp: Some(ctx.decided_kind), text: ctx.source.as_bytes(), places, starts: Some(Vec::new()), named_kind, runs: std::mem::take(&mut room.runs), ..Hydration::new(into) };
     records.meet(cursor)?;
     ctx.begin_read();
     ctx.at = None;
     let root = N::hydrate(cursor, ctx, records);
-    room.keep(records.spare.drain(..).chain(records.open.drain(..)));
+    room.keep(std::mem::take(&mut records.runs));
     let root = root?;
     placed.append(&mut records.placed);
     apart.append(&mut records.apart);
@@ -1722,8 +1723,8 @@ mod tests {
     /// A run whose entries are child records at its top, in the order the
     /// walk met them, each named by the cell at the site (word, item) `sites`
     /// gives it.
-    fn run_naming(sites: &[(u32, u32)]) -> Box<OpenRun> {
-        let mut run = OpenRun::reopened(None, Address(1), None, 0, false);
+    fn run_naming(sites: &[(u32, u32)]) -> OpenRun {
+        let mut run = OpenRun::new(Address(1), None, 0, false);
         for (at, &(word, item)) in (0..).zip(sites) {
             let record = Address(100 + at);
             run.tops.push((run.entries.len(), None));
@@ -1736,7 +1737,7 @@ mod tests {
 
     /// Which entries of `run` its cells state in their place once it leaves
     /// out those of `shape`.
-    fn left_out(mut run: Box<OpenRun>, shape: RecordShape) -> Vec<bool> {
+    fn left_out(mut run: OpenRun, shape: RecordShape) -> Vec<bool> {
         run.leave_named_out(Some(shape), false);
         run.beside.iter().map(|beside| beside.in_cell).collect()
     }
@@ -1766,7 +1767,7 @@ mod tests {
 
     #[test]
     fn every_entry_stays_where_a_named_record_lies_below_the_run_s_top() {
-        let mut run = OpenRun::reopened(None, Address(1), None, 0, false);
+        let mut run = OpenRun::new(Address(1), None, 0, false);
         let facts = NodeFacts { kind: KindId(8), field: None, alias: None, named: true, extra: false, missing: false, holds_error: false, abuts_next: false };
         run.tops.push((0, None));
         run.entries.push(RunEntry::Row { facts, span: Span { start: 0, end: 4 }, inner: 1, site: None });
@@ -1781,15 +1782,15 @@ mod tests {
     fn a_room_keeps_a_bounded_number_of_runs_each_holding_bounded_room() {
         let mut room = HydrationRoom::default();
         let runs = (0..2 * HydrationRoom::RUNS).map(|at| {
-            let mut run = OpenRun::reopened(None, Address(crate::types::narrow(at)), None, 0, false);
+            let mut run = OpenRun::new(Address(crate::types::narrow(at)), None, 0, false);
             run.entries.reserve(4 * HydrationRoom::ITEMS);
             run.beside.reserve(4 * HydrationRoom::ITEMS);
             run.met.reserve(4 * HydrationRoom::ITEMS);
             run
         });
-        room.keep(runs);
-        assert_eq!(room.spare.len(), HydrationRoom::RUNS);
-        assert!(room.spare.iter().all(|run| run.entries.capacity() <= HydrationRoom::ITEMS && run.beside.capacity() <= HydrationRoom::ITEMS && run.met.capacity() <= HydrationRoom::ITEMS));
+        room.keep(runs.collect());
+        assert_eq!(room.runs.len(), HydrationRoom::RUNS);
+        assert!(room.runs.iter().all(|run| run.entries.capacity() <= HydrationRoom::ITEMS && run.beside.capacity() <= HydrationRoom::ITEMS && run.met.capacity() <= HydrationRoom::ITEMS));
     }
 
     #[test]
