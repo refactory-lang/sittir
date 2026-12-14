@@ -34,7 +34,7 @@ export function stringOf(t: B, text: string): Built<B['stringSingle']> {
 }
 
 export function regexOf(t: B, pattern: { readonly source: string; readonly flags: string }): Built<B['regex']> | Built<B['parenthesizedExpression']['sequence']> {
-	if (isAscii(pattern.source)) return t.regex({ pattern: pattern.source, ...(pattern.flags === '' ? {} : { flags: pattern.flags }) });
+	if (isAscii(pattern.source)) return t.regex({ pattern: new RegExp(pattern.source, pattern.flags).source, ...(pattern.flags === '' ? {} : { flags: pattern.flags }) });
 	return t.parenthesizedExpression.sequence(t.newExpression({ function: 'RegExp', arguments: t.arguments(stringOf(t, pattern.source), stringOf(t, pattern.flags)) }));
 }
 

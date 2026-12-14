@@ -485,6 +485,22 @@ A `Statement` an `if` takes as its consequence: any but a declaration.
 
 The types the emitters write: a type name, a generic, a literal, a union, a lookup, a `typeof` query, an object type or a readonly type.
 
+### `packages/codegen/src/emitters/overlays/portable/emit/project.ts::ProjectionEntry`
+
+One readable entry of a kind, as the generated reader tests it: the path it names, the tests that hold it (each a plan over the slots its steps reach), and the indices of the kind's other entries that refine it. An entry is named only when it holds and no held entry refines it, which is the order the table's classifier decides by.
+
+### `packages/codegen/src/emitters/overlays/portable/emit/project.ts::ProjectionEmitInput`
+
+What the generated reader is emitted from, all of it computed from a grammar's portable rows: the grammar, the module the emitted code imports its value helpers from, the query slots per kind, the fixed text per kind, and the readable entries per kind.
+
+### `packages/codegen/src/emitters/overlays/portable/emit/project.ts::emitProjectionModule`
+
+Writes a grammar's reader module through the pinned builders: one `pathOf<Kind>` function per kind with readable entries, each test compiled from its query plan into plain expressions over the value helpers, kind sets of more than three kinds as shared `switch` functions, fixed text as a `switch` function, and an exported `pathOf` that switches on the node's `$type`. The module holds no table: everything the classifier reads at run time is decided here.
+
+### `packages/codegen/src/emitters/overlays/portable/emit/project.ts::emitProjectionInProcess`
+
+Emits the reader module in a process that loads the pinned build (a child run under `tsconfig.pinned.json`), and returns its rendered text.
+
 ### `packages/codegen/src/emitters/overlays/portable/covered.ts::FamilyCoverage`
 
 A kind that reads as a family path that builds none of the kind, with that path covered: every case its slots allow reads as one of the path's refinements, so no read of the kind returns the family path itself. It names the kind's test-less read entry of the path, the refinement paths among the kind's readable entries, how many cases were read, and each case that two entries neither of which refines the other both take.
