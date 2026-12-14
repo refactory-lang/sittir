@@ -51,3 +51,56 @@ describe('a copy given a name', () => {
 		expect(raw.rules._expr).toMatchObject({ type: 'CHOICE', members: [symbol('a'), symbol('b'), symbol('c')] });
 	}, 60_000);
 });
+
+const KEY_BASE =
+	"module.exports = grammar({ name: 'demo', rules: { source: ($) => repeat(choice($.pair, $.short)), pair: ($) => seq($._key, ':', $.word), short: ($) => seq('!', $._key), _key: ($) => choice($.word, $.num, $.computed), word: () => /[a-z]+/, num: () => /[0-9]+/, computed: ($) => seq('[', $.word, ']') } });\n";
+
+const ONLY_WORD = "{ '.': narrow.except(match('num'), match('computed')) }";
+
+async function withKeyBase(bindings: string) {
+	const dir = mkdtempSync(join(tmpdir(), 'copy-narrow-'));
+	try {
+		const base = join(dir, 'base.js');
+		writeFileSync(base, KEY_BASE);
+		return await evaluateSittirGrammar(base, 'demo', '', undefined, { bindings });
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+	}
+}
+
+type Node = { readonly type: string; readonly name?: string; readonly content?: Node; readonly members?: readonly Node[] };
+
+const referenced = (node: Node): string => (node.type === 'ALIAS' ? referenced(node.content!) : node.name!);
+const armsOf = (node: Node): string[] => (node.type === 'CHOICE' ? node.members!.map(referenced) : [referenced(node)]);
+
+describe('a narrow in an edit of a copy', () => {
+	it('narrows the copy named for its own rules: entry', async () => {
+		const raw = await withKeyBase(`rules: { _key_short: () => edit(copy('_key', { name: '_key_short' }), ${ONLY_WORD}), short: ($) => seq('!', $._key_short) }`);
+		expect(armsOf(raw.rules._key_short as Node)).toEqual(['word']);
+		expect(armsOf(raw.rules._key as Node)).toEqual(['word', 'num', 'computed']);
+	}, 60_000);
+
+	it('narrows an unnamed copy made inside an entry of another name', async () => {
+		const raw = await withKeyBase(`rules: { short: ($) => seq('!', edit(copy('_key'), ${ONLY_WORD})) }`);
+		const held = referenced((raw.rules.short as Node).members![1]!);
+		expect(held).not.toBe('_key');
+		expect(armsOf(raw.rules[held] as Node)).toEqual(['word']);
+		expect(armsOf(raw.rules._key as Node)).toEqual(['word', 'num', 'computed']);
+	}, 60_000);
+
+	it('narrows a named copy made inside an entry of another name', async () => {
+		const raw = await withKeyBase(`rules: { short: ($) => seq('!', edit(copy('_key', { name: '_key_word' }), ${ONLY_WORD})) }`);
+		expect(referenced((raw.rules.short as Node).members![1]!)).toBe('_key_word');
+		expect(armsOf(raw.rules._key_word as Node)).toEqual(['word']);
+		expect(armsOf(raw.rules._key as Node)).toEqual(['word', 'num', 'computed']);
+	}, 60_000);
+
+	it('narrows a copy made inside an edit of another copy', async () => {
+		const raw = await withKeyBase(`rules: { short: ($) => seq('!', edit(copy('pair'), { '0': ($, member) => edit(copy('_key'), ${ONLY_WORD}) })) }`);
+		const pairCopy = raw.rules[referenced((raw.rules.short as Node).members![1]!)] as Node;
+		const held = referenced(pairCopy.members![0]!);
+		expect(held).not.toBe('_key');
+		expect(armsOf(raw.rules[held] as Node)).toEqual(['word']);
+		expect(armsOf(raw.rules._key as Node)).toEqual(['word', 'num', 'computed']);
+	}, 60_000);
+});

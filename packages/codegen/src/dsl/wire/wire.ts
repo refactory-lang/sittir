@@ -1535,7 +1535,7 @@ export function wireQueueMerge(entry: MergePlaceholder): void {
 }
 
 export function wireQueueNarrow(entry: NarrowPlaceholder, path: string): void {
-	const owner = currentContext?.currentRuleKind;
+	const owner = currentContext?.editing.at(-1) ?? currentContext?.currentRuleKind;
 	if (currentContext?.layer === undefined || owner === null || owner === undefined)
 		throw new Error(`narrow at '${path}': a narrow entry applies in a layer pass, as an edits entry`);
 	currentContext.layer.narrows.push({ owner, path, direction: entry.direction, admits: entry.admits });

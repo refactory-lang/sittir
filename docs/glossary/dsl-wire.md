@@ -1587,7 +1587,7 @@ Queues a lead entry for the layer's whole-grammar phase, its list the kind whose
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireQueueNarrow`
 
-Queues a `narrow` entry for the layer's whole-grammar phase, as a `verbs/narrow.ts::NarrowEntry` of the kind whose callback is running, with its path. Outside a layer pass the entry has no phase to run in, so it throws.
+Queues a `narrow` entry for the layer's whole-grammar phase, as a `verbs/narrow.ts::NarrowEntry` with its path. Its owner is the copy whose body the running edit changes, the innermost of the context's `editing` copies, so `edit(copy(x), { '.': narrow(…) })` narrows the copy wherever it is made: in its own `rules:` entry, inside an entry of another name, named or not, or inside an edit of another copy. Outside any copy edit the owner is the kind whose callback is running. Outside a layer pass the entry has no phase to run in, so it throws.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::WireContext::editedMints`
 
