@@ -1393,19 +1393,27 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             self.flushed_template = Some(payload.set);
         }
         let text = self.payload_text(payload);
-        let breaks = text.contains('\n');
-        let comment = trivia || line_end.is_some();
-        let between_items = breaks && comment && !self.open_lists.is_empty() && {
+        let between_items = !self.open_lists.is_empty() && self.note_list_gap(text, own_gap, trivia || line_end.is_some());
+        let facts = O::LAYS_OUT.then_some(GapFacts { explicit: self.seam_explicit, between_items });
+        self.write_as(text.as_bytes(), facts);
+    }
+
+    /// Tells the innermost watched list about the gap `text`, and returns
+    /// whether it is a comment's line break standing in that list's own gap.
+    fn note_list_gap(&mut self, text: &str, own_gap: bool, comment: bool) -> bool {
+        if !text.contains('\n') {
+            return false;
+        }
+        let between_items = comment && {
             let levels = self.levels();
             self.open_lists.last().is_some_and(|list| list.gap_levels == levels)
         };
-        if (own_gap && breaks) || between_items {
+        if own_gap || between_items {
             if let Some(broken) = self.open_lists.last_mut().and_then(|list| list.broken.as_mut()) {
                 *broken = true;
             }
         }
-        let facts = GapFacts { explicit: self.seam_explicit, between_items };
-        self.write_as(text.as_bytes(), Some(facts));
+        between_items
     }
 
     /// Merges a mark's payload into the held one: a stronger mark replaces a
@@ -1653,7 +1661,9 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         let end = self.document && side == crate::options::Side::After;
         let floor = self.seam_token == Some(SeamToken::Lexeme) || (!end && self.line_end_held == Some(crate::render::LineHold::Terminated) && self.held_breaks());        if !(floor && self.seam.is_some_and(|held| held >= gap.rank())) {
             self.set_payload(Payload { set: gap, pick: gap });
-            self.seam_explicit = strength.is_explicit();
+            if O::LAYS_OUT {
+                self.seam_explicit = strength.is_explicit();
+            }
             self.seam_strength = strength;
             self.seam_is_flank = false;
             self.seam_token = None;
@@ -1672,7 +1682,9 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         if self.glued.is_some_and(|glued| glued.refuses(strength == SeamStrength::Trivia, breaks)) {
             return false;
         }
-        self.seam_explicit = (self.seam.is_some() && self.seam_explicit) || strength.is_explicit();
+        if O::LAYS_OUT {
+            self.seam_explicit = (self.seam.is_some() && self.seam_explicit) || strength.is_explicit();
+        }
         if let Some(current) = self.seam {
             let keeps = match strength.weight().cmp(&self.seam_strength.weight()) {
                 std::cmp::Ordering::Less => true,
@@ -1907,20 +1919,24 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
     fn separator_at(&mut self, site: crate::types::SiteId) {
         debug_assert!(self.options.is_some(), "a render that writes option sites must attach the resolved options");
         if let Some(options) = self.options {
-            let strength = if options.is_named(site) { SeamStrength::Named } else { SeamStrength::Declared };
+            // `Named` weighs what `Declared` does and differs only in being
+            // asked for, which only a layout reads.
+            let strength = if O::LAYS_OUT && options.is_named(site) { SeamStrength::Named } else { SeamStrength::Declared };
             self.site_with(options.site_arm(site).arm, strength);
         }
     }
 
-    fn list_open(&mut self, trailing_if_broken: bool) {
+    fn list_open(&mut self, trailing_if_broken: bool) -> bool {
         if O::LAYS_OUT {
             self.inner.list_open();
         }
-        if O::LAYS_OUT || trailing_if_broken || !self.open_lists.is_empty() {
+        let follows = O::LAYS_OUT || trailing_if_broken || !self.open_lists.is_empty();
+        if follows {
             let broken = (!O::LAYS_OUT && trailing_if_broken).then_some(false);
             let gap_levels = self.levels();
             self.open_lists.push(OpenList { gap_levels, broken });
         }
+        follows
     }
 
     fn list_gap(&mut self, place: crate::output::ListPlace, site: Option<crate::types::SiteId>) {

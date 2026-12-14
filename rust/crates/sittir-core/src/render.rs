@@ -719,8 +719,12 @@ pub trait RenderSink {
         self.site_at(site);
     }
     /// A list with items opens, before its head gap. `trailing_if_broken`
-    /// says it will ask `trailing_if_broken` at its end.
-    fn list_open(&mut self, _trailing_if_broken: bool) {}
+    /// says it will ask `trailing_if_broken` at its end. Returns whether the
+    /// sink follows the list; `list_gap` and `list_close` are called only for
+    /// a list it follows.
+    fn list_open(&mut self, _trailing_if_broken: bool) -> bool {
+        false
+    }
     /// Which gap of the open list comes next, and the site that spells it.
     fn list_gap(&mut self, _: crate::output::ListPlace, _: Option<crate::types::SiteId>) {}
     /// The open list closes, after its tail gap.
