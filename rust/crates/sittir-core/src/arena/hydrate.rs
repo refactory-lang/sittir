@@ -203,6 +203,8 @@ struct Beside {
     presence: Option<crate::read::Presence>,
     /// Whether its row is written. A record always is (`OpenRun::writes`).
     kept: bool,
+    /// Whether it is at the top of its holder's run: met with no row open.
+    top: bool,
     /// Whether a leaf cell of its holder states every fact its row holds:
     /// its `TextRef` the row's kind, its slot the row's field and named flag
     /// (`CellShape::shows_named`), the source whether it abuts the next
@@ -338,8 +340,12 @@ struct OpenRun {
     /// as the written run does (`Hydration::end_apart`).
     apart: Vec<(super::NodeSite, crate::layout_kinds::LayoutKinds, u32)>,
     /// The entries at the top of the run, in run order: each one met with no
-    /// row open (`OpenRun::meet`).
-    tops: Vec<usize>,
+    /// row open (`OpenRun::meet`), with the site of the cell naming it where
+    /// it is a child record a cell names, once `leave_named_out` finds it.
+    tops: Vec<(usize, Option<CellSite>)>,
+    /// Whether a leaf cell of the record states a row of its run
+    /// (`Beside::stated`).
+    stated: bool,
 }
 
 impl OpenRun {
@@ -347,7 +353,7 @@ impl OpenRun {
     /// whose walk ended, emptied.
     fn reopened(spare: Option<Box<OpenRun>>, at: Address, entering: Option<(NodeIndex, NodeFacts)>, own: i32, within: bool) -> Box<OpenRun> {
         let Some(mut run) = spare else {
-            return Box::new(OpenRun { at, index: entering.map(|(index, _)| index), facts: entering.map(|(_, facts)| facts), entries: Vec::new(), rows: Vec::new(), last: None, early: Vec::new(), beside: Vec::new(), passes: Vec::new(), met: Vec::new(), depth: own, own, within, units: Vec::new(), numbers: Vec::new(), numbered: false, at_site: None, cell: None, named: Vec::new(), apart: Vec::new(), tops: Vec::new() });
+            return Box::new(OpenRun { at, index: entering.map(|(index, _)| index), facts: entering.map(|(_, facts)| facts), entries: Vec::new(), rows: Vec::new(), last: None, early: Vec::new(), beside: Vec::new(), passes: Vec::new(), met: Vec::new(), depth: own, own, within, units: Vec::new(), numbers: Vec::new(), numbered: false, at_site: None, cell: None, named: Vec::new(), apart: Vec::new(), tops: Vec::new(), stated: false });
         };
         run.entries.clear();
         run.rows.clear();
@@ -361,7 +367,7 @@ impl OpenRun {
         run.apart.clear();
         run.tops.clear();
         (run.at, run.index, run.facts, run.last) = (at, entering.map(|(index, _)| index), entering.map(|(_, facts)| facts), None);
-        (run.depth, run.own, run.within, run.numbered, run.at_site, run.cell) = (own, own, within, false, None, None);
+        (run.depth, run.own, run.within, run.numbered, run.at_site, run.cell, run.stated) = (own, own, within, false, None, None, false);
         run
     }
 
@@ -410,9 +416,9 @@ impl OpenRun {
     /// one ending at or before its start, or a row holding entries that
     /// starts there or before.
     fn leave_named_out(&mut self, shape: Option<super::RecordShape>, held_by_error: bool) {
-        let rows = !(self.within || held_by_error || self.facts.is_some_and(|facts| facts.holds_error)) && self.beside.iter().any(|beside| beside.stated);
+        let rows = self.stated && !(self.within || held_by_error || self.facts.is_some_and(|facts| facts.holds_error));
         let Some(shape) = shape.filter(|_| rows || !self.named.is_empty()) else { return };
-        let tops = std::mem::take(&mut self.tops);
+        let mut tops = std::mem::take(&mut self.tops);
         self.named.sort_unstable_by_key(|&(_, at)| at);
         #[cfg(feature = "read-debug-checks")]
         {
@@ -425,31 +431,37 @@ impl OpenRun {
                     RunEntry::Record { .. } => 0,
                 };
             }
-            assert_eq!(tops, walked, "the entries a run's walk met with no row open are the run's top");
+            assert!(tops.iter().map(|&(entry, _)| entry).eq(walked), "the entries a run's walk met with no row open are the run's top");
+            assert!((0..self.entries.len()).all(|entry| self.beside[entry].top == tops.iter().any(|&(top, _)| top == entry)), "an entry is marked at the top where it is one");
         }
         let rows = rows
             && (0..self.entries.len()).all(|entry| match self.entries[entry] {
-                RunEntry::Row { facts, site, .. } if self.writes(entry) => site.is_some() && !(facts.missing || facts.holds_error || facts.extra) && tops.binary_search(&entry).is_ok(),
+                RunEntry::Row { facts, site, .. } if self.writes(entry) => site.is_some() && !(facts.missing || facts.holds_error || facts.extra) && self.beside[entry].top,
                 _ => true,
             });
-        let named = |at: Address| self.named.binary_search_by_key(&at, |&(_, at)| at).ok().map(|found| self.named[found].0);
-        let site_of = |entry: usize| match self.entries[entry] {
-            RunEntry::Record { at } => named(at),
-            RunEntry::Row { site, .. } if self.writes(entry) => site,
-            RunEntry::Row { .. } => None,
-        };
-        let mut last = None;
-        let in_order = tops.iter().filter_map(|&entry| site_of(entry)).all(|site| match shape.ranks.get(site.word as usize) {
-            Some(&rank) if rank < super::RecordShape::RANKED_TWICE && last.is_none_or(|last| last <= (rank, site.item)) => {
-                last = Some((rank, site.item));
-                true
+        let (mut last, mut in_order, mut at_top) = (None, true, 0);
+        for (entry, named) in &mut tops {
+            let site = match self.entries[*entry] {
+                RunEntry::Record { at } => {
+                    *named = self.named.binary_search_by_key(&at, |&(_, at)| at).ok().map(|found| self.named[found].0);
+                    at_top += usize::from(named.is_some());
+                    *named
+                }
+                RunEntry::Row { site, .. } if self.writes(*entry) => site,
+                RunEntry::Row { .. } => None,
+            };
+            let Some(site) = site else { continue };
+            match shape.ranks.get(site.word as usize) {
+                Some(&rank) if rank < super::RecordShape::RANKED_TWICE && last.is_none_or(|last| last <= (rank, site.item)) => last = Some((rank, site.item)),
+                _ => {
+                    in_order = false;
+                    break;
+                }
             }
-            _ => false,
-        });
-        let at_top = tops.iter().filter(|&&entry| matches!(self.entries[entry], RunEntry::Record { at } if named(at).is_some())).count();
-        if at_top == self.named.len() && in_order {
+        }
+        if in_order && at_top == self.named.len() {
             let mut next: Option<usize> = None;
-            for &entry in tops.iter().rev() {
+            for &(entry, named) in tops.iter().rev() {
                 if !self.writes(entry) {
                     continue;
                 }
@@ -459,7 +471,7 @@ impl OpenRun {
                     after_span.end <= span.start || (after_span.start <= span.start && self.holds_written(after))
                 });
                 let stated = match self.entries[entry] {
-                    RunEntry::Record { at } => named(at).is_some(),
+                    RunEntry::Record { .. } => named.is_some(),
                     RunEntry::Row { .. } => rows && self.beside[entry].stated,
                 };
                 if stated && !read_first {
@@ -472,6 +484,7 @@ impl OpenRun {
         }
         self.tops = tops;
     }
+
 
     /// Whether the entry at `entry` is a row holding a written entry.
     fn holds_written(&self, entry: usize) -> bool {
@@ -619,20 +632,22 @@ impl OpenRun {
         }
         if let Some(found) = self.early.iter().position(|&(index, ..)| index == kid.index) {
             let (_, at, edges) = self.early.swap_remove(found);
-            if self.rows.is_empty() {
-                self.tops.push(self.entries.len());
+            let top = self.rows.is_empty();
+            if top {
+                self.tops.push((self.entries.len(), None));
             }
             self.passes.extend(edges.map(|edges| (self.entries.len(), edges)));
             self.entries.push(RunEntry::Record { at });
-            self.beside.push(beside);
+            self.beside.push(Beside { top, ..beside });
             self.numbered = false;
             return;
         }
         let kept = self.rows.last().is_none_or(|&(open, _)| self.beside[open].kept);
-        self.beside.push(Beside { kept, ..beside });
+        let top = self.rows.is_empty();
+        self.beside.push(Beside { kept, top, ..beside });
         let entry = self.entries.len();
-        if self.rows.is_empty() {
-            self.tops.push(entry);
+        if top {
+            self.tops.push((entry, None));
         }
         self.numbered = false;
         self.entries.push(RunEntry::Row { facts, span: kid.span(), inner: 0, site: None });
@@ -1004,7 +1019,9 @@ impl<'a> Hydration<'a> {
         if let RunEntry::Row { site: described, facts, span, .. } = &mut open.entries[entry] {
             *described = Some(site);
             if let Some((kind, cell)) = leaf {
-                open.beside[entry].stated = facts.alias.is_none() && facts.kind == kind && facts.field == cell.field && facts.named == cell.shows_named(kind, named_kind) && facts.abuts_next == NodeFacts::abuts_next_in(text, *span);
+                let stated = facts.alias.is_none() && facts.kind == kind && facts.field == cell.field && facts.named == cell.shows_named(kind, named_kind) && facts.abuts_next == NodeFacts::abuts_next_in(text, *span);
+                open.beside[entry].stated = stated;
+                open.stated |= stated;
             }
         }
         Ok(())
@@ -1157,7 +1174,7 @@ impl<'a> Hydration<'a> {
         let depth = self.depth_of(kid.grammar);
         let aside = kid.entry();
         let kind = if kid.error() { KindId::ERROR } else { facts.stamped_kind() };
-        let beside = Beside { kind: kid.grammar, holder: kid.holder(), aside, extra: aside.then_some(kind), span: kid.span(), fixed_token_or_presence: false, presence: None, kept: true, stated: false, in_cell: false };
+        let beside = Beside { kind: kid.grammar, holder: kid.holder(), aside, extra: aside.then_some(kind), span: kid.span(), fixed_token_or_presence: false, presence: None, kept: true, top: false, stated: false, in_cell: false };
         if let Some(open) = self.open.last_mut() {
             open.meet(&kid, facts, depth, beside);
         }
@@ -1659,7 +1676,7 @@ mod tests {
 
     /// What placing reads of a child at `at` of a run, written.
     fn beside(at: u32) -> Beside {
-        Beside { kind: KindId(7), holder: true, aside: false, extra: None, span: Span { start: 2 * at, end: 2 * at + 1 }, fixed_token_or_presence: false, presence: None, kept: true, stated: false, in_cell: false }
+        Beside { kind: KindId(7), holder: true, aside: false, extra: None, span: Span { start: 2 * at, end: 2 * at + 1 }, fixed_token_or_presence: false, presence: None, kept: true, top: true, stated: false, in_cell: false }
     }
 
     /// A run whose entries are child records at its top, in the order the
@@ -1669,7 +1686,7 @@ mod tests {
         let mut run = OpenRun::reopened(None, Address(1), None, 0, false);
         for (at, &(word, item)) in (0..).zip(sites) {
             let record = Address(100 + at);
-            run.tops.push(run.entries.len());
+            run.tops.push((run.entries.len(), None));
             run.entries.push(RunEntry::Record { at: record });
             run.beside.push(beside(at));
             run.named.push((CellSite { word, item }, record));
@@ -1704,11 +1721,11 @@ mod tests {
     fn every_entry_stays_where_a_named_record_lies_below_the_run_s_top() {
         let mut run = OpenRun::reopened(None, Address(1), None, 0, false);
         let facts = NodeFacts { kind: KindId(8), field: None, alias: None, named: true, extra: false, missing: false, holds_error: false, abuts_next: false };
-        run.tops.push(0);
+        run.tops.push((0, None));
         run.entries.push(RunEntry::Row { facts, span: Span { start: 0, end: 4 }, inner: 1, site: None });
         run.beside.push(beside(0));
         run.entries.push(RunEntry::Record { at: Address(100) });
-        run.beside.push(beside(1));
+        run.beside.push(Beside { top: false, ..beside(1) });
         run.named.push((CellSite { word: 2, item: 0 }, Address(100)));
         assert_eq!(left_out(run, shape(1, &[0])), [false; 2]);
     }
