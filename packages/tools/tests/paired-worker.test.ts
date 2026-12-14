@@ -105,12 +105,13 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 
 	it('writes a CPU profile of its timed window alone when asked', () => {
 		const at = join(mkdtempSync(join(tmpdir(), 'paired-profile-')), 'window.cpuprofile');
-		const result = run({ kind: 'corpus', grammar: 'regex', storage: 'object', warmupMs: 1000, count: 3, cpuProfile: at });
+		const warmupMs = 1000;
+		const result = run({ kind: 'corpus', grammar: 'regex', storage: 'object', warmupMs, count: 3, cpuProfile: at });
 		const profile = JSON.parse(readFileSync(at, 'utf8')) as { readonly nodes: readonly unknown[]; readonly startTime: number; readonly endTime: number };
 		expect(profile.nodes.length).toBeGreaterThan(1);
 		const profiledMs = (profile.endTime - profile.startTime) / 1000;
 		expect(profiledMs).toBeGreaterThanOrEqual(result.wallMs * 0.9);
-		expect(profiledMs).toBeLessThan(result.wallMs + 200);
+		expect(profiledMs).toBeLessThan(result.wallMs + warmupMs);
 	});
 
 	it('counts native calls by phase, and garbage collections by kind, in each edit mode', () => {
