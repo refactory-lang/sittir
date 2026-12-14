@@ -8479,6 +8479,10 @@ The authoring surface for `spellings`: it builds a spelling choice from members 
 
 `tupleElements(element)`: a comma list whose first element always spells its comma, `seq(seq(element, ','), repeat(seq(element, ',')), optional(element))`. A list of one is `x,`, and a longer list ends with or without a trailing comma. A layer writes a tuple's elements with it where one element without a comma is another construct: python's and rust's `(x)` is a parenthesized expression, type or pattern, and only `(x,)` is a one-element tuple. It builds through each runtime's own `seq`, `repeat` and `optional` (`runtimeDsl`), so tree-sitter's CLI and `evaluate()` read the same rule.
 
+### `packages/codegen/src/dsl/dsl-authoring.ts::AuthoringEditSet`
+
+The type of one set an inline `edit(rule, ...sets)` takes: a map from a member path to what replaces that member. An entry is a rule, the replacing function `($, member) => rule` that `replace` takes, or an object such as a placeholder. Naming the function arm gives a grammar file's function entries their parameter types from context, as an `edits:` entry gets them through the layer's types; under a plain record type each parameter would be implicitly `any`. Wire's runtime type for the same map is `PatchMap`.
+
 ### `packages/codegen/src/dsl/enrich-shapes.ts::EnrichShape`
 
 One shape that enrich rewrote: its code, from the `ENRICH_SHAPES` table, and the name of the rule that held it.

@@ -197,3 +197,7 @@ The plan that builds a vocabulary.
 ### `packages/tools/src/vocabulary/plan.ts::restatedAt`
 
 The members a kind restates, which become its `Kind::restated`: those declared at the kind (its own, and those member-only stubs add there) that a kind above it on its inheritance line also declares, its refined-by value's line included, in codepoint order. They are exactly the keys of its parent type that it redeclares, base and augmentations together, so they are the keys its `SubKindOf` heritage names. Naming them stops TypeScript relating each one to the parent's member at the declaration, a check over deferred `Slot` types whose cost grows with everything else the checker has related; each grammar's restated-member test makes that check instead, at the grammar's concrete map.
+
+### `packages/tools/src/vocabulary/plan.ts::crossingsOf`
+
+Lists what crosses a sub-grammar boundary in the vocabulary plan: an alias whose target lies at another level than its own path, and a slot whose type spells kinds of two levels outside an `AnyWith` type. Declaration, expression and statement make up the host level; macro, pattern and type are each a level of their own. The plan carries the list as `crossings`, which `vocabulary-features --check` prints without failing, since a crossing is a finding to weigh rather than a drift.

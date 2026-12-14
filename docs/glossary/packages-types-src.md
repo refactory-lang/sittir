@@ -2976,6 +2976,10 @@ The package-clauses feature: a source file names the package it belongs to. It a
 
 The `Member` namespace of python's declarations. Its `Constructor` member adds `doc` to `declaration.member.constructor`: the docstring a constructor's body opens with, as a function's `doc` holds it.
 
+### `packages/types/src/vocabulary/features/python-declarations/declaration.ts::Declaration::Parameter::AnyWithPattern`
+
+The union a parameter list takes: a parameter, or, where the map composes python declarations, a pattern, since python's grammar reads a pattern where a parameter stands, as in the tuple parameter `def f((a, b)):`. Elsewhere the pattern arm is `Missing`, so the other languages' parameters stay parameters. Function, method, constructor, setter and lambda parameter lists take it.
+
 ### `packages/types/src/vocabulary/features/selection-initializers/index.ts::SelectionInitializers`
 
 The selection-initializers feature: a statement an `if` or a `switch` runs before it tests, scoped to the statement (C++17's selection statements with initializer, Go's simple statement before the condition). It adds the `initializer` member of `statement.if` and `statement.switch`. Go holds it, and on paper C++.
@@ -3107,3 +3111,123 @@ The trait-object namespace under bare-trait-objects, which holds the bare refine
 ### `packages/types/src/vocabulary/features/type-annotations/systems-types/bare-trait-objects/type.ts::Type::Dynamic::Bare`
 
 The `type.dynamic.bare` node: a trait object written without `dyn`. It holds the same `bounds` as `type.dynamic`. Rust's `B + Send` reads it, and so does a `?Sized` alone in a type position, which rustc reads as a trait object of that one bound. It is a refinement, not a spelling, because the bare form is one the language offers and rustc's AST keeps the difference, as with turbofish.
+
+### `packages/types/src/vocabulary/features/destructuring/tuple-patterns/pattern.ts::Pattern::Parenthesized`
+
+The `pattern.parenthesized` node: a pattern in parentheses, which binds as the pattern inside it does. It holds one `pattern`. Rust's `(p)` reads it, as rustc's `PatKind::Paren` holds it, while `(p,)` is a one-element `pattern.tuple`; the two bind differently, since with `t: (u8,)` the pattern `(a)` binds `a` to the whole tuple and `(b,)` binds `b` to its `u8`.
+
+### `packages/types/src/vocabulary/features/key-value-pairs/pattern.ts::Pattern::Object::Pair`
+
+The `pattern.object.pair` node: one entry of a pattern that matches by key, binding what it finds under `key` to the pattern in `value`. Typescript's `{ a: x }` in a destructuring pattern reads it, and so does python's `"a": x` in a mapping pattern, `case {"a": x}:`, which holds its pairs as a dict expression holds its own. It belongs to the key-value-pairs feature, which python composes, rather than to destructuring. Its key takes `V.Pattern.AnyWithExpression | string`, as its value does, so python's number keys, negative or complex, fit without a slot whose type spells kinds of two sub-grammars.
+
+### `packages/types/src/vocabulary/features/modules/javascript-modules/clause.ts::Clause::Import::Attribute::Legacy`
+
+The `clause.import.attribute.legacy` node: an import attribute clause written with `assert` where the current form writes `with`, as in `import j from './a.json' assert { type: 'json' };`. It holds the same `elements` as `clause.import.attribute`. tsc still parses the older keyword, keeps which one was written, and reports that `with` replaced it (TS2880), so a reread source keeps its keyword.
+
+### `packages/types/src/vocabulary/features/type-annotations/ambient-declarations/declaration.ts::Declaration::Module`
+
+Module declarations under ambient declarations: the `ambient` flag says a module was declared with `declare`, as typescript's `declare namespace N {}` is, stating its shape without emitting it. Its `Global` refinement is `declare global { … }`.
+
+### `packages/types/src/vocabulary/features/type-annotations/ambient-declarations/declaration.ts::Declaration::Module::Global`
+
+The `declaration.module.global` node: typescript's `declare global { … }`, which adds declarations to the global scope from inside a module. It holds the `statements` of its block, as a module does. It refines `declaration.module` because tsc reads it as a module declaration named `global` and flagged as a global augmentation.
+
+### `packages/types/src/vocabulary/features/type-annotations/ambient-declarations/declaration.ts::Declaration::Type::Class`
+
+Class declarations under ambient declarations: the `ambient` flag says a class was declared with `declare`, as in typescript's `declare class C {}`, which states its shape without emitting it.
+
+### `packages/types/src/vocabulary/features/type-annotations/ambient-declarations/declaration.ts::Declaration::Type::Enum`
+
+Enum declarations under ambient declarations: the `ambient` flag says an enum was declared with `declare`, as in typescript's `declare enum E { A }`, whose members exist at run time though no code for them is emitted.
+
+### `packages/types/src/vocabulary/features/type-annotations/ambient-declarations/declaration.ts::Declaration::Type::Interface`
+
+Interface declarations under ambient declarations: the `ambient` flag says an interface was written with `declare`, as in typescript's `declare interface I {}`. An interface emits nothing either way, so the flag records only what the source wrote.
+
+### `packages/types/src/vocabulary/features/type-annotations/ambient-declarations/declaration.ts::Declaration::Type::TypeAlias`
+
+Type alias declarations under ambient declarations: the `ambient` flag says an alias was written with `declare`, as in typescript's `declare type T = number;`. An alias emits nothing either way, so the flag records only what the source wrote.
+
+### `packages/types/src/vocabulary/features/type-annotations/ambient-declarations/declaration.ts::Declaration::Variable`
+
+Variable declarations under ambient declarations: the `ambient` flag says a variable was declared with `declare`, as in typescript's `declare const x: number;`, which states that it exists without giving it a value.
+
+### `packages/types/src/vocabulary/features/type-annotations/ambient-declarations/declaration.ts::Statement::Import::Alias`
+
+Import aliases under ambient declarations: the `ambient` flag says an alias was written after `declare`, as in `declare import A = N.B;`. Typescript's grammar parses that form, while tsc refuses it (TS1079, a `declare` modifier on an import declaration); the flag keeps what the source wrote so a reread source renders unchanged.
+
+### `packages/types/src/vocabulary/features/type-annotations/non-null-assertions/declaration.ts::Declaration::Member::Field::Definite`
+
+The `declaration.member.field.definite` node: a class field with a definite assignment assertion, `x!: number;`, which tells the checker the field is assigned before use though no initializer shows it. It holds what a field holds. A variable carries the same assertion as the `definite` flag instead.
+
+### `packages/types/src/vocabulary/features/type-annotations/non-null-assertions/declaration.ts::Declaration::Variable`
+
+Variable declarations under non-null assertions: the `definite` flag says a variable carries a definite assignment assertion, `let x!: number;`, which tells the checker it is assigned before use. A class field carries the same assertion as the `Field.Definite` refinement instead.
+
+### `packages/types/src/vocabulary/features/type-annotations/non-null-assertions/expression.ts::Expression::Cast::NonNull`
+
+The `expression.cast.non_null` node: typescript's postfix `x!`, asserting that a value is neither null nor undefined. It holds the `expression` asserted. It is a cast because, like `as`, it changes only the value's static type and emits nothing.
+
+### `packages/types/src/vocabulary/features/type-annotations/non-null-assertions/index.ts::NonNullAssertions`
+
+The non-null-assertions vocabulary feature: asserting that a value, or a variable before its assignment, is not null. It defines the postfix `x!` (`expression.cast.non_null`), the definite field `x!: T` (`declaration.member.field.definite`) and the variable's `definite` flag. It extends type annotations, and of the grammars only typescript composes it.
+
+### `packages/types/src/vocabulary/features/type-annotations/optional-members/declaration.ts::Declaration::Member::Field::Optional`
+
+The `declaration.member.field.optional` node: a class field marked optional, `x?: number;`, whose value may be absent. It holds what a field holds. A signature in an interface or object type, and a method or parameter, carries optionality as the `optional` flag instead.
+
+### `packages/types/src/vocabulary/features/type-annotations/static-types/type.ts::Type::Parenthesized`
+
+The `type.parenthesized` node: a type in parentheses, which means the type inside it. It holds one `type`. Typescript's `(A | B)[]` reads it, and so does rust's `(T)` in a type or a trait bound, while rust's `(T,)` is a one-element `type.tuple`.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Declaration::TypeParameter`
+
+The `type.declaration.type_parameter` node: the key a mapped type iterates, `K in T` in `{ [K in T]: V }`. It holds the `name` it binds and the `bounds` it ranges over. It is a declaration inside a type, as tsc's mapped type holds a type parameter declaration whose constraint is the keys' type.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Mapped::Mutable`
+
+The `type.mapped.mutable` node: a mapped type whose members drop `readonly`, `{ -readonly [K in T]: V }`. It holds what `type.mapped` holds; the path, not a slot, tells the modifier, as it does for every mapped refinement. Its `Optional` and `Required` refinements also set the members' optionality. The two axes are the two modifiers tsc keeps on a mapped type, its readonly token and its question token.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Mapped::Mutable::Optional`
+
+The `type.mapped.mutable.optional` node: a mapped type whose members drop `readonly` and become optional, `{ -readonly [K in T]?: V }`. It holds what `type.mapped` holds; the path tells both modifiers.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Mapped::Mutable::Required`
+
+The `type.mapped.mutable.required` node: a mapped type whose members drop both `readonly` and optionality, `{ -readonly [K in T]-?: V }`. It holds what `type.mapped` holds; the path tells both modifiers.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Mapped::Readonly`
+
+The `type.mapped.readonly` node: a mapped type whose members become readonly, `{ readonly [K in T]: V }`. It holds what `type.mapped` holds; the path, not a slot, tells the modifier. Its `Optional` and `Required` refinements also set the members' optionality.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Mapped::Readonly::Optional`
+
+The `type.mapped.readonly.optional` node: a mapped type whose members become readonly and optional, `{ readonly [K in T]?: V }`. It holds what `type.mapped` holds; the path tells both modifiers.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Mapped::Readonly::Required`
+
+The `type.mapped.readonly.required` node: a mapped type whose members become readonly and drop optionality, `{ readonly [K in T]-?: V }`. It holds what `type.mapped` holds; the path tells both modifiers.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Mapped::Optional`
+
+The `type.mapped.optional` node: a mapped type whose members become optional, `{ [K in T]?: V }`. It holds what `type.mapped` holds; the path, not a slot, tells the modifier.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Mapped::Required`
+
+The `type.mapped.required` node: a mapped type whose members drop optionality, `{ [K in T]-?: V }`. It holds what `type.mapped` holds; the path, not a slot, tells the modifier.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Operator::Keyof`
+
+The `type.operator.keyof` node: `keyof T`, the union of a type's keys. It holds the operand `type`, which, unlike the optional operand of `type.operator`, it requires.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Operator::Readonly`
+
+The `type.operator.readonly` node: `readonly T[]` or `readonly [A, B]`, an array or tuple type whose elements cannot be assigned. It holds the operand `type`, which, unlike the optional operand of `type.operator`, it requires.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Operator::Unique`
+
+The `type.operator.unique` kind: `unique symbol`, the type of one particular symbol value. Typescript's grammar reads it as a predefined type, so the kind is its text, with no operand slot, though tsc reads it as the `unique` operator applied to `symbol`.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Primitive::Symbol`
+
+The `type.primitive.symbol` kind: typescript's `symbol` type, the type of every symbol value. The kind is its text. A predefined type whose text is `symbol` reads it, and one whose text starts with `unique` reads `type.operator.unique` instead.
