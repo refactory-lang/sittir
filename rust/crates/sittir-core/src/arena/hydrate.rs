@@ -1750,6 +1750,13 @@ mod tests {
     }
 
     #[test]
+    fn records_are_left_out_where_their_cells_are_written_in_another_order_than_the_records() {
+        let mut run = run_naming(&[(2, 0), (3, 0), (4, 0)]);
+        run.named.reverse();
+        assert_eq!(left_out(run, shape(3, &[0, 1, 2])), [true; 3]);
+    }
+
+    #[test]
     fn every_entry_stays_where_the_cells_name_the_run_s_top_in_another_order() {
         assert_eq!(left_out(run_naming(&[(3, 0), (2, 0), (4, 0)]), shape(3, &[0, 1, 2])), [false; 3]);
         assert_eq!(left_out(run_naming(&[(2, 1), (2, 0)]), shape(1, &[0])), [false; 2], "a list's items out of item order");
