@@ -27,6 +27,8 @@ const SEQ = (...members: unknown[]) => ({ type: 'SEQ', members });
 const CHOICE = (...members: unknown[]) => ({ type: 'CHOICE', members });
 const FIELD = (name: string, content: unknown) => ({ type: 'FIELD', name, content });
 const ALIAS = (content: unknown, value: string, named = true) => ({ type: 'ALIAS', content, named, value });
+const REPEAT = (content: unknown) => ({ type: 'REPEAT', content });
+const BLANK = { type: 'BLANK' };
 
 const qualified = (separator: string, name: string, qualifier: unknown = FIELD('qualifier', SYM('word'))) => SEQ(qualifier, STRING(separator), FIELD('name', SYM(name)));
 
@@ -84,12 +86,12 @@ describe('a merge folds its kinds into one display node', () => {
 		expect(blockingCodes(raw)).toEqual(['merge-shape-differs']);
 	});
 
-	const nestedFolds = (outerA: unknown, outerB: unknown, rules: Record<string, unknown> = {}): RawGrammar =>
+	const outerFolds = (outerA: unknown, outerB: unknown, rules: Record<string, unknown> = {}): RawGrammar =>
 		({
 			...predictedRawGrammarOf({
 				program: SEQ(ALIAS(SYM('outer_a'), 'outer'), ALIAS(SYM('outer_b'), 'outer'), ALIAS(SYM('inner_b'), 'inner')),
-				outer_a: SEQ(STRING('('), FIELD('inner', outerA), STRING(')')),
-				outer_b: SEQ(STRING('('), FIELD('inner', outerB), STRING(')')),
+				outer_a: outerA,
+				outer_b: outerB,
 				inner_a: SEQ(FIELD('value', SYM('word')), STRING('!')),
 				inner_b: SEQ(FIELD('value', SYM('digits')), STRING('!')),
 				word: PATTERN('[a-z]+'),
@@ -101,7 +103,21 @@ describe('a merge folds its kinds into one display node', () => {
 				{ kind: 'merge', name: 'outer', kinds: ['outer_a', 'outer_b'] }
 			]
 		}) as RawGrammar;
+	const nestedFolds = (outerA: unknown, outerB: unknown, rules: Record<string, unknown> = {}): RawGrammar =>
+		outerFolds(SEQ(STRING('('), FIELD('inner', outerA), STRING(')')), SEQ(STRING('('), FIELD('inner', outerB), STRING(')')), rules);
 	const innerOf = (kind: string) => ALIAS(SYM(kind), 'inner');
+	const listOf = (item: unknown) => SEQ(FIELD('item', item), REPEAT(SEQ(STRING(','), FIELD('item', item))), CHOICE(STRING(','), BLANK));
+
+	it('refuses lists whose elements hold different kinds of another fold, as it refuses kinds whose slots do', () => {
+		const raw = outerFolds(listOf(innerOf('inner_a')), listOf(innerOf('inner_b')));
+		expect(storageNodeOf(assembleUnsurfaced(outerFolds(listOf(innerOf('inner_a')), listOf(innerOf('inner_a')))).nodeMap.nodes.get('outer_a')!).modelType).toBe('list');
+		expect(() => assembleUnsurfaced(raw)).toThrow(/merge-shape-differs: merge 'outer': outer_a holds inner_a of inner in \S+ and outer_b holds inner_b, which the run-time check cannot tell apart/);
+	});
+
+	it('takes lists whose elements hold the same kind of another fold', () => {
+		const { nodeMap } = assembleUnsurfaced(outerFolds(listOf(innerOf('inner_a')), listOf(innerOf('inner_a'))));
+		expect(nodeMap.nodes.get('outer')!.foldedKinds?.map((kind) => kind.kind)).toEqual(['outer_a', 'outer_b']);
+	});
 
 	it('refuses kinds that hold different kinds of another fold in one slot, since the run-time check places a node of that fold by its kind id alone', () => {
 		expect(() => assembleUnsurfaced(nestedFolds(innerOf('inner_a'), innerOf('inner_b')))).toThrow(
