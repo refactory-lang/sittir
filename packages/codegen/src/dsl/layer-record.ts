@@ -13,6 +13,7 @@ import type { PatchSite } from './wire/wire.ts';
 export type LayerRecords = Pick<
 	EvaluatedGrammar,
 	| 'options'
+	| 'layout'
 	| 'renderAs'
 	| 'visibleAs'
 	| 'reparseHosts'
@@ -104,6 +105,7 @@ function mergedPatchSites(inherited: readonly PatchSite[] | undefined, own: read
 
 const RECORD_MERGES: { readonly [K in keyof LayerRecords]-?: RecordMerge<K> } = {
 	options: mergedEntries,
+	layout: (inherited, own) => own ?? inherited,
 	renderAs: mergedEntries,
 	visibleAs: mergedEntries,
 	reparseHosts: (inherited, own) => own ?? inherited,

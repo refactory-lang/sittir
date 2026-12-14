@@ -6424,7 +6424,9 @@ export function coerceToResources(...input: T.Resources.LooseArgs): ReturnType<t
 		!Array.isArray(input[0]) &&
 		!('$type' in (input[0] as object)) &&
 		Object.keys(input[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (input[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (input[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.Resources))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildResources>;
@@ -6447,7 +6449,9 @@ export function coerceToElementValues(...input: T.ElementValues.LooseArgs): Retu
 		!Array.isArray(input[0]) &&
 		!('$type' in (input[0] as object)) &&
 		Object.keys(input[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (input[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (input[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.ElementValues))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildElementValues>;
@@ -6530,7 +6534,9 @@ export function coerceToEnumConstants(...input: T.EnumConstants.LooseArgs): Retu
 		!Array.isArray(input[0]) &&
 		!('$type' in (input[0] as object)) &&
 		Object.keys(input[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (input[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (input[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.EnumConstants))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildEnumConstants>;
@@ -6619,7 +6625,9 @@ export function coerceToVariableInitializers(
 		!Array.isArray(input[0]) &&
 		!('$type' in (input[0] as object)) &&
 		Object.keys(input[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (input[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (input[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.VariableInitializers))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildVariableInitializers>;

@@ -2405,3 +2405,19 @@ Every named precedence a rule body carries: the string value of each `prec` wrap
 ### `packages/codegen/src/dsl/wire/wire.ts::baseCopyBody`
 
 A `copy.base` copy's body, or the refusal. It selects its part from the upstream body in upstream's names, walks it there (`reachedUpstreamMints`), and only then takes the names now (`underCurrentNames`). The walk reads only the upstream bodies, never the layer's rules, so judging a copy evaluates nothing: it follows the rules enrich minted upstream (`WireContext::upstreamMints`) through their upstream bodies and stops at any rule upstream declares, which the copy shares as the grammar has it. A body that reaches an evicted upstream rule is `edit-entry-invalid` (the rule in `details.name`). The mints a base copy reaches are recorded (`WireContext::baseCopyMints`) and judged once the layer's rules settle (`refuseChangedBaseCopyMints`). A part that reaches nothing returns undefined, `copyPartOf` having refused it.
+
+### `packages/codegen/src/dsl/wire/options-block.ts::RunDeclaration`
+
+One run address an `options` block declares: its full path, the list's kind, the list slot and the item kind whose run it spaces, `_` for every kind with no run of its own.
+
+### `packages/codegen/src/dsl/wire/options-block.ts::LayoutConfig`
+
+A grammar's `layout` declaration, beside `options`: `newline: 'lists'` states that the gaps of a separated list may hold a line break. It is what admits the `width` render option.
+
+### `packages/codegen/src/dsl/wire/options-block.ts::listsMayBreak`
+
+Whether a grammar's `layout` declaration admits `width`. Absent, it does not; any shape other than `{ newline: 'lists' }` is refused, so a misspelt declaration cannot read as none.
+
+### `packages/codegen/src/dsl/wire/options-block.ts::runDeclarationsOf`
+
+The declarations of an `options` block that are run addresses, taken apart. A path holding a `run` segment in any other shape than `<kind>/<slot>:/(<item kind>)/run/after` is refused, since it would name no site.

@@ -185,6 +185,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			expectTestFailures: raw.expectTestFailures,
 			reparseHosts: raw.reparseHosts,
 			options: raw.options,
+			layout: raw.layout,
 			renderAs: raw.renderAs,
 			joins,
 			diagnostics: compilation.diagnostics

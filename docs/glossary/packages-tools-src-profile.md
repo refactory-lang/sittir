@@ -446,6 +446,10 @@ The kind whose fixed rows include the row (`render`, `hydration`, `library`), or
 
 The given kinds in `KINDS` order, each once.
 
+### `packages/tools/src/profile/paired-inputs.ts::namedKinds`
+
+A render input with its kind ids replaced by the kind names `names` gives them, for the digest that says two versions rendered the same input. A grammar change that adds a symbol renumbers every kind after it, so two trees hold one source under different numbers. Each tree names its own input by its own `KIND_NAMES`. A kind id is held by `$type`, by a number in a `_slot` value or its array, and by a layout entry's `leading`, `trailing` and `separator`; a layout entry's `item` is an index and stays. A number no kind has stays too, so a mistake here makes two inputs differ rather than match. The render workload's output identity is compared as before.
+
 ### `packages/tools/src/profile/paired-workloads.ts::EntryHashes`
 
 One entry's output: the hash of its render, absent when the batch skipped the renders, and of each edit's render, by member key.
