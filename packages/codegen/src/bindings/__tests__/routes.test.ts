@@ -3,7 +3,7 @@ import type { ModelSlot } from '@sittir/model/node-model-portable';
 import { type GrammarInput, type ModelNode, type Vocabulary, type VocabularySlot, canonicalFacts, derive, envelopeTargets, formsOf, readBindings, resolveFlags, resolveRoutes, unenteredForms, vocabularyDiagnostics } from '../index.ts';
 import { guaranteedBy, writesText } from '../routes.ts';
 import { isNamedSlot } from '../facts.ts';
-import { EMPTY_VOCABULARY } from '../../__tests__/helpers/vocabulary.ts';
+import { EMPTY_VOCABULARY, flagVocabulary } from '../../__tests__/helpers/vocabulary.ts';
 
 const slot = (name: string, kinds: readonly string[], extra: Partial<ModelSlot> = {}): ModelSlot => ({
 	name,
@@ -119,6 +119,8 @@ const MODEL = [
 	node('params_items', [slot('item', ['identifier'], { multiple: true })], { modelType: 'list', elementKinds: ['identifier'] }),
 	node('tuple_items', [slot('item', ['identifier'], { multiple: true })], { modelType: 'list', elementKinds: ['identifier'], list: { trailing: 'optional', separator: ',', singleElementNeedsTrailing: true } }),
 	node('call_items', [slot('item', ['identifier'], { multiple: true })], { modelType: 'list', elementKinds: ['identifier'], list: { trailing: 'optional', separator: ',' } }),
+	node('rest'),
+	node('lone_items', [slot('item', ['identifier', 'rest'], { multiple: true })], { modelType: 'list', elementKinds: ['identifier', 'rest'], list: { trailing: 'optional', separator: ',', singleElementNeedsTrailing: true, singleElementNoTrailingKinds: ['rest'] } }),
 	node('fixed_items', [slot('item', ['identifier'], { multiple: true })], { modelType: 'list', elementKinds: ['identifier'], list: { trailing: 'mandatory', separator: ';' } }),
 	node('twin_mid', [slot('detail', ['identifier'], { required: false })]),
 	node('_plain_text', [], { modelType: 'pattern' }),
@@ -2217,15 +2219,7 @@ describe('a claim on an anonymous token', () => {
 });
 
 describe('a list\'s trailing separator', () => {
-	const FLAGGED: Vocabulary = {
-		kinds: new Map(),
-		namespaces: new Set(), aliases: [], shortened: new Set(),
-		flags: new Set(['trailingComma']),
-		synonyms: { levels: new Map(), flags: new Map() },
-		slots: () => new Map([['trailingComma', { optional: true, flag: true }]]),
-		featuresOf: () => new Set(),
-		composedAs: () => FLAGGED
-	};
+	const FLAGGED = flagVocabulary('trailingComma');
 	const slotsOf = async (bindings: string, kind: string) => {
 		const input = await grammar(bindings);
 		return resolveRoutes({ ...input, bindings: resolveFlags(input.bindings, FLAGGED, input.model) }).slots.get(kind) ?? [];
@@ -2244,6 +2238,18 @@ describe('a list\'s trailing separator', () => {
 			name: 'trailingComma',
 			delimiter: 2,
 			items: { owner: 'tuple_items', slot: 'item' },
+			path: undefined,
+			flag: true
+		});
+	});
+
+	it('reads one item of a kind the list writes alone without its separator as the flag, beside two items or more', async () => {
+		expect((await slotsOf('(lone_items "," @trailingComma .) @pattern.tuple', 'lone_items')).find((m) => m.name === 'trailingComma')).toEqual({
+			route: 'delimiter',
+			name: 'trailingComma',
+			delimiter: 2,
+			items: { owner: 'lone_items', slot: 'item' },
+			singleElementNoTrailingKinds: ['rest'],
 			path: undefined,
 			flag: true
 		});

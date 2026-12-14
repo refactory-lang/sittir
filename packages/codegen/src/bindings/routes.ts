@@ -81,7 +81,7 @@ export type SlotRoute = (
 			readonly multiple: boolean;
 			readonly path: readonly SlotStep[] | undefined;
 	  }
-	| { readonly route: 'delimiter'; readonly name: string; readonly delimiter: Delimiter; readonly items?: SlotStep; readonly path: readonly SlotStep[] | undefined }
+	| { readonly route: 'delimiter'; readonly name: string; readonly delimiter: Delimiter; readonly items?: SlotStep; readonly singleElementNoTrailingKinds?: readonly string[]; readonly path: readonly SlotStep[] | undefined }
 ) & { readonly flag?: true; readonly spelled?: true; readonly list?: boolean; readonly readOnly?: true };
 
 export const readsList = (route: SlotRoute, slotHoldsList: boolean): boolean => route.list ?? slotHoldsList;
@@ -795,12 +795,13 @@ function delimiterRouteOf(slot: Extract<DeepSlot, { readonly route: 'presence' }
 	if (list === undefined || chain === undefined || slot.anchor !== 'last' || !separated)
 		throw new Error(`bindings: ${list?.kind ?? slot.owner}'s ${name} anchors the token "${slot.token}"; an anchored token names a list's own optional separator after its last item`);
 	const items = list.list?.singleElementNeedsTrailing === true ? listItems(list) : undefined;
+	const lone = list.list?.singleElementNoTrailingKinds;
 	return {
 		route: 'delimiter',
 		name,
 		delimiter: Delimiter.Trailing,
 		path: slot.via.length === 0 ? undefined : chain.steps,
-		...(items === undefined ? {} : { items: stepOf(list.kind, items.name, null) }),
+		...(items === undefined ? {} : { items: stepOf(list.kind, items.name, null), ...(lone === undefined ? {} : { singleElementNoTrailingKinds: lone }) }),
 		...flagOf(slot)
 	};
 }

@@ -2018,7 +2018,7 @@ The delimiter of a `delimiter` route.
 
 ### `packages/codegen/src/bindings/routes.ts::SlotRoute::items`
 
-The step to a `delimiter` route's items, when they sit at a path of their own.
+The step to a `delimiter` route's items, set where one item alone still writes the separator: there the separator reads as the flag only beside a second item, or beside one item of a kind in `singleElementNoTrailingKinds`.
 
 ### `packages/codegen/src/bindings/routes.ts::MountHolder`
 
@@ -2066,7 +2066,7 @@ The flag paths of a vocabulary: each path with its segment and flag.
 
 ### `packages/codegen/src/bindings/facts.ts::ModelList`
 
-A list's facts: its trailing delimiter, its separator, and whether a single element still takes a trailing separator.
+A list's facts: its trailing delimiter, its separator, whether a single element still takes a trailing separator, and the kinds whose lone element does not.
 
 ### `packages/codegen/src/bindings/facts.ts::ModelList::separator`
 
@@ -2119,6 +2119,10 @@ The fields the kind's form spells as one fixed word, by the kind that spells eac
 ### `packages/codegen/src/bindings/facts.ts::ClaimFact::part`
 
 The path whose part the claimed kind's text reads as, from the pattern's `#set! part "<path>"` directive at its top. A part claim names no kind: an outer claim of the same path already names the kind its pattern captures, and the part claim says only how that kind's text reads. So kind renames and merges leave it out.
+
+### `packages/codegen/src/bindings/facts.ts::ModelList::singleElementNoTrailingKinds`
+
+The kinds whose element, alone in the list, is written without the trailing separator every other lone element takes. Absent when the list has none.
 
 ### `packages/codegen/src/bindings/routes.ts::readEntriesLookup`
 
@@ -2219,6 +2223,14 @@ Keeps a `nested` route's `holds` only where a route of another name lands on the
 ### `packages/codegen/src/bindings/routes.ts::partsOf`
 
 Each read kind whose claim declares a part, to that part's path. The build table's seat stamp and the exact slot sets both read this one derivation.
+
+### `packages/codegen/src/bindings/routes.ts::SlotRoute::singleElementNoTrailingKinds`
+
+On a `delimiter` route with `items`, the list's kinds whose element, alone, is written without the separator. One such element followed by the separator reads as the flag; one element of any other kind always writes the separator, so it is no flag.
+
+### `packages/codegen/src/bindings/routes.ts::delimiterRouteOf`
+
+Routes a capture of a list's own optional separator after its last item (`"," @flag .`) as a `delimiter` route for the Trailing bit, at the chain's steps when the capture sits below the claimed kind. Where one element alone still takes the separator, the route carries the step to the list's items and the kinds whose lone element writes none, so the flag reads the separator only where it is optional. An anchored token that is not the list's own optional separator, or that sits on no list, is refused.
 
 ### `packages/codegen/src/bindings/vocabulary.ts::DeclaredAlias`
 

@@ -367,7 +367,7 @@ A supertype's shape: its subtypes, node references only, in declaration order (t
 
 ### `packages/model/src/node-model.ts::ListShape`
 
-A separated list's shape: its slots, whether it is non-empty, its leading and trailing delimiters, its default delimiter, its separator and the kind names of its separator candidates, its element kinds and seats, its template layout, flag tokens and slot defaults.
+A separated list's shape: its slots, whether it is non-empty, its leading and trailing delimiters, its default delimiter, whether one element alone still takes the trailing separator and the kinds whose lone element does not, its separator and the kind names of its separator candidates, its element kinds and seats, its template layout, flag tokens and slot defaults.
 
 ### `packages/model/src/node-model.ts::AliasShape`
 
@@ -599,7 +599,7 @@ One family a kind covers, as written: its path, the cases the family allows, the
 
 ### `packages/model/src/node-model-portable.ts::PortableSlotRoute`
 
-A slot route as the portable node model writes it, by route: `slot` (the slot's name and an except list), `kind`, `presence` (its token), `nested` (its parent and slot) or `delimiter`, each with its name and path, and a flag or spelled marker where the route has one.
+A slot route as the portable node model writes it, by route: `slot` (the slot's name and an except list), `kind`, `presence` (its token), `nested` (its parent and slot) or `delimiter` (its delimiter, and the step to its items with the kinds whose lone element writes no separator, where one element alone still writes it), each with its name and path, and a flag or spelled marker where the route has one.
 
 ### `packages/model/src/node-model.ts::DELIMITER_PREFERENCE_KEYS`
 

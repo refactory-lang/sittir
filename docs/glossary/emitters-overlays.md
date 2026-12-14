@@ -114,7 +114,11 @@ A read entry as the routes model writes it: its vocabulary path, placement, pins
 
 ### `packages/codegen/src/emitters/overlays/portable/node-model.ts::slotRecord`
 
-A member route as the routes model writes it: its name, its route kind and that route's own facts, a slot by name, and `null` for a build path it has none of.
+A member route as the routes model writes it: its name and route kind with `routeRecord`'s facts, and `flag` and `spelled` where the route carries them.
+
+### `packages/codegen/src/emitters/overlays/portable/node-model.ts::routeRecord`
+
+A member route's own facts as the routes model writes them, by route kind: a slot by name, a `delimiter` route's items and lone-element kinds where it has them, and `null` for a build path it has none of.
 
 ### `packages/codegen/src/emitters/overlays/portable/read-tests.ts::readTestOf`
 
@@ -222,7 +226,7 @@ The read entries an emitter writes, each read once: the first, in the order give
 
 ### `packages/codegen/src/emitters/overlays/portable/flags.ts::flagPlansOf`
 
-One kind's flags, each as the plan that tests it on a node of the kind. A member flag lowers its route: each step before the last becomes a `child` step over that step's slot by its number, keeping its anchor, and the last slot gives the leaf, presence for a flag slot, `keywordTestOf` for a keyword, and an `is` over the slot for a captured kind. A flag the kind's own form spells (`SlotRoute.spelled`) always holds, `{ op: 'and', of: [] }`; any other route with no path is refused. A claim flag lowers its read test when the test is node-local (no placement, no context condition); otherwise it depends on the node's context and is `null`, which a query refuses by name. A claim flag whose test still compares the node's own text, one no fixed text decided, is refused: a where plan reads no node's own text. A flag declared by several routes lists each distinct plan once and `or`s them. A flag both declared on the node and by a contextual claim is refused, as is a route that reaches no slot.
+One kind's flags, each as the plan that tests it on a node of the kind. A member flag lowers its route: each step before the last becomes a `child` step over that step's slot by its number, keeping its anchor, and the last slot gives the leaf, presence for a flag slot, `keywordTestOf` for a keyword, and an `is` over the slot for a captured kind. A `delimiter` route tests the list's Trailing stamp; where one element alone still writes the separator (`SlotRoute.items`), the stamp counts only beside two items or more, or beside one item of a kind the list writes alone without it (`SlotRoute.singleElementNoTrailingKinds`, an `is` over the items). The `is` exists only on a list that has such kinds, and runs only when the count fails. A flag the kind's own form spells (`SlotRoute.spelled`) always holds, `{ op: 'and', of: [] }`; any other route with no path is refused. A claim flag lowers its read test when the test is node-local (no placement, no context condition); otherwise it depends on the node's context and is `null`, which a query refuses by name. A claim flag whose test still compares the node's own text, one no fixed text decided, is refused: a where plan reads no node's own text. A flag declared by several routes lists each distinct plan once and `or`s them. A flag both declared on the node and by a contextual claim is refused, as is a route that reaches no slot.
 
 ### `packages/codegen/src/emitters/overlays/portable/flags.ts::slotFlagsOf`
 

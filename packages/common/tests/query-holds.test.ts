@@ -84,6 +84,26 @@ describe('holds', () => {
 		expect(holds({ op: 'delimiter', delimiter: 2 }, { texts, delimiters: () => [] })).toBe(false);
 	});
 
+	it('holds a trailing separator on one item only when that item is of a kind the list writes alone without it', () => {
+		const ITEMS = { slots: { [DEF]: 2 } };
+		const REST = 61;
+		const WORD = 62;
+		const trailing: QueryPlan = {
+			op: 'and',
+			of: [
+				{ op: 'delimiter', delimiter: 2 },
+				{ op: 'or', of: [{ op: 'count', min: 2, ...ITEMS }, { op: 'is', types: [REST], ...ITEMS }] }
+			]
+		};
+		const read = (items: readonly number[], delimiter: number): boolean =>
+			holds(trailing, { texts, count: () => items.length, types: () => items, delimiters: () => [delimiter] });
+		expect(read([REST], 2)).toBe(true);
+		expect(read([REST], 0)).toBe(false);
+		expect(read([WORD], 2)).toBe(false);
+		expect(read([WORD, REST], 2)).toBe(true);
+		expect(read([WORD, REST], 0)).toBe(false);
+	});
+
 	it('refuses a count or delimiter leaf when the caller reads no counts or stamps', () => {
 		expect(() => holds({ op: 'count', min: 1, ...NAME }, subjects)).toThrow(/count/);
 		expect(() => holds({ op: 'delimiter', delimiter: 2 }, subjects)).toThrow(/delimiter/);

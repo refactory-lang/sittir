@@ -185,6 +185,7 @@ export interface ModelList {
 	readonly trailing: ListDelimiter;
 	readonly separator?: string;
 	readonly singleElementNeedsTrailing?: true;
+	readonly singleElementNoTrailingKinds?: readonly string[];
 }
 
 export const isFixedText = (node: ModelNode | undefined): node is ModelNode & { readonly text: string } =>
