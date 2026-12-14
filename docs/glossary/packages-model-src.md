@@ -339,7 +339,7 @@ What a slot holds that the record writes: its name and property name, whether it
 
 ### `packages/model/src/node-model.ts::NodeShape`
 
-What every node holds that the record writes: its kind, model type, type name, `ir` key and exportedness, its builder paths, whether it is seated, a unit, a layout kind, anonymous or a leaf, where it was renamed or split from, the kinds folded into it, its kind id, the variant it belongs to, and its factory facts.
+What every node holds that the record writes: its kind, model type, type name, `ir` key and exportedness, its builder paths, whether it is seated, a unit, a layout kind, anonymous or a leaf, hidden, where it was renamed or split from and whether it is a clone, the kinds folded into it, its kind id, the variant it belongs to, and its factory facts.
 
 ### `packages/model/src/node-model.ts::CompoundShape`
 

@@ -23,6 +23,8 @@ const node = (kind: string, slots: readonly ModelSlot[] = [], extra: Partial<Mod
 	layout: false,
 	seated: false,
 	anon: false,
+	hidden: false,
+	clone: false,
 	slots,
 	subtypes: [],
 	defaultSubtype: null,
@@ -258,7 +260,7 @@ describe("a base's claim on its clones", () => {
 		const input = await grammar(bindings.join('\n'));
 		const base = input.model.get('function_definition')!;
 		const model = new Map(input.model);
-		for (const kind of ['constructor_declaration', 'lambda_definition']) model.set(kind, { ...base, kind, splitFrom: 'function_definition' });
+		for (const kind of ['constructor_declaration', 'lambda_definition']) model.set(kind, { ...base, kind, splitFrom: 'function_definition', clone: true });
 		return { ...input, model };
 	};
 
@@ -403,33 +405,75 @@ describe('resolveRoutes', () => {
 		expect(routes.readEntries.get('parameter')?.map((e) => e.vocab)).toEqual(['declaration.parameter']);
 	});
 
-	it("decides a literal claim on the clone its split named, and still tests it on the kind the clone was split from", async () => {
-		const input = await grammar(['(meth) @declaration.method', '((meth name: (identifier) @name) @declaration.constructor (#eq? @name "constructor"))'].join('\n'));
-		const clone = node('constructor_declaration', [slot('deco', ['decorator'], { required: false })], { splitFrom: 'meth' });
-		const routes = resolveRoutes({ ...input, model: new Map([...input.model, [clone.kind, clone]]) });
-		expect(routes.readEntries.get('constructor_declaration')?.map((e) => [e.vocab, e.decided])).toEqual([
-			['declaration.constructor', true],
-			['declaration.method', undefined]
-		]);
+	it("reads a literal claim's split through the split's own claim, and still tests the literal claim on the kind the split was copied from", async () => {
+		const input = await grammar(['(meth) @declaration.method', '((meth name: (identifier) @name) @declaration.constructor (#eq? @name "constructor"))', '(constructor_declaration) @declaration.constructor'].join('\n'));
+		const split = node('constructor_declaration', [slot('deco', ['decorator'], { required: false })], { splitFrom: 'meth' });
+		const routes = resolveRoutes({ ...input, model: new Map([...input.model, [split.kind, split]]) });
+		expect(routes.readEntries.get('constructor_declaration')?.map((e) => [e.vocab, e.decided, e.splitCopy])).toEqual([['declaration.constructor', undefined, undefined]]);
 		expect(routes.readEntries.get('meth')?.find((e) => e.vocab === 'declaration.constructor')?.decided).toBeUndefined();
-		expect(routes.readEntries.get('meth')?.find((e) => e.vocab === 'declaration.constructor')?.splitClone).toBe('constructor_declaration');
-		expect(routes.readEntries.get('constructor_declaration')?.map((e) => e.splitClone)).toEqual([undefined, undefined]);
+		expect(routes.readEntries.get('meth')?.find((e) => e.vocab === 'declaration.constructor')?.splitCopy).toBe('constructor_declaration');
+	});
+
+	it('decides a literal claim on the hidden split its claim names, a form of the kind it was copied from', async () => {
+		const input = await grammar(['(_meth) @declaration.method', '((_meth name: (identifier) @name) @declaration.constructor (#eq? @name "constructor"))'].join('\n'));
+		const owner = node('_meth', MODEL.find((n) => n.kind === 'meth')!.slots);
+		const split = node('_constructor_declaration', [slot('deco', ['decorator'], { required: false })], { splitFrom: '_meth', hidden: true });
+		const routes = resolveRoutes({ ...input, model: new Map([...input.model, [owner.kind, owner], [split.kind, split]]) });
+		expect(routes.readEntries.get('_constructor_declaration')?.map((e) => [e.vocab, e.decided, e.splitCopy])).toEqual([
+			['declaration.constructor', true, undefined],
+			['declaration.method', undefined, undefined]
+		]);
+		expect(routes.readEntries.get('_meth')?.find((e) => e.vocab === 'declaration.constructor')?.splitCopy).toBe('_constructor_declaration');
 	});
 
 	it("gives a hidden copy its source's forms, and the source its hidden copy, without revisiting either", () => {
-		const copy = node('_meth_copy', MODEL.find((n) => n.kind === 'meth')!.slots, { splitFrom: 'meth' });
-		const clone = node('constructor_declaration', [], { splitFrom: 'meth' });
+		const copy = node('_meth_copy', MODEL.find((n) => n.kind === 'meth')!.slots, { splitFrom: 'meth', hidden: true });
+		const clone = node('constructor_declaration', [], { splitFrom: 'meth', clone: true });
 		const model = new Map([...MODEL, copy, clone].map((n) => [n.kind, n]));
 		expect(formsOf(model, '_meth_copy')).toEqual(['_meth_copy', 'meth', 'constructor_declaration']);
 		expect(formsOf(model, 'meth')).toEqual(['meth', '_meth_copy', 'constructor_declaration']);
 		expect(formsOf(model, 'constructor_declaration')).toEqual(['constructor_declaration']);
 	});
 
+	describe('a copy of a variant that a supertype lists among its subtypes', () => {
+		const variants = [node('fn_plain', [], { variantOf: '_member_x' }), node('fn_get', [], { variantOf: '_member_x' })];
+		const member = node('_member_x', [], { modelType: 'supertype', subtypes: ['fn_get', 'fn_plain'], hidden: true });
+		const holderCopy = node('_member_x_holder', [], { modelType: 'supertype', subtypes: ['ctor_x', 'fn_get', 'fn_plain'], hidden: true, splitFrom: '_member_x', clone: true });
+		const split = node('ctor_x', [], { splitFrom: 'fn_plain' });
+		const holder = node('holder_x', [slot('mark', [], { terminals: ['@'] }), slot('definition', ['_member_x_holder'])]);
+		const model = new Map([...MODEL, ...variants, member, holderCopy, split, holder].map((n) => [n.kind, n]));
+
+		it('is a form of the supertype, standing where its variant stands, and no form of the variant it copies', () => {
+			expect(formsOf(model, '_member_x_holder')).toContain('ctor_x');
+			expect(formsOf(model, 'fn_plain')).toEqual(['fn_plain']);
+			expect(formsOf(model, 'ctor_x')).toEqual(['ctor_x']);
+		});
+
+		it("takes the container claim on the supertype's holder, and none of the claims on the variant it copies", async () => {
+			const vocabOf = new Map([
+				['fn_plain', 'declaration.method'],
+				['fn_get', 'declaration.getter'],
+				['ctor_x', 'declaration.constructor']
+			]);
+			const [wildcard] = (await readBindings('(holder_x "@" @static definition: (_) @element)')).containers;
+			expect(envelopeTargets(model, wildcard!, vocabOf)).toContain('declaration.constructor');
+			const input = await grammar('(fn_plain) @declaration.method');
+			const routes = resolveRoutes({ ...input, model: new Map([...input.model, ...model]) });
+			expect(routes.readEntries.get('ctor_x')).toBeUndefined();
+		});
+
+		it("leaves a copy of an ordinary supertype's subtype unreached", () => {
+			const plain = node('_plain_x', [], { modelType: 'supertype', subtypes: ['leaf_x', 'leaf_copy'], hidden: true });
+			const ordinary = new Map([...MODEL, plain, node('leaf_x'), node('leaf_copy', [], { splitFrom: 'leaf_x' })].map((n) => [n.kind, n]));
+			expect(formsOf(ordinary, '_plain_x')).toEqual(['_plain_x']);
+		});
+	});
+
 	describe("a copy of the claimed kind that cannot hold the claim's child test", () => {
 		const claims = ['(param name: (_) @n) @declaration.parameter', '(param name: (this)) @declaration.parameter.receiver'].join('\n');
 		const routesWith = async (copySlots: readonly ModelSlot[]) => {
 			const input = await grammar(claims);
-			const extra = [node('param', [slot('name', ['this', 'identifier'])]), node('setter_param', copySlots, { splitFrom: 'param' }), node('this')];
+			const extra = [node('param', [slot('name', ['this', 'identifier'])]), node('setter_param', copySlots, { splitFrom: 'param', clone: true }), node('this')];
 			return resolveRoutes({ ...input, model: new Map([...input.model, ...extra.map((n) => [n.kind, n] as const)]) });
 		};
 		const vocabsOf = (routes: Awaited<ReturnType<typeof routesWith>>, kind: string) => [...new Set(routes.readEntries.get(kind)?.map((e) => e.vocab))];
@@ -1170,8 +1214,8 @@ describe("keptKinds over a supertype the slot holds", () => {
 
 	it('enters a placed claim on the forms of its kind that its holder admits, and on no split copy another kind holds', async () => {
 		const input = await grammar('((outer (middle (binary) @argument)) (#set! claim argument))');
-		const held = node('binary_held', MODEL.find((n) => n.kind === 'binary')!.slots, { splitFrom: 'binary' });
-		const elsewhere = node('binary_elsewhere', MODEL.find((n) => n.kind === 'binary')!.slots, { splitFrom: 'binary' });
+		const held = node('binary_held', MODEL.find((n) => n.kind === 'binary')!.slots, { splitFrom: 'binary', clone: true });
+		const elsewhere = node('binary_elsewhere', MODEL.find((n) => n.kind === 'binary')!.slots, { splitFrom: 'binary', clone: true });
 		const middle = node('middle', [slot('inner', ['binary', 'binary_held'])]);
 		const other = node('other_holder', [slot('inner', ['binary_elsewhere'])]);
 		const model = new Map([...input.model, ...[held, elsewhere, middle, other].map((n) => [n.kind, n] as const)]);
@@ -1183,7 +1227,7 @@ describe("keptKinds over a supertype the slot holds", () => {
 
 	it('enters a placed claim on a split copy that only a copy shown as its holder holds', async () => {
 		const input = await grammar('((outer (middle (binary) @argument)) (#set! claim argument))');
-		const copied = node('binary_copied', MODEL.find((n) => n.kind === 'binary')!.slots, { splitFrom: 'binary' });
+		const copied = node('binary_copied', MODEL.find((n) => n.kind === 'binary')!.slots, { splitFrom: 'binary', clone: true });
 		const middle = node('middle', [slot('inner', ['binary'])]);
 		const middleCopy = node('_middle_copy', [slot('inner', ['binary_copied'])], { shownAs: ['middle'] });
 		const model = new Map([...input.model, ...[copied, middle, middleCopy].map((n) => [n.kind, n] as const)]);

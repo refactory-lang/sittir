@@ -47,7 +47,7 @@ export interface ReadEntry {
 	readonly spelled?: true;
 	readonly decided?: true;
 	readonly inherited?: true;
-	readonly splitClone?: string;
+	readonly splitCopy?: string;
 	readonly empty?: true;
 }
 
@@ -1521,9 +1521,24 @@ export function formsOf(model: SlotModel, kind: string, seen: ReadonlySet<string
 	const within = new Set([...seen, kind]);
 	const node = modelNode(model, kind);
 	const supertype = node?.modelType === 'supertype';
-	const nested = [...model.values()].filter((other) => other.splitFrom === kind || (supertype && other.variantOf === kind));
-	const source = node?.splitFrom != null && isParserHiddenName(kind) ? formsOf(model, node.splitFrom, within) : [];
-	return [...new Set([kind, ...nested.flatMap((other) => formsOf(model, other.kind, within)), ...source])];
+	const nested = [...model.values()].filter((other) => (other.splitFrom === kind && formOfItsSource(other)) || (supertype && other.variantOf === kind));
+	const source = node?.splitFrom != null && noDisplayOfItsOwn(node) ? formsOf(model, node.splitFrom, within) : [];
+	const reached = [kind, ...nested.flatMap((other) => formsOf(model, other.kind, within)), ...source];
+	const standing = supertype ? node.subtypes.filter((subtype) => copyOfAVariantAmong(model, subtype, reached)) : [];
+	return [...new Set([...reached, ...standing.flatMap((copy) => formsOf(model, copy, within))])];
+}
+
+function copyOfAVariantAmong(model: SlotModel, kind: string, forms: readonly string[]): boolean {
+	const source = modelNode(model, kind)?.splitFrom;
+	return source != null && forms.includes(source) && modelNode(model, source)?.variantOf != null;
+}
+
+function formOfItsSource(copy: ModelNode): boolean {
+	return copy.clone || noDisplayOfItsOwn(copy);
+}
+
+function noDisplayOfItsOwn(copy: ModelNode): boolean {
+	return copy.hidden || (copy.splitFrom !== null && copy.shownAs.includes(copy.splitFrom));
 }
 
 interface ReadKind {
@@ -1547,7 +1562,7 @@ interface ClaimRead {
 	readonly index: number;
 	readonly spelled: boolean;
 	readonly decided: boolean;
-	readonly splitClone: string | undefined;
+	readonly splitCopy: string | undefined;
 }
 
 type ClaimReads = ReadonlyMap<string, readonly ClaimRead[]>;
@@ -1570,13 +1585,13 @@ export function readsByKind(model: SlotModel, claims: readonly ClaimFact[], shor
 		if (owner === null) return;
 		const forms = owner === WILDCARD ? admittedKinds(model, claim).filter((kind) => !claimsOwn.has(`${kind} ${claim.vocab}`)) : claimFormsOf(model, owner, claim, shortened);
 		const literal = owner !== WILDCARD && literalClaimOf(claim) !== undefined;
-		const cloneNamed = (kind: string): string => boundKindName(claim.vocab, isParserHiddenName(kind), shortened);
-		const clone = literal && modelNode(model, cloneNamed(owner))?.splitFrom != null ? cloneNamed(owner) : undefined;
+		const splitNamed = (kind: string): string => boundKindName(claim.vocab, isParserHiddenName(kind), shortened);
+		const split = literal && modelNode(model, splitNamed(owner))?.splitFrom != null ? splitNamed(owner) : undefined;
 		for (const form of forms.filter(parsedForm(model)))
 			for (const { kind, spelled } of readKinds(model, form, claim)) {
 				const decided = owner !== WILDCARD && decidedOn(model, claim, form, shortened);
-				const splitClone = decided || form === clone ? undefined : clone;
-				const read = { form, claimed: owner === WILDCARD ? form : owner, vocab: claim.vocab, claim, index, spelled, decided, splitClone };
+				const splitCopy = decided || form === split ? undefined : split;
+				const read = { form, claimed: owner === WILDCARD ? form : owner, vocab: claim.vocab, claim, index, spelled, decided, splitCopy };
 				(reads.get(kind) ?? reads.set(kind, []).get(kind))?.push(read);
 			}
 	});
@@ -1750,8 +1765,9 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 	);
 	const input: GrammarInput = { ...given, bindings: { ...given.bindings, slots: given.bindings.slots.filter((fact) => !throughContainers.has(fact)) } };
 
+	const modelled = (kind: string): boolean => heldForms(input.model, kind).some((form) => modelNode(input.model, form) !== undefined);
 	const heldLines = new Set(input.bindings.containers.filter((container) => holdsContainer(input.model, container)).map((container) => container.pattern.line));
-	for (const container of input.bindings.containers.filter((container) => !heldLines.has(container.pattern.line)))
+	for (const container of input.bindings.containers.filter((container) => !heldLines.has(container.pattern.line) && modelled(container.kind)))
 		for (const selector of containerSelectors(container))
 			if (!holdsSelector(input.model, container.kind, selector))
 				throw new Error(`bindings: ${container.kind}'s container selects ${selectorText(selector)}, which no form of ${container.kind} holds`);
@@ -1763,7 +1779,7 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 			const slot = capturedSlot(input.model, fact, form);
 			if (slot !== undefined && droppedForms(input.model, fact, slot).length === 0 && (fact.route === 'dropped' || namesEvery(fact, reads.get(form) ?? [], declaredBy(input.vocabulary)))) (slotNames.get(form) ?? slotNames.set(form, new Map<string, string | null>()).get(form))?.set(slot.name, fact.route === 'rename' ? fact.name : null);
 		}
-		if (heldForms(input.model, fact.owner).some((form) => modelNode(input.model, form) !== undefined) && !holdsCapture(input.model, fact)) {
+		if (modelled(fact.owner) && !holdsCapture(input.model, fact)) {
 			const token = droppedToken(fact);
 			const capture = fact.route === 'rename' ? `@${fact.name}` : '@dropped';
 			throw new Error(`bindings: ${fact.owner}'s ${capture} captures ${token === undefined ? selectorText(fact) : `the token "${token}"`}, which no form of ${fact.owner} holds`);
@@ -1775,12 +1791,12 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 	const slotNamesOf = (kind: string): SlotNames => slotNames.get(kind) ?? new Map<string, string | null>();
 
 	const readEntries = new Map<string, ReadEntry[]>();
-	const cloned = new Set<ReadEntry>();
+	const onSplitCopies = new Set<ReadEntry>();
 	for (const [kind, at] of reads)
 		if (!shownNameOnly(input.model, kind))
 			readEntries.set(
 				kind,
-				at.map(({ form, claimed, vocab, claim, index, spelled, decided, splitClone }) => {
+				at.map(({ form, claimed, vocab, claim, index, spelled, decided, splitCopy }) => {
 					const entry: ReadEntry = {
 						kind,
 						claimed,
@@ -1797,9 +1813,9 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 						...(spelled ? { spelled: true as const } : {}),
 						...(decided ? { decided: true as const } : {}),
 						...(claimed !== kind ? { inherited: true as const } : {}),
-						...(splitClone === undefined ? {} : { splitClone })
+						...(splitCopy === undefined ? {} : { splitCopy })
 					};
-					if (form !== claimed && modelNode(input.model, form)?.splitFrom != null) cloned.add(entry);
+					if (form !== claimed && modelNode(input.model, form)?.splitFrom != null) onSplitCopies.add(entry);
 					return entry;
 				})
 			);
@@ -1816,7 +1832,7 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 	const stopped: StoppedRead[] = [];
 	for (const [kind, entries] of readEntries) {
 		const own = entries.filter((entry) => entry.inherited !== true && unconditional(entry));
-		const stops = (entry: ReadEntry): boolean => cloned.has(entry) && own.some((o) => !atOrUnder(entry.vocab, o.vocab) && !atOrUnder(o.vocab, entry.vocab));
+		const stops = (entry: ReadEntry): boolean => onSplitCopies.has(entry) && own.some((o) => !atOrUnder(entry.vocab, o.vocab) && !atOrUnder(o.vocab, entry.vocab));
 		for (const entry of entries.filter(stops)) stopped.push({ kind, vocab: entry.vocab, index: entry.index });
 		readEntries.set(kind, entries.filter((entry) => !stops(entry)));
 	}

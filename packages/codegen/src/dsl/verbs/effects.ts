@@ -96,6 +96,7 @@ export interface EffectCtx {
 
 export interface Provenance {
 	readonly splitFrom: Readonly<Record<string, string>>;
+	readonly clones?: readonly string[];
 	readonly leadFrom?: Readonly<Record<string, string>>;
 	readonly renamedFrom?: Readonly<Record<string, string>>;
 	readonly bindingEffects: readonly BindingEffect[];
@@ -380,6 +381,10 @@ function splitFromOf(effects: readonly Effect[]): Record<string, string> {
 	return splitFrom;
 }
 
+function clonesOf(effects: readonly Effect[]): string[] {
+	return effects.flatMap((effect) => (effect.kind === 'copy' && effect.origin.kind === 'path' ? [effect.copy] : []));
+}
+
 type RecordRename = 'optionPaths' | 'keysAndBodies' | 'keys' | 'names' | 'reparseHosts' | 'unrenamed' | { readonly entry: string };
 
 const RECORD_RENAMES = {
@@ -572,7 +577,7 @@ export function provenanceOf(effects: readonly Effect[], rules: Readonly<Record<
 		leads.set(key, lead);
 		lead.copies.push(effect);
 	}
-	return provenance(splitFrom, leadFrom, renamedFrom, [
+	return provenance(splitFrom, clonesOf(effects), leadFrom, renamedFrom, [
 		...effects.filter((effect): effect is SegmentEffect | AliasEffect | MergeEffect => effect.kind === 'segment' || effect.kind === 'alias' || effect.kind === 'merge'),
 		...[...leads.values()].map((lead) => leadEffectOf(lead, rules))
 	]);
@@ -581,6 +586,7 @@ export function provenanceOf(effects: readonly Effect[], rules: Readonly<Record<
 export function appendProvenance(inherited: Provenance, own: Provenance): Provenance {
 	return provenance(
 		{ ...inherited.splitFrom, ...own.splitFrom },
+		[...new Set([...(inherited.clones ?? []), ...(own.clones ?? [])])],
 		{ ...inherited.leadFrom, ...own.leadFrom },
 		{ ...inherited.renamedFrom, ...own.renamedFrom },
 		[...inherited.bindingEffects, ...own.bindingEffects]
@@ -589,12 +595,14 @@ export function appendProvenance(inherited: Provenance, own: Provenance): Proven
 
 function provenance(
 	splitFrom: Readonly<Record<string, string>>,
+	clones: readonly string[],
 	leadFrom: Readonly<Record<string, string>>,
 	renamedFrom: Readonly<Record<string, string>>,
 	bindingEffects: readonly BindingEffect[]
 ): Provenance {
 	return {
 		splitFrom,
+		...(clones.length === 0 ? {} : { clones }),
 		...(Object.keys(leadFrom).length === 0 ? {} : { leadFrom }),
 		...(Object.keys(renamedFrom).length === 0 ? {} : { renamedFrom }),
 		bindingEffects

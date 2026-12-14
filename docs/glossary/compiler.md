@@ -4372,7 +4372,7 @@ The names of the rules whose bodies evaluate supplied itself (`RawGrammar::evalu
 
 ### `packages/codegen/src/compiler/types.ts::KindProvenance`
 
-Where a kind came from: `renamedFrom` maps a kind a layer renamed to its base kind, `splitFrom` maps a split clone to the kind it was cloned from, and `variantOf` maps an owned variant to the kind it is a variant of (`ownedVariants`). An inheriting layer projects the first two from its effects (`dsl/verbs/effects.ts::provenanceOf`), evaluate spreads them onto the evaluated grammar (`evaluate.ts::importAndExtractGrammar`), and link derives the third from the linked rules; link carries them under linked names, and every stage after it passes the one object through to the nodes.
+Where a kind came from: `renamedFrom` maps a kind a layer renamed to its base kind, `splitFrom` maps a split copy to the kind it was copied from, `clones` lists the split copies a path's `(kind as name)` segment made, and `variantOf` maps an owned variant to the kind it is a variant of (`ownedVariants`). An inheriting layer projects the first three from its effects (`dsl/verbs/effects.ts::provenanceOf`), evaluate spreads them onto the evaluated grammar (`evaluate.ts::importAndExtractGrammar`), and link derives the fourth from the linked rules; link carries them under linked names, and every stage after it passes the one object through to the nodes.
 
 A `splitFrom` value names the source as the layer that copied it named it, and link renames the values with the keys, so the base name of a copy of a renamed kind is one more step through `renamedFrom`.
 
@@ -7117,7 +7117,7 @@ The renames the parser catalog records for the grammar's rules and externals (`d
 
 ### `packages/codegen/src/compiler/link.ts::renameRules`
 
-Rewrites a grammar under a rename map, as `collapseRenamedRules` describes; an empty map returns the grammar unchanged. The rebuilt catalog keeps each renamed kind's source rule ids (`BuildRuleCatalogCtx.sourceKindOf`). The provenance maps follow the rename: `renamedFrom` keys, and both the keys and the source kinds of `splitFrom`, since a split's source is itself a kind of the grammar. In `precedences` it renames only the `SYMBOL` entries: a `STRING` entry is a named level, which no rule rename reaches.
+Rewrites a grammar under a rename map, as `collapseRenamedRules` describes; an empty map returns the grammar unchanged. The rebuilt catalog keeps each renamed kind's source rule ids (`BuildRuleCatalogCtx.sourceKindOf`). The provenance maps follow the rename: `renamedFrom` keys, both the keys and the source kinds of `splitFrom`, since a split's source is itself a kind of the grammar, and the names in `clones`. In `precedences` it renames only the `SYMBOL` entries: a `STRING` entry is a named level, which no rule rename reaches.
 
 ### `packages/codegen/src/compiler/link.ts::splicedRuleNames`
 

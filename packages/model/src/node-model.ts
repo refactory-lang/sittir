@@ -133,8 +133,10 @@ export interface NodeShape {
 	readonly unit?: boolean;
 	readonly layout?: boolean;
 	readonly anon?: boolean;
+	readonly hidden?: boolean;
 	readonly renamedFrom?: string;
 	readonly splitFrom?: string;
+	readonly clone?: boolean;
 	readonly foldedKinds?: readonly NodeReference[];
 	readonly kindId?: number;
 	readonly variantOf?: string;
@@ -221,6 +223,7 @@ export interface AliasShape {
 	readonly seated?: boolean;
 	readonly renamedFrom?: string;
 	readonly splitFrom?: string;
+	readonly clone?: boolean;
 	readonly variantOf?: string;
 	readonly storageNode: NodeReference;
 }
@@ -298,8 +301,10 @@ export const NODE_KEYS = keysOf<NodeShape>()({
 		'unit',
 		'layout',
 		'anon',
+		'hidden',
 		'renamedFrom',
 		'splitFrom',
+		'clone',
 		'foldedKinds',
 		'kindId',
 		'variantOf',
@@ -338,7 +343,7 @@ export const LIST_KEYS = keysOf<ListShape>()({
 
 export const ALIAS_KEYS = keysOf<AliasShape>()({
 	required: ['kind', 'modelType', 'typeName', 'storageNode'],
-	optional: ['exported', 'irKey', 'builderPath', 'builderPathAlternates', 'seated', 'renamedFrom', 'splitFrom', 'variantOf']
+	optional: ['exported', 'irKey', 'builderPath', 'builderPathAlternates', 'seated', 'renamedFrom', 'splitFrom', 'clone', 'variantOf']
 });
 
 export const DELIMITER_PREFERENCE_KEYS = keysOf<DelimiterPreferenceShape>()({ required: ['open', 'token', 'facet'], optional: [] });

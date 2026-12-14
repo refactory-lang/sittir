@@ -8117,7 +8117,7 @@ The evaluated grammar of a layer's file: what it exports (`importedGrammar`) thr
 The evaluated grammar of a `grammar()` result: what the runtime built, with what the top layer's record carries
 (`dsl/layer-record.ts::layerRecordOf`). The records become the grammar's keys, and the render bodies join its rules
 (`withRecords`). The record's automatic-variant record becomes the grammar's, and the stages are evaluated from its
-stage bases (`evaluatedStages`). An inheriting layer's projections (`splitFrom`, `leadFrom`, `renamedFrom` and
+stage bases (`evaluatedStages`). An inheriting layer's projections (`splitFrom`, `clones`, `leadFrom`, `renamedFrom` and
 `bindingEffects`) are spread onto it. The dead enrich mints become `orphanedSyntheticGroups`, the conflict-derivation
 records `derivationRecords`, the text-token names `textTokens`, and the diagnostics the layer passes recorded
 `layerDiagnostics`, which leave out a generated layer's fixpoint check (`generatedLayerDiagnostics`). A grammar no layer pass completed (an upstream `grammar.js`) carries none of them, and comes back
@@ -8726,7 +8726,7 @@ The empty choices within each unreachable enrich mint a layer blanks (`annotatio
 
 ### `packages/codegen/src/dsl/layer.ts::withoutDeadSources`
 
-The projections without the split of a copy the layer reaches whose source is a rule of the layer that it no longer reaches. That copy becomes its own base (`automatic-variants.ts::copyBaseOf`), for the labels the layer stamps and for every later reader of `splitFrom`, so nothing names a rule the grammar drops. A copy the layer does not reach keeps its split, since nothing reads it, and so does a source the layer's rules do not hold, a name a rename moved.
+The projections without the split of a copy the layer reaches whose source is a rule of the layer that it no longer reaches. That copy becomes its own base (`automatic-variants.ts::copyBaseOf`), for the labels the layer stamps and for every later reader of `splitFrom`, so nothing names a rule the grammar drops. A copy the layer does not reach keeps its split, since nothing reads it, and so does a source the layer's rules do not hold, a name a rename moved. A clone stays in `clones` only while its split stays.
 
 ### `packages/codegen/src/dsl/layer-record.ts::LayerFixpoint::checked`
 

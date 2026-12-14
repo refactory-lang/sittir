@@ -137,6 +137,8 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 			layout: n.layout === true,
 			seated: n.seated === true,
 			anon: n.anon === true,
+			hidden: n.hidden === true,
+			clone: n.clone === true,
 			defaultSubtype: 'defaultVariantSubtype' in n ? (n.defaultVariantSubtype ?? null) : null,
 			slots: slotsOf(n).map((s) => ({
 				name: s.name,

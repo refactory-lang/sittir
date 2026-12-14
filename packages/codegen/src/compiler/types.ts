@@ -34,6 +34,7 @@ export type RulePathSegment =
 export interface KindProvenance {
 	readonly renamedFrom?: Readonly<Record<string, string>>;
 	readonly splitFrom?: Readonly<Record<string, string>>;
+	readonly clones?: readonly string[];
 	readonly collapsedFrom?: Readonly<Record<string, string>>;
 	readonly variantOf?: Readonly<Record<string, string>>;
 }
@@ -182,6 +183,7 @@ export interface RawGrammar {
 	readonly derivationRecords?: DerivationRecords;
 	readonly renamedFrom?: Readonly<Record<string, string>>;
 	readonly splitFrom?: Readonly<Record<string, string>>;
+	readonly clones?: readonly string[];
 	readonly collapsedFrom?: Readonly<Record<string, string>>;
 }
 

@@ -299,14 +299,16 @@ describe('provenanceOf', () => {
 		expect(JSON.stringify(provenanceOf(layerEffects(fixture), fixture.rules))).toBe(JSON.stringify(fixture.provenance));
 	});
 
-	it('maps the copies a path or copy() made into splitFrom, and each rename target to its source', () => {
+	it('maps the copies a path or copy() made into splitFrom, names the ones a path made as clones, and maps each rename target to its source', () => {
 		const effects: Effect[] = [
 			copyEffect('_body_owner', '_body', { kind: 'path', owner: 'owner', path: 'body:/(_body)' }),
+			copyEffect('_body_copy', '_body', { kind: 'copy', owner: 'owner' }),
 			copyEffect('_item_owner', '_item', { kind: 'narrow', owner: 'owner', path: 'item:' }),
 			{ kind: 'rename', from: 'old', to: 'new' }
 		];
 		expect(provenanceOf(effects, {})).toEqual({
-			splitFrom: { _body_owner: '_body' },
+			splitFrom: { _body_owner: '_body', _body_copy: '_body' },
+			clones: ['_body_owner'],
 			renamedFrom: { new: 'old' },
 			bindingEffects: []
 		});

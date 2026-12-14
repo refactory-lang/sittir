@@ -1205,9 +1205,10 @@ export interface KindFacts {
 function provenanceOf(
 	kind: string,
 	ctx: KindFacts
-): { readonly renamedFrom?: string; readonly splitFrom?: string; readonly variantOf?: string } {
+): { readonly renamedFrom?: string; readonly splitFrom?: string; readonly clone: boolean; readonly variantOf?: string } {
 	const own = (map: Readonly<Record<string, string>> | undefined): string | undefined => (map !== undefined && Object.hasOwn(map, kind) ? map[kind] : undefined);
-	return { renamedFrom: own(ctx.provenance?.renamedFrom), splitFrom: own(ctx.provenance?.splitFrom), variantOf: own(ctx.provenance?.variantOf) };
+	const splitFrom = own(ctx.provenance?.splitFrom);
+	return { renamedFrom: own(ctx.provenance?.renamedFrom), splitFrom, clone: splitFrom !== undefined && ctx.provenance?.clones?.includes(kind) === true, variantOf: own(ctx.provenance?.variantOf) };
 }
 
 export interface KindIdentity {
@@ -1217,6 +1218,7 @@ export interface KindIdentity {
 	readonly ownSurface: boolean;
 	readonly renamedFrom: string | undefined;
 	readonly splitFrom: string | undefined;
+	readonly clone: boolean;
 	readonly variantOf: string | undefined;
 	readonly display: DisplayStamp;
 	readonly typeName: string;
@@ -1239,7 +1241,7 @@ export function kindIdentityOf(kind: string, opts: KindIdentityCtx): KindIdentit
 	const hidden = opts.hidden === true;
 	const kindEntry = findOwnKindEntry(opts.kindEntries, kind);
 	const seated = seatedOf(opts.annotations, kindEntry, opts.cycleSeats?.get(kind));
-	const { renamedFrom, splitFrom, variantOf } = provenanceOf(kind, opts);
+	const { renamedFrom, splitFrom, clone, variantOf } = provenanceOf(kind, opts);
 	return {
 		kind,
 		kindEntry,
@@ -1247,6 +1249,7 @@ export function kindIdentityOf(kind: string, opts: KindIdentityCtx): KindIdentit
 		ownSurface: !seated || opts.supertypeArms?.has(kind) === true,
 		renamedFrom,
 		splitFrom,
+		clone,
 		variantOf,
 		display: stampDisplay(kind, kindEntry, opts.kindEntries, opts.rowless ?? 'phantom'),
 		typeName: derived.typeName,
@@ -1394,6 +1397,7 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> extends 
 	readonly ownSurface: boolean;
 	readonly renamedFrom: string | undefined;
 	readonly splitFrom: string | undefined;
+	readonly clone: boolean;
 	readonly variantOf: string | undefined;
 	readonly display: DisplayStamp;
 	readonly wordMatcher: RegExp | undefined;
@@ -1469,6 +1473,7 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> extends 
 			ownSurface: this.ownSurface,
 			renamedFrom: this.renamedFrom,
 			splitFrom: this.splitFrom,
+			clone: this.clone,
 			variantOf: this.variantOf,
 			display: this.display,
 			typeName: this.typeName,
@@ -3240,6 +3245,7 @@ export class AssembledAlias<T extends StorageNode = StorageNode> extends Surface
 	readonly ownSurface: boolean;
 	readonly renamedFrom: string | undefined;
 	readonly splitFrom: string | undefined;
+	readonly clone: boolean;
 	readonly variantOf: string | undefined;
 	readonly display: DisplayStamp;
 	typeName: string;
@@ -3262,7 +3268,7 @@ export class AssembledAlias<T extends StorageNode = StorageNode> extends Surface
 
 	constructor(identity: KindIdentity, storageTypeId: number, table: ReadonlyMap<number, AssembledNode>) {
 		super();
-		({ kind: this.kind, kindEntry: this.kindEntry, seated: this.seated, ownSurface: this.ownSurface, renamedFrom: this.renamedFrom, splitFrom: this.splitFrom, variantOf: this.variantOf, display: this.display, typeName: this.typeName, hidden: this.hidden, factoryName: this.factoryName, irKey: this.irKey, tokenForm: this.tokenForm } = identity);
+		({ kind: this.kind, kindEntry: this.kindEntry, seated: this.seated, ownSurface: this.ownSurface, renamedFrom: this.renamedFrom, splitFrom: this.splitFrom, clone: this.clone, variantOf: this.variantOf, display: this.display, typeName: this.typeName, hidden: this.hidden, factoryName: this.factoryName, irKey: this.irKey, tokenForm: this.tokenForm } = identity);
 		this.storageTypeId = storageTypeId;
 		this.#table = table;
 	}

@@ -588,7 +588,7 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 	const provenanceHere = withoutDeadSources(provenanceOf(ctx.effects, rules), rules, reachable);
 	const projections: Provenance =
 		ctx.inherited === undefined
-			? { splitFrom: provenanceHere.splitFrom, bindingEffects: [] }
+			? { splitFrom: provenanceHere.splitFrom, ...(provenanceHere.clones === undefined ? {} : { clones: provenanceHere.clones }), bindingEffects: [] }
 			: withoutDeadSources(appendProvenance(ctx.inherited.projections, provenanceHere), rules, reachable);
 	stampWiredVariants(view, ctx.base, wire.automaticVariants, new Set(wire.elementSupertypes.keys()), copyBaseOf(projections.splitFrom));
 	const dead = deadEnrichMints(view.grammar, getEnrichMints(ctx.base), reachable);
@@ -651,7 +651,9 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 
 function withoutDeadSources(provenance: Provenance, rules: Readonly<Record<string, unknown>>, reachable: ReadonlySet<string>): Provenance {
 	const splitFrom = Object.fromEntries(Object.entries(provenance.splitFrom).filter(([copy, source]) => !reachable.has(copy) || !Object.hasOwn(rules, source) || reachable.has(source)));
-	return { ...provenance, splitFrom };
+	const { clones, ...rest } = provenance;
+	const live = clones?.filter((copy) => Object.hasOwn(splitFrom, copy)) ?? [];
+	return { ...rest, splitFrom, ...(live.length === 0 ? {} : { clones: live }) };
 }
 
 function blankedEmptyChoices(rules: Readonly<Record<string, unknown>>, dead: ReadonlySet<string>): ReadonlyMap<string, readonly string[]> {

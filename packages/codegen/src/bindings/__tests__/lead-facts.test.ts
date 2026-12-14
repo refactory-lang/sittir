@@ -23,6 +23,8 @@ const node = (kind: string, slots: readonly ModelSlot[] = [], extra: Partial<Mod
 	layout: false,
 	seated: false,
 	anon: false,
+	hidden: false,
+	clone: false,
 	slots,
 	subtypes: [],
 	defaultSubtype: null,

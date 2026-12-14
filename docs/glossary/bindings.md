@@ -1213,7 +1213,7 @@ The slots from an owner kind outward through the `via` steps (walked farthest fi
 
 ### `packages/codegen/src/bindings/routes.ts::resolveRoutes`
 
-Resolves one grammar's routes. A claim on a kind reaches the kind and each of its forms (`formsOf`), a form with claims of its own included: a refinement path extends its parent path and never replaces it, so a supertype's claim stays every form's least specific entry, and a form whose own claims all test something still reads by the supertype's path when none holds. Slot names (`SlotNames`: renames, a claim's `@dropped` slots, and the slots a capture names through a list container, `slotNamedThroughContainer`, whose facts then route no slot of their own) are collected first on every kind their claim reaches, since a pin's member name and a slot route's name both follow them, so a supertype claim's field rename or drop applies to the field on each form. An unfielded dropped token finds its slot through `slotHoldingText`, the same lookup used for literal pins; a fielded capture keeps its explicit slot selector. A claim's read entries go on the kinds the reader produces for each kind it reaches (`readKinds`), so a claim on an enum kind is entered on its members' kinds; an entry's `claimed` is the kind the claim names. A kind's default vocabulary kind is its own first top-level claim with no predicate, no pin and no child test, in file order; else the first such claim it inherits as a form of a supertype; else the parent its own refining claims' paths share (`refinedParent`), or its inherited ones' when it has none of its own. The read entries are then sorted by `specificity`. Member routes are resolved for each read entry of every claimed kind, from the kind's sorted read entries and the entry's own guarantees (`guaranteedBy`); the kind's member routes are their union, the first entry's routes as they are and then each route another entry adds, since several routes may share a member's name; and container unwraps for every kind of the model.
+Resolves one grammar's routes. A claim on a kind reaches the kind and each of its forms (`formsOf`), a form with claims of its own included: a refinement path extends its parent path and never replaces it, so a supertype's claim stays every form's least specific entry, and a form whose own claims all test something still reads by the supertype's path when none holds. Slot names (`SlotNames`: renames, a claim's `@dropped` slots, and the slots a capture names through a list container, `slotNamedThroughContainer`, whose facts then route no slot of their own) are collected first on every kind their claim reaches, since a pin's member name and a slot route's name both follow them, so a supertype claim's field rename or drop applies to the field on each form. An unfielded dropped token finds its slot through `slotHoldingText`, the same lookup used for literal pins; a fielded capture keeps its explicit slot selector. A claim's read entries go on the kinds the reader produces for each kind it reaches (`readKinds`), so a claim on an enum kind is entered on its members' kinds; an entry's `claimed` is the kind the claim names. A kind's default vocabulary kind is its own first top-level claim with no predicate, no pin and no child test, in file order; else the first such claim it inherits as a form of a supertype; else the parent its own refining claims' paths share (`refinedParent`), or its inherited ones' when it has none of its own. The read entries are then sorted by `specificity`. Member routes are resolved for each read entry of every claimed kind, from the kind's sorted read entries and the entry's own guarantees (`guaranteedBy`); the kind's member routes are their union, the first entry's routes as they are and then each route another entry adds, since several routes may share a member's name; and container unwraps for every kind of the model. A container whose kind, or a slot fact whose owner, has no form in the model is not checked for what it selects or captures: the bindings inventory resolves the routes over the unbound model, which has none of the kinds the bindings make.
 
 ### `packages/codegen/src/bindings/routes.ts::refinedParent`
 
@@ -1225,7 +1225,7 @@ How one grammar's routes input is assembled, for codegen and the inventory alike
 
 ### `packages/codegen/src/bindings/routes.ts::formsOf`
 
-The kind and, when it is a supertype, every kind the model stamps as its owned variant (`ModelNode.variantOf`), with the forms of each variant that is itself a supertype: the forms a node of the kind takes in the tree. A variant of a branch or polymorph sits under its owner as a part, so a kind that is not a supertype is its only form.
+The forms a node of the kind takes in the tree, which a claim on the kind reaches: the kind; when it is a supertype, every kind the model stamps as its owned variant (`ModelNode.variantOf`), with the forms of each variant that is itself a supertype; and each split copy that is a form of the kind (`formOfItsSource`), with its forms. A copy with no display of its own (`noDisplayOfItsOwn`) also takes its source's forms, since a claim naming it names its source. A clone does not, so a claim written on the clone stays on it. A supertype also reaches each subtype it lists that is a copy of one of its variants (`copyOfAVariantAmong`): the copy stands where its variant stands, so a claim on the supertype or its holder reaches it as it reaches the variants, while the claims of the variant it copies don't. A variant of a branch or polymorph sits under its owner as a part, so a kind that is not a supertype and has no such copy is its only form.
 
 ### `packages/codegen/src/bindings/routes.ts::unenteredForms`
 
@@ -1249,7 +1249,7 @@ Whether a claim's tests of the node's own text admit `text`: each token equals i
 
 ### `packages/codegen/src/bindings/input.ts::slotModelOf`
 
-The slot model of a node-model record: per kind its slots, with each slot's kinds from its values (`slotKindsOf`), its property name as the record stamps it (`propertyName`) and whether it stores a list (`isWrittenListStorage`, so a count is one value), a slot's terminals being the values it stores as terminal text, and an enum's members as `enumMembers`, with the record's omissions filled (`branch`, not required, single, `verbatim`, no members, no `variantOf`), and each kind's `shownAs` from `shownNames`, a fold display's `subtypes` its kinds other than its own forms (itself and its copies, which `routes.ts::formsOf` reaches through `splitFrom`), so a copy fold's source stays a concrete kind, and a compound's `templateLayout` as the record holds it. A list's `elementKinds` here are the bound names of its repeated slot's written values (a value's `name`, else its parse kind), which differ from the record's own `elementKinds` (parse kinds) at aliased values; the model's `elementKinds` is a different fact and is not read here.
+The slot model of a node-model record: per kind its slots, with each slot's kinds from its values (`slotKindsOf`), its property name as the record stamps it (`propertyName`) and whether it stores a list (`isWrittenListStorage`, so a count is one value), a slot's terminals being the values it stores as terminal text, and an enum's members as `enumMembers`, with the record's omissions filled (`branch`, not required, single, `verbatim`, no members, no `variantOf`, not hidden, not a clone), and each kind's `shownAs` from `shownNames`, a fold display's `subtypes` its kinds other than its own forms (itself and the copies split from it, which the fold shows under its display, so `routes.ts::formsOf` takes them as its forms), so a copy fold's source stays a concrete kind, and a compound's `templateLayout` as the record holds it. A list's `elementKinds` here are the bound names of its repeated slot's written values (a value's `name`, else its parse kind), which differ from the record's own `elementKinds` (parse kinds) at aliased values; the model's `elementKinds` is a different fact and is not read here.
 
 ### `packages/codegen/src/bindings/input.ts::renamedFromOf`
 
@@ -1455,7 +1455,7 @@ Whether a vocabulary path is `IDENTIFIER` or beneath it. A kind with a read entr
 
 ### `packages/codegen/src/bindings/facts.ts::ModelNode`
 
-A kind of the node model as the bindings read it: its model type, its slots, its supertype arms, a list's element kinds, an enum's members, a fixed leaf's text, a pattern leaf's pattern, the kind it is an owned variant of (`variantOf`), and the names the parser shows it by at an alias site (`shownAs`).
+A kind of the node model as the bindings read it: its model type, its slots, its supertype arms, a list's element kinds, an enum's members, a fixed leaf's text, a pattern leaf's pattern, the kind it is an owned variant of (`variantOf`), whether it is hidden, the kind it was split from (`splitFrom`) and whether it is a clone of it (`clone`), and the names the parser shows it by at an alias site (`shownAs`).
 
 ### `packages/codegen/src/bindings/facts.ts::SlotModel`
 
@@ -1812,7 +1812,7 @@ The storage the envelope holds.
 
 ### `packages/codegen/src/bindings/routes.ts::envelopeTargets`
 
-The targets an alias envelope routes its content to.
+The vocabulary paths a container's captures attach to: those of every form (`formsOf`) of each kind the container's element can be. Those kinds are the ones its element slot holds on each form of the container, or only the named kind when the element pattern names one. An ordinary supertype's subtypes are not its forms, so they are no targets; a supertype split into variants reaches its variants and the copies of them it lists.
 
 ### `packages/codegen/src/bindings/routes.ts::GrammarRoutes::stopped`
 
@@ -2124,6 +2124,14 @@ The path whose part the claimed kind's text reads as, from the pattern's `#set! 
 
 The kinds whose element, alone in the list, is written without the trailing separator every other lone element takes. Absent when the list has none.
 
+### `packages/codegen/src/bindings/facts.ts::ModelNode::hidden`
+
+Whether the record stamps the kind hidden: not a named node (`AssembledNodeBase.hidden`).
+
+### `packages/codegen/src/bindings/facts.ts::ModelNode::clone`
+
+Whether the record stamps the kind a clone of its `splitFrom` (`AssembledNodeBase.clone`): a copy a path's `(kind as name)` segment made.
+
 ### `packages/codegen/src/bindings/routes.ts::readEntriesLookup`
 
 The read entries that claim a kind: the entries on the kind itself, else those of the nearest supertype that has any. The one lookup the typed reads, the exact slots and the build table ask, so no emitter keeps its own list of claimed kinds.
@@ -2172,9 +2180,9 @@ The kind a capture's field holds where `form` spells that field as one fixed wor
 
 The text of a member the kind's own form spells: for a `kind` route marked `spelled` that is no flag, its kind's one text, else undefined. `slotsOf` makes such a route only for a fixed-text kind, so every one has a text. A read states it as the member's value and a build tests it, both from this one text: the build table's `{ spelled, value }` pick test (`emitters/overlays/portable/build.ts::portableBuildTable`) and the typed read's member (`emitters/overlays/portable/typed.ts`).
 
-### `packages/codegen/src/bindings/routes.ts::ReadEntry::splitClone`
+### `packages/codegen/src/bindings/routes.ts::ReadEntry::splitCopy`
 
-The split clone of the entry's literal claim (`facts.ts::literalClaimOf`), on an entry read on any other form. The clone is the kind the claim's path names (`names.ts::boundKindName`) when the model has it as a split (`ModelNode.splitFrom`). python's `((method_declaration name: (identifier) @_name) @declaration.member.constructor (#eq? @_name "__init__"))` claims `method_declaration`, an alias of `function_definition`, and its clone `constructor_declaration` is split from `function_definition`, so the claim's forms never reach the clone. The parser reads the claimed text only as the clone. So the entry keeps its read test, but it builds no arm on a path where the clone has one (`portableBuildTable`).
+The split of the entry's literal claim (`facts.ts::literalClaimOf`), on an entry read on any other form. The split is the kind the claim's path names (`names.ts::boundKindName`) when the model has it as a split (`ModelNode.splitFrom`). python's `((method_declaration name: (identifier) @_name) @declaration.member.constructor (#eq? @_name "__init__"))` claims `method_declaration`, an alias of `function_definition`, and its split `constructor_declaration` is a `copy()` of `function_definition` re-shown under its own name, so the claim's forms never reach it (`formOfItsSource`): it reads through its own claims. The parser reads the claimed text only as the split. So the entry keeps its read test, but it builds no arm on a path where the split has one (`portableBuildTable`).
 
 ### `packages/codegen/src/bindings/routes.ts::excludingSiblings`
 
@@ -2231,6 +2239,18 @@ On a `delimiter` route with `items`, the list's kinds whose element, alone, is w
 ### `packages/codegen/src/bindings/routes.ts::delimiterRouteOf`
 
 Routes a capture of a list's own optional separator after its last item (`"," @flag .`) as a `delimiter` route for the Trailing bit, at the chain's steps when the capture sits below the claimed kind. Where one element alone still takes the separator, the route carries the step to the list's items and the kinds whose lone element writes none, so the flag reads the separator only where it is optional. An anchored token that is not the list's own optional separator, or that sits on no list, is refused.
+
+### `packages/codegen/src/bindings/routes.ts::formOfItsSource`
+
+Whether a split copy is a form of its source, so that a claim on the source reaches it: a clone (`ModelNode.clone`), which the claims written on its source along its path made, or a copy with no display of its own (`noDisplayOfItsOwn`). A copy re-shown under its own name, a `copy()` such as a literal claim's split, is its own kind: it reads only through its own claims, or, as a list kind, through its holder.
+
+### `packages/codegen/src/bindings/routes.ts::noDisplayOfItsOwn`
+
+Whether a split copy has no display besides its source's: it is hidden (`ModelNode.hidden`), or it is shown as its source (`shownAs` names its `splitFrom`). A claim naming such a copy's display names its source, so the copy takes its source's forms as well as being one (`formsOf`). A clone has a display of its own, so a claim written on it stays on it.
+
+### `packages/codegen/src/bindings/routes.ts::copyOfAVariantAmong`
+
+Whether a kind is a split copy (`ModelNode.splitFrom`) of a variant (`ModelNode.variantOf`) among the given forms. `formsOf` asks it of each subtype a supertype lists, over the forms the supertype already reaches, so typescript's `constructor_declaration`, a `copy()` of `method_definition_plain` that the class body's clone of `method_definition` lists beside the getter, plain and setter variants, is one of the clone's forms. A copy of an ordinary supertype's subtype is not, since that subtype is no variant. Both facts come from the model; nothing is read from names.
 
 ### `packages/codegen/src/bindings/vocabulary.ts::DeclaredAlias`
 

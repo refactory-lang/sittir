@@ -330,7 +330,7 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 		reserved: raw.reserved,
 		fixedNameLiterals: raw.fixedNameLiterals,
 		fileTypes: raw.fileTypes,
-		provenance: { renamedFrom: raw.renamedFrom, splitFrom: raw.splitFrom, collapsedFrom: raw.collapsedFrom },
+		provenance: { renamedFrom: raw.renamedFrom, splitFrom: raw.splitFrom, clones: raw.clones, collapsedFrom: raw.collapsedFrom },
 		references,
 		displayUnions: new Map([...displayUnions].filter(([display]) => !folds.has(display))),
 		folds: folds.size > 0 ? folds : undefined,
@@ -886,6 +886,7 @@ function renameRules(raw: RawGrammar, renames: ReadonlyMap<string, string>): Raw
 			raw.splitFrom === undefined
 				? undefined
 				: Object.fromEntries(Object.entries(raw.splitFrom).map(([to, from]) => [rename(to), rename(from)])),
+		clones: raw.clones?.map(rename),
 		references,
 		extras: raw.extras.map(renameEntry),
 		externals: raw.externals.map(renameEntry),

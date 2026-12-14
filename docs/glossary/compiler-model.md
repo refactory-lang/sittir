@@ -1772,7 +1772,7 @@ The grammar-wide facts every node constructor reads about its kind: the parser's
 
 ### `packages/codegen/src/compiler/model/node-map.ts::provenanceOf`
 
-The kind's `renamedFrom`, `splitFrom` and `variantOf`, read from the construction's `KindFacts.provenance` as own keys, so a kind named like an `Object.prototype` member is never mistaken for one.
+The kind's `renamedFrom`, `splitFrom`, whether it is a clone (listed in `clones`, and only with a `splitFrom`) and `variantOf`, read from the construction's `KindFacts.provenance` as own keys, so a kind named like an `Object.prototype` member is never mistaken for one.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::renamedFrom`
 
@@ -1780,7 +1780,7 @@ The base kind grammar bindings renamed into this kind, or `undefined`. It is rea
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::splitFrom`
 
-The kind a bindings split cloned this kind from, or `undefined`. A split clone mints its own rule ids, so the split never reaches the rule catalog; the node carries it instead, read from `KindFacts.provenance` once when the node is built.
+The kind a split copied this kind from, by a path's copy or by `copy()`, or `undefined`. A split copy mints its own rule ids, so the split never reaches the rule catalog; the node carries it instead, read from `KindFacts.provenance` once when the node is built.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::variantOf`
 
@@ -8247,3 +8247,7 @@ The values of a slot merged from two same-named parts written in sequence (`merg
 ### `packages/codegen/src/compiler/model/node-map.ts::ClassifyCompoundCtx`
 
 What classifying a compound reads (`compoundModelTypeFor`, `branchClassFor`): the `CompoundModelTypeCtx`, and `copyBase`, which resolves a copy to its root source, so a copy takes the class its source's parser facts give it. The other readers of `CompoundModelTypeCtx` look up aliases and storages, which a copy has of its own, and do not take it.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::clone`
+
+Whether this kind is a clone: a copy of its `splitFrom` that a path's `(kind as name)` segment made rather than `copy()`, as `KindFacts.provenance.clones` lists it. Only a kind with a `splitFrom` is one. The node-model record writes it only when true, and the bindings read a clone as a form of its source (`bindings/routes.ts::formOfItsSource`).

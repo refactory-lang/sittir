@@ -65,7 +65,7 @@ The effect table's input: the layer's effects, and the rules as the layer's edit
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::Provenance`
 
-The projections of a layer's effects, under the names the evaluated grammar exposes them by. `splitFrom` maps each copy a path or `copy()` made to its source, `leadFrom` each copy a lead made, and `renamedFrom` each rename's target to its source. `bindingEffects` lists the alias and segment effects in log order, then one entry per lead. `splitFrom` and `bindingEffects` are always present; `leadFrom` only when a lead made a copy, and `renamedFrom` only when a rename exists. A layer that inherits a record appends its own projections to the ones it inherits. The first layer, which inherits none, projects the `splitFrom` of its own copies and no binding effects.
+The projections of a layer's effects, under the names the evaluated grammar exposes them by. `splitFrom` maps each copy a path or `copy()` made to its source, `clones` lists the ones a path made, `leadFrom` maps each copy a lead made, and `renamedFrom` each rename's target to its source. `bindingEffects` lists the alias and segment effects in log order, then one entry per lead. `splitFrom` and `bindingEffects` are always present; `clones` only when a path made a copy, `leadFrom` only when a lead made a copy, and `renamedFrom` only when a rename exists. A layer that inherits a record appends its own projections to the ones it inherits. The first layer, which inherits none, projects the `splitFrom` and `clones` of its own copies and no binding effects.
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::KIND_KEYS`
 
@@ -205,11 +205,11 @@ The `Provenance` of a layer's effects, read over the layer's final rules, where 
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::appendProvenance`
 
-A layer's projections appended to the ones it inherits: each map merged with the layer's entries last, and the binding effects in order, under `provenance`'s presence rules.
+A layer's projections appended to the ones it inherits: each map merged with the layer's entries last, the clones in their union, and the binding effects in order, under `provenance`'s presence rules.
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::provenance`
 
-A `Provenance` under the presence rules: `splitFrom` and `bindingEffects` always, `leadFrom` and `renamedFrom` only when they hold an entry.
+A `Provenance` under the presence rules: `splitFrom` and `bindingEffects` always, `clones`, `leadFrom` and `renamedFrom` only when they hold an entry.
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::renamedKinds`
 
@@ -910,3 +910,11 @@ The alias applied within a scope.
 ### `packages/codegen/src/dsl/verbs/effects.ts::leadEffectsOf`
 
 The lead effects among a binding's effects, in order. Segment and alias effects are dropped, and no effects yields an empty list.
+
+### `packages/codegen/src/dsl/verbs/effects.ts::clonesOf`
+
+The copies a path's `(kind as name)` segment made, the copy effects whose origin is `path`, in log order: the `clones` projection. A `copy()` copy is in `splitFrom` but not here. A clone reads through the claims written on its source along its path, while a copy re-shown under its own name reads none of them (`bindings/routes.ts::formOfItsSource`).
+
+### `packages/codegen/src/dsl/verbs/effects.ts::Provenance::clones`
+
+The kinds in `splitFrom` that a path's `(kind as name)` segment made rather than `copy()`: the clones.
