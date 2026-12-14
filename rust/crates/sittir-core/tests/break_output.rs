@@ -339,6 +339,18 @@ fn a_nested_lists_tail_break_does_not_break_the_list_around_it() {
 }
 
 #[test]
+fn a_break_before_the_closing_delimiter_alone_takes_a_trailing_separator_only_under_a_width() {
+    let node = Node::Closed(vec![word("a"), word("b")]);
+    assert_eq!(flat(&node), "[a, b\n]");
+    assert_eq!(at(&node, 80), "[\n    a,\n    b,\n]");
+}
+
+#[test]
+fn a_list_whose_line_ended_inside_an_item_still_takes_its_separator_at_a_tail_break() {
+    assert_eq!(at(&Node::Closed(vec![word("a\nb")]), 80), "[a\nb,\n]");
+}
+
+#[test]
 fn a_list_none_of_whose_gaps_may_break_takes_no_trailing_separator() {
     let mut options = options_over(SITES);
     options.set_arm(HEAD, TIGHT);

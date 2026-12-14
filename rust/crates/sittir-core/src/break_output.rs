@@ -351,7 +351,10 @@ impl Output for BreakOutput<'_> {
 
     fn trailing_if_broken(&mut self, token: &str, tail_admits_break: bool) {
         if let Some(&list) = self.open.last() {
-            self.push(Event::Trailing { list, token: token.to_owned(), tail_admits_break });
+            // Held until the tail gap is in the record: its break decides too,
+            // also after a line has ended inside the list.
+            self.recording = true;
+            self.record.push(Event::Trailing { list, token: token.to_owned(), tail_admits_break });
         }
     }
 
