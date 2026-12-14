@@ -93,8 +93,11 @@ An external token's sittir-side body (the text it renders and reads as: a
 literal, a pattern, `spellings(...)`) is declared on the grammar's
 `renderAs:` block, the one surface for external bodies. A body never reaches
 tree-sitter as a rule body and never appears in `rules:`. Every authored
-`renderAs:` key must name an upstream external; a key that names a parser
-rule is `render-only-not-external`, blocking.
+`renderAs:` key must name an external: upstream's, or one a grammar layer
+appends to the externals (typescript's `_type_member_automatic_semicolon`,
+which its layer's scanner emits). A key that names a parser rule is
+`render-only-not-external`, blocking. A layer-appended external that the
+scanner never emits is a `sentinel` role, not a `renderAs:` entry.
 
 A hidden external's body is used only where the parse tree reports the
 token as a node, since a render runs from a node's kind. So a hidden
