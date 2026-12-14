@@ -17,6 +17,7 @@ It depends on the whole-arm variant hoist, which makes a variant parent a pure c
 
 - Every parent whose rule is a pure choice of `variant()` aliases is a supertype in both pipelines. Its variants are its subtypes, and a slot that admitted the parent admits the supertype.
 - Every variant is a kind in both pipelines, including a variant whose arm is a single symbol or a single token. The parser already emits such a variant as its own node; sittir mints the same kind.
+- An arm that is a copy of a variant under its own name, as typescript's `constructor_declaration` beside the class body's getter, plain and setter methods, is a variant of the same parent, labelled by its own name. A claim on the parent's holder reaches it as it reaches the other variants; the claims of the variant it copies don't (authoring spec, § A copy re-shown under its own name).
 - The parse tree has no node for a flattened parent. For a visible parent that is a change; for a hidden or inlined parent it was already so. A node's variant is its own kind, and the reader dispatches on it.
 - The strict surface has no factory for a flattened parent. The overlay entry `ir.<parent>` remains, with one route per variant and the chained routes the variants already carry.
 - A patch that addresses a flattened parent descends through it by the variant structure (§4). No grammar file's patches change.
