@@ -121,7 +121,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			...[...typed.slots].flatMap(([path, sets]) =>
 				[...sets].flatMap(([slot, set]) =>
 					Object.entries(set.narrowings)
-						.filter(([child, admitted]) => set.kinds.includes(child) && admitted.some((names) => names.length > 1))
+						.filter(([child, admitted]) => set.kinds.includes(child) && (admitted.length === 0 || admitted.some((names) => names.length > 1)))
 						.map(([child, admitted]): PickDiagnostic => ({ code: 'portable-narrowing-intersected', path, slot, kinds: [child, ...admitted.map((names) => names.join(' & '))] }))
 				)
 			)

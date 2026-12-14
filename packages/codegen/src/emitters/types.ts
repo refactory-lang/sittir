@@ -64,7 +64,7 @@ import type { RefineKindInfo } from './refine-emit.ts';
 import { layoutKindAliasesOf, hintEmitterOf, type AddressTables, type HintEmitter, type HintRoot } from './options.ts';
 import type { SitePreference } from '../compiler/model/site-preferences.ts';
 import { displayNameOf, displayedKinds, ownsItsDisplay } from '../compiler/model/display-name.ts';
-import { continuationTriviaKinds, emptyForms, type InnerSideCtx } from '../compiler/model/trivia.ts';
+import { continuationTriviaKinds, emptyForms, type EmptyForm, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import { slotKindNames } from '../compiler/model/slot-kinds.ts';
 import { resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
 
@@ -351,8 +351,7 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 	lines.push('');
 
 	lines.push(...emitGrammarTypeMap(config));
-	for (const [kind, empty] of emptyForms(config)) {
-		const node = nodeMap.nodes.get(kind)!;
+	for (const [node, empty] of surfacedEmptyForms(config)) {
 		const innerTrivia = (self: string): string => `readonly $trivia: TriviaSetterOf<${self}> & InnerTrivia<${self}>;`;
 		lines.push(
 			...(groupSeatHints(node, nodeMap, kindEntries).length > 0
@@ -485,19 +484,23 @@ const VOCABULARY_IMPORTS = [
 	'SetterRefusesEmpty'
 ];
 
+function surfacedEmptyForms(config: EmitTypesConfig): readonly (readonly [node: AssembledNode, empty: EmptyForm])[] {
+	return [...emptyForms(config)].flatMap(([kind, empty]) => {
+		const node = config.nodeMap.nodes.get(kind)!;
+		return surfaceNodeOf(node) === node ? [[node, empty] as const] : [];
+	});
+}
+
 function emitGrammarTypeMap(config: EmitTypesConfig): string[] {
 	const { grammar, nodeMap } = config;
 	const triviaKinds = config.triviaKinds ?? [];
 	const map = grammarTypeMapName(grammar);
 	const trivia = `${map}['trivia']`;
-	const empties = [...emptyForms(config)].flatMap(([kind, empty]) => {
-		const typeName = nodeMap.nodes.get(kind)!.typeName;
-		return [
-			`{ readonly node: ${typeName}; readonly empty: ${empty.typeName} }`,
-			`{ readonly node: ${typeName}.Bound; readonly empty: ${empty.typeName} }`,
-			`{ readonly node: ${typeName}.Parsed; readonly empty: ${empty.typeName}.Parsed }`
-		];
-	});
+	const empties = surfacedEmptyForms(config).flatMap(([{ typeName }, empty]) => [
+		`{ readonly node: ${typeName}; readonly empty: ${empty.typeName} }`,
+		`{ readonly node: ${typeName}.Bound; readonly empty: ${empty.typeName} }`,
+		`{ readonly node: ${typeName}.Parsed; readonly empty: ${empty.typeName}.Parsed }`
+	]);
 	return [
 		`export interface ${map} extends GrammarTypeMap {`,
 		'  readonly namespaces: NamespaceMap;',

@@ -35156,8 +35156,7 @@ export const build: PortableBuildTable = {
 						[314, 'name'],
 						[315, 'name'],
 						[317, 'value'],
-						[318, 'qualifier'],
-						[243, 'qualifier']
+						[318, 'qualifier']
 					]
 				},
 				{

@@ -216,7 +216,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 								: code === 'portable-value-unshaped'
 									? `${path}: its $value is a number, but ${kinds[0]} has no number shape, so no read or build of it carries one`
 								: code === 'portable-narrowing-intersected'
-									? `${path}.${slot}: each of its kinds holds ${kinds[0]} under a different narrowing, so it takes only what every one admits: ${kinds.slice(1).join(' | ')}`
+									? `${path}.${slot}: each of its kinds holds ${kinds[0]} under a different narrowing, so ${kinds.length === 1 ? 'no node of it fits every one, and it goes in as a structure only' : `it takes only what every one admits: ${kinds.slice(1).join(' | ')}`}`
 								: code === 'portable-presence-unflagged'
 									? `${holder}'s slot ${slot} is a presence slot that a route seats as a slot; only a flag builds a presence slot, so claim it as a flag`
 								: code === 'portable-preset-stepless'

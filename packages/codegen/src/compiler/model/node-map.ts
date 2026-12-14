@@ -693,6 +693,10 @@ export function nodeOfRef(ref: NodeBackedRef, ctx?: NodesCtx): AssembledNode | u
 	return isUnresolvedRef(ref.node) ? ctx?.nodes.get(ref.node.name) : ref.node;
 }
 
+export function isMergeDisplay(node: AssembledNode): node is AssembledNode & { readonly foldedKinds: readonly AssembledNode[] } {
+	return node.foldedKinds !== undefined && !node.foldedKinds.includes(node);
+}
+
 export function foldedKindOf(ref: NodeBackedRef, ctx?: NodesCtx): AssembledNode | undefined {
 	return nodeOfRef(ref, ctx)?.foldedKinds?.find((kind) => kind.kindId === ref.storageKindId);
 }

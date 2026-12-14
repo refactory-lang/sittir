@@ -12419,8 +12419,7 @@ export const build: PortableBuildTable = {
 					],
 					holders: [
 						[220, 'body'],
-						[249, 'iterables'],
-						[219, 'body']
+						[249, 'iterables']
 					]
 				}
 			]
@@ -16001,8 +16000,7 @@ export const build: PortableBuildTable = {
 						[280, 'items'],
 						[303, 'name'],
 						[304, 'name'],
-						[305, 'name'],
-						[223, 'elements']
+						[305, 'name']
 					]
 				},
 				{
@@ -16344,9 +16342,7 @@ export const build: PortableBuildTable = {
 						[306, 'elements'],
 						[312, 'primaryExpression'],
 						[313, 'expression'],
-						[223, 'elements'],
 						[357, 'content'],
-						[219, 'body'],
 						[358, 'expression']
 					]
 				},
@@ -16624,8 +16620,7 @@ export const build: PortableBuildTable = {
 						[280, 'items'],
 						[303, 'name'],
 						[304, 'name'],
-						[305, 'name'],
-						[223, 'elements']
+						[305, 'name']
 					]
 				},
 				{

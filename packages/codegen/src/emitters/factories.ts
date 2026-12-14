@@ -2059,8 +2059,10 @@ function narrowingNameOf(member: AssembledNode, nodeMap: NodeMap, kindEntries: r
 		return entry.kind;
 	};
 	const reads = foldReadsUnder(member, foldNarrowingsOf(nodeMap, kindEntries).get(member) ?? [], nodeMap, kindEntries);
-	const read = ([accessor, kinds, required, fold]: NarrowingRead): string =>
-		`${accessor} is ${kinds.length === 0 ? 'absent' : `${kinds.map((id) => (id === fold?.[0] ? `(${fold[1].join(' or ')})` : kindName(id))).join(' / ')}${required ? '' : ' or absent'}`}`;
+	const read = ([accessor, kinds, required, folds]: NarrowingRead): string => {
+		const heldOf = new Map(folds);
+		return `${accessor} is ${kinds.length === 0 ? 'absent' : `${kinds.map((id) => (heldOf.has(id) ? `(${heldOf.get(id)!.join(' or ')})` : kindName(id))).join(' / ')}${required ? '' : ' or absent'}`}`;
+	};
 	return `a ${member.foldedInto!.kind} whose ${reads.map(read).join(' and whose ')}`;
 }
 
@@ -2107,10 +2109,8 @@ function foldReadsUnder(member: AssembledNode, narrowed: readonly (readonly [acc
 		if (nodes === undefined && ids.length === 0) return [];
 		const placed = new Set((source === undefined ? [] : foldsHeldBy(source, nodeMap, kindEntries)).map((entry) => JSON.stringify(entry)));
 		const held = foldsHeldBy(own, nodeMap, kindEntries).filter((entry) => !placed.has(JSON.stringify(entry)));
-		if (held.length > 1) throw new Error(`factories: '${member.kind}' narrows ${fold.kind}.${accessor} to members of ${held.length} folds, and a read holds the members of one.`);
 		const read = [accessor, [...new Set([...(nodes ?? []), ...ids])].sort((a, b) => a - b), isRequired(own)] as const;
-		const [nested] = held;
-		return [nested === undefined ? read : [...read, nested]];
+		return [held.length === 0 ? read : [...read, held]];
 	});
 }
 

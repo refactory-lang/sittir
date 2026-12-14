@@ -4363,7 +4363,7 @@ The kinds a predicate holds for that are not reached through the end edge (`line
 
 ### `packages/codegen/src/compiler/model/trivia.ts::emptyForms`
 
-The kinds a builder can make with nothing in them, keyed by kind: every compound with a factory and an inner side (`innerKinds`). Having an inner gap already means the kind realizes empty, so no emitter checks emptiness again. Each gets an `Empty<TypeName>` form, and it throws when another kind already names that type. The result is cached per node map and tight seams (`InnerSideCtx`) because five emitters read it.
+The kinds a builder can make with nothing in them, keyed by kind: every compound with a factory and an inner side (`innerKinds`). Having an inner gap already means the kind realizes empty, so no emitter checks emptiness again. Each gets an `Empty<TypeName>` form, and it throws when another kind already names that type. The result is cached per node map and tight seams (`InnerSideCtx`) because five emitters read it. A kind under a fold is named by the fold (`surfaceNodeOf`), so the fold's builder and each of its kinds name one form, and `emitters/types.ts::surfacedEmptyForms` writes it once.
 
 ### `packages/codegen/src/compiler/model/trivia.ts::innerKinds`
 
@@ -5463,6 +5463,10 @@ The node a reference names. A reference not resolved yet (a separated list's ele
 is found in the node map of the caller's context (`NodesCtx`), and names no node without one. It is the one
 resolution `foldedKindOf`, `emitters/types.ts::foldPositionsOf` and `emitters/factories.ts::foldHoldingsOf` read,
 so a fold's type and its run-time placement are found the same way.
+
+### `packages/codegen/src/compiler/model/node-map.ts::isMergeDisplay`
+
+Whether a node is the display of a `merge`: it stands for its folded kinds and is none of them. A copy fold's display is its own source, so it is one of them. Every position holds one of its kinds, never the display alone, so it counts as no holder of a slot (`portableBuildTable`), and its kinds are compared with each other, not with it (`linkFolds`).
 
 ### `packages/codegen/src/compiler/model/node-map.ts::foldedKindOf`
 

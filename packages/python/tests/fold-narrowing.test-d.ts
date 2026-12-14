@@ -7,6 +7,8 @@
  */
 
 import python from '../src/index.ts';
+import { buildBareTuplePattern } from '../src/factories/raw.ts';
+import type * as T from '../src/types.ts';
 import { createEngine } from '@sittir/common';
 
 const py = await createEngine(python);
@@ -36,4 +38,9 @@ export function aTupleGivenAfterOptionsComesBackAsItIs(): void {
 	// @ts-expect-error its first element is an identifier, not the tuple it was given
 	const child: typeof old = py.build.bareTuplePattern({ delimiter: undefined }, old).elements()[0]!;
 	void child;
+}
+
+export function aStrictlyBuiltTuplesElementsAreNotWrittenTo(name: T.Identifier.Bound): void {
+	// @ts-expect-error the list is the node's own
+	buildBareTuplePattern(name).elements().push(name);
 }

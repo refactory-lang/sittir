@@ -42,7 +42,7 @@ import type { VocabularyScalar } from '../../../bindings/vocabulary.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { forwardedTargetKind } from '../../../compiler/model/shared.ts';
 import { CHOICE, SEQ, STRING } from '@sittir/model/rule-types'; // @rule-type-consts
-import { AbstractAssembledCompound, AssembledLexedPattern, AssembledPattern, AssembledSupertype, AssembledBranch, AssembledEnvelope, buildableMembersOf, hasOptionalElements, isDelimiterToken, isMultiple, isNodeRef, isNonEmpty, isRequired, isTerminalValue, memberOf as canonicalMemberOf, slotFilledWhenOmitted, storageKindOfRef, storageKindOfValue, storageNodeOf, surfaceNodeOf, valueParseKindsOf, type AssembledNode, type AssembledNonterminal, type NodeRef } from '../../../compiler/model/node-map.ts';
+import { AbstractAssembledCompound, AssembledLexedPattern, AssembledPattern, AssembledSupertype, AssembledBranch, AssembledEnvelope, buildableMembersOf, hasOptionalElements, isDelimiterToken, isMergeDisplay, isMultiple, isNodeRef, isNonEmpty, isRequired, isTerminalValue, memberOf as canonicalMemberOf, slotFilledWhenOmitted, storageKindOfRef, storageKindOfValue, storageNodeOf, surfaceNodeOf, valueParseKindsOf, type AssembledNode, type AssembledNonterminal, type NodeRef } from '../../../compiler/model/node-map.ts';
 import { storageKeyOf } from '@sittir/model/node-map';
 import { wrapperChainFor } from '../../../compiler/model/wrapper-chain.ts';
 import { includesNonEmpty, patternDfa } from '../../../compiler/model/pattern-automaton.ts';
@@ -1554,13 +1554,14 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			return [kind];
 		});
 	const holderSlots = [...nodeMap.nodes.values()].flatMap((holder) =>
-		holder.kindId === undefined
+		holder.kindId === undefined || isMergeDisplay(holder)
 			? []
 			: storageNodeOf(holder).slots.flatMap((slot) => {
 					const seat = finalSeatOf(slot);
 					return (seat === undefined ? [slot] : [seat.rest, seat.last]).map((site) => ({ holder, slot: site, kinds: new Set(storageKinds(site.values)) }));
 				})
 	);
+	const distinctSites = (sites: readonly (readonly [number, string])[]): readonly (readonly [number, string])[] => [...new Map(sites.map((site) => [site.join(' '), site])).values()];
 	const storageOf = (arm: Arm): string => storageName(arm.kind);
 	const variantOf = (arm: Arm): string => {
 		const envelopes = arm.site !== undefined ? [] : [...new Set(holderSlots.filter(({ kinds }) => kinds.has(arm.builds)).map(({ holder }) => holder))];
@@ -1578,7 +1579,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		const storage = node === undefined ? undefined : storageNodeOf(node);
 		const chosen = storage instanceof AssembledSupertype ? (storage.optionDefaultSubtype ?? storage.defaultVariantSubtype) : undefined;
 		if (chosen === undefined) return undefined;
-		const kind = storageKindOfRef(chosen.node);
+		const kind = storageKindOfValue(chosen);
 		const next = nodeMap.nodes.get(kind);
 		return next !== undefined && storageNodeOf(next) instanceof AssembledSupertype ? defaultOf(next) : kind;
 	};
@@ -1711,7 +1712,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		};
 		const admittedAt = (arm: Arm): readonly (readonly [number, string])[] =>
 			arm.site === undefined
-				? holderSlots.flatMap(({ holder, slot, kinds }) => (kinds.has(arm.builds) ? [[holder.kindId!, slot.propertyName] as const] : []))
+				? distinctSites(holderSlots.flatMap(({ holder, slot, kinds }) => (kinds.has(arm.builds) ? [[holder.kindId!, slot.propertyName] as const] : [])))
 				: arm.arm.mounted?.call === 'child'
 					? [arm.site, ...unmountedSeats(arm, arm.arm.mounted.holder)]
 					: [arm.site];
@@ -1755,7 +1756,8 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		const standsAlone = (arm: Arm): boolean => admittedAt(arm).some(([holder]) => !ownKinds.has(holder));
 		const shared = arms.filter((arm) => arm.site === undefined && arm.spelled.length === 0 && admittedAt(arm).length > 1 && standsAlone(arm));
 		const covering = shared.filter((arm) => shared.every((other) => slotNames(other).every((name) => slotNames(arm).includes(name))));
-		if (!root && covering.length === 1 && arms.every((arm) => holders.has(arm))) {
+		const onlyWordsBeside = arms.every((arm) => arm === covering[0] || arm.text !== undefined);
+		if (covering.length === 1 && (!root || onlyWordsBeside) && arms.every((arm) => holders.has(arm))) {
 			holders.delete(covering[0]!);
 			root = true;
 		}

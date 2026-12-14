@@ -48810,9 +48810,7 @@ export const build: PortableBuildTable = {
 						[419, 'end'],
 						[420, 'start'],
 						[420, 'end'],
-						[421, 'start'],
-						[262, 'qualifier'],
-						[262, 'name']
+						[421, 'start']
 					]
 				},
 				{
@@ -48841,8 +48839,7 @@ export const build: PortableBuildTable = {
 						[419, 'end'],
 						[420, 'start'],
 						[420, 'end'],
-						[421, 'start'],
-						[262, 'qualifier']
+						[421, 'start']
 					]
 				},
 				{
@@ -48870,8 +48867,7 @@ export const build: PortableBuildTable = {
 						[419, 'end'],
 						[420, 'start'],
 						[420, 'end'],
-						[421, 'start'],
-						[262, 'qualifier']
+						[421, 'start']
 					]
 				},
 				{
@@ -49230,7 +49226,6 @@ export const build: PortableBuildTable = {
 						[429, 'expression'],
 						[435, 'element'],
 						[435, 'length'],
-						[262, 'qualifier'],
 						[475, 'content']
 					]
 				},

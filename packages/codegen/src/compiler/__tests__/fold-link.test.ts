@@ -255,7 +255,7 @@ describe('a copy shown as its source', () => {
 		expect(compoundStructureRow(pair as never, nodeMap, kindEntries)?.narrowings).toEqual(
 			expect.arrayContaining([
 				[inner, [['left', [word], true]]],
-				[holder, [['left', [word, pairId].sort((a, b) => a - b), true, [pairId, [inner]]]]]
+				[holder, [['left', [word, pairId].sort((a, b) => a - b), true, [[pairId, [inner]]]]]]
 			])
 		);
 		expect(compoundStructureRow(nodeMap.nodes.get('holder') as never, nodeMap, kindEntries)?.folds).toEqual([[expect.any(String), 'holder.pair', pairId, [holder]]]);
@@ -272,6 +272,33 @@ describe('a copy shown as its source', () => {
 		await expect(refusal).rejects.toThrow(/shown-copy-not-narrowing: _pair_holder is shown as pair but does not narrow it: left admits inner_b, which the source slot does not/);
 	});
 
+
+	it('reads a merge member whose slot holds members of two other folds as holding its own member of each', async () => {
+		const bracketed = (open: string, item: string, close: string) => `seq('${open}', field('item', $.${item}), '${close}')`;
+		const upstream = {
+			extras: '/\\s/',
+			supertypes: '$._left_item, $._right_item',
+			rules: [
+				"source: ($) => repeat(choice(seq('l', field('tree', $.left_tree)), seq('r', field('tree', alias($.right_tree, $.left_tree)))))",
+				"left_tree: ($) => seq('(', field('nest', $._left_item), ')')",
+				"right_tree: ($) => seq('(', field('nest', $._right_item), ')')",
+				'_left_item: ($) => choice($.left_square, $.left_curly)',
+				'_right_item: ($) => choice(alias($.right_square, $.left_square), alias($.right_curly, $.left_curly))',
+				`left_square: ($) => ${bracketed('[', 'word', ']')}`,
+				`right_square: ($) => ${bracketed('[', 'num', ']')}`,
+				`left_curly: ($) => ${bracketed('{', 'word', '}')}`,
+				`right_curly: ($) => ${bracketed('{', 'num', '}')}`,
+				'num: () => /[0-9]+/'
+			].join(', ')
+		};
+		const bindings = `edits: { left_square: { '.': merge('square', ['left_square', 'right_square']) }, left_curly: { '.': merge('curly', ['left_curly', 'right_curly']) }, left_tree: { '.': merge('tree', ['left_tree', 'right_tree']) } }`;
+		const { nodeMap, generatedIdTables } = assemblePredicted(await evaluateTempGrammar(upstream, '', { bindings }));
+		const row = compoundStructureRow(nodeMap.nodes.get('tree') as never, nodeMap, collectKindEntries(nodeMap, generatedIdTables));
+		const [square, curly] = [nodeMap.nodes.get('square')!.kindId!, nodeMap.nodes.get('curly')!.kindId!];
+		const heldIn = (tree: string) => row?.narrowings?.find(([name]) => name === tree)?.[1].find(([accessor]) => accessor === 'nest')?.[3];
+		expect(heldIn('left_tree')).toEqual(expect.arrayContaining([[square, ['left_square']], [curly, ['left_curly']]]));
+		expect(heldIn('right_tree')).toEqual(expect.arrayContaining([[square, ['right_square']], [curly, ['right_curly']]]));
+	});
 
 	it('folds when it requires a slot its source holds as optional, since requiring it narrows the source', async () => {
 		const nodeMap = await assembledWith("seq('h', field('pair', replace(copy($.pair), '2', field('right', $.word))))");
@@ -407,7 +434,7 @@ describe('the copies the grammars show as their source', () => {
 			const { nodeMap, kindEntries } = await emitReadyModel('python');
 			const fold = nodeMap.nodes.get('lambda_expression')!;
 			const body = compoundStructureRow(fold as never, nodeMap, kindEntries)?.narrowings?.find(([name]) => name === 'lambda')?.[1].find(([accessor]) => accessor === 'body');
-			expect(body?.[3]).toEqual([fold.kindId, ['lambda']]);
+			expect(body?.[3]).toEqual([[fold.kindId, ['lambda']]]);
 		},
 		FULL_PIPELINE_TIMEOUT
 	);

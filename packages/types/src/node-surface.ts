@@ -160,8 +160,8 @@ type Resolve<R, ByKindId> = R extends number
 
 export type SupertypeSurface<S, ByKindId> = Resolve<S, ByKindId>;
 
-/** A fold builder's read of one slot value it was given: a keyword's text as the kind id `Texts` maps it to, other text as the leaf `Leaf` it builds, and a node as itself. */
-export type FoldRead<V, Texts, Leaf> = V extends keyof Texts ? Texts[V] : V extends string ? Leaf : V;
+/** A fold builder's read of one slot value it was given: a keyword's text as the kind id `Texts` maps it to, other text as the leaf `Leaf` it builds, a node as itself, and a list as its items' reads. */
+export type FoldRead<V, Texts, Leaf> = V extends keyof Texts ? Texts[V] : V extends string ? Leaf : V extends readonly unknown[] ? FoldReadEach<V, Texts, Leaf> : V;
 type FoldReadEach<A, Texts, Leaf> = { readonly [K in keyof A]: FoldRead<A[K], Texts, Leaf> };
 type AfterOptions<A, Options extends boolean> = Options extends false
 	? A
@@ -184,7 +184,7 @@ type InConfigHead<A, Key extends PropertyKey> = [Key] extends [never]
 					: A
 		: A;
 /** A fold builder's read of its list from the arguments it was given: past a leading options object when `Options`, out of a lone config holding them under `Key`, each item read as `FoldRead` reads a value. */
-export type FoldItems<A, Texts, Leaf, Options extends boolean = false, Key extends PropertyKey = never> = FoldReadEach<InConfigHead<AfterOptions<A, Options>, Key>, Texts, Leaf>;
+export type FoldItems<A, Texts, Leaf, Options extends boolean = false, Key extends PropertyKey = never> = FoldRead<InConfigHead<AfterOptions<A, Options>, Key>, Texts, Leaf>;
 /** The one value a fold builder was given for its list, past a leading options object when `Options`; the arguments as given when there are more. */
 export type FoldGiven<A, Options extends boolean = false> = AfterOptions<A, Options> extends readonly [infer Only] ? Only : A;
 /** What a fold builder returns for input `I`: `I` itself when it is already the fold's node `Id`, else `Built`; `Widest` when nothing is known of the input. */
