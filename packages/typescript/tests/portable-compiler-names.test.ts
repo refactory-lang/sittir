@@ -62,12 +62,17 @@ const refused: ReadonlyArray<readonly [row: string, source: string]> = [
 	['C9', 'import j from "a" with { m() {} };\n'],
 	['C9', 'import j from "a" with { [k]: "json" };\n'],
 	['C9', 'import j from "a" with { 1: "json" };\n'],
+	['Y26', 'x = { a, , b };\n'],
+	['Y26', '({ a, , b } = o);\n'],
+	['Y26', 'const { a, , b } = o;\n'],
 	['Y27', 'let y = <A, B>x;\n'],
 	['Y27', 'let y = <A,>x;\n']
 ];
 
-const normalized: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>, built: string]> = [
-	['C9', 'import j from "a" with { "type": "json", };\n', 'clause.import.attribute', { elements: [{ $path: 'element.pair', key: { $path: 'literal.string' } }] }, 'import j from "a" with { "type": "json" };\n']
+const normalized: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>, built: string, list: string]> = [
+	['C9', 'import j from "a" with { "type": "json", };\n', 'clause.import.attribute', { elements: [{ $path: 'element.pair', key: { $path: 'literal.string' } }] }, 'import j from "a" with { "type": "json" };\n', 'elements'],
+	['Y26', 'x = { a, };\n', 'expression.collection.object', { properties: ['a'] }, 'x = { a };\n', 'properties'],
+	['Y26', 'const { a, } = o;\n', 'pattern.object', { properties: ['a'] }, 'const { a } = o;\n', 'properties']
 ];
 
 describe.each(Object.entries(engines))('typescript reads take the compiler names, and build back, in %s storage', (_, engine) => {
@@ -88,14 +93,14 @@ describe.each(Object.entries(engines))('typescript reads take the compiler names
 		expect((engine.parse(source) as { $errors: readonly unknown[] }).$errors.length).toBeGreaterThan(0);
 	});
 
-	it.each(normalized)('%s: %j reads %s, and builds the preferred form', async (_row, source, path, read, built) => {
+	it.each(normalized)('%s: %j reads %s, and builds the preferred form', async (_row, source, path, read, built, list) => {
 		const parsed = engine.parse(source) as { $errors: readonly unknown[] };
 		expect(parsed.$errors).toHaveLength(0);
 		const { read: readOf, build } = await runtime;
 		const [found] = readsAt(readOf(parsed as never), path);
 		expect(found, path).toBeDefined();
 		expect(found).toMatchObject(read);
-		expect(found?.elements).toHaveLength(1);
+		expect(found?.[list]).toHaveLength(1);
 		expect(String(engine.render(build(readOf(engine.parse(source) as never) as never) as never))).toBe(built);
 	});
 
