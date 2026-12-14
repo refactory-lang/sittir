@@ -9,7 +9,7 @@ import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { RuleWalker } from '../rule-walker.ts';
 import { transform as transformFn, withDirectVariants } from '../transform/transform.ts';
 import { isPreference, type PreferencePlaceholder } from '../primitives/preference.ts';
-import { INDENT_KEY, LABELS_KEY, type OptionsConfig } from './options-block.ts';
+import { INDENT_KEY, LABELS_KEY, type OptionsConfig, type LayoutConfig } from './options-block.ts';
 import type { ReparseHostsConfig } from '@sittir/model/reparse-hosts';
 import type { IsPreferencePath } from '../primitives/preference-path.ts';
 import { parseSpacingAddress } from '../primitives/spacing.ts';
@@ -117,6 +117,7 @@ export interface WireContext {
 	readonly expectTestFailures?: Partial<Record<string, string>>;
 	readonly reparseHosts?: ReparseHostsConfig;
 	readonly options?: OptionsConfig;
+	readonly layout?: LayoutConfig;
 	currentRuleKind: string | null;
 	currentLift: string | null;
 	currentDollar: unknown;
@@ -195,6 +196,7 @@ export const WIRE_ENTRY_ROLES = {
 	expectTestFailures: 'outside',
 	reparseHosts: 'outside',
 	options: 'outside',
+	layout: 'outside',
 	currentRuleKind: 'scoped',
 	currentLift: 'scoped',
 	currentDollar: 'scoped',
@@ -1146,6 +1148,7 @@ export type WireConfig<B extends GrammarJson, NewRules extends string = string> 
 	readonly groups?: Partial<Record<string, ($: ShapedSymbols<B>, previous?: GrammarRule) => unknown>>;
 	readonly edits?: EditsConfig<B>;
 	readonly options?: OptionsConfig;
+	readonly layout?: LayoutConfig;
 	readonly renderAs?: RenderAsConfig;
 	readonly expectDiagnostics?: Partial<Record<string, readonly string[]>>;
 	readonly expectTestFailures?: Partial<Record<string, string>>;
@@ -1218,6 +1221,7 @@ export function wireImpl(cfg: WireConfig<any>, base: unknown, source: unknown, l
 		expectTestFailures: cfg.expectTestFailures,
 		reparseHosts: cfg.reparseHosts,
 		options: cfg.options,
+		layout: cfg.layout,
 		currentRuleKind: null,
 		currentLift: null,
 		currentDollar: undefined,

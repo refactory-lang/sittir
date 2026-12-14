@@ -5218,7 +5218,9 @@ export function coerceToTypeParameterDeclarations(
 		!Array.isArray(input[0]) &&
 		!('$type' in (input[0] as object)) &&
 		Object.keys(input[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (input[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (input[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.TypeParameterDeclarations))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildTypeParameterDeclarations>;
@@ -5248,7 +5250,9 @@ export function coerceToParameterListElements(
 		!Array.isArray(input[0]) &&
 		!('$type' in (input[0] as object)) &&
 		Object.keys(input[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (input[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (input[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.ParameterListElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildParameterListElements>;
@@ -5302,7 +5306,9 @@ export function coerceToTypeElems(...input: T.TypeElems.LooseArgs): ReturnType<t
 		!Array.isArray(input[0]) &&
 		!('$type' in (input[0] as object)) &&
 		Object.keys(input[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (input[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (input[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.TypeElems))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildTypeElems>;
@@ -5517,7 +5523,9 @@ export function coerceToArgumentListElements(
 		!Array.isArray(input[0]) &&
 		!('$type' in (input[0] as object)) &&
 		Object.keys(input[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (input[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (input[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.ArgumentListElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildArgumentListElements>;
@@ -5605,7 +5613,9 @@ export function coerceToTypes(...input: T.Types.LooseArgs): ReturnType<typeof F.
 		!Array.isArray(input[0]) &&
 		!('$type' in (input[0] as object)) &&
 		Object.keys(input[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (input[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (input[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.Types))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildTypes>;
@@ -5644,7 +5654,9 @@ export function coerceToLiteralValueElements(
 		!Array.isArray(input[0]) &&
 		!('$type' in (input[0] as object)) &&
 		Object.keys(input[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (input[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (input[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.LiteralValueElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildLiteralValueElements>;

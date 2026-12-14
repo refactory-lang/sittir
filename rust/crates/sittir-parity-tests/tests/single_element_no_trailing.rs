@@ -7,7 +7,7 @@ use sittir_core::layout::BodyLayout;
 use sittir_core::render::{render_to_string, JoinArm, Render, RenderResult, RenderSink, WhitespaceTable};
 use sittir_core::spacing::WordMatcher;
 use sittir_core::types::{Delimiter, KindId};
-use sittir_core::view::{KindOf, KindTest, ListView, SlotItems};
+use sittir_core::view::{KindOf, KindTest, ListView, SeparatorSpacing, SlotItems, Trailing};
 use sittir_core::{Node, SlotValue};
 use sittir_rust::render::{field_ids as field, kind_ids as kind};
 
@@ -63,11 +63,10 @@ fn render_tuple<N: TupleFields + ?Sized>(node: &N, w: &mut dyn RenderSink) -> Re
         items: node.items(),
         template: "({})",
         token: ",",
-        before: KindId::BLANK,
-        after: KindId::BLANK,
+        before: SeparatorSpacing { stamped: None, site: None },
+        after: SeparatorSpacing { stamped: None, site: None },
         leading: false,
-        trailing: SlotItems::count(&node.items()) == 1 && !KindTest::kind_in(&SlotItems::item(&node.items(), 0), &*w, &[kind::REMAINING_FIELD_PATTERN])
-            || node.delimiter().is_some_and(|d| d.has(Delimiter::TRAILING)),
+        trailing: if SlotItems::count(&node.items()) == 1 && !KindTest::kind_in(&SlotItems::item(&node.items(), 0), &*w, &[kind::REMAINING_FIELD_PATTERN]) { Trailing::Always } else { Trailing::of(node.delimiter()) },
         head: None,
         tail: None,
         units: node.layout().list_units("_items"),

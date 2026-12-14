@@ -1474,7 +1474,7 @@ export function buildEnumMemberDeclarationList<V extends Admit<T.EnumMemberDecla
 export function buildEnumMemberDeclarationList<
 	A extends NonEmptyArray<Admit<T.EnumMemberDeclaration | T.PreprocIfInEnumMemberDeclaration>>
 >(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildEnumMemberDeclarationList>;
 export function buildEnumMemberDeclarationList<
@@ -6177,7 +6177,7 @@ export function buildBracketedArgumentList<V extends Admit<T.Arguments>>(
 export function buildBracketedArgumentList<
 	A extends NonEmptyArray<Admit<T.Argument | T.Expression | T.DeclarationExpression>>
 >(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildBracketedArgumentList>;
 export function buildBracketedArgumentList<
@@ -10460,7 +10460,7 @@ export function buildPropertyPatternClause<V extends Admit<T.Subpatterns>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildPropertyPatternClause>;
 export function buildPropertyPatternClause<A extends NonEmptyArray<Admit<T.Subpattern | T.Pattern>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildPropertyPatternClause>;
 export function buildPropertyPatternClause<A extends NonEmptyArray<Admit<T.Subpattern | T.Pattern>>>(
@@ -14531,7 +14531,7 @@ export function buildAnonymousObjectCreationExpression<V extends Admit<T.Anonymo
 export function buildAnonymousObjectCreationExpression<
 	A extends NonEmptyArray<Admit<T.AnonymousObjectMemberDeclaratorArm | T.Expression>>
 >(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.AnonymousObjectMemberDeclarators, 'items'>>
 ): ReturnType<typeof _buildAnonymousObjectCreationExpression>;
 export function buildAnonymousObjectCreationExpression<
@@ -14965,7 +14965,7 @@ export function buildImplicitStackallocExpression<V extends Admit<T.Expressions>
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildImplicitStackallocExpression>;
 export function buildImplicitStackallocExpression<A extends NonEmptyArray<Admit<T.Expression>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.Expressions, 'items'>>
 ): ReturnType<typeof _buildImplicitStackallocExpression>;
 export function buildImplicitStackallocExpression<A extends NonEmptyArray<Admit<T.Expression>>>(
@@ -15101,7 +15101,7 @@ export function buildCollectionExpression<V extends Admit<T.CollectionElements>>
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildCollectionExpression>;
 export function buildCollectionExpression<A extends NonEmptyArray<Admit<T.CollectionElement>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildCollectionExpression>;
 export function buildCollectionExpression<A extends NonEmptyArray<Admit<T.CollectionElement>>>(
@@ -15382,7 +15382,7 @@ export function buildInitializerExpression<V extends Admit<T.Expressions>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildInitializerExpression>;
 export function buildInitializerExpression<A extends NonEmptyArray<Admit<T.Expression>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.Expressions, 'items'>>
 ): ReturnType<typeof _buildInitializerExpression>;
 export function buildInitializerExpression<A extends NonEmptyArray<Admit<T.Expression>>>(
@@ -20380,12 +20380,12 @@ export function buildAttributes<
 export function buildAttributes<
 	A extends NonEmptyArray<Admit<T.Attribute | T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>>
 >(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildAttributes>;
 export function buildAttributes(
 	...args: (
-		| { delimiter?: Delimiter.None | Delimiter.Trailing }
+		| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 		| Admit<T.Attribute | T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>
 	)[]
 ) {
@@ -20395,7 +20395,9 @@ export function buildAttributes(
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<
 		Admit<T.Attribute | T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>
 	>;
@@ -20403,7 +20405,7 @@ export function buildAttributes(
 }
 function _buildAttributes(
 	elements: NonEmptyArray<Admit<T.Attribute | T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.Attributes.Bound {
 	currentHandle()?.admit?.(TSKindId.Attributes, elements);
 	const _mapped = elements.map(
@@ -20478,7 +20480,7 @@ function buildAttributes$with(node: Held, setter: string, args: readonly unknown
 	const elements = node[INPUT] as NonEmptyArray<
 		Admit<T.Attribute | T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>
 	>;
-	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken };
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...args: unknown[]) =>
@@ -20495,7 +20497,7 @@ function buildAttributes$with(node: Held, setter: string, args: readonly unknown
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
 				rebuilt(node, handle, () => buildAttributes({ ...options, delimiter: v }, ...elements))
 			);
 	}
@@ -20517,12 +20519,12 @@ export function buildEnumMemberDeclarationListElements<
 export function buildEnumMemberDeclarationListElements<
 	A extends NonEmptyArray<Admit<T.EnumMemberDeclaration | T.PreprocIfInEnumMemberDeclaration>>
 >(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildEnumMemberDeclarationListElements>;
 export function buildEnumMemberDeclarationListElements(
 	...args: (
-		| { delimiter?: Delimiter.None | Delimiter.Trailing }
+		| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 		| Admit<T.EnumMemberDeclaration | T.PreprocIfInEnumMemberDeclaration>
 	)[]
 ) {
@@ -20532,7 +20534,9 @@ export function buildEnumMemberDeclarationListElements(
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<
 		Admit<T.EnumMemberDeclaration | T.PreprocIfInEnumMemberDeclaration>
 	>;
@@ -20540,7 +20544,7 @@ export function buildEnumMemberDeclarationListElements(
 }
 function _buildEnumMemberDeclarationListElements(
 	elements: NonEmptyArray<Admit<T.EnumMemberDeclaration | T.PreprocIfInEnumMemberDeclaration>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.EnumMemberDeclarationListElements.Bound {
 	currentHandle()?.admit?.(TSKindId.EnumMemberDeclarationListElements, elements);
 	const _item = rejectBareText(
@@ -20617,7 +20621,7 @@ function _buildEnumMemberDeclarationListElements(
 function buildEnumMemberDeclarationListElements$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
 	const elements = node[INPUT] as NonEmptyArray<Admit<T.EnumMemberDeclaration | T.PreprocIfInEnumMemberDeclaration>>;
-	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken };
 	switch (setter) {
 		case 'items':
 			return applySetter(
@@ -20626,7 +20630,7 @@ function buildEnumMemberDeclarationListElements$with(node: Held, setter: string,
 					rebuilt(node, handle, () => buildEnumMemberDeclarationListElements(options, ...vs))
 			);
 		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
 				rebuilt(node, handle, () => buildEnumMemberDeclarationListElements({ ...options, delimiter: v }, ...elements))
 			);
 	}
@@ -20654,12 +20658,12 @@ export function buildArguments<A extends NonEmptyArray<Admit<T.Argument | T.Expr
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildArguments>;
 export function buildArguments<A extends NonEmptyArray<Admit<T.Argument | T.Expression | T.DeclarationExpression>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildArguments>;
 export function buildArguments(
 	...args: (
-		| { delimiter?: Delimiter.None | Delimiter.Trailing }
+		| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 		| Admit<T.Argument | T.Expression | T.DeclarationExpression>
 	)[]
 ) {
@@ -20669,7 +20673,9 @@ export function buildArguments(
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<
 		Admit<T.Argument | T.Expression | T.DeclarationExpression>
 	>;
@@ -20677,7 +20683,7 @@ export function buildArguments(
 }
 function _buildArguments(
 	elements: NonEmptyArray<Admit<T.Argument | T.Expression | T.DeclarationExpression>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.Arguments.Bound {
 	currentHandle()?.admit?.(TSKindId.Arguments, elements);
 	const _mapped = elements.map(
@@ -20750,7 +20756,7 @@ function _buildArguments(
 function buildArguments$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
 	const elements = node[INPUT] as NonEmptyArray<Admit<T.Argument | T.Expression | T.DeclarationExpression>>;
-	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken };
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...args: unknown[]) =>
@@ -20764,7 +20770,7 @@ function buildArguments$with(node: Held, setter: string, args: readonly unknown[
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
 				rebuilt(node, handle, () => buildArguments({ ...options, delimiter: v }, ...elements))
 			);
 	}
@@ -20973,11 +20979,14 @@ export function buildListPatternElements<A extends NonEmptyArray<Admit<T.Pattern
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildListPatternElements>;
 export function buildListPatternElements<A extends NonEmptyArray<Admit<T.Pattern | TSKindId.DotDot>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildListPatternElements>;
 export function buildListPatternElements(
-	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.Pattern | TSKindId.DotDot>)[]
+	...args: (
+		| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+		| Admit<T.Pattern | TSKindId.DotDot>
+	)[]
 ) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
@@ -20985,13 +20994,15 @@ export function buildListPatternElements(
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.Pattern | TSKindId.DotDot>>;
 	return _buildListPatternElements(elements, options);
 }
 function _buildListPatternElements(
 	elements: NonEmptyArray<Admit<T.Pattern | TSKindId.DotDot>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ListPatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ListPatternElements, elements);
 	const _item = rejectBareText(elements, 'ListPatternElements.items', 'a built Pattern');
@@ -21064,14 +21075,14 @@ function _buildListPatternElements(
 function buildListPatternElements$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
 	const elements = node[INPUT] as NonEmptyArray<Admit<T.Pattern | TSKindId.DotDot>>;
-	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken };
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Pattern | TSKindId.DotDot>>) =>
 				rebuilt(node, handle, () => buildListPatternElements(options, ...vs))
 			);
 		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
 				rebuilt(node, handle, () => buildListPatternElements({ ...options, delimiter: v }, ...elements))
 			);
 	}
@@ -21096,11 +21107,14 @@ export function buildSubpatterns<A extends NonEmptyArray<Admit<T.Subpattern | T.
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildSubpatterns>;
 export function buildSubpatterns<A extends NonEmptyArray<Admit<T.Subpattern | T.Pattern>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildSubpatterns>;
 export function buildSubpatterns(
-	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.Subpattern | T.Pattern>)[]
+	...args: (
+		| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+		| Admit<T.Subpattern | T.Pattern>
+	)[]
 ) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
@@ -21108,13 +21122,15 @@ export function buildSubpatterns(
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.Subpattern | T.Pattern>>;
 	return _buildSubpatterns(elements, options);
 }
 function _buildSubpatterns(
 	elements: NonEmptyArray<Admit<T.Subpattern | T.Pattern>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.Subpatterns.Bound {
 	currentHandle()?.admit?.(TSKindId.Subpatterns, elements);
 	const _mapped = elements.map(
@@ -21190,7 +21206,7 @@ function _buildSubpatterns(
 function buildSubpatterns$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
 	const elements = node[INPUT] as NonEmptyArray<Admit<T.Subpattern | T.Pattern>>;
-	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken };
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...args: unknown[]) =>
@@ -21203,7 +21219,7 @@ function buildSubpatterns$with(node: Held, setter: string, args: readonly unknow
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
 				rebuilt(node, handle, () => buildSubpatterns({ ...options, delimiter: v }, ...elements))
 			);
 	}
@@ -21223,11 +21239,14 @@ export function buildSwitchExpressionArms<A extends NonEmptyArray<Admit<T.Switch
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildSwitchExpressionArms>;
 export function buildSwitchExpressionArms<A extends NonEmptyArray<Admit<T.SwitchExpressionArm>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildSwitchExpressionArms>;
 export function buildSwitchExpressionArms(
-	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.SwitchExpressionArm>)[]
+	...args: (
+		| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+		| Admit<T.SwitchExpressionArm>
+	)[]
 ) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
@@ -21235,13 +21254,15 @@ export function buildSwitchExpressionArms(
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.SwitchExpressionArm>>;
 	return _buildSwitchExpressionArms(elements, options);
 }
 function _buildSwitchExpressionArms(
 	elements: NonEmptyArray<Admit<T.SwitchExpressionArm>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.SwitchExpressionArms.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchExpressionArms, elements);
 	const _item = rejectBareText(elements, 'SwitchExpressionArms.items', 'a built SwitchExpressionArm');
@@ -21314,14 +21335,14 @@ function _buildSwitchExpressionArms(
 function buildSwitchExpressionArms$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
 	const elements = node[INPUT] as NonEmptyArray<Admit<T.SwitchExpressionArm>>;
-	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken };
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.SwitchExpressionArm>>) =>
 				rebuilt(node, handle, () => buildSwitchExpressionArms(options, ...vs))
 			);
 		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
 				rebuilt(node, handle, () => buildSwitchExpressionArms({ ...options, delimiter: v }, ...elements))
 			);
 	}
@@ -21345,12 +21366,12 @@ export function buildAnonymousObjectMemberDeclarators<
 export function buildAnonymousObjectMemberDeclarators<
 	A extends NonEmptyArray<Admit<T.AnonymousObjectMemberDeclaratorArm | T.Expression>>
 >(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.AnonymousObjectMemberDeclarators, 'items'>>
 ): ReturnType<typeof _buildAnonymousObjectMemberDeclarators>;
 export function buildAnonymousObjectMemberDeclarators(
 	...args: (
-		| { delimiter?: Delimiter.None | Delimiter.Trailing }
+		| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 		| Admit<T.AnonymousObjectMemberDeclaratorArm | T.Expression>
 	)[]
 ) {
@@ -21360,7 +21381,9 @@ export function buildAnonymousObjectMemberDeclarators(
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<
 		Admit<T.AnonymousObjectMemberDeclaratorArm | T.Expression>
 	>;
@@ -21368,7 +21391,7 @@ export function buildAnonymousObjectMemberDeclarators(
 }
 function _buildAnonymousObjectMemberDeclarators(
 	elements: NonEmptyArray<Admit<T.AnonymousObjectMemberDeclaratorArm | T.Expression>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.AnonymousObjectMemberDeclarators.Bound {
 	currentHandle()?.admit?.(TSKindId.AnonymousObjectMemberDeclarators, elements);
 	const _item = rejectBareText(
@@ -21445,7 +21468,7 @@ function _buildAnonymousObjectMemberDeclarators(
 function buildAnonymousObjectMemberDeclarators$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
 	const elements = node[INPUT] as NonEmptyArray<Admit<T.AnonymousObjectMemberDeclaratorArm | T.Expression>>;
-	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken };
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...args: unknown[]) =>
@@ -21459,7 +21482,7 @@ function buildAnonymousObjectMemberDeclarators$with(node: Held, setter: string, 
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
 				rebuilt(node, handle, () => buildAnonymousObjectMemberDeclarators({ ...options, delimiter: v }, ...elements))
 			);
 	}
@@ -21479,11 +21502,14 @@ export function buildCollectionElements<A extends NonEmptyArray<Admit<T.Collecti
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildCollectionElements>;
 export function buildCollectionElements<A extends NonEmptyArray<Admit<T.CollectionElement>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildCollectionElements>;
 export function buildCollectionElements(
-	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.CollectionElement>)[]
+	...args: (
+		| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+		| Admit<T.CollectionElement>
+	)[]
 ) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
@@ -21491,13 +21517,15 @@ export function buildCollectionElements(
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.CollectionElement>>;
 	return _buildCollectionElements(elements, options);
 }
 function _buildCollectionElements(
 	elements: NonEmptyArray<Admit<T.CollectionElement>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.CollectionElements.Bound {
 	currentHandle()?.admit?.(TSKindId.CollectionElements, elements);
 	const _item = rejectBareText(elements, 'CollectionElements.items', 'a built CollectionElement');
@@ -21570,7 +21598,7 @@ function _buildCollectionElements(
 function buildCollectionElements$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
 	const elements = node[INPUT] as NonEmptyArray<Admit<T.CollectionElement>>;
-	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken };
 	switch (setter) {
 		case 'items':
 			return hoistedWith(
@@ -21592,7 +21620,7 @@ function buildCollectionElements$with(node: Held, setter: string, args: readonly
 				TSKindId.CollectionElement
 			);
 		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
 				rebuilt(node, handle, () => buildCollectionElements({ ...options, delimiter: v }, ...elements))
 			);
 	}
@@ -21613,11 +21641,11 @@ export function buildExpressions<A extends NonEmptyArray<Admit<T.Expression>>>(
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.Expressions, 'items'>>
 ): ReturnType<typeof _buildExpressions>;
 export function buildExpressions<A extends NonEmptyArray<Admit<T.Expression>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.Expressions, 'items'>>
 ): ReturnType<typeof _buildExpressions>;
 export function buildExpressions(
-	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.Expression>)[]
+	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken } | Admit<T.Expression>)[]
 ) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
@@ -21625,13 +21653,15 @@ export function buildExpressions(
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.Expression>>;
 	return _buildExpressions(elements, options);
 }
 function _buildExpressions(
 	elements: NonEmptyArray<Admit<T.Expression>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.Expressions.Bound {
 	currentHandle()?.admit?.(TSKindId.Expressions, elements);
 	const _item = rejectBareText(elements, 'Expressions.items', 'a built Expression');
@@ -21700,14 +21730,14 @@ function _buildExpressions(
 function buildExpressions$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
 	const elements = node[INPUT] as NonEmptyArray<Admit<T.Expression>>;
-	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken };
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Expression>>) =>
 				rebuilt(node, handle, () => buildExpressions(options, ...vs))
 			);
 		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
 				rebuilt(node, handle, () => buildExpressions({ ...options, delimiter: v }, ...elements))
 			);
 	}
@@ -21727,11 +21757,14 @@ export function buildWithInitializers<A extends NonEmptyArray<Admit<T.WithInitia
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildWithInitializers>;
 export function buildWithInitializers<A extends NonEmptyArray<Admit<T.WithInitializer>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildWithInitializers>;
 export function buildWithInitializers(
-	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.WithInitializer>)[]
+	...args: (
+		| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+		| Admit<T.WithInitializer>
+	)[]
 ) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
@@ -21739,13 +21772,15 @@ export function buildWithInitializers(
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.WithInitializer>>;
 	return _buildWithInitializers(elements, options);
 }
 function _buildWithInitializers(
 	elements: NonEmptyArray<Admit<T.WithInitializer>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.WithInitializers.Bound {
 	currentHandle()?.admit?.(TSKindId.WithInitializers, elements);
 	const _item = rejectBareText(elements, 'WithInitializers.items', 'a built WithInitializer');
@@ -21818,14 +21853,14 @@ function _buildWithInitializers(
 function buildWithInitializers$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
 	const elements = node[INPUT] as NonEmptyArray<Admit<T.WithInitializer>>;
-	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken };
 	switch (setter) {
 		case 'items':
 			return applySetter(args, (...vs: NonEmptyArray<Admit<T.WithInitializer>>) =>
 				rebuilt(node, handle, () => buildWithInitializers(options, ...vs))
 			);
 		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
 				rebuilt(node, handle, () => buildWithInitializers({ ...options, delimiter: v }, ...elements))
 			);
 	}
@@ -24400,7 +24435,7 @@ export function buildElementBindingExpression<V extends Admit<T.Arguments>>(
 export function buildElementBindingExpression<
 	A extends NonEmptyArray<Admit<T.Argument | T.Expression | T.DeclarationExpression>>
 >(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildElementBindingExpression>;
 export function buildElementBindingExpression<

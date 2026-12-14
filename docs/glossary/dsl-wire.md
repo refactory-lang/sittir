@@ -2423,3 +2423,19 @@ A `copy.base` copy's body, or the refusal. It selects its part from the upstream
 ### `packages/codegen/src/dsl/wire/wire.ts::queuedEditOwner`
 
 The rule a queued edit entry (a `narrow`, a `lead`, a `rename`) applies to: the copy whose body the running edit changes, the innermost of the context's `editing` copies, and the kind whose callback is running outside any copy edit. An entry's path is written against the body its edit runs on, so this pairs the two: `edit(copy(x), { '.': … })` reaches the copy wherever the copy is made.
+
+### `packages/codegen/src/dsl/wire/options-block.ts::RunDeclaration`
+
+One run address an `options` block declares: its full path, the list's kind, the list slot and the item kind whose run it spaces, `_` for every kind with no run of its own.
+
+### `packages/codegen/src/dsl/wire/options-block.ts::LayoutConfig`
+
+A grammar's `layout` declaration, beside `options`: `newline: 'lists'` states that the gaps of a separated list may hold a line break. It is what admits the `width` render option.
+
+### `packages/codegen/src/dsl/wire/options-block.ts::listsMayBreak`
+
+Whether a grammar's `layout` declaration admits `width`. Absent, it does not; any shape other than `{ newline: 'lists' }` is refused, so a misspelt declaration cannot read as none.
+
+### `packages/codegen/src/dsl/wire/options-block.ts::runDeclarationsOf`
+
+The declarations of an `options` block that are run addresses, taken apart. A path holding a `run` segment in any other shape than `<kind>/<slot>:/(<item kind>)/run/after` is refused, since it would name no site.

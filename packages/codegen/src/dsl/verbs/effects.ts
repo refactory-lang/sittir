@@ -389,6 +389,7 @@ type RecordRename = 'optionPaths' | 'keysAndBodies' | 'keys' | 'names' | 'repars
 
 const RECORD_RENAMES = {
 	options: 'optionPaths',
+	layout: 'unrenamed',
 	renderAs: 'keysAndBodies',
 	visibleAs: 'keysAndBodies',
 	reparseHosts: 'reparseHosts',

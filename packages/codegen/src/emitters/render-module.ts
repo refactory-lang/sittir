@@ -99,6 +99,7 @@ import { distinctNamer, pascalCase } from '../compiler/model/casing.ts';
 import {
 	carriesPerNodeValue,
 	seatTableName,
+	runTableNames,
 	seatedTableNames,
 	edgeSitesOf,
 	type EdgeSiteRow,
@@ -112,7 +113,7 @@ import {
 } from './render-options-rs.ts';
 import { displayedKinds } from '../compiler/model/display-name.ts';
 import { collectSitePreferences, hasBlankArm, type SitePreference } from '../compiler/model/site-preferences.ts';
-import { readOptionsBlock, type OptionsConfig } from '../dsl/wire/options-block.ts';
+import { readOptionsBlock, type OptionsConfig, listsMayBreak } from '../dsl/wire/options-block.ts';
 import { addressTablesFor, EMPTY_ADDRESSES, type AddressTables } from './options.ts';
 import {
 	anonTokenNameOfText,
@@ -154,6 +155,7 @@ export interface RenderModuleBundle {
 export interface RenderOptionsInputs {
 	readonly renderRules?: RenderRules;
 	readonly options?: OptionsConfig;
+	readonly layout?: unknown;
 	readonly renderAs?: Readonly<Record<string, Rule<'evaluate'>>>;
 	readonly sites?: readonly SitePreference[];
 	readonly addresses?: AddressTables;
@@ -769,9 +771,16 @@ function separatorTextFn(
 	return `|kind| match kind { ${[...arms, `_ => ${fallbackSeparator}`].join(', ')} }`;
 }
 
-function delimiterExpr(mode: ListDelimiters['leadingDelimiter'], side: 'LEADING' | 'TRAILING'): string {
-	if (mode === 'optional') return `node.delimiter().is_some_and(|d| d.has(::sittir_core::types::Delimiter::${side}))`;
+function leadingExprOf(mode: ListDelimiters['leadingDelimiter']): string {
+	if (mode === 'optional') return 'node.delimiter().is_some_and(|d| d.has(::sittir_core::types::Delimiter::LEADING))';
 	return mode === 'mandatory' ? 'true' : 'false';
+}
+
+const TRAILING_ALWAYS = '::sittir_core::view::Trailing::Always';
+
+function trailingExprOf(mode: ListDelimiters['trailingDelimiter']): string {
+	if (mode === 'optional') return '::sittir_core::view::Trailing::of(node.delimiter())';
+	return mode === 'mandatory' ? TRAILING_ALWAYS : '::sittir_core::view::Trailing::No';
 }
 
 function buildTypedTemplateBody(
@@ -834,15 +843,15 @@ function buildTypedTemplateBody(
 			const delimiters = listDelimitersOf(slotByStorage.get(f.storageName), nodeStorage);
 			const fieldSepLiteral = rustStringLiteral(delimiters.separator);
 			const separatedList = nodeStorage instanceof AssembledList ? nodeStorage : undefined;
-			const leadingExpr = delimiterExpr(delimiters.leadingDelimiter, 'LEADING');
-			const trailingOption = delimiterExpr(delimiters.trailingDelimiter, 'TRAILING');
+			const leadingExpr = leadingExprOf(delimiters.leadingDelimiter);
+			const trailingOption = trailingExprOf(delimiters.trailingDelimiter);
 			const noTrailingKinds = separatedList?.singleElementNoTrailingKinds ?? [];
 			const loneWithoutSeparator =
 				noTrailingKinds.length === 0
 					? ''
 					: ` && !::sittir_core::view::KindTest::kind_in(&::sittir_core::view::SlotItems::item(&${items}, 0), &*w, ${rustKindIdSlice(noTrailingKinds, nodeMap, kindIdByKind, node.kind)})`;
 			const trailingExpr = separatedList?.singleElementNeedsTrailing
-				? `::sittir_core::view::SlotItems::count(&${items}) == 1${loneWithoutSeparator} || ${trailingOption}`
+				? `if ::sittir_core::view::SlotItems::count(&${items}) == 1${loneWithoutSeparator} { ${TRAILING_ALWAYS} } else { ${trailingOption} }`
 				: trailingOption;
 			const separatorSite = separatedList === undefined ? undefined : separatorSiteOf(plan, separatedList);
 			const fallback =
@@ -853,8 +862,8 @@ function buildTypedTemplateBody(
 					: undefined;
 			const wireKey = rustStringLiteral(slotWireKey(f.storageName));
 			const spacing = spacingFieldExprs(plan, node, f.name);
-			const spaced = (site: string | undefined): string =>
-				site === undefined ? 'KindId::BLANK' : `${site}.unwrap_or(KindId::BLANK)`;
+			const spaced = (side: { readonly stamped?: string; readonly site?: string }): string =>
+				`SeparatorSpacing { stamped: ${side.stamped ?? 'None'}, site: ${side.site ?? 'None'} }`;
 			bound.add(ident);
 			if (separatorText !== undefined) lines.push(`    let ${ident}_separator: fn(KindId) -> &'static str = ${separatorText};`);
 			lines.push(`    let ${ident} = ListView {`);
@@ -1049,7 +1058,7 @@ function planRenderOptionsFor(
 		collectSitePreferences({ nodeMap, kindEntries, renderRules: inputs.renderRules, options: inputs.options });
 	const declaredIndent =
 		inputs.options === undefined ? undefined : readOptionsBlock(inputs.options, displayedKinds(nodeMap)).indent;
-	const plan = planRenderOptions(
+	const planned = planRenderOptions(
 		sites,
 		kindEntries,
 		nodeMap,
@@ -1060,6 +1069,7 @@ function planRenderOptionsFor(
 		seatWrappersOf(nodeMap, generatedIdTables),
 		inputs.renderRules.tightSides
 	);
+	const plan = { ...planned, width: listsMayBreak(inputs.layout) };
 	const addresses = inputs.addresses ?? addressTablesFor(nodeMap, kindEntries, sites, inputs.options);
 	return { plan, addresses, kindEntries };
 }
@@ -1608,7 +1618,7 @@ function commonRustUseImports(): string {
 		'#![allow(clippy::unnecessary_wraps, clippy::trivially_copy_pass_by_ref, clippy::needless_pass_by_value, reason = "each generated function role has one signature: a render function takes its node by reference and returns RenderResult, and a conversion into AnyNode takes its node by value, whatever one body needs")]'
 	);
 	lines.push('');
-	lines.push('use ::sittir_core::view::{KindOf, KindTest, View, ListView, NO_ITEMS};');
+	lines.push('use ::sittir_core::view::{KindOf, KindTest, View, ListView, SeparatorSpacing, NO_ITEMS};');
 	lines.push('use ::sittir_core::render::Render;');
 	lines.push('use ::sittir_core::types::{KindId, Source, Span};');
 	lines.push('');
@@ -2602,20 +2612,14 @@ function renderAnyNode(
 
 function renderRootFn(): string[] {
 	return [
-		"/// The one writer a root renders through, a node's or a record's: built",
-		'/// from the render context, and a document when `document` says so of it.',
+		'/// Write one root through `sittir_core`\'s writer under this grammar\'s',
+		'/// word matcher and whitespace table.',
 		'fn render_root(',
 		"    ctx: &::sittir_core::prepare::RenderContext<'_>,",
 		'    document: impl FnOnce(&dyn ::sittir_core::render::RenderSink) -> bool,',
 		'    root: impl FnOnce(&mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult,',
 		') -> Result<Vec<u8>, ::sittir_core::render::RenderError> {',
-		'    let mut s = Vec::new();',
-		'    let w = ::sittir_core::spacing::SpacingWriter::new(&mut s, &GRAMMAR_WORD_MATCHER).with_table(&options::WHITESPACE).with_indent(&ctx.options.indent).with_sources(ctx.sources).with_options(ctx.options);',
-		'    let document = document(&w);',
-		'    let mut w = w.with_document(document);',
-		'    root(&mut w)?;',
-		'    w.finish()?;',
-		'    Ok(s)',
+		'    ::sittir_core::render::write_root(ctx, &GRAMMAR_WORD_MATCHER, &options::WHITESPACE, document, root)',
 		'}',
 		''
 	];
@@ -3053,13 +3057,18 @@ function spacingFieldExprs(
 	plan: RenderPlan,
 	node: AssembledNode | undefined,
 	fieldName: string
-): { readonly before?: string; readonly after?: string; readonly head?: string; readonly tail?: string } {
+): {
+	readonly before: { readonly stamped?: string; readonly site?: string };
+	readonly after: { readonly stamped?: string; readonly site?: string };
+	readonly head?: string;
+	readonly tail?: string;
+} {
 	const sites = listSitesOf(plan, node, fieldName);
-	const expr = (site: SpacingSite | undefined): string | undefined =>
-		site === undefined ? undefined : `node.${rustFieldIdent(site.fieldIdent)}()`;
-	const flank = (site: SpacingSite | undefined): string | undefined =>
+	const id = (site: SpacingSite | undefined): string | undefined =>
 		site === undefined ? undefined : `Some(options::${site.constName})`;
-	return { before: expr(sites.before), after: expr(sites.after), head: flank(sites.head), tail: flank(sites.tail) };
+	const separator = (site: SpacingSite | undefined) =>
+		site === undefined ? {} : { stamped: `node.${rustFieldIdent(site.fieldIdent)}()`, site: id(site) };
+	return { before: separator(sites.before), after: separator(sites.after), head: id(sites.head), tail: id(sites.tail) };
 }
 
 function listSitesOf(
@@ -3301,6 +3310,7 @@ function seatedListFields(plan: RenderPlan, node: AssembledNode, nodeMap: NodeMa
 interface SeatedSlot {
 	readonly ident: string;
 	readonly table: string;
+	readonly runs?: ReturnType<typeof runTableNames>;
 }
 
 function seatedSlots(plan: RenderPlan, node: AssembledNode, nodeMap: NodeMap): SeatedSlot[] {
@@ -3309,12 +3319,23 @@ function seatedSlots(plan: RenderPlan, node: AssembledNode, nodeMap: NodeMap): S
 	return [...slotModel.named, ...slotModel.unnamed].flatMap((field) =>
 		field.name === undefined || !seated.has(field.name)
 			? []
-			: [{ ident: rustFieldIdent(field.storageName), table: `options::${seatTableName(node.kind, field.name)}` }]
+			: [
+					{
+						ident: rustFieldIdent(field.storageName),
+						table: `options::${seatTableName(node.kind, field.name)}`,
+						...(plan.spacingSites.some((site) => site.run !== undefined && site.source === node.kind && site.slot === field.name)
+							? { runs: runTableNames(node.kind, field.name) }
+							: {})
+					}
+				]
 	);
 }
 
 function seatLoops(seated: readonly SeatedSlot[]): string[] {
-	return seated.map(({ ident, table }) => `    ${PREPARE_MOD}::SeatSlot::fill_seats(&mut parts.${ident}, overlay, ${table}, ctx);`);
+	return seated.flatMap(({ ident, table, runs }) => [
+		...(runs === undefined ? [] : [`    ${PREPARE_MOD}::SeatSlot::fill_runs(&mut parts.${ident}, overlay, ${table}, options::${runs.name}, options::${runs.anyName}, ctx);`]),
+		`    ${PREPARE_MOD}::SeatSlot::fill_seats(&mut parts.${ident}, overlay, ${table}, ctx);`
+	]);
 }
 
 interface DefaultedSlot {
@@ -3333,7 +3354,8 @@ function defaultedSlots(plan: RenderPlan, node: AssembledNode): DefaultedSlot[] 
 					candidate.source === node.kind &&
 					candidate.slot === slot.name &&
 					candidate.spacing === undefined &&
-					candidate.seat === undefined
+					candidate.seat === undefined &&
+					candidate.run === undefined
 			);
 			if (site === undefined) {
 				throw emitShapeFailure({
@@ -3409,10 +3431,6 @@ function prepareStructImpl(
 		const delim = nodeStorage instanceof AssembledList ? delimiterSiteOf(plan, nodeStorage) : undefined;
 		if (kindEdgeSidesOf(plan, node).size > 0) body.push(prepareEdgesLine(plan, node, templateBody));
 		body.push(...slotGapFills(node, fillFields));
-		for (const site of synthesizedSpacingSites(plan, node)) {
-			if (!carriesPerNodeValue(site)) continue;
-			body.push(`    ${PREPARE_MOD}::Setting::fill(&mut parts.${rustFieldIdent(site.fieldIdent)}, overlay, ctx.options.site_arm(options::${site.constName}).arm);`);
-		}
 		body.push(...seatLoops(seated));
 		if (delim !== undefined) {
 			const fallback = `ctx.options.delimiter_at(options::${delim.constName})`;

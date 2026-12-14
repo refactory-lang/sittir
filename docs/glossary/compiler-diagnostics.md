@@ -375,7 +375,7 @@ The references that can lose text, judged on the grammar's own shape: an unalias
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::LAYOUT_ROLES`
 
-The external roles that mark a zero-width layout sentinel (`indent`, `dedent`), which `hiddenTerminalNonliteralSites` never reports.
+The external roles that mark a zero-width sentinel (the layout roles `indent` and `dedent`, and `sentinel`), which `hiddenTerminalNonliteralSites` never reports.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::hiddenTerminalNonliteralDiagnostics`
 

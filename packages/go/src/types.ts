@@ -1898,11 +1898,11 @@ export interface FunctionDeclaration {
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<
 				T.TypeParameterDeclaration,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 			readonly parameters: ListSlotHint<
 				T.ParameterDeclaration | T.VariadicParameterDeclaration,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -1953,11 +1953,11 @@ export interface MethodDeclaration {
 		readonly $listSlots: {
 			readonly receiver: ListSlotHint<
 				T.ParameterDeclaration | T.VariadicParameterDeclaration,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 			readonly parameters: ListSlotHint<
 				T.ParameterDeclaration | T.VariadicParameterDeclaration,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -1985,11 +1985,14 @@ export interface TypeParameterList {
 	};
 	readonly __slotHints__?: {
 		readonly typeParameterDeclarations: SlotHint<NonNullable<T.TypeParameterDeclarations>>;
-		readonly $listView: ListViewHint<T.TypeParameterDeclaration, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+		readonly $listView: ListViewHint<
+			T.TypeParameterDeclaration,
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+		>;
 		readonly $listSlots: {
 			readonly typeParameterDeclarations: ListSlotHint<
 				T.TypeParameterDeclaration,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -2043,12 +2046,12 @@ export interface ParameterList {
 		readonly elements: SlotHint<NonNullable<T.ParameterListElements>, true>;
 		readonly $listView: ListViewHint<
 			T.ParameterDeclaration | T.VariadicParameterDeclaration,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing }
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 		>;
 		readonly $listSlots: {
 			readonly elements: ListSlotHint<
 				T.ParameterDeclaration | T.VariadicParameterDeclaration,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -2125,7 +2128,7 @@ export interface TypeAlias {
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<
 				T.TypeParameterDeclaration,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -2176,7 +2179,7 @@ export interface TypeSpec {
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<
 				T.TypeParameterDeclaration,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -2245,7 +2248,10 @@ export interface GenericType {
 		readonly type: SlotHint<T.Identifier | T.QualifiedType>;
 		readonly typeArguments: SlotHint<NonNullable<T.GenericType.Config>['typeArguments']>;
 		readonly $listSlots: {
-			readonly typeArguments: ListSlotHint<T.TypeElem, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+			readonly typeArguments: ListSlotHint<
+				T.TypeElem,
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			>;
 		};
 	};
 	readonly type: () => Identifier | QualifiedType;
@@ -2269,9 +2275,15 @@ export interface TypeArguments {
 	};
 	readonly __slotHints__?: {
 		readonly typeElems: SlotHint<NonNullable<T.TypeElems>>;
-		readonly $listView: ListViewHint<T.TypeElem, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+		readonly $listView: ListViewHint<
+			T.TypeElem,
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+		>;
 		readonly $listSlots: {
-			readonly typeElems: ListSlotHint<T.TypeElem, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+			readonly typeElems: ListSlotHint<
+				T.TypeElem,
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			>;
 		};
 	};
 	readonly typeElems: () => NonEmptyArray<TypeElem>;
@@ -2506,7 +2518,7 @@ export interface MethodElem {
 		readonly $listSlots: {
 			readonly parameters: ListSlotHint<
 				T.ParameterDeclaration | T.VariadicParameterDeclaration,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -2576,7 +2588,7 @@ export interface FunctionType {
 		readonly $listSlots: {
 			readonly parameters: ListSlotHint<
 				T.ParameterDeclaration | T.VariadicParameterDeclaration,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -3365,12 +3377,12 @@ export interface ArgumentList {
 		readonly elements: SlotHint<NonNullable<T.ArgumentListElements>, true>;
 		readonly $listView: ListViewHint<
 			T.Expression | T.VariadicArgument,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing }
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 		>;
 		readonly $listSlots: {
 			readonly elements: ListSlotHint<
 				T.Expression | T.VariadicArgument,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -3553,7 +3565,10 @@ export interface TypeInstantiationExpression {
 		readonly type: SlotHint<T.Type>;
 		readonly types: SlotHint<NonNullable<T.TypeInstantiationExpression.Config>['types']>;
 		readonly $listSlots: {
-			readonly types: ListSlotHint<T.Type, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+			readonly types: ListSlotHint<
+				T.Type,
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			>;
 		};
 	};
 	readonly type: () => Type;
@@ -3603,7 +3618,7 @@ export interface CompositeLiteral {
 		readonly $listSlots: {
 			readonly body: ListSlotHint<
 				T.LiteralElement | T.KeyedElement,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -3638,12 +3653,12 @@ export interface LiteralValue {
 		readonly elements: SlotHint<NonNullable<T.LiteralValueElements>, true>;
 		readonly $listView: ListViewHint<
 			T.LiteralElement | T.KeyedElement,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing }
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 		>;
 		readonly $listSlots: {
 			readonly elements: ListSlotHint<
 				T.LiteralElement | T.KeyedElement,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -3697,11 +3712,11 @@ export interface KeyedElement {
 		readonly $listSlots: {
 			readonly key: ListSlotHint<
 				T.LiteralElement | T.KeyedElement,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 			readonly value: ListSlotHint<
 				T.LiteralElement | T.KeyedElement,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -3741,7 +3756,7 @@ export interface FuncLiteral {
 		readonly $listSlots: {
 			readonly parameters: ListSlotHint<
 				T.ParameterDeclaration | T.VariadicParameterDeclaration,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -4313,8 +4328,11 @@ export interface TypeParameterDeclarations {
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.TypeParameterDeclaration>, false, true>;
-		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing, true>;
-		readonly $listView: ListViewHint<T.TypeParameterDeclaration, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
+		readonly $listView: ListViewHint<
+			T.TypeParameterDeclaration,
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+		>;
 	};
 	readonly items: () => NonEmptyArray<TypeParameterDeclaration>;
 }
@@ -4328,10 +4346,10 @@ export interface ParameterListElements {
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.ParameterDeclaration | T.VariadicParameterDeclaration>, false, true>;
-		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing, true>;
+		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.ParameterDeclaration | T.VariadicParameterDeclaration,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing }
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 		>;
 	};
 	readonly items: () => NonEmptyArray<ParameterDeclaration | VariadicParameterDeclaration>;
@@ -4364,8 +4382,11 @@ export interface TypeElems {
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.TypeElem>, false, true>;
-		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing, true>;
-		readonly $listView: ListViewHint<T.TypeElem, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
+		readonly $listView: ListViewHint<
+			T.TypeElem,
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+		>;
 	};
 	readonly items: () => NonEmptyArray<TypeElem>;
 }
@@ -4485,10 +4506,13 @@ export interface CallExpressionArm2 {
 		readonly typeArguments: SlotHint<NonNullable<T.CallExpressionArm2.Config>['typeArguments'], true>;
 		readonly arguments: SlotHint<NonNullable<T.CallExpressionArm2.Config>['arguments']>;
 		readonly $listSlots: {
-			readonly typeArguments: ListSlotHint<T.TypeElem, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+			readonly typeArguments: ListSlotHint<
+				T.TypeElem,
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			>;
 			readonly arguments: ListSlotHint<
 				T.Expression | T.VariadicArgument,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -4509,10 +4533,10 @@ export interface ArgumentListElements {
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.Expression | T.VariadicArgument>, false, true>;
-		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing, true>;
+		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.Expression | T.VariadicArgument,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing }
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 		>;
 	};
 	readonly items: () => NonEmptyArray<Expression | VariadicArgument>;
@@ -4530,8 +4554,11 @@ export interface Types {
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.Type>, false, true>;
-		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing, true>;
-		readonly $listView: ListViewHint<T.Type, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
+		readonly $listView: ListViewHint<
+			T.Type,
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+		>;
 	};
 	readonly items: () => NonEmptyArray<Type>;
 }
@@ -4545,10 +4572,10 @@ export interface LiteralValueElements {
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.LiteralElement | T.KeyedElement>, false, true>;
-		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing, true>;
+		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.LiteralElement | T.KeyedElement,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing }
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 		>;
 	};
 	readonly items: () => NonEmptyArray<LiteralElement | KeyedElement>;
@@ -6481,7 +6508,7 @@ export namespace TypeParameterDeclarations {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly item?: {
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing;
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 				readonly end?: LayoutKindId;
 				readonly separator?: {
 					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
@@ -6499,7 +6526,7 @@ export namespace ParameterListElements {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly item?: {
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing;
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 				readonly end?: LayoutKindId;
 				readonly parameterDeclaration?: { readonly after?: LayoutKindId };
 				readonly separator?: {
@@ -6538,7 +6565,7 @@ export namespace TypeElems {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly item?: {
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing;
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 				readonly end?: LayoutKindId;
 				readonly separator?: {
 					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
@@ -6652,7 +6679,7 @@ export namespace ArgumentListElements {
 				readonly callExpressionArm1?: { readonly after?: LayoutKindId };
 				readonly callExpressionArm2?: { readonly after?: LayoutKindId };
 				readonly compositeLiteral?: { readonly after?: LayoutKindId };
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing;
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 				readonly end?: LayoutKindId;
 				readonly false?: { readonly after?: LayoutKindId };
 				readonly funcLiteral?: { readonly after?: LayoutKindId };
@@ -6690,7 +6717,7 @@ export namespace Types {
 				readonly channelTypeBidirectional?: { readonly after?: LayoutKindId };
 				readonly channelTypeReceiveOnly?: { readonly after?: LayoutKindId };
 				readonly channelTypeSendOnly?: { readonly after?: LayoutKindId };
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing;
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 				readonly end?: LayoutKindId;
 				readonly functionType?: { readonly after?: LayoutKindId };
 				readonly genericType?: { readonly after?: LayoutKindId };
@@ -6721,7 +6748,7 @@ export namespace LiteralValueElements {
 				readonly callExpressionArm1?: { readonly after?: LayoutKindId };
 				readonly callExpressionArm2?: { readonly after?: LayoutKindId };
 				readonly compositeLiteral?: { readonly after?: LayoutKindId };
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing;
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 				readonly end?: LayoutKindId;
 				readonly false?: { readonly after?: LayoutKindId };
 				readonly funcLiteral?: { readonly after?: LayoutKindId };
@@ -12940,7 +12967,7 @@ export namespace TypeParameterDeclarations {
 	export type BuildArgs =
 		| [element: Admit<T.TypeParameterDeclaration>, ...elements: Admit<T.TypeParameterDeclaration>[]]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element: Admit<T.TypeParameterDeclaration>,
 				...elements: Admit<T.TypeParameterDeclaration>[]
 		  ];
@@ -12955,7 +12982,7 @@ export namespace TypeParameterDeclarations {
 				)[]
 		  ]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element:
 					| T.TypeParameterDeclarations.Loose
 					| LooseValue<T.TypeParameterDeclaration, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,
@@ -12996,7 +13023,7 @@ export namespace ParameterListElements {
 				...elements: Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>[]
 		  ]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element: Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>,
 				...elements: Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>[]
 		  ];
@@ -13021,7 +13048,7 @@ export namespace ParameterListElements {
 				)[]
 		  ]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element:
 					| T.ParameterListElements.Loose
 					| LooseValue<
@@ -13121,7 +13148,7 @@ export namespace TypeElems {
 	export type BuildArgs =
 		| [element: Admit<T.TypeElem>, ...elements: Admit<T.TypeElem>[]]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element: Admit<T.TypeElem>,
 				...elements: Admit<T.TypeElem>[]
 		  ];
@@ -13131,7 +13158,7 @@ export namespace TypeElems {
 				...elements: (T.TypeElems.Loose | LooseValue<T.TypeElem, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>)[]
 		  ]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element: T.TypeElems.Loose | LooseValue<T.TypeElem, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,
 				...elements: (T.TypeElems.Loose | LooseValue<T.TypeElem, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>)[]
 		  ];
@@ -13360,7 +13387,7 @@ export namespace ArgumentListElements {
 	export type BuildArgs =
 		| [element: Admit<T.Expression | T.VariadicArgument>, ...elements: Admit<T.Expression | T.VariadicArgument>[]]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element: Admit<T.Expression | T.VariadicArgument>,
 				...elements: Admit<T.Expression | T.VariadicArgument>[]
 		  ];
@@ -13375,7 +13402,7 @@ export namespace ArgumentListElements {
 				)[]
 		  ]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element:
 					| T.ArgumentListElements.Loose
 					| LooseValue<T.Expression | T.VariadicArgument, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,
@@ -13412,7 +13439,7 @@ export namespace Types {
 	export type BuildArgs =
 		| [element: Admit<T.Type>, ...elements: Admit<T.Type>[]]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element: Admit<T.Type>,
 				...elements: Admit<T.Type>[]
 		  ];
@@ -13422,7 +13449,7 @@ export namespace Types {
 				...elements: (T.Types.Loose | LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>)[]
 		  ]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element: T.Types.Loose | LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,
 				...elements: (T.Types.Loose | LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>)[]
 		  ];
@@ -13455,7 +13482,7 @@ export namespace LiteralValueElements {
 	export type BuildArgs =
 		| [element: Admit<T.LiteralElement | T.KeyedElement>, ...elements: Admit<T.LiteralElement | T.KeyedElement>[]]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element: Admit<T.LiteralElement | T.KeyedElement>,
 				...elements: Admit<T.LiteralElement | T.KeyedElement>[]
 		  ];
@@ -13470,7 +13497,7 @@ export namespace LiteralValueElements {
 				)[]
 		  ]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element:
 					| T.LiteralValueElements.Loose
 					| LooseValue<T.LiteralElement | T.KeyedElement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,

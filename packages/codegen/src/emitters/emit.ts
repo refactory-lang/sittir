@@ -47,6 +47,7 @@ export interface EmitAllConfig {
 	expectTestFailures?: Readonly<Record<string, string>>;
 	reparseHosts?: ReparseHostsConfig;
 	options?: OptionsConfig;
+	layout?: unknown;
 	renderAs?: Readonly<Record<string, EvaluatedRule<'evaluate'>>>;
 	joins: JoinFacts;
 	diagnostics?: DiagnosticSink;
@@ -100,6 +101,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 		expectTestFailures,
 		reparseHosts,
 		options: optionsBlock,
+		layout,
 		renderAs,
 		joins,
 		diagnostics
@@ -169,6 +171,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 					...grammarRenderInputs(renderModuleEmission.validGrammar, {
 						renderRules,
 						options: optionsBlock,
+			layout,
 						renderAs,
 						sites: sitePreferences,
 						addresses: addressTables,
@@ -210,7 +213,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 					})
 				);
 	const consts = collector.guard(() => emitConsts({ grammar, nodeMap, tight }));
-	const options = collector.guard(() => emitOptions({ nodeMap, kindEntries, renderRules, options: optionsBlock, sites: sitePreferences, addresses: addressTables }));
+	const options = collector.guard(() => emitOptions({ nodeMap, kindEntries, renderRules, options: optionsBlock, layout, sites: sitePreferences, addresses: addressTables }));
 	const is = collector.guard(() => emitIs({ grammar, nodeMap, generatedIdTables }));
 	const tests = templates === undefined ? undefined : collector.guard(() => emitTests({ grammar, nodeMap, generatedIdTables, expectTestFailures, renderBodies: templates.bodies }));
 	const utils = collector.guard(() => emitClientUtils({ grammar, nodeMap, tight, triviaKinds, structure: factoryEmitter.structure }));

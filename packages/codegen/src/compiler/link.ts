@@ -159,10 +159,12 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 	const catalogCtx: KindCatalogCtx = { kindEntries };
 	const spliced = spliceTextLeaves(collapseRenamedRules(evaluated, catalogCtx), catalogCtx);
 	const wordMatcherRegex = compileWordMatcher(spliced.word, spliced.rules);
-	const raw = stampParserVisibility(spliced, catalogCtx, wordMatcherRegex);
+	const visible = stampParserVisibility(spliced, catalogCtx, wordMatcherRegex);
+	const externalRoles = buildExternalRolesMap(visible.externalRoles);
+	const sentinels = new Set([...externalRoles].filter(([, { role }]) => role === 'sentinel').map(([name]) => name));
+	const raw = withoutReferences(visible, sentinels);
 	const supertypes = new Set(raw.supertypes);
 	const factoryInline = new Set(raw.factoryInline);
-	const externalRoles = buildExternalRolesMap(raw.externalRoles);
 	const references = [...raw.references];
 
 	const hiddenNamedArmChoices = collectHiddenNamedArmChoices(raw.rules);
@@ -193,7 +195,10 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 	}
 
 	stripResolvedRoleRules(rules);
-	createSyntheticExternalRules(rules, ruleListParts(raw.externals).names);
+	createSyntheticExternalRules(
+		rules,
+		ruleListParts(raw.externals).names.filter((name) => !sentinels.has(name))
+	);
 	const inlineListCycle = inlineListCycleNames(rules, linkCtx);
 	if (inlineListCycle.length > 0) {
 		linkCtx.diagnostics.fail({
@@ -368,6 +373,31 @@ function stripResolvedRoleRules(rules: Record<string, Rule<'link'>>): void {
 			delete rules[name];
 		}
 	}
+}
+
+function withoutReferences(raw: RawGrammar, names: ReadonlySet<string>): RawGrammar {
+	if (names.size === 0) return raw;
+	const pruned = (rule: Rule<'evaluate'>): Rule<'evaluate'> | undefined => {
+		if (rule.type === SYMBOL) return names.has(rule.name) ? undefined : rule;
+		const { content, members } = rule as { content?: Rule<'evaluate'>; members?: readonly Rule<'evaluate'>[] };
+		if (content !== undefined) {
+			const kept = pruned(content);
+			if (kept === content) return rule;
+			return kept === undefined ? undefined : ({ ...rule, content: kept } as Rule<'evaluate'>);
+		}
+		if (members === undefined) return rule;
+		const kept = members.flatMap((member) => pruned(member) ?? []);
+		if (kept.length === members.length && kept.every((member, i) => member === members[i])) return rule;
+		return kept.length === 0 ? undefined : ({ ...rule, members: kept } as Rule<'evaluate'>);
+	};
+	const rules = Object.fromEntries(
+		Object.entries(raw.rules).map(([name, rule]) => {
+			const kept = pruned(rule as Rule<'evaluate'>);
+			if (kept === undefined) throw new Error(`link: rule '${name}' is only sentinel references, so it has nothing to model`);
+			return [name, kept];
+		})
+	);
+	return { ...raw, rules: rules as RawGrammar['rules'] };
 }
 
 function createSyntheticExternalRules(
@@ -1816,7 +1846,7 @@ const RULE_TYPE_TO_ROLE = {
 function resolveSymbolRoleOrPass(rule: SymbolRule<'link'>, ctx: LinkCtx): Rule<'link'> {
 	const { rules: allRules, externalRoles } = ctx;
 	const preBound = externalRoles.get(rule.name);
-	if (preBound) {
+	if (preBound && preBound.role !== 'sentinel') {
 		return { type: ROLE_TO_RULE_TYPE[preBound.role], inlinedFrom: rule.name } as Rule<'link'>;
 	}
 	const target = allRules[rule.name];

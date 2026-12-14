@@ -165,7 +165,9 @@ prints, so an element spells the same in either.
 Whether a list's options bag restates what the factory stamps on its own:
 no separator, and either no delimiter or the list's `defaultDelimiter`. Such
 a bag is dropped from the loose call, and the list may then print as a bare
-array.
+array. A list with no trailing separator also restates a
+`Delimiter.TrailingIfBroken` default: flat, the two render the same, and a
+width that breaks the list should give it the separator.
 
 ### `packages/tools/src/emit/factory-source.ts::placeDirectArg`
 

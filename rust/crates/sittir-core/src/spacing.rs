@@ -20,6 +20,7 @@
 //! Wrap the destination ONCE at the root render call. Wrapping per
 //! nesting level instead monomorphizes recursive render paths into an
 //! infinitely growing wrapper type (E0275) — don't.
+use crate::output::{GapFacts, Output};
 use crate::layout_kinds::LayoutKinds;
 
 mod depth;
@@ -130,6 +131,9 @@ pub enum SeamStrength {
     Declared = 2,
     Slot = 3,
     Trivia = 4,
+    /// A site's arm the caller's options object named. It weighs what
+    /// `Declared` does.
+    Named = 5,
 }
 
 impl SeamStrength {
@@ -142,8 +146,30 @@ impl SeamStrength {
             2 => Some(Self::Declared),
             3 => Some(Self::Slot),
             4 => Some(Self::Trivia),
+            5 => Some(Self::Named),
             _ => None,
         }
+    }
+
+    /// The strength this one is compared at where two marks meet.
+    #[must_use]
+    pub const fn weight(self) -> Self {
+        match self {
+            Self::Named => Self::Declared,
+            other => other,
+        }
+    }
+
+    /// Whether the caller or the node asked for the mark's spelling.
+    #[must_use]
+    pub const fn is_explicit(self) -> bool {
+        matches!(self, Self::Named | Self::Slot | Self::Trivia)
+    }
+
+    /// The heavier of two marks' strengths; this one on a tie.
+    #[must_use]
+    pub fn or_heavier(self, other: Self) -> Self {
+        if other.weight() > self.weight() { other } else { self }
     }
 }
 
@@ -179,14 +205,30 @@ struct Frame {
     excess: i32,
 }
 
+/// A list the writer is inside.
+struct OpenList {
+    /// The levels of the list's last gap. A comment whose line break lands at
+    /// these levels stands in that gap, not inside an item.
+    gap_levels: usize,
+    /// Whether one of its own gaps broke, for a list that asks in a render
+    /// that lays nothing out.
+    broken: Option<bool>,
+}
+
 /// Streaming writer inserting lexically-required spaces at write seams.
 /// See the module doc. Every whitespace decision reaches the writer as a
 /// `RenderSink` call, never as a character in the text stream.
 ///
 /// a seam following `"fn "` has `last = ' '` (not word-class) → no insert.
 /// It writes bytes, as rendered, into its output.
-pub struct SpacingWriter<'a> {
-    inner: &'a mut Vec<u8>,
+pub struct SpacingWriter<'a, O: Output + ?Sized = Vec<u8>> {
+    /// The open lists the writer follows, innermost last: every list when
+    /// the output lays lists out, else the ones from the first that asks
+    /// whether it broke. Empty unless there is one.
+    open_lists: Vec<OpenList>,
+    /// Whether the next gap is one of the innermost watched list's own.
+    own_gap: bool,
+    inner: &'a mut O,
     last: Option<char>,
     word: &'a WordMatcher,
     table: Option<&'a crate::render::WhitespaceTable>,
@@ -198,6 +240,9 @@ pub struct SpacingWriter<'a> {
     indent_pending: bool,
     seam: Option<SeamRank>,
     seam_strength: SeamStrength,
+    /// Whether any mark that met at the held seam was asked for
+    /// (`SeamStrength::is_explicit`).
+    seam_explicit: bool,
     seam_set: LayoutKinds,
     seam_pick: LayoutKinds,
     seam_token: Option<SeamToken>,
@@ -387,6 +432,7 @@ struct HeldContext {
     indent_armed: bool,
     seam: Option<SeamRank>,
     seam_strength: SeamStrength,
+    seam_explicit: bool,
     seam_set: LayoutKinds,
     seam_pick: LayoutKinds,
     seam_token: Option<SeamToken>,
@@ -671,7 +717,7 @@ impl Shift {
     }
 }
 
-impl<'a> SpacingWriter<'a> {
+impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// Writes `text`, a string, the bytes of one or a `utf8::Text`, as any
     /// sink does (`RenderSink::text_bytes`).
     ///
@@ -682,7 +728,7 @@ impl<'a> SpacingWriter<'a> {
         crate::render::RenderSink::text_bytes(self, text.as_ref())
     }
 
-    pub fn new(inner: &'a mut Vec<u8>, word: &'a WordMatcher) -> Self {
+    pub fn new(inner: &'a mut O, word: &'a WordMatcher) -> Self {
         Self {
             inner,
             last: None,
@@ -694,6 +740,7 @@ impl<'a> SpacingWriter<'a> {
             indent_pending: false,
             seam: None,
             seam_strength: SeamStrength::Fallback,
+            seam_explicit: false,
             seam_set: LayoutKinds::NONE,
             seam_pick: LayoutKinds::NONE,
             seam_token: None,
@@ -710,6 +757,8 @@ impl<'a> SpacingWriter<'a> {
             deferred: Vec::new(),
             line_end_held: None,
             leaf_trailing: None,
+            open_lists: Vec::new(),
+            own_gap: false,
             leaf_lexed: false,
             indent_lazy: false,
             trailing_accepts: LayoutKinds::ALL,
@@ -846,9 +895,7 @@ impl<'a> SpacingWriter<'a> {
         }
         self.indent_pending = false;
         self.line_depth = self.levels();
-        let indent = self.indent_of(self.line_depth);
-        self.emit(&indent);
-        if let Some((last, _)) = crate::utf8::last_char(&indent) {
+        if let Some(last) = self.emit_indent(self.line_depth) {
             self.last = Some(last);
         }
     }
@@ -859,9 +906,16 @@ impl<'a> SpacingWriter<'a> {
     /// a hole, the hole's indentation and a unit for each level opened since
     /// its fill began (`hole_indent`).
     fn indent_of(&self, levels: usize) -> Vec<u8> {
+        let (base, depth) = self.indent_parts(levels);
+        [base, self.indent.repeat(depth).as_bytes()].concat()
+    }
+
+    /// A line `levels` deep as the text before its units and the number of
+    /// units.
+    fn indent_parts(&self, levels: usize) -> (&[u8], usize) {
         match self.hole_indent.as_ref() {
-            Some((base, from)) => [base.as_slice(), self.indent.repeat(levels.saturating_sub(*from)).as_bytes()].concat(),
-            None => self.indent.repeat(levels).into_bytes(),
+            Some((base, from)) => (base.as_slice(), levels.saturating_sub(*from)),
+            None => (b"", levels),
         }
     }
 
@@ -1078,7 +1132,40 @@ impl<'a> SpacingWriter<'a> {
 
     /// Where written text goes: the output, or the buffer of a deferred run.
     fn emit(&mut self, s: &[u8]) {
-        self.deferring.as_mut().unwrap_or(&mut *self.inner).extend_from_slice(s);
+        match self.deferring.as_mut() {
+            Some(buffer) => buffer.extend_from_slice(s),
+            None => self.inner.text(s),
+        }
+    }
+
+    /// Writes a resolved gap, as `emit` writes text.
+    fn emit_gap(&mut self, s: &[u8], facts: GapFacts) {
+        match self.deferring.as_mut() {
+            Some(buffer) => buffer.extend_from_slice(s),
+            None => self.inner.gap(s, facts),
+        }
+    }
+
+    /// Writes a line's indentation, `levels` deep (`indent_parts`), and
+    /// returns its last character.
+    fn emit_indent(&mut self, levels: usize) -> Option<char> {
+        let unit = self.indent;
+        let (base, depth) = self.indent_parts(levels);
+        let base = base.to_vec();
+        let last = if depth == 0 { None } else { unit.chars().next_back() };
+        let last = last.or_else(|| crate::utf8::last_char(&base).map(|(char, _)| char));
+        if let Some(buffer) = self.deferring.as_mut() {
+            buffer.extend_from_slice(&base);
+            for _ in 0..depth {
+                buffer.extend_from_slice(unit.as_bytes());
+            }
+        } else {
+            if !base.is_empty() {
+                self.inner.text(&base);
+            }
+            self.inner.indent(unit, depth);
+        }
+        last
     }
 
     /// Whether writing `s` next would start a new line: it opens with a line
@@ -1094,6 +1181,7 @@ impl<'a> SpacingWriter<'a> {
             indent_armed: self.depth.levels(self.sources).arm(false),
             seam: self.seam.take(),
             seam_strength: std::mem::replace(&mut self.seam_strength, SeamStrength::Fallback),
+            seam_explicit: self.seam_explicit,
             seam_set: std::mem::take(&mut self.seam_set),
             seam_pick: std::mem::take(&mut self.seam_pick),
             seam_token: self.seam_token.take(),
@@ -1112,6 +1200,7 @@ impl<'a> SpacingWriter<'a> {
         self.depth.levels(self.sources).arm(held.indent_armed);
         self.seam = held.seam;
         self.seam_strength = held.seam_strength;
+        self.seam_explicit = held.seam_explicit;
         self.seam_set = held.seam_set;
         self.seam_pick = held.seam_pick;
         self.seam_token = held.seam_token;
@@ -1192,8 +1281,18 @@ impl<'a> SpacingWriter<'a> {
     /// only; `last` is always updated from the real text so the first
     /// NORMAL seam after an adjacent run sees the true preceding character.
     fn write_text(&mut self, s: &[u8]) {
+        self.write_as(s, None);
+    }
+
+    /// `write_text`, or with `gap` the write of a resolved gap, which reaches
+    /// the output even when it spells nothing.
+    fn write_as(&mut self, s: &[u8], gap: Option<GapFacts>) {
         let Some((first, _)) = crate::utf8::next_char(s) else {
-            return; // empty write: context untouched (mark survives too)
+            // empty write: context untouched (mark survives too)
+            if let Some(facts) = gap {
+                self.emit_gap(s, facts);
+            }
+            return;
         };
         let mut indented = false;
         if let Some(tail) = self.tail.take().filter(|_| s.first() != Some(&b'\n')) {
@@ -1218,7 +1317,10 @@ impl<'a> SpacingWriter<'a> {
                 }
             }
         }
-        self.emit(s);
+        match gap {
+            Some(facts) => self.emit_gap(s, facts),
+            None => self.emit(s),
+        }
         self.last = crate::utf8::last_char(s).map(|(char, _)| char);
         if self.last.is_some_and(|c| !c.is_whitespace()) {
             self.joins_next = self.join_at.next;
@@ -1253,6 +1355,8 @@ impl<'a> SpacingWriter<'a> {
     /// A line break the text before it already ended with counts toward a
     /// breaking seam: the seam writes one fewer.
     fn flush_seam(&mut self) {
+        let own_gap = std::mem::take(&mut self.own_gap);
+        let trivia = self.seam_strength == SeamStrength::Trivia;
         let dropped = self.held_seam_dropped();
         let line_end = self.line_end_held.take();
         self.flushed_template = None;
@@ -1289,7 +1393,27 @@ impl<'a> SpacingWriter<'a> {
             self.flushed_template = Some(payload.set);
         }
         let text = self.payload_text(payload);
-        self.write_text(text.as_bytes());
+        let between_items = !self.open_lists.is_empty() && self.note_list_gap(text, own_gap, trivia || line_end.is_some());
+        let facts = O::LAYS_OUT.then_some(GapFacts { explicit: self.seam_explicit, between_items });
+        self.write_as(text.as_bytes(), facts);
+    }
+
+    /// Tells the innermost watched list about the gap `text`, and returns
+    /// whether it is a comment's line break standing in that list's own gap.
+    fn note_list_gap(&mut self, text: &str, own_gap: bool, comment: bool) -> bool {
+        if !text.contains('\n') {
+            return false;
+        }
+        let between_items = comment && {
+            let levels = self.levels();
+            self.open_lists.last().is_some_and(|list| list.gap_levels == levels)
+        };
+        if own_gap || between_items {
+            if let Some(broken) = self.open_lists.last_mut().and_then(|list| list.broken.as_mut()) {
+                *broken = true;
+            }
+        }
+        between_items
     }
 
     /// Merges a mark's payload into the held one: a stronger mark replaces a
@@ -1537,6 +1661,9 @@ impl<'a> SpacingWriter<'a> {
         let end = self.document && side == crate::options::Side::After;
         let floor = self.seam_token == Some(SeamToken::Lexeme) || (!end && self.line_end_held == Some(crate::render::LineHold::Terminated) && self.held_breaks());        if !(floor && self.seam.is_some_and(|held| held >= gap.rank())) {
             self.set_payload(Payload { set: gap, pick: gap });
+            if O::LAYS_OUT {
+                self.seam_explicit = strength.is_explicit();
+            }
             self.seam_strength = strength;
             self.seam_is_flank = false;
             self.seam_token = None;
@@ -1555,8 +1682,11 @@ impl<'a> SpacingWriter<'a> {
         if self.glued.is_some_and(|glued| glued.refuses(strength == SeamStrength::Trivia, breaks)) {
             return false;
         }
+        if O::LAYS_OUT {
+            self.seam_explicit = (self.seam.is_some() && self.seam_explicit) || strength.is_explicit();
+        }
         if let Some(current) = self.seam {
-            let keeps = match strength.cmp(&self.seam_strength) {
+            let keeps = match strength.weight().cmp(&self.seam_strength.weight()) {
                 std::cmp::Ordering::Less => true,
                 std::cmp::Ordering::Greater => false,
                 std::cmp::Ordering::Equal if flank != self.seam_is_flank => self.seam_is_flank,
@@ -1568,7 +1698,7 @@ impl<'a> SpacingWriter<'a> {
                 return false;
             }
         }
-        let strength = if self.line_end_held.is_some() { strength.max(self.seam_strength) } else { strength };
+        let strength = if self.line_end_held.is_some() { strength.or_heavier(self.seam_strength) } else { strength };
         if self.glued.is_some() {
             self.tail = None;
         }
@@ -1612,6 +1742,16 @@ impl<'a> SpacingWriter<'a> {
         self.flushed_template = None;
     }
 
+    /// Whether the grammar lets `site` hold a line break.
+    fn admits_break(&self, site: crate::types::SiteId) -> bool {
+        let (Some(options), Some(table)) = (self.options, self.table) else {
+            return false;
+        };
+        (options.allowed)(site)
+            .iter()
+            .any(|&kind| kind == table.indent || kind == table.dedent || table.gap_of(kind).is_some_and(|gap| gap.has(LayoutKinds::NEWLINE)))
+    }
+
     /// Ends the render: a seam payload still held has nothing after it, so
     /// it is dropped, as a payload held before the first text is. A seam
     /// lies between two things; a node rendered on its own carries no edge
@@ -1632,11 +1772,12 @@ impl<'a> SpacingWriter<'a> {
         self.clear_payload();
         self.tail = None;
         debug_assert_eq!(self.depth.at_end().depth(), 0, "a render must dedent every indent it opens");
+        self.inner.finish();
         Ok(())
     }
 }
 
-impl crate::render::RenderSink for SpacingWriter<'_> {
+impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
     fn join_arm(&mut self, arm: crate::render::JoinArm) {
         self.join_pending = self.join_pending.or(arm);
     }
@@ -1647,6 +1788,7 @@ impl crate::render::RenderSink for SpacingWriter<'_> {
         let s = s.as_ref();
         self.write_chunk(s);
         if !s.is_empty() {
+            self.own_gap = false;
             self.end_leaf();
         }
         Ok(())
@@ -1772,6 +1914,73 @@ impl crate::render::RenderSink for SpacingWriter<'_> {
             return;
         }
         self.seam_arm(crate::slot::SeamArm { arm, strength });
+    }
+
+    fn separator_at(&mut self, site: crate::types::SiteId) {
+        debug_assert!(self.options.is_some(), "a render that writes option sites must attach the resolved options");
+        if let Some(options) = self.options {
+            // `Named` weighs what `Declared` does and differs only in being
+            // asked for, which only a layout reads.
+            let strength = if O::LAYS_OUT && options.is_named(site) { SeamStrength::Named } else { SeamStrength::Declared };
+            self.site_with(options.site_arm(site).arm, strength);
+        }
+    }
+
+    fn list_open(&mut self, trailing_if_broken: bool) -> bool {
+        if O::LAYS_OUT {
+            self.inner.list_open();
+        }
+        let follows = O::LAYS_OUT || trailing_if_broken || !self.open_lists.is_empty();
+        if follows {
+            let broken = (!O::LAYS_OUT && trailing_if_broken).then_some(false);
+            let gap_levels = self.levels();
+            self.open_lists.push(OpenList { gap_levels, broken });
+        }
+        follows
+    }
+
+    fn list_gap(&mut self, place: crate::output::ListPlace, site: Option<crate::types::SiteId>) {
+        let levels = self.levels();
+        if let Some(list) = self.open_lists.last_mut() {
+            list.gap_levels = levels;
+        }
+        if O::LAYS_OUT {
+            let admits_break = site.is_some_and(|site| self.admits_break(site));
+            self.inner.list_gap(place, admits_break);
+        } else {
+            self.own_gap = self.open_lists.last().is_some_and(|list| list.broken.is_some());
+        }
+    }
+
+    fn list_close(&mut self) {
+        if O::LAYS_OUT {
+            self.inner.list_close();
+        }
+        self.open_lists.pop();
+        self.own_gap = false;
+    }
+
+    /// The separator belongs right after the last item, ahead of the gap held
+    /// there, so it is written without resolving that gap. A line comment's
+    /// held line end resolves first, or the token would fall inside it.
+    fn trailing_if_broken(&mut self, token: &str, tail: Option<crate::types::SiteId>) -> crate::render::RenderResult {
+        if !O::LAYS_OUT && self.open_lists.last().and_then(|list| list.broken) != Some(true) {
+            return Ok(());
+        }
+        self.write_deferred(None);
+        if self.line_end_held.is_some() {
+            self.flush_seam();
+        }
+        if O::LAYS_OUT {
+            let admits_break = tail.is_some_and(|site| {
+                self.admits_break(site) && !self.options.is_some_and(|options| options.site_arm(site).strength.is_explicit())
+            });
+            self.inner.trailing_if_broken(token, admits_break);
+        } else {
+            self.emit(token.as_bytes());
+            self.last = token.chars().next_back().or(self.last);
+        }
+        Ok(())
     }
 
     fn flank_at(&mut self, site: crate::types::SiteId) {
@@ -2054,6 +2263,7 @@ impl crate::render::RenderSink for SpacingWriter<'_> {
             kinds: payload.set,
             pick: payload.pick,
             strength: std::mem::replace(&mut self.seam_strength, SeamStrength::Fallback),
+            explicit: self.seam_explicit,
             token: self.seam_token.take(),
             flank: std::mem::replace(&mut self.seam_is_flank, false),
             root: std::mem::replace(&mut self.seam_is_root, false),
@@ -2075,12 +2285,14 @@ impl crate::render::RenderSink for SpacingWriter<'_> {
                 self.set_payload(Payload { set: held.kinds, pick: held.pick });
                 self.seam_is_flank = held.flank;
             }
-            self.seam_strength = self.seam_strength.max(held.strength);
+            self.seam_explicit |= held.explicit;
+            self.seam_strength = self.seam_strength.or_heavier(held.strength);
             self.seam_is_root |= held.root;
             return;
         }
         let was = (self.seam, self.seam_strength);
         self.merge_payload(Payload { set: held.kinds, pick: held.pick }, held.strength, held.flank);
+        self.seam_explicit |= held.explicit && self.seam.is_some();
         if held.token.is_some() && (self.seam, self.seam_strength) != was {
             self.seam_token = held.token;
         }

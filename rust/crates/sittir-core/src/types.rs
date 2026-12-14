@@ -535,6 +535,8 @@ impl Delimiter {
     pub const NONE: Self = Self(0);
     pub const LEADING: Self = Self(1);
     pub const TRAILING: Self = Self(1 << 1);
+    /// The separator after the last item, only when the list is broken.
+    pub const TRAILING_IF_BROKEN: Self = Self(1 << 2);
 
     /// Whether the set holds any delimiter of `other`.
     #[must_use]

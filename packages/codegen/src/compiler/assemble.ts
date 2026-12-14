@@ -414,6 +414,7 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 
 function stampExternalRoles(nodeMap: NodeMap, ctx: AssembleCtx): void {
 	for (const [kind, { role }] of ctx.grammar.externalRoles ?? []) {
+		if (role === 'sentinel') continue;
 		const node = nodeMap.nodes.get(kind);
 		if (node === undefined) {
 			throw emitShapeFailure({

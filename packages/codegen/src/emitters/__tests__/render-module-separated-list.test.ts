@@ -189,7 +189,7 @@ describe('buildTypedTemplateBody — separatedList ListView wiring', () => {
 		).nodeRs.contents;
 
 		expect(emitted).toContain('leading: node.delimiter().is_some_and(|d| d.has(::sittir_core::types::Delimiter::LEADING)),');
-		expect(emitted).toContain('trailing: node.delimiter().is_some_and(|d| d.has(::sittir_core::types::Delimiter::TRAILING)),');
+		expect(emitted).toContain('trailing: ::sittir_core::view::Trailing::of(node.delimiter()),');
 		expect(emitted).toMatch(/let member_separator: fn\(KindId\) -> &'static str = \|kind\| match kind \{ KindId\(3\) => ",", KindId\(4\) => ";", _ => [^}]+ \};/);
 		expect(emitted).toContain('token: node.separator_kind().map_or(');
 		expect(emitted).not.toContain('separators:');
@@ -241,7 +241,7 @@ describe('buildTypedTemplateBody — separatedList ListView wiring', () => {
 		).nodeRs.contents;
 
 		expect(emitted).toContain('leading: true,');
-		expect(emitted).toContain('trailing: node.delimiter().is_some_and(|d| d.has(::sittir_core::types::Delimiter::TRAILING)),');
+		expect(emitted).toContain('trailing: ::sittir_core::view::Trailing::of(node.delimiter()),');
 		// A 'mandatory' flank has no per-instance capture — no leading_sep field.
 		expect(emitted).toContain('pub delimiter: Option<::sittir_core::types::Delimiter>,');
 	});
@@ -263,7 +263,7 @@ describe('buildTypedTemplateBody — separatedList ListView wiring', () => {
 		).nodeRs.contents;
 
 		expect(emitted).toContain('leading: false,');
-		expect(emitted).toContain('trailing: false,');
+		expect(emitted).toContain('trailing: ::sittir_core::view::Trailing::No,');
 		expect(emitted).toMatch(/token: ",",/);
 		expect(emitted).not.toContain('separator: match node.separator_kind');
 	});
@@ -285,7 +285,7 @@ describe('buildTypedTemplateBody — separatedList ListView wiring', () => {
 		).nodeRs.contents;
 
 		expect(emitted).toContain('leading: false,');
-		expect(emitted).toContain('trailing: node.delimiter().is_some_and(|d| d.has(::sittir_core::types::Delimiter::TRAILING)),');
+		expect(emitted).toContain('trailing: ::sittir_core::view::Trailing::of(node.delimiter()),');
 	});
 
 	it('resolves only leading from the node-struct field for a literal separator with an optional leading flank (mirror of the trailing-only case)', () => {
@@ -305,7 +305,7 @@ describe('buildTypedTemplateBody — separatedList ListView wiring', () => {
 		).nodeRs.contents;
 
 		expect(emitted).toContain('leading: node.delimiter().is_some_and(|d| d.has(::sittir_core::types::Delimiter::LEADING)),');
-		expect(emitted).toContain('trailing: false,');
+		expect(emitted).toContain('trailing: ::sittir_core::view::Trailing::No,');
 	});
 
 	it("gives a plain branch kind's list-shaped field without a separator leading:false/trailing:false and no list-kind fields", () => {
@@ -321,7 +321,7 @@ describe('buildTypedTemplateBody — separatedList ListView wiring', () => {
 		expect(emitted).not.toContain('pub delimiter:');
 		expect(emitted).not.toContain('pub separator_kind:');
 		expect(emitted).toContain('leading: false,');
-		expect(emitted).toContain('trailing: false,');
+		expect(emitted).toContain('trailing: ::sittir_core::view::Trailing::No,');
 		expect(emitted).not.toContain('separator: match node.separator_kind');
 	});
 });

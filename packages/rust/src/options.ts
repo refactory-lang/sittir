@@ -16,4 +16,4 @@ export interface LabelOptions {
 	readonly gap?: { readonly separator?: WhitespaceKindId };
 }
 
-export type Options = DerivedOptions<T.OptionsHintMap, IndentChar, LineEnding> & LabelOptions;
+export type Options = DerivedOptions<T.OptionsHintMap, IndentChar, LineEnding, true> & LabelOptions;

@@ -22,10 +22,10 @@ import {
 	type SeparatorCandidate
 } from './node-map.ts';
 import { spacingSitesOf, type EdgeArm, type RenderRules, type SeatedChild } from './render-rules.ts';
-import { readOptionsBlock, type OptionsConfig } from '../../dsl/wire/options-block.ts';
+import { readOptionsBlock, runDeclarationsOf, type OptionsConfig } from '../../dsl/wire/options-block.ts';
 import { addressSegments, addressSites, matchAddress, optionSlotsOf, optionTargetOf, resolveLabels } from './site-addresses.ts';
 import { supertypeMembersByDisplayName } from './supertype-members.ts';
-import type { PreferenceSegment } from '../../dsl/primitives/preference-path.ts';
+import { RUN_SEGMENT, type PreferenceSegment } from '../../dsl/primitives/preference-path.ts';
 import type { SpacingAddress } from '@sittir/model/spacing';
 import { displayNameOf, displayNameOfEntry, displayOfParserName, displayedKinds } from './display-name.ts';
 
@@ -61,11 +61,16 @@ export interface SitePreference {
 	readonly origin?: SeamOrigin;
 	readonly spacing?: SpacingAddress;
 	readonly seat?: SeatedChild;
+	readonly run?: RunSite;
 	readonly path?: readonly PreferenceSegment[];
 	readonly edgeLiterals?: readonly string[];
 	readonly edgeArm?: EdgeArm;
 	readonly kindEdge?: true;
 	readonly outward?: true;
+}
+
+export interface RunSite {
+	readonly seat?: SeatedChild;
 }
 
 export interface SiteCandidate {
@@ -246,7 +251,38 @@ function resolveSitePreferences(config: SitePreferencesConfig, requireHit: boole
 			source: 'separator'
 		});
 	}
-	return withDeclaredArms(out, candidates, config, requireHit);
+	return withDeclaredArms([...out, ...runSites(out, config)], candidates, config, requireHit);
+}
+
+function runSites(sites: readonly SitePreference[], config: SitePreferencesConfig): SitePreference[] {
+	if (config.options === undefined || config.renderRules === undefined) return [];
+	const { declarations } = readOptionsBlock(config.options, displayedKinds(config.nodeMap));
+	return runDeclarationsOf(declarations).flatMap(({ path, kind, slot, item }) => {
+		const seats = sites.filter((site) => site.seat !== undefined && site.slot === slot && displayNameOf(site.kind, config.nodeMap) === kind);
+		if (seats.length === 0) {
+			throw emitShapeFailure({ code: 'option-address-invalid', message: `options: '${path}' names no list slot with seated items` });
+		}
+		return [...new Set(seats.map((site) => site.kind))].map((list): SitePreference => {
+			const own = seats.filter((site) => site.kind === list);
+			const ending = item === '_' ? own : own.filter((site) => site.seat!.display === item);
+			const [first] = ending;
+			if (first === undefined) {
+				throw emitShapeFailure({ code: 'option-address-invalid', message: `options: '${path}' names '${item}', which has no seat in '${kind}.${slot}'` });
+			}
+			const arms = first.arms.filter((arm) => arm.value !== BLANK_ARM && ending.every((site) => admitsArm(site, arm.value)));
+			return {
+				kind: list,
+				slot,
+				address: `${slot}_run_after_${item === '_' ? 'any' : item}`,
+				label: RUN_SEGMENT,
+				arms: [...arms, { value: BLANK_ARM }],
+				defaultArm: BLANK_ARM,
+				source: 'declared',
+				run: item === '_' ? {} : { seat: first.seat! },
+				path: addressSegments(path)
+			};
+		});
+	});
 }
 
 function withDeclaredArms(

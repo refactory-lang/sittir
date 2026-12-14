@@ -50,3 +50,14 @@ describe('a printed list keeps the separator its source uses', () => {
 		expect(rendered).toContain('(a, ..)');
 	});
 });
+
+describe("a rebuild states a list's delimiter only where the source wrote one", () => {
+	it('a_rebuild_states_no_delimiter_for_a_list_without_a_trailing_separator', async () => {
+		const { source, rendered } = await rebuildAndRender('fn f(a: Vec<Edit>) { g(x, y); h(x, y,); }\n', 'rust');
+		expect(source).toContain('.build.typeArguments(rs.build.identifier("Edit"))');
+		expect(source).not.toContain('Delimiter.None');
+		expect(source).toContain('delimiter: Delimiter.Trailing');
+		expect(rendered).toContain('g(x, y)');
+		expect(rendered).toContain('h(x, y,)');
+	});
+});

@@ -1878,6 +1878,10 @@ A template layout with every slot's name erased, its multiplicity and the fixed 
 
 A copy's merge shape read as its source holds it. A slot the copy requires and the source holds optional narrows the source, since requiring it keeps fewer forms, so it is read with the source's requiredness and with the source's slot multiplicity in the template (`layoutOf`). `alias-envelopes.ts::decideCopyFolds` compares that shape with the source's by `mergeDifference`, so a copy that differs only in what it requires folds. A copy that leaves a slot optional where its source requires it, or differs in arity or template, still differs.
 
+### `packages/codegen/src/compiler/link.ts::withoutReferences`
+
+The grammar with every reference to the named externals gone from its rules, applied to the `sentinel` externals before link reads any rule. A rule, sequence or choice a removal empties goes with it; a rule left with nothing is refused. A rule that held none of them is returned as the same object, so a grammar without sentinels is untouched.
+
 ### `packages/codegen/src/compiler/link.ts::buildExternalRolesMap`
 
 ```text

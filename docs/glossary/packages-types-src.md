@@ -40,9 +40,13 @@ The `indent` key a render's options carry, under the `layout` group: `layout.ind
 
 The `layout.newline` key a render's options carry: one of the grammar's `LineEnding` arms (`'\n'`, `'\r\n'`, `'\r'`, the arms of its `_newline` whitespace member), for a grammar that admits `_newline`. `unknown` (no key) when `LineEnding` is `never`. `DerivedOptions` includes it, so the engine's and a call's options both carry it without a further generic.
 
+### `packages/types/src/options.ts::WidthOption`
+
+The `layout.width` key a render's options carry, for a grammar whose lists may break (`Width` is `true`): the column a line is kept within. `unknown` (no key) otherwise. A tab counts two columns, and lines are measured from column 0.
+
 ### `packages/types/src/options.ts::LayoutOption`
 
-The `layout` group of a render's options: `IndentOption` and `NewlineOption` intersected, so one `layout` key holds every whole-render layout setting the grammar admits.
+The `layout` group of a render's options: `IndentOption`, `NewlineOption` and `WidthOption` intersected, so one `layout` key holds every whole-render layout setting the grammar admits.
 
 ### `packages/types/src/options.ts::IndentOption::layout`
 

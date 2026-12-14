@@ -10,6 +10,8 @@ export function isSideSegment(segment: PreferenceSegment): boolean {
 	return segment.kind === 'name' && (SIDE_SEGMENTS as readonly string[]).includes(segment.name);
 }
 
+export const RUN_SEGMENT = 'run';
+
 const IDENTIFIER = /^[A-Za-z_][A-Za-z0-9_]*$/;
 
 export function parsePreferencePath(text: string): PreferenceSegment[] {

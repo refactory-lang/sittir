@@ -13144,9 +13144,17 @@ A kind's native node slots in number order, the list `nodeSlotNumbers` numbers (
 
 A slot of a kind's native node struct: the model slot, the node that owns it (the kind itself, or the hidden helper its slot comes from), and whether the struct holds it optional although its model slot may be required, as it does a helper's slot.
 
-### `packages/codegen/src/emitters/render-module.ts::delimiterExpr`
+### `packages/codegen/src/emitters/render-module.ts::leadingExprOf`
 
-The Rust expression a `ListView`'s `leading` or `trailing` takes for a delimiter mode (`ListDelimiters`): `true` for `mandatory`, `false` for `none`, and for `optional` a read of the node's `delimiter` field for that side (`node.delimiter().is_some_and(|d| d.has(Delimiter::LEADING))`), a field only a list kind has.
+The Rust expression a `ListView`'s `leading` takes for a delimiter mode (`ListDelimiters`): `true` for `mandatory`, `false` for `none`, and for `optional` a read of the node's `delimiter` field (`node.delimiter().is_some_and(|d| d.has(Delimiter::LEADING))`), a field only a list kind has.
+
+### `packages/codegen/src/emitters/render-module.ts::trailingExprOf`
+
+The `Trailing` a `ListView`'s `trailing` takes for a delimiter mode: `Always` for `mandatory`, `No` for `none`, and for `optional` `Trailing::of` the node's `delimiter` field, which answers `IfBroken` when the node asks for the separator only on a broken list.
+
+### `packages/codegen/src/emitters/render-module.ts::TRAILING_ALWAYS`
+
+The one spelling of `Trailing::Always`, shared by a mandatory trailing mode and by a list whose single element needs its separator.
 
 ### `packages/codegen/src/emitters/render-module.ts::anyNodeUnitsOf`
 
@@ -14485,3 +14493,15 @@ The emitter of `node-model.json5`: it writes the record `buildNodeModel` builds,
 ### `packages/codegen/src/emitters/node-members.ts::NodeMemberSpec::leaf`
 
 Set for a leaf kind's wrap. A leaf takes none of the parsed-only members, `$query` and `$snapshot`, even when `parsed` is set. A parsed node with `$text` that is no leaf, the error kind's, keeps them.
+
+### `packages/codegen/src/emitters/render-options-rs.ts::RunTable`
+
+A list slot's run sites as `options.rs` writes them: a kind's own run by the seat site its items read, and the wildcard's run, if declared.
+
+### `packages/codegen/src/emitters/render-options-rs.ts::runTableNames`
+
+The names of a list slot's two run statics, which `options.rs` declares and prepare's `fill_runs` call reads.
+
+### `packages/codegen/src/emitters/render-options-rs.ts::runTablesOf`
+
+One `RunTable` per list slot with a run site. A kind's run is keyed by the kind's seat site rather than its kind id, because that site is what the seat descent answers with, through a wrapper as directly.

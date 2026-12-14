@@ -90,6 +90,7 @@ const LAYER_CONFIG_KEYS = {
 	reserved: true,
 	groups: true,
 	options: true,
+	layout: true,
 	renderAs: true,
 	reparseHosts: true,
 	factoryInline: true,
@@ -693,6 +694,7 @@ export function ownRecordsOf(wire: WireContext, facts: OwnRecordFacts): LayerRec
 		});
 	return {
 		options: nonEmpty(wire.options),
+		layout: wire.layout,
 		renderAs: normalizedBodies(wire.renderAs),
 		spellings: spellingFieldsOf(wire.renderAs),
 		visibleAs: nonEmpty(wire.visibleAs),

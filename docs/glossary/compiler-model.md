@@ -8255,3 +8255,7 @@ What classifying a compound reads (`compoundModelTypeFor`, `branchClassFor`): th
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::clone`
 
 Whether this kind is a clone: a copy of its `splitFrom` that a path's `(kind as name)` segment made rather than `copy()`, as `KindFacts.provenance.clones` lists it. Only a kind with a `splitFrom` is one. The node-model record writes it only when true, and the bindings read a clone as a form of its source (`bindings/routes.ts::formOfItsSource`).
+
+### `packages/codegen/src/compiler/model/site-preferences.ts::RunSite`
+
+What marks a site preference as a run's: the seated item kind whose run it spaces, absent for the wildcard. A run site exists only where the `options` block declares its address. Its arms are the item kind's seat arms and `blank`, which sets nothing and leaves the gap to the seat.

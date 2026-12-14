@@ -141,7 +141,7 @@ describe('a terminated list beside a lone element written without its separator'
 		const rest = nodeMap.nodes.get('rest')!.kindId!;
 		expect(trailingOf(nodeMap, generatedIdTables, 'tuple_elements')).toMatch(
 			new RegExp(
-				`^trailing: ::sittir_core::view::SlotItems::count\\(&node\\.(\\w+)\\(\\)\\) == 1 && !::sittir_core::view::KindTest::kind_in\\(&::sittir_core::view::SlotItems::item\\(&node\\.\\1\\(\\), 0\\), &\\*w, &\\[::sittir_core::types::KindId\\(${rest}\\)\\]\\) \\|\\| `
+				`^trailing: if ::sittir_core::view::SlotItems::count\\(&node\\.(\\w+)\\(\\)\\) == 1 && !::sittir_core::view::KindTest::kind_in\\(&::sittir_core::view::SlotItems::item\\(&node\\.\\1\\(\\), 0\\), &\\*w, &\\[::sittir_core::types::KindId\\(${rest}\\)\\]\\) \\{ ::sittir_core::view::Trailing::Always \\} else \\{ ::sittir_core::view::Trailing::of\\(node\\.delimiter\\(\\)\\) \\},$`
 			)
 		);
 	});
@@ -170,6 +170,6 @@ describe('a terminated list beside a lone element written without its separator'
 		expect(rules).not.toBe(TUPLE.rules);
 		const plain = assemblePredicted(await evaluateTempGrammar({ ...TUPLE, rules }, ''));
 		expect(listOf(plain.nodeMap, 'tuple_elements').singleElementNoTrailingKinds).toEqual([]);
-		expect(trailingOf(plain.nodeMap, plain.generatedIdTables, 'tuple_elements')).toMatch(/^trailing: ::sittir_core::view::SlotItems::count\(&node\.\w+\(\)\) == 1 \|\| /);
+		expect(trailingOf(plain.nodeMap, plain.generatedIdTables, 'tuple_elements')).toMatch(/^trailing: if ::sittir_core::view::SlotItems::count\(&node\.\w+\(\)\) == 1 \{ ::sittir_core::view::Trailing::Always \} else \{ ::sittir_core::view::Trailing::of\(node\.delimiter\(\)\) \},$/);
 	}, 120_000);
 });
