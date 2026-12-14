@@ -1583,11 +1583,11 @@ Why an alias edit from `from` to `to` cannot stand in the running layer, or `und
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireQueueLead`
 
-Queues a lead entry for the layer's whole-grammar phase, its list the kind whose callback is running, as a `verbs/effects.ts::Lead`. Outside a layer pass the entry has no phase to run in, so it throws.
+Queues a lead entry for the layer's whole-grammar phase, as a `verbs/effects.ts::Lead` whose list is `queuedEditOwner`: a lead in an edit of a copy leads that copy. Outside a layer pass the entry has no phase to run in, so it throws.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireQueueNarrow`
 
-Queues a `narrow` entry for the layer's whole-grammar phase, as a `verbs/narrow.ts::NarrowEntry` with its path. Its owner is the copy whose body the running edit changes, the innermost of the context's `editing` copies, so `edit(copy(x), { '.': narrow(…) })` narrows the copy wherever it is made: in its own `rules:` entry, inside an entry of another name, named or not, or inside an edit of another copy. Outside any copy edit the owner is the kind whose callback is running. Outside a layer pass the entry has no phase to run in, so it throws.
+Queues a `narrow` entry for the layer's whole-grammar phase, as a `verbs/narrow.ts::NarrowEntry` with its path, owned by `queuedEditOwner`: a narrow in `edit(copy(x), …)` narrows the copy wherever it is made, in its own `rules:` entry, inside an entry of another name, named or not, or inside an edit of another copy. Outside a layer pass the entry has no phase to run in, so it throws.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::WireContext::editedMints`
 
@@ -2093,7 +2093,7 @@ After an entry, an `outside` key whose value is no longer the same object, or wh
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireQueueRename`
 
-Queues a rename entry for the layer's whole-grammar phase, as a `verbs/rename.ts::RenameEntry` from the kind whose callback is running. Outside a layer pass the entry has no phase to run in, so it throws.
+Queues a rename entry for the layer's whole-grammar phase, as a `verbs/rename.ts::RenameEntry` from `queuedEditOwner`. Outside a layer pass the entry has no phase to run in, so it throws.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireQueueMerge`
 
@@ -2424,3 +2424,7 @@ Every named precedence a rule body carries: the string value of each `prec` wrap
 ### `packages/codegen/src/dsl/wire/wire.ts::baseCopyBody`
 
 A `copy.base` copy's body, or the refusal. It selects its part from the upstream body in upstream's names, walks it there (`reachedUpstreamMints`), and only then takes the names now (`underCurrentNames`). The walk reads only the upstream bodies, never the layer's rules, so judging a copy evaluates nothing: it follows the rules enrich minted upstream (`WireContext::upstreamMints`) through their upstream bodies and stops at any rule upstream declares, which the copy shares as the grammar has it. A body that reaches an evicted upstream rule is `edit-entry-invalid` (the rule in `details.name`). The mints a base copy reaches are recorded (`WireContext::baseCopyMints`) and judged once the layer's rules settle (`refuseChangedBaseCopyMints`). A part that reaches nothing returns undefined, `copyPartOf` having refused it.
+
+### `packages/codegen/src/dsl/wire/wire.ts::queuedEditOwner`
+
+The rule a queued edit entry (a `narrow`, a `lead`, a `rename`) applies to: the copy whose body the running edit changes, the innermost of the context's `editing` copies, and the kind whose callback is running outside any copy edit. An entry's path is written against the body its edit runs on, so this pairs the two: `edit(copy(x), { '.': … })` reaches the copy wherever the copy is made.

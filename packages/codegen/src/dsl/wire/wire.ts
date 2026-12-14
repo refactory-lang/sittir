@@ -1514,15 +1514,19 @@ export function wireSiteFlipIssue(before: string, after: string): string | undef
 	return isParserHiddenName(before) !== isParserHiddenName(after) ? 'flips hiddenness' : undefined;
 }
 
+function queuedEditOwner(context: WireContext | null): string | null | undefined {
+	return context?.editing.at(-1) ?? context?.currentRuleKind;
+}
+
 export function wireQueueLead(entry: LeadPlaceholder): void {
-	const list = currentContext?.currentRuleKind;
+	const list = queuedEditOwner(currentContext);
 	if (currentContext?.layer === undefined || list === null || list === undefined)
 		throw new Error(`lead('${entry.item}', '${entry.field}'): a lead entry applies in a layer pass, as the '.' entry of a list kind`);
 	currentContext.layer.leads.push({ list, item: entry.item, field: entry.field, admits: entry.admits });
 }
 
 export function wireQueueRename(entry: RenamePlaceholder): void {
-	const from = currentContext?.currentRuleKind;
+	const from = queuedEditOwner(currentContext);
 	if (currentContext?.layer === undefined || from === null || from === undefined)
 		throw new Error(`rename('${entry.to}'): a rename entry applies in a layer pass, as the '.' entry of a kind`);
 	currentContext.layer.renames.push({ from, to: entry.to });
@@ -1535,7 +1539,7 @@ export function wireQueueMerge(entry: MergePlaceholder): void {
 }
 
 export function wireQueueNarrow(entry: NarrowPlaceholder, path: string): void {
-	const owner = currentContext?.editing.at(-1) ?? currentContext?.currentRuleKind;
+	const owner = queuedEditOwner(currentContext);
 	if (currentContext?.layer === undefined || owner === null || owner === undefined)
 		throw new Error(`narrow at '${path}': a narrow entry applies in a layer pass, as an edits entry`);
 	currentContext.layer.narrows.push({ owner, path, direction: entry.direction, admits: entry.admits });

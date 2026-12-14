@@ -2,7 +2,7 @@ import type { LayerRecords } from '../layer-record.ts';
 import type { DisplayFamilies } from '../rule-transforms.ts';
 import { isPreference } from '../primitives/preference.ts';
 import { formatPreferencePath, parsePreferencePath } from '../primitives/preference-path.ts';
-import { fieldThrough, subtypeNames, supertypesOf, transparentReach } from '../rule-patterns.ts';
+import { fieldThrough, refRule, subtypeNames, supertypesOf, transparentReach } from '../rule-patterns.ts';
 import { fieldNames, isRecord, type GrammarRecord } from '@sittir/model/rule-patterns';
 import { LABELS_KEY } from '../wire/options-block.ts';
 import { groupLiftNames } from '../annotations.ts';
@@ -487,8 +487,7 @@ function symbolsOutsideField(rule: unknown, field: string, out: string[] = []): 
 function fieldsHolding(rule: unknown, symbol: string, out: string[] = []): string[] {
 	if (Array.isArray(rule)) for (const r of rule) fieldsHolding(r, symbol, out);
 	else if (isRecord(rule)) {
-		if (rule.type === 'FIELD' && typeof rule.name === 'string' && isRecord(rule.content) && rule.content.type === 'SYMBOL' && rule.content.name === symbol)
-			out.push(rule.name);
+		if (rule.type === 'FIELD' && typeof rule.name === 'string' && refRule(rule.content) === symbol) out.push(rule.name);
 		for (const value of Object.values(rule)) fieldsHolding(value, symbol, out);
 	}
 	return out;

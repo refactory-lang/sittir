@@ -177,7 +177,7 @@ The symbol names a rule references outside its fields named `field`: in a receiv
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::fieldsHolding`
 
-The names of the fields in a rule whose content is `symbol` itself.
+The names of the fields in a rule whose content refers to `symbol` (`refRule`, through precedence and an alias), the reach `lead.ts::listSites` uses to find the list's sites, so a list held as a copy shown as its source is found in both.
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::soleName`
 

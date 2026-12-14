@@ -104,3 +104,25 @@ describe('a narrow in an edit of a copy', () => {
 		expect(armsOf(raw.rules._key as Node)).toEqual(['word', 'num', 'computed']);
 	}, 60_000);
 });
+
+const PARAMS_BASE =
+	"module.exports = grammar({ name: 'demo', rules: { program: ($) => repeat($.function_item), function_item: ($) => seq('fn', field('parameters', $.params)), params: ($) => seq(field('item', $._param), repeat(seq(',', field('item', $._param)))), _param: ($) => choice($.self_param, $.param), self_param: () => 'self', param: () => /[a-z]+/ } });\n";
+
+describe('a lead in an edit of a copy', () => {
+	it('leads the copy it edits, not the entry that makes the copy', async () => {
+		const dir = mkdtempSync(join(tmpdir(), 'copy-lead-'));
+		try {
+			const base = join(dir, 'base.js');
+			writeFileSync(base, PARAMS_BASE);
+			const raw = await evaluateSittirGrammar(base, 'demo', '', undefined, {
+				bindings: "rules: { function_item: ($) => seq('fn', field('parameters', edit(copy('params', { name: '_params_held' }), { '.': lead('item', 'receiver', match('self_param')) }))) }"
+			});
+			expect((raw.layerDiagnostics ?? []).map((d) => `${d.code} ${d.ownerKind ?? ''}`)).toEqual([]);
+			expect(Object.keys(raw.rules).filter((name) => name.startsWith('__params_held_receiver') || name.startsWith('_params_held_receiver'))).not.toEqual([]);
+			expect(raw.rules.params).toMatchObject({ type: 'SEQ', members: [{ type: 'FIELD', name: 'item' }, expect.anything()] });
+			expect(raw.bindingEffects).toContainEqual(expect.objectContaining({ kind: 'lead', list: '_params_held', field: 'receiver' }));
+		} finally {
+			rmSync(dir, { recursive: true, force: true });
+		}
+	}, 60_000);
+});
