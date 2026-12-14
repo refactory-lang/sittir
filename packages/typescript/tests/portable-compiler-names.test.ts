@@ -74,6 +74,14 @@ const refused: ReadonlyArray<readonly [row: string, source: string]> = [
 	['Y24', 'function enum() {}\n']
 ];
 
+const accepted: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>]> = [
+	['Y25', 'c ? () => { return } : b;\n', 'expression.conditional', { condition: 'c', alternative: 'b' }],
+	['Y25', 'c ? () => { let x } : b;\n', 'expression.conditional', { condition: 'c', alternative: 'b' }],
+	['Y25', 'type X = A extends B ? { [K in T]: V } : C;\n', 'type.conditional', { checkType: 'A', extendsType: 'B' }],
+	['Y25', 'type F = ({a}: {a: number}) => number;\n', 'file', {}],
+	['Y25', 'type T = A extends {a} ? {b}: C;\n', 'file', {}]
+];
+
 const normalized: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>, built: string, list: string]> = [
 	['C9', 'import j from "a" with { "type": "json", };\n', 'clause.import.attribute', { elements: [{ $path: 'element.pair', key: { $path: 'literal.string' } }] }, 'import j from "a" with { "type": "json" };\n', 'elements'],
 	['Y26', 'x = { a, };\n', 'expression.collection.object', { properties: ['a'] }, 'x = { a };\n', 'properties'],
@@ -96,6 +104,15 @@ describe.each(Object.entries(engines))('typescript reads take the compiler names
 
 	it.each(refused)('%s: %j is refused at parse, as tsc refuses it', (_row, source) => {
 		expect((engine.parse(source) as { $errors: readonly unknown[] }).$errors.length).toBeGreaterThan(0);
+	});
+
+	it.each(accepted)('%s: %j parses, as tsc parses it, and reads %s', async (_row, source, path, read) => {
+		const parsed = engine.parse(source) as { $errors: readonly unknown[] };
+		expect(parsed.$errors).toHaveLength(0);
+		const { read: readOf } = await runtime;
+		const [found] = readsAt(readOf(parsed as never), path);
+		expect(found, path).toBeDefined();
+		expect(found).toMatchObject(read);
 	});
 
 	it.each(normalized)('%s: %j reads %s, and builds the preferred form', async (_row, source, path, read, built, list) => {
