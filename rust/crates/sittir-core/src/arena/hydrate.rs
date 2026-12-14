@@ -115,6 +115,9 @@ pub struct Hydration<'a> {
     runs: Vec<OpenRun>,
     /// How many of `runs` are open.
     open: usize,
+    /// The most of `runs` open at once in this read: the runs past them are
+    /// as the room kept them (`HydrationRoom::keep`).
+    opened: usize,
     /// The node the last `meet` met.
     met: Option<NodeFacts>,
     /// The node and its descendant index the walk about to draft a record
@@ -359,10 +362,12 @@ impl HydrationRoom {
     const ITEMS: usize = 64;
 
     /// Keeps `runs`, a read's, for the next read, as far as the room's
-    /// bounds allow.
-    fn keep(&mut self, mut runs: Vec<OpenRun>) {
+    /// bounds allow. Only the first `opened` can hold more than the bounds:
+    /// the rest are as the last `keep` left them.
+    fn keep(&mut self, mut runs: Vec<OpenRun>, opened: usize) {
         runs.truncate(Self::RUNS);
-        for run in &mut runs {
+        runs.shrink_to(Self::RUNS);
+        for run in runs.iter_mut().take(opened) {
             run.trim(Self::ITEMS);
         }
         self.runs = runs;
@@ -393,19 +398,27 @@ impl OpenRun {
         (self.depth, self.own, self.within, self.numbered, self.at_site, self.cell, self.stated) = (own, own, within, false, None, None, false);
     }
 
-    /// Gives back each vector's room past `items` items.
+    /// Gives back each vector's room past `items` items, emptying a vector
+    /// holding more: a run whose walk ended holds nothing a later read
+    /// consults (`OpenRun::reset`).
     fn trim(&mut self, items: usize) {
-        self.entries.shrink_to(items);
-        self.rows.shrink_to(items);
-        self.early.shrink_to(items);
-        self.met.shrink_to(items);
-        self.beside.shrink_to(items);
-        self.passes.shrink_to(items);
-        self.units.shrink_to(items);
-        self.numbers.shrink_to(items);
-        self.named.shrink_to(items);
-        self.apart.shrink_to(items);
-        self.tops.shrink_to(items);
+        fn trim<T>(vector: &mut Vec<T>, items: usize) {
+            if vector.capacity() > items {
+                vector.clear();
+                vector.shrink_to(items);
+            }
+        }
+        trim(&mut self.entries, items);
+        trim(&mut self.rows, items);
+        trim(&mut self.early, items);
+        trim(&mut self.met, items);
+        trim(&mut self.beside, items);
+        trim(&mut self.passes, items);
+        trim(&mut self.units, items);
+        trim(&mut self.numbers, items);
+        trim(&mut self.named, items);
+        trim(&mut self.apart, items);
+        trim(&mut self.tops, items);
     }
 
     /// Whether the record's slot and its kind state every fact of its node,
@@ -923,7 +936,7 @@ impl<'a> Hydration<'a> {
     /// A hydration into `tree` whose walks hold no extra: `hydrate_into`
     /// makes the one a walk writes records through.
     pub(crate) fn new(tree: &'a mut dyn HydrateInto) -> Self {
-        Self { tree, extras: None, runs: Vec::new(), open: 0, met: None, entering: None, met_at: None, read: None, kinds: None, errors: Vec::new(), stamp: None, placed: Vec::new(), text: b"", apart: Vec::new(), places: false, starts: None, named_kind: |_| false, slot: None }
+        Self { tree, extras: None, runs: Vec::new(), open: 0, opened: 0, met: None, entering: None, met_at: None, read: None, kinds: None, errors: Vec::new(), stamp: None, placed: Vec::new(), text: b"", apart: Vec::new(), places: false, starts: None, named_kind: |_| false, slot: None }
     }
 
     /// The levels a node of `kind` opens (1), closes (-1) or neither, as
@@ -1003,6 +1016,7 @@ impl<'a> Hydration<'a> {
             None => self.runs.push(OpenRun::new(at, entering, own, within)),
         }
         self.open += 1;
+        self.opened = self.opened.max(self.open);
         Ok(Draft { at, words })
     }
 
@@ -1671,7 +1685,7 @@ pub fn hydrate_whole<N: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut Read
     ctx.begin_read();
     ctx.at = None;
     let root = N::hydrate(cursor, ctx, records);
-    room.keep(std::mem::take(&mut records.runs));
+    room.keep(std::mem::take(&mut records.runs), records.opened);
     let root = root?;
     placed.append(&mut records.placed);
     apart.append(&mut records.apart);
@@ -1788,9 +1802,23 @@ mod tests {
             run.met.reserve(4 * HydrationRoom::ITEMS);
             run
         });
-        room.keep(runs.collect());
+        room.keep(runs.collect(), 2 * HydrationRoom::RUNS);
         assert_eq!(room.runs.len(), HydrationRoom::RUNS);
         assert!(room.runs.iter().all(|run| run.entries.capacity() <= HydrationRoom::ITEMS && run.beside.capacity() <= HydrationRoom::ITEMS && run.met.capacity() <= HydrationRoom::ITEMS));
+    }
+
+    #[test]
+    fn a_room_keeps_bounded_room_after_a_read_wider_and_deeper_than_its_bounds() {
+        let mut room = HydrationRoom::default();
+        let mut runs = Vec::with_capacity(4 * HydrationRoom::RUNS);
+        runs.extend((0..2 * HydrationRoom::RUNS).map(|at| {
+            let mut run = OpenRun::new(Address(crate::types::narrow(at)), None, 0, false);
+            run.tops.extend((0..4 * HydrationRoom::ITEMS).map(|entry| (entry, None)));
+            run
+        }));
+        room.keep(runs, 2 * HydrationRoom::RUNS);
+        assert!(room.runs.capacity() <= HydrationRoom::RUNS);
+        assert!(room.runs.iter().all(|run| run.tops.is_empty() && run.tops.capacity() <= HydrationRoom::ITEMS));
     }
 
     #[test]
