@@ -69,6 +69,15 @@ import { PinnedGap } from ${JSON.stringify(join(REPO_ROOT, 'packages/codegen/src
 		expect(output.text).toBeUndefined();
 		expect(output.diagnostics.map((at) => [at.code, at.module])).toEqual([['emit-pinned-gap', 'src/portable/build.ts']]);
 	}, 150_000);
+
+	it('returns a result larger than a pipe holds', () => {
+		const setup = `
+import { PinnedGap } from ${JSON.stringify(join(REPO_ROOT, 'packages/codegen/src/emitters/pinned/code.ts'))};
+(EMITTERS as Record<string, unknown>)['src/portable/build.ts'] = () => { throw new PinnedGap('x'.repeat(200_000)); };
+`;
+		const output = runThroughPin(emitProbe('src/portable/build.ts', PASS_STATEMENT, setup));
+		expect(output.diagnostics[0]?.message).toHaveLength(200_000);
+	}, 150_000);
 });
 
 describe('a gap in an emitted module', () => {

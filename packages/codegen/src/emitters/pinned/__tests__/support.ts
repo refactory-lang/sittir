@@ -33,8 +33,7 @@ export const emitProbe = (module: EmitModule, input: unknown, setup = ''): strin
 import { emitInProcess, EMITTERS } from ${JSON.stringify(PINNED_EMITTERS)};
 ${setup}
 const output = await emitInProcess(${JSON.stringify({ module, file: `packages/probe/${module}`, input })});
-console.log(${JSON.stringify(RESULT)} + JSON.stringify(output));
-process.exit(0);
+process.stdout.write(${JSON.stringify(RESULT)} + JSON.stringify(output) + '\\n', () => process.exit(0));
 `;
 
 export const emitThroughPin = <M extends EmitModule>(module: M, input: EmitInputs[M]): EmitOutput => runThroughPin(emitProbe(module, input));
