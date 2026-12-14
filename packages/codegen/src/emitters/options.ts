@@ -19,7 +19,7 @@ import { DELIMITER_IMPORT } from './shared.ts';
 import { indentChars, newlineArms, whitespaceKindsOf, layoutKindsOf } from '../compiler/model/layout-kinds.ts';
 import { addressSegments, addressSites, matchAddress, type AddressedSite } from '../compiler/model/site-addresses.ts';
 import { formatPreferencePath, parsePreferencePath, type PreferenceSegment } from '../dsl/primitives/preference-path.ts';
-import { readOptionsBlock, type OptionsConfig, type OptionsDeclarations } from '../dsl/wire/options-block.ts';
+import { readOptionsBlock, type OptionsConfig, type OptionsDeclarations, listsMayBreak } from '../dsl/wire/options-block.ts';
 
 export type ArmTypeResolver = (arm: PreferenceArm) => string;
 
@@ -264,6 +264,7 @@ export interface OptionsModuleInputs {
 	readonly hints?: HintEmitter;
 	readonly indentChars?: readonly string[];
 	readonly newlineArms?: readonly string[];
+	readonly width?: boolean;
 }
 
 export function renderOptionsModule(inputs: OptionsModuleInputs = {}): string {
@@ -290,7 +291,8 @@ export function renderOptionsModule(inputs: OptionsModuleInputs = {}): string {
 	L.push('export interface LabelOptions {');
 	for (const l of labels) L.push(`\treadonly ${l.key}?: ${l.hint};`);
 	L.push('}', '');
-	L.push('export type Options = DerivedOptions<T.OptionsHintMap, IndentChar, LineEnding> & LabelOptions;', '');
+	const width = inputs.width === true ? ', true' : '';
+	L.push(`export type Options = DerivedOptions<T.OptionsHintMap, IndentChar, LineEnding${width}> & LabelOptions;`, '');
 	return L.join('\n');
 }
 
@@ -310,6 +312,7 @@ export interface EmitOptionsConfig {
 	readonly kindEntries: readonly KindEnumEntry[];
 	readonly renderRules: RenderRules;
 	readonly options?: OptionsConfig;
+	readonly layout?: unknown;
 	readonly sites?: readonly SitePreference[];
 	readonly addresses?: AddressTables;
 }
@@ -329,6 +332,7 @@ export function emitOptions(config: EmitOptionsConfig): string {
 		layoutKindAliases: aliases,
 		hints: hintEmitterOf(addresses, config.kindEntries, aliases, displayedKinds(config.nodeMap)),
 		indentChars: indentChars(config.nodeMap),
-		newlineArms: newlineArms(config.nodeMap)
+		newlineArms: newlineArms(config.nodeMap),
+		width: listsMayBreak(config.layout)
 	});
 }

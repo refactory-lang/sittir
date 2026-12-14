@@ -79,7 +79,7 @@ export type LeafStringMap = {
 	[TSKindId.OptionalChainMarker]: '?.';
 	[TSKindId.MetaPropertyNewTarget]: 'new.target';
 	[TSKindId.MetaPropertyImportMeta]: 'import.meta';
-	[452]: '()';
+	[454]: '()';
 	[TSKindId.AutomaticSemicolon]: '\n';
 	[TSKindId.FunctionSignatureAutomaticSemicolon]: '\n';
 	[TSKindId.ThisType]: 'this';
@@ -433,321 +433,323 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[186, '_double_blankline'],
 	[187, '_indent'],
 	[188, '_dedent'],
-	[189, 'program'],
-	[190, 'export_statement'],
-	[191, 'namespace_export'],
-	[192, 'export_clause'],
-	[193, 'export_specifier'],
-	[194, '_module_export_name'],
-	[195, 'declaration'],
-	[196, 'import'],
-	[197, 'import_statement'],
-	[198, 'import_clause'],
-	[199, '_from_clause'],
-	[200, 'namespace_import'],
-	[201, 'named_imports'],
-	[202, 'import_specifier'],
-	[203, 'import_attribute'],
-	[204, 'statement'],
-	[205, 'expression_statement'],
-	[206, 'variable_declaration'],
-	[207, 'lexical_declaration'],
-	[208, 'using_declaration'],
-	[209, 'variable_declarator'],
-	[210, 'statement_block'],
-	[211, 'else_clause'],
-	[212, 'if_statement'],
-	[213, 'switch_statement'],
-	[214, 'for_statement'],
-	[215, 'for_in_statement'],
-	[216, '_for_header'],
-	[217, 'while_statement'],
-	[218, 'do_statement'],
-	[219, 'try_statement'],
-	[220, 'with_statement'],
-	[221, 'break_statement'],
-	[222, 'continue_statement'],
-	[223, 'debugger_statement'],
-	[224, 'return_statement'],
-	[225, 'throw_statement'],
-	[226, 'empty_statement'],
-	[227, 'labeled_statement'],
-	[228, 'switch_body'],
-	[229, 'switch_case'],
-	[230, 'switch_default'],
-	[231, 'catch_clause'],
-	[232, 'finally_clause'],
-	[233, 'parenthesized_expression'],
-	[234, 'expression'],
-	[235, 'primary_expression'],
-	[236, 'yield_expression'],
-	[237, 'object'],
-	[238, 'object_pattern'],
-	[239, 'assignment_pattern'],
-	[240, 'object_assignment_pattern'],
-	[241, 'array'],
-	[242, 'array_pattern'],
-	[243, 'qualified_identifier'],
-	[244, 'class'],
-	[245, 'class_declaration'],
-	[246, 'class_heritage'],
-	[247, 'function_expression'],
-	[248, 'function_declaration'],
-	[249, 'generator_function'],
-	[250, 'generator_function_declaration'],
-	[251, 'arrow_function'],
-	[252, '_call_signature'],
-	[253, '_formal_parameter'],
-	[254, 'optional_chain'],
-	[255, 'call_expression'],
-	[256, 'new_expression'],
-	[257, 'await_expression'],
-	[258, 'member_expression'],
-	[259, 'subscript_expression'],
-	[260, '_lhs_expression'],
-	[514, '_lhs_expression'],
-	[261, 'assignment_expression'],
-	[262, '_augmented_assignment_lhs'],
-	[263, 'augmented_assignment_expression'],
-	[264, '_initializer'],
-	[265, '_destructuring_pattern'],
-	[266, 'spread_element'],
-	[267, 'ternary_expression'],
-	[268, 'binary_expression'],
-	[269, 'unary_expression'],
-	[270, 'update_expression'],
-	[271, 'sequence_expression'],
-	[272, 'string'],
-	[273, 'template_string'],
-	[274, 'template_substitution'],
-	[275, 'regex'],
-	[276, 'number'],
-	[277, 'meta_property'],
-	[278, 'this'],
-	[279, 'super'],
-	[280, 'true'],
-	[281, 'false'],
-	[282, 'null'],
-	[283, 'arguments'],
-	[284, 'decorator'],
-	[285, 'decorator_member_expression'],
-	[286, 'decorator_call_expression'],
-	[287, 'class_body'],
-	[288, 'formal_parameters'],
-	[289, 'class_static_block'],
-	[290, 'pattern'],
-	[291, 'rest_pattern'],
-	[292, 'method_definition'],
-	[293, 'pair'],
-	[294, 'pair_pattern'],
-	[295, '_property_name'],
-	[296, 'computed_property_name'],
-	[297, 'public_field_definition'],
-	[298, '_import_identifier'],
-	[299, 'non_null_expression'],
-	[300, 'method_signature'],
-	[301, 'abstract_method_signature'],
-	[302, 'function_signature'],
-	[303, 'decorator_parenthesized_expression'],
-	[304, 'type_assertion'],
-	[305, 'as_expression'],
-	[306, 'satisfies_expression'],
-	[307, 'instantiation_expression'],
-	[308, 'import_require_clause'],
-	[309, 'extends_clause'],
-	[310, 'extends_clause_single'],
-	[311, 'implements_clause'],
-	[312, 'ambient_declaration'],
-	[313, 'abstract_class_declaration'],
-	[314, 'module'],
-	[315, 'internal_module'],
-	[316, '_module'],
-	[317, 'import_alias'],
-	[318, 'nested_type_identifier'],
-	[319, 'interface_declaration'],
-	[320, 'extends_type_clause'],
-	[321, 'enum_declaration'],
-	[322, 'enum_body'],
-	[323, 'enum_assignment'],
-	[324, 'type_alias_declaration'],
-	[325, 'accessibility_modifier'],
-	[326, 'override_modifier'],
-	[327, 'required_parameter'],
-	[328, 'optional_parameter'],
-	[329, '_parameter_name'],
-	[330, 'omitting_type_annotation'],
-	[331, 'adding_type_annotation'],
-	[332, 'opting_type_annotation'],
-	[333, 'type_annotation'],
-	[334, 'type_query_member_expression_in_type_annotation'],
-	[335, 'type_query_call_expression_in_type_annotation'],
-	[336, 'asserts'],
-	[337, 'asserts_annotation'],
-	[338, 'type'],
-	[339, 'tuple_parameter'],
-	[340, 'optional_tuple_parameter'],
-	[341, 'optional_type'],
-	[342, 'rest_type'],
-	[343, '_tuple_type_member'],
-	[344, 'constructor_type'],
-	[345, 'primary_type'],
-	[346, 'template_type'],
-	[347, 'template_literal_type'],
-	[348, 'infer_type'],
-	[349, 'conditional_type'],
-	[350, 'generic_type'],
-	[351, 'type_predicate'],
-	[352, 'type_predicate_annotation'],
-	[353, 'type_query_member_expression'],
-	[354, 'type_query_subscript_expression'],
-	[355, 'type_query_call_expression'],
-	[356, 'type_query_instantiation_expression'],
-	[357, 'type_query'],
-	[358, 'index_type_query'],
-	[359, 'lookup_type'],
-	[360, 'mapped_type_clause'],
-	[361, 'literal_type'],
-	[362, '_number'],
-	[363, 'existential_type'],
-	[364, 'flow_maybe_type'],
-	[365, 'parenthesized_type'],
-	[366, 'predefined_type'],
-	[367, 'type_arguments'],
-	[368, 'object_type'],
-	[369, 'call_signature'],
-	[370, 'property_signature'],
-	[371, 'type_parameters'],
-	[372, 'type_parameter'],
-	[373, 'default_type'],
-	[374, 'constraint'],
-	[375, 'construct_signature'],
-	[376, 'index_signature'],
-	[377, 'array_type'],
-	[378, 'tuple_type'],
-	[379, 'readonly_type'],
-	[380, 'union_type'],
-	[381, 'intersection_type'],
-	[382, 'function_type'],
-	[383, 'export_specifiers'],
-	[384, 'import_specifiers'],
-	[385, '_class_body_member'],
-	[386, 'formal_parameters_elements'],
-	[387, 'enum_body_element_name'],
-	[388, '_enum_body_element'],
-	[389, 'enum_body_elements'],
-	[390, 'types'],
-	[391, 'type_parameters_elements'],
-	[392, 'tuple_type_members'],
-	[393, 'import_clause_group'],
-	[394, 'catch_clause_group'],
-	[395, '_get_accessor_signature'],
-	[396, '_set_accessor_signature'],
-	[397, '_for_initializer'],
-	[398, 'ambient_declaration_global'],
-	[399, 'ambient_declaration_module'],
-	[400, 'for_declaration'],
-	[401, 'for_binding'],
-	[402, 'object_type_content'],
-	[403, 'literal_type_negative_number'],
-	[404, 'number_bigint'],
-	[405, 'binary_expression_in'],
-	[406, 'binary_expression_default'],
-	[407, 'default_case_label'],
-	[408, 'empty_member'],
-	[409, 'class_body_member_method'],
-	[410, 'class_body_member_method_sig'],
-	[411, 'class_body_member_declaration'],
-	[412, 'index_signature_colon'],
-	[413, 'index_signature_mapped_type_clause'],
-	[414, 'import_statement_clause_from'],
-	[415, 'yield_expression_delegate'],
-	[416, 'optional_chain_marker'],
-	[417, 'import_specifier_name'],
-	[418, 'import_specifier_as'],
-	[419, 'parenthesized_expression_typed'],
-	[420, 'parenthesized_expression_sequence'],
-	[421, 'export_statement_default'],
-	[422, 'export_statement_equals_export'],
-	[423, 'export_statement_namespace_export'],
-	[424, 'call_expression_call'],
-	[425, 'call_expression_template_call'],
-	[426, 'call_expression_member'],
-	[427, 'string_double'],
-	[428, 'string_single'],
-	[429, 'update_expression_postfix'],
-	[430, 'update_expression_prefix'],
-	[431, 'arrow_function_parameter'],
-	[432, 'class_heritage_extends_clause'],
-	[433, 'import_clause_default_import'],
-	[434, 'export_statement_default_from'],
-	[435, 'export_statement_default_declaration'],
-	[436, 'export_statement_default_from_star_from'],
-	[437, 'export_statement_default_from_ns_from'],
-	[438, 'export_statement_default_from_clause_from'],
-	[439, 'export_statement_default_declaration_default_kw'],
-	[440, 'export_statement_default_declaration_default_kw_value'],
-	[441, 'variable_declarator_plain'],
-	[442, 'variable_declarator_definite'],
-	[443, 'meta_property_new_target'],
-	[444, 'meta_property_import_meta'],
-	[445, 'for_declaration_var_kind'],
-	[446, 'for_declaration_let_const_kind'],
-	[447, 'for_declaration_using_kind'],
-	[448, 'for_initializer_let_const_kind'],
-	[449, 'for_initializer_var_kind'],
-	[450, 'for_initializer_using_kind'],
-	[452, '_formal_parameters_get_accessor_signature'],
-	[453, 'setter_parameters'],
-	[454, 'setter_parameter'],
-	[464, 'method_definition_plain'],
-	[465, 'method_definition_getter'],
-	[466, 'method_definition_setter'],
-	[467, 'method_signature_plain'],
-	[468, 'method_signature_getter'],
-	[469, 'method_signature_setter'],
-	[470, 'abstract_method_signature_plain'],
-	[471, 'abstract_method_signature_getter'],
-	[472, 'abstract_method_signature_setter'],
-	[473, 'public_field_definition_plain'],
-	[474, 'public_field_definition_accessor'],
-	[475, '_for_header_arm1_for_declaration'],
-	[476, '_for_header_arm2_for_declaration'],
-	[477, '_for_header_arm3_for_declaration'],
-	[478, '_for_binding_name'],
-	[479, 'constructor_declaration'],
-	[482, '_parameter_name_receiver'],
-	[483, 'receiver_parameter_declaration'],
-	[484, '_parameter_name_formal_parameter'],
-	[485, 'formal_parameters_elements_receiver'],
-	[486, 'formal_parameters_elements_receiver_group'],
-	[487, 'program_repeat1'],
-	[488, 'variable_declaration_repeat1'],
-	[489, 'switch_body_repeat1'],
-	[490, 'switch_case_repeat1'],
-	[491, 'object_repeat1'],
-	[492, 'object_pattern_repeat1'],
-	[493, 'array_repeat1'],
-	[494, 'array_pattern_repeat1'],
-	[495, 'class_repeat1'],
-	[496, 'sequence_expression_repeat1'],
-	[497, 'template_string_repeat1'],
-	[498, 'class_body_repeat1'],
-	[499, 'extends_clause_repeat1'],
-	[500, 'implements_clause_repeat1'],
-	[501, 'extends_type_clause_repeat1'],
-	[502, 'template_literal_type_repeat1'],
-	[503, 'export_specifiers_repeat1'],
-	[504, 'import_specifiers_repeat1'],
-	[505, 'formal_parameters_elements_repeat1'],
-	[506, 'enum_body_elements_repeat1'],
-	[507, 'types_repeat1'],
-	[508, 'type_parameters_elements_repeat1'],
-	[509, 'tuple_type_members_repeat1'],
-	[510, 'object_type_content_repeat1'],
-	[511, 'string_double_repeat1'],
-	[512, 'string_single_repeat1'],
-	[513, 'interface_body'],
-	[515, 'this_type'],
+	[189, '_after_let'],
+	[190, '_before_pattern_close'],
+	[191, 'program'],
+	[192, 'export_statement'],
+	[193, 'namespace_export'],
+	[194, 'export_clause'],
+	[195, 'export_specifier'],
+	[196, '_module_export_name'],
+	[197, 'declaration'],
+	[198, 'import'],
+	[199, 'import_statement'],
+	[200, 'import_clause'],
+	[201, '_from_clause'],
+	[202, 'namespace_import'],
+	[203, 'named_imports'],
+	[204, 'import_specifier'],
+	[205, 'import_attribute'],
+	[206, 'statement'],
+	[207, 'expression_statement'],
+	[208, 'variable_declaration'],
+	[209, 'lexical_declaration'],
+	[210, 'using_declaration'],
+	[211, 'variable_declarator'],
+	[212, 'statement_block'],
+	[213, 'else_clause'],
+	[214, 'if_statement'],
+	[215, 'switch_statement'],
+	[216, 'for_statement'],
+	[217, 'for_in_statement'],
+	[218, '_for_header'],
+	[219, 'while_statement'],
+	[220, 'do_statement'],
+	[221, 'try_statement'],
+	[222, 'with_statement'],
+	[223, 'break_statement'],
+	[224, 'continue_statement'],
+	[225, 'debugger_statement'],
+	[226, 'return_statement'],
+	[227, 'throw_statement'],
+	[228, 'empty_statement'],
+	[229, 'labeled_statement'],
+	[230, 'switch_body'],
+	[231, 'switch_case'],
+	[232, 'switch_default'],
+	[233, 'catch_clause'],
+	[234, 'finally_clause'],
+	[235, 'parenthesized_expression'],
+	[236, 'expression'],
+	[237, 'primary_expression'],
+	[238, 'yield_expression'],
+	[239, 'object'],
+	[240, 'object_pattern'],
+	[241, 'assignment_pattern'],
+	[242, 'object_assignment_pattern'],
+	[243, 'array'],
+	[244, 'array_pattern'],
+	[245, 'qualified_identifier'],
+	[246, 'class'],
+	[247, 'class_declaration'],
+	[248, 'class_heritage'],
+	[249, 'function_expression'],
+	[250, 'function_declaration'],
+	[251, 'generator_function'],
+	[252, 'generator_function_declaration'],
+	[253, 'arrow_function'],
+	[254, '_call_signature'],
+	[255, '_formal_parameter'],
+	[256, 'optional_chain'],
+	[257, 'call_expression'],
+	[258, 'new_expression'],
+	[259, 'await_expression'],
+	[260, 'member_expression'],
+	[261, 'subscript_expression'],
+	[262, '_lhs_expression'],
+	[516, '_lhs_expression'],
+	[263, 'assignment_expression'],
+	[264, '_augmented_assignment_lhs'],
+	[265, 'augmented_assignment_expression'],
+	[266, '_initializer'],
+	[267, '_destructuring_pattern'],
+	[268, 'spread_element'],
+	[269, 'ternary_expression'],
+	[270, 'binary_expression'],
+	[271, 'unary_expression'],
+	[272, 'update_expression'],
+	[273, 'sequence_expression'],
+	[274, 'string'],
+	[275, 'template_string'],
+	[276, 'template_substitution'],
+	[277, 'regex'],
+	[278, 'number'],
+	[279, 'meta_property'],
+	[280, 'this'],
+	[281, 'super'],
+	[282, 'true'],
+	[283, 'false'],
+	[284, 'null'],
+	[285, 'arguments'],
+	[286, 'decorator'],
+	[287, 'decorator_member_expression'],
+	[288, 'decorator_call_expression'],
+	[289, 'class_body'],
+	[290, 'formal_parameters'],
+	[291, 'class_static_block'],
+	[292, 'pattern'],
+	[293, 'rest_pattern'],
+	[294, 'method_definition'],
+	[295, 'pair'],
+	[296, 'pair_pattern'],
+	[297, '_property_name'],
+	[298, 'computed_property_name'],
+	[299, 'public_field_definition'],
+	[300, '_import_identifier'],
+	[301, 'non_null_expression'],
+	[302, 'method_signature'],
+	[303, 'abstract_method_signature'],
+	[304, 'function_signature'],
+	[305, 'decorator_parenthesized_expression'],
+	[306, 'type_assertion'],
+	[307, 'as_expression'],
+	[308, 'satisfies_expression'],
+	[309, 'instantiation_expression'],
+	[310, 'import_require_clause'],
+	[311, 'extends_clause'],
+	[312, 'extends_clause_single'],
+	[313, 'implements_clause'],
+	[314, 'ambient_declaration'],
+	[315, 'abstract_class_declaration'],
+	[316, 'module'],
+	[317, 'internal_module'],
+	[318, '_module'],
+	[319, 'import_alias'],
+	[320, 'nested_type_identifier'],
+	[321, 'interface_declaration'],
+	[322, 'extends_type_clause'],
+	[323, 'enum_declaration'],
+	[324, 'enum_body'],
+	[325, 'enum_assignment'],
+	[326, 'type_alias_declaration'],
+	[327, 'accessibility_modifier'],
+	[328, 'override_modifier'],
+	[329, 'required_parameter'],
+	[330, 'optional_parameter'],
+	[331, '_parameter_name'],
+	[332, 'omitting_type_annotation'],
+	[333, 'adding_type_annotation'],
+	[334, 'opting_type_annotation'],
+	[335, 'type_annotation'],
+	[336, 'type_query_member_expression_in_type_annotation'],
+	[337, 'type_query_call_expression_in_type_annotation'],
+	[338, 'asserts'],
+	[339, 'asserts_annotation'],
+	[340, 'type'],
+	[341, 'tuple_parameter'],
+	[342, 'optional_tuple_parameter'],
+	[343, 'optional_type'],
+	[344, 'rest_type'],
+	[345, '_tuple_type_member'],
+	[346, 'constructor_type'],
+	[347, 'primary_type'],
+	[348, 'template_type'],
+	[349, 'template_literal_type'],
+	[350, 'infer_type'],
+	[351, 'conditional_type'],
+	[352, 'generic_type'],
+	[353, 'type_predicate'],
+	[354, 'type_predicate_annotation'],
+	[355, 'type_query_member_expression'],
+	[356, 'type_query_subscript_expression'],
+	[357, 'type_query_call_expression'],
+	[358, 'type_query_instantiation_expression'],
+	[359, 'type_query'],
+	[360, 'index_type_query'],
+	[361, 'lookup_type'],
+	[362, 'mapped_type_clause'],
+	[363, 'literal_type'],
+	[364, '_number'],
+	[365, 'existential_type'],
+	[366, 'flow_maybe_type'],
+	[367, 'parenthesized_type'],
+	[368, 'predefined_type'],
+	[369, 'type_arguments'],
+	[370, 'object_type'],
+	[371, 'call_signature'],
+	[372, 'property_signature'],
+	[373, 'type_parameters'],
+	[374, 'type_parameter'],
+	[375, 'default_type'],
+	[376, 'constraint'],
+	[377, 'construct_signature'],
+	[378, 'index_signature'],
+	[379, 'array_type'],
+	[380, 'tuple_type'],
+	[381, 'readonly_type'],
+	[382, 'union_type'],
+	[383, 'intersection_type'],
+	[384, 'function_type'],
+	[385, 'export_specifiers'],
+	[386, 'import_specifiers'],
+	[387, '_class_body_member'],
+	[388, 'formal_parameters_elements'],
+	[389, 'enum_body_element_name'],
+	[390, '_enum_body_element'],
+	[391, 'enum_body_elements'],
+	[392, 'types'],
+	[393, 'type_parameters_elements'],
+	[394, 'tuple_type_members'],
+	[395, 'import_clause_group'],
+	[396, 'catch_clause_group'],
+	[397, '_get_accessor_signature'],
+	[398, '_set_accessor_signature'],
+	[399, '_for_initializer'],
+	[400, 'ambient_declaration_global'],
+	[401, 'ambient_declaration_module'],
+	[402, 'for_declaration'],
+	[403, 'for_binding'],
+	[404, 'object_type_content'],
+	[405, 'literal_type_negative_number'],
+	[406, 'number_bigint'],
+	[407, 'binary_expression_in'],
+	[408, 'binary_expression_default'],
+	[409, 'default_case_label'],
+	[410, 'empty_member'],
+	[411, 'class_body_member_method'],
+	[412, 'class_body_member_method_sig'],
+	[413, 'class_body_member_declaration'],
+	[414, 'index_signature_colon'],
+	[415, 'index_signature_mapped_type_clause'],
+	[416, 'import_statement_clause_from'],
+	[417, 'yield_expression_delegate'],
+	[418, 'optional_chain_marker'],
+	[419, 'import_specifier_name'],
+	[420, 'import_specifier_as'],
+	[421, 'parenthesized_expression_typed'],
+	[422, 'parenthesized_expression_sequence'],
+	[423, 'export_statement_default'],
+	[424, 'export_statement_equals_export'],
+	[425, 'export_statement_namespace_export'],
+	[426, 'call_expression_call'],
+	[427, 'call_expression_template_call'],
+	[428, 'call_expression_member'],
+	[429, 'string_double'],
+	[430, 'string_single'],
+	[431, 'update_expression_postfix'],
+	[432, 'update_expression_prefix'],
+	[433, 'arrow_function_parameter'],
+	[434, 'class_heritage_extends_clause'],
+	[435, 'import_clause_default_import'],
+	[436, 'export_statement_default_from'],
+	[437, 'export_statement_default_declaration'],
+	[438, 'export_statement_default_from_star_from'],
+	[439, 'export_statement_default_from_ns_from'],
+	[440, 'export_statement_default_from_clause_from'],
+	[441, 'export_statement_default_declaration_default_kw'],
+	[442, 'export_statement_default_declaration_default_kw_value'],
+	[443, 'variable_declarator_plain'],
+	[444, 'variable_declarator_definite'],
+	[445, 'meta_property_new_target'],
+	[446, 'meta_property_import_meta'],
+	[447, 'for_declaration_var_kind'],
+	[448, 'for_declaration_let_const_kind'],
+	[449, 'for_declaration_using_kind'],
+	[450, 'for_initializer_let_const_kind'],
+	[451, 'for_initializer_var_kind'],
+	[452, 'for_initializer_using_kind'],
+	[454, '_formal_parameters_get_accessor_signature'],
+	[455, 'setter_parameters'],
+	[456, 'setter_parameter'],
+	[466, 'method_definition_plain'],
+	[467, 'method_definition_getter'],
+	[468, 'method_definition_setter'],
+	[469, 'method_signature_plain'],
+	[470, 'method_signature_getter'],
+	[471, 'method_signature_setter'],
+	[472, 'abstract_method_signature_plain'],
+	[473, 'abstract_method_signature_getter'],
+	[474, 'abstract_method_signature_setter'],
+	[475, 'public_field_definition_plain'],
+	[476, 'public_field_definition_accessor'],
+	[477, '_for_header_arm1_for_declaration'],
+	[478, '_for_header_arm2_for_declaration'],
+	[479, '_for_header_arm3_for_declaration'],
+	[480, '_for_binding_name'],
+	[481, 'constructor_declaration'],
+	[484, '_parameter_name_receiver'],
+	[485, 'receiver_parameter_declaration'],
+	[486, '_parameter_name_formal_parameter'],
+	[487, 'formal_parameters_elements_receiver'],
+	[488, 'formal_parameters_elements_receiver_group'],
+	[489, 'program_repeat1'],
+	[490, 'variable_declaration_repeat1'],
+	[491, 'switch_body_repeat1'],
+	[492, 'switch_case_repeat1'],
+	[493, 'object_repeat1'],
+	[494, 'object_pattern_repeat1'],
+	[495, 'array_repeat1'],
+	[496, 'array_pattern_repeat1'],
+	[497, 'class_repeat1'],
+	[498, 'sequence_expression_repeat1'],
+	[499, 'template_string_repeat1'],
+	[500, 'class_body_repeat1'],
+	[501, 'extends_clause_repeat1'],
+	[502, 'implements_clause_repeat1'],
+	[503, 'extends_type_clause_repeat1'],
+	[504, 'template_literal_type_repeat1'],
+	[505, 'export_specifiers_repeat1'],
+	[506, 'import_specifiers_repeat1'],
+	[507, 'formal_parameters_elements_repeat1'],
+	[508, 'enum_body_elements_repeat1'],
+	[509, 'types_repeat1'],
+	[510, 'type_parameters_elements_repeat1'],
+	[511, 'tuple_type_members_repeat1'],
+	[512, 'object_type_content_repeat1'],
+	[513, 'string_double_repeat1'],
+	[514, 'string_single_repeat1'],
+	[515, 'interface_body'],
+	[517, 'this_type'],
 	[65535, 'ERROR']
 ]);
 
@@ -941,321 +943,323 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[186, '_double_blankline'],
 	[187, '_indent'],
 	[188, '_dedent'],
-	[189, 'program'],
-	[190, 'export_statement'],
-	[191, 'namespace_export'],
-	[192, 'export_clause'],
-	[193, 'export_specifier'],
-	[194, '_module_export_name'],
-	[195, 'declaration'],
-	[196, 'import'],
-	[197, 'import_statement'],
-	[198, 'import_clause'],
-	[199, '_from_clause'],
-	[200, 'namespace_import'],
-	[201, 'named_imports'],
-	[202, 'import_specifier'],
-	[203, 'import_attribute'],
-	[204, 'statement'],
-	[205, 'expression_statement'],
-	[206, 'variable_declaration'],
-	[207, 'lexical_declaration'],
-	[208, 'using_declaration'],
-	[209, 'variable_declarator'],
-	[210, 'statement_block'],
-	[211, 'else_clause'],
-	[212, 'if_statement'],
-	[213, 'switch_statement'],
-	[214, 'for_statement'],
-	[215, 'for_in_statement'],
-	[216, '_for_header'],
-	[217, 'while_statement'],
-	[218, 'do_statement'],
-	[219, 'try_statement'],
-	[220, 'with_statement'],
-	[221, 'break_statement'],
-	[222, 'continue_statement'],
-	[223, 'debugger_statement'],
-	[224, 'return_statement'],
-	[225, 'throw_statement'],
-	[226, 'empty_statement'],
-	[227, 'labeled_statement'],
-	[228, 'switch_body'],
-	[229, 'switch_case'],
-	[230, 'switch_default'],
-	[231, 'catch_clause'],
-	[232, 'finally_clause'],
-	[233, 'parenthesized_expression'],
-	[234, 'expression'],
-	[235, 'primary_expression'],
-	[236, 'yield_expression'],
-	[237, 'object'],
-	[238, 'object_pattern'],
-	[239, 'assignment_pattern'],
-	[240, 'object_assignment_pattern'],
-	[241, 'array'],
-	[242, 'array_pattern'],
-	[243, 'qualified_identifier'],
-	[244, 'class'],
-	[245, 'class_declaration'],
-	[246, 'class_heritage'],
-	[247, 'function_expression'],
-	[248, 'function_declaration'],
-	[249, 'generator_function'],
-	[250, 'generator_function_declaration'],
-	[251, 'arrow_function'],
-	[252, '_call_signature'],
-	[253, '_formal_parameter'],
-	[254, 'optional_chain'],
-	[255, 'call_expression'],
-	[256, 'new_expression'],
-	[257, 'await_expression'],
-	[258, 'member_expression'],
-	[259, 'subscript_expression'],
-	[260, '_lhs_expression'],
-	[514, 'lhs_expression'],
-	[261, 'assignment_expression'],
-	[262, '_augmented_assignment_lhs'],
-	[263, 'augmented_assignment_expression'],
-	[264, '_initializer'],
-	[265, '_destructuring_pattern'],
-	[266, 'spread_element'],
-	[267, 'ternary_expression'],
-	[268, 'binary_expression'],
-	[269, 'unary_expression'],
-	[270, 'update_expression'],
-	[271, 'sequence_expression'],
-	[272, 'string'],
-	[273, 'template_string'],
-	[274, 'template_substitution'],
-	[275, 'regex'],
-	[276, 'number'],
-	[277, 'meta_property'],
-	[278, 'this'],
-	[279, 'super'],
-	[280, 'true'],
-	[281, 'false'],
-	[282, 'null'],
-	[283, 'arguments'],
-	[284, 'decorator'],
-	[285, 'decorator_member_expression'],
-	[286, 'decorator_call_expression'],
-	[287, 'class_body'],
-	[288, 'formal_parameters'],
-	[289, 'class_static_block'],
-	[290, 'pattern'],
-	[291, 'rest_pattern'],
-	[292, 'method_definition'],
-	[293, 'pair'],
-	[294, 'pair_pattern'],
-	[295, '_property_name'],
-	[296, 'computed_property_name'],
-	[297, 'public_field_definition'],
-	[298, '_import_identifier'],
-	[299, 'non_null_expression'],
-	[300, 'method_signature'],
-	[301, 'abstract_method_signature'],
-	[302, 'function_signature'],
-	[303, 'decorator_parenthesized_expression'],
-	[304, 'type_assertion'],
-	[305, 'as_expression'],
-	[306, 'satisfies_expression'],
-	[307, 'instantiation_expression'],
-	[308, 'import_require_clause'],
-	[309, 'extends_clause'],
-	[310, 'extends_clause_single'],
-	[311, 'implements_clause'],
-	[312, 'ambient_declaration'],
-	[313, 'abstract_class_declaration'],
-	[314, 'module'],
-	[315, 'internal_module'],
-	[316, '_module'],
-	[317, 'import_alias'],
-	[318, 'qualified_identifier'],
-	[319, 'interface_declaration'],
-	[320, 'extends_type_clause'],
-	[321, 'enum_declaration'],
-	[322, 'enum_body'],
-	[323, 'enum_assignment'],
-	[324, 'type_alias_declaration'],
-	[325, 'accessibility_modifier'],
-	[326, 'override_modifier'],
-	[327, 'required_parameter'],
-	[328, 'optional_parameter'],
-	[329, '_parameter_name'],
-	[330, 'omitting_type_annotation'],
-	[331, 'adding_type_annotation'],
-	[332, 'opting_type_annotation'],
-	[333, 'type_annotation'],
-	[334, 'type_query_member_expression_in_type_annotation'],
-	[335, 'type_query_call_expression_in_type_annotation'],
-	[336, 'asserts'],
-	[337, 'asserts_annotation'],
-	[338, 'type'],
-	[339, 'tuple_parameter'],
-	[340, 'optional_tuple_parameter'],
-	[341, 'optional_type'],
-	[342, 'rest_type'],
-	[343, '_tuple_type_member'],
-	[344, 'constructor_type'],
-	[345, 'primary_type'],
-	[346, 'template_type'],
-	[347, 'template_literal_type'],
-	[348, 'infer_type'],
-	[349, 'conditional_type'],
-	[350, 'generic_type'],
-	[351, 'type_predicate'],
-	[352, 'type_predicate_annotation'],
-	[353, 'type_query_member_expression'],
-	[354, 'type_query_subscript_expression'],
-	[355, 'type_query_call_expression'],
-	[356, 'type_query_instantiation_expression'],
-	[357, 'type_query'],
-	[358, 'index_type_query'],
-	[359, 'lookup_type'],
-	[360, 'mapped_type_clause'],
-	[361, 'literal_type'],
-	[362, '_number'],
-	[363, 'existential_type'],
-	[364, 'flow_maybe_type'],
-	[365, 'parenthesized_type'],
-	[366, 'predefined_type'],
-	[367, 'type_arguments'],
-	[368, 'object_type'],
-	[369, 'call_signature'],
-	[370, 'property_signature'],
-	[371, 'type_parameters'],
-	[372, 'type_parameter'],
-	[373, 'default_type'],
-	[374, 'constraint'],
-	[375, 'construct_signature'],
-	[376, 'index_signature'],
-	[377, 'array_type'],
-	[378, 'tuple_type'],
-	[379, 'readonly_type'],
-	[380, 'union_type'],
-	[381, 'intersection_type'],
-	[382, 'function_type'],
-	[383, 'export_specifiers'],
-	[384, 'import_specifiers'],
-	[385, '_class_body_member'],
-	[386, 'formal_parameters_elements'],
-	[387, 'enum_body_element_name'],
-	[388, '_enum_body_element'],
-	[389, 'enum_body_elements'],
-	[390, 'types'],
-	[391, 'type_parameters_elements'],
-	[392, 'tuple_type_members'],
-	[393, 'import_clause_group'],
-	[394, 'catch_clause_group'],
-	[395, '_get_accessor_signature'],
-	[396, '_set_accessor_signature'],
-	[397, '_for_initializer'],
-	[398, 'ambient_declaration_global'],
-	[399, 'ambient_declaration_module'],
-	[400, 'for_declaration'],
-	[401, 'for_binding'],
-	[402, 'object_type_content'],
-	[403, 'literal_type_negative_number'],
-	[404, 'number_bigint'],
-	[405, 'binary_expression_in'],
-	[406, 'binary_expression_default'],
-	[407, 'default_case_label'],
-	[408, 'empty_member'],
-	[409, 'class_body_member_method'],
-	[410, 'class_body_member_method_sig'],
-	[411, 'class_body_member_declaration'],
-	[412, 'index_signature_colon'],
-	[413, 'index_signature_mapped_type_clause'],
-	[414, 'import_statement_clause_from'],
-	[415, 'yield_expression_delegate'],
-	[416, 'optional_chain_marker'],
-	[417, 'import_specifier_name'],
-	[418, 'import_specifier_as'],
-	[419, 'parenthesized_expression_typed'],
-	[420, 'parenthesized_expression_sequence'],
-	[421, 'export_statement_default'],
-	[422, 'export_statement_equals_export'],
-	[423, 'export_statement_namespace_export'],
-	[424, 'call_expression_call'],
-	[425, 'call_expression_template_call'],
-	[426, 'call_expression_member'],
-	[427, 'string_double'],
-	[428, 'string_single'],
-	[429, 'update_expression_postfix'],
-	[430, 'update_expression_prefix'],
-	[431, 'arrow_function_parameter'],
-	[432, 'class_heritage_extends_clause'],
-	[433, 'import_clause_default_import'],
-	[434, 'export_statement_default_from'],
-	[435, 'export_statement_default_declaration'],
-	[436, 'export_statement_default_from_star_from'],
-	[437, 'export_statement_default_from_ns_from'],
-	[438, 'export_statement_default_from_clause_from'],
-	[439, 'export_statement_default_declaration_default_kw'],
-	[440, 'export_statement_default_declaration_default_kw_value'],
-	[441, 'variable_declarator_plain'],
-	[442, 'variable_declarator_definite'],
-	[443, 'meta_property_new_target'],
-	[444, 'meta_property_import_meta'],
-	[445, 'for_declaration_var_kind'],
-	[446, 'for_declaration_let_const_kind'],
-	[447, 'for_declaration_using_kind'],
-	[448, 'for_initializer_let_const_kind'],
-	[449, 'for_initializer_var_kind'],
-	[450, 'for_initializer_using_kind'],
-	[452, 'formal_parameters'],
-	[453, 'setter_parameters'],
-	[454, 'setter_parameter'],
-	[464, 'method_definition_plain'],
-	[465, 'method_definition_getter'],
-	[466, 'method_definition_setter'],
-	[467, 'method_signature_plain'],
-	[468, 'method_signature_getter'],
-	[469, 'method_signature_setter'],
-	[470, 'abstract_method_signature_plain'],
-	[471, 'abstract_method_signature_getter'],
-	[472, 'abstract_method_signature_setter'],
-	[473, 'public_field_definition_plain'],
-	[474, 'public_field_definition_accessor'],
-	[475, '_for_header_arm1_for_declaration'],
-	[476, '_for_header_arm2_for_declaration'],
-	[477, '_for_header_arm3_for_declaration'],
-	[478, '_for_binding_name'],
-	[479, 'constructor_declaration'],
-	[482, '_parameter_name_receiver'],
-	[483, 'receiver_parameter_declaration'],
-	[484, '_parameter_name_formal_parameter'],
-	[485, 'formal_parameters_elements_receiver'],
-	[486, 'formal_parameters_elements_receiver_group'],
-	[487, 'program_repeat1'],
-	[488, 'variable_declaration_repeat1'],
-	[489, 'switch_body_repeat1'],
-	[490, 'switch_case_repeat1'],
-	[491, 'object_repeat1'],
-	[492, 'object_pattern_repeat1'],
-	[493, 'array_repeat1'],
-	[494, 'array_pattern_repeat1'],
-	[495, 'class_repeat1'],
-	[496, 'sequence_expression_repeat1'],
-	[497, 'template_string_repeat1'],
-	[498, 'class_body_repeat1'],
-	[499, 'extends_clause_repeat1'],
-	[500, 'implements_clause_repeat1'],
-	[501, 'extends_type_clause_repeat1'],
-	[502, 'template_literal_type_repeat1'],
-	[503, 'export_specifiers_repeat1'],
-	[504, 'import_specifiers_repeat1'],
-	[505, 'formal_parameters_elements_repeat1'],
-	[506, 'enum_body_elements_repeat1'],
-	[507, 'types_repeat1'],
-	[508, 'type_parameters_elements_repeat1'],
-	[509, 'tuple_type_members_repeat1'],
-	[510, 'object_type_content_repeat1'],
-	[511, 'string_double_repeat1'],
-	[512, 'string_single_repeat1'],
-	[513, 'interface_body'],
-	[515, 'this_type'],
+	[189, '_after_let'],
+	[190, '_before_pattern_close'],
+	[191, 'program'],
+	[192, 'export_statement'],
+	[193, 'namespace_export'],
+	[194, 'export_clause'],
+	[195, 'export_specifier'],
+	[196, '_module_export_name'],
+	[197, 'declaration'],
+	[198, 'import'],
+	[199, 'import_statement'],
+	[200, 'import_clause'],
+	[201, '_from_clause'],
+	[202, 'namespace_import'],
+	[203, 'named_imports'],
+	[204, 'import_specifier'],
+	[205, 'import_attribute'],
+	[206, 'statement'],
+	[207, 'expression_statement'],
+	[208, 'variable_declaration'],
+	[209, 'lexical_declaration'],
+	[210, 'using_declaration'],
+	[211, 'variable_declarator'],
+	[212, 'statement_block'],
+	[213, 'else_clause'],
+	[214, 'if_statement'],
+	[215, 'switch_statement'],
+	[216, 'for_statement'],
+	[217, 'for_in_statement'],
+	[218, '_for_header'],
+	[219, 'while_statement'],
+	[220, 'do_statement'],
+	[221, 'try_statement'],
+	[222, 'with_statement'],
+	[223, 'break_statement'],
+	[224, 'continue_statement'],
+	[225, 'debugger_statement'],
+	[226, 'return_statement'],
+	[227, 'throw_statement'],
+	[228, 'empty_statement'],
+	[229, 'labeled_statement'],
+	[230, 'switch_body'],
+	[231, 'switch_case'],
+	[232, 'switch_default'],
+	[233, 'catch_clause'],
+	[234, 'finally_clause'],
+	[235, 'parenthesized_expression'],
+	[236, 'expression'],
+	[237, 'primary_expression'],
+	[238, 'yield_expression'],
+	[239, 'object'],
+	[240, 'object_pattern'],
+	[241, 'assignment_pattern'],
+	[242, 'object_assignment_pattern'],
+	[243, 'array'],
+	[244, 'array_pattern'],
+	[245, 'qualified_identifier'],
+	[246, 'class'],
+	[247, 'class_declaration'],
+	[248, 'class_heritage'],
+	[249, 'function_expression'],
+	[250, 'function_declaration'],
+	[251, 'generator_function'],
+	[252, 'generator_function_declaration'],
+	[253, 'arrow_function'],
+	[254, '_call_signature'],
+	[255, '_formal_parameter'],
+	[256, 'optional_chain'],
+	[257, 'call_expression'],
+	[258, 'new_expression'],
+	[259, 'await_expression'],
+	[260, 'member_expression'],
+	[261, 'subscript_expression'],
+	[262, '_lhs_expression'],
+	[516, 'lhs_expression'],
+	[263, 'assignment_expression'],
+	[264, '_augmented_assignment_lhs'],
+	[265, 'augmented_assignment_expression'],
+	[266, '_initializer'],
+	[267, '_destructuring_pattern'],
+	[268, 'spread_element'],
+	[269, 'ternary_expression'],
+	[270, 'binary_expression'],
+	[271, 'unary_expression'],
+	[272, 'update_expression'],
+	[273, 'sequence_expression'],
+	[274, 'string'],
+	[275, 'template_string'],
+	[276, 'template_substitution'],
+	[277, 'regex'],
+	[278, 'number'],
+	[279, 'meta_property'],
+	[280, 'this'],
+	[281, 'super'],
+	[282, 'true'],
+	[283, 'false'],
+	[284, 'null'],
+	[285, 'arguments'],
+	[286, 'decorator'],
+	[287, 'decorator_member_expression'],
+	[288, 'decorator_call_expression'],
+	[289, 'class_body'],
+	[290, 'formal_parameters'],
+	[291, 'class_static_block'],
+	[292, 'pattern'],
+	[293, 'rest_pattern'],
+	[294, 'method_definition'],
+	[295, 'pair'],
+	[296, 'pair_pattern'],
+	[297, '_property_name'],
+	[298, 'computed_property_name'],
+	[299, 'public_field_definition'],
+	[300, '_import_identifier'],
+	[301, 'non_null_expression'],
+	[302, 'method_signature'],
+	[303, 'abstract_method_signature'],
+	[304, 'function_signature'],
+	[305, 'decorator_parenthesized_expression'],
+	[306, 'type_assertion'],
+	[307, 'as_expression'],
+	[308, 'satisfies_expression'],
+	[309, 'instantiation_expression'],
+	[310, 'import_require_clause'],
+	[311, 'extends_clause'],
+	[312, 'extends_clause_single'],
+	[313, 'implements_clause'],
+	[314, 'ambient_declaration'],
+	[315, 'abstract_class_declaration'],
+	[316, 'module'],
+	[317, 'internal_module'],
+	[318, '_module'],
+	[319, 'import_alias'],
+	[320, 'qualified_identifier'],
+	[321, 'interface_declaration'],
+	[322, 'extends_type_clause'],
+	[323, 'enum_declaration'],
+	[324, 'enum_body'],
+	[325, 'enum_assignment'],
+	[326, 'type_alias_declaration'],
+	[327, 'accessibility_modifier'],
+	[328, 'override_modifier'],
+	[329, 'required_parameter'],
+	[330, 'optional_parameter'],
+	[331, '_parameter_name'],
+	[332, 'omitting_type_annotation'],
+	[333, 'adding_type_annotation'],
+	[334, 'opting_type_annotation'],
+	[335, 'type_annotation'],
+	[336, 'type_query_member_expression_in_type_annotation'],
+	[337, 'type_query_call_expression_in_type_annotation'],
+	[338, 'asserts'],
+	[339, 'asserts_annotation'],
+	[340, 'type'],
+	[341, 'tuple_parameter'],
+	[342, 'optional_tuple_parameter'],
+	[343, 'optional_type'],
+	[344, 'rest_type'],
+	[345, '_tuple_type_member'],
+	[346, 'constructor_type'],
+	[347, 'primary_type'],
+	[348, 'template_type'],
+	[349, 'template_literal_type'],
+	[350, 'infer_type'],
+	[351, 'conditional_type'],
+	[352, 'generic_type'],
+	[353, 'type_predicate'],
+	[354, 'type_predicate_annotation'],
+	[355, 'type_query_member_expression'],
+	[356, 'type_query_subscript_expression'],
+	[357, 'type_query_call_expression'],
+	[358, 'type_query_instantiation_expression'],
+	[359, 'type_query'],
+	[360, 'index_type_query'],
+	[361, 'lookup_type'],
+	[362, 'mapped_type_clause'],
+	[363, 'literal_type'],
+	[364, '_number'],
+	[365, 'existential_type'],
+	[366, 'flow_maybe_type'],
+	[367, 'parenthesized_type'],
+	[368, 'predefined_type'],
+	[369, 'type_arguments'],
+	[370, 'object_type'],
+	[371, 'call_signature'],
+	[372, 'property_signature'],
+	[373, 'type_parameters'],
+	[374, 'type_parameter'],
+	[375, 'default_type'],
+	[376, 'constraint'],
+	[377, 'construct_signature'],
+	[378, 'index_signature'],
+	[379, 'array_type'],
+	[380, 'tuple_type'],
+	[381, 'readonly_type'],
+	[382, 'union_type'],
+	[383, 'intersection_type'],
+	[384, 'function_type'],
+	[385, 'export_specifiers'],
+	[386, 'import_specifiers'],
+	[387, '_class_body_member'],
+	[388, 'formal_parameters_elements'],
+	[389, 'enum_body_element_name'],
+	[390, '_enum_body_element'],
+	[391, 'enum_body_elements'],
+	[392, 'types'],
+	[393, 'type_parameters_elements'],
+	[394, 'tuple_type_members'],
+	[395, 'import_clause_group'],
+	[396, 'catch_clause_group'],
+	[397, '_get_accessor_signature'],
+	[398, '_set_accessor_signature'],
+	[399, '_for_initializer'],
+	[400, 'ambient_declaration_global'],
+	[401, 'ambient_declaration_module'],
+	[402, 'for_declaration'],
+	[403, 'for_binding'],
+	[404, 'object_type_content'],
+	[405, 'literal_type_negative_number'],
+	[406, 'number_bigint'],
+	[407, 'binary_expression_in'],
+	[408, 'binary_expression_default'],
+	[409, 'default_case_label'],
+	[410, 'empty_member'],
+	[411, 'class_body_member_method'],
+	[412, 'class_body_member_method_sig'],
+	[413, 'class_body_member_declaration'],
+	[414, 'index_signature_colon'],
+	[415, 'index_signature_mapped_type_clause'],
+	[416, 'import_statement_clause_from'],
+	[417, 'yield_expression_delegate'],
+	[418, 'optional_chain_marker'],
+	[419, 'import_specifier_name'],
+	[420, 'import_specifier_as'],
+	[421, 'parenthesized_expression_typed'],
+	[422, 'parenthesized_expression_sequence'],
+	[423, 'export_statement_default'],
+	[424, 'export_statement_equals_export'],
+	[425, 'export_statement_namespace_export'],
+	[426, 'call_expression_call'],
+	[427, 'call_expression_template_call'],
+	[428, 'call_expression_member'],
+	[429, 'string_double'],
+	[430, 'string_single'],
+	[431, 'update_expression_postfix'],
+	[432, 'update_expression_prefix'],
+	[433, 'arrow_function_parameter'],
+	[434, 'class_heritage_extends_clause'],
+	[435, 'import_clause_default_import'],
+	[436, 'export_statement_default_from'],
+	[437, 'export_statement_default_declaration'],
+	[438, 'export_statement_default_from_star_from'],
+	[439, 'export_statement_default_from_ns_from'],
+	[440, 'export_statement_default_from_clause_from'],
+	[441, 'export_statement_default_declaration_default_kw'],
+	[442, 'export_statement_default_declaration_default_kw_value'],
+	[443, 'variable_declarator_plain'],
+	[444, 'variable_declarator_definite'],
+	[445, 'meta_property_new_target'],
+	[446, 'meta_property_import_meta'],
+	[447, 'for_declaration_var_kind'],
+	[448, 'for_declaration_let_const_kind'],
+	[449, 'for_declaration_using_kind'],
+	[450, 'for_initializer_let_const_kind'],
+	[451, 'for_initializer_var_kind'],
+	[452, 'for_initializer_using_kind'],
+	[454, 'formal_parameters'],
+	[455, 'setter_parameters'],
+	[456, 'setter_parameter'],
+	[466, 'method_definition_plain'],
+	[467, 'method_definition_getter'],
+	[468, 'method_definition_setter'],
+	[469, 'method_signature_plain'],
+	[470, 'method_signature_getter'],
+	[471, 'method_signature_setter'],
+	[472, 'abstract_method_signature_plain'],
+	[473, 'abstract_method_signature_getter'],
+	[474, 'abstract_method_signature_setter'],
+	[475, 'public_field_definition_plain'],
+	[476, 'public_field_definition_accessor'],
+	[477, '_for_header_arm1_for_declaration'],
+	[478, '_for_header_arm2_for_declaration'],
+	[479, '_for_header_arm3_for_declaration'],
+	[480, '_for_binding_name'],
+	[481, 'constructor_declaration'],
+	[484, '_parameter_name_receiver'],
+	[485, 'receiver_parameter_declaration'],
+	[486, '_parameter_name_formal_parameter'],
+	[487, 'formal_parameters_elements_receiver'],
+	[488, 'formal_parameters_elements_receiver_group'],
+	[489, 'program_repeat1'],
+	[490, 'variable_declaration_repeat1'],
+	[491, 'switch_body_repeat1'],
+	[492, 'switch_case_repeat1'],
+	[493, 'object_repeat1'],
+	[494, 'object_pattern_repeat1'],
+	[495, 'array_repeat1'],
+	[496, 'array_pattern_repeat1'],
+	[497, 'class_repeat1'],
+	[498, 'sequence_expression_repeat1'],
+	[499, 'template_string_repeat1'],
+	[500, 'class_body_repeat1'],
+	[501, 'extends_clause_repeat1'],
+	[502, 'implements_clause_repeat1'],
+	[503, 'extends_type_clause_repeat1'],
+	[504, 'template_literal_type_repeat1'],
+	[505, 'export_specifiers_repeat1'],
+	[506, 'import_specifiers_repeat1'],
+	[507, 'formal_parameters_elements_repeat1'],
+	[508, 'enum_body_elements_repeat1'],
+	[509, 'types_repeat1'],
+	[510, 'type_parameters_elements_repeat1'],
+	[511, 'tuple_type_members_repeat1'],
+	[512, 'object_type_content_repeat1'],
+	[513, 'string_double_repeat1'],
+	[514, 'string_single_repeat1'],
+	[515, 'interface_body'],
+	[517, 'this_type'],
 	[65535, 'ERROR']
 ]);
 
@@ -1266,7 +1270,7 @@ export const KIND_LITERAL_TEXT: ReadonlyMap<number, string> = new Map([
 	[174, '\n']
 ]);
 
-export function kindIdFromName(kindName: string): TSKindId | 452 {
+export function kindIdFromName(kindName: string): TSKindId | 454 {
 	switch (kindName) {
 		case 'identifier':
 			return TSKindId.Identifier;
@@ -1644,6 +1648,10 @@ export function kindIdFromName(kindName: string): TSKindId | 452 {
 			return TSKindId.Indent;
 		case '_dedent':
 			return TSKindId.Dedent;
+		case '_after_let':
+			return TSKindId._AfterLet;
+		case '_before_pattern_close':
+			return TSKindId._BeforePatternClose;
 		case 'program':
 			return TSKindId.Program;
 		case 'export_statement':
@@ -2169,7 +2177,7 @@ export function kindIdFromName(kindName: string): TSKindId | 452 {
 		case 'for_initializer_using_kind':
 			return TSKindId.ForInitializerUsingKind;
 		case '_formal_parameters_get_accessor_signature':
-			return 452;
+			return 454;
 		case 'setter_parameters':
 			return TSKindId.SetterParameters;
 		case 'setter_parameter':
@@ -2949,12 +2957,12 @@ export interface ExportClause {
 		readonly exportSpecifiers: SlotHint<NonNullable<T.ExportSpecifiers>, true>;
 		readonly $listView: ListViewHint<
 			T.ExportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing }
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 		>;
 		readonly $listSlots: {
 			readonly exportSpecifiers: ListSlotHint<
 				T.ExportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -3055,9 +3063,15 @@ export interface NamedImports {
 	};
 	readonly __slotHints__?: {
 		readonly importSpecifiers: SlotHint<NonNullable<T.ImportSpecifiers>, true>;
-		readonly $listView: ListViewHint<T.ImportSpecifier, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+		readonly $listView: ListViewHint<
+			T.ImportSpecifier,
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+		>;
 		readonly $listSlots: {
-			readonly importSpecifiers: ListSlotHint<T.ImportSpecifier, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+			readonly importSpecifiers: ListSlotHint<
+				T.ImportSpecifier,
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			>;
 		};
 	};
 	readonly importSpecifiers: () => readonly ImportSpecifier[] | undefined;
@@ -4268,7 +4282,7 @@ export interface Class {
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<
 				T.TypeParameter | T.Identifier,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -4337,7 +4351,7 @@ export interface ClassDeclaration {
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<
 				T.TypeParameter | T.Identifier,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -4406,11 +4420,11 @@ export interface FunctionExpression {
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<
 				T.TypeParameter | T.Identifier,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 			readonly parameters: ListSlotHint<
 				T.RequiredParameter | T.OptionalParameter,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -4466,11 +4480,11 @@ export interface FunctionDeclaration {
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<
 				T.TypeParameter | T.Identifier,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 			readonly parameters: ListSlotHint<
 				T.RequiredParameter | T.OptionalParameter,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -4523,11 +4537,11 @@ export interface GeneratorFunction {
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<
 				T.TypeParameter | T.Identifier,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 			readonly parameters: ListSlotHint<
 				T.RequiredParameter | T.OptionalParameter,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -4583,11 +4597,11 @@ export interface GeneratorFunctionDeclaration {
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<
 				T.TypeParameter | T.Identifier,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 			readonly parameters: ListSlotHint<
 				T.RequiredParameter | T.OptionalParameter,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -4671,7 +4685,10 @@ export interface NewExpression {
 		readonly typeArguments: SlotHint<NonNullable<T.NewExpression.Config>['typeArguments'], true>;
 		readonly arguments: SlotHint<T.Arguments, true>;
 		readonly $listSlots: {
-			readonly typeArguments: ListSlotHint<T.Type, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+			readonly typeArguments: ListSlotHint<
+				T.Type,
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			>;
 		};
 	};
 	readonly function: () => PrimaryExpression;
@@ -5282,7 +5299,10 @@ export interface DecoratorCallExpression {
 		readonly typeArguments: SlotHint<NonNullable<T.DecoratorCallExpression.Config>['typeArguments'], true>;
 		readonly arguments: SlotHint<NonNullable<T.DecoratorCallExpression.Config>['arguments']>;
 		readonly $listSlots: {
-			readonly typeArguments: ListSlotHint<T.Type, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+			readonly typeArguments: ListSlotHint<
+				T.Type,
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			>;
 		};
 	};
 	readonly function: () => Identifier | DecoratorMemberExpression;
@@ -5526,11 +5546,11 @@ export interface FunctionSignature {
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<
 				T.TypeParameter | T.Identifier,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 			readonly parameters: ListSlotHint<
 				T.RequiredParameter | T.OptionalParameter,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -5586,7 +5606,10 @@ export interface TypeAssertion {
 		readonly typeArguments: SlotHint<NonNullable<T.TypeAssertion.Config>['typeArguments']>;
 		readonly expression: SlotHint<NonNullable<T.TypeAssertion.Config>['expression']>;
 		readonly $listSlots: {
-			readonly typeArguments: ListSlotHint<T.Type, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+			readonly typeArguments: ListSlotHint<
+				T.Type,
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			>;
 		};
 	};
 	readonly typeArguments: () => NonEmptyArray<Type>;
@@ -5743,7 +5766,10 @@ export interface InstantiationExpression {
 		readonly function: SlotHint<NonNullable<T.InstantiationExpression.Config>['function']>;
 		readonly typeArguments: SlotHint<NonNullable<T.InstantiationExpression.Config>['typeArguments']>;
 		readonly $listSlots: {
-			readonly typeArguments: ListSlotHint<T.Type, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+			readonly typeArguments: ListSlotHint<
+				T.Type,
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			>;
 		};
 	};
 	readonly function: () => Expression;
@@ -5810,7 +5836,10 @@ export interface ExtendsClauseSingle {
 		readonly value: SlotHint<NonNullable<T.ExtendsClauseSingle.Config>['value']>;
 		readonly typeArguments: SlotHint<NonNullable<T.ExtendsClauseSingle.Config>['typeArguments'], true>;
 		readonly $listSlots: {
-			readonly typeArguments: ListSlotHint<T.Type, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+			readonly typeArguments: ListSlotHint<
+				T.Type,
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			>;
 		};
 	};
 	readonly value: () => Expression;
@@ -5923,7 +5952,7 @@ export interface AbstractClassDeclaration {
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<
 				T.TypeParameter | T.Identifier,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -6032,7 +6061,7 @@ export interface InterfaceDeclaration {
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<
 				T.TypeParameter | T.Identifier,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -6079,7 +6108,10 @@ export interface EnumDeclaration {
 		readonly name: SlotHint<T.Identifier>;
 		readonly body: SlotHint<NonNullable<T.EnumDeclaration.Config>['body']>;
 		readonly $listSlots: {
-			readonly body: ListSlotHint<T.EnumBodyElement, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+			readonly body: ListSlotHint<
+				T.EnumBodyElement,
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			>;
 		};
 	};
 	readonly const: () => boolean;
@@ -6104,9 +6136,15 @@ export interface EnumBody {
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<NonNullable<T.EnumBodyElements>, true>;
-		readonly $listView: ListViewHint<T.EnumBodyElement, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+		readonly $listView: ListViewHint<
+			T.EnumBodyElement,
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+		>;
 		readonly $listSlots: {
-			readonly elements: ListSlotHint<T.EnumBodyElement, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+			readonly elements: ListSlotHint<
+				T.EnumBodyElement,
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			>;
 		};
 	};
 	readonly elements: () => readonly EnumBodyElement[] | undefined;
@@ -6201,7 +6239,7 @@ export interface TypeAliasDeclaration {
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<
 				T.TypeParameter | T.Identifier,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -6847,11 +6885,11 @@ export interface ConstructorType {
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<
 				T.TypeParameter | T.Identifier,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 			readonly parameters: ListSlotHint<
 				T.RequiredParameter | T.OptionalParameter,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -7133,7 +7171,10 @@ export interface GenericType {
 		readonly name: SlotHint<T.Identifier | T.QualifiedIdentifier>;
 		readonly typeArguments: SlotHint<NonNullable<T.GenericType.Config>['typeArguments']>;
 		readonly $listSlots: {
-			readonly typeArguments: ListSlotHint<T.Type, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+			readonly typeArguments: ListSlotHint<
+				T.Type,
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			>;
 		};
 	};
 	readonly name: () => Identifier | QualifiedIdentifier;
@@ -7425,7 +7466,10 @@ export interface TypeQueryInstantiationExpression {
 		readonly function: SlotHint<NonNullable<T.TypeQueryInstantiationExpression.Config>['function']>;
 		readonly typeArguments: SlotHint<NonNullable<T.TypeQueryInstantiationExpression.Config>['typeArguments']>;
 		readonly $listSlots: {
-			readonly typeArguments: ListSlotHint<T.Type, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+			readonly typeArguments: ListSlotHint<
+				T.Type,
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			>;
 		};
 	};
 	readonly function: () => TSKindId.Import | Identifier | TypeQueryMemberExpression | TypeQuerySubscriptExpression;
@@ -7835,9 +7879,15 @@ export interface TypeArguments {
 	};
 	readonly __slotHints__?: {
 		readonly types: SlotHint<NonNullable<T.Types>>;
-		readonly $listView: ListViewHint<T.Type, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+		readonly $listView: ListViewHint<
+			T.Type,
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+		>;
 		readonly $listSlots: {
-			readonly types: ListSlotHint<T.Type, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+			readonly types: ListSlotHint<
+				T.Type,
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			>;
 		};
 	};
 	readonly types: () => NonEmptyArray<Type>;
@@ -7889,7 +7939,12 @@ export interface ObjectType {
 				| T.MethodSignature,
 				{
 					separator?: TSKindId.Comma | TSKindId.Semi | TSKindId.AutomaticSemicolon;
-					delimiter?: Delimiter.None | Delimiter.Leading | Delimiter.Trailing | Delimiter.Both;
+					delimiter?:
+						| Delimiter.None
+						| Delimiter.Leading
+						| Delimiter.Trailing
+						| Delimiter.Both
+						| Delimiter.TrailingIfBroken;
 				}
 			>;
 		};
@@ -7937,11 +7992,11 @@ export interface CallSignature {
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<
 				T.TypeParameter | T.Identifier,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 			readonly parameters: ListSlotHint<
 				T.RequiredParameter | T.OptionalParameter,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -8027,12 +8082,12 @@ export interface TypeParameters {
 		readonly elements: SlotHint<NonNullable<T.TypeParametersElements>>;
 		readonly $listView: ListViewHint<
 			T.TypeParameter | T.Identifier,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing }
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 		>;
 		readonly $listSlots: {
 			readonly elements: ListSlotHint<
 				T.TypeParameter | T.Identifier,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -8203,11 +8258,11 @@ export interface ConstructSignature {
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<
 				T.TypeParameter | T.Identifier,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 			readonly parameters: ListSlotHint<
 				T.RequiredParameter | T.OptionalParameter,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -8284,12 +8339,12 @@ export interface TupleType {
 		readonly tupleTypeMembers: SlotHint<NonNullable<T.TupleTypeMembers>, true>;
 		readonly $listView: ListViewHint<
 			T.TupleParameter | T.OptionalTupleParameter | T.OptionalType | T.RestType | T.Type,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing }
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 		>;
 		readonly $listSlots: {
 			readonly tupleTypeMembers: ListSlotHint<
 				T.TupleParameter | T.OptionalTupleParameter | T.OptionalType | T.RestType | T.Type,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -8559,11 +8614,11 @@ export interface FunctionType {
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<
 				T.TypeParameter | T.Identifier,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 			readonly parameters: ListSlotHint<
 				T.RequiredParameter | T.OptionalParameter,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -8588,10 +8643,10 @@ export interface ExportSpecifiers {
 			false,
 			true
 		>;
-		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing, true>;
+		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.ExportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing }
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 		>;
 	};
 	readonly items: () => NonEmptyArray<ExportSpecifier>;
@@ -8606,8 +8661,11 @@ export interface ImportSpecifiers {
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.ImportSpecifier>, false, true>;
-		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing, true>;
-		readonly $listView: ListViewHint<T.ImportSpecifier, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
+		readonly $listView: ListViewHint<
+			T.ImportSpecifier,
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+		>;
 	};
 	readonly items: () => NonEmptyArray<ImportSpecifier>;
 }
@@ -8621,10 +8679,10 @@ export interface FormalParametersElements {
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.RequiredParameter | T.OptionalParameter>, false, true>;
-		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing, true>;
+		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.RequiredParameter | T.OptionalParameter,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing }
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 		>;
 	};
 	readonly items: () => NonEmptyArray<RequiredParameter | OptionalParameter>;
@@ -8651,8 +8709,11 @@ export interface EnumBodyElements {
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.EnumBodyElement>, false, true>;
-		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing, true>;
-		readonly $listView: ListViewHint<T.EnumBodyElement, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
+		readonly $listView: ListViewHint<
+			T.EnumBodyElement,
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+		>;
 	};
 	readonly items: () => NonEmptyArray<EnumBodyElement>;
 }
@@ -8666,8 +8727,11 @@ export interface Types {
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.Type>, false, true>;
-		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing, true>;
-		readonly $listView: ListViewHint<T.Type, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
+		readonly $listView: ListViewHint<
+			T.Type,
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+		>;
 	};
 	readonly items: () => NonEmptyArray<Type>;
 }
@@ -8684,10 +8748,10 @@ export interface TypeParametersElements {
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.TypeParameter | T.Identifier>, false, true>;
-		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing, true>;
+		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.TypeParameter | T.Identifier,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing }
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 		>;
 	};
 	readonly items: () => NonEmptyArray<TypeParameter>;
@@ -8706,10 +8770,10 @@ export interface TupleTypeMembers {
 			false,
 			true
 		>;
-		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing, true>;
+		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
 			T.TupleParameter | T.OptionalTupleParameter | T.OptionalType | T.RestType | T.Type,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing }
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 		>;
 	};
 	readonly items: () => NonEmptyArray<TupleParameter | OptionalTupleParameter | OptionalType | RestType | Type>;
@@ -8868,7 +8932,10 @@ export interface ObjectTypeContent {
 			true
 		>;
 		readonly separator: SlotHint<TSKindId.Comma | TSKindId.Semi | TSKindId.AutomaticSemicolon>;
-		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Leading | Delimiter.Trailing | Delimiter.Both, true>;
+		readonly delimiter: SlotHint<
+			Delimiter.None | Delimiter.Leading | Delimiter.Trailing | Delimiter.Both | Delimiter.TrailingIfBroken,
+			true
+		>;
 		readonly $listView: ListViewHint<
 			| T.ExportStatement
 			| T.PropertySignature
@@ -8878,7 +8945,12 @@ export interface ObjectTypeContent {
 			| T.MethodSignature,
 			{
 				separator?: TSKindId.Comma | TSKindId.Semi | TSKindId.AutomaticSemicolon;
-				delimiter?: Delimiter.None | Delimiter.Leading | Delimiter.Trailing | Delimiter.Both;
+				delimiter?:
+					| Delimiter.None
+					| Delimiter.Leading
+					| Delimiter.Trailing
+					| Delimiter.Both
+					| Delimiter.TrailingIfBroken;
 			}
 		>;
 	};
@@ -9488,7 +9560,10 @@ export interface ImportStatementClauseFrom {
 		readonly importClause: SlotHint<NonNullable<T.ImportStatementClauseFrom.Config>['importClause']>;
 		readonly source: SlotHint<T.String>;
 		readonly $listSlots: {
-			readonly importClause: ListSlotHint<T.ImportSpecifier, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+			readonly importClause: ListSlotHint<
+				T.ImportSpecifier,
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			>;
 		};
 	};
 	readonly importClause: () => NamespaceImport | NamedImports | ImportClauseDefaultImport;
@@ -9709,7 +9784,10 @@ export interface CallExpressionCall {
 		readonly typeArguments: SlotHint<NonNullable<T.CallExpressionCall.Config>['typeArguments'], true>;
 		readonly arguments: SlotHint<NonNullable<T.CallExpressionCall.Config>['arguments']>;
 		readonly $listSlots: {
-			readonly typeArguments: ListSlotHint<T.Type, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+			readonly typeArguments: ListSlotHint<
+				T.Type,
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			>;
 		};
 	};
 	readonly function: () => Expression | TSKindId.Import;
@@ -9792,7 +9870,10 @@ export interface CallExpressionMember {
 		readonly typeArguments: SlotHint<NonNullable<T.CallExpressionMember.Config>['typeArguments'], true>;
 		readonly arguments: SlotHint<NonNullable<T.CallExpressionMember.Config>['arguments']>;
 		readonly $listSlots: {
-			readonly typeArguments: ListSlotHint<T.Type, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+			readonly typeArguments: ListSlotHint<
+				T.Type,
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			>;
 		};
 	};
 	readonly function: () => PrimaryExpression;
@@ -9945,7 +10026,10 @@ export interface ImportClauseDefaultImport {
 		readonly identifier: SlotHint<T.Identifier>;
 		readonly importClauseGroup: SlotHint<NonNullable<T.ImportClauseDefaultImport.Config>['importClauseGroup'], true>;
 		readonly $listSlots: {
-			readonly importClauseGroup: ListSlotHint<T.ImportSpecifier, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
+			readonly importClauseGroup: ListSlotHint<
+				T.ImportSpecifier,
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+			>;
 		};
 	};
 	readonly identifier: () => Identifier;
@@ -10079,7 +10163,7 @@ export interface ExportStatementDefaultFromClauseFrom {
 		readonly $listSlots: {
 			readonly exportClause: ListSlotHint<
 				T.ExportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -10490,11 +10574,11 @@ export interface MethodDefinitionPlain {
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<
 				T.TypeParameter | T.Identifier,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 			readonly parameters: ListSlotHint<
 				T.RequiredParameter | T.OptionalParameter,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -10687,11 +10771,11 @@ export interface MethodSignaturePlain {
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<
 				T.TypeParameter | T.Identifier,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 			readonly parameters: ListSlotHint<
 				T.RequiredParameter | T.OptionalParameter,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -10864,11 +10948,11 @@ export interface AbstractMethodSignaturePlain {
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<
 				T.TypeParameter | T.Identifier,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 			readonly parameters: ListSlotHint<
 				T.RequiredParameter | T.OptionalParameter,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -11210,7 +11294,7 @@ export interface ConstructorDeclaration {
 		readonly $listSlots: {
 			readonly parameters: ListSlotHint<
 				T.RequiredParameter | T.OptionalParameter,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -11325,7 +11409,7 @@ export interface FormalParametersElementsReceiver {
 		readonly $listSlots: {
 			readonly formalParametersElementsReceiverGroup: ListSlotHint<
 				T.RequiredParameter | T.OptionalParameter,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -11352,12 +11436,12 @@ export interface FormalParametersElementsReceiverGroup {
 		readonly elements: SlotHint<NonNullable<T.FormalParametersElements>, true>;
 		readonly $listView: ListViewHint<
 			T.RequiredParameter | T.OptionalParameter,
-			{ delimiter?: Delimiter.None | Delimiter.Trailing }
+			{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 		>;
 		readonly $listSlots: {
 			readonly elements: ListSlotHint<
 				T.RequiredParameter | T.OptionalParameter,
-				{ delimiter?: Delimiter.None | Delimiter.Trailing }
+				{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 			>;
 		};
 	};
@@ -11426,7 +11510,12 @@ export interface InterfaceBody {
 				| T.MethodSignature,
 				{
 					separator?: TSKindId.Comma | TSKindId.Semi | TSKindId.AutomaticSemicolon;
-					delimiter?: Delimiter.None | Delimiter.Leading | Delimiter.Trailing | Delimiter.Both;
+					delimiter?:
+						| Delimiter.None
+						| Delimiter.Leading
+						| Delimiter.Trailing
+						| Delimiter.Both
+						| Delimiter.TrailingIfBroken;
 				}
 			>;
 		};
@@ -14018,7 +14107,7 @@ export namespace ExportSpecifiers {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly item?: {
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing;
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 				readonly end?: LayoutKindId;
 				readonly exportSpecifier?: { readonly after?: LayoutKindId };
 				readonly separator?: {
@@ -14036,7 +14125,7 @@ export namespace ImportSpecifiers {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly item?: {
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing;
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 				readonly end?: LayoutKindId;
 				readonly importSpecifierAs?: { readonly after?: LayoutKindId };
 				readonly importSpecifierName?: { readonly after?: LayoutKindId };
@@ -14055,7 +14144,7 @@ export namespace FormalParametersElements {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly item?: {
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing;
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 				readonly end?: LayoutKindId;
 				readonly optionalParameter?: { readonly after?: LayoutKindId };
 				readonly requiredParameter?: { readonly after?: LayoutKindId };
@@ -14074,7 +14163,7 @@ export namespace EnumBodyElements {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly item?: {
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing;
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 				readonly end?: LayoutKindId;
 				readonly enumAssignment?: { readonly after?: LayoutKindId };
 				readonly separator?: {
@@ -14095,7 +14184,7 @@ export namespace Types {
 				readonly arrayType?: { readonly after?: LayoutKindId };
 				readonly conditionalType?: { readonly after?: LayoutKindId };
 				readonly constructorType?: { readonly after?: LayoutKindId };
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing;
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 				readonly end?: LayoutKindId;
 				readonly existentialType?: { readonly after?: LayoutKindId };
 				readonly false?: { readonly after?: LayoutKindId };
@@ -14137,7 +14226,7 @@ export namespace TypeParametersElements {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly item?: {
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing;
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 				readonly end?: LayoutKindId;
 				readonly separator?: {
 					readonly comma?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
@@ -14158,7 +14247,7 @@ export namespace TupleTypeMembers {
 				readonly arrayType?: { readonly after?: LayoutKindId };
 				readonly conditionalType?: { readonly after?: LayoutKindId };
 				readonly constructorType?: { readonly after?: LayoutKindId };
-				readonly delimiter?: Delimiter.None | Delimiter.Trailing;
+				readonly delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 				readonly end?: LayoutKindId;
 				readonly existentialType?: { readonly after?: LayoutKindId };
 				readonly false?: { readonly after?: LayoutKindId };
@@ -14257,7 +14346,12 @@ export namespace ObjectTypeContent {
 			readonly item?: {
 				readonly callSignature?: { readonly after?: LayoutKindId };
 				readonly constructSignature?: { readonly after?: LayoutKindId };
-				readonly delimiter?: Delimiter.None | Delimiter.Leading | Delimiter.Trailing | Delimiter.Both;
+				readonly delimiter?:
+					| Delimiter.None
+					| Delimiter.Leading
+					| Delimiter.Trailing
+					| Delimiter.Both
+					| Delimiter.TrailingIfBroken;
 				readonly end?: LayoutKindId;
 				readonly exportStatementDefaultDeclaration?: { readonly after?: LayoutKindId };
 				readonly exportStatementDefaultFrom?: { readonly after?: LayoutKindId };
@@ -19214,7 +19308,7 @@ export type FixedTextKindId =
 	| TSKindId.OptionalChainMarker
 	| TSKindId.MetaPropertyNewTarget
 	| TSKindId.MetaPropertyImportMeta
-	| 452
+	| 454
 	| TSKindId.AutomaticSemicolon
 	| TSKindId.FunctionSignatureAutomaticSemicolon
 	| TSKindId.Space
@@ -23813,7 +23907,7 @@ export namespace ExportSpecifiers {
 				...elements: Admit<T.ExportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>[]
 		  ]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element: Admit<T.ExportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>,
 				...elements: Admit<T.ExportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>[]
 		  ];
@@ -23838,7 +23932,7 @@ export namespace ExportSpecifiers {
 				)[]
 		  ]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element:
 					| T.ExportSpecifiers.Loose
 					| LooseValue<
@@ -23885,7 +23979,7 @@ export namespace ImportSpecifiers {
 	export type BuildArgs =
 		| [element: Admit<T.ImportSpecifier>, ...elements: Admit<T.ImportSpecifier>[]]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element: Admit<T.ImportSpecifier>,
 				...elements: Admit<T.ImportSpecifier>[]
 		  ];
@@ -23900,7 +23994,7 @@ export namespace ImportSpecifiers {
 				)[]
 		  ]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element:
 					| T.ImportSpecifiers.Loose
 					| LooseValue<T.ImportSpecifier, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,
@@ -23941,7 +24035,7 @@ export namespace FormalParametersElements {
 				...elements: Admit<T.RequiredParameter | T.OptionalParameter>[]
 		  ]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element: Admit<T.RequiredParameter | T.OptionalParameter>,
 				...elements: Admit<T.RequiredParameter | T.OptionalParameter>[]
 		  ];
@@ -23956,7 +24050,7 @@ export namespace FormalParametersElements {
 				)[]
 		  ]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element:
 					| T.FormalParametersElements.Loose
 					| LooseValue<T.RequiredParameter | T.OptionalParameter, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,
@@ -24020,7 +24114,7 @@ export namespace EnumBodyElements {
 	export type BuildArgs =
 		| [element: Admit<T.EnumBodyElement>, ...elements: Admit<T.EnumBodyElement>[]]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element: Admit<T.EnumBodyElement>,
 				...elements: Admit<T.EnumBodyElement>[]
 		  ];
@@ -24035,7 +24129,7 @@ export namespace EnumBodyElements {
 				)[]
 		  ]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element:
 					| T.EnumBodyElements.Loose
 					| LooseValue<T.EnumBodyElement, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,
@@ -24072,7 +24166,7 @@ export namespace Types {
 	export type BuildArgs =
 		| [element: Admit<T.Type>, ...elements: Admit<T.Type>[]]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element: Admit<T.Type>,
 				...elements: Admit<T.Type>[]
 		  ];
@@ -24082,7 +24176,7 @@ export namespace Types {
 				...elements: (T.Types.Loose | LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>)[]
 		  ]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element: T.Types.Loose | LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,
 				...elements: (T.Types.Loose | LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>)[]
 		  ];
@@ -24115,7 +24209,7 @@ export namespace TypeParametersElements {
 	export type BuildArgs =
 		| [element: Admit<T.TypeParameter | T.Identifier>, ...elements: Admit<T.TypeParameter | T.Identifier>[]]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element: Admit<T.TypeParameter | T.Identifier>,
 				...elements: Admit<T.TypeParameter | T.Identifier>[]
 		  ];
@@ -24130,7 +24224,7 @@ export namespace TypeParametersElements {
 				)[]
 		  ]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element:
 					| T.TypeParametersElements.Loose
 					| LooseValue<T.TypeParameter | T.Identifier, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>,
@@ -24170,7 +24264,7 @@ export namespace TupleTypeMembers {
 				...elements: Admit<T.TupleParameter | T.OptionalTupleParameter | T.OptionalType | T.RestType | T.Type>[]
 		  ]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element: Admit<T.TupleParameter | T.OptionalTupleParameter | T.OptionalType | T.RestType | T.Type>,
 				...elements: Admit<T.TupleParameter | T.OptionalTupleParameter | T.OptionalType | T.RestType | T.Type>[]
 		  ];
@@ -24195,7 +24289,7 @@ export namespace TupleTypeMembers {
 				)[]
 		  ]
 		| [
-				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				element:
 					| T.TupleTypeMembers.Loose
 					| LooseValue<
@@ -24412,7 +24506,12 @@ export namespace ObjectTypeContent {
 		| [
 				options: ListOptions<{
 					separator?: TSKindId.Comma | TSKindId.Semi | TSKindId.AutomaticSemicolon;
-					delimiter?: Delimiter.None | Delimiter.Leading | Delimiter.Trailing | Delimiter.Both;
+					delimiter?:
+						| Delimiter.None
+						| Delimiter.Leading
+						| Delimiter.Trailing
+						| Delimiter.Both
+						| Delimiter.TrailingIfBroken;
 				}>,
 				element: Admit<
 					| T.ExportStatement
@@ -24464,7 +24563,12 @@ export namespace ObjectTypeContent {
 		| [
 				options: ListOptions<{
 					separator?: TSKindId.Comma | TSKindId.Semi | TSKindId.AutomaticSemicolon;
-					delimiter?: Delimiter.None | Delimiter.Leading | Delimiter.Trailing | Delimiter.Both;
+					delimiter?:
+						| Delimiter.None
+						| Delimiter.Leading
+						| Delimiter.Trailing
+						| Delimiter.Both
+						| Delimiter.TrailingIfBroken;
 				}>,
 				element:
 					| T.ObjectTypeContent.Loose

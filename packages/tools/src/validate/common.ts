@@ -62,7 +62,7 @@ import {
 import type * as TS from 'web-tree-sitter';
 import type { DisplayFamilies } from './display-families.ts';
 
-import type { AnyUntypedNode, Engine, EngineDiagnostics, LanguageAPI, NativeLanguageEngine, NodeLayout, NodeStorage, NodeTrivia, ParseOptions, NodeCoordinate, QuerySlotEntry, QuerySlots, TriviaEntry } from '@sittir/types';
+import type { AnyUntypedNode, CreateEngineOptions, Engine, EngineDiagnostics, LanguageAPI, NativeLanguageEngine, NodeLayout, NodeStorage, NodeTrivia, ParseOptions, NodeCoordinate, QuerySlotEntry, QuerySlots, TriviaEntry } from '@sittir/types';
 import type { TriviaSides } from '@sittir/common';
 import type { TreeHandle } from '@sittir/common/utils';
 import { invoke, load } from '../codegen-surface.ts';
@@ -110,6 +110,8 @@ export { languageAt, languageOf, treeParser };
 export type { ParsedTree, ParserLanguage, TreeParser } from '../codegen-surface.ts';
 
 export type NativeEngine = Engine<LanguageAPI>;
+
+export type ValidationRenderOptions = NonNullable<CreateEngineOptions<LanguageAPI>['render']>;
 
 /**
  * The grammar's own native engine, under the grammar-generic `Engine`. It takes
@@ -185,8 +187,29 @@ function releaseEngine<E extends { readonly diagnostics: Pick<EngineDiagnostics,
 	return engine;
 }
 
+export function parseRenderOptions(value: string): ValidationRenderOptions {
+	let parsed: unknown;
+	try {
+		parsed = JSON.parse(value);
+	} catch (cause) {
+		throw new Error(`render options '${value}' are not JSON`, { cause });
+	}
+	if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) throw new Error(`render options '${value}' are not an object`);
+	return parsed as ValidationRenderOptions;
+}
+
+let validationRender: ValidationRenderOptions | undefined;
+
+export function useValidationRenderOptions(render: ValidationRenderOptions | undefined): void {
+	if (render === validationRender) return;
+	if (cachedNativeEngines.size > 0) {
+		throw new Error('validation renders with its first options already; choose render options before the first engine loads');
+	}
+	validationRender = render;
+}
+
 async function createNativeEngine(grammar: string): Promise<NativeEngine> {
-	return releaseEngine(grammar, await createEngine(await languageByName(grammar), { verifyStructure: 'runtime', nodeStorage: validationNodeStorage }));
+	return releaseEngine(grammar, await createEngine(await languageByName(grammar), { verifyStructure: 'runtime', nodeStorage: validationNodeStorage, render: validationRender }));
 }
 
 export async function storageEngineOf(grammar: string, nodeStorage: NodeStorage): Promise<NativeEngine> {
@@ -195,7 +218,7 @@ export async function storageEngineOf(grammar: string, nodeStorage: NodeStorage)
 }
 
 export async function createStrictNativeEngine(grammar: string): Promise<Engine<LanguageAPI, 'strict'>> {
-	return releaseEngine(grammar, await createEngine(await languageByName(grammar), { api: 'strict', verifyStructure: 'runtime', nodeStorage: validationNodeStorage }));
+	return releaseEngine(grammar, await createEngine(await languageByName(grammar), { api: 'strict', verifyStructure: 'runtime', nodeStorage: validationNodeStorage, render: validationRender }));
 }
 
 export async function disposeNativeEngines(): Promise<void> {

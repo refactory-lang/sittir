@@ -23,6 +23,7 @@ import {
 	reserved,
 	token,
 	reauthored,
+	role,
 	vocabulary,
 	copy,
 	edit,
@@ -168,6 +169,8 @@ const EXPORTED_USING_WITNESSES = [
 ] as const;
 const singleStatement = ($: Readonly<Record<string, SymbolRule<string>>>, name: string, ...refused: ReturnType<typeof match>[]) =>
 	edit(copy('statement', { name }), { 4: $._single_statement_declaration, '.': narrow.except(...moduleItems(), ...refused) });
+const LET_LINE_BREAK_WITNESSES = [{ text: 'let\nx = 1;\n', form: ['let', { symbol: 'variable_declarator' }], kind: 'lexical_declaration', read: 'expression_statement' }] as const;
+const PATTERN_LINE_BREAK_WITNESSES = [{ text: 'type F = ({a\n}: Foo) => T;\n', form: ['{', { symbol: 'shorthand_property_identifier_pattern' }, '\n', '}'], kind: 'object_pattern' }] as const;
 const FOR_INITIALIZER_SEMICOLON = 'ECMAScript ForStatement: the two semicolons of a for header are never inserted automatically, so a declaration initializer is followed by the loop\'s own `;`';
 const FOR_INITIALIZER_WITNESSES = [
 	{ text: 'for (let i = 0\ni < 3;) {}\n', form: ['for', '(', { symbol: 'lexical_declaration' }, { symbol: '_expressions' }, ';', ')', { symbol: 'statement' }], kind: 'for_statement', production: FOR_INITIALIZER_SEMICOLON },
@@ -227,6 +230,8 @@ function accessorArms($: Readonly<Record<string, SymbolRule<string>>>, original:
 export default grammar(enrich(base), wire({
 	resolutions,
 	name: 'typescript',
+	layout: { newline: 'lists' },
+	externals: ($, previous) => previous.concat([role($._after_let, 'sentinel'), role($._before_pattern_close, 'sentinel')]),
 	options: {
 		indent: preference('  '),
 		body: { before: preference('indent'), after: preference('dedent') },
@@ -947,8 +952,16 @@ export default grammar(enrich(base), wire({
 				)
 		),
 
+		lexical_declaration: reauthored('misreads-valid-syntax', LET_LINE_BREAK_WITNESSES, ($, original) => edit(original, { 0: (_$: unknown, kind: GrammarRule) => seq(kind, optional($._after_let)) })),
+
 		object: reauthored('accepts-invalid-syntax', OBJECT_SHORTHAND_WITNESSES, (_$, original) => withoutExportAndNewArms(original)),
-		object_pattern: reauthored('accepts-invalid-syntax', OBJECT_PATTERN_SHORTHAND_WITNESSES, (_$, original) => withoutExportAndNewArms(original)),
+		object_pattern: reauthored(
+			[
+				['accepts-invalid-syntax', OBJECT_PATTERN_SHORTHAND_WITNESSES],
+				['rejects-valid-syntax', PATTERN_LINE_BREAK_WITNESSES]
+			],
+			($, original) => edit(withoutExportAndNewArms(original), { '-1': (_$: unknown, brace: GrammarRule) => seq(optional($._before_pattern_close), brace) })
+		),
 		object_assignment_pattern: reauthored('accepts-invalid-syntax', OBJECT_ASSIGNMENT_PATTERN_WITNESSES, (_$, original) => withoutExportAndNewArms(original)),
 
 		export_statement: reauthored(

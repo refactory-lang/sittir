@@ -3798,6 +3798,7 @@ export function delimiterMembersFor(list: {
 		'Delimiter.None',
 		...(l ? ['Delimiter.Leading'] : []),
 		...(t ? ['Delimiter.Trailing'] : []),
-		...(l && t ? ['Delimiter.Both'] : [])
+		...(l && t ? ['Delimiter.Both'] : []),
+		...(t ? ['Delimiter.TrailingIfBroken'] : [])
 	];
 }

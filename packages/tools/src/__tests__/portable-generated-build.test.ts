@@ -572,7 +572,7 @@ describe('a path the generated build leaves out names the cause it meets', () =>
 		['rust', 'modifier.visibility.public.internal', 'a preset at visibilityModifierPubScope.content passes the step at visibilityModifierPubScope, which is mounted, not a plain slot'],
 		['rust', 'modifier.visibility.public.restricted', "scope's step at visibilityModifierPubScope is mounted, not a plain slot"],
 		['java', 'declaration.member.field.private', "flag static's preset is not one keyword"],
-		['typescript', 'declaration.type.interface', 'arm 319 fills one slot twice']
+		['typescript', 'declaration.type.interface', 'arm 321 fills one slot twice']
 	] as const)('%s: %s', (grammar, path, cause) => {
 		expect(unfitCauseOf(grammar, path)).toBe(cause);
 	});

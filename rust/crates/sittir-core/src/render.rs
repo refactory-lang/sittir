@@ -712,6 +712,29 @@ pub trait RenderSink {
     /// with the site's default strength when the arm is its default. Unlike
     /// `site`, which writes a given arm, this names a site and looks it up.
     fn site_at(&mut self, site: crate::types::SiteId);
+    /// A list separator's site, looked up as `site_at` does but written as
+    /// `site` writes an arm: an unstamped separator weighs what a stamped one
+    /// does. A sink that knows no strengths writes it as a plain site.
+    fn separator_at(&mut self, site: crate::types::SiteId) {
+        self.site_at(site);
+    }
+    /// A list with items opens, before its head gap. `trailing_if_broken`
+    /// says it will ask `trailing_if_broken` at its end. Returns whether the
+    /// sink follows the list; `list_gap` and `list_close` are called only for
+    /// a list it follows.
+    fn list_open(&mut self, _trailing_if_broken: bool) -> bool {
+        false
+    }
+    /// Which gap of the open list comes next, and the site that spells it.
+    fn list_gap(&mut self, _: crate::output::ListPlace, _: Option<crate::types::SiteId>) {}
+    /// The open list closes, after its tail gap.
+    fn list_close(&mut self) {}
+    /// Writes `token` if the open list is broken, before its tail gap, which
+    /// the site `_tail` spells. A sink that lays nothing out and watches no
+    /// list writes nothing.
+    fn trailing_if_broken(&mut self, _token: &str, _tail: Option<crate::types::SiteId>) -> RenderResult {
+        Ok(())
+    }
     /// A list's start or end flank site, looked up as `site_at` does. At one
     /// gap, a flank mark beats any other mark of equal strength; a sink that
     /// knows no strengths writes it as a plain site.
@@ -1008,6 +1031,8 @@ pub struct HeldSeam {
     pub kinds: crate::layout_kinds::LayoutKinds,
     pub pick: crate::layout_kinds::LayoutKinds,
     pub strength: crate::spacing::SeamStrength,
+    /// Whether any mark that met there was asked for.
+    pub explicit: bool,
     pub token: Option<crate::spacing::SeamToken>,
     pub flank: bool,
     pub root: bool,
@@ -1062,6 +1087,63 @@ pub fn render_edged(kind: KindId, edges: &crate::options::Edges, w: &mut dyn Ren
     w.unsited_edge(kind, crate::options::Side::Before, edges.before);
     render(w)?;
     w.unsited_edge(kind, crate::options::Side::After, edges.after);
+    Ok(())
+}
+
+/// The one writer a generated root renders through, a node's or a record's:
+/// built from the render context, and a document when `document` says so of
+/// the root.
+pub fn write_root(
+    ctx: &crate::prepare::RenderContext<'_>,
+    word: &WordMatcher,
+    table: &WhitespaceTable,
+    document: impl FnOnce(&dyn RenderSink) -> bool,
+    root: impl FnOnce(&mut dyn RenderSink) -> RenderResult,
+) -> Result<Vec<u8>, RenderError> {
+    let (mut document, mut root) = (Some(document), Some(root));
+    write_either(
+        ctx,
+        word,
+        table,
+        &mut |w| document.take().is_some_and(|document| document(w)),
+        &mut |w| root.take().map_or(Ok(()), |root| root(w)),
+    )
+}
+
+/// `write_root` past its closures, so the writer is compiled once here and not
+/// once per root.
+fn write_either(
+    ctx: &crate::prepare::RenderContext<'_>,
+    word: &WordMatcher,
+    table: &WhitespaceTable,
+    document: &mut dyn FnMut(&dyn RenderSink) -> bool,
+    root: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult,
+) -> Result<Vec<u8>, RenderError> {
+    let mut out = Vec::new();
+    match ctx.options.width {
+        None => write_to(&mut out, ctx, word, table, document, root)?,
+        Some(width) => write_to(&mut crate::break_output::BreakOutput::new(&mut out, width, &ctx.options.indent), ctx, word, table, document, root)?,
+    }
+    Ok(out)
+}
+
+fn write_to<O: crate::output::Output + ?Sized>(
+    out: &mut O,
+    ctx: &crate::prepare::RenderContext<'_>,
+    word: &WordMatcher,
+    table: &WhitespaceTable,
+    document: &mut dyn FnMut(&dyn RenderSink) -> bool,
+    root: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult,
+) -> Result<(), RenderError> {
+    let w = SpacingWriter::new(out, word)
+        .with_table(table)
+        .with_indent(&ctx.options.indent)
+        .with_sources(ctx.sources)
+        .with_options(ctx.options);
+    let document = document(&w);
+    let mut w = w.with_document(document);
+    root(&mut w)?;
+    w.finish()?;
     Ok(())
 }
 
