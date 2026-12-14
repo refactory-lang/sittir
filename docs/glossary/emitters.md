@@ -546,6 +546,8 @@ The runtime guard statements of a text-leaf factory, each a complete `if (…) t
  *  contributes its literal. */
 ```
 
+A fold position names the fold member the slot holds, through the same `foldPositionTypes` over the node map's fold narrowings that `fieldElementType` reads. So a one-slot kind's value, a spread element and a loose element take what storage holds, as a config slot does: rust's `dynamic_type` trait takes `T.ScopedTypeIdentifier`, not the whole `T.QualifiedIdentifier`.
+
 #### body
 
 ```text

@@ -11865,10 +11865,20 @@ export function objectFieldDeclarationListGroup$with$importSpecListArm(this: Wit
 }
 
 export function buildFieldDeclarationArm<
-	V extends Admit<T.PointerType | T.Identifier | T.QualifiedType | T.GenericType>
+	V extends Admit<
+		| { readonly $type: TSKindId.PointerType; readonly type: () => T.Identifier | T.QualifiedType | T.GenericType }
+		| T.Identifier
+		| T.QualifiedType
+		| T.GenericType
+	>
 >(value: V & RefuseUndeclared<V, RefusedWordsAt<T.FieldDeclarationArm, 'type'>>): T.FieldDeclarationArm.Bound;
 export function buildFieldDeclarationArm(
-	value: Admit<T.PointerType | T.Identifier | T.QualifiedType | T.GenericType>
+	value: Admit<
+		| { readonly $type: TSKindId.PointerType; readonly type: () => T.Identifier | T.QualifiedType | T.GenericType }
+		| T.Identifier
+		| T.QualifiedType
+		| T.GenericType
+	>
 ): T.FieldDeclarationArm.Bound {
 	const _type = value;
 	const handle = currentHandle();
@@ -11899,8 +11909,19 @@ function buildFieldDeclarationArm$with(node: Held, setter: string, args: readonl
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<T.PointerType | T.Identifier | T.QualifiedType | T.GenericType>) =>
-				rebuilt(node, handle, () => buildFieldDeclarationArm(value))
+			return applySetter(
+				args,
+				(
+					value: Admit<
+						| {
+								readonly $type: TSKindId.PointerType;
+								readonly type: () => T.Identifier | T.QualifiedType | T.GenericType;
+						  }
+						| T.Identifier
+						| T.QualifiedType
+						| T.GenericType
+					>
+				) => rebuilt(node, handle, () => buildFieldDeclarationArm(value))
 			);
 	}
 	throw new Error(`field_declaration_arm has no $with.${setter}`);

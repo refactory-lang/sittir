@@ -4753,7 +4753,12 @@ export interface FieldDeclarationArm {
 		readonly type: _W0;
 	};
 	readonly __slotHints__?: {
-		readonly type: SlotHint<T.PointerType | T.Identifier | T.QualifiedType | T.GenericType>;
+		readonly type: SlotHint<
+			| { readonly $type: TSKindId.PointerType; readonly type: () => T.Identifier | T.QualifiedType | T.GenericType }
+			| T.Identifier
+			| T.QualifiedType
+			| T.GenericType
+		>;
 	};
 	readonly type: () =>
 		| { readonly $type: TSKindId.PointerType; readonly type: () => Identifier | QualifiedType | GenericType }
@@ -13705,7 +13710,14 @@ export namespace FieldDeclarationArm {
 	}
 	export type Loose = LooseFor<TSKindId.FieldDeclarationArm>;
 	export type LooseConfig = LooseConfigFor<TSKindId.FieldDeclarationArm>;
-	export type BuildArgs = [value: Admit<T.PointerType | T.Identifier | T.QualifiedType | T.GenericType>];
+	export type BuildArgs = [
+		value: Admit<
+			| { readonly $type: TSKindId.PointerType; readonly type: () => T.Identifier | T.QualifiedType | T.GenericType }
+			| T.Identifier
+			| T.QualifiedType
+			| T.GenericType
+		>
+	];
 	export type LooseArgs = [value: T.FieldDeclarationArm.Loose];
 	export type Kind = TSKindId.FieldDeclarationArm;
 }

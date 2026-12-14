@@ -5715,7 +5715,7 @@ export function buildUseWildcard<V extends Admit<T.UseWildcardGroup>>(
 ): ReturnType<typeof _buildUseWildcard>;
 export function buildUseWildcard<
 	V extends Admit<
-		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
+		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
 	>
 >(
 	...value: [value?: V] & RefuseUndeclared<V, RefusedWordsAt<T.UseWildcardGroup, 'path'>>
@@ -7749,12 +7749,12 @@ export function objectAbstractType$with$trait(this: WithMembers, ...args: unknow
 
 export function buildDynamicType<
 	V extends Admit<
-		T.HigherRankedTraitBound | T.Identifier | T.QualifiedIdentifier | T.GenericType | T.FunctionType | T.TupleType
+		T.HigherRankedTraitBound | T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionType | T.TupleType
 	>
 >(value: V & RefuseUndeclared<V>): T.DynamicType.Bound;
 export function buildDynamicType(
 	value: Admit<
-		T.HigherRankedTraitBound | T.Identifier | T.QualifiedIdentifier | T.GenericType | T.FunctionType | T.TupleType
+		T.HigherRankedTraitBound | T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionType | T.TupleType
 	>
 ): T.DynamicType.Bound {
 	const _trait = value;
@@ -7792,7 +7792,7 @@ function buildDynamicType$with(node: Held, setter: string, args: readonly unknow
 					value: Admit<
 						| T.HigherRankedTraitBound
 						| T.Identifier
-						| T.QualifiedIdentifier
+						| T.ScopedTypeIdentifier
 						| T.GenericType
 						| T.FunctionType
 						| T.TupleType
@@ -14851,12 +14851,12 @@ export function objectStructPatternElements$with$delimiter(this: WithMembers, ..
 
 export function buildUseWildcardGroup<
 	V extends Admit<
-		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
+		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
 	>
 >(...value: [value?: V] & RefuseUndeclared<V, RefusedWordsAt<T.UseWildcardGroup, 'path'>>): T.UseWildcardGroup.Bound;
 export function buildUseWildcardGroup(
 	value?: Admit<
-		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
+		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
 	>
 ): T.UseWildcardGroup.Bound {
 	const _path = kindIdStorage<NonNullable<T.UseWildcardGroup['_path']>>(value);
@@ -14893,12 +14893,7 @@ function buildUseWildcardGroup$with(node: Held, setter: string, args: readonly u
 				(
 					value?: Admit<
 						NonNullable<
-							| TSKindId.SelfModule
-							| T.Metavariable
-							| TSKindId.Super
-							| TSKindId.Crate
-							| T.Identifier
-							| T.QualifiedIdentifier
+							TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
 						>
 					>
 				) => rebuilt(node, handle, () => buildUseWildcardGroup(value))
@@ -16882,11 +16877,11 @@ export function objectReferenceExpressionBare$with$argument(this: WithMembers, .
 	return callSetter(this, 'argument', args);
 }
 
-export function buildImplItemPositiveClause<V extends Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>>(
+export function buildImplItemPositiveClause<V extends Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>>(
 	value: V & RefuseUndeclared<V>
 ): T.ImplItemPositiveClause.Bound;
 export function buildImplItemPositiveClause(
-	value: Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>
+	value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>
 ): T.ImplItemPositiveClause.Bound {
 	const _trait = value;
 	const handle = currentHandle();
@@ -16917,7 +16912,7 @@ function buildImplItemPositiveClause$with(node: Held, setter: string, args: read
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'trait':
-			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>) =>
 				rebuilt(node, handle, () => buildImplItemPositiveClause(value))
 			);
 	}
@@ -16930,11 +16925,11 @@ export function objectImplItemPositiveClause$with$trait(this: WithMembers, ...ar
 	return callSetter(this, 'trait', args);
 }
 
-export function buildImplItemNegativeClause<V extends Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>>(
+export function buildImplItemNegativeClause<V extends Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>>(
 	value: V & RefuseUndeclared<V>
 ): T.ImplItemNegativeClause.Bound;
 export function buildImplItemNegativeClause(
-	value: Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>
+	value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>
 ): T.ImplItemNegativeClause.Bound {
 	const _trait = value;
 	const handle = currentHandle();
@@ -16965,7 +16960,7 @@ function buildImplItemNegativeClause$with(node: Held, setter: string, args: read
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'trait':
-			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>) =>
 				rebuilt(node, handle, () => buildImplItemNegativeClause(value))
 			);
 	}
@@ -17384,14 +17379,14 @@ export function objectImplItemSemi$with$whereClause(this: WithMembers, ...args: 
 
 export function buildVisibilityModifierPubScopeInPath<
 	V extends Admit<
-		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
+		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
 	>
 >(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.VisibilityModifierPubScopeInPath, 'path'>>
 ): T.VisibilityModifierPubScopeInPath.Bound;
 export function buildVisibilityModifierPubScopeInPath(
 	value: Admit<
-		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
+		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
 	>
 ): T.VisibilityModifierPubScopeInPath.Bound {
 	const _path = kindIdStorage<NonNullable<T.VisibilityModifierPubScopeInPath['_path']>>(value);
@@ -17428,12 +17423,7 @@ function buildVisibilityModifierPubScopeInPath$with(node: Held, setter: string, 
 				(
 					value: Admit<
 						NonNullable<
-							| TSKindId.SelfModule
-							| T.Metavariable
-							| TSKindId.Super
-							| TSKindId.Crate
-							| T.Identifier
-							| T.QualifiedIdentifier
+							TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
 						>
 					>
 				) => rebuilt(node, handle, () => buildVisibilityModifierPubScopeInPath(value))
@@ -20616,7 +20606,7 @@ export function buildRangePatternLowerBounded<
 		| TSKindId.Super
 		| TSKindId.Crate
 		| T.Identifier
-		| T.QualifiedIdentifier
+		| T.ScopedIdentifier
 	>
 >(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.RangePatternLowerBounded, 'start'>>
@@ -20629,7 +20619,7 @@ export function buildRangePatternLowerBounded(
 		| TSKindId.Super
 		| TSKindId.Crate
 		| T.Identifier
-		| T.QualifiedIdentifier
+		| T.ScopedIdentifier
 	>
 ): T.RangePatternLowerBounded.Bound {
 	const _start = kindIdStorage<NonNullable<T.RangePatternLowerBounded['_start']>>(value);
@@ -20672,7 +20662,7 @@ function buildRangePatternLowerBounded$with(node: Held, setter: string, args: re
 							| TSKindId.Super
 							| TSKindId.Crate
 							| T.Identifier
-							| T.QualifiedIdentifier
+							| T.ScopedIdentifier
 						>
 					>
 				) => rebuilt(node, handle, () => buildRangePatternLowerBounded(value))

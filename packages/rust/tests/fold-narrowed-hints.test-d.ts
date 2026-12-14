@@ -7,6 +7,7 @@
 
 import rust from '../src/index.ts';
 import { createEngine } from '@sittir/common';
+import type * as T from '../src/types.ts';
 
 const rs = await createEngine(rust);
 
@@ -23,4 +24,19 @@ export function aUsePathTakesOnlyTheFoldMemberItsReadGives(): void {
 	rs.build.useList(usePath);
 	// @ts-expect-error a use list's builder takes the items its read gives, and no type path is one
 	rs.build.useList(typePath);
+}
+
+export function aOneSlotUsePathTakesOnlyTheFoldMemberItsReadGives(): void {
+	const usePath = rs.build.qualifiedIdentifier({ qualifier: 'x', name: 'y' });
+	const typePath = rs.build.qualifiedIdentifier({ qualifier: rs.build.genericType({ type: 'Vec', typeArguments: 'T' }), name: 'y' });
+	const group: T.UseWildcardGroup.BuildArgs = [usePath];
+	// @ts-expect-error a path qualified by a generic type is a type path, which no use path is
+	const typeGroup: T.UseWildcardGroup.BuildArgs = [typePath];
+	const scope: T.VisibilityModifierPubScopeInPath.BuildArgs = [usePath];
+	// @ts-expect-error a visibility scope is a module path, which no type path is
+	const typeScope: T.VisibilityModifierPubScopeInPath.BuildArgs = [typePath];
+	const bound: T.RangePatternLowerBounded.BuildArgs = [usePath];
+	// @ts-expect-error a range pattern's bound is a value path, which no type path is
+	const typeBound: T.RangePatternLowerBounded.BuildArgs = [typePath];
+	void [group, typeGroup, scope, typeScope, bound, typeBound];
 }

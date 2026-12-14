@@ -6487,7 +6487,7 @@ export interface DynamicType {
 	};
 	readonly __slotHints__?: {
 		readonly trait: SlotHint<
-			T.HigherRankedTraitBound | T.Identifier | T.QualifiedIdentifier | T.GenericType | T.FunctionType | T.TupleType
+			T.HigherRankedTraitBound | T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionType | T.TupleType
 		>;
 	};
 	readonly trait: () =>
@@ -8449,7 +8449,7 @@ export interface UseWildcardGroup {
 	readonly __slotHints__?: {
 		readonly path: SlotHint<
 			NonNullable<
-				TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
+				TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
 			>,
 			true
 		>;
@@ -9093,7 +9093,7 @@ export interface ImplItemPositiveClause {
 		readonly _trait: 'trait';
 	};
 	readonly __slotHints__?: {
-		readonly trait: SlotHint<T.Identifier | T.QualifiedIdentifier | T.GenericType>;
+		readonly trait: SlotHint<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>;
 	};
 	readonly trait: () => Identifier | ScopedTypeIdentifier | GenericType;
 }
@@ -9105,7 +9105,7 @@ export interface ImplItemNegativeClause {
 		readonly _trait: 'trait';
 	};
 	readonly __slotHints__?: {
-		readonly trait: SlotHint<T.Identifier | T.QualifiedIdentifier | T.GenericType>;
+		readonly trait: SlotHint<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>;
 	};
 	readonly trait: () => Identifier | ScopedTypeIdentifier | GenericType;
 }
@@ -9312,7 +9312,7 @@ export interface VisibilityModifierPubScopeInPath {
 	readonly __slotHints__?: {
 		readonly path: SlotHint<
 			NonNullable<
-				TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
+				TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
 			>
 		>;
 	};
@@ -10538,7 +10538,7 @@ export interface RangePatternLowerBounded {
 				| TSKindId.Super
 				| TSKindId.Crate
 				| T.Identifier
-				| T.QualifiedIdentifier
+				| T.ScopedIdentifier
 			>
 		>;
 	};
@@ -21803,7 +21803,7 @@ export namespace DynamicType {
 	export type LooseConfig = LooseConfigFor<TSKindId.DynamicType>;
 	export type BuildArgs = [
 		value: Admit<
-			T.HigherRankedTraitBound | T.Identifier | T.QualifiedIdentifier | T.GenericType | T.FunctionType | T.TupleType
+			T.HigherRankedTraitBound | T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionType | T.TupleType
 		>
 	];
 	export type LooseArgs = [value: T.DynamicType.Loose];
@@ -24470,7 +24470,7 @@ export namespace UseWildcardGroup {
 	export type LooseConfig = LooseConfigFor<TSKindId.UseWildcardGroup>;
 	export type BuildArgs = [
 		value?: Admit<
-			TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
+			TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
 		>
 	];
 	export type LooseArgs = [value?: T.UseWildcardGroup.Loose];
@@ -25154,7 +25154,7 @@ export namespace ImplItemPositiveClause {
 	}
 	export type Loose = LooseFor<TSKindId.ImplItemPositiveClause>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ImplItemPositiveClause>;
-	export type BuildArgs = [value: Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>];
+	export type BuildArgs = [value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>];
 	export type LooseArgs = [value: T.ImplItemPositiveClause.Loose];
 	export type Kind = TSKindId.ImplItemPositiveClause;
 }
@@ -25179,7 +25179,7 @@ export namespace ImplItemNegativeClause {
 	}
 	export type Loose = LooseFor<TSKindId.ImplItemNegativeClause>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ImplItemNegativeClause>;
-	export type BuildArgs = [value: Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>];
+	export type BuildArgs = [value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>];
 	export type LooseArgs = [value: T.ImplItemNegativeClause.Loose];
 	export type Kind = TSKindId.ImplItemNegativeClause;
 }
@@ -25255,7 +25255,7 @@ export namespace VisibilityModifierPubScopeInPath {
 	export type LooseConfig = LooseConfigFor<TSKindId.VisibilityModifierPubScopeInPath>;
 	export type BuildArgs = [
 		value: Admit<
-			TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
+			TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
 		>
 	];
 	export type LooseArgs = [value: T.VisibilityModifierPubScopeInPath.Loose];
@@ -26533,7 +26533,7 @@ export namespace RangePatternLowerBounded {
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.QualifiedIdentifier
+			| T.ScopedIdentifier
 		>
 	];
 	export type LooseArgs = [value: T.RangePatternLowerBounded.Loose];

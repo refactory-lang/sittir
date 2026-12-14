@@ -591,8 +591,10 @@ export function childElementType(
 	kindEntries: readonly KindEnumEntry[]
 ): string {
 	const parts = new Set<string>();
+	const narrowing = foldNarrowingsOf(nodeMap, kindEntries);
 	for (const c of node.children) {
 		const slotInfo = resolveFieldStorageInfo(c, nodeMap);
+		const folds = foldPositionTypes(c.values, narrowing, nodeMap, kindEntries, 'T.');
 		for (const value of c.values) {
 			if (isPatternValue(value)) {
 				parts.add('string');
@@ -604,6 +606,11 @@ export function childElementType(
 				for (const text of textStoragesOf(storage)) {
 					parts.add(valueKindIdExpr(text, slotInfo, kindEntries) ?? asciiJson(text.text));
 				}
+				continue;
+			}
+			const members = folds.get(`T.${storage.typeName}`);
+			if (members !== undefined) {
+				for (const member of members) parts.add(member);
 				continue;
 			}
 			if (storage.missing) {

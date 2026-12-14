@@ -13929,10 +13929,20 @@ function withFieldDeclarationListGroup(node: object, setter: string, args: reado
 }
 
 export function buildFieldDeclarationArm<
-	V extends Admit<T.PointerType | T.Identifier | T.QualifiedType | T.GenericType>
+	V extends Admit<
+		| { readonly $type: TSKindId.PointerType; readonly type: () => T.Identifier | T.QualifiedType | T.GenericType }
+		| T.Identifier
+		| T.QualifiedType
+		| T.GenericType
+	>
 >(value: V & RefuseUndeclared<V, RefusedWordsAt<T.FieldDeclarationArm, 'type'>>): T.FieldDeclarationArm.Bound;
 export function buildFieldDeclarationArm(
-	value: Admit<T.PointerType | T.Identifier | T.QualifiedType | T.GenericType>
+	value: Admit<
+		| { readonly $type: TSKindId.PointerType; readonly type: () => T.Identifier | T.QualifiedType | T.GenericType }
+		| T.Identifier
+		| T.QualifiedType
+		| T.GenericType
+	>
 ): T.FieldDeclarationArm.Bound {
 	const _type = value;
 	const handle = currentHandle();
@@ -13949,7 +13959,12 @@ export function buildFieldDeclarationArm(
 
 function buildFieldDeclarationArm$patch(
 	source: object,
-	value: Admit<T.PointerType | T.Identifier | T.QualifiedType | T.GenericType>
+	value: Admit<
+		| { readonly $type: TSKindId.PointerType; readonly type: () => T.Identifier | T.QualifiedType | T.GenericType }
+		| T.Identifier
+		| T.QualifiedType
+		| T.GenericType
+	>
 ): T.FieldDeclarationArm.Bound {
 	const _type = value;
 	const handle = currentHandle();
@@ -13967,8 +13982,19 @@ function withFieldDeclarationArm(node: object, setter: string, args: readonly un
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<T.PointerType | T.Identifier | T.QualifiedType | T.GenericType>) =>
-				rebuilt(node, handle, () => buildFieldDeclarationArm$patch(node, value))
+			return applySetter(
+				args,
+				(
+					value: Admit<
+						| {
+								readonly $type: TSKindId.PointerType;
+								readonly type: () => T.Identifier | T.QualifiedType | T.GenericType;
+						  }
+						| T.Identifier
+						| T.QualifiedType
+						| T.GenericType
+					>
+				) => rebuilt(node, handle, () => buildFieldDeclarationArm$patch(node, value))
 			);
 	}
 	throw new Error(`field_declaration_arm has no $with.${setter}`);
