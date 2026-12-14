@@ -323,9 +323,9 @@ pub trait GapItems: PresentItems {
 pub trait SeatItems: PresentItems {
     /// The site item `at`'s seated element reads in `table`, if it has one.
     fn seat_of(&mut self, at: usize, table: &[Option<SiteId>], ctx: &RenderContext<'_>) -> Option<SiteId>;
-    /// The `after` edge of item `at`'s seated element in `table` takes `seam`
-    /// unless set.
-    fn fill_after(&mut self, at: usize, table: &[Option<SiteId>], ctx: &RenderContext<'_>, seam: SeamArm);
+    /// The `after` edge of item `at`'s seated element in `table`, if it has
+    /// one, takes `seam` of its site unless set.
+    fn fill_after(&mut self, at: usize, table: &[Option<SiteId>], ctx: &RenderContext<'_>, seam: impl FnOnce(SiteId) -> SeamArm);
 }
 
 /// Give every gap between two present items of a list slot the classes its
@@ -402,14 +402,18 @@ impl<T: SeatTarget, const ADJACENT: bool> SeatItems for Vec<&mut SlotValue<T, AD
         }
     }
 
-    fn fill_after(&mut self, at: usize, table: &[Option<SiteId>], ctx: &RenderContext<'_>, seam: SeamArm) {
+    fn fill_after(&mut self, at: usize, table: &[Option<SiteId>], ctx: &RenderContext<'_>, seam: impl FnOnce(SiteId) -> SeamArm) {
         match &mut *self[at] {
             SlotValue::Node(t) => {
-                if let Some((edges, _)) = t.seat_target(table, ctx) {
-                    seat_node(edges, seam);
+                if let Some((edges, site)) = t.seat_target(table, ctx) {
+                    seat_node(edges, seam(site));
                 }
             }
-            SlotValue::Coord(coord) => seat_coordinate(&mut coord.edges, seam),
+            SlotValue::Coord(coord) => {
+                if let Some(site) = coord_seat((&*coord).into(), table, ctx) {
+                    seat_coordinate(&mut coord.edges, seam(site));
+                }
+            }
         }
     }
 }
@@ -441,9 +445,7 @@ pub fn fill_seated_gaps<'i, T: SeatTarget + 'i, const ADJACENT: bool>(
 /// `fill_seated_gaps` over any slot's present items.
 pub fn fill_seats(items: &mut impl SeatItems, table: &[Option<SiteId>], ctx: &RenderContext<'_>) {
     for at in 0..items.present().saturating_sub(1) {
-        if let Some(site) = items.seat_of(at, table, ctx) {
-            items.fill_after(at, table, ctx, ctx.options.site_arm(site));
-        }
+        items.fill_after(at, table, ctx, |site| ctx.options.site_arm(site));
     }
 }
 
@@ -459,20 +461,33 @@ pub fn fill_runs<'i, T: SeatTarget + 'i, const ADJACENT: bool>(
     wildcard: Option<SiteId>,
     ctx: &RenderContext<'_>,
 ) {
-    fill_item_runs(&mut items.flatten().collect::<Vec<_>>(), seats, runs, wildcard, ctx);
+    if any_run_set(runs, wildcard, ctx) {
+        fill_item_runs(&mut items.flatten().collect::<Vec<_>>(), seats, runs, wildcard, ctx);
+    }
+}
+
+/// Whether any of a slot's run sites has an arm, so there is a gap for
+/// `fill_item_runs` to fill: asked before any item is looked at.
+#[must_use]
+pub fn any_run_set(runs: &[(SiteId, SiteId)], wildcard: Option<SiteId>, ctx: &RenderContext<'_>) -> bool {
+    wildcard.into_iter().chain(runs.iter().map(|&(_, run)| run)).any(|site| run_arm(site, ctx).is_some())
+}
+
+/// A run site's arm; a blank arm is a run nothing set.
+fn run_arm(site: SiteId, ctx: &RenderContext<'_>) -> Option<SeamArm> {
+    Some(ctx.options.site_arm(site)).filter(|seam| seam.arm != KindId::BLANK)
 }
 
 /// `fill_runs` over any slot's present items.
 pub fn fill_item_runs(items: &mut impl SeatItems, seats: &[Option<SiteId>], runs: &[(SiteId, SiteId)], wildcard: Option<SiteId>, ctx: &RenderContext<'_>) {
-    let set = |site| Some(ctx.options.site_arm(site)).filter(|seam| seam.arm != KindId::BLANK);
     for at in 0..items.present().saturating_sub(1) {
         let Some(ending) = items.seat_of(at, seats, ctx) else { continue };
         if items.seat_of(at + 1, seats, ctx) == Some(ending) {
             continue;
         }
-        let own = runs.iter().find(|(seat, _)| *seat == ending).and_then(|&(_, run)| set(run));
-        if let Some(seam) = own.or_else(|| wildcard.and_then(set)) {
-            items.fill_after(at, seats, ctx, seam);
+        let own = runs.iter().find(|(seat, _)| *seat == ending).and_then(|&(_, run)| run_arm(run, ctx));
+        if let Some(seam) = own.or_else(|| wildcard.and_then(|site| run_arm(site, ctx))) {
+            items.fill_after(at, seats, ctx, |_| seam);
         }
     }
 }

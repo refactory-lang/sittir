@@ -797,3 +797,39 @@ fn a_run_is_never_written_after_the_last_present_item() {
     let after = filled(&run_options(90, 0), [seatable(3), None, seatable(4), None]);
     assert_eq!(after, [Some(KindId(90)), None, None, None]);
 }
+
+/// A seatable item that counts the times its seat is asked for.
+struct Counted<'a> {
+    inner: Seatable,
+    asked: &'a std::cell::Cell<usize>,
+}
+impl SeatTarget for Counted<'_> {
+    fn seat_target(&mut self, table: &[Option<SiteId>], ctx: &RenderContext<'_>) -> Option<(&mut Edges, SiteId)> {
+        self.asked.set(self.asked.get() + 1);
+        self.inner.seat_target(table, ctx)
+    }
+}
+
+fn counted(kind: u16, asked: &std::cell::Cell<usize>) -> SlotValue<Counted<'_>> {
+    SlotValue::Node(Counted { inner: Seatable { kind, edges: Edges::default() }, asked })
+}
+
+#[test]
+fn a_list_with_no_run_set_asks_no_item_for_its_seat() {
+    let opts = run_options(KindId::BLANK.get(), KindId::BLANK.get());
+    let sources = Sources(HashMap::new());
+    let asked = std::cell::Cell::new(0);
+    let mut items = [counted(3, &asked), counted(4, &asked), counted(5, &asked)].map(Some);
+    fill_runs(items.iter_mut().map(Option::as_mut), RUN_SEATS, RUNS, Some(SiteId(3)), &ctx(&opts, &sources));
+    assert_eq!(asked.get(), 0);
+}
+
+#[test]
+fn a_seated_gap_asks_its_item_for_its_seat_once() {
+    let opts = run_options(90, 0);
+    let sources = Sources(HashMap::new());
+    let asked = std::cell::Cell::new(0);
+    let mut items = [counted(3, &asked), counted(4, &asked), counted(5, &asked)].map(Some);
+    fill_seated_gaps(items.iter_mut().map(Option::as_mut), RUN_SEATS, &ctx(&opts, &sources));
+    assert_eq!(asked.get(), 2);
+}
