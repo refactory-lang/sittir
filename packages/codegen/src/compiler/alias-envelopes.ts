@@ -8,7 +8,7 @@ import type { DisplayUnions } from '@sittir/model/node-model-members';
 import { withOwnAnnotations } from '../dsl/annotations.ts';
 import { absorbAlignedIds, reownRuleIds, withKindFacts } from '../dsl/rule-attrs.ts';
 import { asSourceHolds, mergeDifference, type MergeShape } from './merge-shape.ts';
-import { AbstractAssembledCompound, AssembledList, AssembledSupertype, aliasContentRefs, concreteKindsOf, foldedKindOf, isAliasEnvelopeKind, isMultiple, isNamelessCopy, isNodeRef, isRequired, isUnresolvedRef, storageKindOfRef, storageKindOfValue, storageNodeOf, type AssembledNode, type AssembledNonterminal, type NodeBackedRef, type NodeOrTerminal, type NodesCtx, type StorageNode } from './model/node-map.ts';
+import { AbstractAssembledCompound, AssembledSupertype, aliasContentRefs, concreteKindsOf, foldedKindOf, isAliasEnvelopeKind, isMultiple, isNamelessCopy, isNodeRef, isRequired, isUnresolvedRef, storageKindOfRef, storageKindOfValue, storageNodeOf, type AssembledNode, type AssembledNonterminal, type NodeBackedRef, type NodeOrTerminal, type NodesCtx, type StorageNode } from './model/node-map.ts';
 import { type UnresolvedRef } from '@sittir/model/node-model-members';
 
 export interface AliasStorage {
@@ -157,7 +157,7 @@ const FOLDS: CopyDecision = { folds: true };
 function* slotRefsOf(nodes: ReadonlyMap<string, AssembledNode>): Generator<NodeBackedRef> {
 	for (const node of nodes.values()) {
 		if (node.modelType === 'alias') continue;
-		const held = [...node.slots.map((slot) => slot.values), ...(node instanceof AssembledList ? [node.elements] : []), ...(node instanceof AssembledSupertype ? [node.subtypes] : [])];
+		const held = [...node.slots.map((slot) => slot.values), ...(node instanceof AssembledSupertype ? [node.subtypes] : [])];
 		for (const values of held) for (const value of values) if (isNodeRef(value)) yield value;
 	}
 }
@@ -285,8 +285,6 @@ function linkFold(display: StorageNode, fold: readonly string[], nodes: Readonly
 	(display as unknown as { _slots: readonly AssembledNonterminal[] })._slots = Object.freeze(
 		display.slots.map((slot) => withHeldValues(slot, kinds.flatMap((member) => member.slots.filter((held) => held.name === slot.name).flatMap((held) => held.values))))
 	);
-	if (display instanceof AssembledList)
-		(display as { elements: readonly NodeOrTerminal[] }).elements = Object.freeze(heldUnion(display.elements, kinds.flatMap((member) => (member instanceof AssembledList ? member.elements : []))));
 }
 
 function valueKey(value: NodeOrTerminal): string {

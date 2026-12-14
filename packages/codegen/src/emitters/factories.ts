@@ -64,7 +64,6 @@ import {
 	type RefineDefault,
 	type RefineFormInfo
 } from './refine-emit.ts';
-import { buildSeparatedListContentSlot } from './wrap.ts';
 import { BuiltViewTable, leafLiteralLines, patchTwinLines, RECORD_CONSTRUCTION_IMPORTS, RECORD_VIEW_TYPES, recordParts, recordRefusalLines } from './record-construction.ts';
 import { membershipKindsOf } from './membership.ts';
 import { configKeysOf, elementsSeatOf, emittedElementsSeats, flattenSeatsOf, prefixedKey } from '../compiler/model/sub-factories.ts';
@@ -111,9 +110,6 @@ function collectStorageCoercionImports(nodeMap: NodeMap, kindEntries: readonly K
 			if (slotAliases(slot, nodeMap).length > 0) imports.add('admitAliasContent');
 			if (splicedEnvelopeOf(slot, nodeMap) !== undefined) imports.add('admitSplicedEnvelope');
 		}
-		const nodeStorage = storageNodeOf(node);
-		if (nodeStorage instanceof AssembledList && slotAliases(buildSeparatedListContentSlot(nodeStorage), nodeMap).length > 0)
-			imports.add('admitAliasContent');
 		const positional = positionalElementSlot(node, nodeMap, kindEntries);
 		if (positional !== undefined && strictNodeExpectation(positional, nodeMap) !== undefined) imports.add('rejectBareText');
 		if (delimiterPreferenceOf(node) !== undefined) imports.add('preferredFacet');
@@ -3363,8 +3359,8 @@ export function chainItemsAt(nodeMap: NodeMap, chain: WrapperChain): number | un
 	return undefined;
 }
 
-export function storedHoistOf(holder: AssembledNode, lookup: AssembledNonterminal, slot: AssembledNonterminal, nodeMap: NodeMap): StoredHoist | undefined {
-	const chain = wrapperChainFor(nodeMap, holder.kind, lookup.name);
+export function storedHoistOf(holder: AssembledNode, slot: AssembledNonterminal, nodeMap: NodeMap): StoredHoist | undefined {
+	const chain = wrapperChainFor(nodeMap, holder.kind, slot.name);
 	if (chain === undefined) return undefined;
 	const itemsAt = chainItemsAt(nodeMap, chain);
 	const hops = chain.storage.slice(0, itemsAt === undefined ? undefined : itemsAt).map((kind, hop) => storedHopOf(nodeMap.nodes.get(kind)!, chain.slots[hop]!));
@@ -3377,11 +3373,10 @@ function storedAccessor(
 	name: string,
 	read: string,
 	slot: AssembledNonterminal,
-	nodeMap: NodeMap,
-	lookup: AssembledNonterminal = slot
+	nodeMap: NodeMap
 ): StoredAccessor {
 	if (!storesNodes(resolveFieldStorageInfo(slot, nodeMap))) return { name, read: blankForRead(hasBlankArm(slot), `this.${read}`) };
-	const hoist = storedHoistOf(holder, lookup, slot, nodeMap);
+	const hoist = storedHoistOf(holder, slot, nodeMap);
 	return { name, read, hydrates: isMultiple(slot) ? 'many' : 'one', ...(spelledReadOf(slot) === undefined ? {} : { slot }), ...(hoist === undefined ? {} : { hoist }) };
 }
 
@@ -3434,7 +3429,7 @@ export function separatedListSurface(
 	readonly storageElementsType: string;
 } {
 	const nodeStorage = storageNodeOf(node);
-	const contentSlot = buildSeparatedListContentSlot(nodeStorage);
+	const contentSlot = canonicalSeparatedListField(nodeStorage);
 	const baseElemType = fieldElementType(contentSlot, nodeMap, kindEntries);
 	let elemType = withAdmittedTypes(baseElemType, contentSlot, nodeMap, kindEntries);
 	let looseElemType = baseElemType;
@@ -3611,7 +3606,7 @@ function emitSeparatedListFactory(
 		contentHead.push(`  const ${contentStorageKey} = _mapped;`);
 	} else {
 		const checked = canonical === undefined ? 'elements' : checkedSlotInput(canonical, bareElementRejection(canonical, 'elements', nodeMap, node.typeName), nodeMap, kindEntries, node.typeName);
-		const admitted = aliasContentAdmission(buildSeparatedListContentSlot(nodeStorage), checked, nodeMap, kindEntries, surface.storageElementsType);
+		const admitted = aliasContentAdmission(canonicalSeparatedListField(nodeStorage), checked, nodeMap, kindEntries, surface.storageElementsType);
 		contentHead.push(`  const ${contentStorageKey} = ${admitted};`);
 	}
 	const sideHead: string[] = [];
@@ -3715,7 +3710,7 @@ function emitSeparatedListFactory(
 			lines.push(`    ${contentStorageKey},`);
 			if (hasSeparatorKindOption) lines.push('    _separator,');
 			if (hasDelimiterOption) lines.push('    _delimiter,');
-			const accessor = storedAccessor(node, contentAccessorName, contentStorageKey, buildSeparatedListContentSlot(nodeStorage), nodeMap, canonicalSeparatedListField(nodeStorage));
+			const accessor = storedAccessor(node, contentAccessorName, contentStorageKey, canonicalSeparatedListField(nodeStorage), nodeMap);
 			const members = nodeMemberParts({
 				members: kindMembers,
 				memberLines: [...accessorMemberLines(kindMembers, [accessor]), ...selfSeparatorLines(plan.viewPlan!, kindMembers)],

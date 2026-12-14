@@ -6964,7 +6964,10 @@ export function coerceToElementValues(...input: T.ElementValues.LooseArgs): Retu
 						_resolveMany<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>(
 							_v,
 							_K2,
-							_K40
+							_K40,
+							'element_value_array_initializer',
+							_S0,
+							'ElementValues.items'
 						)
 					),
 					(item) => coerceMixedEnumStorage(item, [])
@@ -7134,7 +7137,16 @@ export function coerceToVariableInitializers(
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.Expression | T.ArrayInitializer>(_v, _K2, _K46)),
+					_resolveKindEnumItems(els, [], (_v) =>
+						_resolveMany<T.Expression | T.ArrayInitializer>(
+							_v,
+							_K2,
+							_K46,
+							'array_initializer',
+							_S0,
+							'VariableInitializers.items'
+						)
+					),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
 			[

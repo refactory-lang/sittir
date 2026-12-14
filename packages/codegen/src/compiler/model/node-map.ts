@@ -3127,7 +3127,6 @@ export function separatorArmsOf(rule: Rule<'normalize'>): SeparatorArms {
 
 export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, 'list'> implements ListShape {
 	override readonly modelType = 'list' as const;
-	readonly elements: readonly NodeOrTerminal[];
 	readonly separatorCandidates: readonly SeparatorCandidate[];
 	readonly separatorCandidateKindNames: readonly string[];
 	readonly nonEmpty: boolean;
@@ -3165,13 +3164,6 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 			},
 			rule
 		);
-		const elements = deriveValuesForRule(
-			rule,
-			{ ...ctx, stampArmFieldNamesAsParseName: true },
-			rule.multiplicity === 'nonEmptyArray' ? 'nonEmptyArray' : 'array'
-		);
-		const finalKinds = rule.separator?.finalKinds;
-		this.elements = finalKinds === undefined ? elements : finalSeatValuesOf({ values: elements, finalKinds });
 		this.separatorCandidates = (separatorRule === undefined ? [] : separatorArmsOf(separatorRule).tokens).map(
 			(arm): SeparatorCandidate => (arm.type === STRING ? { type: STRING, value: arm.value } : { type: SYMBOL, name: arm.name, kindId: arm.kindId })
 		);
@@ -3196,6 +3188,10 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 
 	override argumentOptional(ctx: ArgumentOptionalCtx): boolean {
 		return !this.nonEmpty && super.argumentOptional(ctx);
+	}
+
+	get elements(): readonly NodeOrTerminal[] {
+		return canonicalSeparatedListField(this).values;
 	}
 
 	get elementKinds(): readonly string[] {

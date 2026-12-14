@@ -5528,7 +5528,16 @@ export function coerceToArgumentListElements(
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.Expression | T.VariadicArgument>(_v, _K13, _K33)),
+					_resolveKindEnumItems(els, [], (_v) =>
+						_resolveMany<T.Expression | T.VariadicArgument>(
+							_v,
+							_K13,
+							_K33,
+							undefined,
+							_S0,
+							'ArgumentListElements.items'
+						)
+					),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
 			[
@@ -5602,7 +5611,7 @@ export function coerceToTypes(...input: T.Types.LooseArgs): ReturnType<typeof F.
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildTypes>;
 	return (F.buildTypes as (...args: unknown[]) => ReturnType<typeof F.buildTypes>)(
 		options,
-		...(_listElements(_rest, undefined, (els) => _resolveMany<T.Type>(els, _K9, _K11), [
+		...(_listElements(_rest, undefined, (els) => _resolveMany<T.Type>(els, _K9, _K11, undefined, _S0, 'Types.items'), [
 			'identifier',
 			'generic_type',
 			'qualified_type',

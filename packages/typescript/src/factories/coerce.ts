@@ -9184,7 +9184,7 @@ export function coerceToTypes(...input: T.Types.LooseArgs): ReturnType<typeof F.
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.Type>(_v, _K44, _K45)),
+					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.Type>(_v, _K44, _K45, undefined, _S1, 'Types.items')),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
 			[
@@ -9276,7 +9276,10 @@ export function coerceToTupleTypeMembers(
 						_resolveMany<T.TupleParameter | T.OptionalTupleParameter | T.OptionalType | T.RestType | T.Type>(
 							_v,
 							_K44,
-							_K71
+							_K71,
+							undefined,
+							_S1,
+							'TupleTypeMembers.items'
 						)
 					),
 					(item) => coerceMixedEnumStorage(item, [])

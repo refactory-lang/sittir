@@ -24,10 +24,9 @@ import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { declaresWhitespace, layoutSymbolsOf } from '../compiler/model/layout-kinds.ts';
 import { kindDiscriminantExpr, kindDiscriminantExprForId } from './kind-discriminant.ts';
 import { collectKindEntries, hasCatalogEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
-import { testConstructsWithChildren, isRequired, isMultiple, kindEnumTextIdPairs, escForSource } from './shared.ts';
+import { canonicalSeparatedListField, testConstructsWithChildren, isRequired, isMultiple, kindEnumTextIdPairs, escForSource } from './shared.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { resolveDirectFactorySlot } from '../compiler/model/shared.ts';
-import { buildSeparatedListContentSlot } from './wrap.ts';
 import { refersTo, writesText } from './render-body.ts';
 import { type Body } from '@sittir/model/render-body';
 import { builtFromText } from './built-from-text.ts';
@@ -464,7 +463,7 @@ function childBareCallArgs(
 			return `${renderConfigArg === '' ? 'undefined' : renderConfigArg}, ${registeredOptionsArg}`;
 		}
 		case 'list':
-			return dummyValueForField(buildSeparatedListContentSlot(child), nodeMap, kindEntries, 0, new Set());
+			return dummyValueForField(canonicalSeparatedListField(child), nodeMap, kindEntries, 0, new Set());
 		case 'pattern': {
 			const sample = pickSampleForPattern(child.textPattern);
 			return sample === null ? undefined : asciiJson(sample);
@@ -697,7 +696,7 @@ function emitSeparatedListTest(
 	const storage = storageNodeOf(node);
 	if (storage.modelType !== 'list') return;
 
-	const contentSlot = buildSeparatedListContentSlot(storage);
+	const contentSlot = canonicalSeparatedListField(storage);
 	const elementsArg = `[${dummyValueForField(contentSlot, nodeMap, kindEntries, 0, new Set())}]`;
 	const callArgs = `...${elementsArg}`;
 
@@ -957,7 +956,7 @@ function childInput(
 	const at: DummyAt = { depth: depth + 1, visiting: new Set(visiting).add(node.kind) };
 	const inner: DummyOptions | undefined = options?.texts === undefined ? undefined : { texts: options.texts };
 	if (storage instanceof AssembledList) {
-		const item = dummyValueForField(buildSeparatedListContentSlot(storage), nodeMap, kindEntries, at.depth, at.visiting, inner);
+		const item = dummyValueForField(canonicalSeparatedListField(storage), nodeMap, kindEntries, at.depth, at.visiting, inner);
 		const path = node.builderPath;
 		return path?.length === 1 ? `ir.${path[0]}(${item})` : `[${item}]`;
 	}

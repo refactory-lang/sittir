@@ -13760,7 +13760,14 @@ export function coerceToAnonymousObjectMemberDeclarators(
 			(els) =>
 				listStorage(
 					_resolveKindEnumItems(els, [], (_v) =>
-						_resolveMany<T.AnonymousObjectMemberDeclaratorArm | T.Expression>(_v, _K7, _K70)
+						_resolveMany<T.AnonymousObjectMemberDeclaratorArm | T.Expression>(
+							_v,
+							_K7,
+							_K70,
+							undefined,
+							_S0,
+							'AnonymousObjectMemberDeclarators.items'
+						)
 					),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
@@ -13880,7 +13887,9 @@ export function coerceToExpressions(...input: T.Expressions.LooseArgs): ReturnTy
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.Expression>(_v, _K7, _K8)),
+					_resolveKindEnumItems(els, [], (_v) =>
+						_resolveMany<T.Expression>(_v, _K7, _K8, undefined, _S0, 'Expressions.items')
+					),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
 			[

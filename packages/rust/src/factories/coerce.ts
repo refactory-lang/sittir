@@ -8162,7 +8162,7 @@ export function coerceToUseClauses(...input: T.UseClauses.LooseArgs): ReturnType
 									| T.UseList
 									| T.ScopedUseList
 									| T.UseWildcard
-								>(_e, _K8, _K25, undefined, _S1, 'UseClauses.contents')
+								>(_e, _K8, _K25, 'use_list', _S1, 'UseClauses.items')
 							),
 							[
 								['self', TSKindId.SelfModule] as const,

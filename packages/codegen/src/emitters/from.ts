@@ -31,7 +31,6 @@ import { registeredSlots } from '../compiler/model/shared.ts';
 import { classifyFactoryShape, slotLiteralValues, resolveSingleFieldFactorySlot, lexedContentSlot, classifyFromEmission } from '../compiler/model/shared.ts';
 import { admitStatement, fieldElementType, childElementType, looseFoldBuiltType, kindEnumMemberDiscriminants, keywordArmTextMapExpr, separatedListSurface, spellingTypeOf, listOptionKeys, leadingOptionsSplit, spellingKeysOf, slotStorageCoercion, splicedEnvelopeKindExprs, storageCallExpr, hoistedListKind, isListKind, wordMakerOf, wordSiteOf } from './factories.ts';
 import { listSpreadTarget } from '../compiler/model/factories.ts';
-import { buildSeparatedListContentSlot } from './wrap.ts';
 import { refineDefaultOf } from './refine-emit.ts';
 import {
 	AbstractAssembledCompound,
@@ -939,7 +938,7 @@ function emitSeparatedListFrom(
 	const fn = node.fromFunctionName;
 	const factory = `F.${node.rawFactoryName}`;
 	const tName = `T.${node.typeName}`;
-	const contentSlot = buildSeparatedListContentSlot(nodeStorage);
+	const contentSlot = canonicalSeparatedListField(nodeStorage);
 	const surface = separatedListSurface(node, nodeMap, kindEntries);
 	const elemType = surface.elemType;
 	const wrapperKind = surface.wrapper === undefined ? undefined : slotKindNames(contentSlot)[0];
@@ -1116,9 +1115,8 @@ function defaultArmKindOf(
 	}
 	const first = flagged[0];
 	if (first !== undefined && isNodeRef(first)) return storageKindOfRef(first.node);
-	const lists = field.values.filter((v) => isNodeRef(v) && isListKind(nodeMap.nodes.get(storageKindOfRef(v.node))!, nodeMap));
-	const primary = lists[0];
-	return field.values.length > 1 && primary !== undefined && isNodeRef(primary) && endsAChain(nodeMap, field) ? storageKindOfRef(primary.node) : undefined;
+	const lists = field.values.filter(isNodeRef).filter((v) => isListKind(nodeMap.nodes.get(storageKindOfRef(v.node))!, nodeMap));
+	return field.values.length > 1 && lists.length === 1 && endsAChain(nodeMap, field) ? storageKindOfRef(lists[0]!.node) : undefined;
 }
 
 function buildInternedArrayResolverCall(

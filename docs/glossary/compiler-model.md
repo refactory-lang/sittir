@@ -2671,15 +2671,11 @@ all read it.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::constructor`
 
-A list whose separator stamp names `finalKinds` holds its elements as a final seat (`finalSeatValuesOf`): the kinds outside `finalKinds` before the last element, every kind at it. The element slot `collect-slots.ts::buildSlot` derives takes the same split, so `elements` and the slot agree.
+The list's items are its slot's values (`AssembledList::elements`), derived once with the slot; the constructor reads only the separator and multiplicity facts off the element rule, which `assemble` peels out of the same simplified rule the slot comes from.
 
-#### body
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::elements`
 
-```text
-// Fielded element arms (`choice(field('name', …), enum_assignment)`)
-// route by field label at read time — stamp the label as `parseName`
-// so the wrap capture keys can include it.
-```
+The values of the list's items: those of its one slot (`canonicalSeparatedListField`), so every stamp the slot's values carry (the field they arrive under, the separator, a seat, a final seat) is on them, and a fold linked into the slot is in them.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::terminatedSeparator`
 
@@ -8234,7 +8230,7 @@ The kinds a terminated list writes alone: a single element of one of them render
 
 ### `packages/codegen/src/compiler/model/node-map.ts::finalSeatValuesOf`
 
-The values of a list's element slot whose last position adds `finalKinds`: the elements before the last take the kinds outside `finalKinds`, as list values, and the last takes every kind, as the final seat (`sequencedValues`). `AssembledList`'s `elements` and its element slot (`collect-slots.ts::buildSlot`) both come from it, so every reader of either sees the same final seat.
+The values of a list's element slot whose last position adds `finalKinds`: the elements before the last take the kinds outside `finalKinds`, as list values, and the last takes every kind, as the final seat (`sequencedValues`). `collect-slots.ts::buildSlot` applies it where the slot is derived.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::sequencedValues`
 

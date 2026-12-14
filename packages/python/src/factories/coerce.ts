@@ -3689,7 +3689,9 @@ export function coerceToExpressionList(...input: T.ExpressionList.LooseArgs): Re
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.Expression>(_v, _K7, _K8)),
+					_resolveKindEnumItems(els, [], (_v) =>
+						_resolveMany<T.Expression>(_v, _K7, _K8, undefined, _S0, 'ExpressionList.elements')
+					),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
 			[
@@ -4268,7 +4270,9 @@ export function coerceToParametersElements(
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.Parameter>(_v, _K23, _K24)),
+					_resolveKindEnumItems(els, [], (_v) =>
+						_resolveMany<T.Parameter>(_v, _K23, _K24, undefined, _S0, 'ParametersElements.items')
+					),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
 			[
@@ -4303,14 +4307,12 @@ export function coerceToPatterns(...input: T.Patterns.LooseArgs): ReturnType<typ
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildPatterns>;
 	return (F.buildPatterns as (...args: unknown[]) => ReturnType<typeof F.buildPatterns>)(
 		options,
-		...(_listElements(_rest, undefined, (els) => _resolveMany<T.Pattern>(els, _K13, _K25), [
-			'identifier',
-			'subscript',
-			'attribute',
-			'rest_pattern',
-			'tuple_pattern',
-			'list_pattern'
-		]) as unknown as NonEmptyArray<Admit<T.Pattern>>)
+		...(_listElements(
+			_rest,
+			undefined,
+			(els) => _resolveMany<T.Pattern>(els, _K13, _K25, undefined, _S0, 'Patterns.items'),
+			['identifier', 'subscript', 'attribute', 'rest_pattern', 'tuple_pattern', 'list_pattern']
+		) as unknown as NonEmptyArray<Admit<T.Pattern>>)
 	);
 }
 
@@ -5525,7 +5527,14 @@ export function coerceToCollectionElements(
 			(els) =>
 				listStorage(
 					_resolveKindEnumItems(els, [], (_v) =>
-						_resolveMany<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>(_v, _K7, _K34)
+						_resolveMany<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>(
+							_v,
+							_K7,
+							_K34,
+							undefined,
+							_S0,
+							'CollectionElements.items'
+						)
 					),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
@@ -6069,7 +6078,9 @@ export function coerceToSubjects(...input: T.Subjects.LooseArgs): ReturnType<typ
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.Expression>(_v, _K7, _K8)),
+					_resolveKindEnumItems(els, [], (_v) =>
+						_resolveMany<T.Expression>(_v, _K7, _K8, undefined, _S0, 'Subjects.elements')
+					),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
 			[
@@ -6198,7 +6209,10 @@ export function coerceToArgumentListElements(
 						_resolveMany<T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument>(
 							_v,
 							_K7,
-							_K43
+							_K43,
+							undefined,
+							_S0,
+							'ArgumentListElements.items'
 						)
 					),
 					(item) => coerceMixedEnumStorage(item, [])
@@ -6333,7 +6347,9 @@ export function coerceToSubscripts(...input: T.Subscripts.LooseArgs): ReturnType
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.Expression | T.Slice>(_v, _K7, _K45)),
+					_resolveKindEnumItems(els, [], (_v) =>
+						_resolveMany<T.Expression | T.Slice>(_v, _K7, _K45, undefined, _S0, 'Subscripts.elements')
+					),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
 			[
@@ -6526,14 +6542,12 @@ export function coerceToTuplePatternElements(
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildTuplePatternElements>;
 	return (F.buildTuplePatternElements as (...args: unknown[]) => ReturnType<typeof F.buildTuplePatternElements>)(
 		options,
-		...(_listElements(_rest, undefined, (els) => _resolveMany<T.Pattern>(els, _K13, _K25), [
-			'identifier',
-			'subscript',
-			'attribute',
-			'rest_pattern',
-			'tuple_pattern',
-			'list_pattern'
-		]) as unknown as NonEmptyArray<Admit<T.Pattern>>)
+		...(_listElements(
+			_rest,
+			undefined,
+			(els) => _resolveMany<T.Pattern>(els, _K13, _K25, undefined, _S0, 'TuplePatternElements.items'),
+			['identifier', 'subscript', 'attribute', 'rest_pattern', 'tuple_pattern', 'list_pattern']
+		) as unknown as NonEmptyArray<Admit<T.Pattern>>)
 	);
 }
 
@@ -6560,7 +6574,14 @@ export function coerceToTupleElements(...input: T.TupleElements.LooseArgs): Retu
 			(els) =>
 				listStorage(
 					_resolveKindEnumItems(els, [], (_v) =>
-						_resolveMany<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>(_v, _K7, _K34)
+						_resolveMany<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>(
+							_v,
+							_K7,
+							_K34,
+							undefined,
+							_S0,
+							'TupleElements.items'
+						)
 					),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
@@ -6754,7 +6775,9 @@ export function coerceToPrintArguments(...input: T.PrintArguments.LooseArgs): Re
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.Expression>(_v, _K7, _K8)),
+					_resolveKindEnumItems(els, [], (_v) =>
+						_resolveMany<T.Expression>(_v, _K7, _K8, undefined, _S0, 'PrintArguments.items')
+					),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
 			[
@@ -6831,7 +6854,9 @@ export function coerceToPrintChevronArguments(
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.Expression>(_v, _K7, _K8)),
+					_resolveKindEnumItems(els, [], (_v) =>
+						_resolveMany<T.Expression>(_v, _K7, _K8, undefined, _S0, 'PrintChevronArguments.items')
+					),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
 			[
@@ -8532,7 +8557,9 @@ export function coerceToExpressionStatementTuple(
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.Expression>(_v, _K7, _K8)),
+					_resolveKindEnumItems(els, [], (_v) =>
+						_resolveMany<T.Expression>(_v, _K7, _K8, undefined, _S0, 'ExpressionStatementTuple.elements')
+					),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
 			[
@@ -9195,15 +9222,12 @@ export function coerceToBareTuplePattern(
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildBareTuplePattern>;
 	return (F.buildBareTuplePattern as (...args: unknown[]) => ReturnType<typeof F.buildBareTuplePattern>)(
 		options,
-		...(_listElements(_rest, undefined, (els) => _resolveMany<T.Pattern | T.CasePattern>(els, _K13, _K55), [
-			'identifier',
-			'subscript',
-			'attribute',
-			'rest_pattern',
-			'tuple_pattern',
-			'list_pattern',
-			'case_pattern'
-		]) as unknown as NonEmptyArray<Admit<T.Pattern | T.CasePattern>>)
+		...(_listElements(
+			_rest,
+			undefined,
+			(els) => _resolveMany<T.Pattern | T.CasePattern>(els, _K13, _K55, undefined, _S0, 'BareTuplePattern.elements'),
+			['identifier', 'subscript', 'attribute', 'rest_pattern', 'tuple_pattern', 'list_pattern', 'case_pattern']
+		) as unknown as NonEmptyArray<Admit<T.Pattern | T.CasePattern>>)
 	);
 }
 

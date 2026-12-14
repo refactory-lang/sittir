@@ -7304,11 +7304,11 @@ What `decideCopyFolds` decides for a copy shown under its source's name: it fold
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::slotRefsOf`
 
-Each node reference a node holds, over every node but an alias, whose slots are its storage's: its slots' values; a list's elements, which are its content slot (`emitters/wrap.ts::buildSeparatedListContentSlot`), a values array derived apart from its other slots; and a supertype's subtypes. A copy any of them holds is found as shown, folded and pointed at its source alike, so a copy a supertype lists, declared or inferred, folds as one a slot holds.
+Each node reference a node holds, over every node but an alias, whose slots are its storage's: its slots' values, a list's items among them, and a supertype's subtypes. A copy any of them holds is found as shown, folded and pointed at its source alike, so a copy a supertype lists, declared or inferred, folds as one a slot holds.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::shownCopiesOf`
 
-The copies shown under their source's name, by copy, over every reference `slotRefsOf` reaches: a slot, a list's elements or a supertype's subtypes. A holder shows a copy as its source when its reference to the copy names the source (`node-map.ts::NodeRef::copyOf`) and is parsed as the source's kind id, and the copy is split from that source (`splitFrom`), visible, and not left to `node-map.ts::isNamelessCopy` (a supertype copy, or a copy whose kind id implies its text). Neither side is an alias. A hidden envelope has no node of its own, so no reference shows its copy: its holder splices the envelope's arms into a slot that names it (`inlinedFrom`). A copy a slot names so, split from its source, is shown as that source when both are envelopes.
+The copies shown under their source's name, by copy, over every reference `slotRefsOf` reaches: a slot's values or a supertype's subtypes. A holder shows a copy as its source when its reference to the copy names the source (`node-map.ts::NodeRef::copyOf`) and is parsed as the source's kind id, and the copy is split from that source (`splitFrom`), visible, and not left to `node-map.ts::isNamelessCopy` (a supertype copy, or a copy whose kind id implies its text). Neither side is an alias. A hidden envelope has no node of its own, so no reference shows its copy: its holder splices the envelope's arms into a slot that names it (`inlinedFrom`). A copy a slot names so, split from its source, is shown as that source when both are envelopes.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::compoundOf`
 

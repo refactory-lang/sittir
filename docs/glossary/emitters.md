@@ -1074,8 +1074,8 @@ A read of `config` is looked for only after the implementation's signature: the 
 // `slot.values`' own per-value `multiplicity` tags and generally DO
 // reflect the content slot's real multiplicity. The narrow edge case
 // that rules them out: if
-// `deriveValuesForRule` (node-map.ts) ever resolves `node.elements` to
-// an EMPTY array for some content-rule shape (e.g. an unresolved
+// `deriveValuesForRule` (node-map.ts) ever resolves the list's slot to
+// no values for some content-rule shape (e.g. an unresolved
 // reference), `isMultiple`/`isNonEmpty` degrade to `false` on zero
 // values, silently diverging from the true (still-repeated) rule shape
 // — `node.nonEmpty` has no such degenerate case since it reads directly
@@ -3425,6 +3425,8 @@ sides use. An arm missing either side is left out.
  * `leadingDelimiter`, `trailingDelimiter` and `separator` are this slot's.
  * It lives on the model, which those getters need; emitters/shared.ts
  * re-exports it.
+ * The slot is taken whole, so a list's items resolve with the facts stamped
+ * on it: the words it refuses, its default arm, its storage and its name.
  * Multi-field kinds (`node.slots.length > 1`) must NOT use this helper for
  * storage — they route each field through `fieldAccessorLines` instead
  * (see callers).
@@ -4606,14 +4608,14 @@ its parent, or `undefined` when the kind has no public path.
 /**
  * SeparatedList factories (`emitSeparatedListFactory`, factories.ts) take a
  * positional `elements` array — never a config object — so this mirrors that
- * function's own derivation of the content slot ({@link
- * buildSeparatedListContentSlot}) rather than routing through
+ * function's reading of the list's slot (`canonicalSeparatedListField`)
+ * rather than routing through
  * `emitBranchTest`'s field-config-object shape. Builds a dummy for ONE
  * element via `dummyValueForField` and wraps it in an array literal here,
  * rather than delegating to `dummyValue` — `dummyValue`'s keyword-presence
  * fast path returns a bare scalar (`true` / `0 as never`) for the WHOLE
  * field before checking multiplicity, which is correct for a genuine
- * Config-object field but wrong for this synthetic elements slot (every
+ * Config-object field but wrong for a list's slot (every
  * separatedList factory requires a real array, even when its content is
  * keyword/literal-shaped). This both satisfies `nonEmpty` lists'
  * types and the native repeat1 decode, and guarantees non-empty render output —
@@ -5510,13 +5512,6 @@ The grammar's unit kinds as sorted kind ids: every node whose model type is a ke
 	 * `emitSeparatedListWrap`'s doc comment for the wire-shape rationale.
 	 */
 ```
-
-### `packages/codegen/src/emitters/wrap.ts::buildSeparatedListContentSlot`
-
-The synthetic `AssembledNonterminal` that stands for a separatedList node's `elements` as a positional (unnamed) repeated slot, so the elements' types resolve through the same storage-info machinery a branch's repeated content field uses (`resolveFieldStorageInfo`). `fieldName` is left `undefined` (positional); the read native node stores the elements under the list's slot key, the key the wrap reads.
-
-Exported for factories.ts, which needs the same synthetic slot to resolve the `elements` constructor parameter's element type.
-
 
 ### `packages/codegen/src/emitters/wrap.ts::emitSeparatedListWrap`
 
@@ -9763,6 +9758,11 @@ authoring error and throws here rather than emitting an arbitrary winner.
 
 With no default of its own, a slot takes the default of a supertype it holds, when exactly one such supertype
 declares one.
+
+A slot that ends a wrapper chain (`wrapper-chain.ts::endsAChain`) beside other kinds takes the one list kind it
+holds (`isListKind`), so a bare array there builds that list: a list's own slot (java's `variable_initializers`,
+rust's `use_clauses`) as well as a compound's. Where it holds two, neither is taken, and an array is refused until
+an arm is declared the default.
 
 ### `packages/codegen/src/emitters/from.ts::emitBareRoutingTables`
 

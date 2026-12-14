@@ -37,6 +37,13 @@ describe.each(storages)('a word is checked where its text becomes a leaf (%s sto
 		expect(() => ts.build.variableDeclaratorPlain({ name: 'for' } as never)).toThrow("VariableDeclaratorPlain.name: 'for' is a reserved word");
 	});
 
+	it('refuses text a list reserves for its items, naming the slot', () => {
+		expect(() => ts.build.types('T', 'class' as never)).toThrow("Types.items: 'class' is a reserved word");
+		expect(() => ts.build.typeArguments('T', 'class' as never)).toThrow("Types.items: 'class' is a reserved word");
+		expect(() => ts.build.tupleType('T', 'class' as never)).toThrow("TupleTypeMembers.items: 'class' is a reserved word");
+		expect(ts.build.typeArguments('T', 'U').$render!()).toBe('<T, U>');
+	});
+
 	it("refuses a word's text spelled as the slot's keyword, and builds the keyword from it", () => {
 		expect(() => ts.build.exportSpecifier({ name: { $type: ts.kinds.Identifier, text: 'default' } } as never)).toThrow("ExportSpecifier.name: 'default' is this slot's keyword");
 		expect(ts.build.exportSpecifier({ name: 'default' } as never).$render!()).toBe('default');
