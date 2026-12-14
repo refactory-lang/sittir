@@ -98,8 +98,7 @@ impl EngineGrammar for ScmGrammar {
 
     sittir_core::records_codec! {
         fn shape(kind: sittir_core::types::KindId) -> Option<sittir_core::arena::RecordShape> {
-            static SHAPES: sittir_core::arena::KindShapes = sittir_core::arena::KindShapes::new(|| sittir_core::arena::KindShapes::fill(crate::language().node_kind_count(), <AnyNode as sittir_core::arena::RecordCells>::shape));
-            SHAPES.get(kind, <AnyNode as sittir_core::arena::RecordCells>::shape)
+            <AnyNode as sittir_core::arena::RecordCells>::shape(kind)
         }
 
         fn named_kind(kind: sittir_core::types::KindId) -> bool {

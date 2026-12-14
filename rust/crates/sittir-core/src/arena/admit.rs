@@ -152,34 +152,6 @@ impl<N: RecordCells + ?Sized> RecordCells for Box<N> {
     }
 }
 
-/// A grammar's record shapes by kind id, filled once, on first use, from the
-/// search over its node's types (`RecordCells::shape`): a lookup by kind
-/// costs an index, not a search. A kind past the table is searched.
-pub struct KindShapes(std::sync::LazyLock<Box<[Option<RecordShape>]>>);
-
-impl KindShapes {
-    /// The table `fill` fills on first use.
-    #[must_use]
-    pub const fn new(fill: fn() -> Box<[Option<RecordShape>]>) -> Self {
-        Self(std::sync::LazyLock::new(fill))
-    }
-
-    /// The shape `search` finds for each kind id below `kinds`.
-    #[must_use]
-    pub fn fill(kinds: usize, search: fn(KindId) -> Option<RecordShape>) -> Box<[Option<RecordShape>]> {
-        (0..u16::try_from(kinds).unwrap_or(u16::MAX)).map(|kind| search(KindId(kind))).collect()
-    }
-
-    /// The shape of `kind`: its row of the table, else what `search` finds.
-    #[must_use]
-    pub fn get(&self, kind: KindId, search: fn(KindId) -> Option<RecordShape>) -> Option<RecordShape> {
-        match self.0.get(usize::from(kind.0)) {
-            Some(shape) => *shape,
-            None => search(kind),
-        }
-    }
-}
-
 /// An `ERROR` node a built record holds is a leaf with a header-only record.
 impl RecordCells for crate::verbatim::VerbatimNode {
     fn shape(kind: KindId) -> Option<RecordShape> {
@@ -310,14 +282,6 @@ mod tests {
 
     fn pair(image: &mut BuiltImage, child: Address) -> Address {
         image.record(PAIR, 3, &[(2, cell(child))])
-    }
-
-    #[test]
-    fn a_grammar_s_table_gives_each_kind_the_shape_its_search_finds_and_searches_past_its_end() {
-        static SHAPES: KindShapes = KindShapes::new(|| KindShapes::fill(9, shape));
-        for kind in (0..12).map(KindId).chain([KindId::ERROR]) {
-            assert_eq!(SHAPES.get(kind, shape).map(|found| (found.words, found.cells.len())), shape(kind).map(|found| (found.words, found.cells.len())), "kind {}", kind.0);
-        }
     }
 
     #[test]

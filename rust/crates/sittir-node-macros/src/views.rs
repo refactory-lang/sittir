@@ -581,7 +581,13 @@ pub fn choice(ident: &Ident, attrs: &KindAttrs, variants: &[WireVariant<'_>]) ->
         quote!(#inner: ::sittir_core::arena::RecordView<'a, __T>,)
     });
     let refused = malformed("choice cell");
-    let payload_types = payloads.iter().map(|(_, ty)| ty);
+    let mut claimed = std::collections::HashSet::new();
+    let shape_arms = variants.iter().filter_map(|variant| {
+        let ty = variant.payload?;
+        let kinds: Vec<&syn::Path> = variant.claims.iter().filter(|kind| claimed.insert(quote!(#kind).to_string())).collect();
+        (!kinds.is_empty()).then(|| quote!(#(#kinds)|* => <#ty as ::sittir_core::arena::RecordCells>::shape(kind),))
+    }).collect::<Vec<_>>();
+    let searched_types = variants.iter().filter(|variant| variant.claims.is_empty()).filter_map(|variant| variant.payload);
     let listed_types = payloads.iter().map(|(_, ty)| ty);
     Ok(gated(&quote! {
         #declaration
@@ -594,7 +600,10 @@ pub fn choice(ident: &Ident, attrs: &KindAttrs, variants: &[WireVariant<'_>]) ->
                 false #(|| <#listed_types as ::sittir_core::arena::RecordCells>::listed(kind, named))*
             }
             fn shape(kind: ::sittir_core::types::KindId) -> ::core::option::Option<::sittir_core::arena::RecordShape> {
-                ::core::option::Option::None #(.or_else(|| <#payload_types as ::sittir_core::arena::RecordCells>::shape(kind)))*
+                match kind {
+                    #(#shape_arms)*
+                    _ => ::core::option::Option::None #(.or_else(|| <#searched_types as ::sittir_core::arena::RecordCells>::shape(kind)))*,
+                }
             }
         }
         impl<'a, __T> ::sittir_core::arena::RecordView<'a, __T> for #view
@@ -970,6 +979,7 @@ mod tests {
         .expect("expands");
         assert!(has(&out, "pub enum PatternNodeRecord<'a> { Identifier(<IdentifierNode as ::sittir_core::arena::HasRecord>::Record<'a>), TuplePattern(<Box<TuplePatternNode> as ::sittir_core::arena::HasRecord>::Record<'a>), Wildcard(::sittir_core::options::Edges), SelfArm, Blank, Verbatim(<VerbatimNode as ::sittir_core::arena::HasRecord>::Record<'a>), }"));
         assert!(has(&out, "impl ::sittir_core::arena::HasRecord for PatternNode { type Record<'a> = PatternNodeRecord<'a>; }"));
+        assert!(has(&out, "fn shape(kind: ::sittir_core::types::KindId) -> ::core::option::Option<::sittir_core::arena::RecordShape> { match kind { kind::IDENTIFIER => <IdentifierNode as ::sittir_core::arena::RecordCells>::shape(kind), kind::TUPLE_PATTERN => <Box<TuplePatternNode> as ::sittir_core::arena::RecordCells>::shape(kind), _ => ::core::option::Option::None.or_else(|| <VerbatimNode as ::sittir_core::arena::RecordCells>::shape(kind)), } }"));
         assert!(has(&out, "if [kind::WILDCARD, kind::OTHER].contains(&kind) { return ::core::result::Result::Ok(Self::Wildcard(ctx.prepared().unit_edges(site))); }"));
         assert!(has(&out, "if [kind::SELF].contains(&kind) { return ::core::result::Result::Ok(Self::SelfArm); }"));
         assert!(has(&out, "if kind == ::sittir_core::types::KindId::BLANK { return ::core::result::Result::Ok(Self::Blank); }"));

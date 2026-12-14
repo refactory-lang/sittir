@@ -45,7 +45,7 @@ use std::sync::Arc;
 
 use crate::types::KindId;
 
-pub use admit::{admit, BodySlot, CellShape, EdgePart, KindShapes, RecordCells, RecordShape};
+pub use admit::{admit, BodySlot, CellShape, EdgePart, RecordCells, RecordShape};
 pub use borrowed::{ArenaRead, BorrowedArena};
 pub(crate) use borrowed::{header_side_mask, header_word, record_words, rewrite_layout, set_side_of, side_of};
 pub use built::{render_entry_at, render_record_entry, RecordRoot};
