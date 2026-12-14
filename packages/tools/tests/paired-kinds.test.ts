@@ -4,8 +4,8 @@ import { kindsOfRows } from '../src/profile/paired-workloads.ts';
 
 describe('the worker kinds', () => {
 	it('leave forced collection out unless asked for', () => {
-		expect(selectedKinds(undefined, false)).toEqual(['corpus', 'built', 'construction', 'list', 'render', 'hydration']);
-		expect(selectedKinds(undefined, true)).toEqual(['corpus', 'built', 'construction', 'list', 'render', 'hydration', 'memory', 'held-read', 'held-unread', 'held-dropped', 'rebuilt-flat', 'rebuilt-nested']);
+		expect(selectedKinds(undefined, false)).toEqual(['corpus', 'built', 'construction', 'list', 'commented-list', 'render', 'hydration']);
+		expect(selectedKinds(undefined, true)).toEqual(['corpus', 'built', 'construction', 'list', 'commented-list', 'render', 'hydration', 'memory', 'held-read', 'held-unread', 'held-dropped', 'rebuilt-flat', 'rebuilt-nested']);
 		expect(selectedKinds([], false)).toEqual(selectedKinds(undefined, false));
 	});
 

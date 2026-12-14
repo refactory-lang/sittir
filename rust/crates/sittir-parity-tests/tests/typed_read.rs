@@ -28,7 +28,7 @@ type Layout = Option<Box<sittir_core::layout::NodeLayout<NoTrivia>>>;
 }
 
 #[derive(Debug, Clone, PartialEq, Node)]
-#[node(kind = kind::IDENTIFIER, text, words = 2, built_words = 2)]
+#[node(kind = kind::IDENTIFIER, text, words = 2)]
 struct Ident {
     #[wire(key = "$_layout")]
     #[layout]
@@ -280,7 +280,7 @@ fn a_child_no_route_takes_is_refused_only_with_debug_checks() {
     let result = read_nth::<FunctionWithoutBody>(&tree, source, kind::FUNCTION_ITEM, 0, Depth::All);
     let mut cursor = tree.walk();
     assert!(cursor.goto_first_child());
-    let mut nodes = sittir_core::read::LentCursor::new(&mut cursor, source);
+    let mut nodes = sittir_core::read::LentCursor::new(&mut cursor, source.as_bytes());
     let at = nodes.here();
     let routes = FunctionWithoutBody::routes(&mut nodes, &at);
     if DEBUG_READ_CHECKS {
@@ -509,7 +509,7 @@ fn a_spelled_member_reports_as_its_unit_the_id_its_read_stores() {
         let tree = parse(&sittir_typescript::language(), source);
         let mut cursor = find(&tree, ts::PREDEFINED_TYPE, 0);
         let at = sittir_core::read::index_of(&cursor);
-        let mut nodes = sittir_core::read::LentCursor::new(&mut cursor, source);
+        let mut nodes = sittir_core::read::LentCursor::new(&mut cursor, source.as_bytes());
         let here = nodes.here();
         assert_eq!(Predefined::unit_id(&mut nodes, &here), Some(stored), "{source}");
         assert_eq!(sittir_core::read::index_of(&cursor), at, "the cursor ends where it started");
@@ -702,7 +702,7 @@ struct Decimal {
 }
 
 #[derive(Debug, Clone, PartialEq, Node)]
-#[node(kind = kind::_CLOSURE_PARAMETER, display, content = content, words = 3, built_words = 3)]
+#[node(kind = kind::_CLOSURE_PARAMETER, display, content = content, words = 3)]
 struct ClosureParam {
     #[wire(key = "$_layout")]
     #[layout]
@@ -710,7 +710,7 @@ struct ClosureParam {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2, width = 1, forms = 1, built = 2)]
+    #[slot(word = 2)]
     content: SlotValue<Ident>,
 }
 
@@ -850,7 +850,7 @@ enum Name {
 }
 
 #[derive(Debug, Clone, PartialEq, Node)]
-#[node(kind = kind::_CLOSURE_PARAMETER, display, content = content, words = 3, built_words = 3)]
+#[node(kind = kind::_CLOSURE_PARAMETER, display, content = content, words = 3)]
 struct ClosureParamOfChoice {
     #[wire(key = "$_layout")]
     #[layout]
@@ -858,7 +858,7 @@ struct ClosureParamOfChoice {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2, width = 1, forms = 1, built = 2)]
+    #[slot(word = 2)]
     content: SlotValue<Name>,
 }
 
@@ -908,7 +908,7 @@ fn a_coordinate_reads_one_level_into_its_generated_node() {
 
 
 #[derive(Debug, Clone, PartialEq, Node)]
-#[node(kind = kind::TUPLE_PATTERN, layout = [kind::LPAREN, kind::RPAREN], words = 3, built_words = 3)]
+#[node(kind = kind::TUPLE_PATTERN, layout = [kind::LPAREN, kind::RPAREN], words = 3)]
 struct TupleP {
     #[wire(key = "$_layout")]
     #[layout]
@@ -924,7 +924,7 @@ struct TupleP {
 }
 
 #[derive(Debug, Clone, PartialEq, Node)]
-#[node(kind = kind::_CLOSURE_PARAMETER, display, content = content, words = 3, built_words = 3)]
+#[node(kind = kind::_CLOSURE_PARAMETER, display, content = content, words = 3)]
 struct ClosureParamP {
     #[wire(key = "$_layout")]
     #[layout]
@@ -932,7 +932,7 @@ struct ClosureParamP {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2, width = 1, forms = 1, built = 2)]
+    #[slot(word = 2)]
     content: SlotValue<TupleP>,
 }
 
@@ -990,7 +990,7 @@ use sittir_python::render::field_ids as pyf;
 }
 
 #[derive(Debug, Clone, PartialEq, Node)]
-#[node(kind = py::IDENTIFIER, text, words = 2, built_words = 2)]
+#[node(kind = py::IDENTIFIER, text, words = 2)]
 struct PyIdent {
     #[wire(key = "$_layout")]
     #[layout]
@@ -1001,7 +1001,7 @@ struct PyIdent {
 }
 
 #[derive(Debug, Clone, PartialEq, Node)]
-#[node(kind = py::TUPLE, layout = [py::LPAREN, py::RPAREN], words = 3, built_words = 3)]
+#[node(kind = py::TUPLE, layout = [py::LPAREN, py::RPAREN], words = 3)]
 struct PyTuple {
     #[wire(key = "$_layout")]
     #[layout]
@@ -1009,7 +1009,7 @@ struct PyTuple {
 }
 
 #[derive(Debug, Clone, PartialEq, Node)]
-#[node(kind = py::_AS_PATTERN_TARGET, display, content = content, words = 3, built_words = 3)]
+#[node(kind = py::_AS_PATTERN_TARGET, display, content = content, words = 3)]
 struct PyTarget {
     #[wire(key = "$_layout")]
     #[layout]
@@ -1017,7 +1017,7 @@ struct PyTarget {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2, width = 1, forms = 1, built = 2)]
+    #[slot(word = 2)]
     content: SlotValue<PyTuple>,
 }
 

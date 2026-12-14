@@ -418,7 +418,7 @@ fn members(ident: &Ident, attrs: &KindAttrs, data: &DataEnum) -> syn::Result<Tok
                     ctx: &mut __rt::ReadCtx<'_>,
                     _depth: __rt::Depth,
                 ) -> ::core::result::Result<Self, __rt::ReadError> {
-                    let mut nodes = __rt::LentCursor::new(cursor, ctx.source);
+                    let mut nodes = __rt::LentCursor::new(cursor, ctx.source.as_bytes());
                     let at = nodes.here();
                     __resolve(&mut nodes, &at).ok_or(__rt::ReadError::Unspelled { kind: at.grammar, index: at.index })
                 }
@@ -572,7 +572,7 @@ fn structure(ident: &Ident, attrs: &KindAttrs, data: &DataStruct) -> syn::Result
             _ => None,
         })
         .collect();
-    let record = crate::record::checks(ident, attrs.words, attrs.built_words, &stamped)?;
+    let record = crate::record::checks(ident, attrs.words, &stamped)?;
     let fields_trait = match &attrs.fields {
         Some(name) => crate::fields::fields_trait(ident, name, &fields)?,
         None => TokenStream::new(),
@@ -768,10 +768,10 @@ fn text_body(ident: &Ident, fields: &[Field<'_>], fixed: Option<&LitStr>) -> syn
             let spanned = if __rt::tiles(&children, ::sittir_core::types::Span::of(&node)) {
                 ctx.text(&node)
             } else {
-                ""
+                ::sittir_core::utf8::Text::Str("")
             };
-            let text = if spanned.is_empty() { #fixed } else { spanned };
-            ::core::result::Result::Ok(Self { #text: ::std::string::ToString::to_string(text), #(#inits)* })
+            let text = if spanned.is_empty() { ::sittir_core::utf8::Text::Str(#fixed) } else { spanned };
+            ::core::result::Result::Ok(Self { #text: text.owned(), #(#inits)* })
         },
     })
 }
@@ -788,7 +788,7 @@ fn interior_body(ident: &Ident, fields: &[Field<'_>], pattern: &LitStr, affixes:
     let mut inits = common_inits(fields, layout, false);
     let mut opaque = inits.clone();
     inits.push(quote!(verbatim: ::core::option::Option::None,));
-    opaque.push(quote!(verbatim: ::core::option::Option::Some(::std::string::ToString::to_string(text)),));
+    opaque.push(quote!(verbatim: ::core::option::Option::Some(text.owned()),));
     let captured = capture_fields(fields)?;
     for (field, capture) in &captured {
         let (name, ty) = (field.ident, field.ty);
@@ -911,7 +911,7 @@ fn envelope_body(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>], height:
             let __index = __rt::index_of(cursor);
             #hidden
             let __unit = {
-                let mut __nodes = __rt::LentCursor::new(cursor, ctx.source);
+                let mut __nodes = __rt::LentCursor::new(cursor, ctx.source.as_bytes());
                 let __content = __nodes.here();
                 <#inner as __rt::ReadNode>::unit_id(&mut __nodes, &__content).map(|_| ::sittir_core::layout::UnitRow { slot: #key, item: ::sittir_core::types::ItemIndex(0), row: __content.index })
             };
@@ -1246,7 +1246,7 @@ mod tests {
     fn envelope(list: bool) -> syn::DeriveInput {
         let extra = if list { ", content_list" } else { "" };
         syn::parse_str(&format!(
-            "#[node(kind = kind::ELEMENT_BINDING_EXPRESSION, display, content = content, words = 5, built_words = 3{extra})]
+            "#[node(kind = kind::ELEMENT_BINDING_EXPRESSION, display, content = content, words = 3{extra})]
             pub struct ElementBindingExpressionNode {{
                 #[wire(key = \"$_layout\")]
                 #[layout]
@@ -1254,7 +1254,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = \"_content\")]
-                #[slot(word = 2, width = 3, forms = 1, built = 2)]
+                #[slot(word = 2)]
                 pub content: SlotValue<ArgumentsNode>,
             }}"
         ))
@@ -1360,7 +1360,7 @@ mod tests {
     #[test]
     fn a_count_slot_decodes_through_the_checked_count_with_its_least() {
         let out = expand(&parse_quote! {
-            #[node(kind = kind::IMPORT_PREFIX, words = 3, built_words = 3)]
+            #[node(kind = kind::IMPORT_PREFIX, words = 3)]
             pub struct ImportPrefixNode {
                 #[wire(key = "$_layout")]
                 #[layout]

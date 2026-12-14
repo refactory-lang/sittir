@@ -42,6 +42,7 @@ pub mod stack;
 pub mod trivia;
 pub mod trivia_store;
 pub mod types;
+pub mod utf8;
 pub mod verbatim;
 pub mod view;
 

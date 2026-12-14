@@ -1,4 +1,4 @@
-use super::{word_range, Address, ArenaError, StringRef, MAX_CHUNKS};
+use super::{word_range, Address, ArenaError, MAX_CHUNKS};
 use crate::record::HEADER_WORDS;
 use crate::types::KindId;
 
@@ -28,59 +28,99 @@ pub trait ArenaRead {
         None
     }
 
-    /// The `TextRef` that starts at `at`.
+    /// The written words of the `TextRef` chunk `at` lies in, and the word
+    /// of them a `TextRef` starts at.
     ///
     /// # Errors
     ///
     /// `ArenaError::OutOfBounds` for an address in no `TextRef` chunk or past
-    /// its written words, and what `TextRef::read` refuses. Under
-    /// `read-debug-checks`, `ArenaError::Malformed` for an address inside a
-    /// `TextRef`, by walking the chunk from its first `TextRef`.
-    fn text_ref_at(&self, at: Address) -> Result<super::TextRef, ArenaError> {
-        let out = ArenaError::OutOfBounds { chunk: at.chunk(), word: at.word(), len: 1 };
-        let words = self.text_ref_chunk(at.chunk()).ok_or_else(|| out.clone())?;
+    /// its written words. Under `read-debug-checks`, `ArenaError::Malformed`
+    /// for an address inside a `TextRef`, by walking the chunk from its
+    /// first `TextRef`.
+    fn text_ref_start(&self, at: Address) -> Result<(&[u32], usize), ArenaError> {
+        let out = || ArenaError::OutOfBounds { chunk: at.chunk(), word: at.word(), len: 1 };
+        let words = self.text_ref_chunk(at.chunk()).ok_or_else(out)?;
         let word = at.word() as usize;
-        let head = *words.get(word).ok_or_else(|| out.clone())?;
+        if word >= words.len() {
+            return Err(out());
+        }
         if crate::read::DEBUG_READ_CHECKS && !starts_a_text_ref(words, word) {
             return Err(ArenaError::Malformed { what: "TextRef address", word: at.0 });
         }
-        super::TextRef::read(words.get(word..word + super::TextRef::words_of(head) as usize).ok_or(out)?)
+        Ok((words, word))
     }
 
-    /// The text of the pool entry at `entry`, read through its head.
+    /// The `TextRef` that starts at `at`.
     ///
     /// # Errors
     ///
-    /// What reading the entry refuses (`source::Source::read`).
-    fn entry_text(&self, entry: Address) -> Result<&str, ArenaError> {
-        Ok(super::source::Source::read(self, entry)?.text)
+    /// What `text_ref_start` refuses, `ArenaError::OutOfBounds` for a
+    /// `TextRef` past the chunk's written words, and what `TextRef::read`
+    /// refuses.
+    fn text_ref_at(&self, at: Address) -> Result<super::TextRef, ArenaError> {
+        let (words, word) = self.text_ref_start(at)?;
+        let len = super::TextRef::words_of(words[word]);
+        super::TextRef::read(words.get(word..word + len as usize).ok_or(ArenaError::OutOfBounds { chunk: at.chunk(), word: at.word(), len })?)
     }
 
-    /// The text the `TextRef` at `at` names: its entry's whole text, or the
-    /// bytes of its slice. No replacement applies.
+    /// The kind of the `TextRef` that starts at `at`, read from its head.
     ///
     /// # Errors
     ///
-    /// What `text_ref_at` and `entry_text` refuse, and
-    /// `ArenaError::Malformed` for a slice past its entry's end or splitting
-    /// a character.
-    fn resolve_text(&self, at: Address) -> Result<&str, ArenaError> {
-        let text = self.text_ref_at(at)?;
+    /// What `text_ref_start` refuses.
+    fn text_ref_kind(&self, at: Address) -> Result<KindId, ArenaError> {
+        let (words, word) = self.text_ref_start(at)?;
+        Ok(super::TextRef::kind_of(words[word]))
+    }
+
+    /// The bytes of the pool entry at `entry`, read through its head
+    /// (`source::text`).
+    ///
+    /// # Errors
+    ///
+    /// What reading the entry refuses (`source::text`).
+    fn entry_text(&self, entry: Address) -> Result<&[u8], ArenaError> {
+        super::source::text(self, entry)
+    }
+
+    /// The bytes the `TextRef` at `at` names (`text_of`).
+    ///
+    /// # Errors
+    ///
+    /// What `text_ref_at` and `text_of` refuse.
+    fn resolve_text(&self, at: Address) -> Result<&[u8], ArenaError> {
+        self.text_of(self.text_ref_at(at)?)
+    }
+
+    /// The bytes `text` names: its entry's whole bytes, or those of its
+    /// slice. No replacement applies.
+    ///
+    /// # Errors
+    ///
+    /// What `entry_text` refuses, and `ArenaError::Malformed` for a slice
+    /// past its entry's end, or starting or ending inside a character's
+    /// bytes.
+    fn text_of(&self, text: super::TextRef) -> Result<&[u8], ArenaError> {
         let whole = self.entry_text(text.entry())?;
         match text {
             super::TextRef::Whole { .. } => Ok(whole),
-            super::TextRef::Slice { offset, len, .. } => offset.checked_add(len).and_then(|end| whole.get(offset as usize..end as usize)).ok_or(ArenaError::Malformed { what: "TextRef slice", word: at.0 }),
+            super::TextRef::Slice { offset, len, .. } => offset
+                .checked_add(len)
+                .and_then(|end| crate::utf8::span(whole, offset as usize..end as usize))
+                .ok_or(ArenaError::Malformed { what: "TextRef slice", word: offset }),
         }
     }
 
     /// What chunk `n` holds; none for a number no chunk has. An arena that
-    /// writes no `TextRef` chunk tells words from strings by which reader
-    /// answers the chunk.
+    /// stamps no chunk's kind tells words, `TextRef`s and strings apart by
+    /// which reader answers the chunk.
     fn chunk_kind(&self, n: u32) -> Option<super::ChunkKind> {
         if n == 0 {
             Some(super::ChunkKind::Units)
         } else if self.chunk(n).is_some() {
             Some(super::ChunkKind::Words)
+        } else if self.text_ref_chunk(n).is_some() {
+            Some(super::ChunkKind::TextRefs)
         } else {
             self.string_chunk(n).map(|_| super::ChunkKind::Strings)
         }
@@ -138,17 +178,8 @@ pub trait ArenaRead {
     /// `bits` bits: the grammar's. Refuses address 0, which names no record,
     /// a header past the written words, and a header with flags, a link
     /// record's, which names a node of another tree.
-    fn header_kind(&self, at: Address, bits: u32) -> Result<KindId, ArenaError> {
-        kind_in(self.words(at.record()?, HEADER_WORDS)?, bits)
-    }
-
-    /// A string reference checked for bounds and UTF-8 on this read.
-    fn text(&self, at: StringRef) -> Result<&str, ArenaError> {
-        let refused = || ArenaError::BadString(at);
-        let bytes = self.string_chunk(at.chunk).ok_or_else(refused)?;
-        let end = at.byte.checked_add(at.len).ok_or_else(refused)?;
-        let slice = bytes.get(at.byte as usize..end as usize).ok_or_else(refused)?;
-        std::str::from_utf8(slice).map_err(|_| refused())
+    fn header_kind(&self, at: Address) -> Result<KindId, ArenaError> {
+        kind_in(self.words(at.record()?, HEADER_WORDS)?)
     }
 }
 
@@ -198,16 +229,16 @@ pub(crate) fn set_side_of(space: &mut dyn super::RecordSpace, at: Address, side:
 ///
 /// What `header_kind` refuses, and what reading `len` words past the
 /// written words refuses.
-pub(crate) fn record_words(arena: &dyn ArenaRead, at: Address, len: u32, bits: u32) -> Result<(KindId, Address, &[u32]), ArenaError> {
+pub(crate) fn record_words(arena: &dyn ArenaRead, at: Address, len: u32) -> Result<(KindId, Address, &[u32]), ArenaError> {
     let words = arena.words(at.record()?, len.max(HEADER_WORDS))?;
-    Ok((kind_in(words, bits)?, side_in(words), words))
+    Ok((kind_in(words)?, side_in(words), words))
 }
 
 /// The kind the record header `header` names, its kind field `bits` bits;
 /// refuses a header with flags.
-fn kind_in(header: &[u32], bits: u32) -> Result<KindId, ArenaError> {
+fn kind_in(header: &[u32]) -> Result<KindId, ArenaError> {
     let word = header_word(header);
-    match super::cell::header_of(word, bits) {
+    match super::cell::header_of(word) {
         (kind, 0) => Ok(kind),
         _ => Err(ArenaError::Malformed { what: "record kind", word }),
     }
@@ -220,7 +251,7 @@ pub(crate) fn header_word(header: &[u32]) -> u32 {
 }
 
 /// The address of the side record the record header `header` names.
-fn side_in(header: &[u32]) -> Address {
+pub(super) fn side_in(header: &[u32]) -> Address {
     Address(header[1])
 }
 
@@ -232,11 +263,11 @@ fn side_in(header: &[u32]) -> Address {
 ///
 /// `ArenaError::Malformed` for no header word, and what reading or writing
 /// its layout refuses.
-pub(crate) fn rewrite_layout<R>(header: &mut [u32], bits: u32, change: impl FnOnce(&mut super::cell::HeaderLayout) -> R) -> Result<R, ArenaError> {
+pub(crate) fn rewrite_layout<R>(header: &mut [u32], change: impl FnOnce(&mut super::cell::HeaderLayout) -> R) -> Result<R, ArenaError> {
     let word = header.first_mut().ok_or(ArenaError::Malformed { what: "record header", word: 0 })?;
-    let mut layout = super::cell::HeaderLayout::of(*word, bits)?;
+    let mut layout = super::cell::HeaderLayout::of(*word)?;
     let changed = change(&mut layout);
-    *word = layout.onto(*word, bits)?;
+    *word = layout.onto(*word)?;
     Ok(changed)
 }
 

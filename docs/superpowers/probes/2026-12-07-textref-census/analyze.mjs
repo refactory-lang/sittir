@@ -36,18 +36,21 @@ table(
 
 table(
 	'Word storage, by holder',
-	['grammar corpus', 'chunks', 'capacity words', 'written words', 'unused', 'records', 'side records', 'list runs', 'link records', 'read sides'],
+	['grammar corpus', 'chunks', 'allocated bytes', 'largest read bytes', 'capacity words', 'used words', 'live words', 'unused', 'records', 'side records', 'list runs', 'link records', 'read sides'],
 	lines.map((t) => {
 		const capacity = t.textref.chunk_capacity_words;
 		return [
 			label(t),
 			n(t.read_chunks),
+			n(t.allocated_bytes),
+			n(t.largest_read_bytes),
 			n(capacity),
-			n(t.chunk_words),
-			pct(capacity - t.chunk_words, capacity),
-			`${n(t.records.words)} (${pct(t.records.words, t.chunk_words)})`,
-			`${n(t.side_encoded_words)} (${pct(t.side_encoded_words, t.chunk_words)})`,
-			`${n(t.list_runs.words)} (${pct(t.list_runs.words, t.chunk_words)})`,
+			n(t.used_words),
+			n(t.live_words),
+			pct(capacity - t.used_words, capacity),
+			`${n(t.records.words)} (${pct(t.records.words, t.live_words)})`,
+			`${n(t.side_encoded_words)} (${pct(t.side_encoded_words, t.live_words)})`,
+			`${n(t.list_runs.words)} (${pct(t.list_runs.words, t.live_words)})`,
 			n(t.link_records.words),
 			n(t.read_sides.words)
 		];
@@ -76,7 +79,7 @@ table(
 		return [
 			label(t),
 			n(run),
-			pct(run, t.chunk_words),
+			pct(run, t.live_words),
 			`${n(t.run_records.n)} (${n(t.run_records.words)} words)`,
 			n(by.slot?.n ?? 0),
 			n(by.trivia?.n ?? 0),
@@ -147,11 +150,13 @@ table(
 );
 
 const LAYOUTS = ['agree', 'placement', 'width', 'two-word text cell', 'no shape'];
-table(
-	'Parsed and built record layouts',
-	['grammar corpus', ...LAYOUTS.map((layout) => `${layout}: kinds / records`)],
-	lines.map((t) => [label(t), ...LAYOUTS.map((layout) => `${n(t.textref.kind_layouts[layout] ?? 0)} / ${n(t.textref.record_layouts[layout] ?? 0)}`)])
-);
+const layoutLines = lines.filter((t) => t.textref.kind_layouts !== undefined);
+if (layoutLines.length > 0)
+	table(
+		'Parsed and built record layouts',
+		['grammar corpus', ...LAYOUTS.map((layout) => `${layout}: kinds / records`)],
+		layoutLines.map((t) => [label(t), ...LAYOUTS.map((layout) => `${n(t.textref.kind_layouts[layout] ?? 0)} / ${n(t.textref.record_layouts[layout] ?? 0)}`)])
+	);
 
 const VALUE_BITS = 30;
 const fits = (t, form, kindBits, lengthBits) => {

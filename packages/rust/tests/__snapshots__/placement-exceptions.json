@@ -5,7 +5,7 @@
 				"kind": "Identifier",
 				"kindIsRead": true,
 				"text": "f",
-				"span": "11..12",
+				"span": "none",
 				"leading": [
 					"layout _space",
 					"/* n */"
@@ -28,13 +28,13 @@
 				}
 			},
 			"identity": {
-				"twoPlacementsAreOneNode": true,
+				"twoPlacementsAreOneNode": false,
 				"equalSpellingFromAnotherReadIsOneNode": false,
-				"queryAddress": true,
-				"twoPlacementsShareAnAddress": true,
+				"queryAddress": false,
+				"twoPlacementsShareAnAddress": false,
 				"equalSpellingFromAnotherReadSharesAnAddress": false
 			},
-			"classified": "identity and occurrence"
+			"classified": "occurrence"
 		},
 		"objects": {
 			"observed": {

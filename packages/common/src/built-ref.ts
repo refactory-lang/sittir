@@ -31,7 +31,7 @@ export function arenaRefOf(value: unknown): ArenaRef | undefined {
 	if (arena === undefined) return undefined;
 	const at = liveRecordAt(value as object, arena);
 	if (at !== undefined) return { arena, at };
-	const text = (value as { readonly $entry?: BuiltText }).$entry;
+	const text = (value as { readonly $textRef?: BuiltText }).$textRef;
 	return text === undefined ? undefined : { arena, text };
 }
 

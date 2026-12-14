@@ -79,7 +79,7 @@ macro_rules! standalone_mismatches {
                 sittir_core::read::goto(&mut cursor, at);
                 let coord = ctx.coordinate(&cursor.node(), at);
                 let rctx = sittir_core::prepare::RenderContext::new(&options, &seating);
-                let rendered = $krate::render::render_node_parts(sittir_core::SlotValue::Coord(coord), &rctx).expect("a render").1;
+                let rendered = String::from_utf8($krate::render::render_node_parts(sittir_core::SlotValue::Coord(coord), &rctx).expect("a render").1).expect("a render writes UTF-8");
                 let text = |at: &Span| &source[at.start as usize..at.end as usize];
                 let before = outside.iter().filter(|entry| entry.end <= span.start).map(text);
                 let after = outside.iter().filter(|entry| entry.start >= span.end).map(text);

@@ -16,7 +16,7 @@ void built.$cache;
 // @ts-expect-error nor whether it was moved
 void built.$owned;
 // @ts-expect-error a leaf does not expose its entry
-void leaf.$entry;
+void leaf.$textRef;
 // @ts-expect-error nor its site
 void leaf.$site;
 // @ts-expect-error a parsed root does not expose its words

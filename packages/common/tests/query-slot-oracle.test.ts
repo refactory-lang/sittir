@@ -28,7 +28,7 @@ const at = (node: Node): string => `${node.$type}@${node.$_layout.at.$span.start
 const textOf = (text: string, item: unknown): string | undefined => {
 	if (typeof item === 'string') return item;
 	const span = (item as Partial<Node> | null)?.$_layout?.at.$span;
-	return span === undefined ? undefined : text.slice(span.start, span.end);
+	return span === undefined ? undefined : Buffer.from(text).subarray(span.start, span.end).toString('utf8');
 };
 
 describe('a where over a slot selects the nodes its read gives the slot', () => {

@@ -14,7 +14,7 @@ use sittir_core::engine::{claim_tree_id, Engine, ParsedTree, ReadSources, Source
 use sittir_core::options::ResolvedOptions;
 use sittir_core::prepare::RenderContext;
 use sittir_core::read::ReadNode;
-use sittir_core::render::{RenderError, SourceTable, ThroughTemplates};
+use sittir_core::render::{SourceTable, ThroughTemplates};
 use sittir_core::nodes::Nodes as _;
 use sittir_core::read::NodeNames as _;
 use sittir_core::render::RenderSink as _;
@@ -22,11 +22,7 @@ use sittir_core::slot::{ChangedEdges, NodeIdOrCoordinate};
 use sittir_core::spacing::{SpacingWriter, WordMatcher};
 use sittir_core::types::{NodeId, NodeIndex};
 use sittir_core::SlotValue;
-use sittir_parity_tests::OverRead;
-use sittir_parity_tests::{apart_only_beside_a_quote, load_fixtures, ParityFixture};
-
-/// A grammar's native render of a root (`render_node_parts`).
-type NativeRender<N> = fn(SlotValue<N>, &RenderContext<'_>) -> Result<(sittir_core::types::Source, String), RenderError>;
+use sittir_parity_tests::{apart_only_beside_a_quote, load_fixtures, NativeRender, OverRead, ParityFixture};
 
 struct Renders<G, N> {
     grammar: G,
@@ -51,7 +47,7 @@ impl<G: RecordGrammar, N: ReadNode + HydrateNode + RecordCells> Renders<G, N> {
     /// The root of `tree` rendered as its coordinate through `sources`.
     fn coordinate(&self, tree: &ParsedTree<G>, sources: &dyn SourceTable, options: &ResolvedOptions) -> Result<String, String> {
         let root = tree.row_coordinate(NodeIndex::ROOT).ok_or("no root coordinate")?;
-        (self.native)(SlotValue::Coord(root), &RenderContext::new(options, sources)).map(|(_, text)| text).map_err(|e| e.to_string())
+        (self.native)(SlotValue::Coord(root), &RenderContext::new(options, sources)).map(|(_, text)| sittir_parity_tests::rendered_text(text)).map_err(|e| e.to_string())
     }
 
     /// The root's coordinate rendered from its templates.
@@ -69,7 +65,7 @@ impl<G: RecordGrammar, N: ReadNode + HydrateNode + RecordCells> Renders<G, N> {
         let options = engine.options().clone();
         let Some(root) = engine.parse_records::<N>(source)?.root else { return Ok(None) };
         let built = engine.written().built();
-        engine.render_at(&built, root, ChangedEdges::default(), &options, true, |_| Ok(())).map(Some).map_err(|e| e.to_string())
+        engine.render_at(&built, root, ChangedEdges::default(), &options, true, |_| Ok(())).map(|bytes| Some(sittir_parity_tests::rendered_text(bytes))).map_err(|e| e.to_string())
     }
 
     /// Whether `arena` is `object` less what lies inside a unit of several
@@ -107,11 +103,11 @@ impl<G: RecordGrammar, N: ReadNode + HydrateNode + RecordCells> Renders<G, N> {
     /// (`RenderSink::render_through_template`), reading templates through
     /// `sources`, under `options`.
     fn through_template(&self, sources: &dyn SourceTable, at: NodeIdOrCoordinate<'_>, options: &ResolvedOptions) -> Result<String, String> {
-        let mut text = String::new();
+        let mut text = Vec::new();
         let mut w = SpacingWriter::new(&mut text, WordMatcher::default_ident()).with_table(self.grammar.whitespace().0).with_indent(&options.indent).with_sources(sources).with_options(options);
         w.render_through_template(at).map_err(|e| e.to_string())?;
         w.finish().map_err(|e| e.to_string())?;
-        Ok(text)
+        Ok(String::from_utf8(text).unwrap())
     }
 
     /// Each named child of the root of `source` that has a record, written

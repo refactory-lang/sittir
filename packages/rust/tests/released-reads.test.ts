@@ -142,6 +142,26 @@ describe('a view after its chunk is freed, arena storage', () => {
 		expect(() => name.$trivia.leading('// c')).toThrow(RELEASED);
 	});
 
+	it.each([
+		['a builder', (rs: Node) => rs.build.functionItem({ name: rs.build.identifier('f'), parameters: rs.build.parameters(), body: rs.build.block() })],
+		[
+			"a read's same-value edit",
+			(rs: Node) => {
+				const fn = items(rs.parse(SOURCE))[0]!;
+				return fn.$with.name(fn.name());
+			}
+		]
+	] as const)("a leaf %s placed refuses to be placed or rendered once its holder is released, as its text does", async (_, holder) => {
+		using rs = await arenaEngine();
+		const fn = holder(rs);
+		const name = fn.name();
+		fn[Symbol.dispose]();
+		await nextTurn();
+		expect(() => name.$text()).toThrow(RELEASED);
+		expect(() => String(name.$render())).toThrow(RELEASED);
+		expect(() => rs.build.functionItem({ name, parameters: rs.build.parameters(), body: rs.build.block() })).toThrow(RELEASED);
+	});
+
 	it('a built leaf read before its engine is disposed refuses after', async () => {
 		const rs = await arenaEngine();
 		const fn = rs.build.functionItem({ name: rs.build.identifier('f'), parameters: rs.build.parameters(), body: rs.build.block() });

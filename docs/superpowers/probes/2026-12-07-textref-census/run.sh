@@ -2,16 +2,25 @@
 # Usage: run.sh <out.jsonl> [<corpora dir>...]
 # Runs the read census (rust/crates/sittir-parity-tests/tests/read_census.rs)
 # over every paired-run corpus, then over each corpus a corpora dir holds:
-# what fetch-corpora.py (scripts/ci/paired-refs/reference/fetch-corpora.py)
-# or halve.mjs wrote, a <name>.json manifest beside a <name>/ directory.
+# what fetch-corpora.mts (scripts/ci/paired-refs/reference/fetch-corpora.mts)
+# or halve.mjs wrote, a <name>.json manifest beside a <name>/ directory, read
+# with the grammar its manifest names.
 # Appends one JSON line per grammar and corpus to <out.jsonl>; analyze.mjs
-# and admitted.mjs turn the lines into the report.
+# and admitted.mjs turn the lines into the report. Each run's peak resident
+# set, from /usr/bin/time -l, goes to <out>.rss.jsonl beside it; the test
+# binary is built first, so no compile counts toward it.
 set -euo pipefail
 out=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)
+rss=${out%.jsonl}.rss.jsonl
+(cd "$root/rust" && cargo test -q -p sittir-parity-tests --no-default-features --features arena --test read_census --no-run)
 census() {
+	local times
+	times=$(mktemp)
 	(cd "$root/rust" && SITTIR_CENSUS_GRAMMAR=$1 SITTIR_CENSUS_CORPUS=$2 SITTIR_CENSUS_SOURCES=$3 SITTIR_CENSUS_OUT=$out \
-		cargo test -q -p sittir-parity-tests --no-default-features --features arena --test read_census -- --ignored --exact read_census)
+		/usr/bin/time -l -o "$times" cargo test -q -p sittir-parity-tests --no-default-features --features arena --test read_census -- --ignored --exact read_census)
+	printf '{"grammar":"%s","corpus":"%s","max_rss":%s}\n' "$1" "$2" "$(awk '/maximum resident set size/ {print $1}' "$times")" >> "$rss"
+	rm -f "$times"
 }
 for grammar in python regex rust scm typescript; do
 	census "$grammar" paired "json:$root/scripts/ci/paired-refs/corpus-$grammar.json"
@@ -23,7 +32,8 @@ for dir in "$@"; do
 		name=$(basename "$manifest" .json)
 		list=$(mktemp)
 		node -e 'const m = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); for (const f of m.files) console.log(`${process.argv[2]}/${f.path}`)' "$manifest" "$corpora/$name" > "$list"
-		census typescript "$name@$(node -p 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).commit.slice(0, 8)' "$manifest")" "list:$list"
+		grammar=$(node -p 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).grammar' "$manifest")
+		census "$grammar" "$name@$(node -p 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).commit.slice(0, 8)' "$manifest")" "list:$list"
 		rm -f "$list"
 	done
 done

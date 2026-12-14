@@ -99,7 +99,7 @@ pub fn parsed_separator(children: &[crate::read::Kid], routes: &[Route], slot: c
 /// blank-line kind the source sets the item after it apart from it with
 /// (`sets_apart`); a slot's last item never sets one apart.
 #[must_use]
-pub fn list_items(routed: &Routed, source: &str) -> Vec<(crate::types::NodeIndex, Option<crate::layout_kinds::LayoutKinds>)> {
+pub fn list_items(routed: &Routed, source: &[u8]) -> Vec<(crate::types::NodeIndex, Option<crate::layout_kinds::LayoutKinds>)> {
     let mut slots: BTreeMap<crate::types::SlotId, Vec<usize>> = BTreeMap::new();
     for (at, route) in routed.routes.iter().enumerate() {
         if let Route::Slot { slot, .. } = *route {
@@ -128,9 +128,9 @@ pub fn list_items(routed: &Routed, source: &str) -> Vec<(crate::types::NodeIndex
 /// own and the item does not count: that extra leads the item. An extra
 /// whose bytes end in a line break ends its row.
 #[must_use]
-pub fn sets_apart(source: &str, from: u32, to: u32, extras: impl IntoIterator<Item = crate::types::Span>) -> Option<crate::layout_kinds::LayoutKinds> {
+pub fn sets_apart(source: &[u8], from: u32, to: u32, extras: impl IntoIterator<Item = crate::types::Span>) -> Option<crate::layout_kinds::LayoutKinds> {
     let apart = |breaks: u32| (breaks >= 2).then(|| crate::classify::GeometryGap { breaks, spaces: 0 }.kind());
-    let bytes = source.as_bytes();
+    let bytes = source;
     let mut extras = extras.into_iter().filter(|extra| extra.start >= from && extra.end <= to).peekable();
     let mut breaks = 0;
     let mut at = from;
@@ -269,16 +269,16 @@ mod tests {
                 crate::types::Span { start, end: start + u32::try_from(extra.len()).unwrap() }
             })
             .collect();
-        sets_apart(source, from, to, spans).is_some()
+        sets_apart(source.as_bytes(), from, to, spans).is_some()
     }
 
     #[test]
     fn a_blank_line_between_items_sets_the_second_apart_as_the_kind_its_run_is() {
         assert!(apart("a();\n\nb();", "a();", "b();", &[]));
         assert!(apart("a();\n\n\n\nb();", "a();", "b();", &[]));
-        assert_eq!(sets_apart("a();\n\nb();", 4, 6, []), Some(crate::layout_kinds::LayoutKinds::BLANKLINE));
-        assert_eq!(sets_apart("a();\n\n\nb();", 4, 7, []), Some(crate::layout_kinds::LayoutKinds::DOUBLE_BLANKLINE));
-        assert_eq!(sets_apart("a();\n\n\n\n\nb();", 4, 9, []), Some(crate::layout_kinds::LayoutKinds::DOUBLE_BLANKLINE));
+        assert_eq!(sets_apart(b"a();\n\nb();", 4, 6, []), Some(crate::layout_kinds::LayoutKinds::BLANKLINE));
+        assert_eq!(sets_apart(b"a();\n\n\nb();", 4, 7, []), Some(crate::layout_kinds::LayoutKinds::DOUBLE_BLANKLINE));
+        assert_eq!(sets_apart(b"a();\n\n\n\n\nb();", 4, 9, []), Some(crate::layout_kinds::LayoutKinds::DOUBLE_BLANKLINE));
         assert!(apart("a();\n  \t\r\n  b();", "a();", "b();", &[]));
         assert!(!apart("a();\nb();", "a();", "b();", &[]));
         assert!(!apart("a(); b();", "a();", "b();", &[]));

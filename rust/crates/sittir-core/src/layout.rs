@@ -895,11 +895,11 @@ mod tests {
     }
 
     fn render_with(f: impl FnOnce(&mut dyn RenderSink) -> RenderResult) -> String {
-        let mut s = String::new();
+        let mut s = Vec::new();
         let mut w = crate::spacing::SpacingWriter::new(&mut s, crate::spacing::WordMatcher::default_ident());
         f(&mut w).unwrap();
         w.finish().unwrap();
-        s
+        String::from_utf8(s).unwrap()
     }
 
     fn render(t: &MockNode) -> String {
@@ -910,8 +910,8 @@ mod tests {
     fn a_coordinate_renders_between_its_sides_as_a_node_does() {
         struct Sources(std::sync::Arc<str>);
         impl crate::render::SourceTable for Sources {
-            fn source_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&str> {
-                (at.tree() == Some(crate::types::TreeId(1))).then_some(&*self.0)
+            fn source_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&[u8]> {
+                (at.tree() == Some(crate::types::TreeId(1))).then_some(self.0.as_bytes())
             }
             fn sides(&self, _: crate::slot::NodeIdOrCoordinate<'_>) -> Option<Box<dyn crate::trivia::FramedTrivia>> {
                 Some(Box::new(NodeTrivia { leading: Some(leading(&["// top"])), trailing: Some(trailing(&["// bottom"], false)), inner: None }))
@@ -919,11 +919,11 @@ mod tests {
         }
         let sources = Sources(std::sync::Arc::from("CONTENT"));
         let framed: SlotValue<MockTrivia> = SlotValue::Coord(crate::slot::NodeCoordinate::new(crate::types::TreeId(1), crate::types::NodeIndex(0), crate::types::NodeIndex(1), crate::types::Span { start: 0, end: 7 }));
-        let mut out = String::new();
+        let mut out = Vec::new();
         let mut w = crate::spacing::SpacingWriter::new(&mut out, crate::spacing::WordMatcher::default_ident()).with_sources(&sources);
         framed.render(&mut w).unwrap();
         w.finish().unwrap();
-        assert_eq!(out, render(&owner("CONTENT", &["// top"], &["// bottom"], false)));
+        assert_eq!(String::from_utf8_lossy(&out), render(&owner("CONTENT", &["// top"], &["// bottom"], false)));
     }
 
     #[test]
@@ -965,7 +965,7 @@ mod tests {
         };
         let first = edged("a", Edges { before: None, after: tight });
         let second = edged("b", Edges { before: tight, after: None });
-        let mut out = String::new();
+        let mut out = Vec::new();
         let mut w = crate::spacing::SpacingWriter::new(&mut out, crate::spacing::WordMatcher::default_ident()).with_table(&TABLE);
         first.render(&mut w).unwrap();
         w.site_with(SPACE, SeamStrength::Declared);
@@ -973,7 +973,7 @@ mod tests {
         w.site_with(SPACE, SeamStrength::Declared);
         second.render(&mut w).unwrap();
         w.finish().unwrap();
-        assert_eq!(out, "a,b");
+        assert_eq!(String::from_utf8_lossy(&out), "a,b");
     }
 
     #[test]
@@ -1061,11 +1061,11 @@ mod tests {
         let none: Option<&NodeLayout<MockTrivia>> = None;
         assert_eq!(none.edges(), Edges::NONE);
         assert!(none.list_units("_items").is_none());
-        let mut out = String::new();
+        let mut out = Vec::new();
         let mut w = crate::spacing::SpacingWriter::new(&mut out, crate::spacing::WordMatcher::default_ident());
         none.render_unit("_items", crate::types::ItemIndex(0), &mut w, |w| w.text("x")).unwrap();
         w.finish().unwrap();
-        assert_eq!(out, "x");
+        assert_eq!(String::from_utf8_lossy(&out), "x");
 
         let edges = Edges { before: Some(EdgeArm { arm: KindId(3), strength: None }), after: None };
         let layout = NodeLayout::<MockTrivia> {
@@ -1090,11 +1090,11 @@ mod tests {
         };
         assert!(Some(&layout).has_inner());
         let written = |render: &dyn Fn(&mut dyn RenderSink) -> RenderResult| {
-            let mut out = String::new();
+            let mut out = Vec::new();
             let mut w = crate::spacing::SpacingWriter::new(&mut out, crate::spacing::WordMatcher::default_ident());
             render(&mut w).unwrap();
             w.finish().unwrap();
-            out
+            String::from_utf8(out).unwrap()
         };
         assert_eq!(written(&|w| none.render_inner(w)), "");
         let through_trait = written(&|w| Some(&layout).render_inner(w));

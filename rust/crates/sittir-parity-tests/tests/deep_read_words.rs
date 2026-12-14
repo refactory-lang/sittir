@@ -1,6 +1,7 @@
-//! A read's records, word for word. A fixture source per grammar is read
-//! (`Engine::parse_records`), and every word of every chunk the read wrote
-//! hashes to the value recorded here. How a walk moves through the tree
+//! A read's records and `TextRef`s, word for word. A fixture source per
+//! grammar is read (`Engine::parse_records`), and every word of every chunk
+//! the read wrote, its records' and its `TextRef`s', hashes to the value
+//! recorded here. How a walk moves through the tree
 //! leaves these words as they are; a change to what a record holds changes
 //! them, and the values with it. A record's facts pack field ids, so renumbering
 //! a grammar's fields moves its hash.
@@ -27,7 +28,7 @@ fn deep_read<G: EngineGrammar, N: HydrateNode + RecordCells>(grammar: G, options
     parsed.root.expect("a root record");
     let built = engine.written().built();
     let mut words = ArenaWords { chunks: 0, words: 0, hash: 0xcbf2_9ce4_8422_2325 };
-    for chunk in (1..MAX_CHUNKS).filter(|&n| built.parsed_chunk(n)).filter_map(|n| built.chunk(n)) {
+    for chunk in (1..MAX_CHUNKS).filter_map(|n| built.chunk(n).filter(|_| built.parsed_chunk(n)).or_else(|| built.text_ref_chunk(n))) {
         for byte in chunk.iter().flat_map(|word| word.to_le_bytes()) {
             words.hash = (words.hash ^ u64::from(byte)).wrapping_mul(0x0100_0000_01b3);
         }
@@ -119,29 +120,29 @@ const SCM: &str = r#"; a comment
 #[test]
 fn the_rust_fixture_tree_reads_to_the_same_words() {
     let words = deep_read::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults(), &probe_input("engine.rs"));
-    assert_eq!(words, ArenaWords { chunks: 3, words: 38432, hash: 15_965_461_876_843_225_445 });
+    assert_eq!(words, ArenaWords { chunks: 8, words: 29626, hash: 16_282_357_659_864_794_491 });
 }
 
 #[test]
 fn the_typescript_fixture_tree_reads_to_the_same_words() {
     let words = deep_read::<_, sittir_typescript::render::AnyNode>(sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults(), &probe_input("create-engine.ts"));
-    assert_eq!(words, ArenaWords { chunks: 2, words: 21099, hash: 78_522_436_860_184_593 });
+    assert_eq!(words, ArenaWords { chunks: 6, words: 15659, hash: 11_792_897_998_309_825_375 });
 }
 
 #[test]
 fn the_python_fixture_tree_reads_to_the_same_words() {
     let words = deep_read::<_, sittir_python::render::AnyNode>(sittir_python::PythonGrammar, sittir_python::render::options::defaults(), PYTHON);
-    assert_eq!(words, ArenaWords { chunks: 1, words: 4237, hash: 1_999_570_339_298_284_466 });
+    assert_eq!(words, ArenaWords { chunks: 3, words: 3176, hash: 17_949_659_437_130_640_974 });
 }
 
 #[test]
 fn the_regex_fixture_tree_reads_to_the_same_words() {
     let words = deep_read::<_, sittir_regex::render::AnyNode>(sittir_regex::RegexGrammar, sittir_regex::render::options::defaults(), REGEX);
-    assert_eq!(words, ArenaWords { chunks: 1, words: 1016, hash: 11_127_766_018_595_365_596 });
+    assert_eq!(words, ArenaWords { chunks: 2, words: 758, hash: 9_997_641_805_228_880_646 });
 }
 
 #[test]
 fn the_scm_fixture_tree_reads_to_the_same_words() {
     let words = deep_read::<_, sittir_scm::render::AnyNode>(sittir_scm::ScmGrammar, sittir_scm::render::options::defaults(), SCM);
-    assert_eq!(words, ArenaWords { chunks: 1, words: 1132, hash: 8_689_168_788_642_769_777 });
+    assert_eq!(words, ArenaWords { chunks: 2, words: 852, hash: 18_425_656_307_342_023_586 });
 }
