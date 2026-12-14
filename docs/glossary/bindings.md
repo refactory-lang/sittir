@@ -1064,9 +1064,9 @@ The directory under the pinned build's directory that holds the stored pinned re
 
 The path of the child module the pinned reader runs in: `pinned-reader.child.ts`, resolved beside this file.
 
-### `packages/codegen/src/bindings/read.ts::EMITTER_ENTRY`
+### `packages/codegen/src/bindings/read.ts::EMITTERS_ENTRY`
 
-The portable build emitter's module, as the URL the pinned child imports it from. TypeScript doesn't follow a URL specifier, so codegen's own program never types the emitter against the workspace builders, and the emitter's directory stays typed by the pinned build alone. The pinned-read memo digests the emitter's module closure beside the child's, so an emitter edit invalidates a stored emit.
+The pinned emitters' table (`emitters/pinned/index.ts`), as the URL the pinned child imports it from. TypeScript doesn't follow a URL specifier, so codegen's own program never types an emitter against the workspace builders, and that directory stays typed by the pinned build alone. The pinned-read memo digests its module closure beside the child's, so an emitter edit invalidates a stored emit.
 
 ### `packages/codegen/src/bindings/facts.ts::bindingsPathIn`
 
@@ -2221,7 +2221,7 @@ The prefix of a shared union's name (`V.Expression.AnyWithLet`). The vocabulary 
 
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitCode`
 
-The portable module emitter's diagnostic codes: a path in a slot's type with no arm that fits the slot's seats in any arm of the slot's owner (`portable-emit-unplaced-path`); a path the slot's type admits that one arm's seats don't place, though another arm of the owner does (`portable-emit-unplaced-arm`); a path the emitter can't compile whole, which the module leaves out (`portable-emit-unfit-slot`); a construct the pinned builders can't express (`portable-emit-pinned-gap`); a generated module that fails its type-check (`portable-emit-type`); and a slot's tail that is the full name of another path (`portable-emit-tail-is-path`).
+The portable module emitter's diagnostic codes: a path in a slot's type with no arm that fits the slot's seats in any arm of the slot's owner (`portable-emit-unplaced-path`); a path the slot's type admits that one arm's seats don't place, though another arm of the owner does (`portable-emit-unplaced-arm`); a path the emitter can't compile whole, which the module leaves out (`portable-emit-unfit-slot`); a construct the pinned builders can't express (`emit-pinned-gap`); a generated module that fails its type-check (`portable-emit-type`); and a slot's tail that is the full name of another path (`portable-emit-tail-is-path`).
 
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitDiagnostic`
 
@@ -2230,10 +2230,6 @@ One portable emit diagnostic: its code, the path it is about, the slot when it i
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitInput`
 
 What codegen hands the pinned child to emit a grammar's portable build module: the grammar, the map and node type names, the import specifiers, the build table, each path's slots as the slot functions type them (`PortableEmitSlot`), the paths the read views, the text paths, text inputs and text values, the paths the vocabulary declares text kinds, each path's flags as the grammar map types them (the flags its input can state), each path's facts as the grammar map types them (the facts its `$at` can name), the holder and key of each strict list argument that takes a hole, each path's slots that read empty when absent, and each path's decided slots (`MapDecided`). It is generic over the table type and imports nothing: codegen instantiates it with `@sittir/types`' `PortableBuildTable`, and the emitter with the same declarations through the one workspace file its program admits.
-
-### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitOutput`
-
-The emitted module's text and its diagnostics.
 
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitSlot`
 
@@ -2298,3 +2294,7 @@ The slots of a child's bag that its parent reads as accessors of its own, outsid
 ### `packages/codegen/src/bindings/read.ts::rebuildFile`
 
 `rebuildFile` mode of the pinned child: `rebuildFileInProcess` for one file.
+
+### `packages/codegen/src/bindings/read.ts::emitModule`
+
+Runs one module's pinned emitter in the pinned child (`runPinned`'s `emit` mode). The memo keys the entry by the output file the request names, so each emitted file keeps one stored emit, replaced when its input or an emitter changes.

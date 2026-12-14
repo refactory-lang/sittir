@@ -1,6 +1,4 @@
 import { GENERATED_HEADER_TEXT, asciiJson } from '../../util/generated-source.ts';
-import { loadPinnedBuild } from '../../bootstrap/pinned.ts';
-import { readPin } from '../../bootstrap/bootstrap.ts';
 import type {
 	PortableBuildArm,
 	PortableBuildPath,
@@ -13,7 +11,8 @@ import type {
 	PortableSpelledFact
 } from '../../../../types/src/portable-build.ts';
 import { PinnedGap, Unfit, codeKit, pinnedGapsOf, regexOf, type B, type Built, type Expression, type Primary, type Argument, type Operand, type Statement, type Consequence, type TypeNode } from './code.ts';
-import type { PortableEmitDiagnostic, PortableEmitInput, PortableEmitOutput, PortableEmitSlot, PortableOwnTextClaim } from '../inputs/portable-build.ts';
+import type { PortableEmitDiagnostic, PortableEmitInput, PortableEmitSlot, PortableOwnTextClaim } from '../inputs/portable-build.ts';
+import type { EmitBuilt } from './index.ts';
 
 type Presence = Extract<PortablePickTest, { readonly absent: readonly string[] }>;
 
@@ -1419,7 +1418,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			}
 			if (!generated) {
 				const reason = failed.get(path) ?? arms.map((arm) => failed.get(armFunctionName(path, arm))).find((error) => error !== undefined);
-				found.push([{ code: reason instanceof PinnedGap ? 'portable-emit-pinned-gap' : 'portable-emit-unfit-slot', path, message: reason?.message ?? 'no arm builds it at the root' }, undefined]);
+				found.push([{ code: reason instanceof PinnedGap ? 'emit-pinned-gap' : 'portable-emit-unfit-slot', path, message: reason?.message ?? 'no arm builds it at the root' }, undefined]);
 				continue;
 			}
 			pathFunctions.push(constant(identifierOf(path), arrow('input', type, block(...statements), returns)));
@@ -1504,9 +1503,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	return { program, diagnostics: found.filter(([, at]) => at === undefined || live.has(at)).map(([diagnostic]) => diagnostic) };
 }
 
-export async function emitPortableBuildInProcess(input: PortableEmitInput<PortableBuildTable>): Promise<PortableEmitOutput> {
-	const pinned = await loadPinnedBuild();
-	using engine = await pinned.common.createEngine(pinned.typescript.default);
-	const { program, diagnostics } = emitPortableModule(engine.build, input, readPin());
-	return { text: String(engine.render(program)), diagnostics };
+export function emitPortableBuild(builders: B, input: PortableEmitInput<PortableBuildTable>, pin: string): EmitBuilt {
+	const { program, diagnostics } = emitPortableModule(builders, input, pin);
+	return { root: program, diagnostics: diagnostics.map((diagnostic) => ({ ...diagnostic, module: 'src/portable/build.ts' as const })) };
 }

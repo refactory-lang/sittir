@@ -37,16 +37,11 @@ export interface PortableEmitInput<Table> {
 	readonly tails?: Readonly<Record<string, Readonly<Record<string, Readonly<Record<string, string>>>>>>;
 }
 
-export type PortableEmitCode = 'portable-emit-unplaced-path' | 'portable-emit-unplaced-arm' | 'portable-emit-unfit-slot' | 'portable-emit-pinned-gap' | 'portable-emit-type' | 'portable-emit-tail-is-path';
+export type PortableEmitCode = 'portable-emit-unplaced-path' | 'portable-emit-unplaced-arm' | 'portable-emit-unfit-slot' | 'emit-pinned-gap' | 'portable-emit-type' | 'portable-emit-tail-is-path';
 
 export interface PortableEmitDiagnostic {
 	readonly code: PortableEmitCode;
 	readonly path: string;
 	readonly slot?: string;
 	readonly message: string;
-}
-
-export interface PortableEmitOutput {
-	readonly text: string;
-	readonly diagnostics: readonly PortableEmitDiagnostic[];
 }

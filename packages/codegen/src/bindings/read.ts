@@ -9,9 +9,8 @@ import { REPO_ROOT } from '../grammars.ts';
 import { type PinnedMemo, pinnedMemo, readerDigest } from './pinned-memo.ts';
 import { type BindingFacts, type BindingPattern, type BindingsRoundTrip, BindingsSyntaxError } from './facts.ts';
 import type { Declared, FeatureIndex } from './vocabulary.ts';
-import type { PortableBuildTable } from '@sittir/types';
 import type { RebuildFileInput, RebuiltFileItem } from './pinned-rebuild.ts';
-import type { PortableEmitInput, PortableEmitOutput } from '../emitters/inputs/portable-build.ts';
+import type { EmitModule, EmitOutput, EmitRequest } from '../emitters/inputs/index.ts';
 
 export const PINNED_READER_MARKER = '\u0000sittir-pinned-reader\u0000';
 
@@ -23,7 +22,7 @@ export interface PinnedReaderModes {
 	readonly vocabularyFeatureIndex: { readonly input: string; readonly output: FeatureIndex };
 	readonly exportedStrings: { readonly input: string; readonly output: Readonly<Record<string, string>> };
 	readonly rebuildFile: { readonly input: RebuildFileInput; readonly output: RebuiltFileItem[] };
-	readonly portableBuild: { readonly input: PortableEmitInput<PortableBuildTable>; readonly output: PortableEmitOutput };
+	readonly emit: { readonly input: EmitRequest; readonly output: EmitOutput };
 }
 
 export type PinnedReaderMode = keyof PinnedReaderModes;
@@ -61,7 +60,7 @@ const requireFromHere = createRequire(import.meta.url);
 
 export const CHILD_ENTRY = fileURLToPath(new URL('./pinned-reader.child.ts', import.meta.url));
 
-export const EMITTER_ENTRY = new URL('../emitters/pinned/portable-build.ts', import.meta.url);
+export const EMITTERS_ENTRY = new URL('../emitters/pinned/index.ts', import.meta.url);
 
 const CHILD_TSCONFIG = fileURLToPath(new URL('../../tsconfig.pinned.json', import.meta.url));
 
@@ -132,14 +131,16 @@ function askReader<M extends PinnedReaderMode>(mode: M, input: PinnedInput<M>): 
 function readsMemo(): PinnedMemo {
 	memo ??= pinnedMemo(
 		join(bootstrapDir(), PINNED_READS_DIR),
-		readerDigest(REPO_ROOT, [CHILD_ENTRY, fileURLToPath(EMITTER_ENTRY)].map((entry) => relative(REPO_ROOT, entry)), [relative(REPO_ROOT, CHILD_TSCONFIG), LOCKFILE])
+		readerDigest(REPO_ROOT, [CHILD_ENTRY, fileURLToPath(EMITTERS_ENTRY)].map((entry) => relative(REPO_ROOT, entry)), [relative(REPO_ROOT, CHILD_TSCONFIG), LOCKFILE])
 	);
 	return memo;
 }
 
-export function runPinned<M extends PinnedReaderMode>(mode: M, input: PinnedInput<M>): Promise<PinnedOutput<M>> {
-	return readsMemo().read(mode, JSON.stringify(input), () => askReader(mode, input));
+export function runPinned<M extends PinnedReaderMode>(mode: M, input: PinnedInput<M>, slot?: string): Promise<PinnedOutput<M>> {
+	return readsMemo().read(mode, JSON.stringify(input), () => askReader(mode, input), slot);
 }
+
+export const emitModule = <M extends EmitModule>(request: EmitRequest<M>): Promise<EmitOutput> => runPinned('emit', request, request.file);
 
 export const rebuildFile = (input: RebuildFileInput): Promise<RebuiltFileItem[]> => runPinned('rebuildFile', input);
 

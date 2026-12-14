@@ -4,12 +4,11 @@ import { bindingPatternsInProcess, readBindingsInProcess, roundTripBindingsInPro
 import { rebuildFileInProcess } from './pinned-rebuild.ts';
 import { exportedStringsInProcess } from './pinned-typescript.ts';
 import { vocabularyDeclaredInProcess, vocabularyFeatureIndexInProcess } from './pinned-vocabulary.ts';
-import type { PortableBuildTable } from '@sittir/types';
-import type { PortableEmitInput, PortableEmitOutput } from '../emitters/inputs/portable-build.ts';
-import { EMITTER_ENTRY, PINNED_READER_MARKER, type PinnedInput, type PinnedOutput, type PinnedReaderMode, type PinnedReaderReply, type PinnedReaderRequest } from './read.ts';
+import type { EmitOutput, EmitRequest } from '../emitters/inputs/index.ts';
+import { EMITTERS_ENTRY, PINNED_READER_MARKER, type PinnedInput, type PinnedOutput, type PinnedReaderMode, type PinnedReaderReply, type PinnedReaderRequest } from './read.ts';
 
-interface PortableEmitter {
-	readonly emitPortableBuildInProcess: (input: PortableEmitInput<PortableBuildTable>) => Promise<PortableEmitOutput>;
+interface Emitters {
+	readonly emitInProcess: (request: EmitRequest) => Promise<EmitOutput>;
 }
 
 const READS: { readonly [M in PinnedReaderMode]: (input: PinnedInput<M>) => Promise<PinnedOutput<M>> } = {
@@ -20,7 +19,7 @@ const READS: { readonly [M in PinnedReaderMode]: (input: PinnedInput<M>) => Prom
 	vocabularyFeatureIndex: vocabularyFeatureIndexInProcess,
 	exportedStrings: exportedStringsInProcess,
 	rebuildFile: rebuildFileInProcess,
-	portableBuild: async (input) => ((await import(EMITTER_ENTRY.href)) as PortableEmitter).emitPortableBuildInProcess(input)
+	emit: async (request) => ((await import(EMITTERS_ENTRY.href)) as Emitters).emitInProcess(request)
 };
 
 const run = <M extends PinnedReaderMode>({ mode, input }: PinnedReaderRequest<M>): Promise<PinnedOutput<M>> => READS[mode](input);

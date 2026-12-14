@@ -14361,3 +14361,59 @@ The emitter of `node-model.json5`: it writes the record `buildNodeModel` builds,
 ### `packages/codegen/src/emitters/node-members.ts::NodeMemberSpec::leaf`
 
 Set for a leaf kind's wrap. A leaf takes none of the parsed-only members, `$query` and `$snapshot`, even when `parsed` is set. A parsed node with `$text` that is no leaf, the error kind's, keeps them.
+
+### `packages/codegen/src/emitters/inputs/index.ts::EmitInputs`
+
+What each pinned emitter is handed, keyed by module: a path relative to the grammar package or crate. A module that joins adds its key here and its emitter to `EMITTERS`, and the two can't be mismatched.
+
+### `packages/codegen/src/emitters/inputs/index.ts::EmitModule`
+
+A module a pinned emitter writes: a key of `EmitInputs`.
+
+### `packages/codegen/src/emitters/inputs/index.ts::EmitRequest`
+
+One emit: the module, the repo-relative path of the file it is written to, and the module's input. All of it is plain data, sent to the pinned child as JSON.
+
+### `packages/codegen/src/emitters/inputs/index.ts::EmitCode`
+
+The diagnostic codes a pinned emitter reports.
+
+### `packages/codegen/src/emitters/inputs/index.ts::EmitDiagnostic`
+
+One diagnostic of an emit: its code, the module, the message, and the path and slot when it is about one. `emit-pinned-gap` stops generation; gen reports the others as grammar warnings.
+
+### `packages/codegen/src/emitters/inputs/index.ts::EmitOutput`
+
+What an emit returns: the rendered text and the diagnostics. The text is absent when a pinned gap stopped the module.
+
+### `packages/codegen/src/emitters/pinned/engine.ts::pinnedEngine`
+
+A TypeScript engine of the pinned build. `PinnedBuilders` is its builders' type.
+
+### `packages/codegen/src/emitters/pinned/engine.ts::PinnedBuilders`
+
+The builders of a pinned TypeScript engine, which a `.ts` module's emitter builds through.
+
+### `packages/codegen/src/emitters/pinned/engine.ts::pinnedRustEngine`
+
+A Rust engine of the pinned build. `PinnedRustBuilders` is its builders' type.
+
+### `packages/codegen/src/emitters/pinned/engine.ts::PinnedRustBuilders`
+
+The builders of a pinned Rust engine, which a `.rs` module's emitter builds through.
+
+### `packages/codegen/src/emitters/pinned/index.ts::EmitBuilt`
+
+What a pinned emitter returns: the root node it built, for the pinned engine to render, and its diagnostics.
+
+### `packages/codegen/src/emitters/pinned/index.ts::PinnedEmitter`
+
+One module's emitter: from the pinned builders of the module's language, its input and the pin, to the root it built.
+
+### `packages/codegen/src/emitters/pinned/index.ts::EMITTERS`
+
+Each module's pinned emitter.
+
+### `packages/codegen/src/emitters/pinned/index.ts::emitInProcess`
+
+Emits one module in the current process: it loads the pinned build, opens an engine of the module's language, runs the module's emitter and renders what it built. A pinned gap the emitter throws becomes an `emit-pinned-gap` diagnostic with no text; any other error propagates. The engine is disposed when the call returns. The pinned child calls it for its `emit` mode, through `EMITTERS_ENTRY`.

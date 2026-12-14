@@ -18,7 +18,8 @@ import { readVocabulary } from './bindings/vocabulary.ts';
 import { grammarInput } from './bindings/input.ts';
 import { vocabularyDiagnostics } from './bindings/derive.ts';
 import { emitPortable } from './emitters/overlays/portable/index.ts';
-import { runPinned } from './bindings/read.ts';
+import { emitModule } from './bindings/read.ts';
+import type { EmitDiagnostic, EmitModule, EmitRequest } from './emitters/inputs/index.ts';
 import type { PortableTypedOutput } from './emitters/overlays/portable/typed.ts';
 import { emitApi, emitRenderEngine, spelledTriviaBuilders } from './emitters/engine.ts';
 import { rootKindIds } from './emitters/wrap.ts';
@@ -91,6 +92,21 @@ export interface GenerateConfig {
 	compilation?: Compilation;
 	allowDiagnostics?: ReadonlySet<string>;
 	rederiveJoinSeams?: boolean;
+}
+
+export interface Emitted {
+	readonly text: string;
+	readonly diagnostics: readonly EmitDiagnostic[];
+}
+
+const emitMessage = ({ module, path, slot, message }: EmitDiagnostic): string => `${path === undefined ? module : `${path}${slot === undefined ? '' : `.${slot}`}`}: ${message}`;
+
+export async function emitGenerated<M extends EmitModule>(grammar: string, request: EmitRequest<M>): Promise<Emitted> {
+	const { text, diagnostics } = await emitModule(request);
+	const gaps = diagnostics.filter(({ code }) => code === 'emit-pinned-gap');
+	if (text !== undefined && gaps.length === 0) return { text, diagnostics };
+	const blocked = gaps.map((gap): GrammarDiagnostic => ({ scope: 'grammar', grammar, code: gap.code, severity: 'error', canProceed: false, message: emitMessage(gap) }));
+	throw new GrammarDiagnosticError(blocked, blocked);
 }
 
 export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
@@ -183,9 +199,12 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 		const vocabularyRecords = routesInput === undefined ? [] : vocabularyDiagnostics(routesInput);
 		assertGatePasses(vocabularyRecords, undefined, cfg.allowDiagnostics);
 		const portable = routesInput === undefined ? undefined : emitPortable(routesInput, nodeMap, emitted.kindEntries, emitted.templates.bodies);
-		const portableModule = portable === undefined ? undefined : await runPinned('portableBuild', portable.emit);
+		const portableModule =
+			portable === undefined
+				? undefined
+				: await emitGenerated(cfg.grammar, { module: 'src/portable/build.ts', file: relative(REPO_ROOT, join(cfg.outputDir, 'portable', 'build.ts')), input: portable.emit });
 		const emitDiagnostics = (portableModule?.diagnostics ?? []).map(
-			({ code, path, slot, message }): GrammarDiagnostic => ({ scope: 'grammar', grammar: cfg.grammar, code, severity: 'warning', canProceed: true, message: `${path}${slot === undefined ? '' : `.${slot}`}: ${message}` })
+			(diagnostic): GrammarDiagnostic => ({ scope: 'grammar', grammar: cfg.grammar, code: diagnostic.code, severity: 'warning', canProceed: true, message: emitMessage(diagnostic) })
 		);
 		const portableDiagnostics = (portable?.pickDiagnostics ?? []).map(
 			({ code, path, kinds, holder, slot, arms, slots, text }): GrammarDiagnostic => ({

@@ -13,7 +13,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-09-emitters-on-pinned-builders-design.md` (approved by the user, 2026-12-09).
 
-**Status:** Task 1 done (2026-12-10): its census is in Task 1 notes, and it added Task 22b. Task 22 is out: the vocabulary generator isn't migrated (the user, 2026-12-10, "Leave it out"). Tasks 2–24 open. Executor: sittir-implement, one task per PR unless a task says otherwise. They start once the model package plan's Part 2 merges (the user, 2026-12-11: "After model Part 2"), with that plan's Part 3 fitted in between them. Each PR ticks its task and this line.
+**Status:** Task 1 done (2026-12-10): its census is in Task 1 notes, and it added Task 22b. Task 22 is out: the vocabulary generator isn't migrated (the user, 2026-12-10, "Leave it out"). Task 5 done: the `emit` mode, with the portable build as its first module. The other tasks from 2 on keep their own checkboxes. Executor: sittir-implement, one task per PR unless a task says otherwise. They start once the model package plan's Part 2 merges (the user, 2026-12-11: "After model Part 2"), with that plan's Part 3 fitted in between them. Each PR ticks its task and this line.
 
 ## Global Constraints
 
@@ -409,19 +409,19 @@ The portable build emitter moves in as its first module. `portable/build.ts` sta
 - Produces, in `packages/codegen/src/emitters/pinned/__tests__/support.ts`:
   - `emitThroughPin<M extends EmitModule>(module: M, input: EmitInputs[M]): Promise<EmitOutput>`. It runs `emitInProcess` in a child process under `tsconfig.pinned.json`, as `ascii-text.test.ts` runs its probe.
 
-- [ ] **Step 1: Write the failing memo tests.**
+- [x] **Step 1: Write the failing memo tests.**
   - Two reads with inputs `a` then `b` under one slot leave exactly one file in `<dir>/emit/`, and the second runs its `run`.
   - A third read with `b` returns the stored value without running. This covers Review Focus 4.
   - A read whose stored `reader` differs re-runs.
-- [ ] **Step 2: Write the failing emit-mode tests.**
+- [x] **Step 2: Write the failing emit-mode tests.**
   - `emitThroughPin('src/portable/build.ts', <a small PortableEmitInput>)` returns the text today's `portableBuild` mode returns for it.
   - An emitter that throws `PinnedGap` yields `{ diagnostics: [{ code: 'emit-pinned-gap', … }] }` with no `text`.
   - `generate()` for a grammar whose emit reports a gap rejects before `run-codegen.ts` writes any file (Review Focus 3).
-- [ ] **Step 2b: Keep the typescript red case.** `emitters/pinned/__tests__/builders.test-d.ts` moves with the directory. It still fails `pnpm run type-check:pinned-types` if its `@ts-expect-error` is removed: the misspelled slot is a type error under the pin.
-- [ ] **Step 3: Run them.** `pnpm exec vitest run packages/codegen/src/bindings packages/codegen/src/emitters/pinned`. Expected: FAIL.
-- [ ] **Step 4: Implement the Interfaces above.** Do the moves with `git mv` so history follows. The `readerDigest` entries are `pinned-reader.child.ts` and `emitters/pinned/index.ts`.
-- [ ] **Step 5: Gate.** As the recipe's step 8. Also, after two regenerations with an emitter edit between them, `scratchpad/bootstrap/<sha>/reads/emit/` holds one file per emitted output file.
-- [ ] **Step 6: Commit and PR.** `refactor(codegen): the emit mode, with the portable build as its first module`.
+- [x] **Step 2b: Keep the typescript red case.** `emitters/pinned/__tests__/builders.test-d.ts` moves with the directory. It still fails `pnpm run type-check:pinned-types` if its `@ts-expect-error` is removed: the misspelled slot is a type error under the pin.
+- [x] **Step 3: Run them.** `pnpm exec vitest run packages/codegen/src/bindings packages/codegen/src/emitters/pinned`. Expected: FAIL.
+- [x] **Step 4: Implement the Interfaces above.** Do the moves with `git mv` so history follows. The `readerDigest` entries are `pinned-reader.child.ts` and `emitters/pinned/index.ts`.
+- [x] **Step 5: Gate.** As the recipe's step 8. Also, after two regenerations with an emitter edit between them, `scratchpad/bootstrap/<sha>/reads/emit/` holds one file per emitted output file.
+- [x] **Step 6: Commit and PR.** `refactor(codegen): the emit mode, with the portable build as its first module`.
 
 ### Task 6: Small modules
 

@@ -409,9 +409,9 @@ The narrowings the portable map holds per path: for each slot whose set admits a
 
 Collects `MapNarrowings` from the typed slot sets, leaving out every slot with no narrowed child and every path with no such slot.
 
-### `packages/codegen/src/emitters/pinned/portable-build.ts::emitPortableBuildInProcess`
+### `packages/codegen/src/emitters/pinned/portable-build.ts::emitPortableBuild`
 
-Emits a grammar's portable build module in the current process: it loads the pinned build, opens a TypeScript engine on it, writes the module with `emitPortableModule` and renders it. The pinned child calls it for its `portableBuild` mode, through `EMITTER_ENTRY`; the engine is disposed when the call returns.
+The portable build module's entry in `EMITTERS`: it writes the module with `emitPortableModule` through the builders it is given and returns the program as the root to render, its diagnostics naming the module they are about.
 
 ### `packages/codegen/src/emitters/pinned/portable-build.ts::emitPortableModule`
 
@@ -427,7 +427,7 @@ A slot whose route is `nonEmpty` builds its items through `nonEmpty`, which refu
 
 ### `packages/codegen/src/emitters/pinned/code.ts::PinnedGap`
 
-A construct the pinned builders can't express: a pinned builder refused what the emitter gave it. It is an `Unfit`, so the path it sits in is not generated, and the root reports it as `portable-emit-pinned-gap` instead of an unfit slot. There is no string or parsed-snippet fallback; the fix lands in `@sittir/typescript` and a later commit bumps the pin.
+A construct the pinned builders can't express: a pinned builder refused what the emitter gave it. It is an `Unfit`, so the path it sits in is not generated, and the root reports it as `emit-pinned-gap` instead of an unfit slot. There is no string or parsed-snippet fallback; the fix lands in `@sittir/typescript` and a later commit bumps the pin.
 
 ### `packages/codegen/src/emitters/pinned/code.ts::pinnedGapsOf`
 

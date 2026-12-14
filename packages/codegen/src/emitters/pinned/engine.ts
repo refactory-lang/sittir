@@ -1,4 +1,5 @@
 import type * as Common from '@sittir/common';
+import type * as Rust from '@sittir/rust';
 import type * as TypeScript from '@sittir/typescript';
 
 export function pinnedEngine(common: typeof Common, typescript: typeof TypeScript) {
@@ -6,3 +7,9 @@ export function pinnedEngine(common: typeof Common, typescript: typeof TypeScrip
 }
 
 export type PinnedBuilders = Awaited<ReturnType<typeof pinnedEngine>>['build'];
+
+export function pinnedRustEngine(common: typeof Common, rust: typeof Rust) {
+	return common.createEngine(rust.default);
+}
+
+export type PinnedRustBuilders = Awaited<ReturnType<typeof pinnedRustEngine>>['build'];
