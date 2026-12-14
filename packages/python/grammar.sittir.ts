@@ -26,6 +26,7 @@ import {
 	vocabulary,
 	enrich,
 	wire,
+	copy,
 	edit,
 	narrow,
 	match,
@@ -130,6 +131,14 @@ const CLASS_TYPE_PARAMS_WITNESSES = [
 		production: TYPE_PARAM_PRODUCTION
 	}
 ] as const;
+
+const UNION_TYPE_MEANING =
+	'CPython evaluates `|` between types to one types.UnionType, whose `__args__` hold every member in order (`int | list[str] | None` holds three), whichever of them is a name, a subscription or None; tree-sitter reads the operator as a binary expression wherever a name or None comes first, and nests binary union_types to the left';
+const ANNOTATION_UNION_GAP = [{ text: 'x: int | None\n', form: [{ symbol: 'expression' }], kind: 'type', meaning: UNION_TYPE_MEANING }] as const;
+const UNION_TYPES_GAP = [
+	{ text: 'x: list[str] | dict[str, int] | None\n', form: [{ symbol: 'type' }, '|', { symbol: 'type' }], kind: 'union_type', meaning: UNION_TYPE_MEANING }
+] as const;
+const UPSTREAM_BITWISE_OR = 14;
 
 const SPLAT_TYPE_PRODUCTION = 'CPython starred_expression: "*" expression; star_annotation: ":" star_expression; no type takes "**"';
 
@@ -317,7 +326,7 @@ export default grammar(enrich(base), wire({
 		comparison_operator: { 'comparators:/separator': preference('space') },
 		concatenated_string: { 'string:/separator': preference('space') },
 		union_pattern: { 'simple_pattern:/separator': preference('space') },
-		union_type: { '"|"/after': preference('space') },
+		union_type: { 'type:/separator': preference('space') },
 		simple_pattern_negative: { '"-"/after': preference('tight') },
 		complex_pattern: { 'negative:/after': preference('tight') },
 		chevron: { '">>"/after': preference('space'), after: preference('tight') },
@@ -519,11 +528,6 @@ export default grammar(enrich(base), wire({
 			3: field('except_clauses')
 		},
 
-		union_type: {
-			0: field('left'),
-			2: field('right')
-		},
-
 		relative_import: { 0: field('level'), '1/0': field('name') },
 		global_statement: { 1: field('names') },
 		nonlocal_statement: { 1: field('names') },
@@ -609,6 +613,22 @@ export default grammar(enrich(base), wire({
 		type_params_items: vocabulary(($) =>
 			seq(field('item', $.type_param), repeat(seq(',', field('item', $.type_param))), optional(','))
 		),
+		type: reauthored('semantic-gap', ANNOTATION_UNION_GAP, ($, original) =>
+			choice(
+				prec(
+					1,
+					edit(copy('expression', { name: '_annotation_expression' }), {
+						'-4': prec(UPSTREAM_BITWISE_OR + 1, $.primary_expression),
+						'.': narrow.except(match('as_pattern'))
+					})
+				),
+				...original.members.slice(1)
+			)
+		),
+		union_type: reauthored('semantic-gap', UNION_TYPES_GAP, ($) => {
+			const type = field('type', $.type);
+			return prec.right(seq(type, repeat1(prec.left(seq('|', type)))));
+		}),
 		splat_type: reauthored(
 			[
 				['accepts-invalid-syntax', SPLAT_TYPE_WITNESSES],

@@ -50,8 +50,7 @@ export namespace Type {
 	export interface Intersection<G extends GrammarMap, K extends Under<'type.intersection'> = 'type.intersection'> extends SubKindOf<V.Type<G, K>> {
 		// claimed by t
 		readonly $path: K;
-		readonly left?: Slot<G, K, 'left', V.Identifier.Any<G> | V.Type.Any<G>>;
-		readonly right: Slot<G, K, 'right', V.Identifier.Any<G> | V.Type.Any<G>>;
+		readonly types: Slot<G, K, 'types', V.Identifier.Any<G> | V.Type.Any<G>>[];
 	}
 	export interface Literal<G extends GrammarMap, K extends Under<'type.literal'> = 'type.literal'> extends SubKindOf<V.Type<G, K>> {
 		// claimed by t

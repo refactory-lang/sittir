@@ -6104,7 +6104,7 @@
               "via": [
                 {
                   "slots": {
-                    "322": 0
+                    "323": 0
                   }
                 },
                 {
@@ -6126,7 +6126,7 @@
               "via": [
                 {
                   "slots": {
-                    "322": 0
+                    "323": 0
                   }
                 },
                 {
@@ -6158,7 +6158,7 @@
               "via": [
                 {
                   "slots": {
-                    "322": 0
+                    "323": 0
                   }
                 }
               ],
@@ -6185,7 +6185,7 @@
               "via": [
                 {
                   "slots": {
-                    "322": 0
+                    "323": 0
                   }
                 }
               ],
@@ -6212,7 +6212,7 @@
               "via": [
                 {
                   "slots": {
-                    "322": 0
+                    "323": 0
                   }
                 }
               ],
@@ -6229,7 +6229,7 @@
               "via": [
                 {
                   "slots": {
-                    "361": 3
+                    "363": 3
                   }
                 },
                 {
@@ -6255,7 +6255,7 @@
               "via": [
                 {
                   "slots": {
-                    "361": 3
+                    "363": 3
                   }
                 }
               ],
@@ -6274,7 +6274,7 @@
               "via": [
                 {
                   "slots": {
-                    "361": 3
+                    "363": 3
                   }
                 },
                 {
@@ -6312,7 +6312,7 @@
               "via": [
                 {
                   "slots": {
-                    "322": 0
+                    "323": 0
                   }
                 },
                 {
@@ -6344,7 +6344,7 @@
                 "op": "match",
                 "pattern": "^__(?<name>.*[^_]_?)$",
                 "slots": {
-                  "361": 1
+                  "363": 1
                 }
               }
             }
@@ -6370,7 +6370,7 @@
                 "op": "eq",
                 "text": "__init__",
                 "slots": {
-                  "361": 1
+                  "363": 1
                 }
               }
             }
@@ -6389,7 +6389,7 @@
                 "op": "match",
                 "pattern": "^__.*__$",
                 "slots": {
-                  "361": 1
+                  "363": 1
                 }
               }
             }
@@ -8546,7 +8546,7 @@
       "container": {
         "slot": "content",
         "kinds": [
-          "expression",
+          "_annotation_expression",
           "splat_type",
           "generic_type",
           "union_type",
@@ -9014,28 +9014,25 @@
       ],
       "slots": [
         {
-          "name": "left",
+          "name": "types",
           "route": "slot",
-          "slot": "left",
+          "slot": "types",
           "path": [
             {
               "owner": "union_type",
-              "slot": "left"
-            }
-          ]
-        },
-        {
-          "name": "right",
-          "route": "slot",
-          "slot": "right",
-          "path": [
-            {
-              "owner": "union_type",
-              "slot": "right"
+              "slot": "types"
             }
           ]
         }
-      ]
+      ],
+      "container": {
+        "slot": "types",
+        "kinds": [
+          "type"
+        ],
+        "terminals": [],
+        "list": true
+      }
     },
     "while_statement": {
       "vocab": "statement.loop.while",

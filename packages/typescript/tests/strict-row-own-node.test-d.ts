@@ -21,12 +21,16 @@ export type StrictRowsThatTakeTheirOwnNode = Expect<
 		| 'arrayType'
 		| 'awaitExpression'
 		| 'indexTypeQuery'
+		| 'intersectionTypeList'
+		| 'intersectionTypePrefix'
 		| 'nonNullExpression'
 		| 'parenthesizedExpressionSequence'
 		| 'parenthesizedType'
 		| 'readonlyType'
 		| 'statementBlock'
 		| 'tupleType'
+		| 'unionTypeList'
+		| 'unionTypePrefix'
 		| 'yieldExpression'
 	>
 >;

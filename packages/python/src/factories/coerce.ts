@@ -428,9 +428,9 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 136, 139, 140, 141, 142, 144, 146,
 		147, 148, 150, 151, 152, 153, 154, 155, 173, 174, 175, 176, 177, 178, 181, 186, 187, 205, 211, 212, 213, 214, 217,
 		218, 221, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252, 261, 264, 272,
-		282, 286, 288, 289, 301, 304, 305, 306, 307, 314, 362
+		282, 286, 288, 289, 301, 304, 305, 306, 307, 314, 364
 	]),
-	import_statement: new Set([142, 187, 362]),
+	import_statement: new Set([142, 187, 364]),
 	future_import_statement: new Set([141, 142, 187, 301]),
 	import_list: new Set([142, 187]),
 	print_statement: new Set([
@@ -462,13 +462,13 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 121, 136, 139, 140, 141, 142, 144,
 		146, 147, 148, 150, 151, 152, 153, 154, 155, 173, 174, 175, 176, 177, 178, 181, 185, 186, 187, 205, 211, 212, 213,
 		214, 217, 218, 221, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252, 261,
-		264, 272, 282, 286, 288, 289, 301, 304, 305, 306, 307, 310, 311, 312, 314, 362
+		264, 272, 282, 286, 288, 289, 301, 304, 305, 306, 307, 310, 311, 312, 314, 364
 	]),
 	finally_clause: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 121, 136, 139, 140, 141, 142, 144,
 		146, 147, 148, 150, 151, 152, 153, 154, 155, 173, 174, 175, 176, 177, 178, 181, 185, 186, 187, 205, 211, 212, 213,
 		214, 217, 218, 221, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252, 261,
-		264, 272, 282, 286, 288, 289, 301, 304, 305, 306, 307, 310, 311, 312, 314, 362
+		264, 272, 282, 286, 288, 289, 301, 304, 305, 306, 307, 310, 311, 312, 314, 364
 	]),
 	with_item: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 207,
@@ -585,7 +585,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 136, 139, 140, 141, 142, 144, 146,
 		147, 148, 150, 151, 152, 153, 154, 155, 173, 174, 175, 176, 177, 178, 181, 186, 187, 205, 211, 212, 213, 214, 217,
 		218, 221, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252, 261, 272, 282,
-		286, 288, 289, 301, 304, 305, 306, 307, 314, 362
+		286, 288, 289, 301, 304, 305, 306, 307, 314, 364
 	]),
 	subjects: new Set([
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181, 186, 205, 211,
@@ -684,7 +684,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 136, 139, 140, 141, 142, 144, 146,
 		147, 148, 150, 151, 152, 153, 154, 155, 173, 174, 175, 176, 177, 178, 181, 186, 187, 205, 211, 212, 213, 214, 217,
 		218, 221, 224, 225, 226, 228, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 250, 251, 252, 261, 264, 272,
-		282, 286, 288, 289, 301, 304, 305, 306, 307, 314, 362
+		282, 286, 288, 289, 301, 304, 305, 306, 307, 314, 364
 	]),
 	suite_block: new Set([185]),
 	suite_empty: new Set([121]),
@@ -695,7 +695,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	]),
 	type_param_type_var_tuple: new Set([1]),
 	type_param_param_spec: new Set([1]),
-	suite_block_class_declaration: new Set([320]),
+	suite_block_class_declaration: new Set([321]),
 	names: new Set([142, 187]),
 	bare_tuple_pattern: new Set([
 		1, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 188, 189, 190, 191, 192, 193, 194,
@@ -901,6 +901,7 @@ const _wrapKindIds: { readonly [kind: string]: number } = {
 	yield: TSKindId.Yield,
 	type: TSKindId.Type,
 	splat_type: TSKindId.SplatType,
+	union_type: TSKindId.UnionType,
 	list: TSKindId.List,
 	set: TSKindId.Set,
 	tuple: TSKindId.Tuple,
@@ -980,6 +981,7 @@ const _wrapElementKinds: { readonly [kind: string]: string } = {
 	tuple_pattern: 'tuple_pattern_elements',
 	list_pattern: 'patterns',
 	not_operator: 'expression',
+	union_type: 'type',
 	list: 'collection_elements',
 	set: 'collection_elements',
 	tuple: 'tuple_elements',
@@ -1166,6 +1168,8 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 			return F.buildType(children[0] as Parameters<typeof F.buildType>[0]);
 		case 'splat_type':
 			return F.buildSplatType(children[0] as Parameters<typeof F.buildSplatType>[0]);
+		case 'union_type':
+			return (coerceToUnionType as (...args: unknown[]) => unknown)(...children);
 		case 'list':
 			return F.buildList(children[0] as Parameters<typeof F.buildList>[0]);
 		case 'set':
@@ -4819,24 +4823,24 @@ export function coerceToGenericType(input: T.GenericType.Loose): ReturnType<type
 	});
 }
 
-export function resolveUnionType_left(value: T.UnionType.LooseConfig['left']): T.UnionType.Config['left'] {
-	return _resolveOneBranch<T.Type>(value, 'type') as unknown as T.UnionType.Config['left'];
-}
-
-export function resolveUnionType_right(value: T.UnionType.LooseConfig['right']): T.UnionType.Config['right'] {
-	return _resolveOneBranch<T.Type>(value, 'type') as unknown as T.UnionType.Config['right'];
-}
-
-export function coerceToUnionType<const I extends T.UnionType.Loose>(
-	input: RefusingInput<I, T.UnionType.Loose>
+export function coerceToUnionType<const A extends T.UnionType.LooseArgs>(
+	...args: RefusingInput<A, T.UnionType.LooseArgs>
 ): ReturnType<typeof F.buildUnionType>;
-export function coerceToUnionType(input: T.UnionType.Loose): ReturnType<typeof F.buildUnionType> {
-	if (!_isLooseConfig<T.UnionType.LooseConfig>(input)) return input as unknown as ReturnType<typeof F.buildUnionType>;
-	currentHandle()?.admit?.(TSKindId.UnionType, [input]);
-	return F.buildUnionType({
-		left: resolveUnionType_left(input.left),
-		right: resolveUnionType_right(input.right)
-	});
+export function coerceToUnionType(...input: T.UnionType.LooseArgs): ReturnType<typeof F.buildUnionType> {
+	currentHandle()?.admit?.(TSKindId.UnionType, input);
+	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.UnionType))
+		return input[0] as unknown as ReturnType<typeof F.buildUnionType>;
+	const _elems: readonly unknown[] = (() => {
+		if (input.length !== 1) return input;
+		const head: unknown = input[0];
+		if (Array.isArray(head)) return head;
+		if (typeof head !== 'object' || head === null || isNodeValue(head) || !('types' in head)) return input;
+		const v = (head as Record<string, unknown>)['types'];
+		return Array.isArray(v) ? v : [v];
+	})();
+	return F.buildUnionType(
+		...(_resolveManyBranch<T.Type>(_elems, 'type') as unknown as Parameters<typeof F.buildUnionType>)
+	);
 }
 
 export function resolveConstrainedType_baseType(
@@ -9743,7 +9747,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		type: ['content'],
 		splat_type: ['type'],
 		generic_type: ['name', 'typeParameter'],
-		union_type: ['left', 'right'],
+		union_type: ['types'],
 		constrained_type: ['baseType', 'constraint'],
 		member_type: ['qualifier', 'name'],
 		keyword_argument: ['name', 'value'],

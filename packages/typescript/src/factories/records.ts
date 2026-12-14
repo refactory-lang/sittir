@@ -16412,10 +16412,12 @@ function withTypeQuery(node: object, setter: string, args: readonly unknown[]): 
 	throw new Error(`type_query has no $with.${setter}`);
 }
 
-export function buildIndexTypeQuery<V extends Admit<T.PrimaryType>>(
+export function buildIndexTypeQuery<V extends Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>(
 	value: V & RefuseUndeclared<V>
 ): T.IndexTypeQuery.Bound;
-export function buildIndexTypeQuery(value: Admit<T.PrimaryType>): T.IndexTypeQuery.Bound {
+export function buildIndexTypeQuery(
+	value: Admit<T.PrimaryType | T.ReadonlyType | T.InferType>
+): T.IndexTypeQuery.Bound {
 	const _type = rejectReservedText(
 		kindIdStorage<NonNullable<T.IndexTypeQuery['_type']>>(value),
 		'IndexTypeQuery.type',
@@ -16434,7 +16436,10 @@ export function buildIndexTypeQuery(value: Admit<T.PrimaryType>): T.IndexTypeQue
 	});
 }
 
-function buildIndexTypeQuery$patch(source: object, value: Admit<T.PrimaryType>): T.IndexTypeQuery.Bound {
+function buildIndexTypeQuery$patch(
+	source: object,
+	value: Admit<T.PrimaryType | T.ReadonlyType | T.InferType>
+): T.IndexTypeQuery.Bound {
 	const _type = rejectReservedText(
 		kindIdStorage<NonNullable<T.IndexTypeQuery['_type']>>(value),
 		'IndexTypeQuery.type',
@@ -16456,7 +16461,7 @@ function withIndexTypeQuery(node: object, setter: string, args: readonly unknown
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.PrimaryType>>) =>
+			return applySetter(args, (value: Admit<NonNullable<T.PrimaryType | T.ReadonlyType | T.InferType>>) =>
 				rebuilt(node, handle, () => buildIndexTypeQuery$patch(node, value))
 			);
 	}
@@ -18588,248 +18593,6 @@ function withReadonlyType(node: object, setter: string, args: readonly unknown[]
 			);
 	}
 	throw new Error(`readonly_type has no $with.${setter}`);
-}
-
-export function buildUnionType<
-	LeftSlot extends T.UnionType.Config['left'],
-	RightSlot extends T.UnionType.Config['right']
->(config: RefusingConfig<T.UnionType.Config, { left: LeftSlot; right: RightSlot }>): T.UnionType.Bound;
-export function buildUnionType(config: T.UnionType.Config): T.UnionType.Bound {
-	currentHandle()?.admit?.(TSKindId.UnionType, [config]);
-	const _left = rejectReservedText(
-		kindIdStorage<NonNullable<T.UnionType['_left']>>(config.left),
-		'UnionType.left',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const _right = rejectReservedText(
-		kindIdStorage<NonNullable<T.UnionType['_right']>>(config.right),
-		'UnionType.right',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'union_type', { left: _left, right: _right });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.UnionType as const, { _left, _right });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.UnionType as const);
-		storeCell(arena, record, 2, _left);
-		storeCell(arena, record, 3, _right);
-		const node = arena.view(record);
-		return node as unknown as T.UnionType.Bound;
-	});
-}
-
-function buildUnionType$patch(source: object, config: T.UnionType.Config): T.UnionType.Bound {
-	currentHandle()?.admit?.(TSKindId.UnionType, [config]);
-	const _left = rejectReservedText(
-		kindIdStorage<NonNullable<T.UnionType['_left']>>(config.left),
-		'UnionType.left',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const _right = rejectReservedText(
-		kindIdStorage<NonNullable<T.UnionType['_right']>>(config.right),
-		'UnionType.right',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'union_type', { left: _left, right: _right });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.UnionType as const, { _left, _right });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.UnionType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'right', _right));
-		const node = arena.view(record);
-		return node as unknown as T.UnionType.Bound;
-	});
-}
-function buildUnionType$set(
-	source: object,
-	...[slot, input]: ['left', Partial<T.UnionType.Config>] | ['right', Partial<T.UnionType.Config>]
-): T.UnionType.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'left':
-			case 'right':
-				return buildUnionType$patch(source, { ...(inputs.config as T.UnionType.Config), ...input });
-		}
-	}
-	switch (slot) {
-		case 'left': {
-			const config = input;
-			const _left = rejectReservedText(
-				kindIdStorage<NonNullable<T.UnionType['_left']>>(config.left),
-				'UnionType.left',
-				TSKindId.Identifier,
-				_reservedWordset_global
-			);
-			return setSlot(
-				source,
-				TSKindId.UnionType as const,
-				'union_type',
-				0,
-				'left',
-				_left
-			) as unknown as T.UnionType.Bound;
-		}
-		case 'right': {
-			const config = input;
-			const _right = rejectReservedText(
-				kindIdStorage<NonNullable<T.UnionType['_right']>>(config.right),
-				'UnionType.right',
-				TSKindId.Identifier,
-				_reservedWordset_global
-			);
-			return setSlot(
-				source,
-				TSKindId.UnionType as const,
-				'union_type',
-				1,
-				'right',
-				_right
-			) as unknown as T.UnionType.Bound;
-		}
-	}
-}
-function withUnionType(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'left':
-			return applySetter(args, (value?: Admit<NonNullable<T.UnionType.Config>['left']>) =>
-				rebuilt(node, handle, () => buildUnionType$set(node, 'left', { left: value }))
-			);
-		case 'right':
-			return applySetter(args, (value: Admit<NonNullable<T.UnionType.Config>['right']>) =>
-				rebuilt(node, handle, () => buildUnionType$set(node, 'right', { right: value }))
-			);
-	}
-	throw new Error(`union_type has no $with.${setter}`);
-}
-
-export function buildIntersectionType<
-	LeftSlot extends T.IntersectionType.Config['left'],
-	RightSlot extends T.IntersectionType.Config['right']
->(config: RefusingConfig<T.IntersectionType.Config, { left: LeftSlot; right: RightSlot }>): T.IntersectionType.Bound;
-export function buildIntersectionType(config: T.IntersectionType.Config): T.IntersectionType.Bound {
-	currentHandle()?.admit?.(TSKindId.IntersectionType, [config]);
-	const _left = rejectReservedText(
-		kindIdStorage<NonNullable<T.IntersectionType['_left']>>(config.left),
-		'IntersectionType.left',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const _right = rejectReservedText(
-		kindIdStorage<NonNullable<T.IntersectionType['_right']>>(config.right),
-		'IntersectionType.right',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'intersection_type', { left: _left, right: _right });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.IntersectionType as const, { _left, _right });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.IntersectionType as const);
-		storeCell(arena, record, 2, _left);
-		storeCell(arena, record, 3, _right);
-		const node = arena.view(record);
-		return node as unknown as T.IntersectionType.Bound;
-	});
-}
-
-function buildIntersectionType$patch(source: object, config: T.IntersectionType.Config): T.IntersectionType.Bound {
-	currentHandle()?.admit?.(TSKindId.IntersectionType, [config]);
-	const _left = rejectReservedText(
-		kindIdStorage<NonNullable<T.IntersectionType['_left']>>(config.left),
-		'IntersectionType.left',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const _right = rejectReservedText(
-		kindIdStorage<NonNullable<T.IntersectionType['_right']>>(config.right),
-		'IntersectionType.right',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'intersection_type', { left: _left, right: _right });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.IntersectionType as const, { _left, _right });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.IntersectionType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'right', _right));
-		const node = arena.view(record);
-		return node as unknown as T.IntersectionType.Bound;
-	});
-}
-function buildIntersectionType$set(
-	source: object,
-	...[slot, input]: ['left', Partial<T.IntersectionType.Config>] | ['right', Partial<T.IntersectionType.Config>]
-): T.IntersectionType.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'left':
-			case 'right':
-				return buildIntersectionType$patch(source, { ...(inputs.config as T.IntersectionType.Config), ...input });
-		}
-	}
-	switch (slot) {
-		case 'left': {
-			const config = input;
-			const _left = rejectReservedText(
-				kindIdStorage<NonNullable<T.IntersectionType['_left']>>(config.left),
-				'IntersectionType.left',
-				TSKindId.Identifier,
-				_reservedWordset_global
-			);
-			return setSlot(
-				source,
-				TSKindId.IntersectionType as const,
-				'intersection_type',
-				0,
-				'left',
-				_left
-			) as unknown as T.IntersectionType.Bound;
-		}
-		case 'right': {
-			const config = input;
-			const _right = rejectReservedText(
-				kindIdStorage<NonNullable<T.IntersectionType['_right']>>(config.right),
-				'IntersectionType.right',
-				TSKindId.Identifier,
-				_reservedWordset_global
-			);
-			return setSlot(
-				source,
-				TSKindId.IntersectionType as const,
-				'intersection_type',
-				1,
-				'right',
-				_right
-			) as unknown as T.IntersectionType.Bound;
-		}
-	}
-}
-function withIntersectionType(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'left':
-			return applySetter(args, (value?: Admit<NonNullable<T.IntersectionType.Config>['left']>) =>
-				rebuilt(node, handle, () => buildIntersectionType$set(node, 'left', { left: value }))
-			);
-		case 'right':
-			return applySetter(args, (value: Admit<NonNullable<T.IntersectionType.Config>['right']>) =>
-				rebuilt(node, handle, () => buildIntersectionType$set(node, 'right', { right: value }))
-			);
-	}
-	throw new Error(`intersection_type has no $with.${setter}`);
 }
 
 export function buildFunctionType<
@@ -28319,6 +28082,207 @@ function withForInitializerUsingKind(node: object, setter: string, args: readonl
 	throw new Error(`for_initializer_using_kind has no $with.${setter}`);
 }
 
+export function buildUnionTypeList<A extends NonEmptyArray<Admit<T.Type>>>(
+	...children: A & RefuseUndeclared<A>
+): T.UnionTypeList.Bound;
+export function buildUnionTypeList(...children: NonEmptyArray<Admit<T.Type>>): T.UnionTypeList.Bound {
+	currentHandle()?.admit?.(TSKindId.UnionTypeList, children);
+	const _types = rejectReservedText(children, 'UnionTypeList.types', TSKindId.Identifier, _reservedWordset_global);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'union_type_list', { types: _types });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.UnionTypeList as const, { _types });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.UnionTypeList as const);
+		storeList(arena, record, 2, _types);
+		const node = arena.view(record);
+		return node as unknown as T.UnionTypeList.Bound;
+	});
+}
+
+function buildUnionTypeList$patch(source: object, ...children: NonEmptyArray<Admit<T.Type>>): T.UnionTypeList.Bound {
+	currentHandle()?.admit?.(TSKindId.UnionTypeList, children);
+	const _types = rejectReservedText(children, 'UnionTypeList.types', TSKindId.Identifier, _reservedWordset_global);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'union_type_list', { types: _types });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.UnionTypeList as const, { _types });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.UnionTypeList as const);
+		patchList(arena, record, 2, 2, _types);
+		const node = arena.view(record);
+		return node as unknown as T.UnionTypeList.Bound;
+	});
+}
+function withUnionTypeList(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'types':
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
+				rebuilt(node, handle, () => buildUnionTypeList$patch(node, ...restItems('types', vs)))
+			);
+	}
+	throw new Error(`union_type_list has no $with.${setter}`);
+}
+
+export function buildUnionTypePrefix<A extends NonEmptyArray<Admit<T.Type>>>(
+	...children: A & RefuseUndeclared<A>
+): T.UnionTypePrefix.Bound;
+export function buildUnionTypePrefix(...children: NonEmptyArray<Admit<T.Type>>): T.UnionTypePrefix.Bound {
+	currentHandle()?.admit?.(TSKindId.UnionTypePrefix, children);
+	const _types = rejectReservedText(children, 'UnionTypePrefix.types', TSKindId.Identifier, _reservedWordset_global);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'union_type_prefix', { types: _types });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.UnionTypePrefix as const, { _types });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.UnionTypePrefix as const);
+		storeList(arena, record, 2, _types);
+		const node = arena.view(record);
+		return node as unknown as T.UnionTypePrefix.Bound;
+	});
+}
+
+function buildUnionTypePrefix$patch(
+	source: object,
+	...children: NonEmptyArray<Admit<T.Type>>
+): T.UnionTypePrefix.Bound {
+	currentHandle()?.admit?.(TSKindId.UnionTypePrefix, children);
+	const _types = rejectReservedText(children, 'UnionTypePrefix.types', TSKindId.Identifier, _reservedWordset_global);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'union_type_prefix', { types: _types });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.UnionTypePrefix as const, { _types });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.UnionTypePrefix as const);
+		patchList(arena, record, 2, 2, _types);
+		const node = arena.view(record);
+		return node as unknown as T.UnionTypePrefix.Bound;
+	});
+}
+function withUnionTypePrefix(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'types':
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
+				rebuilt(node, handle, () => buildUnionTypePrefix$patch(node, ...restItems('types', vs)))
+			);
+	}
+	throw new Error(`union_type_prefix has no $with.${setter}`);
+}
+
+export function buildIntersectionTypeList<A extends NonEmptyArray<Admit<T.Type>>>(
+	...children: A & RefuseUndeclared<A>
+): T.IntersectionTypeList.Bound;
+export function buildIntersectionTypeList(...children: NonEmptyArray<Admit<T.Type>>): T.IntersectionTypeList.Bound {
+	currentHandle()?.admit?.(TSKindId.IntersectionTypeList, children);
+	const _types = rejectReservedText(
+		children,
+		'IntersectionTypeList.types',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'intersection_type_list', { types: _types });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.IntersectionTypeList as const, { _types });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.IntersectionTypeList as const);
+		storeList(arena, record, 2, _types);
+		const node = arena.view(record);
+		return node as unknown as T.IntersectionTypeList.Bound;
+	});
+}
+
+function buildIntersectionTypeList$patch(
+	source: object,
+	...children: NonEmptyArray<Admit<T.Type>>
+): T.IntersectionTypeList.Bound {
+	currentHandle()?.admit?.(TSKindId.IntersectionTypeList, children);
+	const _types = rejectReservedText(
+		children,
+		'IntersectionTypeList.types',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'intersection_type_list', { types: _types });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.IntersectionTypeList as const, { _types });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.IntersectionTypeList as const);
+		patchList(arena, record, 2, 2, _types);
+		const node = arena.view(record);
+		return node as unknown as T.IntersectionTypeList.Bound;
+	});
+}
+function withIntersectionTypeList(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'types':
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
+				rebuilt(node, handle, () => buildIntersectionTypeList$patch(node, ...restItems('types', vs)))
+			);
+	}
+	throw new Error(`intersection_type_list has no $with.${setter}`);
+}
+
+export function buildIntersectionTypePrefix<A extends NonEmptyArray<Admit<T.Type>>>(
+	...children: A & RefuseUndeclared<A>
+): T.IntersectionTypePrefix.Bound;
+export function buildIntersectionTypePrefix(...children: NonEmptyArray<Admit<T.Type>>): T.IntersectionTypePrefix.Bound {
+	currentHandle()?.admit?.(TSKindId.IntersectionTypePrefix, children);
+	const _types = rejectReservedText(
+		children,
+		'IntersectionTypePrefix.types',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'intersection_type_prefix', { types: _types });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.IntersectionTypePrefix as const, { _types });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.IntersectionTypePrefix as const);
+		storeList(arena, record, 2, _types);
+		const node = arena.view(record);
+		return node as unknown as T.IntersectionTypePrefix.Bound;
+	});
+}
+
+function buildIntersectionTypePrefix$patch(
+	source: object,
+	...children: NonEmptyArray<Admit<T.Type>>
+): T.IntersectionTypePrefix.Bound {
+	currentHandle()?.admit?.(TSKindId.IntersectionTypePrefix, children);
+	const _types = rejectReservedText(
+		children,
+		'IntersectionTypePrefix.types',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'intersection_type_prefix', { types: _types });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.IntersectionTypePrefix as const, { _types });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.IntersectionTypePrefix as const);
+		patchList(arena, record, 2, 2, _types);
+		const node = arena.view(record);
+		return node as unknown as T.IntersectionTypePrefix.Bound;
+	});
+}
+function withIntersectionTypePrefix(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'types':
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
+				rebuilt(node, handle, () => buildIntersectionTypePrefix$patch(node, ...restItems('types', vs)))
+			);
+	}
+	throw new Error(`intersection_type_prefix has no $with.${setter}`);
+}
+
 export function buildSetterParameters<V extends Admit<T.SetterParameter>>(
 	value: V & RefuseUndeclared<V>,
 	options?: T.SetterParameters.Options
@@ -33636,8 +33600,6 @@ export type FluentKindMap = {
 	array_type: T.ArrayType.Bound;
 	tuple_type: T.TupleType.Bound;
 	readonly_type: T.ReadonlyType.Bound;
-	union_type: T.UnionType.Bound;
-	intersection_type: T.IntersectionType.Bound;
 	function_type: T.FunctionType.Bound;
 	export_specifiers: T.ExportSpecifiers.Bound;
 	import_specifiers: T.ImportSpecifiers.Bound;
@@ -33718,6 +33680,10 @@ export type FluentKindMap = {
 	for_initializer_let_const_kind: T.ForInitializerLetConstKind.Bound;
 	for_initializer_var_kind: T.ForInitializerVarKind.Bound;
 	for_initializer_using_kind: T.ForInitializerUsingKind.Bound;
+	union_type_list: T.UnionTypeList.Bound;
+	union_type_prefix: T.UnionTypePrefix.Bound;
+	intersection_type_list: T.IntersectionTypeList.Bound;
+	intersection_type_prefix: T.IntersectionTypePrefix.Bound;
 	setter_parameters: T.SetterParameters.Bound;
 	setter_parameter: T.SetterParameter.Bound;
 	method_definition_plain: T.MethodDefinitionPlain.Bound;
@@ -33911,8 +33877,6 @@ export const _factoryMap = {
 	array_type: buildArrayType,
 	tuple_type: buildTupleType,
 	readonly_type: buildReadonlyType,
-	union_type: buildUnionType,
-	intersection_type: buildIntersectionType,
 	function_type: buildFunctionType,
 	export_specifiers: buildExportSpecifiers,
 	import_specifiers: buildImportSpecifiers,
@@ -33993,6 +33957,10 @@ export const _factoryMap = {
 	for_initializer_let_const_kind: buildForInitializerLetConstKind,
 	for_initializer_var_kind: buildForInitializerVarKind,
 	for_initializer_using_kind: buildForInitializerUsingKind,
+	union_type_list: buildUnionTypeList,
+	union_type_prefix: buildUnionTypePrefix,
+	intersection_type_list: buildIntersectionTypeList,
+	intersection_type_prefix: buildIntersectionTypePrefix,
 	setter_parameters: buildSetterParameters,
 	setter_parameter: buildSetterParameter,
 	method_definition_plain: buildMethodDefinitionPlain,
@@ -34036,19 +34004,19 @@ export const builtViews: BuiltViews = Object.freeze({
 		2: withHashBangLine,
 		101: withEscapeSequence,
 		108: withPrivatePropertyIdentifier,
-		132: withCommentLine,
-		133: withCommentBlock,
-		134: withNumberHex,
-		135: withNumberFloatPoint,
-		136: withNumberFloatLeadingPoint,
-		137: withNumberFloatScientific,
-		138: withNumberLegacyOctal,
-		140: withNumberBinary,
-		141: withNumberOctal,
-		142: withNumberBigintHex,
-		143: withNumberBigintBinary,
-		144: withNumberBigintOctal,
-		145: withNumberBigintDecimal,
+		130: withCommentLine,
+		131: withCommentBlock,
+		132: withNumberHex,
+		133: withNumberFloatPoint,
+		134: withNumberFloatLeadingPoint,
+		135: withNumberFloatScientific,
+		136: withNumberLegacyOctal,
+		138: withNumberBinary,
+		139: withNumberOctal,
+		140: withNumberBigintHex,
+		141: withNumberBigintBinary,
+		142: withNumberBigintOctal,
+		143: withNumberBigintDecimal,
 		186: withProgram,
 		188: withNamespaceExport,
 		189: withExportClause,
@@ -34187,8 +34155,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		368: withArrayType,
 		369: withTupleType,
 		370: withReadonlyType,
-		371: withUnionType,
-		372: withIntersectionType,
 		373: withFunctionType,
 		374: withExportSpecifiers,
 		375: withImportSpecifiers,
@@ -34250,42 +34216,46 @@ export const builtViews: BuiltViews = Object.freeze({
 		444: withForInitializerLetConstKind,
 		445: withForInitializerVarKind,
 		446: withForInitializerUsingKind,
-		449: withSetterParameters,
-		450: withSetterParameter,
-		462: withMethodDefinitionPlain,
-		463: withMethodDefinitionGetter,
-		464: withMethodDefinitionSetter,
-		465: withMethodSignaturePlain,
-		466: withMethodSignatureGetter,
-		467: withMethodSignatureSetter,
-		468: withAbstractMethodSignaturePlain,
-		469: withAbstractMethodSignatureGetter,
-		470: withAbstractMethodSignatureSetter,
-		471: withPublicFieldDefinitionPlain,
-		472: withPublicFieldDefinitionAccessor,
-		477: withConstructorDeclaration,
-		481: withReceiverParameterDeclaration,
-		483: withFormalParametersElementsReceiver,
-		484: withFormalParametersElementsReceiverGroup,
-		512: withInterfaceBody
+		447: withUnionTypeList,
+		448: withUnionTypePrefix,
+		449: withIntersectionTypeList,
+		450: withIntersectionTypePrefix,
+		453: withSetterParameters,
+		454: withSetterParameter,
+		466: withMethodDefinitionPlain,
+		467: withMethodDefinitionGetter,
+		468: withMethodDefinitionSetter,
+		469: withMethodSignaturePlain,
+		470: withMethodSignatureGetter,
+		471: withMethodSignatureSetter,
+		472: withAbstractMethodSignaturePlain,
+		473: withAbstractMethodSignatureGetter,
+		474: withAbstractMethodSignatureSetter,
+		475: withPublicFieldDefinitionPlain,
+		476: withPublicFieldDefinitionAccessor,
+		481: withConstructorDeclaration,
+		485: withReceiverParameterDeclaration,
+		487: withFormalParametersElementsReceiver,
+		488: withFormalParametersElementsReceiverGroup,
+		518: withInterfaceBody
 	}),
 	words: Object.freeze({
 		2: 4,
 		101: 4,
 		108: 4,
-		132: 4,
-		133: 4,
-		134: 5,
-		135: 8,
-		136: 7,
-		137: 7,
-		138: 4,
-		140: 5,
-		141: 5,
+		130: 4,
+		131: 4,
+		132: 5,
+		133: 8,
+		134: 7,
+		135: 7,
+		136: 4,
+		138: 5,
+		139: 5,
+		140: 4,
+		141: 4,
 		142: 4,
 		143: 4,
-		144: 4,
-		145: 4,
 		186: 4,
 		188: 3,
 		189: 3,
@@ -34424,8 +34394,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		368: 3,
 		369: 3,
 		370: 3,
-		371: 4,
-		372: 4,
 		373: 5,
 		374: 3,
 		375: 3,
@@ -34487,42 +34455,46 @@ export const builtViews: BuiltViews = Object.freeze({
 		444: 4,
 		445: 3,
 		446: 4,
-		449: 4,
-		450: 7,
-		462: 9,
-		463: 7,
-		464: 7,
-		465: 8,
-		466: 6,
-		467: 6,
-		468: 8,
-		469: 6,
+		447: 3,
+		448: 3,
+		449: 3,
+		450: 3,
+		453: 4,
+		454: 7,
+		466: 9,
+		467: 7,
+		468: 7,
+		469: 8,
 		470: 6,
-		471: 9,
+		471: 6,
 		472: 8,
-		477: 5,
-		481: 7,
-		483: 4,
-		484: 3,
-		512: 5
+		473: 6,
+		474: 6,
+		475: 9,
+		476: 8,
+		481: 5,
+		485: 7,
+		487: 4,
+		488: 3,
+		518: 5
 	}),
 	cells: Object.freeze({
 		2: 2,
 		101: 2,
 		108: 2,
+		130: 2,
+		131: 2,
 		132: 2,
 		133: 2,
 		134: 2,
 		135: 2,
 		136: 2,
-		137: 2,
 		138: 2,
+		139: 2,
 		140: 2,
 		141: 2,
 		142: 2,
 		143: 2,
-		144: 2,
-		145: 2,
 		186: 2,
 		188: 2,
 		189: 2,
@@ -34661,8 +34633,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		368: 2,
 		369: 2,
 		370: 2,
-		371: 2,
-		372: 2,
 		373: 2,
 		374: 2,
 		375: 2,
@@ -34724,12 +34694,12 @@ export const builtViews: BuiltViews = Object.freeze({
 		444: 2,
 		445: 2,
 		446: 3,
+		447: 2,
+		448: 2,
 		449: 2,
-		450: 3,
-		462: 3,
-		463: 3,
-		464: 3,
-		465: 3,
+		450: 2,
+		453: 2,
+		454: 3,
 		466: 3,
 		467: 3,
 		468: 3,
@@ -34737,54 +34707,58 @@ export const builtViews: BuiltViews = Object.freeze({
 		470: 3,
 		471: 3,
 		472: 3,
-		477: 2,
-		481: 3,
-		483: 2,
-		484: 2,
-		512: 2
+		473: 3,
+		474: 3,
+		475: 3,
+		476: 3,
+		481: 2,
+		485: 3,
+		487: 2,
+		488: 2,
+		518: 2
 	}),
 	places: Object.freeze({
 		2: [[2, 2, 2, 4, 0, '_content']],
 		101: [[2, 2, 2, 4, 0, '_content']],
 		108: [[2, 2, 2, 4, 0, '_content']],
-		132: [[2, 2, 2, 4, 0, '_content']],
-		133: [[2, 2, 2, 4, 0, '_content']],
-		134: [
+		130: [[2, 2, 2, 4, 0, '_content']],
+		131: [[2, 2, 2, 4, 0, '_content']],
+		132: [
 			[2, 2, 2, 4, 0, '_radix_prefix'],
 			[4, 3, 2, 4, 0, '_content']
 		],
-		135: [
+		133: [
 			[2, 2, 2, 4, 0, '_integer'],
 			[4, 3, 2, 4, 0, '_fraction'],
 			[6, 4, 2, 4, 0, '_marker'],
 			[8, 5, 2, 4, 0, '_exponent_sign'],
 			[10, 6, 2, 4, 0, '_exponent']
 		],
-		136: [
+		134: [
 			[2, 2, 2, 4, 0, '_fraction'],
 			[4, 3, 2, 4, 0, '_marker'],
 			[6, 4, 2, 4, 0, '_exponent_sign'],
 			[8, 5, 2, 4, 0, '_exponent']
 		],
-		137: [
+		135: [
 			[2, 2, 2, 4, 0, '_integer'],
 			[4, 3, 2, 4, 0, '_marker'],
 			[6, 4, 2, 4, 0, '_exponent_sign'],
 			[8, 5, 2, 4, 0, '_exponent']
 		],
-		138: [[2, 2, 2, 4, 0, '_content']],
-		140: [
+		136: [[2, 2, 2, 4, 0, '_content']],
+		138: [
 			[2, 2, 2, 4, 0, '_radix_prefix'],
 			[4, 3, 2, 4, 0, '_content']
 		],
-		141: [
+		139: [
 			[2, 2, 2, 4, 0, '_radix_prefix'],
 			[4, 3, 2, 4, 0, '_content']
 		],
+		140: [[2, 2, 2, 4, 0, '_content']],
+		141: [[2, 2, 2, 4, 0, '_content']],
 		142: [[2, 2, 2, 4, 0, '_content']],
 		143: [[2, 2, 2, 4, 0, '_content']],
-		144: [[2, 2, 2, 4, 0, '_content']],
-		145: [[2, 2, 2, 4, 0, '_content']],
 		186: [
 			[2, 2, 1, 1, 0, '_shebang'],
 			[3, 3, 1, 3, 1, '_statements']
@@ -35261,14 +35235,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		368: [[2, 2, 1, 3, 0, '_element']],
 		369: [[2, 2, 1, 1, 0, '_tuple_type_members']],
 		370: [[2, 2, 1, 3, 0, '_type']],
-		371: [
-			[2, 2, 1, 3, 0, '_left'],
-			[3, 3, 1, 3, 0, '_right']
-		],
-		372: [
-			[2, 2, 1, 3, 0, '_left'],
-			[3, 3, 1, 3, 0, '_right']
-		],
 		373: [
 			[2, 2, 1, 1, 0, '_type_parameters'],
 			[3, 3, 1, 1, 0, '_parameters'],
@@ -35478,11 +35444,15 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, 0, '_async'],
 			[3, 3, 1, 1, 1, '_declarators']
 		],
-		449: [
+		447: [[2, 2, 1, 3, 1, '_types']],
+		448: [[2, 2, 1, 3, 1, '_types']],
+		449: [[2, 2, 1, 3, 1, '_types']],
+		450: [[2, 2, 1, 3, 1, '_types']],
+		453: [
 			[2, 2, 1, 1, 0, '_parameter'],
 			[3, 3, 1, 18, 0, '_trailing_comma']
 		],
-		450: [
+		454: [
 			[3, 3, 1, 1, 1, '_decorator'],
 			[4, 4, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0, '_override'],
@@ -35490,7 +35460,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, 5, 1, 3, 0, '_pattern'],
 			[6, 6, 1, 1, 0, '_type']
 		],
-		462: [
+		466: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -35504,7 +35474,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, 7, 1, 1, 0, '_return_type'],
 			[8, 8, 1, 1, 0, '_body']
 		],
-		463: [
+		467: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -35512,7 +35482,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, 5, 1, 1, 0, '_type'],
 			[6, 6, 1, 1, 0, '_body']
 		],
-		464: [
+		468: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -35520,7 +35490,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, 5, 1, 1, 0, '_parameter'],
 			[6, 6, 1, 1, 0, '_body']
 		],
-		465: [
+		469: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -35533,21 +35503,21 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_parameters'],
 			[7, 7, 1, 1, 0, '_return_type']
 		],
-		466: [
+		470: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
 			[4, 4, 1, 1, 0, '_name'],
 			[5, 5, 1, 1, 0, '_type']
 		],
-		467: [
+		471: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
 			[4, 4, 1, 1, 0, '_name'],
 			[5, 5, 1, 1, 0, '_parameter']
 		],
-		468: [
+		472: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[2, 1, '_generator'],
@@ -35557,19 +35527,19 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_parameters'],
 			[7, 7, 1, 1, 0, '_return_type']
 		],
-		469: [
+		473: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[4, 4, 1, 1, 0, '_name'],
 			[5, 5, 1, 1, 0, '_type']
 		],
-		470: [
+		474: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[4, 4, 1, 1, 0, '_name'],
 			[5, 5, 1, 1, 0, '_parameter']
 		],
-		471: [
+		475: [
 			[3, 3, 1, 1, 1, '_decorator'],
 			[2, 0, '_ambient'],
 			[4, 4, 1, 2, 0, '_accessibility_modifier'],
@@ -35582,7 +35552,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, 7, 1, 1, 0, '_type'],
 			[8, 8, 1, 3, 0, '_value']
 		],
-		472: [
+		476: [
 			[3, 3, 1, 1, 1, '_decorator'],
 			[4, 4, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0, '_static'],
@@ -35592,12 +35562,12 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_type'],
 			[7, 7, 1, 3, 0, '_value']
 		],
-		477: [
+		481: [
 			[2, 2, 1, 2, 0, '_accessibility_modifier'],
 			[3, 3, 1, 1, 0, '_parameters'],
 			[4, 4, 1, 1, 0, '_body']
 		],
-		481: [
+		485: [
 			[3, 3, 1, 1, 1, '_decorator'],
 			[4, 4, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0, '_override'],
@@ -35605,12 +35575,12 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, 5, 1, 1, 0, '_type'],
 			[6, 6, 1, 3, 0, '_value']
 		],
-		483: [
+		487: [
 			[2, 2, 1, 1, 0, '_receiver'],
 			[3, 3, 1, 1, 0, '_formal_parameters_elements_receiver_group']
 		],
-		484: [[2, 2, 1, 1, 0, '_elements']],
-		512: [
+		488: [[2, 2, 1, 1, 0, '_elements']],
+		518: [
 			[2, 2, 1, 2, 0, '_opening'],
 			[3, 3, 1, 1, 0, '_members'],
 			[4, 4, 1, 2, 0, '_closing']
@@ -35622,7 +35592,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		100: leafUnescapedSingleStringFragment,
 		106: leafRegexPattern,
 		107: leafRegexFlags,
-		139: leafNumberDecimal,
+		137: leafNumberDecimal,
 		172: leafTemplateChars,
 		173: leafTernaryQmark,
 		174: leafHtmlComment,

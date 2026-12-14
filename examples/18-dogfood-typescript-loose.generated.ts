@@ -315,10 +315,7 @@ export function rebuildFormatLoose() {
 			name: "rebaseTriviaItems",
 			parameters: ts.build.formalParametersElements(ts.build.requiredParameter({
 				name: "trivia",
-				type: ts.build.readonlyType(ts.build.unionType({
-					left: ts.build.arrayType("FormatTrivia"),
-					right: ts.build.literalType(ts.kinds.Undefined),
-				})),
+				type: ts.build.unionTypeList(ts.build.readonlyType(ts.build.arrayType("FormatTrivia")), ts.build.literalType(ts.kinds.Undefined)),
 			}), ts.build.requiredParameter({
 				name: "editStart",
 				type: ts.kinds.NumberKeyword,
@@ -326,10 +323,7 @@ export function rebuildFormatLoose() {
 				name: "delta",
 				type: ts.kinds.NumberKeyword,
 			})),
-			returnType: ts.build.unionType({
-				left: ts.build.arrayType("FormatTrivia"),
-				right: ts.build.literalType(ts.kinds.Undefined),
-			}),
+			returnType: ts.build.unionTypeList(ts.build.arrayType("FormatTrivia"), ts.build.literalType(ts.kinds.Undefined)),
 			body: [ts.build.ifStatement({
 				condition: ts.build.parenthesizedExpressionTyped({
 					expression: ts.build.unaryExpression({
@@ -396,13 +390,10 @@ export function rebuildFormatLoose() {
 			name: "rebaseKinds",
 			parameters: ts.build.formalParametersElements(ts.build.requiredParameter({
 				name: "kinds",
-				type: ts.build.unionType({
-					left: ts.build.genericType({
-						name: "Record",
-						typeArguments: [ts.kinds.StringKeyword, "FormatRecord"],
-					}),
-					right: ts.build.literalType(ts.kinds.Undefined),
-				}),
+				type: ts.build.unionTypeList(ts.build.genericType({
+					name: "Record",
+					typeArguments: [ts.kinds.StringKeyword, "FormatRecord"],
+				}), ts.build.literalType(ts.kinds.Undefined)),
 			}), ts.build.requiredParameter({
 				name: "editStart",
 				type: ts.kinds.NumberKeyword,
@@ -410,13 +401,10 @@ export function rebuildFormatLoose() {
 				name: "delta",
 				type: ts.kinds.NumberKeyword,
 			})),
-			returnType: ts.build.unionType({
-				left: ts.build.genericType({
-					name: "Record",
-					typeArguments: [ts.kinds.StringKeyword, "FormatRecord"],
-				}),
-				right: ts.build.literalType(ts.kinds.Undefined),
-			}),
+			returnType: ts.build.unionTypeList(ts.build.genericType({
+				name: "Record",
+				typeArguments: [ts.kinds.StringKeyword, "FormatRecord"],
+			}), ts.build.literalType(ts.kinds.Undefined)),
 			body: [ts.build.ifStatement({
 				condition: ts.build.parenthesizedExpressionTyped({
 					expression: ts.build.unaryExpression({

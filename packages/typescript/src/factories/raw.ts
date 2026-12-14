@@ -170,8 +170,6 @@ export const buildIndexSignature = dispatched(() => backend().buildIndexSignatur
 export const buildArrayType = dispatched(() => backend().buildArrayType);
 export const buildTupleType = dispatched(() => backend().buildTupleType);
 export const buildReadonlyType = dispatched(() => backend().buildReadonlyType);
-export const buildUnionType = dispatched(() => backend().buildUnionType);
-export const buildIntersectionType = dispatched(() => backend().buildIntersectionType);
 export const buildFunctionType = dispatched(() => backend().buildFunctionType);
 export const buildExportSpecifiers = dispatched(() => backend().buildExportSpecifiers);
 export const buildImportSpecifiers = dispatched(() => backend().buildImportSpecifiers);
@@ -262,6 +260,10 @@ export const buildForDeclarationUsingKind = dispatched(() => backend().buildForD
 export const buildForInitializerLetConstKind = dispatched(() => backend().buildForInitializerLetConstKind);
 export const buildForInitializerVarKind = dispatched(() => backend().buildForInitializerVarKind);
 export const buildForInitializerUsingKind = dispatched(() => backend().buildForInitializerUsingKind);
+export const buildUnionTypeList = dispatched(() => backend().buildUnionTypeList);
+export const buildUnionTypePrefix = dispatched(() => backend().buildUnionTypePrefix);
+export const buildIntersectionTypeList = dispatched(() => backend().buildIntersectionTypeList);
+export const buildIntersectionTypePrefix = dispatched(() => backend().buildIntersectionTypePrefix);
 export const buildSetterParameters = dispatched(() => backend().buildSetterParameters);
 export const buildSetterParameter = dispatched(() => backend().buildSetterParameter);
 export const buildMethodDefinitionPlain = dispatched(() => backend().buildMethodDefinitionPlain);
@@ -458,8 +460,6 @@ export const _factoryMap = {
 	array_type: buildArrayType,
 	tuple_type: buildTupleType,
 	readonly_type: buildReadonlyType,
-	union_type: buildUnionType,
-	intersection_type: buildIntersectionType,
 	function_type: buildFunctionType,
 	export_specifiers: buildExportSpecifiers,
 	import_specifiers: buildImportSpecifiers,
@@ -540,6 +540,10 @@ export const _factoryMap = {
 	for_initializer_let_const_kind: buildForInitializerLetConstKind,
 	for_initializer_var_kind: buildForInitializerVarKind,
 	for_initializer_using_kind: buildForInitializerUsingKind,
+	union_type_list: buildUnionTypeList,
+	union_type_prefix: buildUnionTypePrefix,
+	intersection_type_list: buildIntersectionTypeList,
+	intersection_type_prefix: buildIntersectionTypePrefix,
 	setter_parameters: buildSetterParameters,
 	setter_parameter: buildSetterParameter,
 	method_definition_plain: buildMethodDefinitionPlain,

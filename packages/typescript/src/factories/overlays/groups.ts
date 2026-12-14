@@ -69,8 +69,8 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly lookup: Builders['buildLookupType'];
 		readonly conditional: Builders['buildConditionalType'];
 		readonly templateLiteral: Builders['buildTemplateLiteralType'];
-		readonly intersection: Builders['buildIntersectionType'];
-		readonly union: Builders['buildUnionType'];
+		readonly intersection: Overlay.Routes<Builders>['intersectionType'];
+		readonly union: Overlay.Routes<Builders>['unionType'];
 		readonly mapped: Builders['buildMappedType'];
 	};
 	readonly layout: {

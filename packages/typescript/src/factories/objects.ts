@@ -12203,10 +12203,12 @@ export function objectTypeQuery$with$expression(this: WithMembers, ...args: unkn
 	return callSetter(this, 'expression', args);
 }
 
-export function buildIndexTypeQuery<V extends Admit<T.PrimaryType>>(
+export function buildIndexTypeQuery<V extends Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>(
 	value: V & RefuseUndeclared<V>
 ): T.IndexTypeQuery.Bound;
-export function buildIndexTypeQuery(value: Admit<T.PrimaryType>): T.IndexTypeQuery.Bound {
+export function buildIndexTypeQuery(
+	value: Admit<T.PrimaryType | T.ReadonlyType | T.InferType>
+): T.IndexTypeQuery.Bound {
 	const _type = rejectReservedText(
 		kindIdStorage<NonNullable<T.IndexTypeQuery['_type']>>(value),
 		'IndexTypeQuery.type',
@@ -12241,7 +12243,7 @@ function buildIndexTypeQuery$with(node: Held, setter: string, args: readonly unk
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.PrimaryType>>) =>
+			return applySetter(args, (value: Admit<NonNullable<T.PrimaryType | T.ReadonlyType | T.InferType>>) =>
 				rebuilt(node, handle, () => buildIndexTypeQuery(value))
 			);
 	}
@@ -14127,152 +14129,6 @@ export function objectReadonlyType$type(this: Held & Readonly<Record<string, unk
 }
 export function objectReadonlyType$with$type(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'type', args);
-}
-
-export function buildUnionType<
-	LeftSlot extends T.UnionType.Config['left'],
-	RightSlot extends T.UnionType.Config['right']
->(config: RefusingConfig<T.UnionType.Config, { left: LeftSlot; right: RightSlot }>): T.UnionType.Bound;
-export function buildUnionType(config: T.UnionType.Config): T.UnionType.Bound {
-	currentHandle()?.admit?.(TSKindId.UnionType, [config]);
-	const _left = rejectReservedText(
-		kindIdStorage<NonNullable<T.UnionType['_left']>>(config.left),
-		'UnionType.left',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const _right = rejectReservedText(
-		kindIdStorage<NonNullable<T.UnionType['_right']>>(config.right),
-		'UnionType.right',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'union_type', { left: _left, right: _right });
-	const node = {
-		$type: TSKindId.UnionType as const,
-		_left,
-		_right,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		left: objectUnionType$left,
-		right: objectUnionType$right,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildUnionType$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { left: objectUnionType$with$left, right: objectUnionType$with$right, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.UnionType.Bound;
-}
-
-function buildUnionType$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.UnionType.Config;
-	switch (setter) {
-		case 'left':
-			return applySetter(args, (value?: Admit<NonNullable<T.UnionType.Config>['left']>) =>
-				rebuilt(node, handle, () => buildUnionType({ ...config, left: value }))
-			);
-		case 'right':
-			return applySetter(args, (value: Admit<NonNullable<T.UnionType.Config>['right']>) =>
-				rebuilt(node, handle, () => buildUnionType({ ...config, right: value }))
-			);
-	}
-	throw new Error(`union_type has no $with.${setter}`);
-}
-export function objectUnionType$left(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_left');
-}
-export function objectUnionType$right(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_right');
-}
-export function objectUnionType$with$left(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'left', args);
-}
-export function objectUnionType$with$right(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'right', args);
-}
-
-export function buildIntersectionType<
-	LeftSlot extends T.IntersectionType.Config['left'],
-	RightSlot extends T.IntersectionType.Config['right']
->(config: RefusingConfig<T.IntersectionType.Config, { left: LeftSlot; right: RightSlot }>): T.IntersectionType.Bound;
-export function buildIntersectionType(config: T.IntersectionType.Config): T.IntersectionType.Bound {
-	currentHandle()?.admit?.(TSKindId.IntersectionType, [config]);
-	const _left = rejectReservedText(
-		kindIdStorage<NonNullable<T.IntersectionType['_left']>>(config.left),
-		'IntersectionType.left',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const _right = rejectReservedText(
-		kindIdStorage<NonNullable<T.IntersectionType['_right']>>(config.right),
-		'IntersectionType.right',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'intersection_type', { left: _left, right: _right });
-	const node = {
-		$type: TSKindId.IntersectionType as const,
-		_left,
-		_right,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		left: objectIntersectionType$left,
-		right: objectIntersectionType$right,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildIntersectionType$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { left: objectIntersectionType$with$left, right: objectIntersectionType$with$right, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.IntersectionType.Bound;
-}
-
-function buildIntersectionType$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.IntersectionType.Config;
-	switch (setter) {
-		case 'left':
-			return applySetter(args, (value?: Admit<NonNullable<T.IntersectionType.Config>['left']>) =>
-				rebuilt(node, handle, () => buildIntersectionType({ ...config, left: value }))
-			);
-		case 'right':
-			return applySetter(args, (value: Admit<NonNullable<T.IntersectionType.Config>['right']>) =>
-				rebuilt(node, handle, () => buildIntersectionType({ ...config, right: value }))
-			);
-	}
-	throw new Error(`intersection_type has no $with.${setter}`);
-}
-export function objectIntersectionType$left(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_left');
-}
-export function objectIntersectionType$right(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_right');
-}
-export function objectIntersectionType$with$left(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'left', args);
-}
-export function objectIntersectionType$with$right(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'right', args);
 }
 
 export function buildFunctionType<
@@ -21375,6 +21231,204 @@ export function objectForInitializerUsingKind$with$declarators(this: WithMembers
 	return callSetter(this, 'declarators', args);
 }
 
+export function buildUnionTypeList<A extends NonEmptyArray<Admit<T.Type>>>(
+	...children: A & RefuseUndeclared<A>
+): T.UnionTypeList.Bound;
+export function buildUnionTypeList(...children: NonEmptyArray<Admit<T.Type>>): T.UnionTypeList.Bound {
+	currentHandle()?.admit?.(TSKindId.UnionTypeList, children);
+	const _types = rejectReservedText(children, 'UnionTypeList.types', TSKindId.Identifier, _reservedWordset_global);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'union_type_list', { types: _types });
+	const node = {
+		$type: TSKindId.UnionTypeList as const,
+		_types,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		types: objectUnionTypeList$types,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildUnionTypeList$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { types: objectUnionTypeList$with$types, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.UnionTypeList.Bound;
+}
+
+function buildUnionTypeList$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'types':
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
+				rebuilt(node, handle, () => buildUnionTypeList(...restItems('types', vs)))
+			);
+	}
+	throw new Error(`union_type_list has no $with.${setter}`);
+}
+export function objectUnionTypeList$types(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlots(this, '_types');
+}
+export function objectUnionTypeList$with$types(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'types', args);
+}
+
+export function buildUnionTypePrefix<A extends NonEmptyArray<Admit<T.Type>>>(
+	...children: A & RefuseUndeclared<A>
+): T.UnionTypePrefix.Bound;
+export function buildUnionTypePrefix(...children: NonEmptyArray<Admit<T.Type>>): T.UnionTypePrefix.Bound {
+	currentHandle()?.admit?.(TSKindId.UnionTypePrefix, children);
+	const _types = rejectReservedText(children, 'UnionTypePrefix.types', TSKindId.Identifier, _reservedWordset_global);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'union_type_prefix', { types: _types });
+	const node = {
+		$type: TSKindId.UnionTypePrefix as const,
+		_types,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		types: objectUnionTypePrefix$types,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildUnionTypePrefix$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { types: objectUnionTypePrefix$with$types, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.UnionTypePrefix.Bound;
+}
+
+function buildUnionTypePrefix$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'types':
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
+				rebuilt(node, handle, () => buildUnionTypePrefix(...restItems('types', vs)))
+			);
+	}
+	throw new Error(`union_type_prefix has no $with.${setter}`);
+}
+export function objectUnionTypePrefix$types(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlots(this, '_types');
+}
+export function objectUnionTypePrefix$with$types(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'types', args);
+}
+
+export function buildIntersectionTypeList<A extends NonEmptyArray<Admit<T.Type>>>(
+	...children: A & RefuseUndeclared<A>
+): T.IntersectionTypeList.Bound;
+export function buildIntersectionTypeList(...children: NonEmptyArray<Admit<T.Type>>): T.IntersectionTypeList.Bound {
+	currentHandle()?.admit?.(TSKindId.IntersectionTypeList, children);
+	const _types = rejectReservedText(
+		children,
+		'IntersectionTypeList.types',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'intersection_type_list', { types: _types });
+	const node = {
+		$type: TSKindId.IntersectionTypeList as const,
+		_types,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		types: objectIntersectionTypeList$types,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildIntersectionTypeList$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { types: objectIntersectionTypeList$with$types, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.IntersectionTypeList.Bound;
+}
+
+function buildIntersectionTypeList$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'types':
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
+				rebuilt(node, handle, () => buildIntersectionTypeList(...restItems('types', vs)))
+			);
+	}
+	throw new Error(`intersection_type_list has no $with.${setter}`);
+}
+export function objectIntersectionTypeList$types(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlots(this, '_types');
+}
+export function objectIntersectionTypeList$with$types(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'types', args);
+}
+
+export function buildIntersectionTypePrefix<A extends NonEmptyArray<Admit<T.Type>>>(
+	...children: A & RefuseUndeclared<A>
+): T.IntersectionTypePrefix.Bound;
+export function buildIntersectionTypePrefix(...children: NonEmptyArray<Admit<T.Type>>): T.IntersectionTypePrefix.Bound {
+	currentHandle()?.admit?.(TSKindId.IntersectionTypePrefix, children);
+	const _types = rejectReservedText(
+		children,
+		'IntersectionTypePrefix.types',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'intersection_type_prefix', { types: _types });
+	const node = {
+		$type: TSKindId.IntersectionTypePrefix as const,
+		_types,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		types: objectIntersectionTypePrefix$types,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildIntersectionTypePrefix$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { types: objectIntersectionTypePrefix$with$types, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.IntersectionTypePrefix.Bound;
+}
+
+function buildIntersectionTypePrefix$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'types':
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
+				rebuilt(node, handle, () => buildIntersectionTypePrefix(...restItems('types', vs)))
+			);
+	}
+	throw new Error(`intersection_type_prefix has no $with.${setter}`);
+}
+export function objectIntersectionTypePrefix$types(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlots(this, '_types');
+}
+export function objectIntersectionTypePrefix$with$types(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'types', args);
+}
+
 export function buildSetterParameters<V extends Admit<T.SetterParameter>>(
 	value: V & RefuseUndeclared<V>,
 	options?: T.SetterParameters.Options
@@ -25170,8 +25224,6 @@ export type FluentKindMap = {
 	array_type: T.ArrayType.Bound;
 	tuple_type: T.TupleType.Bound;
 	readonly_type: T.ReadonlyType.Bound;
-	union_type: T.UnionType.Bound;
-	intersection_type: T.IntersectionType.Bound;
 	function_type: T.FunctionType.Bound;
 	export_specifiers: T.ExportSpecifiers.Bound;
 	import_specifiers: T.ImportSpecifiers.Bound;
@@ -25252,6 +25304,10 @@ export type FluentKindMap = {
 	for_initializer_let_const_kind: T.ForInitializerLetConstKind.Bound;
 	for_initializer_var_kind: T.ForInitializerVarKind.Bound;
 	for_initializer_using_kind: T.ForInitializerUsingKind.Bound;
+	union_type_list: T.UnionTypeList.Bound;
+	union_type_prefix: T.UnionTypePrefix.Bound;
+	intersection_type_list: T.IntersectionTypeList.Bound;
+	intersection_type_prefix: T.IntersectionTypePrefix.Bound;
 	setter_parameters: T.SetterParameters.Bound;
 	setter_parameter: T.SetterParameter.Bound;
 	method_definition_plain: T.MethodDefinitionPlain.Bound;
@@ -25445,8 +25501,6 @@ export const _factoryMap = {
 	array_type: buildArrayType,
 	tuple_type: buildTupleType,
 	readonly_type: buildReadonlyType,
-	union_type: buildUnionType,
-	intersection_type: buildIntersectionType,
 	function_type: buildFunctionType,
 	export_specifiers: buildExportSpecifiers,
 	import_specifiers: buildImportSpecifiers,
@@ -25527,6 +25581,10 @@ export const _factoryMap = {
 	for_initializer_let_const_kind: buildForInitializerLetConstKind,
 	for_initializer_var_kind: buildForInitializerVarKind,
 	for_initializer_using_kind: buildForInitializerUsingKind,
+	union_type_list: buildUnionTypeList,
+	union_type_prefix: buildUnionTypePrefix,
+	intersection_type_list: buildIntersectionTypeList,
+	intersection_type_prefix: buildIntersectionTypePrefix,
 	setter_parameters: buildSetterParameters,
 	setter_parameter: buildSetterParameter,
 	method_definition_plain: buildMethodDefinitionPlain,

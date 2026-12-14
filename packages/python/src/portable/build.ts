@@ -4983,9 +4983,9 @@ const declaration_function$170_returnType = (value: declaration_function$170_ret
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
-					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
-					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 210, 211, 212, 213,
+					214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+					252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -6274,7 +6274,7 @@ const declaration_function$170_typeParameters$item = (value: declaration_functio
 			return unbuilt('declaration.function.typeParameters', value);
 	}
 };
-type declaration_member_constructor$318_decorators$Item =
+type declaration_member_constructor$319_decorators$Item =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
 	| Text<PythonMap, 'literal.number.integer.imaginary'>
@@ -6532,7 +6532,7 @@ type declaration_member_constructor$318_decorators$Item =
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
 	| PythonMap['narrowings']['declaration.member.constructor']['decorators']['pattern.rest'];
-const declaration_member_constructor$318_decorators = (value: declaration_member_constructor$318_decorators$Item) => {
+const declaration_member_constructor$319_decorators = (value: declaration_member_constructor$319_decorators$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.decorator(b.identifier(value));
 		return b.decorator(b.identifier(value));
@@ -6820,7 +6820,7 @@ const declaration_member_constructor$318_decorators = (value: declaration_member
 			return unbuilt('declaration.member.constructor.decorators', value);
 	}
 };
-type declaration_member_constructor$318_doc$Item =
+type declaration_member_constructor$319_doc$Item =
 	| string
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
@@ -6893,7 +6893,7 @@ type declaration_member_constructor$318_doc$Item =
 			readonly $path: 'literal.number.integer.big';
 			readonly $value: bigint;
 	  };
-const declaration_member_constructor$318_doc = (value: declaration_member_constructor$318_doc$Item) => {
+const declaration_member_constructor$319_doc = (value: declaration_member_constructor$319_doc$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.suiteBlock(
@@ -7157,7 +7157,7 @@ const declaration_member_constructor$318_doc = (value: declaration_member_constr
 			return unbuilt('declaration.member.constructor.doc', value);
 	}
 };
-type declaration_member_constructor$318_parameters$item$Item =
+type declaration_member_constructor$319_parameters$item$Item =
 	| '*'
 	| '/'
 	| Text<PythonMap, 'identifier'>
@@ -7175,8 +7175,8 @@ type declaration_member_constructor$318_parameters$item$Item =
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple'];
-const declaration_member_constructor$318_parameters$item = (
-	value: declaration_member_constructor$318_parameters$item$Item
+const declaration_member_constructor$319_parameters$item = (
+	value: declaration_member_constructor$319_parameters$item$Item
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -7219,7 +7219,7 @@ const declaration_member_constructor$318_parameters$item = (
 			return unbuilt('declaration.member.constructor.parameters', value);
 	}
 };
-type declaration_member_constructor$318_returnType$Item =
+type declaration_member_constructor$319_returnType$Item =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
 	| Text<PythonMap, 'literal.number.integer.imaginary'>
@@ -7493,7 +7493,7 @@ type declaration_member_constructor$318_returnType$Item =
 	| BuildInput<PythonMap, 'type.union'>
 	| TailInput<PythonMap, 'type.union', 'union'>
 	| PythonMap['nodes']['type.union'];
-const declaration_member_constructor$318_returnType = (value: declaration_member_constructor$318_returnType$Item) => {
+const declaration_member_constructor$319_returnType = (value: declaration_member_constructor$319_returnType$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
 		return b.type(b.identifier(value));
@@ -7516,9 +7516,9 @@ const declaration_member_constructor$318_returnType = (value: declaration_member
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
-					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
-					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 210, 211, 212, 213,
+					214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+					252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -7796,7 +7796,7 @@ const declaration_member_constructor$318_returnType = (value: declaration_member
 			return unbuilt('declaration.member.constructor.returnType', value);
 	}
 };
-type declaration_member_constructor$318_statements$item$Item =
+type declaration_member_constructor$319_statements$item$Item =
 	| 'break'
 	| 'continue'
 	| 'pass'
@@ -8174,8 +8174,8 @@ type declaration_member_constructor$318_statements$item$Item =
 	| BuildInput<PythonMap, 'statement.try'>
 	| TailInput<PythonMap, 'statement.try', 'try'>
 	| PythonMap['nodes']['statement.try'];
-const declaration_member_constructor$318_statements$item = (
-	value: declaration_member_constructor$318_statements$item$Item
+const declaration_member_constructor$319_statements$item = (
+	value: declaration_member_constructor$319_statements$item$Item
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -8739,7 +8739,7 @@ const declaration_member_constructor$318_statements$item = (
 			return unbuilt('declaration.member.constructor.statements', value);
 	}
 };
-type declaration_member_constructor$318_typeParameters$Item =
+type declaration_member_constructor$319_typeParameters$Item =
 	| BuildInput<PythonMap, 'declaration.type_parameter'>
 	| TailInput<PythonMap, 'declaration.type_parameter', 'type_parameter'>
 	| PythonMap['nodes']['declaration.type_parameter']
@@ -8749,8 +8749,8 @@ type declaration_member_constructor$318_typeParameters$Item =
 	| BuildInput<PythonMap, 'declaration.type_parameter.variadic'>
 	| TailInput<PythonMap, 'declaration.type_parameter.variadic', 'variadic'>
 	| PythonMap['nodes']['declaration.type_parameter.variadic'];
-const declaration_member_constructor$318_typeParameters = (
-	value: declaration_member_constructor$318_typeParameters$Item
+const declaration_member_constructor$319_typeParameters = (
+	value: declaration_member_constructor$319_typeParameters$Item
 ) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.constructor.typeParameters', value);
@@ -8779,7 +8779,7 @@ const declaration_member_constructor$318_typeParameters = (
 			return unbuilt('declaration.member.constructor.typeParameters', value);
 	}
 };
-type declaration_member_constructor$318_typeParameters$item$Item =
+type declaration_member_constructor$319_typeParameters$item$Item =
 	| BuildInput<PythonMap, 'declaration.type_parameter'>
 	| TailInput<PythonMap, 'declaration.type_parameter', 'type_parameter'>
 	| PythonMap['nodes']['declaration.type_parameter']
@@ -8789,8 +8789,8 @@ type declaration_member_constructor$318_typeParameters$item$Item =
 	| BuildInput<PythonMap, 'declaration.type_parameter.variadic'>
 	| TailInput<PythonMap, 'declaration.type_parameter.variadic', 'variadic'>
 	| PythonMap['nodes']['declaration.type_parameter.variadic'];
-const declaration_member_constructor$318_typeParameters$item = (
-	value: declaration_member_constructor$318_typeParameters$item$Item
+const declaration_member_constructor$319_typeParameters$item = (
+	value: declaration_member_constructor$319_typeParameters$item$Item
 ) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.constructor.typeParameters', value);
@@ -8819,7 +8819,7 @@ const declaration_member_constructor$318_typeParameters$item = (
 			return unbuilt('declaration.member.constructor.typeParameters', value);
 	}
 };
-type declaration_member_property_getter$361_decorators$Item =
+type declaration_member_property_getter$363_decorators$Item =
 	| Text<PythonMap, 'identifier'>
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
@@ -8845,8 +8845,8 @@ type declaration_member_property_getter$361_decorators$Item =
 			readonly $path: 'literal.number.integer.big';
 			readonly $value: bigint;
 	  };
-const declaration_member_property_getter$361_decorators = (
-	value: declaration_member_property_getter$361_decorators$Item
+const declaration_member_property_getter$363_decorators = (
+	value: declaration_member_property_getter$363_decorators$Item
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.decorator(b.identifier(value));
@@ -8924,7 +8924,7 @@ const declaration_member_property_getter$361_decorators = (
 			return unbuilt('declaration.member.property.getter.decorators', value);
 	}
 };
-type declaration_member_property_getter$361_doc$Item =
+type declaration_member_property_getter$363_doc$Item =
 	| string
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
@@ -8997,7 +8997,7 @@ type declaration_member_property_getter$361_doc$Item =
 			readonly $path: 'literal.number.integer.big';
 			readonly $value: bigint;
 	  };
-const declaration_member_property_getter$361_doc = (value: declaration_member_property_getter$361_doc$Item) => {
+const declaration_member_property_getter$363_doc = (value: declaration_member_property_getter$363_doc$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.suiteBlock(
@@ -9261,11 +9261,11 @@ const declaration_member_property_getter$361_doc = (value: declaration_member_pr
 			return unbuilt('declaration.member.property.getter.doc', value);
 	}
 };
-type declaration_member_property_getter$361_name$Item =
+type declaration_member_property_getter$363_name$Item =
 	| Text<PythonMap, 'identifier'>
 	| BuildInput<PythonMap, 'identifier'>
 	| PythonMap['nodes']['identifier'];
-const declaration_member_property_getter$361_name = (value: declaration_member_property_getter$361_name$Item) => {
+const declaration_member_property_getter$363_name = (value: declaration_member_property_getter$363_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
@@ -9284,7 +9284,7 @@ const declaration_member_property_getter$361_name = (value: declaration_member_p
 			return unbuilt('declaration.member.property.getter.name', value);
 	}
 };
-type declaration_member_property_getter$361_statements$item$Item =
+type declaration_member_property_getter$363_statements$item$Item =
 	| 'break'
 	| 'continue'
 	| 'pass'
@@ -9662,8 +9662,8 @@ type declaration_member_property_getter$361_statements$item$Item =
 	| BuildInput<PythonMap, 'statement.try'>
 	| TailInput<PythonMap, 'statement.try', 'try'>
 	| PythonMap['nodes']['statement.try'];
-const declaration_member_property_getter$361_statements$item = (
-	value: declaration_member_property_getter$361_statements$item$Item
+const declaration_member_property_getter$363_statements$item = (
+	value: declaration_member_property_getter$363_statements$item$Item
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -10227,7 +10227,7 @@ const declaration_member_property_getter$361_statements$item = (
 			return unbuilt('declaration.member.property.getter.statements', value);
 	}
 };
-type declaration_member_property_getter$361_type$Item =
+type declaration_member_property_getter$363_type$Item =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
 	| Text<PythonMap, 'literal.number.integer.imaginary'>
@@ -10501,7 +10501,7 @@ type declaration_member_property_getter$361_type$Item =
 	| BuildInput<PythonMap, 'type.union'>
 	| TailInput<PythonMap, 'type.union', 'union'>
 	| PythonMap['nodes']['type.union'];
-const declaration_member_property_getter$361_type = (value: declaration_member_property_getter$361_type$Item) => {
+const declaration_member_property_getter$363_type = (value: declaration_member_property_getter$363_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
 		return b.type(b.identifier(value));
@@ -10524,9 +10524,9 @@ const declaration_member_property_getter$361_type = (value: declaration_member_p
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
-					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
-					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 210, 211, 212, 213,
+					214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+					252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -10804,7 +10804,7 @@ const declaration_member_property_getter$361_type = (value: declaration_member_p
 			return unbuilt('declaration.member.property.getter.type', value);
 	}
 };
-type declaration_member_property_getter$361_typeParameters$item$Item =
+type declaration_member_property_getter$363_typeParameters$item$Item =
 	| BuildInput<PythonMap, 'declaration.type_parameter'>
 	| TailInput<PythonMap, 'declaration.type_parameter', 'type_parameter'>
 	| PythonMap['nodes']['declaration.type_parameter']
@@ -10814,8 +10814,8 @@ type declaration_member_property_getter$361_typeParameters$item$Item =
 	| BuildInput<PythonMap, 'declaration.type_parameter.variadic'>
 	| TailInput<PythonMap, 'declaration.type_parameter.variadic', 'variadic'>
 	| PythonMap['nodes']['declaration.type_parameter.variadic'];
-const declaration_member_property_getter$361_typeParameters$item = (
-	value: declaration_member_property_getter$361_typeParameters$item$Item
+const declaration_member_property_getter$363_typeParameters$item = (
+	value: declaration_member_property_getter$363_typeParameters$item$Item
 ) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.property.getter.typeParameters', value);
@@ -10844,7 +10844,7 @@ const declaration_member_property_getter$361_typeParameters$item = (
 			return unbuilt('declaration.member.property.getter.typeParameters', value);
 	}
 };
-type declaration_member_property_setter$361_decorators$Item =
+type declaration_member_property_setter$363_decorators$Item =
 	| Text<PythonMap, 'identifier'>
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
@@ -10870,8 +10870,8 @@ type declaration_member_property_setter$361_decorators$Item =
 			readonly $path: 'literal.number.integer.big';
 			readonly $value: bigint;
 	  };
-const declaration_member_property_setter$361_decorators = (
-	value: declaration_member_property_setter$361_decorators$Item
+const declaration_member_property_setter$363_decorators = (
+	value: declaration_member_property_setter$363_decorators$Item
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.decorator(b.identifier(value));
@@ -10949,7 +10949,7 @@ const declaration_member_property_setter$361_decorators = (
 			return unbuilt('declaration.member.property.setter.decorators', value);
 	}
 };
-type declaration_member_property_setter$361_doc$Item =
+type declaration_member_property_setter$363_doc$Item =
 	| string
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
@@ -11022,7 +11022,7 @@ type declaration_member_property_setter$361_doc$Item =
 			readonly $path: 'literal.number.integer.big';
 			readonly $value: bigint;
 	  };
-const declaration_member_property_setter$361_doc = (value: declaration_member_property_setter$361_doc$Item) => {
+const declaration_member_property_setter$363_doc = (value: declaration_member_property_setter$363_doc$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.suiteBlock(
@@ -11286,11 +11286,11 @@ const declaration_member_property_setter$361_doc = (value: declaration_member_pr
 			return unbuilt('declaration.member.property.setter.doc', value);
 	}
 };
-type declaration_member_property_setter$361_name$Item =
+type declaration_member_property_setter$363_name$Item =
 	| Text<PythonMap, 'identifier'>
 	| BuildInput<PythonMap, 'identifier'>
 	| PythonMap['nodes']['identifier'];
-const declaration_member_property_setter$361_name = (value: declaration_member_property_setter$361_name$Item) => {
+const declaration_member_property_setter$363_name = (value: declaration_member_property_setter$363_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
@@ -11309,7 +11309,7 @@ const declaration_member_property_setter$361_name = (value: declaration_member_p
 			return unbuilt('declaration.member.property.setter.name', value);
 	}
 };
-type declaration_member_property_setter$361_parameters$item$Item =
+type declaration_member_property_setter$363_parameters$item$Item =
 	| '*'
 	| '/'
 	| Text<PythonMap, 'identifier'>
@@ -11327,8 +11327,8 @@ type declaration_member_property_setter$361_parameters$item$Item =
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple'];
-const declaration_member_property_setter$361_parameters$item = (
-	value: declaration_member_property_setter$361_parameters$item$Item
+const declaration_member_property_setter$363_parameters$item = (
+	value: declaration_member_property_setter$363_parameters$item$Item
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -11374,7 +11374,7 @@ const declaration_member_property_setter$361_parameters$item = (
 			return unbuilt('declaration.member.property.setter.parameters', value);
 	}
 };
-type declaration_member_property_setter$361_returnType$Item =
+type declaration_member_property_setter$363_returnType$Item =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
 	| Text<PythonMap, 'literal.number.integer.imaginary'>
@@ -11648,8 +11648,8 @@ type declaration_member_property_setter$361_returnType$Item =
 	| BuildInput<PythonMap, 'type.union'>
 	| TailInput<PythonMap, 'type.union', 'union'>
 	| PythonMap['nodes']['type.union'];
-const declaration_member_property_setter$361_returnType = (
-	value: declaration_member_property_setter$361_returnType$Item
+const declaration_member_property_setter$363_returnType = (
+	value: declaration_member_property_setter$363_returnType$Item
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
@@ -11673,9 +11673,9 @@ const declaration_member_property_setter$361_returnType = (
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
-					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
-					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 210, 211, 212, 213,
+					214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+					252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -11953,7 +11953,7 @@ const declaration_member_property_setter$361_returnType = (
 			return unbuilt('declaration.member.property.setter.returnType', value);
 	}
 };
-type declaration_member_property_setter$361_statements$item$Item =
+type declaration_member_property_setter$363_statements$item$Item =
 	| 'break'
 	| 'continue'
 	| 'pass'
@@ -12331,8 +12331,8 @@ type declaration_member_property_setter$361_statements$item$Item =
 	| BuildInput<PythonMap, 'statement.try'>
 	| TailInput<PythonMap, 'statement.try', 'try'>
 	| PythonMap['nodes']['statement.try'];
-const declaration_member_property_setter$361_statements$item = (
-	value: declaration_member_property_setter$361_statements$item$Item
+const declaration_member_property_setter$363_statements$item = (
+	value: declaration_member_property_setter$363_statements$item$Item
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -12896,7 +12896,7 @@ const declaration_member_property_setter$361_statements$item = (
 			return unbuilt('declaration.member.property.setter.statements', value);
 	}
 };
-type declaration_member_property_setter$361_typeParameters$item$Item =
+type declaration_member_property_setter$363_typeParameters$item$Item =
 	| BuildInput<PythonMap, 'declaration.type_parameter'>
 	| TailInput<PythonMap, 'declaration.type_parameter', 'type_parameter'>
 	| PythonMap['nodes']['declaration.type_parameter']
@@ -12906,8 +12906,8 @@ type declaration_member_property_setter$361_typeParameters$item$Item =
 	| BuildInput<PythonMap, 'declaration.type_parameter.variadic'>
 	| TailInput<PythonMap, 'declaration.type_parameter.variadic', 'variadic'>
 	| PythonMap['nodes']['declaration.type_parameter.variadic'];
-const declaration_member_property_setter$361_typeParameters$item = (
-	value: declaration_member_property_setter$361_typeParameters$item$Item
+const declaration_member_property_setter$363_typeParameters$item = (
+	value: declaration_member_property_setter$363_typeParameters$item$Item
 ) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.property.setter.typeParameters', value);
@@ -14405,9 +14405,9 @@ const declaration_parameter$204_type = (value: declaration_parameter$204_type$It
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
-					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
-					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 210, 211, 212, 213,
+					214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+					252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -15023,9 +15023,9 @@ const declaration_parameter$229_type = (value: declaration_parameter$229_type$It
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
-					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
-					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 210, 211, 212, 213,
+					214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+					252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -17198,7 +17198,7 @@ const declaration_type_class$179_members$item = (value: declaration_type_class$1
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [156, 159, 162, 163, 164, 167, 179, 318, 361])) return value;
+		if (seated(value, [156, 159, 162, 163, 164, 167, 179, 319, 363])) return value;
 		if (seated(value, [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178]))
 			return b.simpleStatements(b.simpleStatementsElements(value));
 		if (seated(value, [288, 289])) return b.simpleStatements(b.simpleStatementsElements(b.printStatement(value)));
@@ -17221,12 +17221,12 @@ const declaration_type_class$179_members$item = (value: declaration_type_class$1
 			return unbuilt('declaration.type.class.members', value);
 		case 'constructor':
 		case 'declaration.member.constructor': {
-			if ((value.decorators ?? []).length === 0) return declaration_member_constructor$318(value);
+			if ((value.decorators ?? []).length === 0) return declaration_member_constructor$319(value);
 			return b.decoratedDefinitionClassDeclaration({
-				definition: declaration_member_constructor$318(value),
+				definition: declaration_member_constructor$319(value),
 				decorators: nonEmpty(
 					'declaration.member.constructor.decorators',
-					(value.decorators ?? []).map(declaration_member_constructor$318_decorators)
+					(value.decorators ?? []).map(declaration_member_constructor$319_decorators)
 				)
 			});
 		}
@@ -18106,9 +18106,9 @@ const declaration_type_parameter$315_bounds = (value: declaration_type_parameter
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
-					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
-					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 210, 211, 212, 213,
+					214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+					252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -18820,9 +18820,9 @@ const declaration_type_type_alias$178_value = (value: declaration_type_type_alia
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
-					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
-					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 210, 211, 212, 213,
+					214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+					252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -20098,9 +20098,9 @@ const declaration_variable$305_type = (value: declaration_variable$305_type$Item
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
-					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
-					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 210, 211, 212, 213,
+					214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+					252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -20734,9 +20734,9 @@ const declaration_variable$306_type = (value: declaration_variable$306_type$Item
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
-					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
-					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 210, 211, 212, 213,
+					214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+					252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -54939,11 +54939,11 @@ const expression_interpolation$254_formatSpec = (value: expression_interpolation
 	}
 	return expression_interpolation_format$258(value);
 };
-type expression_interpolation$360_conversion$Item =
+type expression_interpolation$362_conversion$Item =
 	| Text<PythonMap, 'expression.interpolation.conversion'>
 	| BuildInput<PythonMap, 'expression.interpolation.conversion'>
 	| PythonMap['nodes']['expression.interpolation.conversion'];
-const expression_interpolation$360_conversion = (value: expression_interpolation$360_conversion$Item) => {
+const expression_interpolation$362_conversion = (value: expression_interpolation$362_conversion$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:![a-z]))$/u.test(value)) return b.typeConversion(value);
 		return b.typeConversion(value);
@@ -54962,7 +54962,7 @@ const expression_interpolation$360_conversion = (value: expression_interpolation
 			return unbuilt('expression.interpolation.conversion', value);
 	}
 };
-type expression_interpolation$360_expression$Item =
+type expression_interpolation$362_expression$Item =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
 	| Text<PythonMap, 'literal.number.integer.imaginary'>
@@ -55231,7 +55231,7 @@ type expression_interpolation$360_expression$Item =
 	| PythonMap['narrowings']['expression.interpolation']['expression']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
 	| PythonMap['narrowings']['expression.interpolation']['expression']['pattern.tuple.bare'];
-const expression_interpolation$360_expression = (value: expression_interpolation$360_expression$Item) => {
+const expression_interpolation$362_expression = (value: expression_interpolation$362_expression$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
@@ -55529,10 +55529,10 @@ const expression_interpolation$360_expression = (value: expression_interpolation
 			return unbuilt('expression.interpolation.expression', value);
 	}
 };
-type expression_interpolation$360_formatSpec$Item =
+type expression_interpolation$362_formatSpec$Item =
 	| PathInput<PythonMap, 'expression.interpolation.format'>
 	| PythonMap['nodes']['expression.interpolation.format'];
-const expression_interpolation$360_formatSpec = (value: expression_interpolation$360_formatSpec$Item) => {
+const expression_interpolation$362_formatSpec = (value: expression_interpolation$362_formatSpec$Item) => {
 	if (typeof value === 'string') {
 		return untexted('expression.interpolation.formatSpec', value);
 	}
@@ -55558,10 +55558,10 @@ const expression_interpolation_format$258_elements = (value: expression_interpol
 		return unnumbered('expression.interpolation.format.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [65, 360])) return value;
+		if (seated(value, [65, 362])) return value;
 		return unseated('expression.interpolation.format.elements', value);
 	}
-	return expression_interpolation$360(value);
+	return expression_interpolation$362(value);
 };
 type expression_lambda$218_body$Item =
 	| Text<PythonMap, 'identifier'>
@@ -63241,9 +63241,9 @@ const identifier_qualified$235_qualifier = (value: identifier_qualified$235_qual
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
-					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
-					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 210, 211, 212, 213,
+					214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+					252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -87551,9 +87551,9 @@ const type_constrained$234_baseType = (value: type_constrained$234_baseType$Item
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
-					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
-					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 210, 211, 212, 213,
+					214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+					252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -88128,9 +88128,9 @@ const type_constrained$234_constraint = (value: type_constrained$234_constraint$
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
-					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
-					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 210, 211, 212, 213,
+					214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+					252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -88728,9 +88728,9 @@ const type_generic$232_typeArguments$item = (value: type_generic$232_typeArgumen
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
-					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
-					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 210, 211, 212, 213,
+					214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+					252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
@@ -89043,7 +89043,7 @@ const type_rest$231_type = (value: type_rest$231_type$Item) => {
 			return unbuilt('type.rest.type', value);
 	}
 };
-type type_union$233_left$Item =
+type type_union$233_types$Item =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
 	| Text<PythonMap, 'literal.number.integer.imaginary'>
@@ -89173,7 +89173,7 @@ type type_union$233_left$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['narrowings']['type.union']['left']['expression.lambda']
+	| PythonMap['narrowings']['type.union']['types']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -89302,7 +89302,7 @@ type type_union$233_left$Item =
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
-	| PythonMap['narrowings']['type.union']['left']['pattern.rest']
+	| PythonMap['narrowings']['type.union']['types']['pattern.rest']
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
@@ -89317,7 +89317,7 @@ type type_union$233_left$Item =
 	| BuildInput<PythonMap, 'type.union'>
 	| TailInput<PythonMap, 'type.union', 'union'>
 	| PythonMap['nodes']['type.union'];
-const type_union$233_left = (value: type_union$233_left$Item) => {
+const type_union$233_types = (value: type_union$233_types$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
 		return b.type(b.identifier(value));
@@ -89340,14 +89340,14 @@ const type_union$233_left = (value: type_union$233_left$Item) => {
 			seated(
 				value,
 				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
-					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
-					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
+					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 210, 211, 212, 213,
+					214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+					252, 259, 260, 261, 293, 294, 295, 296, 297
 				]
 			)
 		)
 			return b.type(value);
-		return unseated('type.union.left', value);
+		return unseated('type.union.types', value);
 	}
 	switch (value.$path) {
 		case 'assignment':
@@ -89391,31 +89391,31 @@ const type_union$233_left = (value: type_union$233_left$Item) => {
 			return b.type(expression_binary_comparison_chain$217(value));
 		case 'equal':
 		case 'expression.binary.comparison.equal':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'greater':
 		case 'expression.binary.comparison.greater':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'greater_equal':
 		case 'expression.binary.comparison.greater_equal':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'less':
 		case 'expression.binary.comparison.less':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'less_equal':
 		case 'expression.binary.comparison.less_equal':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'not_equal':
 		case 'expression.binary.comparison.not_equal':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'legacy':
 		case 'expression.binary.comparison.not_equal.legacy':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'is':
 		case 'expression.binary.identity.is':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'is_not':
 		case 'expression.binary.identity.is_not':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'logical.and':
 		case 'expression.binary.logical.and':
 			return b.type(expression_binary_logical_and$212(value));
@@ -89427,10 +89427,10 @@ const type_union$233_left = (value: type_union$233_left$Item) => {
 			return b.type(expression_binary_matrix_multiply$213(value));
 		case 'in':
 		case 'expression.binary.membership.in':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'not_in':
 		case 'expression.binary.membership.not_in':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'left':
 		case 'expression.binary.shift.left':
 			return b.type(expression_binary_shift_left$213(value));
@@ -89442,7 +89442,7 @@ const type_union$233_left = (value: type_union$233_left$Item) => {
 			return b.type(expression_call$228(value));
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'collection.list':
 		case 'expression.collection.list':
 			return b.type(expression_collection_list$237(value));
@@ -89474,7 +89474,7 @@ const type_union$233_left = (value: type_union$233_left$Item) => {
 		case 'expression.lambda':
 			return b.type(expression_lambda$218(value));
 		case 'expression.member':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			return b.type(expression_parenthesized$246(value));
@@ -89542,7 +89542,7 @@ const type_union$233_left = (value: type_union$233_left$Item) => {
 			return b.type(literal_number_integer_hex$91(value));
 		case 'imaginary':
 		case 'literal.number.integer.imaginary':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
 			return b.type(literal_number_integer_octal$93(value));
@@ -89554,13 +89554,13 @@ const type_union$233_left = (value: type_union$233_left$Item) => {
 			return b.type(literal_string_bytes$252(value));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'bytes.raw.multiline':
 		case 'literal.string.bytes.raw.multiline':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'concatenated':
 		case 'literal.string.concatenated':
 			return b.type(literal_string_concatenated$251(value));
@@ -89572,31 +89572,31 @@ const type_union$233_left = (value: type_union$233_left$Item) => {
 			return b.type(literal_string_interpolated_deferred$252(value));
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
 			return b.type(literal_string_interpolated_deferred_raw$252(value));
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'interpolated.multiline':
 		case 'literal.string.interpolated.multiline':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
 			return b.type(literal_string_interpolated_raw$252(value));
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'string.multiline':
 		case 'literal.string.multiline':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'string.raw.multiline':
 		case 'literal.string.raw.multiline':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'unicode':
 		case 'literal.string.unicode':
 			return b.type(literal_string_unicode$252(value));
@@ -89610,591 +89610,14 @@ const type_union$233_left = (value: type_union$233_left$Item) => {
 			return b.type(type_generic$232(value));
 		case 'nullable':
 		case 'type.nullable':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'type.rest':
 			return b.type(type_rest$231(value));
 		case 'union':
 		case 'type.union':
 			return b.type(type_union$233(value));
 		default:
-			return unbuilt('type.union.left', value);
-	}
-};
-type type_union$233_right$Item =
-	| Text<PythonMap, 'identifier'>
-	| Text<PythonMap, 'literal.number.integer'>
-	| Text<PythonMap, 'literal.number.integer.imaginary'>
-	| bigint
-	| false
-	| number
-	| true
-	| BuildInput<PythonMap, 'expression.assignment'>
-	| TailInput<PythonMap, 'expression.assignment', 'assignment'>
-	| PythonMap['nodes']['expression.assignment']
-	| BuildInput<PythonMap, 'expression.await'>
-	| TailInput<PythonMap, 'expression.await', 'await'>
-	| PythonMap['nodes']['expression.await']
-	| BuildInput<PythonMap, 'expression.binary.arithmetic.add'>
-	| TailInput<PythonMap, 'expression.binary.arithmetic.add', 'add'>
-	| PythonMap['nodes']['expression.binary.arithmetic.add']
-	| BuildInput<PythonMap, 'expression.binary.arithmetic.divide'>
-	| TailInput<PythonMap, 'expression.binary.arithmetic.divide', 'divide'>
-	| PythonMap['nodes']['expression.binary.arithmetic.divide']
-	| BuildInput<PythonMap, 'expression.binary.arithmetic.exponent'>
-	| TailInput<PythonMap, 'expression.binary.arithmetic.exponent', 'exponent'>
-	| PythonMap['nodes']['expression.binary.arithmetic.exponent']
-	| BuildInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>
-	| TailInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'floor_divide'>
-	| PythonMap['nodes']['expression.binary.arithmetic.floor_divide']
-	| BuildInput<PythonMap, 'expression.binary.arithmetic.modulo'>
-	| TailInput<PythonMap, 'expression.binary.arithmetic.modulo', 'modulo'>
-	| PythonMap['nodes']['expression.binary.arithmetic.modulo']
-	| BuildInput<PythonMap, 'expression.binary.arithmetic.multiply'>
-	| TailInput<PythonMap, 'expression.binary.arithmetic.multiply', 'multiply'>
-	| PythonMap['nodes']['expression.binary.arithmetic.multiply']
-	| BuildInput<PythonMap, 'expression.binary.arithmetic.subtract'>
-	| TailInput<PythonMap, 'expression.binary.arithmetic.subtract', 'subtract'>
-	| PythonMap['nodes']['expression.binary.arithmetic.subtract']
-	| BuildInput<PythonMap, 'expression.binary.bitwise.and'>
-	| TailInput<PythonMap, 'expression.binary.bitwise.and', 'bitwise.and'>
-	| PythonMap['nodes']['expression.binary.bitwise.and']
-	| BuildInput<PythonMap, 'expression.binary.bitwise.or'>
-	| TailInput<PythonMap, 'expression.binary.bitwise.or', 'bitwise.or'>
-	| PythonMap['nodes']['expression.binary.bitwise.or']
-	| BuildInput<PythonMap, 'expression.binary.bitwise.xor'>
-	| TailInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>
-	| PythonMap['nodes']['expression.binary.bitwise.xor']
-	| BuildInput<PythonMap, 'expression.binary.comparison.chain'>
-	| TailInput<PythonMap, 'expression.binary.comparison.chain', 'chain'>
-	| PythonMap['nodes']['expression.binary.comparison.chain']
-	| BuildInput<PythonMap, 'expression.binary.comparison.equal'>
-	| TailInput<PythonMap, 'expression.binary.comparison.equal', 'equal'>
-	| PythonMap['nodes']['expression.binary.comparison.equal']
-	| BuildInput<PythonMap, 'expression.binary.comparison.greater'>
-	| TailInput<PythonMap, 'expression.binary.comparison.greater', 'greater'>
-	| PythonMap['nodes']['expression.binary.comparison.greater']
-	| BuildInput<PythonMap, 'expression.binary.comparison.greater_equal'>
-	| TailInput<PythonMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>
-	| PythonMap['nodes']['expression.binary.comparison.greater_equal']
-	| BuildInput<PythonMap, 'expression.binary.comparison.less'>
-	| TailInput<PythonMap, 'expression.binary.comparison.less', 'less'>
-	| PythonMap['nodes']['expression.binary.comparison.less']
-	| BuildInput<PythonMap, 'expression.binary.comparison.less_equal'>
-	| TailInput<PythonMap, 'expression.binary.comparison.less_equal', 'less_equal'>
-	| PythonMap['nodes']['expression.binary.comparison.less_equal']
-	| BuildInput<PythonMap, 'expression.binary.comparison.not_equal'>
-	| TailInput<PythonMap, 'expression.binary.comparison.not_equal', 'not_equal'>
-	| PythonMap['nodes']['expression.binary.comparison.not_equal']
-	| BuildInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
-	| TailInput<PythonMap, 'expression.binary.comparison.not_equal.legacy', 'legacy'>
-	| PythonMap['nodes']['expression.binary.comparison.not_equal.legacy']
-	| BuildInput<PythonMap, 'expression.binary.identity.is'>
-	| TailInput<PythonMap, 'expression.binary.identity.is', 'is'>
-	| PythonMap['nodes']['expression.binary.identity.is']
-	| BuildInput<PythonMap, 'expression.binary.identity.is_not'>
-	| TailInput<PythonMap, 'expression.binary.identity.is_not', 'is_not'>
-	| PythonMap['nodes']['expression.binary.identity.is_not']
-	| BuildInput<PythonMap, 'expression.binary.logical.and'>
-	| TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>
-	| PythonMap['nodes']['expression.binary.logical.and']
-	| BuildInput<PythonMap, 'expression.binary.logical.or'>
-	| TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>
-	| PythonMap['nodes']['expression.binary.logical.or']
-	| BuildInput<PythonMap, 'expression.binary.matrix_multiply'>
-	| TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>
-	| PythonMap['nodes']['expression.binary.matrix_multiply']
-	| BuildInput<PythonMap, 'expression.binary.membership.in'>
-	| TailInput<PythonMap, 'expression.binary.membership.in', 'in'>
-	| PythonMap['nodes']['expression.binary.membership.in']
-	| BuildInput<PythonMap, 'expression.binary.membership.not_in'>
-	| TailInput<PythonMap, 'expression.binary.membership.not_in', 'not_in'>
-	| PythonMap['nodes']['expression.binary.membership.not_in']
-	| BuildInput<PythonMap, 'expression.binary.shift.left'>
-	| TailInput<PythonMap, 'expression.binary.shift.left', 'left'>
-	| PythonMap['nodes']['expression.binary.shift.left']
-	| BuildInput<PythonMap, 'expression.binary.shift.right'>
-	| TailInput<PythonMap, 'expression.binary.shift.right', 'right'>
-	| PythonMap['nodes']['expression.binary.shift.right']
-	| BuildInput<PythonMap, 'expression.call'>
-	| TailInput<PythonMap, 'expression.call', 'call'>
-	| PythonMap['nodes']['expression.call']
-	| BuildInput<PythonMap, 'expression.call.member'>
-	| TailInput<PythonMap, 'expression.call.member', 'call.member'>
-	| PythonMap['nodes']['expression.call.member']
-	| BuildInput<PythonMap, 'expression.collection.list'>
-	| TailInput<PythonMap, 'expression.collection.list', 'collection.list'>
-	| PythonMap['nodes']['expression.collection.list']
-	| BuildInput<PythonMap, 'expression.collection.map'>
-	| TailInput<PythonMap, 'expression.collection.map', 'collection.map'>
-	| PythonMap['nodes']['expression.collection.map']
-	| BuildInput<PythonMap, 'expression.collection.set'>
-	| TailInput<PythonMap, 'expression.collection.set', 'collection.set'>
-	| PythonMap['nodes']['expression.collection.set']
-	| BuildInput<PythonMap, 'expression.collection.tuple'>
-	| TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>
-	| PythonMap['nodes']['expression.collection.tuple']
-	| BuildInput<PythonMap, 'expression.comprehension.generator'>
-	| TailInput<PythonMap, 'expression.comprehension.generator', 'generator'>
-	| PythonMap['nodes']['expression.comprehension.generator']
-	| BuildInput<PythonMap, 'expression.comprehension.list'>
-	| TailInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>
-	| PythonMap['nodes']['expression.comprehension.list']
-	| BuildInput<PythonMap, 'expression.comprehension.map'>
-	| TailInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>
-	| PythonMap['nodes']['expression.comprehension.map']
-	| BuildInput<PythonMap, 'expression.comprehension.set'>
-	| TailInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>
-	| PythonMap['nodes']['expression.comprehension.set']
-	| BuildInput<PythonMap, 'expression.conditional'>
-	| TailInput<PythonMap, 'expression.conditional', 'conditional'>
-	| PythonMap['nodes']['expression.conditional']
-	| BuildInput<PythonMap, 'expression.lambda'>
-	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['narrowings']['type.union']['right']['expression.lambda']
-	| BuildInput<PythonMap, 'expression.member'>
-	| PythonMap['nodes']['expression.member']
-	| BuildInput<PythonMap, 'expression.parenthesized'>
-	| TailInput<PythonMap, 'expression.parenthesized', 'parenthesized'>
-	| PythonMap['nodes']['expression.parenthesized']
-	| BuildInput<PythonMap, 'expression.subscript'>
-	| TailInput<PythonMap, 'expression.subscript', 'subscript'>
-	| PythonMap['nodes']['expression.subscript']
-	| BuildInput<PythonMap, 'expression.unary.bitwise_not'>
-	| TailInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>
-	| PythonMap['nodes']['expression.unary.bitwise_not']
-	| BuildInput<PythonMap, 'expression.unary.negation'>
-	| TailInput<PythonMap, 'expression.unary.negation', 'negation'>
-	| PythonMap['nodes']['expression.unary.negation']
-	| BuildInput<PythonMap, 'expression.unary.not'>
-	| TailInput<PythonMap, 'expression.unary.not', 'not'>
-	| PythonMap['nodes']['expression.unary.not']
-	| BuildInput<PythonMap, 'expression.unary.plus'>
-	| TailInput<PythonMap, 'expression.unary.plus', 'plus'>
-	| PythonMap['nodes']['expression.unary.plus']
-	| BuildInput<PythonMap, 'identifier'>
-	| PythonMap['nodes']['identifier']
-	| BuildInput<PythonMap, 'identifier.qualified'>
-	| TailInput<PythonMap, 'identifier.qualified', 'qualified'>
-	| PythonMap['nodes']['identifier.qualified']
-	| BuildInput<PythonMap, 'literal.boolean.false'>
-	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
-	| BuildInput<PythonMap, 'literal.boolean.true'>
-	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
-	| BuildInput<PythonMap, 'literal.ellipsis'>
-	| TailInput<PythonMap, 'literal.ellipsis', 'ellipsis'>
-	| PythonMap['nodes']['literal.ellipsis']
-	| BuildInput<PythonMap, 'literal.null'>
-	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
-	| BuildInput<PythonMap, 'literal.number.float'>
-	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
-	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
-	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
-	| BuildInput<PythonMap, 'literal.number.float.scientific'>
-	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
-	| BuildInput<PythonMap, 'literal.number.integer'>
-	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
-	| BuildInput<PythonMap, 'literal.number.integer.big'>
-	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
-	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
-	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
-	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
-	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
-	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
-	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
-	| BuildInput<PythonMap, 'literal.number.integer.binary'>
-	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
-	| BuildInput<PythonMap, 'literal.number.integer.hex'>
-	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
-	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
-	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
-	| BuildInput<PythonMap, 'literal.number.integer.octal'>
-	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
-	| BuildInput<PythonMap, 'literal.string'>
-	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
-	| BuildInput<PythonMap, 'literal.string.bytes'>
-	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
-	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
-	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
-	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
-	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
-	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
-	| BuildInput<PythonMap, 'literal.string.concatenated'>
-	| TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>
-	| PythonMap['nodes']['literal.string.concatenated']
-	| BuildInput<PythonMap, 'literal.string.interpolated'>
-	| TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>
-	| PythonMap['nodes']['literal.string.interpolated']
-	| BuildInput<PythonMap, 'literal.string.interpolated.deferred'>
-	| TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
-	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
-	| TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
-	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
-	| TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
-	| BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
-	| TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
-	| BuildInput<PythonMap, 'literal.string.interpolated.multiline'>
-	| TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
-	| BuildInput<PythonMap, 'literal.string.interpolated.raw'>
-	| TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>
-	| PythonMap['nodes']['literal.string.interpolated.raw']
-	| BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
-	| TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
-	| BuildInput<PythonMap, 'literal.string.multiline'>
-	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
-	| BuildInput<PythonMap, 'literal.string.raw'>
-	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
-	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
-	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
-	| BuildInput<PythonMap, 'literal.string.unicode'>
-	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode']
-	| BuildInput<PythonMap, 'pattern.rest'>
-	| PythonMap['narrowings']['type.union']['right']['pattern.rest']
-	| BuildInput<PythonMap, 'type.constrained'>
-	| TailInput<PythonMap, 'type.constrained', 'constrained'>
-	| PythonMap['nodes']['type.constrained']
-	| BuildInput<PythonMap, 'type.generic'>
-	| TailInput<PythonMap, 'type.generic', 'generic'>
-	| PythonMap['nodes']['type.generic']
-	| BuildInput<PythonMap, 'type.nullable'>
-	| TailInput<PythonMap, 'type.nullable', 'nullable'>
-	| PythonMap['nodes']['type.nullable']
-	| BuildInput<PythonMap, 'type.rest'>
-	| PythonMap['nodes']['type.rest']
-	| BuildInput<PythonMap, 'type.union'>
-	| TailInput<PythonMap, 'type.union', 'union'>
-	| PythonMap['nodes']['type.union'];
-const type_union$233_right = (value: type_union$233_right$Item) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.type(b.identifier(value));
-		return b.type(b.identifier(value));
-	}
-	if (typeof value === 'bigint') {
-		return b.type(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }));
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.type(literal_number_integer$100({ $path: 'literal.number.integer', $value: value }));
-		}
-		return b.type(literal_number_float$101({ $path: 'literal.number.float', $value: value }));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$68({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$69({ $path: 'literal.boolean.false', $value: value }));
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
-					213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
-					251, 252, 259, 260, 261, 293, 294, 295, 296, 297
-				]
-			)
-		)
-			return b.type(value);
-		return unseated('type.union.right', value);
-	}
-	switch (value.$path) {
-		case 'assignment':
-		case 'expression.assignment':
-			return b.type(expression_assignment$148(value));
-		case 'await':
-		case 'expression.await':
-			return b.type(expression_await$261(value));
-		case 'add':
-		case 'expression.binary.arithmetic.add':
-			return b.type(expression_binary_arithmetic_add$213(value));
-		case 'divide':
-		case 'expression.binary.arithmetic.divide':
-			return b.type(expression_binary_arithmetic_divide$213(value));
-		case 'exponent':
-		case 'expression.binary.arithmetic.exponent':
-			return b.type(expression_binary_arithmetic_exponent$213(value));
-		case 'floor_divide':
-		case 'expression.binary.arithmetic.floor_divide':
-			return b.type(expression_binary_arithmetic_floor_divide$213(value));
-		case 'modulo':
-		case 'expression.binary.arithmetic.modulo':
-			return b.type(expression_binary_arithmetic_modulo$213(value));
-		case 'multiply':
-		case 'expression.binary.arithmetic.multiply':
-			return b.type(expression_binary_arithmetic_multiply$213(value));
-		case 'subtract':
-		case 'expression.binary.arithmetic.subtract':
-			return b.type(expression_binary_arithmetic_subtract$213(value));
-		case 'bitwise.and':
-		case 'expression.binary.bitwise.and':
-			return b.type(expression_binary_bitwise_and$213(value));
-		case 'bitwise.or':
-		case 'expression.binary.bitwise.or':
-			return b.type(expression_binary_bitwise_or$213(value));
-		case 'xor':
-		case 'expression.binary.bitwise.xor':
-			return b.type(expression_binary_bitwise_xor$213(value));
-		case 'chain':
-		case 'expression.binary.comparison.chain':
-			return b.type(expression_binary_comparison_chain$217(value));
-		case 'equal':
-		case 'expression.binary.comparison.equal':
-			return unbuilt('type.union.right', value);
-		case 'greater':
-		case 'expression.binary.comparison.greater':
-			return unbuilt('type.union.right', value);
-		case 'greater_equal':
-		case 'expression.binary.comparison.greater_equal':
-			return unbuilt('type.union.right', value);
-		case 'less':
-		case 'expression.binary.comparison.less':
-			return unbuilt('type.union.right', value);
-		case 'less_equal':
-		case 'expression.binary.comparison.less_equal':
-			return unbuilt('type.union.right', value);
-		case 'not_equal':
-		case 'expression.binary.comparison.not_equal':
-			return unbuilt('type.union.right', value);
-		case 'legacy':
-		case 'expression.binary.comparison.not_equal.legacy':
-			return unbuilt('type.union.right', value);
-		case 'is':
-		case 'expression.binary.identity.is':
-			return unbuilt('type.union.right', value);
-		case 'is_not':
-		case 'expression.binary.identity.is_not':
-			return unbuilt('type.union.right', value);
-		case 'logical.and':
-		case 'expression.binary.logical.and':
-			return b.type(expression_binary_logical_and$212(value));
-		case 'logical.or':
-		case 'expression.binary.logical.or':
-			return b.type(expression_binary_logical_or$212(value));
-		case 'matrix_multiply':
-		case 'expression.binary.matrix_multiply':
-			return b.type(expression_binary_matrix_multiply$213(value));
-		case 'in':
-		case 'expression.binary.membership.in':
-			return unbuilt('type.union.right', value);
-		case 'not_in':
-		case 'expression.binary.membership.not_in':
-			return unbuilt('type.union.right', value);
-		case 'left':
-		case 'expression.binary.shift.left':
-			return b.type(expression_binary_shift_left$213(value));
-		case 'right':
-		case 'expression.binary.shift.right':
-			return b.type(expression_binary_shift_right$213(value));
-		case 'call':
-		case 'expression.call':
-			return b.type(expression_call$228(value));
-		case 'call.member':
-		case 'expression.call.member':
-			return unbuilt('type.union.right', value);
-		case 'collection.list':
-		case 'expression.collection.list':
-			return b.type(expression_collection_list$237(value));
-		case 'collection.map':
-		case 'expression.collection.map':
-			return b.type(expression_collection_map$240(value));
-		case 'collection.set':
-		case 'expression.collection.set':
-			return b.type(expression_collection_set$238(value));
-		case 'tuple':
-		case 'expression.collection.tuple':
-			return b.type(expression_collection_tuple$239(value));
-		case 'generator':
-		case 'expression.comprehension.generator':
-			return b.type(expression_comprehension_generator$245(value));
-		case 'comprehension.list':
-		case 'expression.comprehension.list':
-			return b.type(expression_comprehension_list$242(value));
-		case 'comprehension.map':
-		case 'expression.comprehension.map':
-			return b.type(expression_comprehension_map$243(value));
-		case 'comprehension.set':
-		case 'expression.comprehension.set':
-			return b.type(expression_comprehension_set$244(value));
-		case 'conditional':
-		case 'expression.conditional':
-			return b.type(expression_conditional$250(value));
-		case 'lambda':
-		case 'expression.lambda':
-			return b.type(expression_lambda$218(value));
-		case 'expression.member':
-			return unbuilt('type.union.right', value);
-		case 'parenthesized':
-		case 'expression.parenthesized':
-			return b.type(expression_parenthesized$246(value));
-		case 'subscript':
-		case 'expression.subscript':
-			return b.type(expression_subscript$226(value));
-		case 'bitwise_not':
-		case 'expression.unary.bitwise_not':
-			return b.type(expression_unary_bitwise_not$214(value));
-		case 'negation':
-		case 'expression.unary.negation':
-			return b.type(expression_unary_negation$214(value));
-		case 'not':
-		case 'expression.unary.not':
-			return b.type(expression_unary_not$211(value));
-		case 'plus':
-		case 'expression.unary.plus':
-			return b.type(expression_unary_plus$214(value));
-		case 'identifier':
-			return b.type(identifier$1(value));
-		case 'qualified':
-		case 'identifier.qualified':
-			return b.type(identifier_qualified$235(value));
-		case 'false':
-		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$69(value));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$68(value));
-		case 'ellipsis':
-		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
-		case 'null':
-		case 'literal.null':
-			return b.type(literal_null$70(value));
-		case 'float':
-		case 'literal.number.float':
-			return b.type(literal_number_float$101(value));
-		case 'leading_point':
-		case 'literal.number.float.leading_point':
-			return b.type(literal_number_float_leading_point$102(value));
-		case 'scientific':
-		case 'literal.number.float.scientific':
-			return b.type(literal_number_float_scientific$103(value));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.type(literal_number_integer$100(value));
-		case 'big':
-		case 'literal.number.integer.big':
-			return b.type(literal_number_integer_big$98(value));
-		case 'big.binary':
-		case 'literal.number.integer.big.binary':
-			return b.type(literal_number_integer_big_binary$94(value));
-		case 'big.hex':
-		case 'literal.number.integer.big.hex':
-			return b.type(literal_number_integer_big_hex$90(value));
-		case 'big.octal':
-		case 'literal.number.integer.big.octal':
-			return b.type(literal_number_integer_big_octal$92(value));
-		case 'integer.binary':
-		case 'literal.number.integer.binary':
-			return b.type(literal_number_integer_binary$95(value));
-		case 'integer.hex':
-		case 'literal.number.integer.hex':
-			return b.type(literal_number_integer_hex$91(value));
-		case 'imaginary':
-		case 'literal.number.integer.imaginary':
-			return unbuilt('type.union.right', value);
-		case 'integer.octal':
-		case 'literal.number.integer.octal':
-			return b.type(literal_number_integer_octal$93(value));
-		case 'string':
-		case 'literal.string':
-			return b.type(literal_string$252(value));
-		case 'bytes':
-		case 'literal.string.bytes':
-			return b.type(literal_string_bytes$252(value));
-		case 'bytes.multiline':
-		case 'literal.string.bytes.multiline':
-			return unbuilt('type.union.right', value);
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return unbuilt('type.union.right', value);
-		case 'bytes.raw.multiline':
-		case 'literal.string.bytes.raw.multiline':
-			return unbuilt('type.union.right', value);
-		case 'concatenated':
-		case 'literal.string.concatenated':
-			return b.type(literal_string_concatenated$251(value));
-		case 'interpolated':
-		case 'literal.string.interpolated':
-			return b.type(literal_string_interpolated$252(value));
-		case 'deferred':
-		case 'literal.string.interpolated.deferred':
-			return b.type(literal_string_interpolated_deferred$252(value));
-		case 'deferred.multiline':
-		case 'literal.string.interpolated.deferred.multiline':
-			return unbuilt('type.union.right', value);
-		case 'deferred.raw':
-		case 'literal.string.interpolated.deferred.raw':
-			return b.type(literal_string_interpolated_deferred_raw$252(value));
-		case 'deferred.raw.multiline':
-		case 'literal.string.interpolated.deferred.raw.multiline':
-			return unbuilt('type.union.right', value);
-		case 'interpolated.multiline':
-		case 'literal.string.interpolated.multiline':
-			return unbuilt('type.union.right', value);
-		case 'interpolated.raw':
-		case 'literal.string.interpolated.raw':
-			return b.type(literal_string_interpolated_raw$252(value));
-		case 'interpolated.raw.multiline':
-		case 'literal.string.interpolated.raw.multiline':
-			return unbuilt('type.union.right', value);
-		case 'string.multiline':
-		case 'literal.string.multiline':
-			return unbuilt('type.union.right', value);
-		case 'string.raw':
-		case 'literal.string.raw':
-			return unbuilt('type.union.right', value);
-		case 'string.raw.multiline':
-		case 'literal.string.raw.multiline':
-			return unbuilt('type.union.right', value);
-		case 'unicode':
-		case 'literal.string.unicode':
-			return b.type(literal_string_unicode$252(value));
-		case 'pattern.rest':
-			return b.type(pattern_rest$205(value));
-		case 'constrained':
-		case 'type.constrained':
-			return b.type(type_constrained$234(value));
-		case 'generic':
-		case 'type.generic':
-			return b.type(type_generic$232(value));
-		case 'nullable':
-		case 'type.nullable':
-			return unbuilt('type.union.right', value);
-		case 'type.rest':
-			return b.type(type_rest$231(value));
-		case 'union':
-		case 'type.union':
-			return b.type(type_union$233(value));
-		default:
-			return unbuilt('type.union.right', value);
+			return unbuilt('type.union.types', value);
 	}
 };
 const argument_named$236 = (
@@ -90363,7 +89786,7 @@ const declaration_function$170 = (
 		});
 	throw new Error('declaration.function: no form of arm 170 takes the slots it states together');
 };
-const declaration_member_constructor$318 = (
+const declaration_member_constructor$319 = (
 	input: PathInput<PythonMap, 'declaration.member.constructor', 'constructor'>
 ): ReturnType<typeof b.constructorDeclaration> => {
 	const unroutedSlot = unroutedIn(input, [
@@ -90388,31 +89811,31 @@ const declaration_member_constructor$318 = (
 					? undefined
 					: b.typeParams(
 							b.typeParamsItems(
-								declaration_member_constructor$318_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_constructor$318_typeParameters$item)
+								declaration_member_constructor$319_typeParameters$item(typeParameters$first),
+								...typeParameters$rest.map(declaration_member_constructor$319_typeParameters$item)
 							)
 						)
 				: input.typeParameters === undefined
 					? undefined
-					: declaration_member_constructor$318_typeParameters(input.typeParameters),
+					: declaration_member_constructor$319_typeParameters(input.typeParameters),
 			parameters:
 				parameters$first === undefined
 					? b.parameters()
 					: b.parameters(
 							b.parametersElements(
-								declaration_member_constructor$318_parameters$item(parameters$first),
-								...parameters$rest.map(declaration_member_constructor$318_parameters$item)
+								declaration_member_constructor$319_parameters$item(parameters$first),
+								...parameters$rest.map(declaration_member_constructor$319_parameters$item)
 							)
 						),
 			returnType:
-				input.returnType === undefined ? undefined : declaration_member_constructor$318_returnType(input.returnType),
+				input.returnType === undefined ? undefined : declaration_member_constructor$319_returnType(input.returnType),
 			body:
 				statements$first === undefined
 					? b.suiteEmpty()
 					: b.suiteBlock(
 							b.block(
-								declaration_member_constructor$318_statements$item(statements$first),
-								...statements$rest.map(declaration_member_constructor$318_statements$item)
+								declaration_member_constructor$319_statements$item(statements$first),
+								...statements$rest.map(declaration_member_constructor$319_statements$item)
 							)
 						),
 			async: (input.$flags ?? []).includes('async')
@@ -90424,33 +89847,33 @@ const declaration_member_constructor$318 = (
 					? undefined
 					: b.typeParams(
 							b.typeParamsItems(
-								declaration_member_constructor$318_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_constructor$318_typeParameters$item)
+								declaration_member_constructor$319_typeParameters$item(typeParameters$first),
+								...typeParameters$rest.map(declaration_member_constructor$319_typeParameters$item)
 							)
 						)
 				: input.typeParameters === undefined
 					? undefined
-					: declaration_member_constructor$318_typeParameters(input.typeParameters),
+					: declaration_member_constructor$319_typeParameters(input.typeParameters),
 			parameters:
 				parameters$first === undefined
 					? b.parameters()
 					: b.parameters(
 							b.parametersElements(
-								declaration_member_constructor$318_parameters$item(parameters$first),
-								...parameters$rest.map(declaration_member_constructor$318_parameters$item)
+								declaration_member_constructor$319_parameters$item(parameters$first),
+								...parameters$rest.map(declaration_member_constructor$319_parameters$item)
 							)
 						),
 			returnType:
-				input.returnType === undefined ? undefined : declaration_member_constructor$318_returnType(input.returnType),
+				input.returnType === undefined ? undefined : declaration_member_constructor$319_returnType(input.returnType),
 			body:
 				input.doc === undefined
 					? missing('declaration.member.constructor.doc')
-					: declaration_member_constructor$318_doc(input.doc),
+					: declaration_member_constructor$319_doc(input.doc),
 			async: (input.$flags ?? []).includes('async')
 		});
-	throw new Error('declaration.member.constructor: no form of arm 318 takes the slots it states together');
+	throw new Error('declaration.member.constructor: no form of arm 319 takes the slots it states together');
 };
-const declaration_member_property_getter$361 = (
+const declaration_member_property_getter$363 = (
 	input: PathInput<PythonMap, 'declaration.member.property.getter'>
 ): ReturnType<typeof b.methodDeclaration> => {
 	const unroutedSlot = unroutedIn(input, ['decorators', 'doc', 'name', 'statements', 'type', 'typeParameters']);
@@ -90463,24 +89886,24 @@ const declaration_member_property_getter$361 = (
 	const statements$rest = (input.statements ?? []).slice(1);
 	if (input.doc === undefined)
 		return b.methodDeclaration({
-			name: declaration_member_property_getter$361_name(input.name),
+			name: declaration_member_property_getter$363_name(input.name),
 			typeParameters:
 				typeParameters$first === undefined
 					? undefined
 					: b.typeParams(
 							b.typeParamsItems(
-								declaration_member_property_getter$361_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_property_getter$361_typeParameters$item)
+								declaration_member_property_getter$363_typeParameters$item(typeParameters$first),
+								...typeParameters$rest.map(declaration_member_property_getter$363_typeParameters$item)
 							)
 						),
-			returnType: input.type === undefined ? undefined : declaration_member_property_getter$361_type(input.type),
+			returnType: input.type === undefined ? undefined : declaration_member_property_getter$363_type(input.type),
 			body:
 				statements$first === undefined
 					? b.suiteEmpty()
 					: b.suiteBlock(
 							b.block(
-								declaration_member_property_getter$361_statements$item(statements$first),
-								...statements$rest.map(declaration_member_property_getter$361_statements$item)
+								declaration_member_property_getter$363_statements$item(statements$first),
+								...statements$rest.map(declaration_member_property_getter$363_statements$item)
 							)
 						),
 			parameters: b.parameters(b.parametersElements(b.identifier('self'))),
@@ -90488,27 +89911,27 @@ const declaration_member_property_getter$361 = (
 		});
 	if ((input.statements ?? []).length === 0)
 		return b.methodDeclaration({
-			name: declaration_member_property_getter$361_name(input.name),
+			name: declaration_member_property_getter$363_name(input.name),
 			typeParameters:
 				typeParameters$first === undefined
 					? undefined
 					: b.typeParams(
 							b.typeParamsItems(
-								declaration_member_property_getter$361_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_property_getter$361_typeParameters$item)
+								declaration_member_property_getter$363_typeParameters$item(typeParameters$first),
+								...typeParameters$rest.map(declaration_member_property_getter$363_typeParameters$item)
 							)
 						),
-			returnType: input.type === undefined ? undefined : declaration_member_property_getter$361_type(input.type),
+			returnType: input.type === undefined ? undefined : declaration_member_property_getter$363_type(input.type),
 			body:
 				input.doc === undefined
 					? missing('declaration.member.property.getter.doc')
-					: declaration_member_property_getter$361_doc(input.doc),
+					: declaration_member_property_getter$363_doc(input.doc),
 			parameters: b.parameters(b.parametersElements(b.identifier('self'))),
 			async: (input.$flags ?? []).includes('async')
 		});
-	throw new Error('declaration.member.property.getter: no form of arm 361 takes the slots it states together');
+	throw new Error('declaration.member.property.getter: no form of arm 363 takes the slots it states together');
 };
-const declaration_member_property_setter$361 = (
+const declaration_member_property_setter$363 = (
 	input: PathInput<PythonMap, 'declaration.member.property.setter'>
 ): ReturnType<typeof b.methodDeclaration> => {
 	const unroutedSlot = unroutedIn(input, [
@@ -90531,14 +89954,14 @@ const declaration_member_property_setter$361 = (
 	const statements$rest = (input.statements ?? []).slice(1);
 	if (input.doc === undefined)
 		return b.methodDeclaration({
-			name: declaration_member_property_setter$361_name(input.name),
+			name: declaration_member_property_setter$363_name(input.name),
 			typeParameters:
 				typeParameters$first === undefined
 					? undefined
 					: b.typeParams(
 							b.typeParamsItems(
-								declaration_member_property_setter$361_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_property_setter$361_typeParameters$item)
+								declaration_member_property_setter$363_typeParameters$item(typeParameters$first),
+								...typeParameters$rest.map(declaration_member_property_setter$363_typeParameters$item)
 							)
 						),
 			parameters:
@@ -90546,35 +89969,35 @@ const declaration_member_property_setter$361 = (
 					? b.parameters()
 					: b.parameters(
 							b.parametersElements(
-								declaration_member_property_setter$361_parameters$item(parameters$first),
-								...parameters$rest.map(declaration_member_property_setter$361_parameters$item)
+								declaration_member_property_setter$363_parameters$item(parameters$first),
+								...parameters$rest.map(declaration_member_property_setter$363_parameters$item)
 							)
 						),
 			returnType:
 				input.returnType === undefined
 					? undefined
-					: declaration_member_property_setter$361_returnType(input.returnType),
+					: declaration_member_property_setter$363_returnType(input.returnType),
 			body:
 				statements$first === undefined
 					? b.suiteEmpty()
 					: b.suiteBlock(
 							b.block(
-								declaration_member_property_setter$361_statements$item(statements$first),
-								...statements$rest.map(declaration_member_property_setter$361_statements$item)
+								declaration_member_property_setter$363_statements$item(statements$first),
+								...statements$rest.map(declaration_member_property_setter$363_statements$item)
 							)
 						),
 			async: (input.$flags ?? []).includes('async')
 		});
 	if ((input.statements ?? []).length === 0)
 		return b.methodDeclaration({
-			name: declaration_member_property_setter$361_name(input.name),
+			name: declaration_member_property_setter$363_name(input.name),
 			typeParameters:
 				typeParameters$first === undefined
 					? undefined
 					: b.typeParams(
 							b.typeParamsItems(
-								declaration_member_property_setter$361_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_property_setter$361_typeParameters$item)
+								declaration_member_property_setter$363_typeParameters$item(typeParameters$first),
+								...typeParameters$rest.map(declaration_member_property_setter$363_typeParameters$item)
 							)
 						),
 			parameters:
@@ -90582,21 +90005,21 @@ const declaration_member_property_setter$361 = (
 					? b.parameters()
 					: b.parameters(
 							b.parametersElements(
-								declaration_member_property_setter$361_parameters$item(parameters$first),
-								...parameters$rest.map(declaration_member_property_setter$361_parameters$item)
+								declaration_member_property_setter$363_parameters$item(parameters$first),
+								...parameters$rest.map(declaration_member_property_setter$363_parameters$item)
 							)
 						),
 			returnType:
 				input.returnType === undefined
 					? undefined
-					: declaration_member_property_setter$361_returnType(input.returnType),
+					: declaration_member_property_setter$363_returnType(input.returnType),
 			body:
 				input.doc === undefined
 					? missing('declaration.member.property.setter.doc')
-					: declaration_member_property_setter$361_doc(input.doc),
+					: declaration_member_property_setter$363_doc(input.doc),
 			async: (input.$flags ?? []).includes('async')
 		});
-	throw new Error('declaration.member.property.setter: no form of arm 361 takes the slots it states together');
+	throw new Error('declaration.member.property.setter: no form of arm 363 takes the slots it states together');
 };
 const declaration_parameter$203 = (
 	input: PathInput<PythonMap, 'declaration.parameter', 'parameter'>
@@ -91450,7 +90873,7 @@ const expression_interpolation$254 = (
 		debug: (input.$flags ?? []).includes('debug')
 	});
 };
-const expression_interpolation$360 = (
+const expression_interpolation$362 = (
 	input: PathInput<PythonMap, 'expression.interpolation', 'interpolation'>
 ): ReturnType<typeof b.formatExpression> => {
 	const unroutedSlot = unroutedIn(input, ['conversion', 'expression', 'formatSpec']);
@@ -91459,9 +90882,9 @@ const expression_interpolation$360 = (
 		expression:
 			input.expression === undefined
 				? missing('expression.interpolation.expression')
-				: expression_interpolation$360_expression(input.expression),
-		conversion: input.conversion === undefined ? undefined : expression_interpolation$360_conversion(input.conversion),
-		formatSpec: input.formatSpec === undefined ? undefined : expression_interpolation$360_formatSpec(input.formatSpec),
+				: expression_interpolation$362_expression(input.expression),
+		conversion: input.conversion === undefined ? undefined : expression_interpolation$362_conversion(input.conversion),
+		formatSpec: input.formatSpec === undefined ? undefined : expression_interpolation$362_formatSpec(input.formatSpec),
 		debug: (input.$flags ?? []).includes('debug')
 	});
 };
@@ -92478,12 +91901,9 @@ const type_rest$231 = (input: PathInput<PythonMap, 'type.rest'>): ReturnType<typ
 	return b.splatType(type_rest$231_type(input.type));
 };
 const type_union$233 = (input: PathInput<PythonMap, 'type.union', 'union'>): ReturnType<typeof b.unionType> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
+	const unroutedSlot = unroutedIn(input, ['types']);
 	if (unroutedSlot !== undefined) return unrouted('type.union', unroutedSlot);
-	return b.unionType({
-		left: input.left === undefined ? missing('type.union.left') : type_union$233_left(input.left),
-		right: type_union$233_right(input.right)
-	});
+	return b.unionType(...nonEmpty('type.union.types', (input.types ?? []).map(type_union$233_types)));
 };
 const argument_named = (input: PathInput<PythonMap, 'argument.named'>) => {
 	return argument_named$236(input);
@@ -92515,11 +91935,11 @@ const declaration_function = (input: PathInput<PythonMap, 'declaration.function'
 };
 const declaration_member_constructor = (input: PathInput<PythonMap, 'declaration.member.constructor'>) => {
 	if (input.decorators !== undefined) return unrouted('declaration.member.constructor', 'decorators');
-	return declaration_member_constructor$318(input);
+	return declaration_member_constructor$319(input);
 };
 const declaration_member_property_getter = (input: PathInput<PythonMap, 'declaration.member.property.getter'>) => {
 	return b.decoratedDefinitionClassDeclaration({
-		definition: declaration_member_property_getter$361(input),
+		definition: declaration_member_property_getter$363(input),
 		decorators: nonEmpty(
 			'declaration.member.property.getter.decorators',
 			withSpelled(
@@ -92527,7 +91947,7 @@ const declaration_member_property_getter = (input: PathInput<PythonMap, 'declara
 				[
 					{
 						index: input.$at?.getter?.index,
-						item: declaration_member_property_getter$361_decorators(
+						item: declaration_member_property_getter$363_decorators(
 							input.$at?.getter?.spelling === undefined
 								? { $path: 'identifier', $value: 'property' }
 								: input.$at?.getter?.spelling === 'property'
@@ -92539,7 +91959,7 @@ const declaration_member_property_getter = (input: PathInput<PythonMap, 'declara
 						? [
 								{
 									index: input.$at?.override?.index,
-									item: declaration_member_property_getter$361_decorators(
+									item: declaration_member_property_getter$363_decorators(
 										input.$at?.override?.spelling === undefined
 											? { $path: 'identifier', $value: 'override' }
 											: input.$at?.override?.spelling === 'override'
@@ -92558,7 +91978,7 @@ const declaration_member_property_getter = (input: PathInput<PythonMap, 'declara
 };
 const declaration_member_property_setter = (input: PathInput<PythonMap, 'declaration.member.property.setter'>) => {
 	return b.decoratedDefinitionClassDeclaration({
-		definition: declaration_member_property_setter$361(input),
+		definition: declaration_member_property_setter$363(input),
 		decorators: nonEmpty(
 			'declaration.member.property.setter.decorators',
 			withSpelled(
@@ -92566,7 +91986,7 @@ const declaration_member_property_setter = (input: PathInput<PythonMap, 'declara
 				[
 					{
 						index: input.$at?.setter?.index,
-						item: declaration_member_property_setter$361_decorators(
+						item: declaration_member_property_setter$363_decorators(
 							input.$at?.setter?.spelling === undefined
 								? {
 										$path: 'expression.member',
@@ -92588,7 +92008,7 @@ const declaration_member_property_setter = (input: PathInput<PythonMap, 'declara
 						? [
 								{
 									index: input.$at?.override?.index,
-									item: declaration_member_property_setter$361_decorators(
+									item: declaration_member_property_setter$363_decorators(
 										input.$at?.override?.spelling === undefined
 											? { $path: 'identifier', $value: 'override' }
 											: input.$at?.override?.spelling === 'override'

@@ -8142,116 +8142,54 @@ function withGenericType(node: object, setter: string, args: readonly unknown[])
 	throw new Error(`generic_type has no $with.${setter}`);
 }
 
-export function buildUnionType<
-	LeftSlot extends T.UnionType.Config['left'],
-	RightSlot extends T.UnionType.Config['right']
->(config: RefusingConfig<T.UnionType.Config, { left: LeftSlot; right: RightSlot }>): T.UnionType.Bound;
-export function buildUnionType(config: T.UnionType.Config): T.UnionType.Bound {
-	currentHandle()?.admit?.(TSKindId.UnionType, [config]);
-	const _left = wrapHoisted(config.left, (v: never) => buildType(v), TSKindId.Type);
-	const _right = wrapHoisted(config.right, (v: never) => buildType(v), TSKindId.Type);
+export function buildUnionType<A extends NonEmptyArray<Admit<T.Type>>>(
+	...children: A & RefuseUndeclared<A>
+): T.UnionType.Bound;
+export function buildUnionType(...children: NonEmptyArray<Admit<T.Type>>): T.UnionType.Bound {
+	currentHandle()?.admit?.(TSKindId.UnionType, children);
+	const _types = children;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'union_type', { left: _left, right: _right });
+	if (handle !== undefined) admitChildren(handle, 'union_type', { types: _types });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.UnionType as const, { _left, _right });
+	handle?.verifyStored?.(TSKindId.UnionType as const, { _types });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UnionType as const);
-		storeCell(arena, record, 2, _left);
-		storeCell(arena, record, 3, _right);
+		storeList(arena, record, 2, _types);
 		const node = arena.view(record);
 		return node as unknown as T.UnionType.Bound;
 	});
 }
 
-function buildUnionType$patch(source: object, config: T.UnionType.Config): T.UnionType.Bound {
-	currentHandle()?.admit?.(TSKindId.UnionType, [config]);
-	const _left = wrapHoisted(config.left, (v: never) => buildType(v), TSKindId.Type);
-	const _right = wrapHoisted(config.right, (v: never) => buildType(v), TSKindId.Type);
+function buildUnionType$patch(source: object, ...children: NonEmptyArray<Admit<T.Type>>): T.UnionType.Bound {
+	currentHandle()?.admit?.(TSKindId.UnionType, children);
+	const _types = children;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'union_type', { left: _left, right: _right });
+	if (handle !== undefined) admitChildren(handle, 'union_type', { types: _types });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.UnionType as const, { _left, _right });
+	handle?.verifyStored?.(TSKindId.UnionType as const, { _types });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.UnionType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'right', _right));
+		patchList(arena, record, 2, 2, _types);
 		const node = arena.view(record);
 		return node as unknown as T.UnionType.Bound;
 	});
 }
-function buildUnionType$set(
-	source: object,
-	...[slot, input]: ['left', Partial<T.UnionType.Config>] | ['right', Partial<T.UnionType.Config>]
-): T.UnionType.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'left':
-			case 'right':
-				return buildUnionType$patch(source, { ...(inputs.config as T.UnionType.Config), ...input });
-		}
-	}
-	switch (slot) {
-		case 'left': {
-			const config = input;
-			const _left = wrapHoisted(config.left, (v: never) => buildType(v), TSKindId.Type);
-			return setSlot(
-				source,
-				TSKindId.UnionType as const,
-				'union_type',
-				0,
-				'left',
-				_left
-			) as unknown as T.UnionType.Bound;
-		}
-		case 'right': {
-			const config = input;
-			const _right = wrapHoisted(config.right, (v: never) => buildType(v), TSKindId.Type);
-			return setSlot(
-				source,
-				TSKindId.UnionType as const,
-				'union_type',
-				1,
-				'right',
-				_right
-			) as unknown as T.UnionType.Bound;
-		}
-	}
-}
 function withUnionType(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'left':
+		case 'types':
 			return hoistedWith(
 				node,
-				'left',
-				'_left',
+				'types',
+				'_types',
 				'content',
 				false,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.UnionType.Config>['left']>) =>
-						rebuilt(node, handle, () => buildUnionType$set(node, 'left', { left: value }))
-					),
-				undefined,
-				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildType(v), TSKindId.Type)),
-				TSKindId.Type
-			);
-		case 'right':
-			return hoistedWith(
-				node,
-				'right',
-				'_right',
-				'content',
-				false,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.UnionType.Config>['right']>) =>
-						rebuilt(node, handle, () => buildUnionType$set(node, 'right', { right: value }))
+					applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
+						rebuilt(node, handle, () => buildUnionType$patch(node, ...restItems('types', vs)))
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildType(v), TSKindId.Type)),
@@ -20300,14 +20238,14 @@ export const builtViews: BuiltViews = Object.freeze({
 		315: withTypeParamTypeVar,
 		316: withTypeParamTypeVarTuple,
 		317: withTypeParamParamSpec,
-		318: withConstructorDeclaration,
-		320: withBlockClassDeclaration,
-		321: withSuiteBlockClassDeclaration,
-		322: withDecoratedDefinitionClassDeclaration,
-		359: withAsPatternTarget,
-		360: withFormatExpression,
-		361: withMethodDeclaration,
-		362: withNames
+		319: withConstructorDeclaration,
+		321: withBlockClassDeclaration,
+		322: withSuiteBlockClassDeclaration,
+		323: withDecoratedDefinitionClassDeclaration,
+		361: withAsPatternTarget,
+		362: withFormatExpression,
+		363: withMethodDeclaration,
+		364: withNames
 	}),
 	words: Object.freeze({
 		72: 4,
@@ -20416,7 +20354,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		230: 3,
 		231: 3,
 		232: 4,
-		233: 4,
+		233: 3,
 		234: 4,
 		235: 4,
 		236: 4,
@@ -20481,14 +20419,14 @@ export const builtViews: BuiltViews = Object.freeze({
 		315: 4,
 		316: 3,
 		317: 3,
-		318: 7,
-		320: 3,
+		319: 7,
 		321: 3,
-		322: 4,
-		359: 3,
-		360: 6,
-		361: 8,
-		362: 3
+		322: 3,
+		323: 4,
+		361: 3,
+		362: 6,
+		363: 8,
+		364: 3
 	}),
 	cells: Object.freeze({
 		72: 2,
@@ -20662,14 +20600,14 @@ export const builtViews: BuiltViews = Object.freeze({
 		315: 2,
 		316: 2,
 		317: 2,
-		318: 3,
-		320: 2,
+		319: 3,
 		321: 2,
 		322: 2,
-		359: 2,
-		360: 3,
-		361: 3,
-		362: 2
+		323: 2,
+		361: 2,
+		362: 3,
+		363: 3,
+		364: 2
 	}),
 	places: Object.freeze({
 		72: [[2, 2, 2, 4, 0, '_content']],
@@ -20995,10 +20933,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 1, 0, '_type_parameter']
 		],
-		233: [
-			[2, 2, 1, 1, 0, '_left'],
-			[3, 3, 1, 1, 0, '_right']
-		],
+		233: [[2, 2, 1, 1, 1, '_types']],
 		234: [
 			[2, 2, 1, 1, 0, '_base_type'],
 			[3, 3, 1, 1, 0, '_constraint']
@@ -21181,27 +21116,27 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		316: [[2, 2, 1, 1, 0, '_name']],
 		317: [[2, 2, 1, 1, 0, '_name']],
-		318: [
+		319: [
 			[2, 0, '_async'],
 			[3, 3, 1, 1, 0, '_type_parameters'],
 			[4, 4, 1, 1, 0, '_parameters'],
 			[5, 5, 1, 1, 0, '_return_type'],
 			[6, 6, 1, 1, 0, '_body']
 		],
-		320: [[2, 2, 1, 1, 1, '_statements']],
-		321: [[2, 2, 1, 1, 0, '_block_class_declaration']],
-		322: [
+		321: [[2, 2, 1, 1, 1, '_statements']],
+		322: [[2, 2, 1, 1, 0, '_block_class_declaration']],
+		323: [
 			[2, 2, 1, 1, 1, '_decorator'],
 			[3, 3, 1, 1, 0, '_definition']
 		],
-		359: [[2, 2, 1, 3, 0, '_content']],
-		360: [
+		361: [[2, 2, 1, 3, 0, '_content']],
+		362: [
 			[3, 3, 1, 3, 0, '_expression'],
 			[2, 0, '_debug'],
 			[4, 4, 1, 1, 0, '_conversion'],
 			[5, 5, 1, 1, 0, '_format_spec']
 		],
-		361: [
+		363: [
 			[2, 0, '_async'],
 			[3, 3, 1, 1, 0, '_name'],
 			[4, 4, 1, 1, 0, '_type_parameters'],
@@ -21209,7 +21144,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_return_type'],
 			[7, 7, 1, 1, 0, '_body']
 		],
-		362: [
+		364: [
 			[2, 2, 1, 1, 1, '_name'],
 			['side', true, false]
 		]

@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "8e73dcced40c031d59c258c4b6f63c3c10676dd2328dfc621afa2538e53c4ee3";
+export const hash = "aed9d5c6cb067262ff1b41f3a94364757dedf6a2ce0a9dd9a84dd6ef38f6fc8e";
 
 export const renames = {
 	program: "file",
@@ -142,6 +142,8 @@ export default grammar(
 			import_specifier_name: { "0/0": field("type_only") },
 			import_statement: { "3/0": field("attributes") },
 			instantiation_expression: { "0": field("function") },
+			intersection_type_list: { "0": field("types"), "1/0/1": field("types") },
+			intersection_type_prefix: { "1": field("types"), "2/0/1": field("types") },
 			mapped_type_type_parameter: { "2": field("bounds") },
 			method_definition_plain: { "5/0": field("generator") },
 			method_signature_plain: { "5/0": field("generator") },
@@ -156,6 +158,8 @@ export default grammar(
 			switch_case: { "1": field("labels"), "3": field("statements") },
 			switch_default: { "2": field("statements") },
 			try_statement: { "2/0": field("handlers") },
+			union_type_list: { "0": field("types"), "1/0/1": field("types") },
+			union_type_prefix: { "1": field("types"), "2/0/1": field("types") },
 			using_declaration: { "0/0/0": field("async"), "0/1": field("disposable") },
 			variable_declarator_definite: { "1": field("definite") },
 			formal_parameters_elements: { ".": lead("formal_parameter", "receiver", match("required_parameter", { "pattern": [match("this")] }, "receiver_parameter_declaration")) },

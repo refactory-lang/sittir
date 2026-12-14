@@ -10689,114 +10689,6 @@ function wrapReadonlyType$with(node: Held, setter: string, args: readonly unknow
 	throw new Error(`readonly_type has no $with.${setter}`);
 }
 
-export function wrapUnionType(data: T.UnionType, tree: TreeHandle): T.UnionType.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.UnionType as const,
-		$with: undefined as unknown as object,
-		left: O.objectUnionType$left,
-		right: O.objectUnionType$right,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapUnionType$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { left: O.objectUnionType$with$left, right: O.objectUnionType$with$right, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.UnionType.Parsed;
-}
-function wrapUnionType$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.UnionType;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'left':
-			return applySetter(args, (v: NonNullable<T.UnionType['_left']>) =>
-				rebuilt(node, handle, () =>
-					wrapUnionType({ ...$edited(data), _left: admitSlot(handle, TSKindId.UnionType, 'left', v) }, tree)
-				)
-			);
-		case 'right':
-			return applySetter(args, (v: NonNullable<T.UnionType['_right']>) =>
-				rebuilt(node, handle, () =>
-					wrapUnionType({ ...$edited(data), _right: admitSlot(handle, TSKindId.UnionType, 'right', v) }, tree)
-				)
-			);
-	}
-	throw new Error(`union_type has no $with.${setter}`);
-}
-
-export function wrapIntersectionType(data: T.IntersectionType, tree: TreeHandle): T.IntersectionType.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.IntersectionType as const,
-		$with: undefined as unknown as object,
-		left: O.objectIntersectionType$left,
-		right: O.objectIntersectionType$right,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapIntersectionType$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		left: O.objectIntersectionType$with$left,
-		right: O.objectIntersectionType$with$right,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.IntersectionType.Parsed;
-}
-function wrapIntersectionType$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.IntersectionType;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'left':
-			return applySetter(args, (v: NonNullable<T.IntersectionType['_left']>) =>
-				rebuilt(node, handle, () =>
-					wrapIntersectionType(
-						{ ...$edited(data), _left: admitSlot(handle, TSKindId.IntersectionType, 'left', v) },
-						tree
-					)
-				)
-			);
-		case 'right':
-			return applySetter(args, (v: NonNullable<T.IntersectionType['_right']>) =>
-				rebuilt(node, handle, () =>
-					wrapIntersectionType(
-						{ ...$edited(data), _right: admitSlot(handle, TSKindId.IntersectionType, 'right', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`intersection_type has no $with.${setter}`);
-}
-
 export function wrapFunctionType(data: T.FunctionType, tree: TreeHandle): T.FunctionType.Parsed {
 	const handle = currentHandle();
 	const node = {
@@ -16355,6 +16247,198 @@ function wrapForInitializerUsingKind$with(node: Held, setter: string, args: read
 			);
 	}
 	throw new Error(`for_initializer_using_kind has no $with.${setter}`);
+}
+
+export function wrapUnionTypeList(data: T.UnionTypeList, tree: TreeHandle): T.UnionTypeList.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.UnionTypeList as const,
+		$with: undefined as unknown as object,
+		types: O.objectUnionTypeList$types,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapUnionTypeList$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { types: O.objectUnionTypeList$with$types, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.UnionTypeList.Parsed;
+}
+function wrapUnionTypeList$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.UnionTypeList;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'types':
+			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.UnionTypeList['_types']>[number]>) =>
+				rebuilt(node, handle, () =>
+					wrapUnionTypeList(
+						{ ...$edited(data), _types: admitSlot(handle, TSKindId.UnionTypeList, 'types', restItems('types', v)) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`union_type_list has no $with.${setter}`);
+}
+
+export function wrapUnionTypePrefix(data: T.UnionTypePrefix, tree: TreeHandle): T.UnionTypePrefix.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.UnionTypePrefix as const,
+		$with: undefined as unknown as object,
+		types: O.objectUnionTypePrefix$types,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapUnionTypePrefix$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { types: O.objectUnionTypePrefix$with$types, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.UnionTypePrefix.Parsed;
+}
+function wrapUnionTypePrefix$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.UnionTypePrefix;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'types':
+			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.UnionTypePrefix['_types']>[number]>) =>
+				rebuilt(node, handle, () =>
+					wrapUnionTypePrefix(
+						{ ...$edited(data), _types: admitSlot(handle, TSKindId.UnionTypePrefix, 'types', restItems('types', v)) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`union_type_prefix has no $with.${setter}`);
+}
+
+export function wrapIntersectionTypeList(
+	data: T.IntersectionTypeList,
+	tree: TreeHandle
+): T.IntersectionTypeList.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.IntersectionTypeList as const,
+		$with: undefined as unknown as object,
+		types: O.objectIntersectionTypeList$types,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapIntersectionTypeList$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { types: O.objectIntersectionTypeList$with$types, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.IntersectionTypeList.Parsed;
+}
+function wrapIntersectionTypeList$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.IntersectionTypeList;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'types':
+			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.IntersectionTypeList['_types']>[number]>) =>
+				rebuilt(node, handle, () =>
+					wrapIntersectionTypeList(
+						{
+							...$edited(data),
+							_types: admitSlot(handle, TSKindId.IntersectionTypeList, 'types', restItems('types', v))
+						},
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`intersection_type_list has no $with.${setter}`);
+}
+
+export function wrapIntersectionTypePrefix(
+	data: T.IntersectionTypePrefix,
+	tree: TreeHandle
+): T.IntersectionTypePrefix.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.IntersectionTypePrefix as const,
+		$with: undefined as unknown as object,
+		types: O.objectIntersectionTypePrefix$types,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapIntersectionTypePrefix$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { types: O.objectIntersectionTypePrefix$with$types, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.IntersectionTypePrefix.Parsed;
+}
+function wrapIntersectionTypePrefix$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.IntersectionTypePrefix;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'types':
+			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.IntersectionTypePrefix['_types']>[number]>) =>
+				rebuilt(node, handle, () =>
+					wrapIntersectionTypePrefix(
+						{
+							...$edited(data),
+							_types: admitSlot(handle, TSKindId.IntersectionTypePrefix, 'types', restItems('types', v))
+						},
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`intersection_type_prefix has no $with.${setter}`);
 }
 
 export function wrapSetterParameters(data: T.SetterParameters, tree: TreeHandle): T.SetterParameters.Parsed {
@@ -24028,7 +24112,7 @@ function viewTypeQuery(data: RecordPosition, tree: TreeHandle): T.TypeQuery.Pars
 }
 
 function viewIndexTypeQuery$type(this: RecordHandle) {
-	return viewSlot<T.PrimaryType>(this, 2, 1, 3, 2);
+	return viewSlot<T.PrimaryType | T.ReadonlyType | T.InferType>(this, 2, 1, 3, 2);
 }
 function viewIndexTypeQuery(data: RecordPosition, tree: TreeHandle): T.IndexTypeQuery.Parsed {
 	const node = {
@@ -24852,70 +24936,6 @@ function viewReadonlyType(data: RecordPosition, tree: TreeHandle): T.ReadonlyTyp
 	node.$with = { type: $with$type, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ReadonlyType.Parsed;
-}
-
-function viewUnionType$left(this: RecordHandle) {
-	return viewSlot<T.Type | undefined>(this, 2, 1, 3, 2);
-}
-function viewUnionType$right(this: RecordHandle) {
-	return viewSlot<T.Type>(this, 3, 1, 3, 3);
-}
-function viewUnionType(data: RecordPosition, tree: TreeHandle): T.UnionType.Parsed {
-	const node = {
-		$type: TSKindId.UnionType as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		left: viewUnionType$left,
-		right: viewUnionType$right,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { left: $with$left, right: $with$right, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.UnionType.Parsed;
-}
-
-function viewIntersectionType$left(this: RecordHandle) {
-	return viewSlot<T.Type | undefined>(this, 2, 1, 3, 2);
-}
-function viewIntersectionType$right(this: RecordHandle) {
-	return viewSlot<T.Type>(this, 3, 1, 3, 3);
-}
-function viewIntersectionType(data: RecordPosition, tree: TreeHandle): T.IntersectionType.Parsed {
-	const node = {
-		$type: TSKindId.IntersectionType as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		left: viewIntersectionType$left,
-		right: viewIntersectionType$right,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { left: $with$left, right: $with$right, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.IntersectionType.Parsed;
 }
 
 function viewFunctionType$typeParameters(this: RecordHandle) {
@@ -27989,6 +28009,118 @@ function viewForInitializerUsingKind(data: RecordPosition, tree: TreeHandle): T.
 	return node as unknown as T.ForInitializerUsingKind.Parsed;
 }
 
+function viewUnionTypeList$types(this: RecordHandle) {
+	return viewSlots<T.Type>(this, 2, 1, 1, 3, 2);
+}
+function viewUnionTypeList(data: RecordPosition, tree: TreeHandle): T.UnionTypeList.Parsed {
+	const node = {
+		$type: TSKindId.UnionTypeList as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		types: viewUnionTypeList$types,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { types: $with$types, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.UnionTypeList.Parsed;
+}
+
+function viewUnionTypePrefix$types(this: RecordHandle) {
+	return viewSlots<T.Type>(this, 2, 1, 1, 3, 2);
+}
+function viewUnionTypePrefix(data: RecordPosition, tree: TreeHandle): T.UnionTypePrefix.Parsed {
+	const node = {
+		$type: TSKindId.UnionTypePrefix as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		types: viewUnionTypePrefix$types,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { types: $with$types, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.UnionTypePrefix.Parsed;
+}
+
+function viewIntersectionTypeList$types(this: RecordHandle) {
+	return viewSlots<T.Type>(this, 2, 1, 1, 3, 2);
+}
+function viewIntersectionTypeList(data: RecordPosition, tree: TreeHandle): T.IntersectionTypeList.Parsed {
+	const node = {
+		$type: TSKindId.IntersectionTypeList as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		types: viewIntersectionTypeList$types,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { types: $with$types, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.IntersectionTypeList.Parsed;
+}
+
+function viewIntersectionTypePrefix$types(this: RecordHandle) {
+	return viewSlots<T.Type>(this, 2, 1, 1, 3, 2);
+}
+function viewIntersectionTypePrefix(data: RecordPosition, tree: TreeHandle): T.IntersectionTypePrefix.Parsed {
+	const node = {
+		$type: TSKindId.IntersectionTypePrefix as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		types: viewIntersectionTypePrefix$types,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { types: $with$types, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.IntersectionTypePrefix.Parsed;
+}
+
 function viewSetterParameters$parameter(this: RecordHandle) {
 	return viewSlot<T.SetterParameter>(this, 2, 1, 1, 2);
 }
@@ -29899,8 +30031,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.ArrayType]: (d, t) => wrapArrayType(d as unknown as T.ArrayType, t),
 	[TSKindId.TupleType]: (d, t) => wrapTupleType(d as unknown as T.TupleType, t),
 	[TSKindId.ReadonlyType]: (d, t) => wrapReadonlyType(d as unknown as T.ReadonlyType, t),
-	[TSKindId.UnionType]: (d, t) => wrapUnionType(d as unknown as T.UnionType, t),
-	[TSKindId.IntersectionType]: (d, t) => wrapIntersectionType(d as unknown as T.IntersectionType, t),
 	[TSKindId.FunctionType]: (d, t) => wrapFunctionType(d as unknown as T.FunctionType, t),
 	[TSKindId.ExportSpecifiers]: (d, t) => wrapExportSpecifiers(d as unknown as T.ExportSpecifiers, t),
 	[TSKindId.ImportSpecifiers]: (d, t) => wrapImportSpecifiers(d as unknown as T.ImportSpecifiers, t),
@@ -30013,6 +30143,10 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.ForInitializerVarKind]: (d, t) => wrapForInitializerVarKind(d as unknown as T.ForInitializerVarKind, t),
 	[TSKindId.ForInitializerUsingKind]: (d, t) =>
 		wrapForInitializerUsingKind(d as unknown as T.ForInitializerUsingKind, t),
+	[TSKindId.UnionTypeList]: (d, t) => wrapUnionTypeList(d as unknown as T.UnionTypeList, t),
+	[TSKindId.UnionTypePrefix]: (d, t) => wrapUnionTypePrefix(d as unknown as T.UnionTypePrefix, t),
+	[TSKindId.IntersectionTypeList]: (d, t) => wrapIntersectionTypeList(d as unknown as T.IntersectionTypeList, t),
+	[TSKindId.IntersectionTypePrefix]: (d, t) => wrapIntersectionTypePrefix(d as unknown as T.IntersectionTypePrefix, t),
 	[TSKindId.SetterParameters]: (d, t) => wrapSetterParameters(d as unknown as T.SetterParameters, t),
 	[TSKindId.SetterParameter]: (d, t) => wrapSetterParameter(d as unknown as T.SetterParameter, t),
 	[TSKindId.MethodDefinitionPlain]: (d, t) => wrapMethodDefinitionPlain(d as unknown as T.MethodDefinitionPlain, t),
@@ -30194,8 +30328,6 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ArrayType]: viewArrayType,
 	[TSKindId.TupleType]: viewTupleType,
 	[TSKindId.ReadonlyType]: viewReadonlyType,
-	[TSKindId.UnionType]: viewUnionType,
-	[TSKindId.IntersectionType]: viewIntersectionType,
 	[TSKindId.FunctionType]: viewFunctionType,
 	[TSKindId.ExportSpecifiers]: viewExportSpecifiers,
 	[TSKindId.ImportSpecifiers]: viewImportSpecifiers,
@@ -30270,6 +30402,10 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ForInitializerLetConstKind]: viewForInitializerLetConstKind,
 	[TSKindId.ForInitializerVarKind]: viewForInitializerVarKind,
 	[TSKindId.ForInitializerUsingKind]: viewForInitializerUsingKind,
+	[TSKindId.UnionTypeList]: viewUnionTypeList,
+	[TSKindId.UnionTypePrefix]: viewUnionTypePrefix,
+	[TSKindId.IntersectionTypeList]: viewIntersectionTypeList,
+	[TSKindId.IntersectionTypePrefix]: viewIntersectionTypePrefix,
 	[TSKindId.SetterParameters]: viewSetterParameters,
 	[TSKindId.SetterParameter]: viewSetterParameter,
 	[TSKindId.MethodDefinitionPlain]: viewMethodDefinitionPlain,

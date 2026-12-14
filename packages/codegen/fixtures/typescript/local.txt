@@ -305,13 +305,12 @@ let x: false
     (variable_declarator_plain
       (identifier)
       (type_annotation
-        (union_type
-          (union_type
-            (literal_type
-              (number_decimal))
-            (literal_type
-              (literal_type_negative_number
-                (number_decimal))))
+        (union_type_list
+          (literal_type
+            (number_decimal))
+          (literal_type
+            (literal_type_negative_number
+              (number_decimal)))
           (literal_type
             (literal_type_negative_number
               (number_decimal))))))
@@ -379,3 +378,39 @@ export type { A } from './z.ts';
             (identifier))))
       (string_single
         (string_fragment)))))
+
+=============================================================
+Unions and intersections, with and without a leading operator
+=============================================================
+
+type A = B | C<D, E>;
+type F = | G & H | readonly I[];
+type J = & K & L;
+
+---
+
+(program
+  (type_alias_declaration
+    (identifier)
+    (union_type_list
+      (identifier)
+      (generic_type
+        (identifier)
+        (type_arguments
+          (types
+            (identifier)
+            (identifier))))))
+  (type_alias_declaration
+    (identifier)
+    (union_type_prefix
+      (intersection_type_list
+        (identifier)
+        (identifier))
+      (readonly_type
+        (array_type
+          (identifier)))))
+  (type_alias_declaration
+    (identifier)
+    (intersection_type_prefix
+      (identifier)
+      (identifier))))

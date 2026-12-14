@@ -467,8 +467,14 @@
 ((predefined_type) @type.primitive.never (#eq? @type.primitive.never "never"))
 ((predefined_type) @type.primitive.object (#eq? @type.primitive.object "object"))
 (generic_type) @type.generic
-(union_type) @type.union
-(intersection_type) @type.intersection
+(union_type_list) @type.union
+(union_type_list type: (_) @types)
+(union_type_prefix) @type.union
+(union_type_prefix type: (_) @types)
+(intersection_type_list) @type.intersection
+(intersection_type_list type: (_) @types)
+(intersection_type_prefix) @type.intersection
+(intersection_type_prefix type: (_) @types)
 (array_type) @type.array
 (tuple_type) @type.tuple
 (tuple_type (tuple_type_members item: (_) @elements))

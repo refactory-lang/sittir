@@ -11243,8 +11243,21 @@
           "type": "FIELD",
           "name": "type",
           "content": {
-            "type": "SYMBOL",
-            "name": "primary_type"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "primary_type"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "readonly_type"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "infer_type"
+              }
+            ]
           },
           "annotations": {
             "fieldSource": "override"
@@ -12135,90 +12148,64 @@
       ]
     },
     "union_type": {
-      "type": "PREC_LEFT",
-      "value": 0,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "FIELD",
-                "name": "left",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "type"
-                },
-                "annotations": {
-                  "fieldSource": "override"
-                }
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
-          },
-          {
-            "type": "STRING",
-            "value": "|"
-          },
-          {
-            "type": "FIELD",
-            "name": "right",
-            "content": {
-              "type": "SYMBOL",
-              "name": "type"
-            },
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "PREC_RIGHT",
+          "value": "union",
+          "content": {
+            "type": "SYMBOL",
+            "name": "union_type_list",
             "annotations": {
-              "fieldSource": "override"
+              "variant": "list",
+              "variantOf": "union_type",
+              "default": true
             }
           }
-        ]
-      }
+        },
+        {
+          "type": "PREC_RIGHT",
+          "value": "union",
+          "content": {
+            "type": "SYMBOL",
+            "name": "union_type_prefix",
+            "annotations": {
+              "variant": "prefix",
+              "variantOf": "union_type"
+            }
+          }
+        }
+      ]
     },
     "intersection_type": {
-      "type": "PREC_LEFT",
-      "value": 0,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "FIELD",
-                "name": "left",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "type"
-                },
-                "annotations": {
-                  "fieldSource": "override"
-                }
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
-          },
-          {
-            "type": "STRING",
-            "value": "&"
-          },
-          {
-            "type": "FIELD",
-            "name": "right",
-            "content": {
-              "type": "SYMBOL",
-              "name": "type"
-            },
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "PREC_RIGHT",
+          "value": "intersection",
+          "content": {
+            "type": "SYMBOL",
+            "name": "intersection_type_list",
             "annotations": {
-              "fieldSource": "override"
+              "variant": "list",
+              "variantOf": "intersection_type",
+              "default": true
             }
           }
-        ]
-      }
+        },
+        {
+          "type": "PREC_RIGHT",
+          "value": "intersection",
+          "content": {
+            "type": "SYMBOL",
+            "name": "intersection_type_prefix",
+            "annotations": {
+              "variant": "prefix",
+              "variantOf": "intersection_type"
+            }
+          }
+        }
+      ]
     },
     "function_type": {
       "type": "PREC_LEFT",
@@ -17332,6 +17319,214 @@
         "hoisted": true
       }
     },
+    "union_type_list": {
+      "type": "PREC_RIGHT",
+      "value": "union",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "types",
+            "content": {
+              "type": "SYMBOL",
+              "name": "type"
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          },
+          {
+            "type": "REPEAT1",
+            "content": {
+              "type": "PREC_LEFT",
+              "value": "union",
+              "content": {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "|"
+                  },
+                  {
+                    "type": "FIELD",
+                    "name": "types",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "type"
+                    },
+                    "annotations": {
+                      "fieldSource": "override"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "annotations": {
+          "hoisted": true
+        }
+      }
+    },
+    "union_type_prefix": {
+      "type": "PREC_RIGHT",
+      "value": "union",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "|"
+          },
+          {
+            "type": "FIELD",
+            "name": "types",
+            "content": {
+              "type": "SYMBOL",
+              "name": "type"
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          },
+          {
+            "type": "REPEAT",
+            "content": {
+              "type": "PREC_LEFT",
+              "value": "union",
+              "content": {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "|"
+                  },
+                  {
+                    "type": "FIELD",
+                    "name": "types",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "type"
+                    },
+                    "annotations": {
+                      "fieldSource": "override"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "annotations": {
+          "hoisted": true
+        }
+      }
+    },
+    "intersection_type_list": {
+      "type": "PREC_RIGHT",
+      "value": "intersection",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "types",
+            "content": {
+              "type": "SYMBOL",
+              "name": "type"
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          },
+          {
+            "type": "REPEAT1",
+            "content": {
+              "type": "PREC_LEFT",
+              "value": "intersection",
+              "content": {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "&"
+                  },
+                  {
+                    "type": "FIELD",
+                    "name": "types",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "type"
+                    },
+                    "annotations": {
+                      "fieldSource": "override"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "annotations": {
+          "hoisted": true
+        }
+      }
+    },
+    "intersection_type_prefix": {
+      "type": "PREC_RIGHT",
+      "value": "intersection",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "&"
+          },
+          {
+            "type": "FIELD",
+            "name": "types",
+            "content": {
+              "type": "SYMBOL",
+              "name": "type"
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          },
+          {
+            "type": "REPEAT",
+            "content": {
+              "type": "PREC_LEFT",
+              "value": "intersection",
+              "content": {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "&"
+                  },
+                  {
+                    "type": "FIELD",
+                    "name": "types",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "type"
+                    },
+                    "annotations": {
+                      "fieldSource": "override"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "annotations": {
+          "hoisted": true
+        }
+      }
+    },
     "_call_signature_get_accessor_signature": {
       "type": "SEQ",
       "members": [
@@ -22044,11 +22239,15 @@
     [
       {
         "type": "SYMBOL",
-        "name": "intersection_type"
+        "name": "readonly_type"
       },
       {
-        "type": "SYMBOL",
-        "name": "union_type"
+        "type": "STRING",
+        "value": "intersection"
+      },
+      {
+        "type": "STRING",
+        "value": "union"
       },
       {
         "type": "SYMBOL",
@@ -22059,16 +22258,16 @@
         "name": "function_type"
       },
       {
+        "type": "SYMBOL",
+        "name": "constructor_type"
+      },
+      {
         "type": "STRING",
         "value": "binary"
       },
       {
         "type": "SYMBOL",
         "name": "type_predicate"
-      },
-      {
-        "type": "SYMBOL",
-        "name": "readonly_type"
       }
     ],
     [
@@ -22564,6 +22763,26 @@
     [
       {
         "type": "SYMBOL",
+        "name": "union_type_prefix"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "union_type_list"
+      }
+    ],
+    [
+      {
+        "type": "SYMBOL",
+        "name": "intersection_type_prefix"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "intersection_type_list"
+      }
+    ],
+    [
+      {
+        "type": "SYMBOL",
         "name": "for_initializer_let_const_kind"
       },
       {
@@ -22696,6 +22915,8 @@
     "_class_body_member",
     "_enum_body_element",
     "_for_initializer",
+    "union_type",
+    "intersection_type",
     "method_definition",
     "method_signature",
     "import_specifier",

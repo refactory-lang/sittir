@@ -412,13 +412,13 @@ const attribute_call$283_arguments$item = (value: attribute_call$283_arguments$i
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -429,7 +429,7 @@ const attribute_call$283_arguments$item = (value: attribute_call$283_arguments$i
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 263, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -690,37 +690,37 @@ const attribute_call$283_arguments$item = (value: attribute_call$283_arguments$i
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -734,13 +734,13 @@ const attribute_call$283_arguments$item = (value: attribute_call$283_arguments$i
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('attribute.call.arguments', value);
 		default:
@@ -912,7 +912,7 @@ const attribute_call$283_typeArguments$item = (value: attribute_call$283_typeArg
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -938,7 +938,7 @@ const attribute_call$283_typeArguments$item = (value: attribute_call$283_typeArg
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -1044,7 +1044,31 @@ const attribute_call$283_typeArguments$item = (value: attribute_call$283_typeArg
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -1097,7 +1121,31 @@ const attribute_call$283_typeArguments$item = (value: attribute_call$283_typeArg
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('attribute.call.typeArguments', value);
 	}
@@ -1528,13 +1576,13 @@ const clause_case_switch$226_labels = (value: clause_case_switch$226_labels$Item
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -1545,7 +1593,7 @@ const clause_case_switch$226_labels = (value: clause_case_switch$226_labels$Item
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -1806,37 +1854,37 @@ const clause_case_switch$226_labels = (value: clause_case_switch$226_labels$Item
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -1850,13 +1898,13 @@ const clause_case_switch$226_labels = (value: clause_case_switch$226_labels$Item
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('clause.case.switch.labels', value);
 		default:
@@ -2274,13 +2322,13 @@ const clause_case_switch$226_statements = (value: clause_case_switch$226_stateme
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value }));
+			return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value }));
 		}
-		return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
@@ -2303,7 +2351,7 @@ const clause_case_switch$226_statements = (value: clause_case_switch$226_stateme
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -2640,37 +2688,37 @@ const clause_case_switch$226_statements = (value: clause_case_switch$226_stateme
 			return b.expressionStatement(literal_null_undefined$109(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.expressionStatement(literal_number_float$135(value));
+			return b.expressionStatement(literal_number_float$133(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.expressionStatement(literal_number_float_leading_point$136(value));
+			return b.expressionStatement(literal_number_float_leading_point$134(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.expressionStatement(literal_number_float_scientific$137(value));
+			return b.expressionStatement(literal_number_float_scientific$135(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.expressionStatement(literal_number_integer$139(value));
+			return b.expressionStatement(literal_number_integer$137(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.expressionStatement(literal_number_integer_big$145(value));
+			return b.expressionStatement(literal_number_integer_big$143(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.expressionStatement(literal_number_integer_big_binary$143(value));
+			return b.expressionStatement(literal_number_integer_big_binary$141(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.expressionStatement(literal_number_integer_big_hex$142(value));
+			return b.expressionStatement(literal_number_integer_big_hex$140(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.expressionStatement(literal_number_integer_big_octal$144(value));
+			return b.expressionStatement(literal_number_integer_big_octal$142(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.expressionStatement(literal_number_integer_binary$140(value));
+			return b.expressionStatement(literal_number_integer_binary$138(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.expressionStatement(literal_number_integer_hex$134(value));
+			return b.expressionStatement(literal_number_integer_hex$132(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.expressionStatement(literal_number_integer_octal$141(value));
+			return b.expressionStatement(literal_number_integer_octal$139(value));
 		case 'regex':
 		case 'literal.regex':
 			return b.expressionStatement(literal_regex$272(value));
@@ -2783,13 +2831,13 @@ const clause_case_switch$226_statements = (value: clause_case_switch$226_stateme
 			return statement_try$216(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value.$value }));
+					return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('clause.case.switch.statements', value);
 		default:
@@ -3201,13 +3249,13 @@ const clause_case_switch$227_statements = (value: clause_case_switch$227_stateme
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value }));
+			return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value }));
 		}
-		return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
@@ -3230,7 +3278,7 @@ const clause_case_switch$227_statements = (value: clause_case_switch$227_stateme
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -3567,37 +3615,37 @@ const clause_case_switch$227_statements = (value: clause_case_switch$227_stateme
 			return b.expressionStatement(literal_null_undefined$109(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.expressionStatement(literal_number_float$135(value));
+			return b.expressionStatement(literal_number_float$133(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.expressionStatement(literal_number_float_leading_point$136(value));
+			return b.expressionStatement(literal_number_float_leading_point$134(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.expressionStatement(literal_number_float_scientific$137(value));
+			return b.expressionStatement(literal_number_float_scientific$135(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.expressionStatement(literal_number_integer$139(value));
+			return b.expressionStatement(literal_number_integer$137(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.expressionStatement(literal_number_integer_big$145(value));
+			return b.expressionStatement(literal_number_integer_big$143(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.expressionStatement(literal_number_integer_big_binary$143(value));
+			return b.expressionStatement(literal_number_integer_big_binary$141(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.expressionStatement(literal_number_integer_big_hex$142(value));
+			return b.expressionStatement(literal_number_integer_big_hex$140(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.expressionStatement(literal_number_integer_big_octal$144(value));
+			return b.expressionStatement(literal_number_integer_big_octal$142(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.expressionStatement(literal_number_integer_binary$140(value));
+			return b.expressionStatement(literal_number_integer_binary$138(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.expressionStatement(literal_number_integer_hex$134(value));
+			return b.expressionStatement(literal_number_integer_hex$132(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.expressionStatement(literal_number_integer_octal$141(value));
+			return b.expressionStatement(literal_number_integer_octal$139(value));
 		case 'regex':
 		case 'literal.regex':
 			return b.expressionStatement(literal_regex$272(value));
@@ -3710,13 +3758,13 @@ const clause_case_switch$227_statements = (value: clause_case_switch$227_stateme
 			return statement_try$216(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value.$value }));
+					return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('clause.case.switch.statements', value);
 		default:
@@ -4055,7 +4103,7 @@ const clause_implements$308_types = (value: clause_implements$308_types$Item) =>
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -4081,7 +4129,7 @@ const clause_implements$308_types = (value: clause_implements$308_types$Item) =>
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -4187,7 +4235,31 @@ const clause_implements$308_types = (value: clause_implements$308_types$Item) =>
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -4240,7 +4312,31 @@ const clause_implements$308_types = (value: clause_implements$308_types$Item) =>
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('clause.implements.types', value);
 	}
@@ -4399,7 +4495,7 @@ const clause_import_specifier$414_name = (value: clause_import_specifier$414_nam
 			return unbuilt('clause.import.specifier.name', value);
 	}
 };
-type declaration_member_constructor$477_parameters$item$Item =
+type declaration_member_constructor$481_parameters$item$Item =
 	| BuildInput<TypeScriptMap, 'declaration.parameter'>
 	| TailInput<TypeScriptMap, 'declaration.parameter', 'parameter'>
 	| TypeScriptMap['nodes']['declaration.parameter']
@@ -4415,8 +4511,8 @@ type declaration_member_constructor$477_parameters$item$Item =
 	| BuildInput<TypeScriptMap, 'declaration.parameter.receiver'>
 	| TailInput<TypeScriptMap, 'declaration.parameter.receiver', 'receiver'>
 	| TypeScriptMap['nodes']['declaration.parameter.receiver'];
-const declaration_member_constructor$477_parameters$item = (
-	value: declaration_member_constructor$477_parameters$item$Item
+const declaration_member_constructor$481_parameters$item = (
+	value: declaration_member_constructor$481_parameters$item$Item
 ) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.constructor.parameters', value);
@@ -4472,7 +4568,7 @@ const declaration_member_constructor$477_parameters$item = (
 			return unbuilt('declaration.member.constructor.parameters', value);
 	}
 };
-type declaration_member_constructor$477_statements$item$Item =
+type declaration_member_constructor$481_statements$item$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -4868,8 +4964,8 @@ type declaration_member_constructor$477_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const declaration_member_constructor$477_statements$item = (
-	value: declaration_member_constructor$477_statements$item$Item
+const declaration_member_constructor$481_statements$item = (
+	value: declaration_member_constructor$481_statements$item$Item
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -4894,13 +4990,13 @@ const declaration_member_constructor$477_statements$item = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value }));
+			return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value }));
 		}
-		return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
@@ -4923,7 +5019,7 @@ const declaration_member_constructor$477_statements$item = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -5263,37 +5359,37 @@ const declaration_member_constructor$477_statements$item = (
 			return b.expressionStatement(literal_null_undefined$109(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.expressionStatement(literal_number_float$135(value));
+			return b.expressionStatement(literal_number_float$133(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.expressionStatement(literal_number_float_leading_point$136(value));
+			return b.expressionStatement(literal_number_float_leading_point$134(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.expressionStatement(literal_number_float_scientific$137(value));
+			return b.expressionStatement(literal_number_float_scientific$135(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.expressionStatement(literal_number_integer$139(value));
+			return b.expressionStatement(literal_number_integer$137(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.expressionStatement(literal_number_integer_big$145(value));
+			return b.expressionStatement(literal_number_integer_big$143(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.expressionStatement(literal_number_integer_big_binary$143(value));
+			return b.expressionStatement(literal_number_integer_big_binary$141(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.expressionStatement(literal_number_integer_big_hex$142(value));
+			return b.expressionStatement(literal_number_integer_big_hex$140(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.expressionStatement(literal_number_integer_big_octal$144(value));
+			return b.expressionStatement(literal_number_integer_big_octal$142(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.expressionStatement(literal_number_integer_binary$140(value));
+			return b.expressionStatement(literal_number_integer_binary$138(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.expressionStatement(literal_number_integer_hex$134(value));
+			return b.expressionStatement(literal_number_integer_hex$132(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.expressionStatement(literal_number_integer_octal$141(value));
+			return b.expressionStatement(literal_number_integer_octal$139(value));
 		case 'regex':
 		case 'literal.regex':
 			return b.expressionStatement(literal_regex$272(value));
@@ -5452,20 +5548,20 @@ const declaration_member_constructor$477_statements$item = (
 			return statement_try$216(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value.$value }));
+					return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('declaration.member.constructor.statements', value);
 		default:
 			return unbuilt('declaration.member.constructor.statements', value);
 	}
 };
-type declaration_member_constructor_private$477_parameters$item$Item =
+type declaration_member_constructor_private$481_parameters$item$Item =
 	| BuildInput<TypeScriptMap, 'declaration.parameter'>
 	| TailInput<TypeScriptMap, 'declaration.parameter', 'parameter'>
 	| TypeScriptMap['nodes']['declaration.parameter']
@@ -5481,8 +5577,8 @@ type declaration_member_constructor_private$477_parameters$item$Item =
 	| BuildInput<TypeScriptMap, 'declaration.parameter.receiver'>
 	| TailInput<TypeScriptMap, 'declaration.parameter.receiver', 'receiver'>
 	| TypeScriptMap['nodes']['declaration.parameter.receiver'];
-const declaration_member_constructor_private$477_parameters$item = (
-	value: declaration_member_constructor_private$477_parameters$item$Item
+const declaration_member_constructor_private$481_parameters$item = (
+	value: declaration_member_constructor_private$481_parameters$item$Item
 ) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.constructor.private.parameters', value);
@@ -5541,7 +5637,7 @@ const declaration_member_constructor_private$477_parameters$item = (
 			return unbuilt('declaration.member.constructor.private.parameters', value);
 	}
 };
-type declaration_member_constructor_private$477_statements$item$Item =
+type declaration_member_constructor_private$481_statements$item$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -5937,8 +6033,8 @@ type declaration_member_constructor_private$477_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const declaration_member_constructor_private$477_statements$item = (
-	value: declaration_member_constructor_private$477_statements$item$Item
+const declaration_member_constructor_private$481_statements$item = (
+	value: declaration_member_constructor_private$481_statements$item$Item
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -5963,13 +6059,13 @@ const declaration_member_constructor_private$477_statements$item = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value }));
+			return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value }));
 		}
-		return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
@@ -5992,7 +6088,7 @@ const declaration_member_constructor_private$477_statements$item = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -6332,37 +6428,37 @@ const declaration_member_constructor_private$477_statements$item = (
 			return b.expressionStatement(literal_null_undefined$109(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.expressionStatement(literal_number_float$135(value));
+			return b.expressionStatement(literal_number_float$133(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.expressionStatement(literal_number_float_leading_point$136(value));
+			return b.expressionStatement(literal_number_float_leading_point$134(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.expressionStatement(literal_number_float_scientific$137(value));
+			return b.expressionStatement(literal_number_float_scientific$135(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.expressionStatement(literal_number_integer$139(value));
+			return b.expressionStatement(literal_number_integer$137(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.expressionStatement(literal_number_integer_big$145(value));
+			return b.expressionStatement(literal_number_integer_big$143(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.expressionStatement(literal_number_integer_big_binary$143(value));
+			return b.expressionStatement(literal_number_integer_big_binary$141(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.expressionStatement(literal_number_integer_big_hex$142(value));
+			return b.expressionStatement(literal_number_integer_big_hex$140(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.expressionStatement(literal_number_integer_big_octal$144(value));
+			return b.expressionStatement(literal_number_integer_big_octal$142(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.expressionStatement(literal_number_integer_binary$140(value));
+			return b.expressionStatement(literal_number_integer_binary$138(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.expressionStatement(literal_number_integer_hex$134(value));
+			return b.expressionStatement(literal_number_integer_hex$132(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.expressionStatement(literal_number_integer_octal$141(value));
+			return b.expressionStatement(literal_number_integer_octal$139(value));
 		case 'regex':
 		case 'literal.regex':
 			return b.expressionStatement(literal_regex$272(value));
@@ -6521,20 +6617,20 @@ const declaration_member_constructor_private$477_statements$item = (
 			return statement_try$216(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value.$value }));
+					return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('declaration.member.constructor.private.statements', value);
 		default:
 			return unbuilt('declaration.member.constructor.private.statements', value);
 	}
 };
-type declaration_member_constructor_protected$477_parameters$item$Item =
+type declaration_member_constructor_protected$481_parameters$item$Item =
 	| BuildInput<TypeScriptMap, 'declaration.parameter'>
 	| TailInput<TypeScriptMap, 'declaration.parameter', 'parameter'>
 	| TypeScriptMap['nodes']['declaration.parameter']
@@ -6550,8 +6646,8 @@ type declaration_member_constructor_protected$477_parameters$item$Item =
 	| BuildInput<TypeScriptMap, 'declaration.parameter.receiver'>
 	| TailInput<TypeScriptMap, 'declaration.parameter.receiver', 'receiver'>
 	| TypeScriptMap['nodes']['declaration.parameter.receiver'];
-const declaration_member_constructor_protected$477_parameters$item = (
-	value: declaration_member_constructor_protected$477_parameters$item$Item
+const declaration_member_constructor_protected$481_parameters$item = (
+	value: declaration_member_constructor_protected$481_parameters$item$Item
 ) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.constructor.protected.parameters', value);
@@ -6610,7 +6706,7 @@ const declaration_member_constructor_protected$477_parameters$item = (
 			return unbuilt('declaration.member.constructor.protected.parameters', value);
 	}
 };
-type declaration_member_constructor_protected$477_statements$item$Item =
+type declaration_member_constructor_protected$481_statements$item$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -7006,8 +7102,8 @@ type declaration_member_constructor_protected$477_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const declaration_member_constructor_protected$477_statements$item = (
-	value: declaration_member_constructor_protected$477_statements$item$Item
+const declaration_member_constructor_protected$481_statements$item = (
+	value: declaration_member_constructor_protected$481_statements$item$Item
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -7032,13 +7128,13 @@ const declaration_member_constructor_protected$477_statements$item = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value }));
+			return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value }));
 		}
-		return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
@@ -7061,7 +7157,7 @@ const declaration_member_constructor_protected$477_statements$item = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -7401,37 +7497,37 @@ const declaration_member_constructor_protected$477_statements$item = (
 			return b.expressionStatement(literal_null_undefined$109(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.expressionStatement(literal_number_float$135(value));
+			return b.expressionStatement(literal_number_float$133(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.expressionStatement(literal_number_float_leading_point$136(value));
+			return b.expressionStatement(literal_number_float_leading_point$134(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.expressionStatement(literal_number_float_scientific$137(value));
+			return b.expressionStatement(literal_number_float_scientific$135(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.expressionStatement(literal_number_integer$139(value));
+			return b.expressionStatement(literal_number_integer$137(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.expressionStatement(literal_number_integer_big$145(value));
+			return b.expressionStatement(literal_number_integer_big$143(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.expressionStatement(literal_number_integer_big_binary$143(value));
+			return b.expressionStatement(literal_number_integer_big_binary$141(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.expressionStatement(literal_number_integer_big_hex$142(value));
+			return b.expressionStatement(literal_number_integer_big_hex$140(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.expressionStatement(literal_number_integer_big_octal$144(value));
+			return b.expressionStatement(literal_number_integer_big_octal$142(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.expressionStatement(literal_number_integer_binary$140(value));
+			return b.expressionStatement(literal_number_integer_binary$138(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.expressionStatement(literal_number_integer_hex$134(value));
+			return b.expressionStatement(literal_number_integer_hex$132(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.expressionStatement(literal_number_integer_octal$141(value));
+			return b.expressionStatement(literal_number_integer_octal$139(value));
 		case 'regex':
 		case 'literal.regex':
 			return b.expressionStatement(literal_regex$272(value));
@@ -7590,20 +7686,20 @@ const declaration_member_constructor_protected$477_statements$item = (
 			return statement_try$216(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value.$value }));
+					return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('declaration.member.constructor.protected.statements', value);
 		default:
 			return unbuilt('declaration.member.constructor.protected.statements', value);
 	}
 };
-type declaration_member_constructor_public$477_parameters$item$Item =
+type declaration_member_constructor_public$481_parameters$item$Item =
 	| BuildInput<TypeScriptMap, 'declaration.parameter'>
 	| TailInput<TypeScriptMap, 'declaration.parameter', 'parameter'>
 	| TypeScriptMap['nodes']['declaration.parameter']
@@ -7619,8 +7715,8 @@ type declaration_member_constructor_public$477_parameters$item$Item =
 	| BuildInput<TypeScriptMap, 'declaration.parameter.receiver'>
 	| TailInput<TypeScriptMap, 'declaration.parameter.receiver', 'receiver'>
 	| TypeScriptMap['nodes']['declaration.parameter.receiver'];
-const declaration_member_constructor_public$477_parameters$item = (
-	value: declaration_member_constructor_public$477_parameters$item$Item
+const declaration_member_constructor_public$481_parameters$item = (
+	value: declaration_member_constructor_public$481_parameters$item$Item
 ) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.constructor.public.parameters', value);
@@ -7679,7 +7775,7 @@ const declaration_member_constructor_public$477_parameters$item = (
 			return unbuilt('declaration.member.constructor.public.parameters', value);
 	}
 };
-type declaration_member_constructor_public$477_statements$item$Item =
+type declaration_member_constructor_public$481_statements$item$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -8075,8 +8171,8 @@ type declaration_member_constructor_public$477_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const declaration_member_constructor_public$477_statements$item = (
-	value: declaration_member_constructor_public$477_statements$item$Item
+const declaration_member_constructor_public$481_statements$item = (
+	value: declaration_member_constructor_public$481_statements$item$Item
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -8101,13 +8197,13 @@ const declaration_member_constructor_public$477_statements$item = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value }));
+			return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value }));
 		}
-		return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
@@ -8130,7 +8226,7 @@ const declaration_member_constructor_public$477_statements$item = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -8470,37 +8566,37 @@ const declaration_member_constructor_public$477_statements$item = (
 			return b.expressionStatement(literal_null_undefined$109(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.expressionStatement(literal_number_float$135(value));
+			return b.expressionStatement(literal_number_float$133(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.expressionStatement(literal_number_float_leading_point$136(value));
+			return b.expressionStatement(literal_number_float_leading_point$134(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.expressionStatement(literal_number_float_scientific$137(value));
+			return b.expressionStatement(literal_number_float_scientific$135(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.expressionStatement(literal_number_integer$139(value));
+			return b.expressionStatement(literal_number_integer$137(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.expressionStatement(literal_number_integer_big$145(value));
+			return b.expressionStatement(literal_number_integer_big$143(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.expressionStatement(literal_number_integer_big_binary$143(value));
+			return b.expressionStatement(literal_number_integer_big_binary$141(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.expressionStatement(literal_number_integer_big_hex$142(value));
+			return b.expressionStatement(literal_number_integer_big_hex$140(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.expressionStatement(literal_number_integer_big_octal$144(value));
+			return b.expressionStatement(literal_number_integer_big_octal$142(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.expressionStatement(literal_number_integer_binary$140(value));
+			return b.expressionStatement(literal_number_integer_binary$138(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.expressionStatement(literal_number_integer_hex$134(value));
+			return b.expressionStatement(literal_number_integer_hex$132(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.expressionStatement(literal_number_integer_octal$141(value));
+			return b.expressionStatement(literal_number_integer_octal$139(value));
 		case 'regex':
 		case 'literal.regex':
 			return b.expressionStatement(literal_regex$272(value));
@@ -8659,13 +8755,13 @@ const declaration_member_constructor_public$477_statements$item = (
 			return statement_try$216(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value.$value }));
+					return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('declaration.member.constructor.public.statements', value);
 		default:
@@ -8989,13 +9085,13 @@ const declaration_member_enum_member$320_name = (value: declaration_member_enum_
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
@@ -9004,7 +9100,7 @@ const declaration_member_enum_member$320_name = (value: declaration_member_enum_
 			return b.computedPropertyName(literal_boolean_false$278({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 108, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 269, 273, 402, 423, 424]))
+		if (seated(value, [1, 108, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 269, 273, 402, 423, 424]))
 			return value;
 		if (
 			seated(
@@ -9268,37 +9364,37 @@ const declaration_member_enum_member$320_name = (value: declaration_member_enum_
 			return b.computedPropertyName(literal_null_undefined$109(value));
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return b.computedPropertyName(literal_regex$272(value));
@@ -9312,13 +9408,13 @@ const declaration_member_enum_member$320_name = (value: declaration_member_enum_
 			return b.computedPropertyName(literal_string_interpolated$270(value));
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('declaration.member.enum_member.name', value);
 		default:
@@ -9636,13 +9732,13 @@ const declaration_member_enum_member$320_value = (value: declaration_member_enum
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -9653,7 +9749,7 @@ const declaration_member_enum_member$320_value = (value: declaration_member_enum
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -9911,37 +10007,37 @@ const declaration_member_enum_member$320_value = (value: declaration_member_enum
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -9955,13 +10051,13 @@ const declaration_member_enum_member$320_value = (value: declaration_member_enum
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('declaration.member.enum_member.value', value);
 		default:
@@ -10285,13 +10381,13 @@ const declaration_member_enum_member$378_name = (value: declaration_member_enum_
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
@@ -10300,7 +10396,7 @@ const declaration_member_enum_member$378_name = (value: declaration_member_enum_
 			return b.computedPropertyName(literal_boolean_false$278({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 108, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 269, 273, 402, 423, 424]))
+		if (seated(value, [1, 108, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 269, 273, 402, 423, 424]))
 			return value;
 		if (
 			seated(
@@ -10564,37 +10660,37 @@ const declaration_member_enum_member$378_name = (value: declaration_member_enum_
 			return b.computedPropertyName(literal_null_undefined$109(value));
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return b.computedPropertyName(literal_regex$272(value));
@@ -10608,13 +10704,13 @@ const declaration_member_enum_member$378_name = (value: declaration_member_enum_
 			return b.computedPropertyName(literal_string_interpolated$270(value));
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('declaration.member.enum_member.name', value);
 		default:
@@ -10829,7 +10925,7 @@ const declaration_member_signature_construct$366_type = (
 			case 'symbol':
 				return b.typeAnnotation(42);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(520);
 			case 'unique symbol':
 				return b.typeAnnotation(122);
 			case 'unknown':
@@ -10855,7 +10951,7 @@ const declaration_member_signature_construct$366_type = (
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -10961,7 +11057,31 @@ const declaration_member_signature_construct$366_type = (
 			return b.typeAnnotation(type_infer$342(value));
 		case 'intersection':
 		case 'type.intersection':
-			return b.typeAnnotation(type_intersection$372(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_intersection$449(value));
+			return b.typeAnnotation(type_intersection$450(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$354(value));
@@ -11014,7 +11134,31 @@ const declaration_member_signature_construct$366_type = (
 			return b.typeAnnotation(type_tuple$369(value));
 		case 'union':
 		case 'type.union':
-			return b.typeAnnotation(type_union$371(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_union$447(value));
+			return b.typeAnnotation(type_union$448(value));
 		default:
 			return unbuilt('declaration.member.signature.construct.type', value);
 	}
@@ -11462,13 +11606,13 @@ const declaration_member_static_block$286_statements$item = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value }));
+			return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value }));
 		}
-		return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
@@ -11491,7 +11635,7 @@ const declaration_member_static_block$286_statements$item = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -11831,37 +11975,37 @@ const declaration_member_static_block$286_statements$item = (
 			return b.expressionStatement(literal_null_undefined$109(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.expressionStatement(literal_number_float$135(value));
+			return b.expressionStatement(literal_number_float$133(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.expressionStatement(literal_number_float_leading_point$136(value));
+			return b.expressionStatement(literal_number_float_leading_point$134(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.expressionStatement(literal_number_float_scientific$137(value));
+			return b.expressionStatement(literal_number_float_scientific$135(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.expressionStatement(literal_number_integer$139(value));
+			return b.expressionStatement(literal_number_integer$137(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.expressionStatement(literal_number_integer_big$145(value));
+			return b.expressionStatement(literal_number_integer_big$143(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.expressionStatement(literal_number_integer_big_binary$143(value));
+			return b.expressionStatement(literal_number_integer_big_binary$141(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.expressionStatement(literal_number_integer_big_hex$142(value));
+			return b.expressionStatement(literal_number_integer_big_hex$140(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.expressionStatement(literal_number_integer_big_octal$144(value));
+			return b.expressionStatement(literal_number_integer_big_octal$142(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.expressionStatement(literal_number_integer_binary$140(value));
+			return b.expressionStatement(literal_number_integer_binary$138(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.expressionStatement(literal_number_integer_hex$134(value));
+			return b.expressionStatement(literal_number_integer_hex$132(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.expressionStatement(literal_number_integer_octal$141(value));
+			return b.expressionStatement(literal_number_integer_octal$139(value));
 		case 'regex':
 		case 'literal.regex':
 			return b.expressionStatement(literal_regex$272(value));
@@ -12020,13 +12164,13 @@ const declaration_member_static_block$286_statements$item = (
 			return statement_try$216(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value.$value }));
+					return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('declaration.member.static_block.statements', value);
 		default:
@@ -12495,13 +12639,13 @@ const declaration_module$312_statements$item = (value: declaration_module$312_st
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value }));
+			return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value }));
 		}
-		return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
@@ -12524,7 +12668,7 @@ const declaration_module$312_statements$item = (value: declaration_module$312_st
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -12864,37 +13008,37 @@ const declaration_module$312_statements$item = (value: declaration_module$312_st
 			return b.expressionStatement(literal_null_undefined$109(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.expressionStatement(literal_number_float$135(value));
+			return b.expressionStatement(literal_number_float$133(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.expressionStatement(literal_number_float_leading_point$136(value));
+			return b.expressionStatement(literal_number_float_leading_point$134(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.expressionStatement(literal_number_float_scientific$137(value));
+			return b.expressionStatement(literal_number_float_scientific$135(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.expressionStatement(literal_number_integer$139(value));
+			return b.expressionStatement(literal_number_integer$137(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.expressionStatement(literal_number_integer_big$145(value));
+			return b.expressionStatement(literal_number_integer_big$143(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.expressionStatement(literal_number_integer_big_binary$143(value));
+			return b.expressionStatement(literal_number_integer_big_binary$141(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.expressionStatement(literal_number_integer_big_hex$142(value));
+			return b.expressionStatement(literal_number_integer_big_hex$140(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.expressionStatement(literal_number_integer_big_octal$144(value));
+			return b.expressionStatement(literal_number_integer_big_octal$142(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.expressionStatement(literal_number_integer_binary$140(value));
+			return b.expressionStatement(literal_number_integer_binary$138(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.expressionStatement(literal_number_integer_hex$134(value));
+			return b.expressionStatement(literal_number_integer_hex$132(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.expressionStatement(literal_number_integer_octal$141(value));
+			return b.expressionStatement(literal_number_integer_octal$139(value));
 		case 'regex':
 		case 'literal.regex':
 			return b.expressionStatement(literal_regex$272(value));
@@ -13053,13 +13197,13 @@ const declaration_module$312_statements$item = (value: declaration_module$312_st
 			return statement_try$216(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value.$value }));
+					return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('declaration.module.statements', value);
 		default:
@@ -13530,13 +13674,13 @@ const declaration_module_external$311_statements$item = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value }));
+			return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value }));
 		}
-		return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
@@ -13559,7 +13703,7 @@ const declaration_module_external$311_statements$item = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -13899,37 +14043,37 @@ const declaration_module_external$311_statements$item = (
 			return b.expressionStatement(literal_null_undefined$109(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.expressionStatement(literal_number_float$135(value));
+			return b.expressionStatement(literal_number_float$133(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.expressionStatement(literal_number_float_leading_point$136(value));
+			return b.expressionStatement(literal_number_float_leading_point$134(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.expressionStatement(literal_number_float_scientific$137(value));
+			return b.expressionStatement(literal_number_float_scientific$135(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.expressionStatement(literal_number_integer$139(value));
+			return b.expressionStatement(literal_number_integer$137(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.expressionStatement(literal_number_integer_big$145(value));
+			return b.expressionStatement(literal_number_integer_big$143(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.expressionStatement(literal_number_integer_big_binary$143(value));
+			return b.expressionStatement(literal_number_integer_big_binary$141(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.expressionStatement(literal_number_integer_big_hex$142(value));
+			return b.expressionStatement(literal_number_integer_big_hex$140(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.expressionStatement(literal_number_integer_big_octal$144(value));
+			return b.expressionStatement(literal_number_integer_big_octal$142(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.expressionStatement(literal_number_integer_binary$140(value));
+			return b.expressionStatement(literal_number_integer_binary$138(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.expressionStatement(literal_number_integer_hex$134(value));
+			return b.expressionStatement(literal_number_integer_hex$132(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.expressionStatement(literal_number_integer_octal$141(value));
+			return b.expressionStatement(literal_number_integer_octal$139(value));
 		case 'regex':
 		case 'literal.regex':
 			return b.expressionStatement(literal_regex$272(value));
@@ -14088,13 +14232,13 @@ const declaration_module_external$311_statements$item = (
 			return statement_try$216(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value.$value }));
+					return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('declaration.module.external.statements', value);
 		default:
@@ -14521,13 +14665,13 @@ const declaration_module_global$396_statements$item = (value: declaration_module
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value }));
+			return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value }));
 		}
-		return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
@@ -14550,7 +14694,7 @@ const declaration_module_global$396_statements$item = (value: declaration_module
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -14890,37 +15034,37 @@ const declaration_module_global$396_statements$item = (value: declaration_module
 			return b.expressionStatement(literal_null_undefined$109(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.expressionStatement(literal_number_float$135(value));
+			return b.expressionStatement(literal_number_float$133(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.expressionStatement(literal_number_float_leading_point$136(value));
+			return b.expressionStatement(literal_number_float_leading_point$134(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.expressionStatement(literal_number_float_scientific$137(value));
+			return b.expressionStatement(literal_number_float_scientific$135(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.expressionStatement(literal_number_integer$139(value));
+			return b.expressionStatement(literal_number_integer$137(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.expressionStatement(literal_number_integer_big$145(value));
+			return b.expressionStatement(literal_number_integer_big$143(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.expressionStatement(literal_number_integer_big_binary$143(value));
+			return b.expressionStatement(literal_number_integer_big_binary$141(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.expressionStatement(literal_number_integer_big_hex$142(value));
+			return b.expressionStatement(literal_number_integer_big_hex$140(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.expressionStatement(literal_number_integer_big_octal$144(value));
+			return b.expressionStatement(literal_number_integer_big_octal$142(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.expressionStatement(literal_number_integer_binary$140(value));
+			return b.expressionStatement(literal_number_integer_binary$138(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.expressionStatement(literal_number_integer_hex$134(value));
+			return b.expressionStatement(literal_number_integer_hex$132(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.expressionStatement(literal_number_integer_octal$141(value));
+			return b.expressionStatement(literal_number_integer_octal$139(value));
 		case 'regex':
 		case 'literal.regex':
 			return b.expressionStatement(literal_regex$272(value));
@@ -15079,13 +15223,13 @@ const declaration_module_global$396_statements$item = (value: declaration_module
 			return statement_try$216(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value.$value }));
+					return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('declaration.module.global.statements', value);
 		default:
@@ -15250,7 +15394,7 @@ const declaration_module_property$397_type = (value: declaration_module_property
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -15276,7 +15420,7 @@ const declaration_module_property$397_type = (value: declaration_module_property
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -15382,7 +15526,31 @@ const declaration_module_property$397_type = (value: declaration_module_property
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -15435,7 +15603,31 @@ const declaration_module_property$397_type = (value: declaration_module_property
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('declaration.module_property.type', value);
 	}
@@ -15797,13 +15989,13 @@ const declaration_parameter$324_default = (value: declaration_parameter$324_defa
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -15814,7 +16006,7 @@ const declaration_parameter$324_default = (value: declaration_parameter$324_defa
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -16072,37 +16264,37 @@ const declaration_parameter$324_default = (value: declaration_parameter$324_defa
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -16116,13 +16308,13 @@ const declaration_parameter$324_default = (value: declaration_parameter$324_defa
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('declaration.parameter.default', value);
 		default:
@@ -16332,7 +16524,7 @@ const declaration_parameter$324_type = (value: declaration_parameter$324_type$It
 			case 'symbol':
 				return b.typeAnnotation(42);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(520);
 			case 'unique symbol':
 				return b.typeAnnotation(122);
 			case 'unknown':
@@ -16358,7 +16550,7 @@ const declaration_parameter$324_type = (value: declaration_parameter$324_type$It
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -16464,7 +16656,31 @@ const declaration_parameter$324_type = (value: declaration_parameter$324_type$It
 			return b.typeAnnotation(type_infer$342(value));
 		case 'intersection':
 		case 'type.intersection':
-			return b.typeAnnotation(type_intersection$372(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_intersection$449(value));
+			return b.typeAnnotation(type_intersection$450(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$354(value));
@@ -16517,7 +16733,31 @@ const declaration_parameter$324_type = (value: declaration_parameter$324_type$It
 			return b.typeAnnotation(type_tuple$369(value));
 		case 'union':
 		case 'type.union':
-			return b.typeAnnotation(type_union$371(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_union$447(value));
+			return b.typeAnnotation(type_union$448(value));
 		default:
 			return unbuilt('declaration.parameter.type', value);
 	}
@@ -16879,13 +17119,13 @@ const declaration_parameter$325_default = (value: declaration_parameter$325_defa
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -16896,7 +17136,7 @@ const declaration_parameter$325_default = (value: declaration_parameter$325_defa
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -17154,37 +17394,37 @@ const declaration_parameter$325_default = (value: declaration_parameter$325_defa
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -17198,13 +17438,13 @@ const declaration_parameter$325_default = (value: declaration_parameter$325_defa
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('declaration.parameter.default', value);
 		default:
@@ -17419,7 +17659,7 @@ const declaration_parameter$325_type = (value: declaration_parameter$325_type$It
 			case 'symbol':
 				return b.typeAnnotation(42);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(520);
 			case 'unique symbol':
 				return b.typeAnnotation(122);
 			case 'unknown':
@@ -17445,7 +17685,7 @@ const declaration_parameter$325_type = (value: declaration_parameter$325_type$It
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -17551,7 +17791,31 @@ const declaration_parameter$325_type = (value: declaration_parameter$325_type$It
 			return b.typeAnnotation(type_infer$342(value));
 		case 'intersection':
 		case 'type.intersection':
-			return b.typeAnnotation(type_intersection$372(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_intersection$449(value));
+			return b.typeAnnotation(type_intersection$450(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$354(value));
@@ -17604,7 +17868,31 @@ const declaration_parameter$325_type = (value: declaration_parameter$325_type$It
 			return b.typeAnnotation(type_tuple$369(value));
 		case 'union':
 		case 'type.union':
-			return b.typeAnnotation(type_union$371(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_union$447(value));
+			return b.typeAnnotation(type_union$448(value));
 		default:
 			return unbuilt('declaration.parameter.type', value);
 	}
@@ -17966,13 +18254,13 @@ const declaration_parameter_private$324_default = (value: declaration_parameter_
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -17983,7 +18271,7 @@ const declaration_parameter_private$324_default = (value: declaration_parameter_
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -18241,37 +18529,37 @@ const declaration_parameter_private$324_default = (value: declaration_parameter_
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -18285,13 +18573,13 @@ const declaration_parameter_private$324_default = (value: declaration_parameter_
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('declaration.parameter.private.default', value);
 		default:
@@ -18501,7 +18789,7 @@ const declaration_parameter_private$324_type = (value: declaration_parameter_pri
 			case 'symbol':
 				return b.typeAnnotation(42);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(520);
 			case 'unique symbol':
 				return b.typeAnnotation(122);
 			case 'unknown':
@@ -18527,7 +18815,7 @@ const declaration_parameter_private$324_type = (value: declaration_parameter_pri
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -18633,7 +18921,31 @@ const declaration_parameter_private$324_type = (value: declaration_parameter_pri
 			return b.typeAnnotation(type_infer$342(value));
 		case 'intersection':
 		case 'type.intersection':
-			return b.typeAnnotation(type_intersection$372(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_intersection$449(value));
+			return b.typeAnnotation(type_intersection$450(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$354(value));
@@ -18686,7 +18998,31 @@ const declaration_parameter_private$324_type = (value: declaration_parameter_pri
 			return b.typeAnnotation(type_tuple$369(value));
 		case 'union':
 		case 'type.union':
-			return b.typeAnnotation(type_union$371(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_union$447(value));
+			return b.typeAnnotation(type_union$448(value));
 		default:
 			return unbuilt('declaration.parameter.private.type', value);
 	}
@@ -19048,13 +19384,13 @@ const declaration_parameter_private$325_default = (value: declaration_parameter_
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -19065,7 +19401,7 @@ const declaration_parameter_private$325_default = (value: declaration_parameter_
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -19323,37 +19659,37 @@ const declaration_parameter_private$325_default = (value: declaration_parameter_
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -19367,13 +19703,13 @@ const declaration_parameter_private$325_default = (value: declaration_parameter_
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('declaration.parameter.private.default', value);
 		default:
@@ -19588,7 +19924,7 @@ const declaration_parameter_private$325_type = (value: declaration_parameter_pri
 			case 'symbol':
 				return b.typeAnnotation(42);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(520);
 			case 'unique symbol':
 				return b.typeAnnotation(122);
 			case 'unknown':
@@ -19614,7 +19950,7 @@ const declaration_parameter_private$325_type = (value: declaration_parameter_pri
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -19720,7 +20056,31 @@ const declaration_parameter_private$325_type = (value: declaration_parameter_pri
 			return b.typeAnnotation(type_infer$342(value));
 		case 'intersection':
 		case 'type.intersection':
-			return b.typeAnnotation(type_intersection$372(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_intersection$449(value));
+			return b.typeAnnotation(type_intersection$450(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$354(value));
@@ -19773,7 +20133,31 @@ const declaration_parameter_private$325_type = (value: declaration_parameter_pri
 			return b.typeAnnotation(type_tuple$369(value));
 		case 'union':
 		case 'type.union':
-			return b.typeAnnotation(type_union$371(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_union$447(value));
+			return b.typeAnnotation(type_union$448(value));
 		default:
 			return unbuilt('declaration.parameter.private.type', value);
 	}
@@ -20135,13 +20519,13 @@ const declaration_parameter_protected$324_default = (value: declaration_paramete
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -20152,7 +20536,7 @@ const declaration_parameter_protected$324_default = (value: declaration_paramete
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -20410,37 +20794,37 @@ const declaration_parameter_protected$324_default = (value: declaration_paramete
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -20454,13 +20838,13 @@ const declaration_parameter_protected$324_default = (value: declaration_paramete
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('declaration.parameter.protected.default', value);
 		default:
@@ -20670,7 +21054,7 @@ const declaration_parameter_protected$324_type = (value: declaration_parameter_p
 			case 'symbol':
 				return b.typeAnnotation(42);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(520);
 			case 'unique symbol':
 				return b.typeAnnotation(122);
 			case 'unknown':
@@ -20696,7 +21080,7 @@ const declaration_parameter_protected$324_type = (value: declaration_parameter_p
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -20802,7 +21186,31 @@ const declaration_parameter_protected$324_type = (value: declaration_parameter_p
 			return b.typeAnnotation(type_infer$342(value));
 		case 'intersection':
 		case 'type.intersection':
-			return b.typeAnnotation(type_intersection$372(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_intersection$449(value));
+			return b.typeAnnotation(type_intersection$450(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$354(value));
@@ -20855,7 +21263,31 @@ const declaration_parameter_protected$324_type = (value: declaration_parameter_p
 			return b.typeAnnotation(type_tuple$369(value));
 		case 'union':
 		case 'type.union':
-			return b.typeAnnotation(type_union$371(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_union$447(value));
+			return b.typeAnnotation(type_union$448(value));
 		default:
 			return unbuilt('declaration.parameter.protected.type', value);
 	}
@@ -21217,13 +21649,13 @@ const declaration_parameter_protected$325_default = (value: declaration_paramete
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -21234,7 +21666,7 @@ const declaration_parameter_protected$325_default = (value: declaration_paramete
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -21492,37 +21924,37 @@ const declaration_parameter_protected$325_default = (value: declaration_paramete
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -21536,13 +21968,13 @@ const declaration_parameter_protected$325_default = (value: declaration_paramete
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('declaration.parameter.protected.default', value);
 		default:
@@ -21757,7 +22189,7 @@ const declaration_parameter_protected$325_type = (value: declaration_parameter_p
 			case 'symbol':
 				return b.typeAnnotation(42);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(520);
 			case 'unique symbol':
 				return b.typeAnnotation(122);
 			case 'unknown':
@@ -21783,7 +22215,7 @@ const declaration_parameter_protected$325_type = (value: declaration_parameter_p
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -21889,7 +22321,31 @@ const declaration_parameter_protected$325_type = (value: declaration_parameter_p
 			return b.typeAnnotation(type_infer$342(value));
 		case 'intersection':
 		case 'type.intersection':
-			return b.typeAnnotation(type_intersection$372(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_intersection$449(value));
+			return b.typeAnnotation(type_intersection$450(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$354(value));
@@ -21942,7 +22398,31 @@ const declaration_parameter_protected$325_type = (value: declaration_parameter_p
 			return b.typeAnnotation(type_tuple$369(value));
 		case 'union':
 		case 'type.union':
-			return b.typeAnnotation(type_union$371(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_union$447(value));
+			return b.typeAnnotation(type_union$448(value));
 		default:
 			return unbuilt('declaration.parameter.protected.type', value);
 	}
@@ -22304,13 +22784,13 @@ const declaration_parameter_public$324_default = (value: declaration_parameter_p
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -22321,7 +22801,7 @@ const declaration_parameter_public$324_default = (value: declaration_parameter_p
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -22579,37 +23059,37 @@ const declaration_parameter_public$324_default = (value: declaration_parameter_p
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -22623,13 +23103,13 @@ const declaration_parameter_public$324_default = (value: declaration_parameter_p
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('declaration.parameter.public.default', value);
 		default:
@@ -22839,7 +23319,7 @@ const declaration_parameter_public$324_type = (value: declaration_parameter_publ
 			case 'symbol':
 				return b.typeAnnotation(42);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(520);
 			case 'unique symbol':
 				return b.typeAnnotation(122);
 			case 'unknown':
@@ -22865,7 +23345,7 @@ const declaration_parameter_public$324_type = (value: declaration_parameter_publ
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -22971,7 +23451,31 @@ const declaration_parameter_public$324_type = (value: declaration_parameter_publ
 			return b.typeAnnotation(type_infer$342(value));
 		case 'intersection':
 		case 'type.intersection':
-			return b.typeAnnotation(type_intersection$372(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_intersection$449(value));
+			return b.typeAnnotation(type_intersection$450(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$354(value));
@@ -23024,7 +23528,31 @@ const declaration_parameter_public$324_type = (value: declaration_parameter_publ
 			return b.typeAnnotation(type_tuple$369(value));
 		case 'union':
 		case 'type.union':
-			return b.typeAnnotation(type_union$371(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_union$447(value));
+			return b.typeAnnotation(type_union$448(value));
 		default:
 			return unbuilt('declaration.parameter.public.type', value);
 	}
@@ -23386,13 +23914,13 @@ const declaration_parameter_public$325_default = (value: declaration_parameter_p
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -23403,7 +23931,7 @@ const declaration_parameter_public$325_default = (value: declaration_parameter_p
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -23661,37 +24189,37 @@ const declaration_parameter_public$325_default = (value: declaration_parameter_p
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -23705,13 +24233,13 @@ const declaration_parameter_public$325_default = (value: declaration_parameter_p
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('declaration.parameter.public.default', value);
 		default:
@@ -23926,7 +24454,7 @@ const declaration_parameter_public$325_type = (value: declaration_parameter_publ
 			case 'symbol':
 				return b.typeAnnotation(42);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(520);
 			case 'unique symbol':
 				return b.typeAnnotation(122);
 			case 'unknown':
@@ -23952,7 +24480,7 @@ const declaration_parameter_public$325_type = (value: declaration_parameter_publ
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -24058,7 +24586,31 @@ const declaration_parameter_public$325_type = (value: declaration_parameter_publ
 			return b.typeAnnotation(type_infer$342(value));
 		case 'intersection':
 		case 'type.intersection':
-			return b.typeAnnotation(type_intersection$372(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_intersection$449(value));
+			return b.typeAnnotation(type_intersection$450(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$354(value));
@@ -24111,12 +24663,36 @@ const declaration_parameter_public$325_type = (value: declaration_parameter_publ
 			return b.typeAnnotation(type_tuple$369(value));
 		case 'union':
 		case 'type.union':
-			return b.typeAnnotation(type_union$371(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_union$447(value));
+			return b.typeAnnotation(type_union$448(value));
 		default:
 			return unbuilt('declaration.parameter.public.type', value);
 	}
 };
-type declaration_parameter_receiver$481_decorators$Item =
+type declaration_parameter_receiver$485_decorators$Item =
 	| Text<TypeScriptMap, 'identifier'>
 	| BuildInput<TypeScriptMap, 'attribute.call'>
 	| TailInput<TypeScriptMap, 'attribute.call', 'call'>
@@ -24129,7 +24705,7 @@ type declaration_parameter_receiver$481_decorators$Item =
 	| TypeScriptMap['nodes']['attribute.parenthesized']
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier'];
-const declaration_parameter_receiver$481_decorators = (value: declaration_parameter_receiver$481_decorators$Item) => {
+const declaration_parameter_receiver$485_decorators = (value: declaration_parameter_receiver$485_decorators$Item) => {
 	if (typeof value === 'string') {
 		if (
 			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
@@ -24162,7 +24738,7 @@ const declaration_parameter_receiver$481_decorators = (value: declaration_parame
 			return unbuilt('declaration.parameter.receiver.decorators', value);
 	}
 };
-type declaration_parameter_receiver$481_default$Item =
+type declaration_parameter_receiver$485_default$Item =
 	| 'import.meta'
 	| 'new.target'
 	| 'super'
@@ -24451,7 +25027,7 @@ type declaration_parameter_receiver$481_default$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const declaration_parameter_receiver$481_default = (value: declaration_parameter_receiver$481_default$Item) => {
+const declaration_parameter_receiver$485_default = (value: declaration_parameter_receiver$485_default$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':
@@ -24473,13 +25049,13 @@ const declaration_parameter_receiver$481_default = (value: declaration_parameter
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -24490,7 +25066,7 @@ const declaration_parameter_receiver$481_default = (value: declaration_parameter
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -24748,37 +25324,37 @@ const declaration_parameter_receiver$481_default = (value: declaration_parameter
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -24792,20 +25368,20 @@ const declaration_parameter_receiver$481_default = (value: declaration_parameter
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('declaration.parameter.receiver.default', value);
 		default:
 			return unbuilt('declaration.parameter.receiver.default', value);
 	}
 };
-type declaration_parameter_receiver$481_type$Item =
+type declaration_parameter_receiver$485_type$Item =
 	| 'any'
 	| 'boolean'
 	| 'const'
@@ -24915,7 +25491,7 @@ type declaration_parameter_receiver$481_type$Item =
 	| BuildInput<TypeScriptMap, 'type.union'>
 	| TailInput<TypeScriptMap, 'type.union', 'union'>
 	| TypeScriptMap['nodes']['type.union'];
-const declaration_parameter_receiver$481_type = (value: declaration_parameter_receiver$481_type$Item) => {
+const declaration_parameter_receiver$485_type = (value: declaration_parameter_receiver$485_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
@@ -24935,7 +25511,7 @@ const declaration_parameter_receiver$481_type = (value: declaration_parameter_re
 			case 'symbol':
 				return b.typeAnnotation(42);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(520);
 			case 'unique symbol':
 				return b.typeAnnotation(122);
 			case 'unknown':
@@ -24961,7 +25537,7 @@ const declaration_parameter_receiver$481_type = (value: declaration_parameter_re
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -25067,7 +25643,31 @@ const declaration_parameter_receiver$481_type = (value: declaration_parameter_re
 			return b.typeAnnotation(type_infer$342(value));
 		case 'intersection':
 		case 'type.intersection':
-			return b.typeAnnotation(type_intersection$372(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_intersection$449(value));
+			return b.typeAnnotation(type_intersection$450(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$354(value));
@@ -25120,7 +25720,31 @@ const declaration_parameter_receiver$481_type = (value: declaration_parameter_re
 			return b.typeAnnotation(type_tuple$369(value));
 		case 'union':
 		case 'type.union':
-			return b.typeAnnotation(type_union$371(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_union$447(value));
+			return b.typeAnnotation(type_union$448(value));
 		default:
 			return unbuilt('declaration.parameter.receiver.type', value);
 	}
@@ -25300,7 +25924,7 @@ const declaration_type_parameter$363_bounds = (value: declaration_type_parameter
 			case 'symbol':
 				return b.constraint(42);
 			case 'this':
-				return b.constraint(514);
+				return b.constraint(520);
 			case 'unique symbol':
 				return b.constraint(122);
 			case 'unknown':
@@ -25326,7 +25950,7 @@ const declaration_type_parameter$363_bounds = (value: declaration_type_parameter
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -25432,7 +26056,31 @@ const declaration_type_parameter$363_bounds = (value: declaration_type_parameter
 			return b.constraint(type_infer$342(value));
 		case 'intersection':
 		case 'type.intersection':
-			return b.constraint(type_intersection$372(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.constraint(type_intersection$449(value));
+			return b.constraint(type_intersection$450(value));
 		case 'literal':
 		case 'type.literal':
 			return b.constraint(type_literal$354(value));
@@ -25485,7 +26133,31 @@ const declaration_type_parameter$363_bounds = (value: declaration_type_parameter
 			return b.constraint(type_tuple$369(value));
 		case 'union':
 		case 'type.union':
-			return b.constraint(type_union$371(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.constraint(type_union$447(value));
+			return b.constraint(type_union$448(value));
 		default:
 			return unbuilt('declaration.type_parameter.bounds', value);
 	}
@@ -25628,7 +26300,7 @@ const declaration_type_parameter$363_default = (value: declaration_type_paramete
 			case 'symbol':
 				return b.defaultType(42);
 			case 'this':
-				return b.defaultType(514);
+				return b.defaultType(520);
 			case 'unique symbol':
 				return b.defaultType(122);
 			case 'unknown':
@@ -25654,7 +26326,7 @@ const declaration_type_parameter$363_default = (value: declaration_type_paramete
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -25760,7 +26432,31 @@ const declaration_type_parameter$363_default = (value: declaration_type_paramete
 			return b.defaultType(type_infer$342(value));
 		case 'intersection':
 		case 'type.intersection':
-			return b.defaultType(type_intersection$372(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.defaultType(type_intersection$449(value));
+			return b.defaultType(type_intersection$450(value));
 		case 'literal':
 		case 'type.literal':
 			return b.defaultType(type_literal$354(value));
@@ -25813,7 +26509,31 @@ const declaration_type_parameter$363_default = (value: declaration_type_paramete
 			return b.defaultType(type_tuple$369(value));
 		case 'union':
 		case 'type.union':
-			return b.defaultType(type_union$371(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.defaultType(type_union$447(value));
+			return b.defaultType(type_union$448(value));
 		default:
 			return unbuilt('declaration.type_parameter.default', value);
 	}
@@ -26022,7 +26742,7 @@ const declaration_type_type_alias$321_value = (value: declaration_type_type_alia
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -26048,7 +26768,7 @@ const declaration_type_type_alias$321_value = (value: declaration_type_type_alia
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -26154,7 +26874,31 @@ const declaration_type_type_alias$321_value = (value: declaration_type_type_alia
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -26207,7 +26951,31 @@ const declaration_type_type_alias$321_value = (value: declaration_type_type_alia
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('declaration.type.type_alias.value', value);
 	}
@@ -26435,7 +27203,7 @@ const declaration_variable$437_type = (value: declaration_variable$437_type$Item
 			case 'symbol':
 				return b.typeAnnotation(42);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(520);
 			case 'unique symbol':
 				return b.typeAnnotation(122);
 			case 'unknown':
@@ -26461,7 +27229,7 @@ const declaration_variable$437_type = (value: declaration_variable$437_type$Item
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -26567,7 +27335,31 @@ const declaration_variable$437_type = (value: declaration_variable$437_type$Item
 			return b.typeAnnotation(type_infer$342(value));
 		case 'intersection':
 		case 'type.intersection':
-			return b.typeAnnotation(type_intersection$372(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_intersection$449(value));
+			return b.typeAnnotation(type_intersection$450(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$354(value));
@@ -26620,7 +27412,31 @@ const declaration_variable$437_type = (value: declaration_variable$437_type$Item
 			return b.typeAnnotation(type_tuple$369(value));
 		case 'union':
 		case 'type.union':
-			return b.typeAnnotation(type_union$371(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_union$447(value));
+			return b.typeAnnotation(type_union$448(value));
 		default:
 			return unbuilt('declaration.variable.type', value);
 	}
@@ -26936,13 +27752,13 @@ const declaration_variable$437_value = (value: declaration_variable$437_value$It
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -26953,7 +27769,7 @@ const declaration_variable$437_value = (value: declaration_variable$437_value$It
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -27211,37 +28027,37 @@ const declaration_variable$437_value = (value: declaration_variable$437_value$It
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -27255,13 +28071,13 @@ const declaration_variable$437_value = (value: declaration_variable$437_value$It
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('declaration.variable.value', value);
 		default:
@@ -27426,7 +28242,7 @@ const declaration_variable$438_type = (value: declaration_variable$438_type$Item
 			case 'symbol':
 				return b.typeAnnotation(42);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(520);
 			case 'unique symbol':
 				return b.typeAnnotation(122);
 			case 'unknown':
@@ -27452,7 +28268,7 @@ const declaration_variable$438_type = (value: declaration_variable$438_type$Item
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -27558,7 +28374,31 @@ const declaration_variable$438_type = (value: declaration_variable$438_type$Item
 			return b.typeAnnotation(type_infer$342(value));
 		case 'intersection':
 		case 'type.intersection':
-			return b.typeAnnotation(type_intersection$372(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_intersection$449(value));
+			return b.typeAnnotation(type_intersection$450(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$354(value));
@@ -27611,7 +28451,31 @@ const declaration_variable$438_type = (value: declaration_variable$438_type$Item
 			return b.typeAnnotation(type_tuple$369(value));
 		case 'union':
 		case 'type.union':
-			return b.typeAnnotation(type_union$371(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_union$447(value));
+			return b.typeAnnotation(type_union$448(value));
 		default:
 			return unbuilt('declaration.variable.type', value);
 	}
@@ -27989,7 +28853,7 @@ const declaration_variable_pattern$437_type = (value: declaration_variable_patte
 			case 'symbol':
 				return b.typeAnnotation(42);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(520);
 			case 'unique symbol':
 				return b.typeAnnotation(122);
 			case 'unknown':
@@ -28015,7 +28879,7 @@ const declaration_variable_pattern$437_type = (value: declaration_variable_patte
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -28121,7 +28985,31 @@ const declaration_variable_pattern$437_type = (value: declaration_variable_patte
 			return b.typeAnnotation(type_infer$342(value));
 		case 'intersection':
 		case 'type.intersection':
-			return b.typeAnnotation(type_intersection$372(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_intersection$449(value));
+			return b.typeAnnotation(type_intersection$450(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$354(value));
@@ -28174,7 +29062,31 @@ const declaration_variable_pattern$437_type = (value: declaration_variable_patte
 			return b.typeAnnotation(type_tuple$369(value));
 		case 'union':
 		case 'type.union':
-			return b.typeAnnotation(type_union$371(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_union$447(value));
+			return b.typeAnnotation(type_union$448(value));
 		default:
 			return unbuilt('declaration.variable.pattern.type', value);
 	}
@@ -28490,13 +29402,13 @@ const declaration_variable_pattern$437_value = (value: declaration_variable_patt
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -28507,7 +29419,7 @@ const declaration_variable_pattern$437_value = (value: declaration_variable_patt
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -28765,37 +29677,37 @@ const declaration_variable_pattern$437_value = (value: declaration_variable_patt
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -28809,13 +29721,13 @@ const declaration_variable_pattern$437_value = (value: declaration_variable_patt
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('declaration.variable.pattern.value', value);
 		default:
@@ -29385,13 +30297,13 @@ const element_spread$263_expression = (value: element_spread$263_expression$Item
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -29402,7 +30314,7 @@ const element_spread$263_expression = (value: element_spread$263_expression$Item
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -29660,37 +30572,37 @@ const element_spread$263_expression = (value: element_spread$263_expression$Item
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -29704,13 +30616,13 @@ const element_spread$263_expression = (value: element_spread$263_expression$Item
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('element.spread.expression', value);
 		default:
@@ -29835,7 +30747,7 @@ const element_template_substitution$340_type = (value: element_template_substitu
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -29861,7 +30773,7 @@ const element_template_substitution$340_type = (value: element_template_substitu
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 339, 341, 342, 343, 344, 351, 352, 353, 354, 356, 357,
-					359, 368, 369, 371, 372, 395, 514
+					359, 368, 369, 371, 372, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -29891,7 +30803,31 @@ const element_template_substitution$340_type = (value: element_template_substitu
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -29941,7 +30877,31 @@ const element_template_substitution$340_type = (value: element_template_substitu
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('element.template.substitution.type', value);
 	}
@@ -30111,7 +31071,7 @@ const element_tuple_member$333_type = (value: element_tuple_member$333_type$Item
 			case 'symbol':
 				return b.typeAnnotation(42);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(520);
 			case 'unique symbol':
 				return b.typeAnnotation(122);
 			case 'unknown':
@@ -30137,7 +31097,7 @@ const element_tuple_member$333_type = (value: element_tuple_member$333_type$Item
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -30243,7 +31203,31 @@ const element_tuple_member$333_type = (value: element_tuple_member$333_type$Item
 			return b.typeAnnotation(type_infer$342(value));
 		case 'intersection':
 		case 'type.intersection':
-			return b.typeAnnotation(type_intersection$372(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_intersection$449(value));
+			return b.typeAnnotation(type_intersection$450(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$354(value));
@@ -30296,7 +31280,31 @@ const element_tuple_member$333_type = (value: element_tuple_member$333_type$Item
 			return b.typeAnnotation(type_tuple$369(value));
 		case 'union':
 		case 'type.union':
-			return b.typeAnnotation(type_union$371(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_union$447(value));
+			return b.typeAnnotation(type_union$448(value));
 		default:
 			return unbuilt('element.tuple.member.type', value);
 	}
@@ -30459,7 +31467,7 @@ const element_tuple_member_optional$334_type = (value: element_tuple_member_opti
 			case 'symbol':
 				return b.typeAnnotation(42);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(520);
 			case 'unique symbol':
 				return b.typeAnnotation(122);
 			case 'unknown':
@@ -30485,7 +31493,7 @@ const element_tuple_member_optional$334_type = (value: element_tuple_member_opti
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -30591,7 +31599,31 @@ const element_tuple_member_optional$334_type = (value: element_tuple_member_opti
 			return b.typeAnnotation(type_infer$342(value));
 		case 'intersection':
 		case 'type.intersection':
-			return b.typeAnnotation(type_intersection$372(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_intersection$449(value));
+			return b.typeAnnotation(type_intersection$450(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$354(value));
@@ -30644,7 +31676,31 @@ const element_tuple_member_optional$334_type = (value: element_tuple_member_opti
 			return b.typeAnnotation(type_tuple$369(value));
 		case 'union':
 		case 'type.union':
-			return b.typeAnnotation(type_union$371(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_union$447(value));
+			return b.typeAnnotation(type_union$448(value));
 		default:
 			return unbuilt('element.tuple.member.optional.type', value);
 	}
@@ -31038,13 +32094,13 @@ const expression_assignment$258_right = (value: expression_assignment$258_right$
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -31055,7 +32111,7 @@ const expression_assignment$258_right = (value: expression_assignment$258_right$
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -31313,37 +32369,37 @@ const expression_assignment$258_right = (value: expression_assignment$258_right$
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -31357,13 +32413,13 @@ const expression_assignment$258_right = (value: expression_assignment$258_right$
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.assignment.right', value);
 		default:
@@ -31740,13 +32796,13 @@ const expression_assignment_compound_add$260_right = (value: expression_assignme
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -31757,7 +32813,7 @@ const expression_assignment_compound_add$260_right = (value: expression_assignme
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -32015,37 +33071,37 @@ const expression_assignment_compound_add$260_right = (value: expression_assignme
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -32059,13 +33115,13 @@ const expression_assignment_compound_add$260_right = (value: expression_assignme
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.assignment.compound.add.right', value);
 		default:
@@ -32442,13 +33498,13 @@ const expression_assignment_compound_and$260_right = (value: expression_assignme
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -32459,7 +33515,7 @@ const expression_assignment_compound_and$260_right = (value: expression_assignme
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -32717,37 +33773,37 @@ const expression_assignment_compound_and$260_right = (value: expression_assignme
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -32761,13 +33817,13 @@ const expression_assignment_compound_and$260_right = (value: expression_assignme
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.assignment.compound.and.right', value);
 		default:
@@ -33151,13 +34207,13 @@ const expression_assignment_compound_bitwise_and$260_right = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -33168,7 +34224,7 @@ const expression_assignment_compound_bitwise_and$260_right = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -33426,37 +34482,37 @@ const expression_assignment_compound_bitwise_and$260_right = (
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -33470,13 +34526,13 @@ const expression_assignment_compound_bitwise_and$260_right = (
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
 		default:
@@ -33860,13 +34916,13 @@ const expression_assignment_compound_bitwise_or$260_right = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -33877,7 +34933,7 @@ const expression_assignment_compound_bitwise_or$260_right = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -34135,37 +35191,37 @@ const expression_assignment_compound_bitwise_or$260_right = (
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -34179,13 +35235,13 @@ const expression_assignment_compound_bitwise_or$260_right = (
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
 		default:
@@ -34569,13 +35625,13 @@ const expression_assignment_compound_bitwise_xor$260_right = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -34586,7 +35642,7 @@ const expression_assignment_compound_bitwise_xor$260_right = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -34844,37 +35900,37 @@ const expression_assignment_compound_bitwise_xor$260_right = (
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -34888,13 +35944,13 @@ const expression_assignment_compound_bitwise_xor$260_right = (
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
 		default:
@@ -35278,13 +36334,13 @@ const expression_assignment_compound_coalesce$260_right = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -35295,7 +36351,7 @@ const expression_assignment_compound_coalesce$260_right = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -35553,37 +36609,37 @@ const expression_assignment_compound_coalesce$260_right = (
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -35597,13 +36653,13 @@ const expression_assignment_compound_coalesce$260_right = (
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.assignment.compound.coalesce.right', value);
 		default:
@@ -35982,13 +37038,13 @@ const expression_assignment_compound_divide$260_right = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -35999,7 +37055,7 @@ const expression_assignment_compound_divide$260_right = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -36257,37 +37313,37 @@ const expression_assignment_compound_divide$260_right = (
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -36301,13 +37357,13 @@ const expression_assignment_compound_divide$260_right = (
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.assignment.compound.divide.right', value);
 		default:
@@ -36691,13 +37747,13 @@ const expression_assignment_compound_exponent$260_right = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -36708,7 +37764,7 @@ const expression_assignment_compound_exponent$260_right = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -36966,37 +38022,37 @@ const expression_assignment_compound_exponent$260_right = (
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -37010,13 +38066,13 @@ const expression_assignment_compound_exponent$260_right = (
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.assignment.compound.exponent.right', value);
 		default:
@@ -37395,13 +38451,13 @@ const expression_assignment_compound_modulo$260_right = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -37412,7 +38468,7 @@ const expression_assignment_compound_modulo$260_right = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -37670,37 +38726,37 @@ const expression_assignment_compound_modulo$260_right = (
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -37714,13 +38770,13 @@ const expression_assignment_compound_modulo$260_right = (
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.assignment.compound.modulo.right', value);
 		default:
@@ -38104,13 +39160,13 @@ const expression_assignment_compound_multiply$260_right = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -38121,7 +39177,7 @@ const expression_assignment_compound_multiply$260_right = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -38379,37 +39435,37 @@ const expression_assignment_compound_multiply$260_right = (
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -38423,13 +39479,13 @@ const expression_assignment_compound_multiply$260_right = (
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.assignment.compound.multiply.right', value);
 		default:
@@ -38806,13 +39862,13 @@ const expression_assignment_compound_or$260_right = (value: expression_assignmen
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -38823,7 +39879,7 @@ const expression_assignment_compound_or$260_right = (value: expression_assignmen
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -39081,37 +40137,37 @@ const expression_assignment_compound_or$260_right = (value: expression_assignmen
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -39125,13 +40181,13 @@ const expression_assignment_compound_or$260_right = (value: expression_assignmen
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.assignment.compound.or.right', value);
 		default:
@@ -39515,13 +40571,13 @@ const expression_assignment_compound_shift_left$260_right = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -39532,7 +40588,7 @@ const expression_assignment_compound_shift_left$260_right = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -39790,37 +40846,37 @@ const expression_assignment_compound_shift_left$260_right = (
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -39834,13 +40890,13 @@ const expression_assignment_compound_shift_left$260_right = (
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.assignment.compound.shift_left.right', value);
 		default:
@@ -40224,13 +41280,13 @@ const expression_assignment_compound_shift_right$260_right = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -40241,7 +41297,7 @@ const expression_assignment_compound_shift_right$260_right = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -40499,37 +41555,37 @@ const expression_assignment_compound_shift_right$260_right = (
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -40543,13 +41599,13 @@ const expression_assignment_compound_shift_right$260_right = (
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.assignment.compound.shift_right.right', value);
 		default:
@@ -40933,13 +41989,13 @@ const expression_assignment_compound_shift_right_unsigned$260_right = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -40950,7 +42006,7 @@ const expression_assignment_compound_shift_right_unsigned$260_right = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -41208,37 +42264,37 @@ const expression_assignment_compound_shift_right_unsigned$260_right = (
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -41252,13 +42308,13 @@ const expression_assignment_compound_shift_right_unsigned$260_right = (
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
 		default:
@@ -41642,13 +42698,13 @@ const expression_assignment_compound_subtract$260_right = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -41659,7 +42715,7 @@ const expression_assignment_compound_subtract$260_right = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -41917,37 +42973,37 @@ const expression_assignment_compound_subtract$260_right = (
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -41961,13 +43017,13 @@ const expression_assignment_compound_subtract$260_right = (
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.assignment.compound.subtract.right', value);
 		default:
@@ -42285,13 +43341,13 @@ const expression_await$254_expression = (value: expression_await$254_expression$
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -42302,7 +43358,7 @@ const expression_await$254_expression = (value: expression_await$254_expression$
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -42560,37 +43616,37 @@ const expression_await$254_expression = (value: expression_await$254_expression$
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -42604,13 +43660,13 @@ const expression_await$254_expression = (value: expression_await$254_expression$
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.await.expression', value);
 		default:
@@ -42928,13 +43984,13 @@ const expression_binary_arithmetic_add$404_left = (value: expression_binary_arit
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -42945,7 +44001,7 @@ const expression_binary_arithmetic_add$404_left = (value: expression_binary_arit
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -43203,37 +44259,37 @@ const expression_binary_arithmetic_add$404_left = (value: expression_binary_arit
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -43247,13 +44303,13 @@ const expression_binary_arithmetic_add$404_left = (value: expression_binary_arit
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.arithmetic.add.left', value);
 		default:
@@ -43571,13 +44627,13 @@ const expression_binary_arithmetic_add$404_right = (value: expression_binary_ari
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -43588,7 +44644,7 @@ const expression_binary_arithmetic_add$404_right = (value: expression_binary_ari
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -43846,37 +44902,37 @@ const expression_binary_arithmetic_add$404_right = (value: expression_binary_ari
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -43890,13 +44946,13 @@ const expression_binary_arithmetic_add$404_right = (value: expression_binary_ari
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.arithmetic.add.right', value);
 		default:
@@ -44214,13 +45270,13 @@ const expression_binary_arithmetic_divide$404_left = (value: expression_binary_a
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -44231,7 +45287,7 @@ const expression_binary_arithmetic_divide$404_left = (value: expression_binary_a
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -44489,37 +45545,37 @@ const expression_binary_arithmetic_divide$404_left = (value: expression_binary_a
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -44533,13 +45589,13 @@ const expression_binary_arithmetic_divide$404_left = (value: expression_binary_a
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.arithmetic.divide.left', value);
 		default:
@@ -44857,13 +45913,13 @@ const expression_binary_arithmetic_divide$404_right = (value: expression_binary_
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -44874,7 +45930,7 @@ const expression_binary_arithmetic_divide$404_right = (value: expression_binary_
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -45132,37 +46188,37 @@ const expression_binary_arithmetic_divide$404_right = (value: expression_binary_
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -45176,13 +46232,13 @@ const expression_binary_arithmetic_divide$404_right = (value: expression_binary_
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.arithmetic.divide.right', value);
 		default:
@@ -45500,13 +46556,13 @@ const expression_binary_arithmetic_exponent$404_left = (value: expression_binary
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -45517,7 +46573,7 @@ const expression_binary_arithmetic_exponent$404_left = (value: expression_binary
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -45775,37 +46831,37 @@ const expression_binary_arithmetic_exponent$404_left = (value: expression_binary
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -45819,13 +46875,13 @@ const expression_binary_arithmetic_exponent$404_left = (value: expression_binary
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.arithmetic.exponent.left', value);
 		default:
@@ -46145,13 +47201,13 @@ const expression_binary_arithmetic_exponent$404_right = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -46162,7 +47218,7 @@ const expression_binary_arithmetic_exponent$404_right = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -46420,37 +47476,37 @@ const expression_binary_arithmetic_exponent$404_right = (
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -46464,13 +47520,13 @@ const expression_binary_arithmetic_exponent$404_right = (
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.arithmetic.exponent.right', value);
 		default:
@@ -46788,13 +47844,13 @@ const expression_binary_arithmetic_modulo$404_left = (value: expression_binary_a
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -46805,7 +47861,7 @@ const expression_binary_arithmetic_modulo$404_left = (value: expression_binary_a
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -47063,37 +48119,37 @@ const expression_binary_arithmetic_modulo$404_left = (value: expression_binary_a
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -47107,13 +48163,13 @@ const expression_binary_arithmetic_modulo$404_left = (value: expression_binary_a
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.arithmetic.modulo.left', value);
 		default:
@@ -47431,13 +48487,13 @@ const expression_binary_arithmetic_modulo$404_right = (value: expression_binary_
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -47448,7 +48504,7 @@ const expression_binary_arithmetic_modulo$404_right = (value: expression_binary_
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -47706,37 +48762,37 @@ const expression_binary_arithmetic_modulo$404_right = (value: expression_binary_
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -47750,13 +48806,13 @@ const expression_binary_arithmetic_modulo$404_right = (value: expression_binary_
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.arithmetic.modulo.right', value);
 		default:
@@ -48074,13 +49130,13 @@ const expression_binary_arithmetic_multiply$404_left = (value: expression_binary
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -48091,7 +49147,7 @@ const expression_binary_arithmetic_multiply$404_left = (value: expression_binary
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -48349,37 +49405,37 @@ const expression_binary_arithmetic_multiply$404_left = (value: expression_binary
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -48393,13 +49449,13 @@ const expression_binary_arithmetic_multiply$404_left = (value: expression_binary
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.arithmetic.multiply.left', value);
 		default:
@@ -48719,13 +49775,13 @@ const expression_binary_arithmetic_multiply$404_right = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -48736,7 +49792,7 @@ const expression_binary_arithmetic_multiply$404_right = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -48994,37 +50050,37 @@ const expression_binary_arithmetic_multiply$404_right = (
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -49038,13 +50094,13 @@ const expression_binary_arithmetic_multiply$404_right = (
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.arithmetic.multiply.right', value);
 		default:
@@ -49362,13 +50418,13 @@ const expression_binary_arithmetic_subtract$404_left = (value: expression_binary
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -49379,7 +50435,7 @@ const expression_binary_arithmetic_subtract$404_left = (value: expression_binary
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -49637,37 +50693,37 @@ const expression_binary_arithmetic_subtract$404_left = (value: expression_binary
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -49681,13 +50737,13 @@ const expression_binary_arithmetic_subtract$404_left = (value: expression_binary
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.arithmetic.subtract.left', value);
 		default:
@@ -50007,13 +51063,13 @@ const expression_binary_arithmetic_subtract$404_right = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -50024,7 +51080,7 @@ const expression_binary_arithmetic_subtract$404_right = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -50282,37 +51338,37 @@ const expression_binary_arithmetic_subtract$404_right = (
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -50326,13 +51382,13 @@ const expression_binary_arithmetic_subtract$404_right = (
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.arithmetic.subtract.right', value);
 		default:
@@ -50650,13 +51706,13 @@ const expression_binary_bitwise_and$404_left = (value: expression_binary_bitwise
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -50667,7 +51723,7 @@ const expression_binary_bitwise_and$404_left = (value: expression_binary_bitwise
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -50925,37 +51981,37 @@ const expression_binary_bitwise_and$404_left = (value: expression_binary_bitwise
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -50969,13 +52025,13 @@ const expression_binary_bitwise_and$404_left = (value: expression_binary_bitwise
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.bitwise.and.left', value);
 		default:
@@ -51293,13 +52349,13 @@ const expression_binary_bitwise_and$404_right = (value: expression_binary_bitwis
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -51310,7 +52366,7 @@ const expression_binary_bitwise_and$404_right = (value: expression_binary_bitwis
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -51568,37 +52624,37 @@ const expression_binary_bitwise_and$404_right = (value: expression_binary_bitwis
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -51612,13 +52668,13 @@ const expression_binary_bitwise_and$404_right = (value: expression_binary_bitwis
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.bitwise.and.right', value);
 		default:
@@ -51936,13 +52992,13 @@ const expression_binary_bitwise_or$404_left = (value: expression_binary_bitwise_
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -51953,7 +53009,7 @@ const expression_binary_bitwise_or$404_left = (value: expression_binary_bitwise_
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -52211,37 +53267,37 @@ const expression_binary_bitwise_or$404_left = (value: expression_binary_bitwise_
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -52255,13 +53311,13 @@ const expression_binary_bitwise_or$404_left = (value: expression_binary_bitwise_
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.bitwise.or.left', value);
 		default:
@@ -52579,13 +53635,13 @@ const expression_binary_bitwise_or$404_right = (value: expression_binary_bitwise
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -52596,7 +53652,7 @@ const expression_binary_bitwise_or$404_right = (value: expression_binary_bitwise
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -52854,37 +53910,37 @@ const expression_binary_bitwise_or$404_right = (value: expression_binary_bitwise
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -52898,13 +53954,13 @@ const expression_binary_bitwise_or$404_right = (value: expression_binary_bitwise
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.bitwise.or.right', value);
 		default:
@@ -53222,13 +54278,13 @@ const expression_binary_bitwise_xor$404_left = (value: expression_binary_bitwise
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -53239,7 +54295,7 @@ const expression_binary_bitwise_xor$404_left = (value: expression_binary_bitwise
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -53497,37 +54553,37 @@ const expression_binary_bitwise_xor$404_left = (value: expression_binary_bitwise
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -53541,13 +54597,13 @@ const expression_binary_bitwise_xor$404_left = (value: expression_binary_bitwise
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.bitwise.xor.left', value);
 		default:
@@ -53865,13 +54921,13 @@ const expression_binary_bitwise_xor$404_right = (value: expression_binary_bitwis
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -53882,7 +54938,7 @@ const expression_binary_bitwise_xor$404_right = (value: expression_binary_bitwis
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -54140,37 +55196,37 @@ const expression_binary_bitwise_xor$404_right = (value: expression_binary_bitwis
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -54184,13 +55240,13 @@ const expression_binary_bitwise_xor$404_right = (value: expression_binary_bitwis
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.bitwise.xor.right', value);
 		default:
@@ -54508,13 +55564,13 @@ const expression_binary_coalesce$404_left = (value: expression_binary_coalesce$4
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -54525,7 +55581,7 @@ const expression_binary_coalesce$404_left = (value: expression_binary_coalesce$4
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -54783,37 +55839,37 @@ const expression_binary_coalesce$404_left = (value: expression_binary_coalesce$4
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -54827,13 +55883,13 @@ const expression_binary_coalesce$404_left = (value: expression_binary_coalesce$4
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.coalesce.left', value);
 		default:
@@ -55151,13 +56207,13 @@ const expression_binary_coalesce$404_right = (value: expression_binary_coalesce$
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -55168,7 +56224,7 @@ const expression_binary_coalesce$404_right = (value: expression_binary_coalesce$
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -55426,37 +56482,37 @@ const expression_binary_coalesce$404_right = (value: expression_binary_coalesce$
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -55470,13 +56526,13 @@ const expression_binary_coalesce$404_right = (value: expression_binary_coalesce$
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.coalesce.right', value);
 		default:
@@ -55794,13 +56850,13 @@ const expression_binary_comparison_equal$404_left = (value: expression_binary_co
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -55811,7 +56867,7 @@ const expression_binary_comparison_equal$404_left = (value: expression_binary_co
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -56069,37 +57125,37 @@ const expression_binary_comparison_equal$404_left = (value: expression_binary_co
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -56113,13 +57169,13 @@ const expression_binary_comparison_equal$404_left = (value: expression_binary_co
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.comparison.equal.left', value);
 		default:
@@ -56437,13 +57493,13 @@ const expression_binary_comparison_equal$404_right = (value: expression_binary_c
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -56454,7 +57510,7 @@ const expression_binary_comparison_equal$404_right = (value: expression_binary_c
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -56712,37 +57768,37 @@ const expression_binary_comparison_equal$404_right = (value: expression_binary_c
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -56756,13 +57812,13 @@ const expression_binary_comparison_equal$404_right = (value: expression_binary_c
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.comparison.equal.right', value);
 		default:
@@ -57080,13 +58136,13 @@ const expression_binary_comparison_greater$404_left = (value: expression_binary_
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -57097,7 +58153,7 @@ const expression_binary_comparison_greater$404_left = (value: expression_binary_
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -57355,37 +58411,37 @@ const expression_binary_comparison_greater$404_left = (value: expression_binary_
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -57399,13 +58455,13 @@ const expression_binary_comparison_greater$404_left = (value: expression_binary_
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.comparison.greater.left', value);
 		default:
@@ -57723,13 +58779,13 @@ const expression_binary_comparison_greater$404_right = (value: expression_binary
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -57740,7 +58796,7 @@ const expression_binary_comparison_greater$404_right = (value: expression_binary
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -57998,37 +59054,37 @@ const expression_binary_comparison_greater$404_right = (value: expression_binary
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -58042,13 +59098,13 @@ const expression_binary_comparison_greater$404_right = (value: expression_binary
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.comparison.greater.right', value);
 		default:
@@ -58368,13 +59424,13 @@ const expression_binary_comparison_greater_equal$404_left = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -58385,7 +59441,7 @@ const expression_binary_comparison_greater_equal$404_left = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -58643,37 +59699,37 @@ const expression_binary_comparison_greater_equal$404_left = (
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -58687,13 +59743,13 @@ const expression_binary_comparison_greater_equal$404_left = (
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.comparison.greater_equal.left', value);
 		default:
@@ -59013,13 +60069,13 @@ const expression_binary_comparison_greater_equal$404_right = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -59030,7 +60086,7 @@ const expression_binary_comparison_greater_equal$404_right = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -59288,37 +60344,37 @@ const expression_binary_comparison_greater_equal$404_right = (
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -59332,13 +60388,13 @@ const expression_binary_comparison_greater_equal$404_right = (
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.comparison.greater_equal.right', value);
 		default:
@@ -59656,13 +60712,13 @@ const expression_binary_comparison_less$404_left = (value: expression_binary_com
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -59673,7 +60729,7 @@ const expression_binary_comparison_less$404_left = (value: expression_binary_com
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -59931,37 +60987,37 @@ const expression_binary_comparison_less$404_left = (value: expression_binary_com
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -59975,13 +61031,13 @@ const expression_binary_comparison_less$404_left = (value: expression_binary_com
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.comparison.less.left', value);
 		default:
@@ -60299,13 +61355,13 @@ const expression_binary_comparison_less$404_right = (value: expression_binary_co
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -60316,7 +61372,7 @@ const expression_binary_comparison_less$404_right = (value: expression_binary_co
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -60574,37 +61630,37 @@ const expression_binary_comparison_less$404_right = (value: expression_binary_co
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -60618,13 +61674,13 @@ const expression_binary_comparison_less$404_right = (value: expression_binary_co
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.comparison.less.right', value);
 		default:
@@ -60944,13 +62000,13 @@ const expression_binary_comparison_less_equal$404_left = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -60961,7 +62017,7 @@ const expression_binary_comparison_less_equal$404_left = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -61219,37 +62275,37 @@ const expression_binary_comparison_less_equal$404_left = (
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -61263,13 +62319,13 @@ const expression_binary_comparison_less_equal$404_left = (
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.comparison.less_equal.left', value);
 		default:
@@ -61589,13 +62645,13 @@ const expression_binary_comparison_less_equal$404_right = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -61606,7 +62662,7 @@ const expression_binary_comparison_less_equal$404_right = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -61864,37 +62920,37 @@ const expression_binary_comparison_less_equal$404_right = (
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -61908,13 +62964,13 @@ const expression_binary_comparison_less_equal$404_right = (
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.comparison.less_equal.right', value);
 		default:
@@ -62234,13 +63290,13 @@ const expression_binary_comparison_loose_equal$404_left = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -62251,7 +63307,7 @@ const expression_binary_comparison_loose_equal$404_left = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -62509,37 +63565,37 @@ const expression_binary_comparison_loose_equal$404_left = (
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -62553,13 +63609,13 @@ const expression_binary_comparison_loose_equal$404_left = (
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.comparison.loose_equal.left', value);
 		default:
@@ -62879,13 +63935,13 @@ const expression_binary_comparison_loose_equal$404_right = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -62896,7 +63952,7 @@ const expression_binary_comparison_loose_equal$404_right = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -63154,37 +64210,37 @@ const expression_binary_comparison_loose_equal$404_right = (
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -63198,13 +64254,13 @@ const expression_binary_comparison_loose_equal$404_right = (
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.comparison.loose_equal.right', value);
 		default:
@@ -63524,13 +64580,13 @@ const expression_binary_comparison_loose_not_equal$404_left = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -63541,7 +64597,7 @@ const expression_binary_comparison_loose_not_equal$404_left = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -63799,37 +64855,37 @@ const expression_binary_comparison_loose_not_equal$404_left = (
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -63843,13 +64899,13 @@ const expression_binary_comparison_loose_not_equal$404_left = (
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.comparison.loose_not_equal.left', value);
 		default:
@@ -64169,13 +65225,13 @@ const expression_binary_comparison_loose_not_equal$404_right = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -64186,7 +65242,7 @@ const expression_binary_comparison_loose_not_equal$404_right = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -64444,37 +65500,37 @@ const expression_binary_comparison_loose_not_equal$404_right = (
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -64488,13 +65544,13 @@ const expression_binary_comparison_loose_not_equal$404_right = (
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.comparison.loose_not_equal.right', value);
 		default:
@@ -64814,13 +65870,13 @@ const expression_binary_comparison_not_equal$404_left = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -64831,7 +65887,7 @@ const expression_binary_comparison_not_equal$404_left = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -65089,37 +66145,37 @@ const expression_binary_comparison_not_equal$404_left = (
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -65133,13 +66189,13 @@ const expression_binary_comparison_not_equal$404_left = (
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.comparison.not_equal.left', value);
 		default:
@@ -65459,13 +66515,13 @@ const expression_binary_comparison_not_equal$404_right = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -65476,7 +66532,7 @@ const expression_binary_comparison_not_equal$404_right = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -65734,37 +66790,37 @@ const expression_binary_comparison_not_equal$404_right = (
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -65778,13 +66834,13 @@ const expression_binary_comparison_not_equal$404_right = (
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.comparison.not_equal.right', value);
 		default:
@@ -66102,13 +67158,13 @@ const expression_binary_logical_and$404_left = (value: expression_binary_logical
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -66119,7 +67175,7 @@ const expression_binary_logical_and$404_left = (value: expression_binary_logical
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -66377,37 +67433,37 @@ const expression_binary_logical_and$404_left = (value: expression_binary_logical
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -66421,13 +67477,13 @@ const expression_binary_logical_and$404_left = (value: expression_binary_logical
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.logical.and.left', value);
 		default:
@@ -66745,13 +67801,13 @@ const expression_binary_logical_and$404_right = (value: expression_binary_logica
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -66762,7 +67818,7 @@ const expression_binary_logical_and$404_right = (value: expression_binary_logica
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -67020,37 +68076,37 @@ const expression_binary_logical_and$404_right = (value: expression_binary_logica
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -67064,13 +68120,13 @@ const expression_binary_logical_and$404_right = (value: expression_binary_logica
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.logical.and.right', value);
 		default:
@@ -67388,13 +68444,13 @@ const expression_binary_logical_or$404_left = (value: expression_binary_logical_
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -67405,7 +68461,7 @@ const expression_binary_logical_or$404_left = (value: expression_binary_logical_
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -67663,37 +68719,37 @@ const expression_binary_logical_or$404_left = (value: expression_binary_logical_
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -67707,13 +68763,13 @@ const expression_binary_logical_or$404_left = (value: expression_binary_logical_
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.logical.or.left', value);
 		default:
@@ -68031,13 +69087,13 @@ const expression_binary_logical_or$404_right = (value: expression_binary_logical
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -68048,7 +69104,7 @@ const expression_binary_logical_or$404_right = (value: expression_binary_logical
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -68306,37 +69362,37 @@ const expression_binary_logical_or$404_right = (value: expression_binary_logical
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -68350,13 +69406,13 @@ const expression_binary_logical_or$404_right = (value: expression_binary_logical
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.logical.or.right', value);
 		default:
@@ -68674,13 +69730,13 @@ const expression_binary_membership_in$403_left = (value: expression_binary_membe
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -68691,7 +69747,7 @@ const expression_binary_membership_in$403_left = (value: expression_binary_membe
 			seated(
 				value,
 				[
-					1, 108, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241,
+					1, 108, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241,
 					244, 246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -68949,37 +70005,37 @@ const expression_binary_membership_in$403_left = (value: expression_binary_membe
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -68993,13 +70049,13 @@ const expression_binary_membership_in$403_left = (value: expression_binary_membe
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.membership.in.left', value);
 		default:
@@ -69317,13 +70373,13 @@ const expression_binary_membership_in$403_right = (value: expression_binary_memb
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -69334,7 +70390,7 @@ const expression_binary_membership_in$403_right = (value: expression_binary_memb
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -69592,37 +70648,37 @@ const expression_binary_membership_in$403_right = (value: expression_binary_memb
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -69636,13 +70692,13 @@ const expression_binary_membership_in$403_right = (value: expression_binary_memb
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.membership.in.right', value);
 		default:
@@ -69962,13 +71018,13 @@ const expression_binary_membership_instanceof$404_left = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -69979,7 +71035,7 @@ const expression_binary_membership_instanceof$404_left = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -70237,37 +71293,37 @@ const expression_binary_membership_instanceof$404_left = (
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -70281,13 +71337,13 @@ const expression_binary_membership_instanceof$404_left = (
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.membership.instanceof.left', value);
 		default:
@@ -70607,13 +71663,13 @@ const expression_binary_membership_instanceof$404_right = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -70624,7 +71680,7 @@ const expression_binary_membership_instanceof$404_right = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -70882,37 +71938,37 @@ const expression_binary_membership_instanceof$404_right = (
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -70926,13 +71982,13 @@ const expression_binary_membership_instanceof$404_right = (
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.membership.instanceof.right', value);
 		default:
@@ -71250,13 +72306,13 @@ const expression_binary_shift_left$404_count = (value: expression_binary_shift_l
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -71267,7 +72323,7 @@ const expression_binary_shift_left$404_count = (value: expression_binary_shift_l
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -71525,37 +72581,37 @@ const expression_binary_shift_left$404_count = (value: expression_binary_shift_l
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -71569,13 +72625,13 @@ const expression_binary_shift_left$404_count = (value: expression_binary_shift_l
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.shift.left.count', value);
 		default:
@@ -71893,13 +72949,13 @@ const expression_binary_shift_left$404_operand = (value: expression_binary_shift
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -71910,7 +72966,7 @@ const expression_binary_shift_left$404_operand = (value: expression_binary_shift
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -72168,37 +73224,37 @@ const expression_binary_shift_left$404_operand = (value: expression_binary_shift
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -72212,13 +73268,13 @@ const expression_binary_shift_left$404_operand = (value: expression_binary_shift
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.shift.left.operand', value);
 		default:
@@ -72536,13 +73592,13 @@ const expression_binary_shift_right$404_count = (value: expression_binary_shift_
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -72553,7 +73609,7 @@ const expression_binary_shift_right$404_count = (value: expression_binary_shift_
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -72811,37 +73867,37 @@ const expression_binary_shift_right$404_count = (value: expression_binary_shift_
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -72855,13 +73911,13 @@ const expression_binary_shift_right$404_count = (value: expression_binary_shift_
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.shift.right.count', value);
 		default:
@@ -73179,13 +74235,13 @@ const expression_binary_shift_right$404_operand = (value: expression_binary_shif
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -73196,7 +74252,7 @@ const expression_binary_shift_right$404_operand = (value: expression_binary_shif
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -73454,37 +74510,37 @@ const expression_binary_shift_right$404_operand = (value: expression_binary_shif
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -73498,13 +74554,13 @@ const expression_binary_shift_right$404_operand = (value: expression_binary_shif
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.shift.right.operand', value);
 		default:
@@ -73824,13 +74880,13 @@ const expression_binary_shift_right_unsigned$404_count = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -73841,7 +74897,7 @@ const expression_binary_shift_right_unsigned$404_count = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -74099,37 +75155,37 @@ const expression_binary_shift_right_unsigned$404_count = (
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -74143,13 +75199,13 @@ const expression_binary_shift_right_unsigned$404_count = (
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.shift.right_unsigned.count', value);
 		default:
@@ -74469,13 +75525,13 @@ const expression_binary_shift_right_unsigned$404_operand = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -74486,7 +75542,7 @@ const expression_binary_shift_right_unsigned$404_operand = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -74744,37 +75800,37 @@ const expression_binary_shift_right_unsigned$404_operand = (
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -74788,13 +75844,13 @@ const expression_binary_shift_right_unsigned$404_operand = (
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.binary.shift.right_unsigned.operand', value);
 		default:
@@ -75115,13 +76171,13 @@ const expression_call$420_arguments = (value: expression_call$420_arguments$Item
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.arguments(literal_number$145({ $path: 'literal.number', $value: value }));
+		return b.arguments(literal_number$143({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.arguments(literal_number$139({ $path: 'literal.number', $value: value }));
+			return b.arguments(literal_number$137({ $path: 'literal.number', $value: value }));
 		}
-		return b.arguments(literal_number$135({ $path: 'literal.number', $value: value }));
+		return b.arguments(literal_number$133({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return b.arguments(literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value }));
@@ -75133,7 +76189,7 @@ const expression_call$420_arguments = (value: expression_call$420_arguments$Item
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 263, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -75394,37 +76450,37 @@ const expression_call$420_arguments = (value: expression_call$420_arguments$Item
 			return b.arguments(literal_null_undefined$109(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.arguments(literal_number_float$135(value));
+			return b.arguments(literal_number_float$133(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.arguments(literal_number_float_leading_point$136(value));
+			return b.arguments(literal_number_float_leading_point$134(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.arguments(literal_number_float_scientific$137(value));
+			return b.arguments(literal_number_float_scientific$135(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.arguments(literal_number_integer$139(value));
+			return b.arguments(literal_number_integer$137(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.arguments(literal_number_integer_big$145(value));
+			return b.arguments(literal_number_integer_big$143(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.arguments(literal_number_integer_big_binary$143(value));
+			return b.arguments(literal_number_integer_big_binary$141(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.arguments(literal_number_integer_big_hex$142(value));
+			return b.arguments(literal_number_integer_big_hex$140(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.arguments(literal_number_integer_big_octal$144(value));
+			return b.arguments(literal_number_integer_big_octal$142(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.arguments(literal_number_integer_binary$140(value));
+			return b.arguments(literal_number_integer_binary$138(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.arguments(literal_number_integer_hex$134(value));
+			return b.arguments(literal_number_integer_hex$132(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.arguments(literal_number_integer_octal$141(value));
+			return b.arguments(literal_number_integer_octal$139(value));
 		case 'regex':
 		case 'literal.regex':
 			return b.arguments(literal_regex$272(value));
@@ -75438,13 +76494,13 @@ const expression_call$420_arguments = (value: expression_call$420_arguments$Item
 			return b.arguments(literal_string_interpolated$270(value));
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.arguments(literal_number$145({ $path: 'literal.number', $value: value.$value }));
+				return b.arguments(literal_number$143({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.arguments(literal_number$139({ $path: 'literal.number', $value: value.$value }));
+					return b.arguments(literal_number$137({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.arguments(literal_number$135({ $path: 'literal.number', $value: value.$value }));
+				return b.arguments(literal_number$133({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('expression.call.arguments', value);
 		default:
@@ -75766,13 +76822,13 @@ const expression_call$420_arguments$item = (value: expression_call$420_arguments
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -75783,7 +76839,7 @@ const expression_call$420_arguments$item = (value: expression_call$420_arguments
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 263, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -76044,37 +77100,37 @@ const expression_call$420_arguments$item = (value: expression_call$420_arguments
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -76088,13 +77144,13 @@ const expression_call$420_arguments$item = (value: expression_call$420_arguments
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.call.arguments', value);
 		default:
@@ -76416,13 +77472,13 @@ const expression_call$420_function = (value: expression_call$420_function$Item) 
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -76433,7 +77489,7 @@ const expression_call$420_function = (value: expression_call$420_function$Item) 
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 193, 230, 233, 234, 238, 241, 244, 246,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 193, 230, 233, 234, 238, 241, 244, 246,
 					248, 252, 253, 254, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278, 279, 296,
 					301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -76691,37 +77747,37 @@ const expression_call$420_function = (value: expression_call$420_function$Item) 
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -76735,13 +77791,13 @@ const expression_call$420_function = (value: expression_call$420_function$Item) 
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.call.function', value);
 		default:
@@ -76878,7 +77934,7 @@ const expression_call$420_typeArguments$item = (value: expression_call$420_typeA
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -76904,7 +77960,7 @@ const expression_call$420_typeArguments$item = (value: expression_call$420_typeA
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -77010,7 +78066,31 @@ const expression_call$420_typeArguments$item = (value: expression_call$420_typeA
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -77063,7 +78143,31 @@ const expression_call$420_typeArguments$item = (value: expression_call$420_typeA
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('expression.call.typeArguments', value);
 	}
@@ -77382,13 +78486,13 @@ const expression_call$422_arguments = (value: expression_call$422_arguments$Item
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.arguments(literal_number$145({ $path: 'literal.number', $value: value }));
+		return b.arguments(literal_number$143({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.arguments(literal_number$139({ $path: 'literal.number', $value: value }));
+			return b.arguments(literal_number$137({ $path: 'literal.number', $value: value }));
 		}
-		return b.arguments(literal_number$135({ $path: 'literal.number', $value: value }));
+		return b.arguments(literal_number$133({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return b.arguments(literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value }));
@@ -77400,7 +78504,7 @@ const expression_call$422_arguments = (value: expression_call$422_arguments$Item
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 263, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -77661,37 +78765,37 @@ const expression_call$422_arguments = (value: expression_call$422_arguments$Item
 			return b.arguments(literal_null_undefined$109(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.arguments(literal_number_float$135(value));
+			return b.arguments(literal_number_float$133(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.arguments(literal_number_float_leading_point$136(value));
+			return b.arguments(literal_number_float_leading_point$134(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.arguments(literal_number_float_scientific$137(value));
+			return b.arguments(literal_number_float_scientific$135(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.arguments(literal_number_integer$139(value));
+			return b.arguments(literal_number_integer$137(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.arguments(literal_number_integer_big$145(value));
+			return b.arguments(literal_number_integer_big$143(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.arguments(literal_number_integer_big_binary$143(value));
+			return b.arguments(literal_number_integer_big_binary$141(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.arguments(literal_number_integer_big_hex$142(value));
+			return b.arguments(literal_number_integer_big_hex$140(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.arguments(literal_number_integer_big_octal$144(value));
+			return b.arguments(literal_number_integer_big_octal$142(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.arguments(literal_number_integer_binary$140(value));
+			return b.arguments(literal_number_integer_binary$138(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.arguments(literal_number_integer_hex$134(value));
+			return b.arguments(literal_number_integer_hex$132(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.arguments(literal_number_integer_octal$141(value));
+			return b.arguments(literal_number_integer_octal$139(value));
 		case 'regex':
 		case 'literal.regex':
 			return b.arguments(literal_regex$272(value));
@@ -77705,13 +78809,13 @@ const expression_call$422_arguments = (value: expression_call$422_arguments$Item
 			return b.arguments(literal_string_interpolated$270(value));
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.arguments(literal_number$145({ $path: 'literal.number', $value: value.$value }));
+				return b.arguments(literal_number$143({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.arguments(literal_number$139({ $path: 'literal.number', $value: value.$value }));
+					return b.arguments(literal_number$137({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.arguments(literal_number$135({ $path: 'literal.number', $value: value.$value }));
+				return b.arguments(literal_number$133({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('expression.call.arguments', value);
 		default:
@@ -78033,13 +79137,13 @@ const expression_call$422_arguments$item = (value: expression_call$422_arguments
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -78050,7 +79154,7 @@ const expression_call$422_arguments$item = (value: expression_call$422_arguments
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 263, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -78311,37 +79415,37 @@ const expression_call$422_arguments$item = (value: expression_call$422_arguments
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -78355,13 +79459,13 @@ const expression_call$422_arguments$item = (value: expression_call$422_arguments
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.call.arguments', value);
 		default:
@@ -78681,13 +79785,13 @@ const expression_call$422_function = (value: expression_call$422_function$Item) 
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -78698,7 +79802,7 @@ const expression_call$422_function = (value: expression_call$422_function$Item) 
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 232, 234, 238, 241, 244, 246, 248,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 232, 234, 238, 241, 244, 246, 248,
 					252, 255, 256, 269, 270, 272, 273, 274, 275, 276, 277, 278, 279, 296, 402, 415, 416, 420, 421, 422, 423, 424,
 					439, 440
 				]
@@ -78952,37 +80056,37 @@ const expression_call$422_function = (value: expression_call$422_function$Item) 
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -78996,13 +80100,13 @@ const expression_call$422_function = (value: expression_call$422_function$Item) 
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.call.function', value);
 		default:
@@ -79139,7 +80243,7 @@ const expression_call$422_typeArguments$item = (value: expression_call$422_typeA
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -79165,7 +80269,7 @@ const expression_call$422_typeArguments$item = (value: expression_call$422_typeA
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -79271,7 +80375,31 @@ const expression_call$422_typeArguments$item = (value: expression_call$422_typeA
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -79324,7 +80452,31 @@ const expression_call$422_typeArguments$item = (value: expression_call$422_typeA
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('expression.call.typeArguments', value);
 	}
@@ -79644,13 +80796,13 @@ const expression_call_construct$253_arguments$item = (value: expression_call_con
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -79661,7 +80813,7 @@ const expression_call_construct$253_arguments$item = (value: expression_call_con
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 263, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -79922,37 +81074,37 @@ const expression_call_construct$253_arguments$item = (value: expression_call_con
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -79966,13 +81118,13 @@ const expression_call_construct$253_arguments$item = (value: expression_call_con
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.call.construct.arguments', value);
 		default:
@@ -80110,13 +81262,13 @@ const expression_call_construct$253_function = (value: expression_call_construct
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -80127,7 +81279,7 @@ const expression_call_construct$253_function = (value: expression_call_construct
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 232, 234, 238, 241, 244, 246, 248,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 232, 234, 238, 241, 244, 246, 248,
 					252, 255, 256, 269, 270, 272, 273, 274, 275, 276, 277, 278, 279, 296, 402, 415, 416, 420, 421, 422, 423, 424,
 					439, 440
 				]
@@ -80201,37 +81353,37 @@ const expression_call_construct$253_function = (value: expression_call_construct
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -80245,13 +81397,13 @@ const expression_call_construct$253_function = (value: expression_call_construct
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.call.construct.function', value);
 		default:
@@ -80390,7 +81542,7 @@ const expression_call_construct$253_typeArguments$item = (
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -80416,7 +81568,7 @@ const expression_call_construct$253_typeArguments$item = (
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -80522,7 +81674,31 @@ const expression_call_construct$253_typeArguments$item = (
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -80575,7 +81751,31 @@ const expression_call_construct$253_typeArguments$item = (
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('expression.call.construct.typeArguments', value);
 	}
@@ -80711,13 +81911,13 @@ const expression_call_construct_bare$253_function = (value: expression_call_cons
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -80728,7 +81928,7 @@ const expression_call_construct_bare$253_function = (value: expression_call_cons
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 232, 234, 238, 241, 244, 246, 248,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 232, 234, 238, 241, 244, 246, 248,
 					252, 255, 256, 269, 270, 272, 273, 274, 275, 276, 277, 278, 279, 296, 402, 415, 416, 420, 421, 422, 423, 424,
 					439, 440
 				]
@@ -80802,37 +82002,37 @@ const expression_call_construct_bare$253_function = (value: expression_call_cons
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -80846,13 +82046,13 @@ const expression_call_construct_bare$253_function = (value: expression_call_cons
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.call.construct.bare.function', value);
 		default:
@@ -80991,7 +82191,7 @@ const expression_call_construct_bare$253_typeArguments$item = (
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -81020,7 +82220,7 @@ const expression_call_construct_bare$253_typeArguments$item = (
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -81126,7 +82326,31 @@ const expression_call_construct_bare$253_typeArguments$item = (
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -81179,7 +82403,31 @@ const expression_call_construct_bare$253_typeArguments$item = (
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('expression.call.construct.bare.typeArguments', value);
 	}
@@ -81337,13 +82585,13 @@ const expression_call_template$421_function = (value: expression_call_template$4
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -81354,7 +82602,7 @@ const expression_call_template$421_function = (value: expression_call_template$4
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 232, 234, 238, 241, 244, 246, 248,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 232, 234, 238, 241, 244, 246, 248,
 					252, 253, 255, 256, 269, 270, 272, 273, 274, 275, 276, 277, 278, 279, 296, 402, 415, 416, 420, 421, 422, 423,
 					424, 439, 440
 				]
@@ -81434,37 +82682,37 @@ const expression_call_template$421_function = (value: expression_call_template$4
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -81478,13 +82726,13 @@ const expression_call_template$421_function = (value: expression_call_template$4
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.call.template.function', value);
 		default:
@@ -81802,13 +83050,13 @@ const expression_cast_assertion$302_expression = (value: expression_cast_asserti
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -81819,7 +83067,7 @@ const expression_cast_assertion$302_expression = (value: expression_cast_asserti
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -82077,37 +83325,37 @@ const expression_cast_assertion$302_expression = (value: expression_cast_asserti
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -82121,13 +83369,13 @@ const expression_cast_assertion$302_expression = (value: expression_cast_asserti
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.cast.assertion.expression', value);
 		default:
@@ -82264,7 +83512,7 @@ const expression_cast_assertion$302_type = (value: expression_cast_assertion$302
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -82290,7 +83538,7 @@ const expression_cast_assertion$302_type = (value: expression_cast_assertion$302
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -82396,7 +83644,31 @@ const expression_cast_assertion$302_type = (value: expression_cast_assertion$302
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -82449,7 +83721,31 @@ const expression_cast_assertion$302_type = (value: expression_cast_assertion$302
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('expression.cast.assertion.type', value);
 	}
@@ -82767,13 +84063,13 @@ const expression_cast_assertion_angle_bracket$301_expression = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -82784,7 +84080,7 @@ const expression_cast_assertion_angle_bracket$301_expression = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -83042,37 +84338,37 @@ const expression_cast_assertion_angle_bracket$301_expression = (
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -83086,13 +84382,13 @@ const expression_cast_assertion_angle_bracket$301_expression = (
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.cast.assertion.angle_bracket.expression', value);
 		default:
@@ -83231,7 +84527,7 @@ const expression_cast_assertion_angle_bracket$301_type = (
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -83260,7 +84556,7 @@ const expression_cast_assertion_angle_bracket$301_type = (
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -83366,7 +84662,31 @@ const expression_cast_assertion_angle_bracket$301_type = (
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -83419,7 +84739,31 @@ const expression_cast_assertion_angle_bracket$301_type = (
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('expression.cast.assertion.angle_bracket.type', value);
 	}
@@ -83735,13 +85079,13 @@ const expression_cast_non_null$296_expression = (value: expression_cast_non_null
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -83752,7 +85096,7 @@ const expression_cast_non_null$296_expression = (value: expression_cast_non_null
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -84010,37 +85354,37 @@ const expression_cast_non_null$296_expression = (value: expression_cast_non_null
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -84054,13 +85398,13 @@ const expression_cast_non_null$296_expression = (value: expression_cast_non_null
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.cast.non_null.expression', value);
 		default:
@@ -84378,13 +85722,13 @@ const expression_cast_satisfies$303_expression = (value: expression_cast_satisfi
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -84395,7 +85739,7 @@ const expression_cast_satisfies$303_expression = (value: expression_cast_satisfi
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -84653,37 +85997,37 @@ const expression_cast_satisfies$303_expression = (value: expression_cast_satisfi
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -84697,13 +86041,13 @@ const expression_cast_satisfies$303_expression = (value: expression_cast_satisfi
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.cast.satisfies.expression', value);
 		default:
@@ -84840,7 +86184,7 @@ const expression_cast_satisfies$303_type = (value: expression_cast_satisfies$303
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -84866,7 +86210,7 @@ const expression_cast_satisfies$303_type = (value: expression_cast_satisfies$303
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -84972,7 +86316,31 @@ const expression_cast_satisfies$303_type = (value: expression_cast_satisfies$303
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -85025,7 +86393,31 @@ const expression_cast_satisfies$303_type = (value: expression_cast_satisfies$303
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('expression.cast.satisfies.type', value);
 	}
@@ -85345,13 +86737,13 @@ const expression_collection_list$238_elements = (value: expression_collection_li
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -85362,7 +86754,7 @@ const expression_collection_list$238_elements = (value: expression_collection_li
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 263, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -85623,37 +87015,37 @@ const expression_collection_list$238_elements = (value: expression_collection_li
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -85667,13 +87059,13 @@ const expression_collection_list$238_elements = (value: expression_collection_li
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.collection.list.elements', value);
 		default:
@@ -85741,7 +87133,7 @@ const expression_collection_object$234_properties = (value: expression_collectio
 		return unnumbered('expression.collection.object.properties', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 263, 289, 290, 462, 463, 464])) return value;
+		if (seated(value, [1, 263, 289, 290, 466, 467, 468])) return value;
 		return unseated('expression.collection.object.properties', value);
 	}
 	switch (value.$path) {
@@ -86104,13 +87496,13 @@ const expression_conditional$264_alternative = (value: expression_conditional$26
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -86121,7 +87513,7 @@ const expression_conditional$264_alternative = (value: expression_conditional$26
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -86379,37 +87771,37 @@ const expression_conditional$264_alternative = (value: expression_conditional$26
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -86423,13 +87815,13 @@ const expression_conditional$264_alternative = (value: expression_conditional$26
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.conditional.alternative', value);
 		default:
@@ -86747,13 +88139,13 @@ const expression_conditional$264_condition = (value: expression_conditional$264_
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -86764,7 +88156,7 @@ const expression_conditional$264_condition = (value: expression_conditional$264_
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -87022,37 +88414,37 @@ const expression_conditional$264_condition = (value: expression_conditional$264_
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -87066,13 +88458,13 @@ const expression_conditional$264_condition = (value: expression_conditional$264_
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.conditional.condition', value);
 		default:
@@ -87390,13 +88782,13 @@ const expression_conditional$264_consequence = (value: expression_conditional$26
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -87407,7 +88799,7 @@ const expression_conditional$264_consequence = (value: expression_conditional$26
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -87665,37 +89057,37 @@ const expression_conditional$264_consequence = (value: expression_conditional$26
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -87709,13 +89101,13 @@ const expression_conditional$264_consequence = (value: expression_conditional$26
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.conditional.consequence', value);
 		default:
@@ -88037,13 +89429,13 @@ const expression_instantiation$304_function = (value: expression_instantiation$3
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -88054,7 +89446,7 @@ const expression_instantiation$304_function = (value: expression_instantiation$3
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -88315,37 +89707,37 @@ const expression_instantiation$304_function = (value: expression_instantiation$3
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -88359,13 +89751,13 @@ const expression_instantiation$304_function = (value: expression_instantiation$3
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.instantiation.function', value);
 		default:
@@ -88504,7 +89896,7 @@ const expression_instantiation$304_typeArguments$item = (
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -88530,7 +89922,7 @@ const expression_instantiation$304_typeArguments$item = (
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -88636,7 +90028,31 @@ const expression_instantiation$304_typeArguments$item = (
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -88689,7 +90105,31 @@ const expression_instantiation$304_typeArguments$item = (
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('expression.instantiation.typeArguments', value);
 	}
@@ -89421,7 +90861,7 @@ const expression_instantiation$350_typeArguments$item = (
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -89447,7 +90887,7 @@ const expression_instantiation$350_typeArguments$item = (
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -89553,7 +90993,31 @@ const expression_instantiation$350_typeArguments$item = (
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -89606,7 +91070,31 @@ const expression_instantiation$350_typeArguments$item = (
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('expression.instantiation.typeArguments', value);
 	}
@@ -89925,13 +91413,13 @@ const expression_interpolation$271_expression = (value: expression_interpolation
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -89942,7 +91430,7 @@ const expression_interpolation$271_expression = (value: expression_interpolation
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -90203,37 +91691,37 @@ const expression_interpolation$271_expression = (value: expression_interpolation
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -90247,13 +91735,13 @@ const expression_interpolation$271_expression = (value: expression_interpolation
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.interpolation.expression', value);
 		default:
@@ -90574,13 +92062,13 @@ const expression_parenthesized$415_expression = (value: expression_parenthesized
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -90591,7 +92079,7 @@ const expression_parenthesized$415_expression = (value: expression_parenthesized
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -90852,37 +92340,37 @@ const expression_parenthesized$415_expression = (value: expression_parenthesized
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -90896,13 +92384,13 @@ const expression_parenthesized$415_expression = (value: expression_parenthesized
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.parenthesized.expression', value);
 		default:
@@ -91039,7 +92527,7 @@ const expression_parenthesized$415_type = (value: expression_parenthesized$415_t
 			case 'symbol':
 				return b.typeAnnotation(42);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(520);
 			case 'unique symbol':
 				return b.typeAnnotation(122);
 			case 'unknown':
@@ -91065,7 +92553,7 @@ const expression_parenthesized$415_type = (value: expression_parenthesized$415_t
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -91171,7 +92659,31 @@ const expression_parenthesized$415_type = (value: expression_parenthesized$415_t
 			return b.typeAnnotation(type_infer$342(value));
 		case 'intersection':
 		case 'type.intersection':
-			return b.typeAnnotation(type_intersection$372(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_intersection$449(value));
+			return b.typeAnnotation(type_intersection$450(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$354(value));
@@ -91224,7 +92736,31 @@ const expression_parenthesized$415_type = (value: expression_parenthesized$415_t
 			return b.typeAnnotation(type_tuple$369(value));
 		case 'union':
 		case 'type.union':
-			return b.typeAnnotation(type_union$371(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_union$447(value));
+			return b.typeAnnotation(type_union$448(value));
 		default:
 			return unbuilt('expression.parenthesized.type', value);
 	}
@@ -92444,13 +93980,13 @@ const expression_sequence$268_expressions = (value: expression_sequence$268_expr
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -92461,7 +93997,7 @@ const expression_sequence$268_expressions = (value: expression_sequence$268_expr
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -92719,37 +94255,37 @@ const expression_sequence$268_expressions = (value: expression_sequence$268_expr
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -92763,13 +94299,13 @@ const expression_sequence$268_expressions = (value: expression_sequence$268_expr
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.sequence.expressions', value);
 		default:
@@ -93090,13 +94626,13 @@ const expression_subscript$256_index = (value: expression_subscript$256_index$It
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -93107,7 +94643,7 @@ const expression_subscript$256_index = (value: expression_subscript$256_index$It
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -93368,37 +94904,37 @@ const expression_subscript$256_index = (value: expression_subscript$256_index$It
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -93412,13 +94948,13 @@ const expression_subscript$256_index = (value: expression_subscript$256_index$It
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.subscript.index', value);
 		default:
@@ -93736,13 +95272,13 @@ const expression_subscript$256_object = (value: expression_subscript$256_object$
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -93753,7 +95289,7 @@ const expression_subscript$256_object = (value: expression_subscript$256_object$
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -94011,37 +95547,37 @@ const expression_subscript$256_object = (value: expression_subscript$256_object$
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -94055,13 +95591,13 @@ const expression_subscript$256_object = (value: expression_subscript$256_object$
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.subscript.object', value);
 		default:
@@ -94379,13 +95915,13 @@ const expression_unary_bitwise_not$266_argument = (value: expression_unary_bitwi
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -94396,7 +95932,7 @@ const expression_unary_bitwise_not$266_argument = (value: expression_unary_bitwi
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -94654,37 +96190,37 @@ const expression_unary_bitwise_not$266_argument = (value: expression_unary_bitwi
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -94698,13 +96234,13 @@ const expression_unary_bitwise_not$266_argument = (value: expression_unary_bitwi
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.unary.bitwise_not.argument', value);
 		default:
@@ -95022,13 +96558,13 @@ const expression_unary_delete$266_argument = (value: expression_unary_delete$266
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -95039,7 +96575,7 @@ const expression_unary_delete$266_argument = (value: expression_unary_delete$266
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -95297,37 +96833,37 @@ const expression_unary_delete$266_argument = (value: expression_unary_delete$266
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -95341,13 +96877,13 @@ const expression_unary_delete$266_argument = (value: expression_unary_delete$266
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.unary.delete.argument', value);
 		default:
@@ -95665,13 +97201,13 @@ const expression_unary_negation$266_argument = (value: expression_unary_negation
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -95682,7 +97218,7 @@ const expression_unary_negation$266_argument = (value: expression_unary_negation
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -95940,37 +97476,37 @@ const expression_unary_negation$266_argument = (value: expression_unary_negation
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -95984,13 +97520,13 @@ const expression_unary_negation$266_argument = (value: expression_unary_negation
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.unary.negation.argument', value);
 		default:
@@ -96308,13 +97844,13 @@ const expression_unary_not$266_argument = (value: expression_unary_not$266_argum
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -96325,7 +97861,7 @@ const expression_unary_not$266_argument = (value: expression_unary_not$266_argum
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -96583,37 +98119,37 @@ const expression_unary_not$266_argument = (value: expression_unary_not$266_argum
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -96627,13 +98163,13 @@ const expression_unary_not$266_argument = (value: expression_unary_not$266_argum
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.unary.not.argument', value);
 		default:
@@ -96951,13 +98487,13 @@ const expression_unary_plus$266_argument = (value: expression_unary_plus$266_arg
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -96968,7 +98504,7 @@ const expression_unary_plus$266_argument = (value: expression_unary_plus$266_arg
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -97226,37 +98762,37 @@ const expression_unary_plus$266_argument = (value: expression_unary_plus$266_arg
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -97270,13 +98806,13 @@ const expression_unary_plus$266_argument = (value: expression_unary_plus$266_arg
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.unary.plus.argument', value);
 		default:
@@ -97594,13 +99130,13 @@ const expression_unary_typeof$266_argument = (value: expression_unary_typeof$266
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -97611,7 +99147,7 @@ const expression_unary_typeof$266_argument = (value: expression_unary_typeof$266
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -97869,37 +99405,37 @@ const expression_unary_typeof$266_argument = (value: expression_unary_typeof$266
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -97913,13 +99449,13 @@ const expression_unary_typeof$266_argument = (value: expression_unary_typeof$266
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.unary.typeof.argument', value);
 		default:
@@ -98237,13 +99773,13 @@ const expression_unary_void$266_argument = (value: expression_unary_void$266_arg
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -98254,7 +99790,7 @@ const expression_unary_void$266_argument = (value: expression_unary_void$266_arg
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -98512,37 +100048,37 @@ const expression_unary_void$266_argument = (value: expression_unary_void$266_arg
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -98556,13 +100092,13 @@ const expression_unary_void$266_argument = (value: expression_unary_void$266_arg
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.unary.void.argument', value);
 		default:
@@ -98880,13 +100416,13 @@ const expression_update_decrement$425_argument = (value: expression_update_decre
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -98897,7 +100433,7 @@ const expression_update_decrement$425_argument = (value: expression_update_decre
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -99155,37 +100691,37 @@ const expression_update_decrement$425_argument = (value: expression_update_decre
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -99199,13 +100735,13 @@ const expression_update_decrement$425_argument = (value: expression_update_decre
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.update.decrement.argument', value);
 		default:
@@ -99523,13 +101059,13 @@ const expression_update_decrement$426_argument = (value: expression_update_decre
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -99540,7 +101076,7 @@ const expression_update_decrement$426_argument = (value: expression_update_decre
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -99798,37 +101334,37 @@ const expression_update_decrement$426_argument = (value: expression_update_decre
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -99842,13 +101378,13 @@ const expression_update_decrement$426_argument = (value: expression_update_decre
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.update.decrement.argument', value);
 		default:
@@ -100166,13 +101702,13 @@ const expression_update_increment$425_argument = (value: expression_update_incre
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -100183,7 +101719,7 @@ const expression_update_increment$425_argument = (value: expression_update_incre
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -100441,37 +101977,37 @@ const expression_update_increment$425_argument = (value: expression_update_incre
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -100485,13 +102021,13 @@ const expression_update_increment$425_argument = (value: expression_update_incre
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.update.increment.argument', value);
 		default:
@@ -100809,13 +102345,13 @@ const expression_update_increment$426_argument = (value: expression_update_incre
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -100826,7 +102362,7 @@ const expression_update_increment$426_argument = (value: expression_update_incre
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -101084,37 +102620,37 @@ const expression_update_increment$426_argument = (value: expression_update_incre
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -101128,13 +102664,13 @@ const expression_update_increment$426_argument = (value: expression_update_incre
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.update.increment.argument', value);
 		default:
@@ -101452,13 +102988,13 @@ const expression_yield$233_expression = (value: expression_yield$233_expression$
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -101469,7 +103005,7 @@ const expression_yield$233_expression = (value: expression_yield$233_expression$
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -101727,37 +103263,37 @@ const expression_yield$233_expression = (value: expression_yield$233_expression$
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -101771,13 +103307,13 @@ const expression_yield$233_expression = (value: expression_yield$233_expression$
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('expression.yield.expression', value);
 		default:
@@ -102157,61 +103693,61 @@ const literal_number_negative$401$354_value = (value: literal_number_negative$40
 		return untexted('literal.number.negative.value', value);
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (isNode(value)) {
-		if (seated(value, [134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 273, 402])) return value;
+		if (seated(value, [132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 273, 402])) return value;
 		return unseated('literal.number.negative.value', value);
 	}
 	switch (value.$path) {
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('literal.number.negative.value', value);
 		default:
@@ -102676,13 +104212,13 @@ const pattern_assignment$236_default = (value: pattern_assignment$236_default$It
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -102693,7 +104229,7 @@ const pattern_assignment$236_default = (value: pattern_assignment$236_default$It
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -102951,37 +104487,37 @@ const pattern_assignment$236_default = (value: pattern_assignment$236_default$It
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -102995,13 +104531,13 @@ const pattern_assignment$236_default = (value: pattern_assignment$236_default$It
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('pattern.assignment.default', value);
 		default:
@@ -103716,13 +105252,13 @@ const statement_block$207_statements = (value: statement_block$207_statements$It
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value }));
+			return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value }));
 		}
-		return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
@@ -103745,7 +105281,7 @@ const statement_block$207_statements = (value: statement_block$207_statements$It
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -104085,37 +105621,37 @@ const statement_block$207_statements = (value: statement_block$207_statements$It
 			return b.expressionStatement(literal_null_undefined$109(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.expressionStatement(literal_number_float$135(value));
+			return b.expressionStatement(literal_number_float$133(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.expressionStatement(literal_number_float_leading_point$136(value));
+			return b.expressionStatement(literal_number_float_leading_point$134(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.expressionStatement(literal_number_float_scientific$137(value));
+			return b.expressionStatement(literal_number_float_scientific$135(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.expressionStatement(literal_number_integer$139(value));
+			return b.expressionStatement(literal_number_integer$137(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.expressionStatement(literal_number_integer_big$145(value));
+			return b.expressionStatement(literal_number_integer_big$143(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.expressionStatement(literal_number_integer_big_binary$143(value));
+			return b.expressionStatement(literal_number_integer_big_binary$141(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.expressionStatement(literal_number_integer_big_hex$142(value));
+			return b.expressionStatement(literal_number_integer_big_hex$140(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.expressionStatement(literal_number_integer_big_octal$144(value));
+			return b.expressionStatement(literal_number_integer_big_octal$142(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.expressionStatement(literal_number_integer_binary$140(value));
+			return b.expressionStatement(literal_number_integer_binary$138(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.expressionStatement(literal_number_integer_hex$134(value));
+			return b.expressionStatement(literal_number_integer_hex$132(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.expressionStatement(literal_number_integer_octal$141(value));
+			return b.expressionStatement(literal_number_integer_octal$139(value));
 		case 'regex':
 		case 'literal.regex':
 			return b.expressionStatement(literal_regex$272(value));
@@ -104274,13 +105810,13 @@ const statement_block$207_statements = (value: statement_block$207_statements$It
 			return statement_try$216(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value.$value }));
+					return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('statement.block.statements', value);
 		default:
@@ -104654,13 +106190,13 @@ const statement_export$418_value = (value: statement_export$418_value$Item) => {
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -104671,7 +106207,7 @@ const statement_export$418_value = (value: statement_export$418_value$Item) => {
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277, 278,
 					279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -104929,37 +106465,37 @@ const statement_export$418_value = (value: statement_export$418_value$Item) => {
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -104973,13 +106509,13 @@ const statement_export$418_value = (value: statement_export$418_value$Item) => {
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('statement.export.value', value);
 		default:
@@ -105625,13 +107161,13 @@ const statement_if$209_alternative$item = (value: statement_if$209_alternative$i
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value }));
+			return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value }));
 		}
-		return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
@@ -105654,7 +107190,7 @@ const statement_if$209_alternative$item = (value: statement_if$209_alternative$i
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -105994,37 +107530,37 @@ const statement_if$209_alternative$item = (value: statement_if$209_alternative$i
 			return b.expressionStatement(literal_null_undefined$109(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.expressionStatement(literal_number_float$135(value));
+			return b.expressionStatement(literal_number_float$133(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.expressionStatement(literal_number_float_leading_point$136(value));
+			return b.expressionStatement(literal_number_float_leading_point$134(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.expressionStatement(literal_number_float_scientific$137(value));
+			return b.expressionStatement(literal_number_float_scientific$135(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.expressionStatement(literal_number_integer$139(value));
+			return b.expressionStatement(literal_number_integer$137(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.expressionStatement(literal_number_integer_big$145(value));
+			return b.expressionStatement(literal_number_integer_big$143(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.expressionStatement(literal_number_integer_big_binary$143(value));
+			return b.expressionStatement(literal_number_integer_big_binary$141(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.expressionStatement(literal_number_integer_big_hex$142(value));
+			return b.expressionStatement(literal_number_integer_big_hex$140(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.expressionStatement(literal_number_integer_big_octal$144(value));
+			return b.expressionStatement(literal_number_integer_big_octal$142(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.expressionStatement(literal_number_integer_binary$140(value));
+			return b.expressionStatement(literal_number_integer_binary$138(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.expressionStatement(literal_number_integer_hex$134(value));
+			return b.expressionStatement(literal_number_integer_hex$132(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.expressionStatement(literal_number_integer_octal$141(value));
+			return b.expressionStatement(literal_number_integer_octal$139(value));
 		case 'regex':
 		case 'literal.regex':
 			return b.expressionStatement(literal_regex$272(value));
@@ -106183,13 +107719,13 @@ const statement_if$209_alternative$item = (value: statement_if$209_alternative$i
 			return statement_try$216(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value.$value }));
+					return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('statement.if.alternative', value);
 		default:
@@ -106655,13 +108191,13 @@ const statement_if$209_statements$item = (value: statement_if$209_statements$ite
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value }));
+			return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value }));
 		}
-		return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
@@ -106684,7 +108220,7 @@ const statement_if$209_statements$item = (value: statement_if$209_statements$ite
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -107024,37 +108560,37 @@ const statement_if$209_statements$item = (value: statement_if$209_statements$ite
 			return b.expressionStatement(literal_null_undefined$109(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.expressionStatement(literal_number_float$135(value));
+			return b.expressionStatement(literal_number_float$133(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.expressionStatement(literal_number_float_leading_point$136(value));
+			return b.expressionStatement(literal_number_float_leading_point$134(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.expressionStatement(literal_number_float_scientific$137(value));
+			return b.expressionStatement(literal_number_float_scientific$135(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.expressionStatement(literal_number_integer$139(value));
+			return b.expressionStatement(literal_number_integer$137(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.expressionStatement(literal_number_integer_big$145(value));
+			return b.expressionStatement(literal_number_integer_big$143(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.expressionStatement(literal_number_integer_big_binary$143(value));
+			return b.expressionStatement(literal_number_integer_big_binary$141(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.expressionStatement(literal_number_integer_big_hex$142(value));
+			return b.expressionStatement(literal_number_integer_big_hex$140(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.expressionStatement(literal_number_integer_big_octal$144(value));
+			return b.expressionStatement(literal_number_integer_big_octal$142(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.expressionStatement(literal_number_integer_binary$140(value));
+			return b.expressionStatement(literal_number_integer_binary$138(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.expressionStatement(literal_number_integer_hex$134(value));
+			return b.expressionStatement(literal_number_integer_hex$132(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.expressionStatement(literal_number_integer_octal$141(value));
+			return b.expressionStatement(literal_number_integer_octal$139(value));
 		case 'regex':
 		case 'literal.regex':
 			return b.expressionStatement(literal_regex$272(value));
@@ -107213,13 +108749,13 @@ const statement_if$209_statements$item = (value: statement_if$209_statements$ite
 			return statement_try$216(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value.$value }));
+					return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('statement.if.statements', value);
 		default:
@@ -107655,13 +109191,13 @@ const statement_labeled$224_body = (value: statement_labeled$224_body$Item) => {
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value }));
+			return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value }));
 		}
-		return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
@@ -107675,7 +109211,7 @@ const statement_labeled$224_body = (value: statement_labeled$224_body$Item) => {
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -107936,37 +109472,37 @@ const statement_labeled$224_body = (value: statement_labeled$224_body$Item) => {
 			return b.expressionStatement(literal_null_undefined$109(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.expressionStatement(literal_number_float$135(value));
+			return b.expressionStatement(literal_number_float$133(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.expressionStatement(literal_number_float_leading_point$136(value));
+			return b.expressionStatement(literal_number_float_leading_point$134(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.expressionStatement(literal_number_float_scientific$137(value));
+			return b.expressionStatement(literal_number_float_scientific$135(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.expressionStatement(literal_number_integer$139(value));
+			return b.expressionStatement(literal_number_integer$137(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.expressionStatement(literal_number_integer_big$145(value));
+			return b.expressionStatement(literal_number_integer_big$143(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.expressionStatement(literal_number_integer_big_binary$143(value));
+			return b.expressionStatement(literal_number_integer_big_binary$141(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.expressionStatement(literal_number_integer_big_hex$142(value));
+			return b.expressionStatement(literal_number_integer_big_hex$140(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.expressionStatement(literal_number_integer_big_octal$144(value));
+			return b.expressionStatement(literal_number_integer_big_octal$142(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.expressionStatement(literal_number_integer_binary$140(value));
+			return b.expressionStatement(literal_number_integer_binary$138(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.expressionStatement(literal_number_integer_hex$134(value));
+			return b.expressionStatement(literal_number_integer_hex$132(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.expressionStatement(literal_number_integer_octal$141(value));
+			return b.expressionStatement(literal_number_integer_octal$139(value));
 		case 'regex':
 		case 'literal.regex':
 			return b.expressionStatement(literal_regex$272(value));
@@ -108073,13 +109609,13 @@ const statement_labeled$224_body = (value: statement_labeled$224_body$Item) => {
 			return statement_try$216(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value.$value }));
+					return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('statement.labeled.body', value);
 		default:
@@ -108432,13 +109968,13 @@ const statement_loop_counted$211_condition = (value: statement_loop_counted$211_
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -108449,7 +109985,7 @@ const statement_loop_counted$211_condition = (value: statement_loop_counted$211_
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 223, 230, 231, 232, 233, 234, 238, 241,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 223, 230, 231, 232, 233, 234, 238, 241,
 					244, 246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276,
 					277, 278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -108710,37 +110246,37 @@ const statement_loop_counted$211_condition = (value: statement_loop_counted$211_
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -108754,13 +110290,13 @@ const statement_loop_counted$211_condition = (value: statement_loop_counted$211_
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('statement.loop.counted.condition', value);
 		default:
@@ -109081,13 +110617,13 @@ const statement_loop_counted$211_increment = (value: statement_loop_counted$211_
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -109098,7 +110634,7 @@ const statement_loop_counted$211_increment = (value: statement_loop_counted$211_
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -109359,37 +110895,37 @@ const statement_loop_counted$211_increment = (value: statement_loop_counted$211_
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -109403,13 +110939,13 @@ const statement_loop_counted$211_increment = (value: statement_loop_counted$211_
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('statement.loop.counted.increment', value);
 		default:
@@ -109746,13 +111282,13 @@ const statement_loop_counted$211_initializer = (value: statement_loop_counted$21
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -109763,7 +111299,7 @@ const statement_loop_counted$211_initializer = (value: statement_loop_counted$21
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 223, 230, 231, 232, 233, 234, 238, 241,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 223, 230, 231, 232, 233, 234, 238, 241,
 					244, 246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276,
 					277, 278, 279, 296, 301, 302, 303, 304, 389, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439,
 					440, 444, 445, 446
@@ -110037,37 +111573,37 @@ const statement_loop_counted$211_initializer = (value: statement_loop_counted$21
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -110081,13 +111617,13 @@ const statement_loop_counted$211_initializer = (value: statement_loop_counted$21
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('statement.loop.counted.initializer', value);
 		default:
@@ -110542,13 +112078,13 @@ const statement_loop_counted$211_statements$item = (value: statement_loop_counte
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value }));
+			return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value }));
 		}
-		return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
@@ -110571,7 +112107,7 @@ const statement_loop_counted$211_statements$item = (value: statement_loop_counte
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -110911,37 +112447,37 @@ const statement_loop_counted$211_statements$item = (value: statement_loop_counte
 			return b.expressionStatement(literal_null_undefined$109(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.expressionStatement(literal_number_float$135(value));
+			return b.expressionStatement(literal_number_float$133(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.expressionStatement(literal_number_float_leading_point$136(value));
+			return b.expressionStatement(literal_number_float_leading_point$134(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.expressionStatement(literal_number_float_scientific$137(value));
+			return b.expressionStatement(literal_number_float_scientific$135(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.expressionStatement(literal_number_integer$139(value));
+			return b.expressionStatement(literal_number_integer$137(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.expressionStatement(literal_number_integer_big$145(value));
+			return b.expressionStatement(literal_number_integer_big$143(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.expressionStatement(literal_number_integer_big_binary$143(value));
+			return b.expressionStatement(literal_number_integer_big_binary$141(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.expressionStatement(literal_number_integer_big_hex$142(value));
+			return b.expressionStatement(literal_number_integer_big_hex$140(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.expressionStatement(literal_number_integer_big_octal$144(value));
+			return b.expressionStatement(literal_number_integer_big_octal$142(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.expressionStatement(literal_number_integer_binary$140(value));
+			return b.expressionStatement(literal_number_integer_binary$138(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.expressionStatement(literal_number_integer_hex$134(value));
+			return b.expressionStatement(literal_number_integer_hex$132(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.expressionStatement(literal_number_integer_octal$141(value));
+			return b.expressionStatement(literal_number_integer_octal$139(value));
 		case 'regex':
 		case 'literal.regex':
 			return b.expressionStatement(literal_regex$272(value));
@@ -111100,13 +112636,13 @@ const statement_loop_counted$211_statements$item = (value: statement_loop_counte
 			return statement_try$216(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value.$value }));
+					return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('statement.loop.counted.statements', value);
 		default:
@@ -111584,13 +113120,13 @@ const statement_loop_do_while$215_statements$item = (value: statement_loop_do_wh
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value }));
+			return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value }));
 		}
-		return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
@@ -111613,7 +113149,7 @@ const statement_loop_do_while$215_statements$item = (value: statement_loop_do_wh
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -111953,37 +113489,37 @@ const statement_loop_do_while$215_statements$item = (value: statement_loop_do_wh
 			return b.expressionStatement(literal_null_undefined$109(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.expressionStatement(literal_number_float$135(value));
+			return b.expressionStatement(literal_number_float$133(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.expressionStatement(literal_number_float_leading_point$136(value));
+			return b.expressionStatement(literal_number_float_leading_point$134(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.expressionStatement(literal_number_float_scientific$137(value));
+			return b.expressionStatement(literal_number_float_scientific$135(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.expressionStatement(literal_number_integer$139(value));
+			return b.expressionStatement(literal_number_integer$137(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.expressionStatement(literal_number_integer_big$145(value));
+			return b.expressionStatement(literal_number_integer_big$143(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.expressionStatement(literal_number_integer_big_binary$143(value));
+			return b.expressionStatement(literal_number_integer_big_binary$141(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.expressionStatement(literal_number_integer_big_hex$142(value));
+			return b.expressionStatement(literal_number_integer_big_hex$140(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.expressionStatement(literal_number_integer_big_octal$144(value));
+			return b.expressionStatement(literal_number_integer_big_octal$142(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.expressionStatement(literal_number_integer_binary$140(value));
+			return b.expressionStatement(literal_number_integer_binary$138(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.expressionStatement(literal_number_integer_hex$134(value));
+			return b.expressionStatement(literal_number_integer_hex$132(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.expressionStatement(literal_number_integer_octal$141(value));
+			return b.expressionStatement(literal_number_integer_octal$139(value));
 		case 'regex':
 		case 'literal.regex':
 			return b.expressionStatement(literal_regex$272(value));
@@ -112142,13 +113678,13 @@ const statement_loop_do_while$215_statements$item = (value: statement_loop_do_wh
 			return statement_try$216(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value.$value }));
+					return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('statement.loop.do_while.statements', value);
 		default:
@@ -112469,13 +114005,13 @@ const statement_loop_for_each$212_iterable = (value: statement_loop_for_each$212
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -112486,7 +114022,7 @@ const statement_loop_for_each$212_iterable = (value: statement_loop_for_each$212
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -112747,37 +114283,37 @@ const statement_loop_for_each$212_iterable = (value: statement_loop_for_each$212
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -112791,13 +114327,13 @@ const statement_loop_for_each$212_iterable = (value: statement_loop_for_each$212
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('statement.loop.for_each.iterable', value);
 		default:
@@ -113252,13 +114788,13 @@ const statement_loop_for_each$212_statements$item = (value: statement_loop_for_e
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value }));
+			return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value }));
 		}
-		return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
@@ -113281,7 +114817,7 @@ const statement_loop_for_each$212_statements$item = (value: statement_loop_for_e
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -113621,37 +115157,37 @@ const statement_loop_for_each$212_statements$item = (value: statement_loop_for_e
 			return b.expressionStatement(literal_null_undefined$109(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.expressionStatement(literal_number_float$135(value));
+			return b.expressionStatement(literal_number_float$133(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.expressionStatement(literal_number_float_leading_point$136(value));
+			return b.expressionStatement(literal_number_float_leading_point$134(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.expressionStatement(literal_number_float_scientific$137(value));
+			return b.expressionStatement(literal_number_float_scientific$135(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.expressionStatement(literal_number_integer$139(value));
+			return b.expressionStatement(literal_number_integer$137(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.expressionStatement(literal_number_integer_big$145(value));
+			return b.expressionStatement(literal_number_integer_big$143(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.expressionStatement(literal_number_integer_big_binary$143(value));
+			return b.expressionStatement(literal_number_integer_big_binary$141(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.expressionStatement(literal_number_integer_big_hex$142(value));
+			return b.expressionStatement(literal_number_integer_big_hex$140(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.expressionStatement(literal_number_integer_big_octal$144(value));
+			return b.expressionStatement(literal_number_integer_big_octal$142(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.expressionStatement(literal_number_integer_binary$140(value));
+			return b.expressionStatement(literal_number_integer_binary$138(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.expressionStatement(literal_number_integer_hex$134(value));
+			return b.expressionStatement(literal_number_integer_hex$132(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.expressionStatement(literal_number_integer_octal$141(value));
+			return b.expressionStatement(literal_number_integer_octal$139(value));
 		case 'regex':
 		case 'literal.regex':
 			return b.expressionStatement(literal_regex$272(value));
@@ -113810,13 +115346,13 @@ const statement_loop_for_each$212_statements$item = (value: statement_loop_for_e
 			return statement_try$216(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value.$value }));
+					return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('statement.loop.for_each.statements', value);
 		default:
@@ -114239,13 +115775,13 @@ const statement_loop_for_each_enumerate$212_iterable = (value: statement_loop_fo
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -114256,7 +115792,7 @@ const statement_loop_for_each_enumerate$212_iterable = (value: statement_loop_fo
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -114517,37 +116053,37 @@ const statement_loop_for_each_enumerate$212_iterable = (value: statement_loop_fo
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -114561,13 +116097,13 @@ const statement_loop_for_each_enumerate$212_iterable = (value: statement_loop_fo
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('statement.loop.for_each.enumerate.iterable', value);
 		default:
@@ -115024,13 +116560,13 @@ const statement_loop_for_each_enumerate$212_statements$item = (
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value }));
+			return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value }));
 		}
-		return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
@@ -115053,7 +116589,7 @@ const statement_loop_for_each_enumerate$212_statements$item = (
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -115393,37 +116929,37 @@ const statement_loop_for_each_enumerate$212_statements$item = (
 			return b.expressionStatement(literal_null_undefined$109(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.expressionStatement(literal_number_float$135(value));
+			return b.expressionStatement(literal_number_float$133(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.expressionStatement(literal_number_float_leading_point$136(value));
+			return b.expressionStatement(literal_number_float_leading_point$134(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.expressionStatement(literal_number_float_scientific$137(value));
+			return b.expressionStatement(literal_number_float_scientific$135(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.expressionStatement(literal_number_integer$139(value));
+			return b.expressionStatement(literal_number_integer$137(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.expressionStatement(literal_number_integer_big$145(value));
+			return b.expressionStatement(literal_number_integer_big$143(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.expressionStatement(literal_number_integer_big_binary$143(value));
+			return b.expressionStatement(literal_number_integer_big_binary$141(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.expressionStatement(literal_number_integer_big_hex$142(value));
+			return b.expressionStatement(literal_number_integer_big_hex$140(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.expressionStatement(literal_number_integer_big_octal$144(value));
+			return b.expressionStatement(literal_number_integer_big_octal$142(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.expressionStatement(literal_number_integer_binary$140(value));
+			return b.expressionStatement(literal_number_integer_binary$138(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.expressionStatement(literal_number_integer_hex$134(value));
+			return b.expressionStatement(literal_number_integer_hex$132(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.expressionStatement(literal_number_integer_octal$141(value));
+			return b.expressionStatement(literal_number_integer_octal$139(value));
 		case 'regex':
 		case 'literal.regex':
 			return b.expressionStatement(literal_regex$272(value));
@@ -115582,13 +117118,13 @@ const statement_loop_for_each_enumerate$212_statements$item = (
 			return statement_try$216(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value.$value }));
+					return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('statement.loop.for_each.enumerate.statements', value);
 		default:
@@ -116168,13 +117704,13 @@ const statement_loop_while$214_statements$item = (value: statement_loop_while$21
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value }));
+			return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value }));
 		}
-		return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
@@ -116197,7 +117733,7 @@ const statement_loop_while$214_statements$item = (value: statement_loop_while$21
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -116537,37 +118073,37 @@ const statement_loop_while$214_statements$item = (value: statement_loop_while$21
 			return b.expressionStatement(literal_null_undefined$109(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.expressionStatement(literal_number_float$135(value));
+			return b.expressionStatement(literal_number_float$133(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.expressionStatement(literal_number_float_leading_point$136(value));
+			return b.expressionStatement(literal_number_float_leading_point$134(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.expressionStatement(literal_number_float_scientific$137(value));
+			return b.expressionStatement(literal_number_float_scientific$135(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.expressionStatement(literal_number_integer$139(value));
+			return b.expressionStatement(literal_number_integer$137(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.expressionStatement(literal_number_integer_big$145(value));
+			return b.expressionStatement(literal_number_integer_big$143(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.expressionStatement(literal_number_integer_big_binary$143(value));
+			return b.expressionStatement(literal_number_integer_big_binary$141(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.expressionStatement(literal_number_integer_big_hex$142(value));
+			return b.expressionStatement(literal_number_integer_big_hex$140(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.expressionStatement(literal_number_integer_big_octal$144(value));
+			return b.expressionStatement(literal_number_integer_big_octal$142(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.expressionStatement(literal_number_integer_binary$140(value));
+			return b.expressionStatement(literal_number_integer_binary$138(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.expressionStatement(literal_number_integer_hex$134(value));
+			return b.expressionStatement(literal_number_integer_hex$132(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.expressionStatement(literal_number_integer_octal$141(value));
+			return b.expressionStatement(literal_number_integer_octal$139(value));
 		case 'regex':
 		case 'literal.regex':
 			return b.expressionStatement(literal_regex$272(value));
@@ -116726,13 +118262,13 @@ const statement_loop_while$214_statements$item = (value: statement_loop_while$21
 			return statement_try$216(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value.$value }));
+					return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('statement.loop.while.statements', value);
 		default:
@@ -117053,13 +118589,13 @@ const statement_return$221_expression = (value: statement_return$221_expression$
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -117070,7 +118606,7 @@ const statement_return$221_expression = (value: statement_return$221_expression$
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -117331,37 +118867,37 @@ const statement_return$221_expression = (value: statement_return$221_expression$
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -117375,13 +118911,13 @@ const statement_return$221_expression = (value: statement_return$221_expression$
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('statement.return.expression', value);
 		default:
@@ -117766,13 +119302,13 @@ const statement_scope$217_body = (value: statement_scope$217_body$Item) => {
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value }));
+			return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value }));
 		}
-		return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
@@ -117795,7 +119331,7 @@ const statement_scope$217_body = (value: statement_scope$217_body$Item) => {
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -118068,37 +119604,37 @@ const statement_scope$217_body = (value: statement_scope$217_body$Item) => {
 			return b.expressionStatement(literal_null_undefined$109(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.expressionStatement(literal_number_float$135(value));
+			return b.expressionStatement(literal_number_float$133(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.expressionStatement(literal_number_float_leading_point$136(value));
+			return b.expressionStatement(literal_number_float_leading_point$134(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.expressionStatement(literal_number_float_scientific$137(value));
+			return b.expressionStatement(literal_number_float_scientific$135(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.expressionStatement(literal_number_integer$139(value));
+			return b.expressionStatement(literal_number_integer$137(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.expressionStatement(literal_number_integer_big$145(value));
+			return b.expressionStatement(literal_number_integer_big$143(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.expressionStatement(literal_number_integer_big_binary$143(value));
+			return b.expressionStatement(literal_number_integer_big_binary$141(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.expressionStatement(literal_number_integer_big_hex$142(value));
+			return b.expressionStatement(literal_number_integer_big_hex$140(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.expressionStatement(literal_number_integer_big_octal$144(value));
+			return b.expressionStatement(literal_number_integer_big_octal$142(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.expressionStatement(literal_number_integer_binary$140(value));
+			return b.expressionStatement(literal_number_integer_binary$138(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.expressionStatement(literal_number_integer_hex$134(value));
+			return b.expressionStatement(literal_number_integer_hex$132(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.expressionStatement(literal_number_integer_octal$141(value));
+			return b.expressionStatement(literal_number_integer_octal$139(value));
 		case 'regex':
 		case 'literal.regex':
 			return b.expressionStatement(literal_regex$272(value));
@@ -118205,13 +119741,13 @@ const statement_scope$217_body = (value: statement_scope$217_body$Item) => {
 			return statement_try$216(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value.$value }));
+					return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('statement.scope.body', value);
 		default:
@@ -118595,13 +120131,13 @@ const statement_throw$222_expression = (value: statement_throw$222_expression$It
 		}
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -118612,7 +120148,7 @@ const statement_throw$222_expression = (value: statement_throw$222_expression$It
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -118873,37 +120409,37 @@ const statement_throw$222_expression = (value: statement_throw$222_expression$It
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'regex':
 		case 'literal.regex':
 			return literal_regex$272(value);
@@ -118917,13 +120453,13 @@ const statement_throw$222_expression = (value: statement_throw$222_expression$It
 			return literal_string_interpolated$270(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('statement.throw.expression', value);
 		default:
@@ -119350,13 +120886,13 @@ const statement_try$216_finalizer$item = (value: statement_try$216_finalizer$ite
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value }));
+			return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value }));
 		}
-		return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
@@ -119379,7 +120915,7 @@ const statement_try$216_finalizer$item = (value: statement_try$216_finalizer$ite
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -119719,37 +121255,37 @@ const statement_try$216_finalizer$item = (value: statement_try$216_finalizer$ite
 			return b.expressionStatement(literal_null_undefined$109(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.expressionStatement(literal_number_float$135(value));
+			return b.expressionStatement(literal_number_float$133(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.expressionStatement(literal_number_float_leading_point$136(value));
+			return b.expressionStatement(literal_number_float_leading_point$134(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.expressionStatement(literal_number_float_scientific$137(value));
+			return b.expressionStatement(literal_number_float_scientific$135(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.expressionStatement(literal_number_integer$139(value));
+			return b.expressionStatement(literal_number_integer$137(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.expressionStatement(literal_number_integer_big$145(value));
+			return b.expressionStatement(literal_number_integer_big$143(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.expressionStatement(literal_number_integer_big_binary$143(value));
+			return b.expressionStatement(literal_number_integer_big_binary$141(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.expressionStatement(literal_number_integer_big_hex$142(value));
+			return b.expressionStatement(literal_number_integer_big_hex$140(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.expressionStatement(literal_number_integer_big_octal$144(value));
+			return b.expressionStatement(literal_number_integer_big_octal$142(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.expressionStatement(literal_number_integer_binary$140(value));
+			return b.expressionStatement(literal_number_integer_binary$138(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.expressionStatement(literal_number_integer_hex$134(value));
+			return b.expressionStatement(literal_number_integer_hex$132(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.expressionStatement(literal_number_integer_octal$141(value));
+			return b.expressionStatement(literal_number_integer_octal$139(value));
 		case 'regex':
 		case 'literal.regex':
 			return b.expressionStatement(literal_regex$272(value));
@@ -119908,13 +121444,13 @@ const statement_try$216_finalizer$item = (value: statement_try$216_finalizer$ite
 			return statement_try$216(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value.$value }));
+					return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('statement.try.finalizer', value);
 		default:
@@ -120363,13 +121899,13 @@ const statement_try$216_statements$item = (value: statement_try$216_statements$i
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value }));
+			return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value }));
 		}
-		return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value }));
+		return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
@@ -120392,7 +121928,7 @@ const statement_try$216_statements$item = (value: statement_try$216_statements$i
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 264, 265, 266, 267, 268, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -120732,37 +122268,37 @@ const statement_try$216_statements$item = (value: statement_try$216_statements$i
 			return b.expressionStatement(literal_null_undefined$109(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.expressionStatement(literal_number_float$135(value));
+			return b.expressionStatement(literal_number_float$133(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.expressionStatement(literal_number_float_leading_point$136(value));
+			return b.expressionStatement(literal_number_float_leading_point$134(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.expressionStatement(literal_number_float_scientific$137(value));
+			return b.expressionStatement(literal_number_float_scientific$135(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.expressionStatement(literal_number_integer$139(value));
+			return b.expressionStatement(literal_number_integer$137(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.expressionStatement(literal_number_integer_big$145(value));
+			return b.expressionStatement(literal_number_integer_big$143(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.expressionStatement(literal_number_integer_big_binary$143(value));
+			return b.expressionStatement(literal_number_integer_big_binary$141(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.expressionStatement(literal_number_integer_big_hex$142(value));
+			return b.expressionStatement(literal_number_integer_big_hex$140(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.expressionStatement(literal_number_integer_big_octal$144(value));
+			return b.expressionStatement(literal_number_integer_big_octal$142(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.expressionStatement(literal_number_integer_binary$140(value));
+			return b.expressionStatement(literal_number_integer_binary$138(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.expressionStatement(literal_number_integer_hex$134(value));
+			return b.expressionStatement(literal_number_integer_hex$132(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.expressionStatement(literal_number_integer_octal$141(value));
+			return b.expressionStatement(literal_number_integer_octal$139(value));
 		case 'regex':
 		case 'literal.regex':
 			return b.expressionStatement(literal_regex$272(value));
@@ -120921,13 +122457,13 @@ const statement_try$216_statements$item = (value: statement_try$216_statements$i
 			return statement_try$216(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.expressionStatement(literal_number$145({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$143({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.expressionStatement(literal_number$139({ $path: 'literal.number', $value: value.$value }));
+					return b.expressionStatement(literal_number$137({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.expressionStatement(literal_number$135({ $path: 'literal.number', $value: value.$value }));
+				return b.expressionStatement(literal_number$133({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('statement.try.statements', value);
 		default:
@@ -121049,7 +122585,7 @@ const type_array$368_element = (value: type_array$368_element$Item) => {
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -121075,7 +122611,7 @@ const type_array$368_element = (value: type_array$368_element$Item) => {
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 339, 341, 343, 344, 351, 352, 353, 354, 356, 357, 359,
-					368, 369, 371, 372, 395, 514
+					368, 369, 371, 372, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -121102,7 +122638,31 @@ const type_array$368_element = (value: type_array$368_element$Item) => {
 			return type_indexed_access$353(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -121152,7 +122712,31 @@ const type_array$368_element = (value: type_array$368_element$Item) => {
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('type.array.element', value);
 	}
@@ -121287,7 +122871,7 @@ const type_conditional$343_alternative = (value: type_conditional$343_alternativ
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -121313,7 +122897,7 @@ const type_conditional$343_alternative = (value: type_conditional$343_alternativ
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -121419,7 +123003,31 @@ const type_conditional$343_alternative = (value: type_conditional$343_alternativ
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -121472,7 +123080,31 @@ const type_conditional$343_alternative = (value: type_conditional$343_alternativ
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('type.conditional.alternative', value);
 	}
@@ -121607,7 +123239,7 @@ const type_conditional$343_checkType = (value: type_conditional$343_checkType$It
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -121633,7 +123265,7 @@ const type_conditional$343_checkType = (value: type_conditional$343_checkType$It
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -121739,7 +123371,31 @@ const type_conditional$343_checkType = (value: type_conditional$343_checkType$It
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -121792,7 +123448,31 @@ const type_conditional$343_checkType = (value: type_conditional$343_checkType$It
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('type.conditional.checkType', value);
 	}
@@ -121927,7 +123607,7 @@ const type_conditional$343_consequence = (value: type_conditional$343_consequenc
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -121953,7 +123633,7 @@ const type_conditional$343_consequence = (value: type_conditional$343_consequenc
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -122059,7 +123739,31 @@ const type_conditional$343_consequence = (value: type_conditional$343_consequenc
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -122112,7 +123816,31 @@ const type_conditional$343_consequence = (value: type_conditional$343_consequenc
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('type.conditional.consequence', value);
 	}
@@ -122247,7 +123975,7 @@ const type_conditional$343_extendsType = (value: type_conditional$343_extendsTyp
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -122273,7 +124001,7 @@ const type_conditional$343_extendsType = (value: type_conditional$343_extendsTyp
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -122379,7 +124107,31 @@ const type_conditional$343_extendsType = (value: type_conditional$343_extendsTyp
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -122432,7 +124184,31 @@ const type_conditional$343_extendsType = (value: type_conditional$343_extendsTyp
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('type.conditional.extendsType', value);
 	}
@@ -122567,7 +124343,7 @@ const type_declaration_type_parameter$391_bounds = (value: type_declaration_type
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -122593,7 +124369,7 @@ const type_declaration_type_parameter$391_bounds = (value: type_declaration_type
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -122699,7 +124475,31 @@ const type_declaration_type_parameter$391_bounds = (value: type_declaration_type
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -122752,7 +124552,31 @@ const type_declaration_type_parameter$391_bounds = (value: type_declaration_type
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('type.declaration.type_parameter.bounds', value);
 	}
@@ -122950,7 +124774,7 @@ const type_generic$344_typeArguments$item = (value: type_generic$344_typeArgumen
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -122976,7 +124800,7 @@ const type_generic$344_typeArguments$item = (value: type_generic$344_typeArgumen
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -123082,7 +124906,31 @@ const type_generic$344_typeArguments$item = (value: type_generic$344_typeArgumen
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -123135,7 +124983,31 @@ const type_generic$344_typeArguments$item = (value: type_generic$344_typeArgumen
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('type.generic.typeArguments', value);
 	}
@@ -123178,13 +125050,13 @@ const type_import$329_source = (value: type_import$329_source$Item) => {
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.arguments(literal_number$145({ $path: 'literal.number', $value: value }));
+		return b.arguments(literal_number$143({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.arguments(literal_number$139({ $path: 'literal.number', $value: value }));
+			return b.arguments(literal_number$137({ $path: 'literal.number', $value: value }));
 		}
-		return b.arguments(literal_number$135({ $path: 'literal.number', $value: value }));
+		return b.arguments(literal_number$133({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return b.arguments(literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value }));
@@ -123196,7 +125068,7 @@ const type_import$329_source = (value: type_import$329_source$Item) => {
 			seated(
 				value,
 				[
-					1, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 230, 231, 232, 233, 234, 238, 241, 244,
+					1, 109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 231, 232, 233, 234, 238, 241, 244,
 					246, 248, 252, 253, 254, 255, 256, 258, 260, 263, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276, 277,
 					278, 279, 296, 301, 302, 303, 304, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424, 425, 426, 439, 440
 				]
@@ -123225,13 +125097,13 @@ const type_import$329_source = (value: type_import$329_source$Item) => {
 			return unbuilt('type.import.source', value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.arguments(literal_number$145({ $path: 'literal.number', $value: value.$value }));
+				return b.arguments(literal_number$143({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.arguments(literal_number$139({ $path: 'literal.number', $value: value.$value }));
+					return b.arguments(literal_number$137({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.arguments(literal_number$135({ $path: 'literal.number', $value: value.$value }));
+				return b.arguments(literal_number$133({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('type.import.source', value);
 		default:
@@ -123404,7 +125276,7 @@ const type_indexed_access$353_indexType = (value: type_indexed_access$353_indexT
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -123430,7 +125302,7 @@ const type_indexed_access$353_indexType = (value: type_indexed_access$353_indexT
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -123536,7 +125408,31 @@ const type_indexed_access$353_indexType = (value: type_indexed_access$353_indexT
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -123589,7 +125485,31 @@ const type_indexed_access$353_indexType = (value: type_indexed_access$353_indexT
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('type.indexed_access.indexType', value);
 	}
@@ -123709,7 +125629,7 @@ const type_indexed_access$353_objectType = (value: type_indexed_access$353_objec
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -123735,7 +125655,7 @@ const type_indexed_access$353_objectType = (value: type_indexed_access$353_objec
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 339, 341, 343, 344, 351, 352, 353, 354, 356, 357, 359,
-					368, 369, 371, 372, 395, 514
+					368, 369, 371, 372, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -123762,7 +125682,31 @@ const type_indexed_access$353_objectType = (value: type_indexed_access$353_objec
 			return type_indexed_access$353(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -123812,7 +125756,31 @@ const type_indexed_access$353_objectType = (value: type_indexed_access$353_objec
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('type.indexed_access.objectType', value);
 	}
@@ -123975,7 +125943,7 @@ const type_infer$342_type = (value: type_infer$342_type$Item) => {
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -124001,7 +125969,7 @@ const type_infer$342_type = (value: type_infer$342_type$Item) => {
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -124107,7 +126075,31 @@ const type_infer$342_type = (value: type_infer$342_type$Item) => {
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -124160,12 +126152,36 @@ const type_infer$342_type = (value: type_infer$342_type$Item) => {
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('type.infer.type', value);
 	}
 };
-type type_intersection$372_left$Item =
+type type_intersection$449_types$Item =
 	| 'any'
 	| 'boolean'
 	| 'const'
@@ -124275,7 +126291,7 @@ type type_intersection$372_left$Item =
 	| BuildInput<TypeScriptMap, 'type.union'>
 	| TailInput<TypeScriptMap, 'type.union', 'union'>
 	| TypeScriptMap['nodes']['type.union'];
-const type_intersection$372_left = (value: type_intersection$372_left$Item) => {
+const type_intersection$449_types = (value: type_intersection$449_types$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
@@ -124295,7 +126311,7 @@ const type_intersection$372_left = (value: type_intersection$372_left$Item) => {
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -124313,7 +126329,7 @@ const type_intersection$372_left = (value: type_intersection$372_left$Item) => {
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.intersection.left', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.intersection.types', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -124321,12 +126337,12 @@ const type_intersection$372_left = (value: type_intersection$372_left$Item) => {
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
 			return value;
-		return unseated('type.intersection.left', value);
+		return unseated('type.intersection.types', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
@@ -124409,10 +126425,10 @@ const type_intersection$372_left = (value: type_intersection$372_left$Item) => {
 			return type_conditional$343(value);
 		case 'function':
 		case 'type.function':
-			return unbuilt('type.intersection.left', value);
+			return unbuilt('type.intersection.types', value);
 		case 'constructor':
 		case 'type.function.constructor':
-			return unbuilt('type.intersection.left', value);
+			return unbuilt('type.intersection.types', value);
 		case 'generic':
 		case 'type.generic':
 			return type_generic$344(value);
@@ -124427,7 +126443,31 @@ const type_intersection$372_left = (value: type_intersection$372_left$Item) => {
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -124439,22 +126479,22 @@ const type_intersection$372_left = (value: type_intersection$372_left$Item) => {
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.intersection.left', value);
+			return unbuilt('type.intersection.types', value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.intersection.left', value);
+			return unbuilt('type.intersection.types', value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.intersection.left', value);
+			return unbuilt('type.intersection.types', value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.intersection.left', value);
+			return unbuilt('type.intersection.types', value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.intersection.left', value);
+			return unbuilt('type.intersection.types', value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -124480,12 +126520,36 @@ const type_intersection$372_left = (value: type_intersection$372_left$Item) => {
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
-			return unbuilt('type.intersection.left', value);
+			return unbuilt('type.intersection.types', value);
 	}
 };
-type type_intersection$372_right$Item =
+type type_intersection$450_types$Item =
 	| 'any'
 	| 'boolean'
 	| 'const'
@@ -124595,7 +126659,7 @@ type type_intersection$372_right$Item =
 	| BuildInput<TypeScriptMap, 'type.union'>
 	| TailInput<TypeScriptMap, 'type.union', 'union'>
 	| TypeScriptMap['nodes']['type.union'];
-const type_intersection$372_right = (value: type_intersection$372_right$Item) => {
+const type_intersection$450_types = (value: type_intersection$450_types$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
@@ -124615,7 +126679,7 @@ const type_intersection$372_right = (value: type_intersection$372_right$Item) =>
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -124633,7 +126697,7 @@ const type_intersection$372_right = (value: type_intersection$372_right$Item) =>
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.intersection.right', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.intersection.types', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -124641,12 +126705,12 @@ const type_intersection$372_right = (value: type_intersection$372_right$Item) =>
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
 			return value;
-		return unseated('type.intersection.right', value);
+		return unseated('type.intersection.types', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
@@ -124729,10 +126793,10 @@ const type_intersection$372_right = (value: type_intersection$372_right$Item) =>
 			return type_conditional$343(value);
 		case 'function':
 		case 'type.function':
-			return unbuilt('type.intersection.right', value);
+			return unbuilt('type.intersection.types', value);
 		case 'constructor':
 		case 'type.function.constructor':
-			return unbuilt('type.intersection.right', value);
+			return unbuilt('type.intersection.types', value);
 		case 'generic':
 		case 'type.generic':
 			return type_generic$344(value);
@@ -124747,7 +126811,31 @@ const type_intersection$372_right = (value: type_intersection$372_right$Item) =>
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -124759,22 +126847,22 @@ const type_intersection$372_right = (value: type_intersection$372_right$Item) =>
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.intersection.right', value);
+			return unbuilt('type.intersection.types', value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.intersection.right', value);
+			return unbuilt('type.intersection.types', value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.intersection.right', value);
+			return unbuilt('type.intersection.types', value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.intersection.right', value);
+			return unbuilt('type.intersection.types', value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.intersection.right', value);
+			return unbuilt('type.intersection.types', value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -124800,9 +126888,33 @@ const type_intersection$372_right = (value: type_intersection$372_right$Item) =>
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
-			return unbuilt('type.intersection.right', value);
+			return unbuilt('type.intersection.types', value);
 	}
 };
 type type_literal$354_value$Item =
@@ -124871,13 +126983,13 @@ const type_literal$354_value = (value: type_literal$354_value$Item) => {
 		return untexted('type.literal.value', value);
 	}
 	if (typeof value === 'bigint') {
-		return literal_number$145({ $path: 'literal.number', $value: value });
+		return literal_number$143({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return literal_number$139({ $path: 'literal.number', $value: value });
+			return literal_number$137({ $path: 'literal.number', $value: value });
 		}
-		return literal_number$135({ $path: 'literal.number', $value: value });
+		return literal_number$133({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
 		if (value === true) return literal_boolean_true$277({ $path: 'literal.boolean.true', $value: value });
@@ -124887,7 +126999,7 @@ const type_literal$354_value = (value: type_literal$354_value$Item) => {
 		if (
 			seated(
 				value,
-				[109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 269, 273, 277, 278, 279, 401, 402, 423, 424]
+				[109, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 269, 273, 277, 278, 279, 401, 402, 423, 424]
 			)
 		)
 			return value;
@@ -124908,37 +127020,37 @@ const type_literal$354_value = (value: type_literal$354_value$Item) => {
 			return literal_null_undefined$109(value);
 		case 'float':
 		case 'literal.number.float':
-			return literal_number_float$135(value);
+			return literal_number_float$133(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return literal_number_float_leading_point$136(value);
+			return literal_number_float_leading_point$134(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return literal_number_float_scientific$137(value);
+			return literal_number_float_scientific$135(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return literal_number_integer$139(value);
+			return literal_number_integer$137(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return literal_number_integer_big$145(value);
+			return literal_number_integer_big$143(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return literal_number_integer_big_binary$143(value);
+			return literal_number_integer_big_binary$141(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return literal_number_integer_big_hex$142(value);
+			return literal_number_integer_big_hex$140(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return literal_number_integer_big_octal$144(value);
+			return literal_number_integer_big_octal$142(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$140(value);
+			return literal_number_integer_binary$138(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$134(value);
+			return literal_number_integer_hex$132(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$141(value);
+			return literal_number_integer_octal$139(value);
 		case 'negative':
 		case 'literal.number.negative':
 			return unbuilt('type.literal.value', value);
@@ -124949,13 +127061,13 @@ const type_literal$354_value = (value: type_literal$354_value$Item) => {
 			return literal_string$424(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+				return literal_number$143({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+					return literal_number$137({ $path: 'literal.number', $value: value.$value });
 				}
-				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('type.literal.value', value);
 		default:
@@ -125092,7 +127204,7 @@ const type_mapped$395_nameType = (value: type_mapped$395_nameType$Item) => {
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -125118,7 +127230,7 @@ const type_mapped$395_nameType = (value: type_mapped$395_nameType$Item) => {
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -125224,7 +127336,31 @@ const type_mapped$395_nameType = (value: type_mapped$395_nameType$Item) => {
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -125277,7 +127413,31 @@ const type_mapped$395_nameType = (value: type_mapped$395_nameType$Item) => {
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('type.mapped.nameType', value);
 	}
@@ -125412,7 +127572,7 @@ const type_mapped$395_type = (value: type_mapped$395_type$Item) => {
 			case 'symbol':
 				return b.typeAnnotation(42);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(520);
 			case 'unique symbol':
 				return b.typeAnnotation(122);
 			case 'unknown':
@@ -125438,7 +127598,7 @@ const type_mapped$395_type = (value: type_mapped$395_type$Item) => {
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -125544,7 +127704,31 @@ const type_mapped$395_type = (value: type_mapped$395_type$Item) => {
 			return b.typeAnnotation(type_infer$342(value));
 		case 'intersection':
 		case 'type.intersection':
-			return b.typeAnnotation(type_intersection$372(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_intersection$449(value));
+			return b.typeAnnotation(type_intersection$450(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$354(value));
@@ -125597,7 +127781,31 @@ const type_mapped$395_type = (value: type_mapped$395_type$Item) => {
 			return b.typeAnnotation(type_tuple$369(value));
 		case 'union':
 		case 'type.union':
-			return b.typeAnnotation(type_union$371(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_union$447(value));
+			return b.typeAnnotation(type_union$448(value));
 		default:
 			return unbuilt('type.mapped.type', value);
 	}
@@ -125748,7 +127956,7 @@ const type_mapped_mutable$395_nameType = (value: type_mapped_mutable$395_nameTyp
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -125774,7 +127982,7 @@ const type_mapped_mutable$395_nameType = (value: type_mapped_mutable$395_nameTyp
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -125880,7 +128088,31 @@ const type_mapped_mutable$395_nameType = (value: type_mapped_mutable$395_nameTyp
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -125933,7 +128165,31 @@ const type_mapped_mutable$395_nameType = (value: type_mapped_mutable$395_nameTyp
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('type.mapped.mutable.nameType', value);
 	}
@@ -126068,7 +128324,7 @@ const type_mapped_mutable$395_type = (value: type_mapped_mutable$395_type$Item) 
 			case 'symbol':
 				return b.typeAnnotation(42);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(520);
 			case 'unique symbol':
 				return b.typeAnnotation(122);
 			case 'unknown':
@@ -126094,7 +128350,7 @@ const type_mapped_mutable$395_type = (value: type_mapped_mutable$395_type$Item) 
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -126200,7 +128456,31 @@ const type_mapped_mutable$395_type = (value: type_mapped_mutable$395_type$Item) 
 			return b.typeAnnotation(type_infer$342(value));
 		case 'intersection':
 		case 'type.intersection':
-			return b.typeAnnotation(type_intersection$372(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_intersection$449(value));
+			return b.typeAnnotation(type_intersection$450(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$354(value));
@@ -126253,7 +128533,31 @@ const type_mapped_mutable$395_type = (value: type_mapped_mutable$395_type$Item) 
 			return b.typeAnnotation(type_tuple$369(value));
 		case 'union':
 		case 'type.union':
-			return b.typeAnnotation(type_union$371(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_union$447(value));
+			return b.typeAnnotation(type_union$448(value));
 		default:
 			return unbuilt('type.mapped.mutable.type', value);
 	}
@@ -126404,7 +128708,7 @@ const type_mapped_mutable_required$395_nameType = (value: type_mapped_mutable_re
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -126430,7 +128734,7 @@ const type_mapped_mutable_required$395_nameType = (value: type_mapped_mutable_re
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -126536,7 +128840,31 @@ const type_mapped_mutable_required$395_nameType = (value: type_mapped_mutable_re
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -126589,7 +128917,31 @@ const type_mapped_mutable_required$395_nameType = (value: type_mapped_mutable_re
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('type.mapped.mutable.required.nameType', value);
 	}
@@ -126724,7 +129076,7 @@ const type_mapped_mutable_required$395_type = (value: type_mapped_mutable_requir
 			case 'symbol':
 				return b.typeAnnotation(42);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(520);
 			case 'unique symbol':
 				return b.typeAnnotation(122);
 			case 'unknown':
@@ -126750,7 +129102,7 @@ const type_mapped_mutable_required$395_type = (value: type_mapped_mutable_requir
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -126856,7 +129208,31 @@ const type_mapped_mutable_required$395_type = (value: type_mapped_mutable_requir
 			return b.typeAnnotation(type_infer$342(value));
 		case 'intersection':
 		case 'type.intersection':
-			return b.typeAnnotation(type_intersection$372(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_intersection$449(value));
+			return b.typeAnnotation(type_intersection$450(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$354(value));
@@ -126909,7 +129285,31 @@ const type_mapped_mutable_required$395_type = (value: type_mapped_mutable_requir
 			return b.typeAnnotation(type_tuple$369(value));
 		case 'union':
 		case 'type.union':
-			return b.typeAnnotation(type_union$371(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_union$447(value));
+			return b.typeAnnotation(type_union$448(value));
 		default:
 			return unbuilt('type.mapped.mutable.required.type', value);
 	}
@@ -127060,7 +129460,7 @@ const type_mapped_required$395_nameType = (value: type_mapped_required$395_nameT
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -127086,7 +129486,7 @@ const type_mapped_required$395_nameType = (value: type_mapped_required$395_nameT
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -127192,7 +129592,31 @@ const type_mapped_required$395_nameType = (value: type_mapped_required$395_nameT
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -127245,7 +129669,31 @@ const type_mapped_required$395_nameType = (value: type_mapped_required$395_nameT
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('type.mapped.required.nameType', value);
 	}
@@ -127380,7 +129828,7 @@ const type_mapped_required$395_type = (value: type_mapped_required$395_type$Item
 			case 'symbol':
 				return b.typeAnnotation(42);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(520);
 			case 'unique symbol':
 				return b.typeAnnotation(122);
 			case 'unknown':
@@ -127406,7 +129854,7 @@ const type_mapped_required$395_type = (value: type_mapped_required$395_type$Item
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -127512,7 +129960,31 @@ const type_mapped_required$395_type = (value: type_mapped_required$395_type$Item
 			return b.typeAnnotation(type_infer$342(value));
 		case 'intersection':
 		case 'type.intersection':
-			return b.typeAnnotation(type_intersection$372(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_intersection$449(value));
+			return b.typeAnnotation(type_intersection$450(value));
 		case 'literal':
 		case 'type.literal':
 			return b.typeAnnotation(type_literal$354(value));
@@ -127565,7 +130037,31 @@ const type_mapped_required$395_type = (value: type_mapped_required$395_type$Item
 			return b.typeAnnotation(type_tuple$369(value));
 		case 'union':
 		case 'type.union':
-			return b.typeAnnotation(type_union$371(value));
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return b.typeAnnotation(type_union$447(value));
+			return b.typeAnnotation(type_union$448(value));
 		default:
 			return unbuilt('type.mapped.required.type', value);
 	}
@@ -127682,7 +130178,7 @@ const type_object$359_members$item = (value: type_object$359_members$item$Item) 
 		return unnumbered('type.object.members', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [187, 297, 360, 361, 366, 367, 417, 418, 419, 430, 431, 465, 466, 467])) return value;
+		if (seated(value, [187, 297, 360, 361, 366, 367, 417, 418, 419, 430, 431, 469, 470, 471])) return value;
 		return unseated('type.object.members', value);
 	}
 	switch (value.$path) {
@@ -127845,6 +130341,9 @@ type type_operator_keyof$352_type$Item =
 	| BuildInput<TypeScriptMap, 'type.indexed_access'>
 	| TailInput<TypeScriptMap, 'type.indexed_access', 'indexed_access'>
 	| TypeScriptMap['nodes']['type.indexed_access']
+	| BuildInput<TypeScriptMap, 'type.infer'>
+	| TailInput<TypeScriptMap, 'type.infer', 'infer'>
+	| TypeScriptMap['nodes']['type.infer']
 	| BuildInput<TypeScriptMap, 'type.intersection'>
 	| TailInput<TypeScriptMap, 'type.intersection', 'intersection'>
 	| TypeScriptMap['nodes']['type.intersection']
@@ -127867,7 +130366,7 @@ type type_operator_keyof$352_type$Item =
 	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
 	| TypeScriptMap['nodes']['type.mapped.optional']
 	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'readonly'>
+	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
 	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
 	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
@@ -127883,6 +130382,9 @@ type type_operator_keyof$352_type$Item =
 	| BuildInput<TypeScriptMap, 'type.operator.keyof'>
 	| TailInput<TypeScriptMap, 'type.operator.keyof', 'keyof'>
 	| TypeScriptMap['nodes']['type.operator.keyof']
+	| BuildInput<TypeScriptMap, 'type.operator.readonly'>
+	| TailInput<TypeScriptMap, 'type.operator.readonly', 'operator.readonly'>
+	| TypeScriptMap['nodes']['type.operator.readonly']
 	| BuildInput<TypeScriptMap, 'type.parenthesized'>
 	| TailInput<TypeScriptMap, 'type.parenthesized', 'parenthesized'>
 	| TypeScriptMap['nodes']['type.parenthesized']
@@ -127918,7 +130420,7 @@ const type_operator_keyof$352_type = (value: type_operator_keyof$352_type$Item) 
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -127943,8 +130445,8 @@ const type_operator_keyof$352_type = (value: type_operator_keyof$352_type$Item) 
 			seated(
 				value,
 				[
-					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 339, 341, 343, 344, 351, 352, 353, 354, 356, 357, 359,
-					368, 369, 371, 372, 395, 514
+					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 339, 341, 342, 343, 344, 351, 352, 353, 354, 356, 357,
+					359, 368, 369, 370, 371, 372, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -127969,9 +130471,36 @@ const type_operator_keyof$352_type = (value: type_operator_keyof$352_type$Item) 
 		case 'indexed_access':
 		case 'type.indexed_access':
 			return type_indexed_access$353(value);
+		case 'infer':
+		case 'type.infer':
+			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -127990,7 +130519,7 @@ const type_operator_keyof$352_type = (value: type_operator_keyof$352_type$Item) 
 		case 'mapped.optional':
 		case 'type.mapped.optional':
 			return unbuilt('type.operator.keyof.type', value);
-		case 'readonly':
+		case 'mapped.readonly':
 		case 'type.mapped.readonly':
 			return unbuilt('type.operator.keyof.type', value);
 		case 'readonly.optional':
@@ -128007,6 +130536,9 @@ const type_operator_keyof$352_type = (value: type_operator_keyof$352_type$Item) 
 		case 'keyof':
 		case 'type.operator.keyof':
 			return type_operator_keyof$352(value);
+		case 'operator.readonly':
+		case 'type.operator.readonly':
+			return type_operator_readonly$370(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$356(value);
@@ -128021,7 +130553,31 @@ const type_operator_keyof$352_type = (value: type_operator_keyof$352_type$Item) 
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('type.operator.keyof.type', value);
 	}
@@ -128156,7 +130712,7 @@ const type_operator_readonly$370_type = (value: type_operator_readonly$370_type$
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -128182,7 +130738,7 @@ const type_operator_readonly$370_type = (value: type_operator_readonly$370_type$
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -128288,7 +130844,31 @@ const type_operator_readonly$370_type = (value: type_operator_readonly$370_type$
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -128341,7 +130921,31 @@ const type_operator_readonly$370_type = (value: type_operator_readonly$370_type$
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('type.operator.readonly.type', value);
 	}
@@ -128476,7 +131080,7 @@ const type_optional$335_type = (value: type_optional$335_type$Item) => {
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -128502,7 +131106,7 @@ const type_optional$335_type = (value: type_optional$335_type$Item) => {
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -128608,7 +131212,31 @@ const type_optional$335_type = (value: type_optional$335_type$Item) => {
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -128661,7 +131289,31 @@ const type_optional$335_type = (value: type_optional$335_type$Item) => {
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('type.optional.type', value);
 	}
@@ -128796,7 +131448,7 @@ const type_parenthesized$356_type = (value: type_parenthesized$356_type$Item) =>
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -128822,7 +131474,7 @@ const type_parenthesized$356_type = (value: type_parenthesized$356_type$Item) =>
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -128928,7 +131580,31 @@ const type_parenthesized$356_type = (value: type_parenthesized$356_type$Item) =>
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -128981,7 +131657,31 @@ const type_parenthesized$356_type = (value: type_parenthesized$356_type$Item) =>
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('type.parenthesized.type', value);
 	}
@@ -129170,7 +131870,7 @@ const type_rest$336_type = (value: type_rest$336_type$Item) => {
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -129196,7 +131896,7 @@ const type_rest$336_type = (value: type_rest$336_type$Item) => {
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -129302,7 +132002,31 @@ const type_rest$336_type = (value: type_rest$336_type$Item) => {
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -129355,7 +132079,31 @@ const type_rest$336_type = (value: type_rest$336_type$Item) => {
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('type.rest.type', value);
 	}
@@ -129539,7 +132287,7 @@ const type_tuple$369_elements$item = (value: type_tuple$369_elements$item$Item) 
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -129565,7 +132313,7 @@ const type_tuple$369_elements$item = (value: type_tuple$369_elements$item$Item) 
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 333, 334, 335, 336, 338, 339, 341, 342,
-					343, 344, 351, 352, 353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					343, 344, 351, 352, 353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
@@ -129677,7 +132425,31 @@ const type_tuple$369_elements$item = (value: type_tuple$369_elements$item$Item) 
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -129735,12 +132507,36 @@ const type_tuple$369_elements$item = (value: type_tuple$369_elements$item$Item) 
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
 			return unbuilt('type.tuple.elements', value);
 	}
 };
-type type_union$371_left$Item =
+type type_union$447_types$Item =
 	| 'any'
 	| 'boolean'
 	| 'const'
@@ -129850,7 +132646,7 @@ type type_union$371_left$Item =
 	| BuildInput<TypeScriptMap, 'type.union'>
 	| TailInput<TypeScriptMap, 'type.union', 'union'>
 	| TypeScriptMap['nodes']['type.union'];
-const type_union$371_left = (value: type_union$371_left$Item) => {
+const type_union$447_types = (value: type_union$447_types$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
@@ -129870,7 +132666,7 @@ const type_union$371_left = (value: type_union$371_left$Item) => {
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -129888,7 +132684,7 @@ const type_union$371_left = (value: type_union$371_left$Item) => {
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.union.left', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.union.types', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -129896,12 +132692,12 @@ const type_union$371_left = (value: type_union$371_left$Item) => {
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
 			return value;
-		return unseated('type.union.left', value);
+		return unseated('type.union.types', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
@@ -129984,10 +132780,10 @@ const type_union$371_left = (value: type_union$371_left$Item) => {
 			return type_conditional$343(value);
 		case 'function':
 		case 'type.function':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'constructor':
 		case 'type.function.constructor':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'generic':
 		case 'type.generic':
 			return type_generic$344(value);
@@ -130002,7 +132798,31 @@ const type_union$371_left = (value: type_union$371_left$Item) => {
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -130014,22 +132834,22 @@ const type_union$371_left = (value: type_union$371_left$Item) => {
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -130055,12 +132875,36 @@ const type_union$371_left = (value: type_union$371_left$Item) => {
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
-			return unbuilt('type.union.left', value);
+			return unbuilt('type.union.types', value);
 	}
 };
-type type_union$371_right$Item =
+type type_union$448_types$Item =
 	| 'any'
 	| 'boolean'
 	| 'const'
@@ -130170,7 +133014,7 @@ type type_union$371_right$Item =
 	| BuildInput<TypeScriptMap, 'type.union'>
 	| TailInput<TypeScriptMap, 'type.union', 'union'>
 	| TypeScriptMap['nodes']['type.union'];
-const type_union$371_right = (value: type_union$371_right$Item) => {
+const type_union$448_types = (value: type_union$448_types$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
@@ -130190,7 +133034,7 @@ const type_union$371_right = (value: type_union$371_right$Item) => {
 			case 'symbol':
 				return 42;
 			case 'this':
-				return 514;
+				return 520;
 			case 'unique symbol':
 				return 122;
 			case 'unknown':
@@ -130208,7 +133052,7 @@ const type_union$371_right = (value: type_union$371_right$Item) => {
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.union.right', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.union.types', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (
@@ -130216,12 +133060,12 @@ const type_union$371_right = (value: type_union$371_right$Item) => {
 				value,
 				[
 					1, 38, 39, 40, 41, 42, 44, 67, 78, 122, 123, 124, 315, 328, 329, 332, 338, 339, 341, 342, 343, 344, 351, 352,
-					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 514
+					353, 354, 356, 357, 359, 368, 369, 370, 371, 372, 373, 395, 447, 448, 449, 450, 520
 				]
 			)
 		)
 			return value;
-		return unseated('type.union.right', value);
+		return unseated('type.union.types', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
@@ -130304,10 +133148,10 @@ const type_union$371_right = (value: type_union$371_right$Item) => {
 			return type_conditional$343(value);
 		case 'function':
 		case 'type.function':
-			return unbuilt('type.union.right', value);
+			return unbuilt('type.union.types', value);
 		case 'constructor':
 		case 'type.function.constructor':
-			return unbuilt('type.union.right', value);
+			return unbuilt('type.union.types', value);
 		case 'generic':
 		case 'type.generic':
 			return type_generic$344(value);
@@ -130322,7 +133166,31 @@ const type_union$371_right = (value: type_union$371_right$Item) => {
 			return type_infer$342(value);
 		case 'intersection':
 		case 'type.intersection':
-			return type_intersection$372(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_intersection$449(value);
+			return type_intersection$450(value);
 		case 'literal':
 		case 'type.literal':
 			return type_literal$354(value);
@@ -130334,22 +133202,22 @@ const type_union$371_right = (value: type_union$371_right$Item) => {
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.union.right', value);
+			return unbuilt('type.union.types', value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.union.right', value);
+			return unbuilt('type.union.types', value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.union.right', value);
+			return unbuilt('type.union.types', value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.union.right', value);
+			return unbuilt('type.union.types', value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.union.right', value);
+			return unbuilt('type.union.types', value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -130375,9 +133243,33 @@ const type_union$371_right = (value: type_union$371_right$Item) => {
 			return type_tuple$369(value);
 		case 'union':
 		case 'type.union':
-			return type_union$371(value);
+			if (
+				(value.types ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						[
+							'any',
+							'boolean',
+							'const',
+							'never',
+							'number',
+							'object',
+							'string',
+							'symbol',
+							'this',
+							'unique symbol',
+							'unknown',
+							'void'
+						].includes(item) ||
+						/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+							item
+						)
+				)
+			)
+				return type_union$447(value);
+			return type_union$448(value);
 		default:
-			return unbuilt('type.union.right', value);
+			return unbuilt('type.union.types', value);
 	}
 };
 const attribute_call$283 = (
@@ -130557,13 +133449,13 @@ const clause_import_specifier$414 = (
 		typeOnly: (input.$flags ?? []).includes('typeOnly')
 	});
 };
-const comment_block$133 = (input: PathInput<TypeScriptMap, 'comment.block'>): ReturnType<typeof b.commentBlock> => {
+const comment_block$131 = (input: PathInput<TypeScriptMap, 'comment.block'>): ReturnType<typeof b.commentBlock> => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('comment.block', unroutedSlot);
 	const text = input.$value;
 	return b.commentBlock(text);
 };
-const comment_block_doc$133 = (
+const comment_block_doc$131 = (
 	input: PathInput<TypeScriptMap, 'comment.block.doc'>
 ): ReturnType<typeof b.commentBlock> => {
 	const unroutedSlot = unroutedIn(input, []);
@@ -130578,13 +133470,13 @@ const comment_html$174 = (input: PathInput<TypeScriptMap, 'comment.html'>): Retu
 	if (unroutedSlot !== undefined) return unrouted('comment.html', unroutedSlot);
 	return b.htmlComment(typeof input === 'string' ? input : input.$value);
 };
-const comment_line$132 = (input: PathInput<TypeScriptMap, 'comment.line'>): ReturnType<typeof b.commentLine> => {
+const comment_line$130 = (input: PathInput<TypeScriptMap, 'comment.line'>): ReturnType<typeof b.commentLine> => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('comment.line', unroutedSlot);
 	const text = input.$value;
 	return b.commentLine(text);
 };
-const declaration_member_constructor$477 = (
+const declaration_member_constructor$481 = (
 	input: PathInput<TypeScriptMap, 'declaration.member.constructor', 'constructor'>
 ): ReturnType<typeof b.constructorDeclaration> => {
 	const unroutedSlot = unroutedIn(input, ['decorators', 'parameters', 'statements']);
@@ -130599,20 +133491,20 @@ const declaration_member_constructor$477 = (
 				? b.formalParameters()
 				: b.formalParameters(
 						b.formalParametersElements(
-							declaration_member_constructor$477_parameters$item(parameters$first),
-							...parameters$rest.map(declaration_member_constructor$477_parameters$item)
+							declaration_member_constructor$481_parameters$item(parameters$first),
+							...parameters$rest.map(declaration_member_constructor$481_parameters$item)
 						)
 					),
 		body:
 			statements$first === undefined
 				? b.statementBlock()
 				: b.statementBlock(
-						declaration_member_constructor$477_statements$item(statements$first),
-						...statements$rest.map(declaration_member_constructor$477_statements$item)
+						declaration_member_constructor$481_statements$item(statements$first),
+						...statements$rest.map(declaration_member_constructor$481_statements$item)
 					)
 	});
 };
-const declaration_member_constructor_private$477 = (
+const declaration_member_constructor_private$481 = (
 	input: PathInput<TypeScriptMap, 'declaration.member.constructor.private', 'constructor.private'>
 ): ReturnType<typeof b.constructorDeclaration> => {
 	const unroutedSlot = unroutedIn(input, ['decorators', 'parameters', 'statements']);
@@ -130627,21 +133519,21 @@ const declaration_member_constructor_private$477 = (
 				? b.formalParameters()
 				: b.formalParameters(
 						b.formalParametersElements(
-							declaration_member_constructor_private$477_parameters$item(parameters$first),
-							...parameters$rest.map(declaration_member_constructor_private$477_parameters$item)
+							declaration_member_constructor_private$481_parameters$item(parameters$first),
+							...parameters$rest.map(declaration_member_constructor_private$481_parameters$item)
 						)
 					),
 		body:
 			statements$first === undefined
 				? b.statementBlock()
 				: b.statementBlock(
-						declaration_member_constructor_private$477_statements$item(statements$first),
-						...statements$rest.map(declaration_member_constructor_private$477_statements$item)
+						declaration_member_constructor_private$481_statements$item(statements$first),
+						...statements$rest.map(declaration_member_constructor_private$481_statements$item)
 					),
 		accessibilityModifier: 33
 	});
 };
-const declaration_member_constructor_protected$477 = (
+const declaration_member_constructor_protected$481 = (
 	input: PathInput<TypeScriptMap, 'declaration.member.constructor.protected', 'constructor.protected'>
 ): ReturnType<typeof b.constructorDeclaration> => {
 	const unroutedSlot = unroutedIn(input, ['decorators', 'parameters', 'statements']);
@@ -130656,21 +133548,21 @@ const declaration_member_constructor_protected$477 = (
 				? b.formalParameters()
 				: b.formalParameters(
 						b.formalParametersElements(
-							declaration_member_constructor_protected$477_parameters$item(parameters$first),
-							...parameters$rest.map(declaration_member_constructor_protected$477_parameters$item)
+							declaration_member_constructor_protected$481_parameters$item(parameters$first),
+							...parameters$rest.map(declaration_member_constructor_protected$481_parameters$item)
 						)
 					),
 		body:
 			statements$first === undefined
 				? b.statementBlock()
 				: b.statementBlock(
-						declaration_member_constructor_protected$477_statements$item(statements$first),
-						...statements$rest.map(declaration_member_constructor_protected$477_statements$item)
+						declaration_member_constructor_protected$481_statements$item(statements$first),
+						...statements$rest.map(declaration_member_constructor_protected$481_statements$item)
 					),
 		accessibilityModifier: 34
 	});
 };
-const declaration_member_constructor_public$477 = (
+const declaration_member_constructor_public$481 = (
 	input: PathInput<TypeScriptMap, 'declaration.member.constructor.public', 'constructor.public'>
 ): ReturnType<typeof b.constructorDeclaration> => {
 	const unroutedSlot = unroutedIn(input, ['decorators', 'parameters', 'statements']);
@@ -130685,16 +133577,16 @@ const declaration_member_constructor_public$477 = (
 				? b.formalParameters()
 				: b.formalParameters(
 						b.formalParametersElements(
-							declaration_member_constructor_public$477_parameters$item(parameters$first),
-							...parameters$rest.map(declaration_member_constructor_public$477_parameters$item)
+							declaration_member_constructor_public$481_parameters$item(parameters$first),
+							...parameters$rest.map(declaration_member_constructor_public$481_parameters$item)
 						)
 					),
 		body:
 			statements$first === undefined
 				? b.statementBlock()
 				: b.statementBlock(
-						declaration_member_constructor_public$477_statements$item(statements$first),
-						...statements$rest.map(declaration_member_constructor_public$477_statements$item)
+						declaration_member_constructor_public$481_statements$item(statements$first),
+						...statements$rest.map(declaration_member_constructor_public$481_statements$item)
 					),
 		accessibilityModifier: 32
 	});
@@ -130963,15 +133855,15 @@ const declaration_parameter_public$325 = (
 		readonly: (input.$flags ?? []).includes('readonly')
 	});
 };
-const declaration_parameter_receiver$481 = (
+const declaration_parameter_receiver$485 = (
 	input: PathInput<TypeScriptMap, 'declaration.parameter.receiver', 'receiver'>
 ): ReturnType<typeof b.receiverParameterDeclaration> => {
 	const unroutedSlot = unroutedIn(input, ['decorators', 'default', 'type']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.parameter.receiver', unroutedSlot);
 	return b.receiverParameterDeclaration({
-		decorators: (input.decorators ?? []).map(declaration_parameter_receiver$481_decorators),
-		type: input.type === undefined ? undefined : declaration_parameter_receiver$481_type(input.type),
-		value: input.default === undefined ? undefined : declaration_parameter_receiver$481_default(input.default),
+		decorators: (input.decorators ?? []).map(declaration_parameter_receiver$485_decorators),
+		type: input.type === undefined ? undefined : declaration_parameter_receiver$485_type(input.type),
+		value: input.default === undefined ? undefined : declaration_parameter_receiver$485_default(input.default),
 		override: (input.$flags ?? []).includes('override'),
 		readonly: (input.$flags ?? []).includes('readonly')
 	});
@@ -131592,7 +134484,7 @@ const expression_binary_bitwise_and$404 = (
 			input.right === undefined
 				? missing('expression.binary.bitwise.and.right')
 				: expression_binary_bitwise_and$404_right(input.right),
-		operator: 128
+		operator: 149
 	});
 };
 const expression_binary_bitwise_or$404 = (
@@ -131609,7 +134501,7 @@ const expression_binary_bitwise_or$404 = (
 			input.right === undefined
 				? missing('expression.binary.bitwise.or.right')
 				: expression_binary_bitwise_or$404_right(input.right),
-		operator: 127
+		operator: 151
 	});
 };
 const expression_binary_bitwise_xor$404 = (
@@ -131626,7 +134518,7 @@ const expression_binary_bitwise_xor$404 = (
 			input.right === undefined
 				? missing('expression.binary.bitwise.xor.right')
 				: expression_binary_bitwise_xor$404_right(input.right),
-		operator: 151
+		operator: 150
 	});
 };
 const expression_binary_coalesce$404 = (
@@ -131796,7 +134688,7 @@ const expression_binary_logical_and$404 = (
 			input.right === undefined
 				? missing('expression.binary.logical.and.right')
 				: expression_binary_logical_and$404_right(input.right),
-		operator: 146
+		operator: 144
 	});
 };
 const expression_binary_logical_or$404 = (
@@ -131813,7 +134705,7 @@ const expression_binary_logical_or$404 = (
 			input.right === undefined
 				? missing('expression.binary.logical.or.right')
 				: expression_binary_logical_or$404_right(input.right),
-		operator: 147
+		operator: 145
 	});
 };
 const expression_binary_membership_in$403 = (
@@ -131863,7 +134755,7 @@ const expression_binary_shift_left$404 = (
 			input.count === undefined
 				? missing('expression.binary.shift.left.count')
 				: expression_binary_shift_left$404_count(input.count),
-		operator: 150
+		operator: 148
 	});
 };
 const expression_binary_shift_right$404 = (
@@ -131880,7 +134772,7 @@ const expression_binary_shift_right$404 = (
 			input.count === undefined
 				? missing('expression.binary.shift.right.count')
 				: expression_binary_shift_right$404_count(input.count),
-		operator: 148
+		operator: 146
 	});
 };
 const expression_binary_shift_right_unsigned$404 = (
@@ -131897,7 +134789,7 @@ const expression_binary_shift_right_unsigned$404 = (
 			input.count === undefined
 				? missing('expression.binary.shift.right_unsigned.count')
 				: expression_binary_shift_right_unsigned$404_count(input.count),
-		operator: 149
+		operator: 147
 	});
 };
 const expression_call$420 = (
@@ -132376,7 +135268,7 @@ const literal_null_undefined$109 = (input: PathInput<TypeScriptMap, 'literal.nul
 	if (unroutedSlot !== undefined) return unrouted('literal.null.undefined', unroutedSlot);
 	return 109;
 };
-const literal_number$135 = (
+const literal_number$133 = (
 	input: PathInput<TypeScriptMap, 'literal.number'>
 ): ReturnType<typeof b.numberFloatPoint> => {
 	const unroutedSlot = unroutedIn(input, []);
@@ -132396,20 +135288,20 @@ const literal_number$135 = (
 		exponent: parts.exponent
 	});
 };
-const literal_number$139 = (input: PathInput<TypeScriptMap, 'literal.number'>): ReturnType<typeof b.number.decimal> => {
+const literal_number$137 = (input: PathInput<TypeScriptMap, 'literal.number'>): ReturnType<typeof b.number.decimal> => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('literal.number', unroutedSlot);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.number.decimal(value) : b.number.decimal(value);
 };
-const literal_number$145 = (
+const literal_number$143 = (
 	input: PathInput<TypeScriptMap, 'literal.number'>
 ): ReturnType<typeof b.numberBigintDecimal> => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('literal.number', unroutedSlot);
 	return b.numberBigintDecimal(input.$value);
 };
-const literal_number_float$135 = (
+const literal_number_float$133 = (
 	input: PathInput<TypeScriptMap, 'literal.number.float', 'float'>
 ): ReturnType<typeof b.numberFloatPoint> => {
 	const unroutedSlot = unroutedIn(input, []);
@@ -132429,7 +135321,7 @@ const literal_number_float$135 = (
 		exponent: parts.exponent
 	});
 };
-const literal_number_float_leading_point$136 = (
+const literal_number_float_leading_point$134 = (
 	input: PathInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
 ): ReturnType<typeof b.numberFloatLeadingPoint> => {
 	const unroutedSlot = unroutedIn(input, []);
@@ -132448,7 +135340,7 @@ const literal_number_float_leading_point$136 = (
 		exponent: parts.exponent
 	});
 };
-const literal_number_float_scientific$137 = (
+const literal_number_float_scientific$135 = (
 	input: PathInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
 ): ReturnType<typeof b.numberFloatScientific> => {
 	const unroutedSlot = unroutedIn(input, []);
@@ -132466,7 +135358,7 @@ const literal_number_float_scientific$137 = (
 		exponent: parts.exponent
 	});
 };
-const literal_number_integer$139 = (
+const literal_number_integer$137 = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer', 'integer'>
 ): ReturnType<typeof b.number.decimal> => {
 	const unroutedSlot = unroutedIn(input, []);
@@ -132474,35 +135366,35 @@ const literal_number_integer$139 = (
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.number.decimal(value) : b.number.decimal(value);
 };
-const literal_number_integer_big$145 = (
+const literal_number_integer_big$143 = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
 ): ReturnType<typeof b.numberBigintDecimal> => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.big', unroutedSlot);
 	return b.numberBigintDecimal(input.$value);
 };
-const literal_number_integer_big_binary$143 = (
+const literal_number_integer_big_binary$141 = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
 ): ReturnType<typeof b.numberBigintBinary> => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.big.binary', unroutedSlot);
 	return b.numberBigintBinary(input.$value);
 };
-const literal_number_integer_big_hex$142 = (
+const literal_number_integer_big_hex$140 = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
 ): ReturnType<typeof b.numberBigintHex> => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.big.hex', unroutedSlot);
 	return b.numberBigintHex(input.$value);
 };
-const literal_number_integer_big_octal$144 = (
+const literal_number_integer_big_octal$142 = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
 ): ReturnType<typeof b.numberBigintOctal> => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.big.octal', unroutedSlot);
 	return b.numberBigintOctal(input.$value);
 };
-const literal_number_integer_binary$140 = (
+const literal_number_integer_binary$138 = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
 ): ReturnType<typeof b.numberBinary> => {
 	const unroutedSlot = unroutedIn(input, []);
@@ -132510,7 +135402,7 @@ const literal_number_integer_binary$140 = (
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.numberBinary(value) : b.numberBinary(value);
 };
-const literal_number_integer_hex$134 = (
+const literal_number_integer_hex$132 = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
 ): ReturnType<typeof b.numberHex> => {
 	const unroutedSlot = unroutedIn(input, []);
@@ -132518,7 +135410,7 @@ const literal_number_integer_hex$134 = (
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.numberHex(value) : b.numberHex(value);
 };
-const literal_number_integer_octal$141 = (
+const literal_number_integer_octal$139 = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
 ): ReturnType<typeof b.numberOctal> => {
 	const unroutedSlot = unroutedIn(input, []);
@@ -132854,7 +135746,7 @@ const statement_loop_for_each$212 = (
 						statement_loop_for_each$212_statements$item(statements$first),
 						...statements$rest.map(statement_loop_for_each$212_statements$item)
 					),
-		operator: 130,
+		operator: 128,
 		async: (input.$flags ?? []).includes('async')
 	});
 };
@@ -133051,15 +135943,23 @@ const type_infer$342 = (input: PathInput<TypeScriptMap, 'type.infer', 'infer'>):
 		type: input.type === undefined ? undefined : type_infer$342_type(input.type)
 	});
 };
-const type_intersection$372 = (
+const type_intersection$449 = (
 	input: PathInput<TypeScriptMap, 'type.intersection', 'intersection'>
-): ReturnType<typeof b.intersectionType> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
+): ReturnType<typeof b.intersectionTypeList> => {
+	const unroutedSlot = unroutedIn(input, ['types']);
 	if (unroutedSlot !== undefined) return unrouted('type.intersection', unroutedSlot);
-	return b.intersectionType({
-		left: input.left === undefined ? undefined : type_intersection$372_left(input.left),
-		right: type_intersection$372_right(input.right)
-	});
+	return b.intersectionTypeList(
+		...nonEmpty('type.intersection.types', (input.types ?? []).map(type_intersection$449_types))
+	);
+};
+const type_intersection$450 = (
+	input: PathInput<TypeScriptMap, 'type.intersection', 'intersection'>
+): ReturnType<typeof b.intersectionTypePrefix> => {
+	const unroutedSlot = unroutedIn(input, ['types']);
+	if (unroutedSlot !== undefined) return unrouted('type.intersection', unroutedSlot);
+	return b.intersectionTypePrefix(
+		...nonEmpty('type.intersection.types', (input.types ?? []).map(type_intersection$450_types))
+	);
 };
 const type_literal$354 = (
 	input: PathInput<TypeScriptMap, 'type.literal', 'literal'>
@@ -133266,10 +136166,10 @@ const type_query$351 = (input: PathInput<TypeScriptMap, 'type.query', 'query'>):
 	if (unroutedSlot !== undefined) return unrouted('type.query', unroutedSlot);
 	return b.typeQuery(type_query$351_expression(input.expression));
 };
-const type_receiver$514 = (input: PathInput<TypeScriptMap, 'type.receiver', 'receiver'>) => {
+const type_receiver$520 = (input: PathInput<TypeScriptMap, 'type.receiver', 'receiver'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.receiver', unroutedSlot);
-	return 514;
+	return 520;
 };
 const type_rest$336 = (input: PathInput<TypeScriptMap, 'type.rest', 'rest'>): ReturnType<typeof b.restType> => {
 	const unroutedSlot = unroutedIn(input, ['type']);
@@ -133297,13 +136197,17 @@ const type_tuple$369 = (input: PathInput<TypeScriptMap, 'type.tuple', 'tuple'>):
 				)
 	);
 };
-const type_union$371 = (input: PathInput<TypeScriptMap, 'type.union', 'union'>): ReturnType<typeof b.unionType> => {
-	const unroutedSlot = unroutedIn(input, ['left', 'right']);
+const type_union$447 = (input: PathInput<TypeScriptMap, 'type.union', 'union'>): ReturnType<typeof b.unionTypeList> => {
+	const unroutedSlot = unroutedIn(input, ['types']);
 	if (unroutedSlot !== undefined) return unrouted('type.union', unroutedSlot);
-	return b.unionType({
-		left: input.left === undefined ? undefined : type_union$371_left(input.left),
-		right: type_union$371_right(input.right)
-	});
+	return b.unionTypeList(...nonEmpty('type.union.types', (input.types ?? []).map(type_union$447_types)));
+};
+const type_union$448 = (
+	input: PathInput<TypeScriptMap, 'type.union', 'union'>
+): ReturnType<typeof b.unionTypePrefix> => {
+	const unroutedSlot = unroutedIn(input, ['types']);
+	if (unroutedSlot !== undefined) return unrouted('type.union', unroutedSlot);
+	return b.unionTypePrefix(...nonEmpty('type.union.types', (input.types ?? []).map(type_union$448_types)));
 };
 const attribute_call = (input: PathInput<TypeScriptMap, 'attribute.call'>) => {
 	return attribute_call$283(input);
@@ -133350,38 +136254,38 @@ const clause_import_specifier = (input: PathInput<TypeScriptMap, 'clause.import.
 	return clause_import_specifier$414(input);
 };
 const comment_block = (input: PathInput<TypeScriptMap, 'comment.block'>) => {
-	return comment_block$133(input);
+	return comment_block$131(input);
 };
 const comment_block_doc = (input: PathInput<TypeScriptMap, 'comment.block.doc'>) => {
-	return comment_block_doc$133(input);
+	return comment_block_doc$131(input);
 };
 const comment_html = (input: PathInput<TypeScriptMap, 'comment.html'>) => {
 	return comment_html$174(input);
 };
 const comment_line = (input: PathInput<TypeScriptMap, 'comment.line'>) => {
-	return comment_line$132(input);
+	return comment_line$130(input);
 };
 const declaration_member_constructor = (input: PathInput<TypeScriptMap, 'declaration.member.constructor'>) => {
 	if (input.decorators !== undefined) return unrouted('declaration.member.constructor', 'decorators');
-	return declaration_member_constructor$477(input);
+	return declaration_member_constructor$481(input);
 };
 const declaration_member_constructor_private = (
 	input: PathInput<TypeScriptMap, 'declaration.member.constructor.private'>
 ) => {
 	if (input.decorators !== undefined) return unrouted('declaration.member.constructor.private', 'decorators');
-	return declaration_member_constructor_private$477(input);
+	return declaration_member_constructor_private$481(input);
 };
 const declaration_member_constructor_protected = (
 	input: PathInput<TypeScriptMap, 'declaration.member.constructor.protected'>
 ) => {
 	if (input.decorators !== undefined) return unrouted('declaration.member.constructor.protected', 'decorators');
-	return declaration_member_constructor_protected$477(input);
+	return declaration_member_constructor_protected$481(input);
 };
 const declaration_member_constructor_public = (
 	input: PathInput<TypeScriptMap, 'declaration.member.constructor.public'>
 ) => {
 	if (input.decorators !== undefined) return unrouted('declaration.member.constructor.public', 'decorators');
-	return declaration_member_constructor_public$477(input);
+	return declaration_member_constructor_public$481(input);
 };
 const declaration_member_enum_member = (input: PathInput<TypeScriptMap, 'declaration.member.enum_member'>) => {
 	if (input.name !== undefined && input.value === undefined) return declaration_member_enum_member$378(input);
@@ -133408,7 +136312,7 @@ const declaration_module_property = (input: PathInput<TypeScriptMap, 'declaratio
 	return declaration_module_property$397(input);
 };
 const declaration_parameter_receiver = (input: PathInput<TypeScriptMap, 'declaration.parameter.receiver'>) => {
-	return declaration_parameter_receiver$481(input);
+	return declaration_parameter_receiver$485(input);
 };
 const declaration_type_enum = (input: PathInput<TypeScriptMap, 'declaration.type.enum'>) => {
 	return declaration_type_enum$318(input);
@@ -133744,45 +136648,45 @@ const literal_null_undefined = (input: PathInput<TypeScriptMap, 'literal.null.un
 	return literal_null_undefined$109(input);
 };
 const literal_number = (input: PathInput<TypeScriptMap, 'literal.number'>) => {
-	if (typeof input.$value === 'bigint') return literal_number$145(input);
+	if (typeof input.$value === 'bigint') return literal_number$143(input);
 	if (typeof input.$value === 'number') {
-		if (Number.isSafeInteger(input.$value)) return literal_number$139(input);
-		return literal_number$135(input);
+		if (Number.isSafeInteger(input.$value)) return literal_number$137(input);
+		return literal_number$133(input);
 	}
 	return unbuilt('literal.number', input);
 };
 const literal_number_float = (input: PathInput<TypeScriptMap, 'literal.number.float'>) => {
-	return literal_number_float$135(input);
+	return literal_number_float$133(input);
 };
 const literal_number_float_leading_point = (input: PathInput<TypeScriptMap, 'literal.number.float.leading_point'>) => {
-	return literal_number_float_leading_point$136(input);
+	return literal_number_float_leading_point$134(input);
 };
 const literal_number_float_scientific = (input: PathInput<TypeScriptMap, 'literal.number.float.scientific'>) => {
-	return literal_number_float_scientific$137(input);
+	return literal_number_float_scientific$135(input);
 };
 const literal_number_integer = (input: PathInput<TypeScriptMap, 'literal.number.integer'>) => {
-	return literal_number_integer$139(input);
+	return literal_number_integer$137(input);
 };
 const literal_number_integer_big = (input: PathInput<TypeScriptMap, 'literal.number.integer.big'>) => {
-	return literal_number_integer_big$145(input);
+	return literal_number_integer_big$143(input);
 };
 const literal_number_integer_big_binary = (input: PathInput<TypeScriptMap, 'literal.number.integer.big.binary'>) => {
-	return literal_number_integer_big_binary$143(input);
+	return literal_number_integer_big_binary$141(input);
 };
 const literal_number_integer_big_hex = (input: PathInput<TypeScriptMap, 'literal.number.integer.big.hex'>) => {
-	return literal_number_integer_big_hex$142(input);
+	return literal_number_integer_big_hex$140(input);
 };
 const literal_number_integer_big_octal = (input: PathInput<TypeScriptMap, 'literal.number.integer.big.octal'>) => {
-	return literal_number_integer_big_octal$144(input);
+	return literal_number_integer_big_octal$142(input);
 };
 const literal_number_integer_binary = (input: PathInput<TypeScriptMap, 'literal.number.integer.binary'>) => {
-	return literal_number_integer_binary$140(input);
+	return literal_number_integer_binary$138(input);
 };
 const literal_number_integer_hex = (input: PathInput<TypeScriptMap, 'literal.number.integer.hex'>) => {
-	return literal_number_integer_hex$134(input);
+	return literal_number_integer_hex$132(input);
 };
 const literal_number_integer_octal = (input: PathInput<TypeScriptMap, 'literal.number.integer.octal'>) => {
-	return literal_number_integer_octal$141(input);
+	return literal_number_integer_octal$139(input);
 };
 const literal_number_negative = (input: PathInput<TypeScriptMap, 'literal.number.negative'>) => {
 	return literal_number_negative$401$354(input);
@@ -133916,7 +136820,31 @@ const type_infer = (input: PathInput<TypeScriptMap, 'type.infer'>) => {
 	return type_infer$342(input);
 };
 const type_intersection = (input: PathInput<TypeScriptMap, 'type.intersection'>) => {
-	return type_intersection$372(input);
+	if (
+		(input.types ?? []).every(
+			(item) =>
+				typeof item !== 'string' ||
+				[
+					'any',
+					'boolean',
+					'const',
+					'never',
+					'number',
+					'object',
+					'string',
+					'symbol',
+					'this',
+					'unique symbol',
+					'unknown',
+					'void'
+				].includes(item) ||
+				/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+					item
+				)
+		)
+	)
+		return type_intersection$449(input);
+	return type_intersection$450(input);
 };
 const type_literal = (input: PathInput<TypeScriptMap, 'type.literal'>) => {
 	return type_literal$354(input);
@@ -133995,7 +136923,7 @@ const type_query = (input: PathInput<TypeScriptMap, 'type.query'>) => {
 	return type_query$351(input);
 };
 const type_receiver = (input: PathInput<TypeScriptMap, 'type.receiver'>) => {
-	return type_receiver$514(input);
+	return type_receiver$520(input);
 };
 const type_rest = (input: PathInput<TypeScriptMap, 'type.rest'>) => {
 	return type_rest$336(input);
@@ -134007,7 +136935,31 @@ const type_tuple = (input: PathInput<TypeScriptMap, 'type.tuple'>) => {
 	return type_tuple$369(input);
 };
 const type_union = (input: PathInput<TypeScriptMap, 'type.union'>) => {
-	return type_union$371(input);
+	if (
+		(input.types ?? []).every(
+			(item) =>
+				typeof item !== 'string' ||
+				[
+					'any',
+					'boolean',
+					'const',
+					'never',
+					'number',
+					'object',
+					'string',
+					'symbol',
+					'this',
+					'unique symbol',
+					'unknown',
+					'void'
+				].includes(item) ||
+				/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+					item
+				)
+		)
+	)
+		return type_union$447(input);
+	return type_union$448(input);
 };
 export const portableBuild = {
 	attribute: { call: attribute_call, member: attribute_member, parenthesized: attribute_parenthesized },

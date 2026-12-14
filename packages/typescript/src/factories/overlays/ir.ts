@@ -144,8 +144,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly arrayType: Builders['buildArrayType'];
 	readonly tupleType: Builders['buildTupleType'];
 	readonly readonlyType: Builders['buildReadonlyType'];
-	readonly unionType: Builders['buildUnionType'];
-	readonly intersectionType: Builders['buildIntersectionType'];
 	readonly functionType: Builders['buildFunctionType'];
 	readonly exportSpecifiers: Builders['buildExportSpecifiers'];
 	readonly importSpecifiers: Builders['buildImportSpecifiers'];
@@ -198,6 +196,10 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly forInitializerLetConstKind: Builders['buildForInitializerLetConstKind'];
 	readonly forInitializerVarKind: Builders['buildForInitializerVarKind'];
 	readonly forInitializerUsingKind: Builders['buildForInitializerUsingKind'];
+	readonly unionTypeList: Builders['buildUnionTypeList'];
+	readonly unionTypePrefix: Builders['buildUnionTypePrefix'];
+	readonly intersectionTypeList: Builders['buildIntersectionTypeList'];
+	readonly intersectionTypePrefix: Builders['buildIntersectionTypePrefix'];
 	readonly setterParameters: Builders['buildSetterParameters'];
 	readonly setterParameter: Builders['buildSetterParameter'];
 	readonly methodDefinitionPlain: Builders['buildMethodDefinitionPlain'];
@@ -231,6 +233,8 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly publicFieldDefinition: Overlay.Routes<Builders>['publicFieldDefinition'];
 	readonly methodSignature: Overlay.Routes<Builders>['methodSignature'];
 	readonly abstractMethodSignature: Overlay.Routes<Builders>['abstractMethodSignature'];
+	readonly unionType: Overlay.Routes<Builders>['unionType'];
+	readonly intersectionType: Overlay.Routes<Builders>['intersectionType'];
 	readonly classBodyMember: Overlay.Routes<Builders>['classBodyMember'];
 	readonly enumBodyElement: Overlay.Routes<Builders>['enumBodyElement'];
 	readonly forInitializer: Overlay.Routes<Builders>['forInitializer'];
@@ -1144,6 +1148,18 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		getter: $at('buildAbstractMethodSignatureGetter'),
 		setter: $at('buildAbstractMethodSignatureSetter')
 	} as const);
+	const unionType: Overlay.Routes<Builders>['unionType'] = Object.freeze(
+		Object.assign(delegate($at('buildUnionTypeList')), {
+			list: $at('buildUnionTypeList'),
+			prefix: $at('buildUnionTypePrefix')
+		} as const)
+	);
+	const intersectionType: Overlay.Routes<Builders>['intersectionType'] = Object.freeze(
+		Object.assign(delegate($at('buildIntersectionTypeList')), {
+			list: $at('buildIntersectionTypeList'),
+			prefix: $at('buildIntersectionTypePrefix')
+		} as const)
+	);
 	const classBodyMember: Overlay.Routes<Builders>['classBodyMember'] = Object.freeze({
 		method: classBodyMemberMethod,
 		methodSig: classBodyMemberMethodSig,
@@ -1454,8 +1470,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		arrayType: $at('buildArrayType'),
 		tupleType: $at('buildTupleType'),
 		readonlyType: $at('buildReadonlyType'),
-		unionType: $at('buildUnionType'),
-		intersectionType: $at('buildIntersectionType'),
 		functionType: $at('buildFunctionType'),
 		exportSpecifiers: $at('buildExportSpecifiers'),
 		importSpecifiers: $at('buildImportSpecifiers'),
@@ -1508,6 +1522,10 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		forInitializerLetConstKind: $at('buildForInitializerLetConstKind'),
 		forInitializerVarKind: $at('buildForInitializerVarKind'),
 		forInitializerUsingKind: $at('buildForInitializerUsingKind'),
+		unionTypeList: $at('buildUnionTypeList'),
+		unionTypePrefix: $at('buildUnionTypePrefix'),
+		intersectionTypeList: $at('buildIntersectionTypeList'),
+		intersectionTypePrefix: $at('buildIntersectionTypePrefix'),
 		setterParameters: $at('buildSetterParameters'),
 		setterParameter: $at('buildSetterParameter'),
 		methodDefinitionPlain: $at('buildMethodDefinitionPlain'),
@@ -1541,6 +1559,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		publicFieldDefinition: publicFieldDefinition,
 		methodSignature: methodSignature,
 		abstractMethodSignature: abstractMethodSignature,
+		unionType: unionType,
+		intersectionType: intersectionType,
 		classBodyMember: classBodyMember,
 		enumBodyElement: enumBodyElement,
 		forInitializer: forInitializer,
@@ -1649,8 +1669,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			lookup: $at('buildLookupType'),
 			conditional: $at('buildConditionalType'),
 			templateLiteral: $at('buildTemplateLiteralType'),
-			intersection: $at('buildIntersectionType'),
-			union: $at('buildUnionType'),
+			intersection: intersectionType,
+			union: unionType,
 			mapped: $at('buildMappedType')
 		} as const),
 		layout: Object.freeze({

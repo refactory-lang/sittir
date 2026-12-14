@@ -868,6 +868,20 @@
     ]
   },
   {
+    "type": "intersection_type",
+    "named": true,
+    "subtypes": [
+      {
+        "type": "intersection_type_list",
+        "named": true
+      },
+      {
+        "type": "intersection_type_prefix",
+        "named": true
+      }
+    ]
+  },
+  {
     "type": "meta_property",
     "named": true,
     "subtypes": [
@@ -1333,6 +1347,20 @@
       },
       {
         "type": "type_query_member_expression_in_type_annotation",
+        "named": true
+      }
+    ]
+  },
+  {
+    "type": "union_type",
+    "named": true,
+    "subtypes": [
+      {
+        "type": "union_type_list",
+        "named": true
+      },
+      {
+        "type": "union_type_prefix",
         "named": true
       }
     ]
@@ -5412,7 +5440,15 @@
         "required": true,
         "types": [
           {
+            "type": "infer_type",
+            "named": true
+          },
+          {
             "type": "primary_type",
+            "named": true
+          },
+          {
+            "type": "readonly_type",
             "named": true
           }
         ]
@@ -5596,21 +5632,27 @@
     }
   },
   {
-    "type": "intersection_type",
+    "type": "intersection_type_list",
     "named": true,
     "fields": {
-      "left": {
-        "multiple": false,
-        "required": false,
+      "types": {
+        "multiple": true,
+        "required": true,
         "types": [
           {
             "type": "type",
             "named": true
           }
         ]
-      },
-      "right": {
-        "multiple": false,
+      }
+    }
+  },
+  {
+    "type": "intersection_type_prefix",
+    "named": true,
+    "fields": {
+      "types": {
+        "multiple": true,
         "required": true,
         "types": [
           {
@@ -9219,21 +9261,27 @@
     }
   },
   {
-    "type": "union_type",
+    "type": "union_type_list",
     "named": true,
     "fields": {
-      "left": {
-        "multiple": false,
-        "required": false,
+      "types": {
+        "multiple": true,
+        "required": true,
         "types": [
           {
             "type": "type",
             "named": true
           }
         ]
-      },
-      "right": {
-        "multiple": false,
+      }
+    }
+  },
+  {
+    "type": "union_type_prefix",
+    "named": true,
+    "fields": {
+      "types": {
+        "multiple": true,
         "required": true,
         "types": [
           {

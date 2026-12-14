@@ -20,10 +20,7 @@ export function rebuildKeywordOpenersTypescriptLoose() {
 				name: "b",
 				type: ts.build.tupleType(ts.kinds.NumberKeyword, ts.kinds.StringKeyword),
 			})),
-			returnType: ts.build.arrayType(ts.build.parenthesizedType(ts.build.unionType({
-				left: ts.kinds.NumberKeyword,
-				right: ts.kinds.StringKeyword,
-			}))),
+			returnType: ts.build.arrayType(ts.build.parenthesizedType(ts.build.unionTypeList(ts.kinds.NumberKeyword, ts.kinds.StringKeyword))),
 			body: [ts.build.lexicalDeclaration({
 				kind: ts.kinds.ConstKeyword,
 				declarators: [ts.build.variableDeclaratorPlain({

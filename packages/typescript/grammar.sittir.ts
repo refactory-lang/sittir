@@ -12,6 +12,7 @@ import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
 import type { AuthoringRule } from '../codegen/src/grammar-shapes/authoring-rule.ts';
 import type { ChoiceRule, GrammarRule, SeqRule, SymbolRule } from '@sittir/model/grammar-json';
+import type { PrecedenceEntry } from '../codegen/src/dsl/rule-patterns.ts';
 import {
 	field,
 	alias,
@@ -274,6 +275,54 @@ const LEGACY_OCTAL_WITNESSES = [
 	}
 ] as const;
 
+const KEYOF_OPERAND_WITNESSES = [
+	{ text: 'type A = keyof readonly B[];\n', form: ['keyof', { symbol: 'readonly_type' }], kind: 'index_type_query' },
+	{ text: 'type A<T> = T extends keyof infer U ? U : never;\n', form: ['keyof', { symbol: 'infer_type' }], kind: 'index_type_query' }
+] as const;
+const UNION_TYPES_GAP = [
+	{
+		text: 'type A = B | C | D;\n',
+		form: [{ symbol: 'type' }, '|', { symbol: 'type' }],
+		kind: 'union_type',
+		meaning:
+			'tsc holds a union as one list of its member types (UnionType.types); a leading `|` changes nothing before two or more (`| B | C` is `B | C`), and before one it makes a union of that one (`| B`); tree-sitter nests binary union_types to the left and reads a leading `|` as a union_type of its own'
+	}
+] as const;
+const INTERSECTION_TYPES_GAP = [
+	{
+		text: 'type A = B & C & D;\n',
+		form: [{ symbol: 'type' }, '&', { symbol: 'type' }],
+		kind: 'intersection_type',
+		meaning:
+			'tsc holds an intersection as one list of its member types (IntersectionType.types); a leading `&` changes nothing before two or more (`& B & C` is `B & C`), and before one it makes an intersection of that one (`& B`); tree-sitter nests binary intersection_types to the left and reads a leading `&` as an intersection_type of its own'
+	}
+] as const;
+
+type TypeListLevel = 'union' | 'intersection';
+
+function typeList($: Readonly<Record<string, SymbolRule<string>>>, operator: string, level: TypeListLevel) {
+	const type = field('type', $.type);
+	const next = prec.left(level, seq(operator, type));
+	return choice(prec.right(level, seq(type, repeat1(next))), prec.right(level, seq(operator, type, repeat(next))));
+}
+
+const rankedRule = (entry: PrecedenceEntry): string | undefined => (entry.type === 'SYMBOL' ? entry.name : undefined);
+
+const typeLevels = ($: Readonly<Record<string, SymbolRule<string>>>, entry: PrecedenceEntry): (string | PrecedenceEntry)[] => {
+	switch (rankedRule(entry)) {
+		case 'intersection_type':
+			return [$.readonly_type, 'intersection'];
+		case 'union_type':
+			return ['union'];
+		case 'function_type':
+			return [entry, $.constructor_type];
+		case 'readonly_type':
+			return [];
+		default:
+			return [entry];
+	}
+};
+
 interface AccessorPositions {
 	readonly override: number;
 	readonly dropped: readonly number[];
@@ -306,6 +355,10 @@ export default grammar(enrich(base), wire({
 		body: { before: preference('indent'), after: preference('dedent') },
 		case_body: { start: preference('indent'), end: preference('dedent') },
 		gap: { separator: preference('newline') },
+		union_type_list: { 'type:/separator/"|"/before': preference('space'), 'type:/separator/"|"/after': preference('space') },
+		union_type_prefix: { 'type:/separator/"|"/before': preference('space'), 'type:/separator/"|"/after': preference('space') },
+		intersection_type_list: { 'type:/separator/"&"/before': preference('space'), 'type:/separator/"&"/after': preference('space') },
+		intersection_type_prefix: { 'type:/separator/"&"/before': preference('space'), 'type:/separator/"&"/after': preference('space') },
 		number_hex: { 'radix_prefix:': preference('0x') },
 		number_octal: { 'radix_prefix:': preference('0o') },
 		number_binary: { 'radix_prefix:': preference('0b') },
@@ -372,10 +425,6 @@ export default grammar(enrich(base), wire({
 			'"="/after': preference('space'),
 			'"=>"/before': preference('space'),
 			'"=>"/after': preference('space'),
-			'"|"/before': preference('space'),
-			'"|"/after': preference('space'),
-			'"&"/before': preference('space'),
-			'"&"/after': preference('space'),
 			'operator:/before': preference('space'),
 			'operator:/after': preference('space'),
 			'_/separator/","/before': preference('tight')
@@ -603,11 +652,6 @@ export default grammar(enrich(base), wire({
 			1: field('name')
 		},
 
-		intersection_type: {
-			0: field('left'),
-			2: field('right')
-		},
-
 		lexical_declaration: {
 			1: field('declarators'),
 			2: field('terminator')
@@ -644,11 +688,6 @@ export default grammar(enrich(base), wire({
 
 		class_static_block: {
 			1: field('terminator')
-		},
-
-		union_type: {
-			0: field('left'),
-			2: field('right')
 		},
 
 		variable_declaration: {
@@ -797,7 +836,6 @@ export default grammar(enrich(base), wire({
 		class: { '4/0': field('heritage') },
 		abstract_class_declaration: { '5/0': field('heritage') },
 		import_require_clause: { 0: field('name') },
-		index_type_query: { 1: field('type') },
 		array_type: { 0: field('element') },
 		export_statement_namespace_export: { 3: field('name'), 4: field('terminator') },
 		export_statement_equals_export: { 3: field('terminator') },
@@ -805,10 +843,16 @@ export default grammar(enrich(base), wire({
 
 		for_declaration: { 0: variant('var_kind'), 1: variant('let_const_kind'), 2: variant('using_kind') },
 
-		_for_initializer: { 0: variant('let_const_kind'), 1: variant('var_kind'), 2: variant('using_kind') }
+		_for_initializer: { 0: variant('let_const_kind'), 1: variant('var_kind'), 2: variant('using_kind') },
+		union_type: { 0: variant('list', { default: true }), 1: variant('prefix') },
+		intersection_type: { 0: variant('list', { default: true }), 1: variant('prefix') }
 	},
 	precedences: ($, previous) => [
-		...(previous ?? []),
+		...(previous ?? []).map((level) =>
+			level.some((entry) => rankedRule(entry) === 'union_type') ? level.flatMap((entry) => typeLevels($, entry)) : level
+		),
+		[$.union_type_prefix, $.union_type_list],
+		[$.intersection_type_prefix, $.intersection_type_list],
 		[$.for_initializer_let_const_kind, $.primary_expression]
 	],
 	extras: ($, previous) => [...(previous ?? [])],
@@ -841,6 +885,9 @@ export default grammar(enrich(base), wire({
 				)
 			)
 		),
+		index_type_query: reauthored('rejects-valid-syntax', KEYOF_OPERAND_WITNESSES, ($) => seq('keyof', field('type', choice($.primary_type, $.readonly_type, $.infer_type)))),
+		union_type: reauthored('semantic-gap', UNION_TYPES_GAP, ($) => typeList($, '|', 'union')),
+		intersection_type: reauthored('semantic-gap', INTERSECTION_TYPES_GAP, ($) => typeList($, '&', 'intersection')),
 		method_definition: reauthored('accepts-invalid-syntax', METHOD_DEFINITION_WITNESSES, ($, original) =>
 			accessorArms($, original, { override: 2, dropped: [3, 4], kind: 5, optional: 7, signature: 8 })
 		),

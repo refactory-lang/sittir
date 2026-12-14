@@ -1,5 +1,39 @@
 [
   {
+    "type": "_annotation_expression",
+    "named": true,
+    "subtypes": [
+      {
+        "type": "boolean_operator",
+        "named": true
+      },
+      {
+        "type": "comparison_operator",
+        "named": true
+      },
+      {
+        "type": "conditional_expression",
+        "named": true
+      },
+      {
+        "type": "lambda_expression",
+        "named": true
+      },
+      {
+        "type": "named_expression",
+        "named": true
+      },
+      {
+        "type": "not_operator",
+        "named": true
+      },
+      {
+        "type": "primary_expression",
+        "named": true
+      }
+    ]
+  },
+  {
     "type": "_statement",
     "named": true,
     "subtypes": [
@@ -4536,11 +4570,11 @@
       "required": true,
       "types": [
         {
-          "type": "constrained_type",
+          "type": "_annotation_expression",
           "named": true
         },
         {
-          "type": "expression",
+          "type": "constrained_type",
           "named": true
         },
         {
@@ -4903,18 +4937,8 @@
     "type": "union_type",
     "named": true,
     "fields": {
-      "left": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "type",
-            "named": true
-          }
-        ]
-      },
-      "right": {
-        "multiple": false,
+      "types": {
+        "multiple": true,
         "required": true,
         "types": [
           {

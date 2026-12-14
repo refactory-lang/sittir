@@ -11,6 +11,9 @@ const engines = {
 	object: await sharedEngine(() => createEngine(language, { api: 'strict', nodeStorage: 'object' }))
 };
 
+type TypeList = { types(): readonly unknown[]; readonly $with: { types(...types: readonly unknown[]): { $render(): unknown } } };
+type Queried = { $query(): { readonly $descendants: { ofType(kind: number): Iterable<TypeList> } } };
+
 const readsAt = (value: unknown, path: string, found: Read[] = []): Read[] => {
 	if (Array.isArray(value)) for (const item of value) readsAt(item, path, found);
 	else if (value !== null && typeof value === 'object' && !('$type' in value)) {
@@ -55,7 +58,19 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['C13', 'declare function f(): void;\n', 'file', { statements: [{ $path: 'declaration.function.signature', name: 'f', $modifiers: ['ambient'] }] }, []],
 	['Y27', 'let y = <A>x;\n', 'expression.cast.assertion.angle_bracket', { type: 'A', expression: 'x' }, ['typeArguments']],
 	['Y24', 'x.enum = 1;\n', 'expression.member', { object: 'x', property: 'enum' }, []],
-	['Y24', 'class C {\n  enum = 1;\n}\n', 'declaration.member.field', { name: 'enum', value: integer }, []]
+	['Y24', 'class C {\n  enum = 1;\n}\n', 'declaration.member.field', { name: 'enum', value: integer }, []],
+	['Y15', 'type A = B | C | D;\n', 'type.union', { types: ['B', 'C', 'D'] }, ['left', 'right']],
+	['Y15', 'type A = B & C & D;\n', 'type.intersection', { types: ['B', 'C', 'D'] }, ['left', 'right']],
+	['Y15', 'type A = B & C | D;\n', 'type.union', { types: [{ $path: 'type.intersection', types: ['B', 'C'] }, 'D'] }, ['left', 'right']],
+	['Y15', 'type A = | B;\n', 'type.union', { types: ['B'] }, ['left', 'right']],
+	['Y15', 'type A = & B;\n', 'type.intersection', { types: ['B'] }, ['left', 'right']],
+	['Y15', 'let a = x as B | C | D;\n', 'type.union', { types: ['B', 'C', 'D'] }, []],
+	['Y29', 'type A = readonly B[] | C;\n', 'type.union', { types: [{ $path: 'type.operator.readonly', type: { $path: 'type.array', element: 'B' } }, 'C'] }, []],
+	['Y29', 'type A = readonly B[] & C;\n', 'type.intersection', { types: [{ $path: 'type.operator.readonly' }, 'C'] }, []],
+	['Y29', 'type A = new () => B | C;\n', 'type.function.constructor', { type: { $path: 'type.union', types: ['B', 'C'] } }, []],
+	['Y29', 'type A = new () => B extends C ? D : E;\n', 'type.function.constructor', { type: { $path: 'type.conditional' } }, []],
+	['Y30', 'type A = keyof readonly B[];\n', 'type.operator.keyof', { type: { $path: 'type.operator.readonly' } }, []],
+	['Y30', 'type A<T> = T extends keyof infer U ? U : never;\n', 'type.operator.keyof', { type: { $path: 'type.infer', name: 'U' } }, []]
 ];
 
 const refused: ReadonlyArray<readonly [row: string, source: string]> = [
@@ -85,7 +100,9 @@ const accepted: ReadonlyArray<readonly [row: string, source: string, path: strin
 const normalized: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>, built: string, list: string]> = [
 	['C9', 'import j from "a" with { "type": "json", };\n', 'clause.import.attribute', { elements: [{ $path: 'element.pair', key: { $path: 'literal.string' } }] }, 'import j from "a" with { "type": "json" };\n', 'elements'],
 	['Y26', 'x = { a, };\n', 'expression.collection.object', { properties: ['a'] }, 'x = { a };\n', 'properties'],
-	['Y26', 'const { a, } = o;\n', 'pattern.object', { properties: ['a'] }, 'const { a } = o;\n', 'properties']
+	['Y26', 'const { a, } = o;\n', 'pattern.object', { properties: ['a'] }, 'const { a } = o;\n', 'properties'],
+	['Y15', 'type A = | B | C;\n', 'type.union', { types: ['B', 'C'] }, 'type A = B | C;\n', 'types'],
+	['Y15', 'type A = & B & C;\n', 'type.intersection', { types: ['B', 'C'] }, 'type A = B & C;\n', 'types']
 ];
 
 describe.each(Object.entries(engines))('typescript reads take the compiler names, and build back, in %s storage', (_, engine) => {
@@ -122,8 +139,28 @@ describe.each(Object.entries(engines))('typescript reads take the compiler names
 		const [found] = readsAt(readOf(parsed as never), path);
 		expect(found, path).toBeDefined();
 		expect(found).toMatchObject(read);
-		expect(found?.[list]).toHaveLength(1);
+		expect(found?.[list]).toHaveLength((read[list] as readonly unknown[]).length);
 		expect(String(engine.render(build(readOf(engine.parse(source) as never) as never) as never))).toBe(built);
+	});
+
+	it.each([
+		[{ $path: 'type.union', types: ['B', 'C', 'D'] }, 'B | C | D'],
+		[{ $path: 'type.union', types: ['B'] }, '| B'],
+		[{ $path: 'type.intersection', types: ['B', 'C'] }, 'B & C'],
+		[{ $path: 'type.intersection', types: ['B'] }, '& B']
+	])('Y15: %j builds %s', async (structure, text) => {
+		const { build } = await runtime;
+		expect(String(engine.render(build(structure as never) as never))).toBe(text);
+	});
+
+	it.each([
+		['type A = | B | C;\n', 'UnionTypePrefix', '| C | B'],
+		['type A = & B & C;\n', 'IntersectionTypePrefix', '& C & B'],
+		['type A = B | C;\n', 'UnionTypeList', 'C | B']
+	] as const)('Y15: %j keeps its form when its members change', (source, kind, text) => {
+		const root = engine.parse(source) as unknown as Queried;
+		const [list] = root.$query().$descendants.ofType(engine.kinds[kind]);
+		expect(String(list!.$with.types(...[...list!.types()].reverse()).$render())).toBe(text);
 	});
 
 	it('N28: unique symbol is the unique type operator', async () => {

@@ -5788,8 +5788,7 @@ export function wrapUnionType(data: T.UnionType, tree: TreeHandle): T.UnionType.
 		...data,
 		$type: TSKindId.UnionType as const,
 		$with: undefined as unknown as object,
-		left: O.objectUnionType$left,
-		right: O.objectUnionType$right,
+		types: O.objectUnionType$types,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -5806,7 +5805,7 @@ export function wrapUnionType(data: T.UnionType, tree: TreeHandle): T.UnionType.
 		[WITH]: wrapUnionType$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { left: O.objectUnionType$with$left, right: O.objectUnionType$with$right, [RECEIVER]: node };
+	node.$with = { types: O.objectUnionType$with$types, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.UnionType.Parsed;
 }
@@ -5815,40 +5814,23 @@ function wrapUnionType$with(node: Held, setter: string, args: readonly unknown[]
 	const data = node[INPUT] as T.UnionType;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'left':
+		case 'types':
 			return hoistedWith(
 				node,
-				'left',
-				'_left',
+				'types',
+				'_types',
 				'content',
 				false,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (v: NonNullable<T.UnionType['_left']>) =>
+					applySetter(args, (...v: NonEmptyArray<NonNullable<T.UnionType['_types']>[number]>) =>
 						rebuilt(node, handle, () =>
-							wrapUnionType({ ...$edited(data), _left: admitSlot(handle, TSKindId.UnionType, 'left', v) }, tree)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => RAW.buildType(v), TSKindId.Type)),
-				TSKindId.Type
-			);
-		case 'right':
-			return hoistedWith(
-				node,
-				'right',
-				'_right',
-				'content',
-				false,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (v: NonNullable<T.UnionType['_right']>) =>
-						rebuilt(node, handle, () =>
-							wrapUnionType({ ...$edited(data), _right: admitSlot(handle, TSKindId.UnionType, 'right', v) }, tree)
+							wrapUnionType(
+								{ ...$edited(data), _types: admitSlot(handle, TSKindId.UnionType, 'types', restItems('types', v)) },
+								tree
+							)
 						)
 					),
 				undefined,
@@ -5859,14 +5841,9 @@ function wrapUnionType$with(node: Held, setter: string, args: readonly unknown[]
 	throw new Error(`union_type has no $with.${setter}`);
 }
 
-function wrapUnionType$left$native(this: object) {
+function wrapUnionType$types$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.Type>(this, '_left', tree);
-}
-
-function wrapUnionType$right$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.Type>(this, '_right', tree);
+	return hydrateSlots<T.Type>(this, '_types', tree);
 }
 
 export function wrapConstrainedType(data: T.ConstrainedType, tree: TreeHandle): T.ConstrainedType.Parsed {
@@ -16943,9 +16920,9 @@ function viewGenericType(data: RecordPosition, tree: TreeHandle): T.GenericType.
 	return node as unknown as T.GenericType.Parsed;
 }
 
-function viewUnionType$left(this: RecordHandle) {
+function viewUnionType$types(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.Type>(this, 2, 1, 1, 2),
+		viewSlots<T.Type>(this, 2, 1, 1, 1, 2),
 		[
 			function (this: RecordHandle) {
 				return viewSlot<T.Expression | T.SplatType | T.GenericType | T.UnionType | T.ConstrainedType | T.MemberType>(
@@ -16957,31 +16934,11 @@ function viewUnionType$left(this: RecordHandle) {
 				);
 			}
 		],
-		false
+		true
 	);
 }
-function viewUnionType$right(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.Type>(this, 3, 1, 1, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.Expression | T.SplatType | T.GenericType | T.UnionType | T.ConstrainedType | T.MemberType>(
-					this,
-					2,
-					1,
-					3,
-					2
-				);
-			}
-		],
-		false
-	);
-}
-function viewUnionType$left$native(this: RecordHandle) {
-	return viewSlot<T.Type>(this, 2, 1, 1, 2);
-}
-function viewUnionType$right$native(this: RecordHandle) {
-	return viewSlot<T.Type>(this, 3, 1, 1, 3);
+function viewUnionType$types$native(this: RecordHandle) {
+	return viewSlots<T.Type>(this, 2, 1, 1, 1, 2);
 }
 function viewUnionType(data: RecordPosition, tree: TreeHandle): T.UnionType.Parsed {
 	const node = {
@@ -16991,8 +16948,7 @@ function viewUnionType(data: RecordPosition, tree: TreeHandle): T.UnionType.Pars
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		left: viewUnionType$left,
-		right: viewUnionType$right,
+		types: viewUnionType$types,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -17004,7 +16960,7 @@ function viewUnionType(data: RecordPosition, tree: TreeHandle): T.UnionType.Pars
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { left: $with$left, right: $with$right, [RECEIVER]: node };
+	node.$with = { types: $with$types, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.UnionType.Parsed;
 }
@@ -22760,15 +22716,10 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.UnionType]: Object.freeze({
-		left(this: object) {
+		types(this: object) {
 			return isRecordPosition(this)
-				? viewUnionType$left$native.call(this as unknown as RecordHandle)
-				: wrapUnionType$left$native.call(this);
-		},
-		right(this: object) {
-			return isRecordPosition(this)
-				? viewUnionType$right$native.call(this as unknown as RecordHandle)
-				: wrapUnionType$right$native.call(this);
+				? viewUnionType$types$native.call(this as unknown as RecordHandle)
+				: wrapUnionType$types$native.call(this);
 		}
 	}),
 	[TSKindId.ConstrainedType]: Object.freeze({

@@ -39040,7 +39040,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'type.intersection': {
-			readonly left:
+			readonly types:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
@@ -39099,66 +39099,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
-			readonly right:
-				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
-				| V.Read<TypeScriptMap, 'type.array'>
-				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Read<TypeScriptMap, 'type.function'>
-				| V.Read<TypeScriptMap, 'type.function.constructor'>
-				| V.Read<TypeScriptMap, 'type.generic'>
-				| V.Read<TypeScriptMap, 'type.import'>
-				| V.Read<TypeScriptMap, 'type.indexed_access'>
-				| V.Read<TypeScriptMap, 'type.infer'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
-				| V.Read<TypeScriptMap, 'type.literal'>
-				| V.Read<TypeScriptMap, 'type.mapped'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable.required'>
-				| V.Read<TypeScriptMap, 'type.mapped.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly.required'>
-				| V.Read<TypeScriptMap, 'type.mapped.required'>
-				| V.Read<TypeScriptMap, 'type.object'>
-				| V.Read<TypeScriptMap, 'type.operator.keyof'>
-				| V.Read<TypeScriptMap, 'type.operator.readonly'>
-				| V.Text<TypeScriptMap, 'type.operator.unique'>
-				| V.Read<TypeScriptMap, 'type.parenthesized'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Read<TypeScriptMap, 'type.query'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
-				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.tuple'>
-				| V.Read<TypeScriptMap, 'type.union'>
-				| 'any'
-				| 'boolean'
-				| 'const'
-				| 'never'
-				| 'number'
-				| 'object'
-				| 'string'
-				| 'symbol'
-				| 'this'
-				| 'unique symbol'
-				| 'unknown'
-				| 'void'
-				| T.LiteralType.Parsed
-				| T.MappedType.Parsed
-				| T.TemplateLiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
-			readonly $forms: V.Form<'right'>;
+			readonly $forms: V.Form<never, never, {}, 'types'>;
 		};
 		readonly 'type.literal': {
 			readonly value:
@@ -40327,6 +40268,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.conditional'>
 				| V.Read<TypeScriptMap, 'type.generic'>
 				| V.Read<TypeScriptMap, 'type.indexed_access'>
+				| V.Read<TypeScriptMap, 'type.infer'>
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
@@ -40340,6 +40282,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.mapped.required'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.operator.keyof'>
+				| V.Read<TypeScriptMap, 'type.operator.readonly'>
 				| V.Text<TypeScriptMap, 'type.operator.unique'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -40829,7 +40772,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 		};
 		readonly 'type.union': {
-			readonly left:
+			readonly types:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
@@ -40888,66 +40831,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.TemplateLiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
-			readonly right:
-				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
-				| V.Read<TypeScriptMap, 'type.array'>
-				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Read<TypeScriptMap, 'type.function'>
-				| V.Read<TypeScriptMap, 'type.function.constructor'>
-				| V.Read<TypeScriptMap, 'type.generic'>
-				| V.Read<TypeScriptMap, 'type.import'>
-				| V.Read<TypeScriptMap, 'type.indexed_access'>
-				| V.Read<TypeScriptMap, 'type.infer'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
-				| V.Read<TypeScriptMap, 'type.literal'>
-				| V.Read<TypeScriptMap, 'type.mapped'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.mutable.required'>
-				| V.Read<TypeScriptMap, 'type.mapped.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly.optional'>
-				| V.Read<TypeScriptMap, 'type.mapped.readonly.required'>
-				| V.Read<TypeScriptMap, 'type.mapped.required'>
-				| V.Read<TypeScriptMap, 'type.object'>
-				| V.Read<TypeScriptMap, 'type.operator.keyof'>
-				| V.Read<TypeScriptMap, 'type.operator.readonly'>
-				| V.Text<TypeScriptMap, 'type.operator.unique'>
-				| V.Read<TypeScriptMap, 'type.parenthesized'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Read<TypeScriptMap, 'type.query'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
-				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.tuple'>
-				| V.Read<TypeScriptMap, 'type.union'>
-				| 'any'
-				| 'boolean'
-				| 'const'
-				| 'never'
-				| 'number'
-				| 'object'
-				| 'string'
-				| 'symbol'
-				| 'this'
-				| 'unique symbol'
-				| 'unknown'
-				| 'void'
-				| T.LiteralType.Parsed
-				| T.MappedType.Parsed
-				| T.TemplateLiteralType.Parsed
-				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
-				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
-			readonly $forms: V.Form<'right'>;
+			readonly $forms: V.Form<never, never, {}, 'types'>;
 		};
 	};
 	readonly inputs: {
@@ -41264,7 +41148,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly 'type.import': TSKindId.TypeQueryCallExpression | TSKindId.TypeQueryCallExpressionInTypeAnnotation;
 			readonly 'type.indexed_access': TSKindId.LookupType;
 			readonly 'type.infer': TSKindId.InferType;
-			readonly 'type.intersection': TSKindId.IntersectionType;
+			readonly 'type.intersection': TSKindId.IntersectionTypeList | TSKindId.IntersectionTypePrefix;
 			readonly 'type.literal': TSKindId.LiteralType;
 			readonly 'type.mapped': TSKindId.MappedType;
 			readonly 'type.mapped.mutable': TSKindId.MappedType;
@@ -41296,7 +41180,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly 'type.rest': TSKindId.RestType;
 			readonly 'type.template': TSKindId.TemplateLiteralType;
 			readonly 'type.tuple': TSKindId.TupleType;
-			readonly 'type.union': TSKindId.UnionType;
+			readonly 'type.union': TSKindId.UnionTypeList | TSKindId.UnionTypePrefix;
 		},
 		T.BoundByKindId,
 		T.ParsedByKindId
@@ -69485,47 +69369,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 		};
 		readonly 'type.intersection': {
-			readonly left: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.conditional': 'conditional';
-				readonly 'type.function': 'function';
-				readonly 'type.function.constructor': 'constructor';
-				readonly 'type.generic': 'generic';
-				readonly 'type.import': 'import';
-				readonly 'type.indexed_access': 'indexed_access';
-				readonly 'type.infer': 'infer';
-				readonly 'type.intersection': 'intersection';
-				readonly 'type.literal': 'literal';
-				readonly 'type.mapped': 'mapped';
-				readonly 'type.mapped.mutable': 'mutable';
-				readonly 'type.mapped.mutable.optional': 'mutable.optional';
-				readonly 'type.mapped.mutable.required': 'mutable.required';
-				readonly 'type.mapped.optional': 'mapped.optional';
-				readonly 'type.mapped.readonly': 'mapped.readonly';
-				readonly 'type.mapped.readonly.optional': 'readonly.optional';
-				readonly 'type.mapped.readonly.required': 'readonly.required';
-				readonly 'type.mapped.required': 'mapped.required';
-				readonly 'type.operator.keyof': 'keyof';
-				readonly 'type.operator.readonly': 'operator.readonly';
-				readonly 'type.operator.unique': 'unique';
-				readonly 'type.parenthesized': 'parenthesized';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.symbol': 'symbol';
-				readonly 'type.primitive.unchecked': 'unchecked';
-				readonly 'type.primitive.unknown': 'unknown';
-				readonly 'type.primitive.void': 'void';
-				readonly 'type.query': 'query';
-				readonly 'type.receiver': 'receiver';
-				readonly 'type.template': 'template';
-				readonly 'type.tuple': 'tuple';
-				readonly 'type.union': 'union';
-			};
-			readonly right: {
+			readonly types: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
@@ -70358,6 +70202,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.conditional': 'conditional';
 				readonly 'type.generic': 'generic';
 				readonly 'type.indexed_access': 'indexed_access';
+				readonly 'type.infer': 'infer';
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.mapped': 'mapped';
@@ -70365,11 +70210,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
 				readonly 'type.mapped.mutable.required': 'mutable.required';
 				readonly 'type.mapped.optional': 'mapped.optional';
-				readonly 'type.mapped.readonly': 'readonly';
+				readonly 'type.mapped.readonly': 'mapped.readonly';
 				readonly 'type.mapped.readonly.optional': 'readonly.optional';
 				readonly 'type.mapped.readonly.required': 'readonly.required';
 				readonly 'type.mapped.required': 'mapped.required';
 				readonly 'type.operator.keyof': 'keyof';
+				readonly 'type.operator.readonly': 'operator.readonly';
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
@@ -70672,47 +70518,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 		};
 		readonly 'type.union': {
-			readonly left: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.conditional': 'conditional';
-				readonly 'type.function': 'function';
-				readonly 'type.function.constructor': 'constructor';
-				readonly 'type.generic': 'generic';
-				readonly 'type.import': 'import';
-				readonly 'type.indexed_access': 'indexed_access';
-				readonly 'type.infer': 'infer';
-				readonly 'type.intersection': 'intersection';
-				readonly 'type.literal': 'literal';
-				readonly 'type.mapped': 'mapped';
-				readonly 'type.mapped.mutable': 'mutable';
-				readonly 'type.mapped.mutable.optional': 'mutable.optional';
-				readonly 'type.mapped.mutable.required': 'mutable.required';
-				readonly 'type.mapped.optional': 'mapped.optional';
-				readonly 'type.mapped.readonly': 'mapped.readonly';
-				readonly 'type.mapped.readonly.optional': 'readonly.optional';
-				readonly 'type.mapped.readonly.required': 'readonly.required';
-				readonly 'type.mapped.required': 'mapped.required';
-				readonly 'type.operator.keyof': 'keyof';
-				readonly 'type.operator.readonly': 'operator.readonly';
-				readonly 'type.operator.unique': 'unique';
-				readonly 'type.parenthesized': 'parenthesized';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.symbol': 'symbol';
-				readonly 'type.primitive.unchecked': 'unchecked';
-				readonly 'type.primitive.unknown': 'unknown';
-				readonly 'type.primitive.void': 'void';
-				readonly 'type.query': 'query';
-				readonly 'type.receiver': 'receiver';
-				readonly 'type.template': 'template';
-				readonly 'type.tuple': 'tuple';
-				readonly 'type.union': 'union';
-			};
-			readonly right: {
+			readonly types: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';

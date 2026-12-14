@@ -4949,44 +4949,14 @@
 			"field": "internal_module_after"
 		}
 	],
-	"intersection_type": [
+	"intersection_type_list": [
 		{
 			"kind": "seam",
-			"field": "intersection_type_before"
-		},
-		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "left",
-					"body": [
-						{
-							"kind": "slot",
-							"name": "left"
-						}
-					]
-				}
-			]
-		},
-		{
-			"kind": "seam",
-			"field": "amp_before"
-		},
-		{
-			"kind": "text",
-			"text": "&",
-			"join": {
-				"previous": false,
-				"next": true
-			}
-		},
-		{
-			"kind": "seam",
-			"field": "amp_after"
+			"field": "intersection_type_list_before"
 		},
 		{
 			"kind": "slot",
-			"name": "right",
+			"name": "types",
 			"join": {
 				"previous": true,
 				"next": true
@@ -4994,7 +4964,25 @@
 		},
 		{
 			"kind": "seam",
-			"field": "intersection_type_after"
+			"field": "intersection_type_list_after"
+		}
+	],
+	"intersection_type_prefix": [
+		{
+			"kind": "seam",
+			"field": "intersection_type_prefix_before"
+		},
+		{
+			"kind": "slot",
+			"name": "types",
+			"join": {
+				"previous": true,
+				"next": true
+			}
+		},
+		{
+			"kind": "seam",
+			"field": "intersection_type_prefix_after"
 		}
 	],
 	"labeled_statement": [
@@ -9782,44 +9770,14 @@
 			"field": "unary_expression_after"
 		}
 	],
-	"union_type": [
+	"union_type_list": [
 		{
 			"kind": "seam",
-			"field": "union_type_before"
-		},
-		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "left",
-					"body": [
-						{
-							"kind": "slot",
-							"name": "left"
-						}
-					]
-				}
-			]
-		},
-		{
-			"kind": "seam",
-			"field": "pipe_before"
-		},
-		{
-			"kind": "text",
-			"text": "|",
-			"join": {
-				"previous": false,
-				"next": true
-			}
-		},
-		{
-			"kind": "seam",
-			"field": "pipe_after"
+			"field": "union_type_list_before"
 		},
 		{
 			"kind": "slot",
-			"name": "right",
+			"name": "types",
 			"join": {
 				"previous": true,
 				"next": true
@@ -9827,7 +9785,25 @@
 		},
 		{
 			"kind": "seam",
-			"field": "union_type_after"
+			"field": "union_type_list_after"
+		}
+	],
+	"union_type_prefix": [
+		{
+			"kind": "seam",
+			"field": "union_type_prefix_before"
+		},
+		{
+			"kind": "slot",
+			"name": "types",
+			"join": {
+				"previous": true,
+				"next": true
+			}
+		},
+		{
+			"kind": "seam",
+			"field": "union_type_prefix_after"
 		}
 	],
 	"update_expression_postfix": [

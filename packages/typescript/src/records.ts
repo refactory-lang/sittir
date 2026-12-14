@@ -671,18 +671,6 @@ export const records = {
 	ArrayTypeNode: { words: 3, builtWords: 3, element: { word: 2, width: 1, forms: 3, built: 2 } },
 	TupleTypeNode: { words: 3, builtWords: 3, tuple_type_members: { word: 2, width: 1, forms: 1, built: 2 } },
 	ReadonlyTypeNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, forms: 3, built: 2 } },
-	UnionTypeNode: {
-		words: 4,
-		builtWords: 4,
-		left: { word: 2, width: 1, forms: 3, built: 2 },
-		right: { word: 3, width: 1, forms: 3, built: 3 }
-	},
-	IntersectionTypeNode: {
-		words: 4,
-		builtWords: 4,
-		left: { word: 2, width: 1, forms: 3, built: 2 },
-		right: { word: 3, width: 1, forms: 3, built: 3 }
-	},
 	FunctionTypeNode: {
 		words: 5,
 		builtWords: 5,
@@ -1043,6 +1031,10 @@ export const records = {
 		async_: { word: 2, bit: 0 },
 		declarators: { word: 3, width: 1, run: 1, forms: 1, built: 3 }
 	},
+	UnionTypeListNode: { words: 3, builtWords: 3, types: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
+	UnionTypePrefixNode: { words: 3, builtWords: 3, types: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
+	IntersectionTypeListNode: { words: 3, builtWords: 3, types: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
+	IntersectionTypePrefixNode: { words: 3, builtWords: 3, types: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	SetterParametersNode: {
 		words: 4,
 		builtWords: 4,

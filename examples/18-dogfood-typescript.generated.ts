@@ -323,10 +323,7 @@ export function rebuildFormatGenerated() {
 			name: ts.build.identifier("rebaseTriviaItems"),
 			parameters: ts.build.formalParameters(ts.build.formalParametersElements(ts.build.requiredParameter({
 				name: ts.build.lhsExpression(ts.build.identifier("trivia")),
-				type: ts.build.typeAnnotation(ts.build.readonlyType(ts.build.unionType({
-					left: ts.build.arrayType(ts.build.identifier("FormatTrivia")),
-					right: ts.build.literalType(ts.kinds.Undefined),
-				}))),
+				type: ts.build.typeAnnotation(ts.build.unionTypeList(ts.build.readonlyType(ts.build.arrayType(ts.build.identifier("FormatTrivia"))), ts.build.literalType(ts.kinds.Undefined))),
 			}), ts.build.requiredParameter({
 				name: ts.build.lhsExpression(ts.build.identifier("editStart")),
 				type: ts.build.typeAnnotation(ts.kinds.NumberKeyword),
@@ -334,10 +331,7 @@ export function rebuildFormatGenerated() {
 				name: ts.build.lhsExpression(ts.build.identifier("delta")),
 				type: ts.build.typeAnnotation(ts.kinds.NumberKeyword),
 			}))),
-			returnType: ts.build.typeAnnotation(ts.build.unionType({
-				left: ts.build.arrayType(ts.build.identifier("FormatTrivia")),
-				right: ts.build.literalType(ts.kinds.Undefined),
-			})),
+			returnType: ts.build.typeAnnotation(ts.build.unionTypeList(ts.build.arrayType(ts.build.identifier("FormatTrivia")), ts.build.literalType(ts.kinds.Undefined))),
 			body: ts.build.statementBlock({
 				terminator: ts.kinds.AutomaticSemicolon,
 			}, ts.build.ifStatement({
@@ -406,13 +400,10 @@ export function rebuildFormatGenerated() {
 			name: ts.build.identifier("rebaseKinds"),
 			parameters: ts.build.formalParameters(ts.build.formalParametersElements(ts.build.requiredParameter({
 				name: ts.build.lhsExpression(ts.build.identifier("kinds")),
-				type: ts.build.typeAnnotation(ts.build.unionType({
-					left: ts.build.genericType({
-						name: ts.build.identifier("Record"),
-						typeArguments: ts.build.typeArguments(ts.kinds.StringKeyword, ts.build.identifier("FormatRecord")),
-					}),
-					right: ts.build.literalType(ts.kinds.Undefined),
-				})),
+				type: ts.build.typeAnnotation(ts.build.unionTypeList(ts.build.genericType({
+					name: ts.build.identifier("Record"),
+					typeArguments: ts.build.typeArguments(ts.kinds.StringKeyword, ts.build.identifier("FormatRecord")),
+				}), ts.build.literalType(ts.kinds.Undefined))),
 			}), ts.build.requiredParameter({
 				name: ts.build.lhsExpression(ts.build.identifier("editStart")),
 				type: ts.build.typeAnnotation(ts.kinds.NumberKeyword),
@@ -420,13 +411,10 @@ export function rebuildFormatGenerated() {
 				name: ts.build.lhsExpression(ts.build.identifier("delta")),
 				type: ts.build.typeAnnotation(ts.kinds.NumberKeyword),
 			}))),
-			returnType: ts.build.typeAnnotation(ts.build.unionType({
-				left: ts.build.genericType({
-					name: ts.build.identifier("Record"),
-					typeArguments: ts.build.typeArguments(ts.kinds.StringKeyword, ts.build.identifier("FormatRecord")),
-				}),
-				right: ts.build.literalType(ts.kinds.Undefined),
-			})),
+			returnType: ts.build.typeAnnotation(ts.build.unionTypeList(ts.build.genericType({
+				name: ts.build.identifier("Record"),
+				typeArguments: ts.build.typeArguments(ts.kinds.StringKeyword, ts.build.identifier("FormatRecord")),
+			}), ts.build.literalType(ts.kinds.Undefined))),
 			body: ts.build.statementBlock({
 				terminator: ts.kinds.AutomaticSemicolon,
 			}, ts.build.ifStatement({

@@ -314,7 +314,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[133, 'module'],
 	[134, '_statement'],
 	[135, '_simple_statements'],
-	[364, '_simple_statements'],
+	[366, '_simple_statements'],
 	[136, 'import_statement'],
 	[137, 'import_prefix'],
 	[138, 'relative_import'],
@@ -369,7 +369,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[187, 'dotted_name'],
 	[188, 'case_pattern'],
 	[189, '_simple_pattern'],
-	[363, '_simple_pattern'],
+	[365, '_simple_pattern'],
 	[190, 'case_as_pattern'],
 	[191, 'union_pattern'],
 	[192, 'dict_pattern'],
@@ -498,49 +498,50 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[315, 'type_param_type_var'],
 	[316, 'type_param_type_var_tuple'],
 	[317, 'type_param_param_spec'],
-	[318, 'constructor_declaration'],
-	[320, 'block_class_declaration'],
-	[321, 'suite_block_class_declaration'],
-	[322, 'decorated_definition_class_declaration'],
-	[323, 'module_repeat1'],
-	[324, 'import_prefix_repeat1'],
-	[325, '_import_list_repeat1'],
-	[326, '_match_block_repeat1'],
-	[327, 'try_statement_repeat1'],
-	[328, 'global_statement_repeat1'],
-	[329, 'decorated_definition_repeat1'],
-	[330, 'expression_list_repeat1'],
-	[331, 'union_pattern_repeat1'],
-	[332, '_parameters_repeat1'],
-	[333, '_patterns_repeat1'],
-	[334, 'comparison_operator_repeat1'],
-	[335, 'pattern_list_repeat1'],
-	[336, '_collection_elements_repeat1'],
-	[337, 'for_in_clause_repeat1'],
-	[338, 'concatenated_string_repeat1'],
-	[339, 'string_repeat1'],
-	[340, 'string_content_repeat1'],
-	[341, 'format_specifier_repeat1'],
-	[342, 'simple_statements_elements_repeat1'],
-	[343, 'with_clause_with_items_repeat1'],
-	[344, 'types_repeat1'],
-	[345, 'argument_list_elements_repeat1'],
-	[346, 'list_pattern_case_patterns_repeat1'],
-	[347, 'dict_pattern_elements_repeat1'],
-	[348, 'subscripts_repeat1'],
-	[349, 'dictionary_elements_repeat1'],
-	[350, 'type_params_items_repeat1'],
-	[351, '_tuple_pattern_elements_repeat1'],
-	[352, 'case_pattern_list_repeat1'],
-	[353, '_tuple_elements_repeat1'],
-	[354, '_print_arguments_repeat1'],
-	[355, 'class_pattern_arguments_repeat1'],
-	[356, 'comprehension_clauses_repeat1'],
-	[357, 'except_clause_exception_list_repeat1'],
-	[359, 'as_pattern_target'],
-	[360, 'format_expression'],
-	[361, 'method_declaration'],
-	[362, 'names'],
+	[319, 'constructor_declaration'],
+	[321, 'block_class_declaration'],
+	[322, 'suite_block_class_declaration'],
+	[323, 'decorated_definition_class_declaration'],
+	[324, 'module_repeat1'],
+	[325, 'import_prefix_repeat1'],
+	[326, '_import_list_repeat1'],
+	[327, '_match_block_repeat1'],
+	[328, 'try_statement_repeat1'],
+	[329, 'global_statement_repeat1'],
+	[330, 'decorated_definition_repeat1'],
+	[331, 'expression_list_repeat1'],
+	[332, 'union_pattern_repeat1'],
+	[333, '_parameters_repeat1'],
+	[334, '_patterns_repeat1'],
+	[335, 'comparison_operator_repeat1'],
+	[336, 'pattern_list_repeat1'],
+	[337, 'union_type_repeat1'],
+	[338, '_collection_elements_repeat1'],
+	[339, 'for_in_clause_repeat1'],
+	[340, 'concatenated_string_repeat1'],
+	[341, 'string_repeat1'],
+	[342, 'string_content_repeat1'],
+	[343, 'format_specifier_repeat1'],
+	[344, 'simple_statements_elements_repeat1'],
+	[345, 'with_clause_with_items_repeat1'],
+	[346, 'types_repeat1'],
+	[347, 'argument_list_elements_repeat1'],
+	[348, 'list_pattern_case_patterns_repeat1'],
+	[349, 'dict_pattern_elements_repeat1'],
+	[350, 'subscripts_repeat1'],
+	[351, 'dictionary_elements_repeat1'],
+	[352, 'type_params_items_repeat1'],
+	[353, '_tuple_pattern_elements_repeat1'],
+	[354, 'case_pattern_list_repeat1'],
+	[355, '_tuple_elements_repeat1'],
+	[356, '_print_arguments_repeat1'],
+	[357, 'class_pattern_arguments_repeat1'],
+	[358, 'comprehension_clauses_repeat1'],
+	[359, 'except_clause_exception_list_repeat1'],
+	[361, 'as_pattern_target'],
+	[362, 'format_expression'],
+	[363, 'method_declaration'],
+	[364, 'names'],
 	[65535, 'ERROR']
 ]);
 
@@ -681,7 +682,7 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[133, 'module'],
 	[134, '_statement'],
 	[135, '_simple_statements'],
-	[364, 'simple_statements'],
+	[366, 'simple_statements'],
 	[136, 'import_statement'],
 	[137, 'import_prefix'],
 	[138, 'relative_import'],
@@ -736,7 +737,7 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[187, 'dotted_name'],
 	[188, 'case_pattern'],
 	[189, '_simple_pattern'],
-	[363, 'simple_pattern'],
+	[365, 'simple_pattern'],
 	[190, 'case_as_pattern'],
 	[191, 'union_pattern'],
 	[192, 'dict_pattern'],
@@ -865,49 +866,50 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[315, 'type_param_type_var'],
 	[316, 'type_param_type_var_tuple'],
 	[317, 'type_param_param_spec'],
-	[318, 'constructor_declaration'],
-	[320, 'block_class_declaration'],
-	[321, 'suite_block_class_declaration'],
-	[322, 'decorated_definition_class_declaration'],
-	[323, 'module_repeat1'],
-	[324, 'import_prefix_repeat1'],
-	[325, '_import_list_repeat1'],
-	[326, '_match_block_repeat1'],
-	[327, 'try_statement_repeat1'],
-	[328, 'global_statement_repeat1'],
-	[329, 'decorated_definition_repeat1'],
-	[330, 'expression_list_repeat1'],
-	[331, 'union_pattern_repeat1'],
-	[332, '_parameters_repeat1'],
-	[333, '_patterns_repeat1'],
-	[334, 'comparison_operator_repeat1'],
-	[335, 'pattern_list_repeat1'],
-	[336, '_collection_elements_repeat1'],
-	[337, 'for_in_clause_repeat1'],
-	[338, 'concatenated_string_repeat1'],
-	[339, 'string_repeat1'],
-	[340, 'string_content_repeat1'],
-	[341, 'format_specifier_repeat1'],
-	[342, 'simple_statements_elements_repeat1'],
-	[343, 'with_clause_with_items_repeat1'],
-	[344, 'types_repeat1'],
-	[345, 'argument_list_elements_repeat1'],
-	[346, 'list_pattern_case_patterns_repeat1'],
-	[347, 'dict_pattern_elements_repeat1'],
-	[348, 'subscripts_repeat1'],
-	[349, 'dictionary_elements_repeat1'],
-	[350, 'type_params_items_repeat1'],
-	[351, '_tuple_pattern_elements_repeat1'],
-	[352, 'case_pattern_list_repeat1'],
-	[353, '_tuple_elements_repeat1'],
-	[354, '_print_arguments_repeat1'],
-	[355, 'class_pattern_arguments_repeat1'],
-	[356, 'comprehension_clauses_repeat1'],
-	[357, 'except_clause_exception_list_repeat1'],
-	[359, 'as_pattern_target'],
-	[360, 'format_expression'],
-	[361, 'method_declaration'],
-	[362, 'names'],
+	[319, 'constructor_declaration'],
+	[321, 'block_class_declaration'],
+	[322, 'suite_block_class_declaration'],
+	[323, 'decorated_definition_class_declaration'],
+	[324, 'module_repeat1'],
+	[325, 'import_prefix_repeat1'],
+	[326, '_import_list_repeat1'],
+	[327, '_match_block_repeat1'],
+	[328, 'try_statement_repeat1'],
+	[329, 'global_statement_repeat1'],
+	[330, 'decorated_definition_repeat1'],
+	[331, 'expression_list_repeat1'],
+	[332, 'union_pattern_repeat1'],
+	[333, '_parameters_repeat1'],
+	[334, '_patterns_repeat1'],
+	[335, 'comparison_operator_repeat1'],
+	[336, 'pattern_list_repeat1'],
+	[337, 'union_type_repeat1'],
+	[338, '_collection_elements_repeat1'],
+	[339, 'for_in_clause_repeat1'],
+	[340, 'concatenated_string_repeat1'],
+	[341, 'string_repeat1'],
+	[342, 'string_content_repeat1'],
+	[343, 'format_specifier_repeat1'],
+	[344, 'simple_statements_elements_repeat1'],
+	[345, 'with_clause_with_items_repeat1'],
+	[346, 'types_repeat1'],
+	[347, 'argument_list_elements_repeat1'],
+	[348, 'list_pattern_case_patterns_repeat1'],
+	[349, 'dict_pattern_elements_repeat1'],
+	[350, 'subscripts_repeat1'],
+	[351, 'dictionary_elements_repeat1'],
+	[352, 'type_params_items_repeat1'],
+	[353, '_tuple_pattern_elements_repeat1'],
+	[354, 'case_pattern_list_repeat1'],
+	[355, '_tuple_elements_repeat1'],
+	[356, '_print_arguments_repeat1'],
+	[357, 'class_pattern_arguments_repeat1'],
+	[358, 'comprehension_clauses_repeat1'],
+	[359, 'except_clause_exception_list_repeat1'],
+	[361, 'as_pattern_target'],
+	[362, 'format_expression'],
+	[363, 'method_declaration'],
+	[364, 'names'],
 	[65535, 'ERROR']
 ]);
 
@@ -1584,6 +1586,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.ComparisonOperatorRepeat1;
 		case 'pattern_list_repeat1':
 			return TSKindId.PatternListRepeat1;
+		case 'union_type_repeat1':
+			return TSKindId.UnionTypeRepeat1;
 		case '_collection_elements_repeat1':
 			return TSKindId._CollectionElementsRepeat1;
 		case 'for_in_clause_repeat1':
@@ -4191,30 +4195,20 @@ export interface GenericType {
 
 export interface UnionType {
 	readonly $type: TSKindId.UnionType;
-	readonly _left: Type;
-	readonly _right: Type;
+	readonly _types: NonEmptyArray<Type>;
 	readonly __slotNames__?: {
-		readonly _left: 'left';
-		readonly _right: 'right';
+		readonly _types: 'types';
 	};
 	readonly __inputHints__?: {
-		readonly left: Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType;
-		readonly right: Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType;
+		readonly types: NonEmptyArray<Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType>;
 	};
 	readonly __wrapperHints__?: {
-		readonly left: Type;
-		readonly right: Type;
-	};
-	readonly __looseHints__?: {
-		readonly left: readonly (Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType)[];
-		readonly right: readonly (Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType)[];
+		readonly types: Type;
 	};
 	readonly __slotHints__?: {
-		readonly left: SlotHint<NonNullable<T.UnionType.Config>['left']>;
-		readonly right: SlotHint<NonNullable<T.UnionType.Config>['right']>;
+		readonly types: SlotHint<NonEmptyArray<T.Type>, false, true>;
 	};
-	readonly left: () => Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType;
-	readonly right: () => Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType;
+	readonly types: () => NonEmptyArray<Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType>;
 }
 
 export interface ConstrainedType {
@@ -7723,9 +7717,43 @@ export namespace GenericType {
 export namespace UnionType {
 	export interface Hints {
 		readonly __optionsHint__?: {
-			readonly after?: WhitespaceKindId;
-			readonly before?: WhitespaceKindId;
-			readonly pipe?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+			readonly types?: {
+				readonly attribute?: { readonly after?: WhitespaceKindId };
+				readonly await?: { readonly after?: WhitespaceKindId };
+				readonly binaryOperator?: { readonly after?: WhitespaceKindId };
+				readonly booleanOperator?: { readonly after?: WhitespaceKindId };
+				readonly call?: { readonly after?: WhitespaceKindId };
+				readonly comparisonOperator?: { readonly after?: WhitespaceKindId };
+				readonly concatenatedString?: { readonly after?: WhitespaceKindId };
+				readonly conditionalExpression?: { readonly after?: WhitespaceKindId };
+				readonly constrainedType?: { readonly after?: WhitespaceKindId };
+				readonly dictionary?: { readonly after?: WhitespaceKindId };
+				readonly dictionaryComprehension?: { readonly after?: WhitespaceKindId };
+				readonly ellipsis?: { readonly after?: WhitespaceKindId };
+				readonly false?: { readonly after?: WhitespaceKindId };
+				readonly generatorExpression?: { readonly after?: WhitespaceKindId };
+				readonly genericType?: { readonly after?: WhitespaceKindId };
+				readonly lambdaExpression?: { readonly after?: WhitespaceKindId };
+				readonly list?: { readonly after?: WhitespaceKindId };
+				readonly listComprehension?: { readonly after?: WhitespaceKindId };
+				readonly memberType?: { readonly after?: WhitespaceKindId };
+				readonly namedExpression?: { readonly after?: WhitespaceKindId };
+				readonly none?: { readonly after?: WhitespaceKindId };
+				readonly notOperator?: { readonly after?: WhitespaceKindId };
+				readonly parenthesizedExpression?: { readonly after?: WhitespaceKindId };
+				readonly restPattern?: { readonly after?: WhitespaceKindId };
+				readonly separator?: {
+					readonly pipe?: { readonly after?: WhitespaceKindId; readonly before?: WhitespaceKindId };
+				};
+				readonly set?: { readonly after?: WhitespaceKindId };
+				readonly setComprehension?: { readonly after?: WhitespaceKindId };
+				readonly splatType?: { readonly after?: WhitespaceKindId };
+				readonly string?: { readonly after?: WhitespaceKindId };
+				readonly subscript?: { readonly after?: WhitespaceKindId };
+				readonly true?: { readonly after?: WhitespaceKindId };
+				readonly tuple?: { readonly after?: WhitespaceKindId };
+				readonly unaryOperator?: { readonly after?: WhitespaceKindId };
+			};
 		};
 	}
 }
@@ -8182,7 +8210,6 @@ export namespace Types {
 				readonly true?: { readonly after?: WhitespaceKindId };
 				readonly tuple?: { readonly after?: WhitespaceKindId };
 				readonly unaryOperator?: { readonly after?: WhitespaceKindId };
-				readonly unionType?: { readonly after?: WhitespaceKindId };
 			};
 		};
 	}
@@ -14696,9 +14723,18 @@ export namespace UnionType {
 	}
 	export type Loose = LooseFor<TSKindId.UnionType>;
 	export type LooseConfig = LooseConfigFor<TSKindId.UnionType>;
-	export type BuildArgs = [config: ConfigOf<T.UnionType>];
-	export type LooseArgs = [config: T.UnionType.Loose];
+	export type BuildArgs = [...children: NonEmptyArray<Admit<T.Type>>];
+	export type LooseArgs =
+		| [
+				...children: NonEmptyArray<
+					T.UnionType.Loose | LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+				>
+		  ]
+		| [children: Readonly<NonEmptyArray<LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
 	export type Kind = TSKindId.UnionType;
+	type NonEmptySlots = Proven<
+		[KeyRefusesEmpty<Config, 'types'>, KeyRefusesEmpty<LooseConfig, 'types'>, SetterRefusesEmpty<Bound, 'types'>]
+	>;
 }
 export namespace ConstrainedType {
 	export type Config = ConfigFor<TSKindId.ConstrainedType>;

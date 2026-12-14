@@ -311,6 +311,7 @@
 (generic_type (type_parameter (_) @typeArguments))
 ((generic_type (identifier) @_n (type_parameter (types . (type) @type .))) @type.nullable (#eq? @_n "Optional"))
 (union_type) @type.union
+(union_type (_) @types)
 (constrained_type) @type.constrained
 (member_type) @identifier.qualified
 (member_type base_type: (_) @qualifier)

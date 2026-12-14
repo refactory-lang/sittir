@@ -7078,24 +7078,20 @@ export function objectGenericType$with$typeParameter(this: WithMembers, ...args:
 	return callSetter(this, 'typeParameter', args);
 }
 
-export function buildUnionType<
-	LeftSlot extends T.UnionType.Config['left'],
-	RightSlot extends T.UnionType.Config['right']
->(config: RefusingConfig<T.UnionType.Config, { left: LeftSlot; right: RightSlot }>): T.UnionType.Bound;
-export function buildUnionType(config: T.UnionType.Config): T.UnionType.Bound {
-	currentHandle()?.admit?.(TSKindId.UnionType, [config]);
-	const _left = wrapHoisted(config.left, (v: never) => buildType(v), TSKindId.Type);
-	const _right = wrapHoisted(config.right, (v: never) => buildType(v), TSKindId.Type);
+export function buildUnionType<A extends NonEmptyArray<Admit<T.Type>>>(
+	...children: A & RefuseUndeclared<A>
+): T.UnionType.Bound;
+export function buildUnionType(...children: NonEmptyArray<Admit<T.Type>>): T.UnionType.Bound {
+	currentHandle()?.admit?.(TSKindId.UnionType, children);
+	const _types = children;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'union_type', { left: _left, right: _right });
+	if (handle !== undefined) admitChildren(handle, 'union_type', { types: _types });
 	const node = {
 		$type: TSKindId.UnionType as const,
-		_left,
-		_right,
+		_types,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		left: objectUnionType$left,
-		right: objectUnionType$right,
+		types: objectUnionType$types,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -7104,50 +7100,30 @@ export function buildUnionType(config: T.UnionType.Config): T.UnionType.Bound {
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
-		[INPUT]: config,
 		[WITH]: buildUnionType$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { left: objectUnionType$with$left, right: objectUnionType$with$right, [RECEIVER]: node };
+	node.$with = { types: objectUnionType$with$types, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.UnionType.Bound;
 }
 
 function buildUnionType$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const config = node[INPUT] as T.UnionType.Config;
 	switch (setter) {
-		case 'left':
+		case 'types':
 			return hoistedWith(
 				node,
-				'left',
-				'_left',
+				'types',
+				'_types',
 				'content',
 				false,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.UnionType.Config>['left']>) =>
-						rebuilt(node, handle, () => buildUnionType({ ...config, left: value }))
-					),
-				undefined,
-				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildType(v), TSKindId.Type)),
-				TSKindId.Type
-			);
-		case 'right':
-			return hoistedWith(
-				node,
-				'right',
-				'_right',
-				'content',
-				false,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.UnionType.Config>['right']>) =>
-						rebuilt(node, handle, () => buildUnionType({ ...config, right: value }))
+					applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
+						rebuilt(node, handle, () => buildUnionType(...restItems('types', vs)))
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildType(v), TSKindId.Type)),
@@ -7156,19 +7132,12 @@ function buildUnionType$with(node: Held, setter: string, args: readonly unknown[
 	}
 	throw new Error(`union_type has no $with.${setter}`);
 }
-const objectUnionType$left$hops: readonly HoistHop[] = [objectHop('content', '_content', false)];
-export function objectUnionType$left(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_left'), objectUnionType$left$hops, false);
+const objectUnionType$types$hops: readonly HoistHop[] = [objectHop('content', '_content', false)];
+export function objectUnionType$types(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlots(this, '_types'), objectUnionType$types$hops, true);
 }
-const objectUnionType$right$hops: readonly HoistHop[] = [objectHop('content', '_content', false)];
-export function objectUnionType$right(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_right'), objectUnionType$right$hops, false);
-}
-export function objectUnionType$with$left(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'left', args);
-}
-export function objectUnionType$with$right(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'right', args);
+export function objectUnionType$with$types(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'types', args);
 }
 
 export function buildConstrainedType<

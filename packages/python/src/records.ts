@@ -312,12 +312,7 @@ export const records = {
 		name: { word: 2, width: 1, forms: 1, built: 2 },
 		type_parameter: { word: 3, width: 1, forms: 1, built: 3 }
 	},
-	UnionTypeNode: {
-		words: 4,
-		builtWords: 4,
-		left: { word: 2, width: 1, forms: 1, built: 2 },
-		right: { word: 3, width: 1, forms: 1, built: 3 }
-	},
+	UnionTypeNode: { words: 3, builtWords: 3, types: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
 	ConstrainedTypeNode: {
 		words: 4,
 		builtWords: 4,
