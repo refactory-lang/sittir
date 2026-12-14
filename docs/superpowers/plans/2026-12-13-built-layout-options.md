@@ -245,6 +245,8 @@ Byte-identical.
 - [ ] **Step 5: Regenerate. Run `pnpm run validate:native` and compare with `validate history --diff`.** Rows move only where a declared run default reaches a built render that validation makes; list each.
 - [ ] **Step 6: Commit** (`feat: run defaults and the emitters' width, chosen against the census`).
 
+**Outcome at this PR (2026-12-13):** no width and no run default lower `differing`, so none is declared. Rust's differing items are 2,475 with no width, 4,008 at 120, 4,403 at 100 and 5,043 at 80. Typescript's are 2,495 with none and 2,811 at 100. The census's rust references are the emitters' own unwrapped output, and it compares one top-level item at a time, so it can't show a width's or a `source_file` run's effect. The counts go to the emitters plan's Task 4 notes, where rust's width (rustfmt's `max_width`) and the run defaults are chosen once the census's pin holds references they can be judged against.
+
 ### Task 8: Gate and PR
 
 - [ ] **Step 1: Three-way verification at the final head.**
