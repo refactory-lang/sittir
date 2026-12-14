@@ -247,6 +247,12 @@ What the census checked, so the task needs no new probe:
 
 ### Task 5: The projection emitter
 
+**Status:** not started. Executor: sittir-prototype, as its next work after the read's finish merges, on its own branch from `master` (the user, 2026-12-14: "Start now, in parallel"). Step 1 can start before that merge. It covers every grammar with bindings, Go and Java included, where this task says three.
+
+Until Task 6 lands, `portable/table.ts` is still shipped and still walked at run time, which the spec rules out. So from here on:
+- A build fix goes into the generated build only, not into the interpreter. Where the generated build is ahead, the comparison test lists the structure, as it lists `INTERPRETER_REFUSES`.
+- A read fix goes into the read routes codegen derives, which both readers take. It touches the interpreter only where the read would otherwise be wrong until this task lands.
+
 **Files:**
 - Create: `packages/codegen/src/emitters/overlays/portable/emit-project.ts`
 - Generated: `packages/<lang>/src/portable/project.ts`
@@ -260,6 +266,8 @@ What the census checked, so the task needs no new probe:
 - [ ] **Step 4: Measure** parse against parse-with-projection over the corpus, per grammar and storage, and put the ratios in the PR body. They don't gate.
 
 ### Task 6: The portable engine and the removals
+
+**Status:** not started. Executor: sittir-engine-api, as its own PR once Task 5 and the second vocabulary tooling PR have merged. That tooling PR closes the paths the generated build still leaves out. On `master` on 2026-12-14 those are `portable-emit-unfit-slot` rows: python 46, rust 133, typescript 74, go 95, java 66.
 
 **Files:**
 - Modify: `packages/common/src/create-engine.ts` (`api: 'portable'`), the generated descriptor's portable entry
@@ -275,6 +283,8 @@ What the census checked, so the task needs no new probe:
 - [ ] **Step 3: Three-way verification,** plus the workspace type-check. Commit.
 
 ### Task 7: Gates and ratchets
+
+**Status:** not started. Executor: sittir-engine-api, in Task 6's PR.
 
 - [ ] **Step 1: Retire the conformance mirror** (`tool portable-conformance` and its ceilings). The generated modules' type-check replaces it.
   - The mirror is today the only check of `packages/<lang>/tests/*.portable.test-d.ts`, which each package's `tsconfig.json` excludes. Those files move into a type-check lane the workspace type-check runs, and that lane fails if any of them is excluded from it, so retiring the mirror leaves no type test unchecked.
