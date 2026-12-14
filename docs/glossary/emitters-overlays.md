@@ -425,21 +425,65 @@ A structure whose path builds from a scalar (`builds`) takes its arm by its `$va
 
 A slot whose route is `nonEmpty` builds its items through `nonEmpty`, which refuses an empty list as `<path>.<slot> requires at least one element`. An arm whose builder takes options calls it with the slot values alone, so each option takes its preference default, except where the arm itself fills an option key (python's comprehension `for` sets `trailingComma` from its flag), which goes to the options argument, as the interpreter splits a frame by its builder's option keys. A flag that sets a delimiter on the arm's own list builder passes `{ delimiter }` before the elements when set (python's bare tuple `a, b,`); a flag that sets one on a list inside a slot is still refused. A list through a container that may be left out is left out when its first item is `undefined`, except on an `emptyContainer` route, where only an absent slot leaves the container out and `[]` builds it empty. A list slot that also seats a text outside its list container (python's wildcard import `*`) is left out, since its items are all built inside the container. Slots whose routes share their first step build that step's container once, holding each of them, as the interpreter's frames do: rust's `unsafe { a; b }` builds one `block` with its `statements` and `trailingExpression`. Inside it, a route with one step left is a list when its own seat holds many. An arm that fills a step directly and also builds through it fills one slot twice and is left out, except through a `merge` mount: where the arm's routes go on through one key by one mount's builder, one route fills that key whole and the table mounts one arm there, the arm builds both ways. A built node in the whole route goes through the holder's own builder, refusing the routes through the mount. A structure of the mounted arm's path goes through the mount's builder, with the mounted arm's slots read from that structure, its other members refused as `unrouted`, and the routes through the mount filled inside it (java's `a.<T>m()` builds `b.methodInvocation.arm({ object, property, typeArguments, arguments })`). An arm that falls short of that shape is left to the checks above. An arm with `spelled` tests owns the values they name. Where a slot's seats, or the root, don't take that arm, the arm choice first refuses a structure holding those values, with the interpreter's message naming the slots whose seats hold the arm; it never passes the structure to another arm.
 
-### `packages/codegen/src/emitters/overlays/portable/emit/build.ts::PinnedGap`
+### `packages/codegen/src/emitters/overlays/portable/emit/code.ts::PinnedGap`
 
 A construct the pinned builders can't express: a pinned builder refused what the emitter gave it. It is an `Unfit`, so the path it sits in is not generated, and the root reports it as `portable-emit-pinned-gap` instead of an unfit slot. There is no string or parsed-snippet fallback; the fix lands in `@sittir/typescript` and a later commit bumps the pin.
 
-### `packages/codegen/src/emitters/overlays/portable/emit/build.ts::pinnedGapsOf`
+### `packages/codegen/src/emitters/overlays/portable/emit/code.ts::pinnedGapsOf`
 
 The pinned builders as the emitter calls them: every builder, at any depth, rethrows its own refusal as a `PinnedGap` naming the construct (`b.arrowFunction.callSignature`) and the pinned sha. An `Unfit` passes through unchanged.
 
-### `packages/codegen/src/emitters/overlays/portable/emit/build.ts::regexOf`
+### `packages/codegen/src/emitters/overlays/portable/emit/code.ts::regexOf`
 
 The pinned builders' node for a seat's pattern: a regex literal when its source is ASCII (`isAscii`), else a parenthesized `new RegExp` over its source and flags as `stringOf` strings, which matches alike and has the same `source`. The same choice `regexLiteral` makes for emitters that write text.
 
-### `packages/codegen/src/emitters/overlays/portable/emit/build.ts::stringOf`
+### `packages/codegen/src/emitters/overlays/portable/emit/code.ts::stringOf`
 
 The pinned builders' single-quoted string of `text`: a backslash, a quote, a newline, a carriage return and a tab as their escape sequences, and each UTF-16 code unit past ASCII as a `\u` escape sequence (`unicodeEscape`), so the rendered string is ASCII and reads back as `text`. Every string the portable build emitter writes goes through it.
+
+### `packages/codegen/src/emitters/overlays/portable/emit/code.ts::codeKit`
+
+The syntax helpers every emitter that writes a module through the pinned builders shares, over the builders it is given (`pinnedGapsOf` of the pinned engine's): identifiers, member and call expressions, a builder reference under `b`, strings (`stringOf`), numbers, object literals with quoted keys only where a key is no identifier, binary, typeof and ternary expressions, `return`, blocks, `if`, `const` declarations, generic, union and `ReturnType` types, single-parameter arrow functions, `?? []` lists, `$flags` tests, one-member object types, `throw new Error`, and a value's kind (`number` or its `$type`). Each writes exactly the node its name says, so two emitters writing the same construct write the same text. Helpers that read an emitter's own input (a path's input type, the `uses` record) stay in that emitter.
+
+### `packages/codegen/src/emitters/overlays/portable/emit/code.ts::Unfit`
+
+An emitter's refusal of one construct of its input: the function or case holding it is not generated, and the emitter reports it instead of failing the module. `pinnedGapsOf` passes it through unchanged, so a refusal raised inside a builder call keeps its own message rather than becoming a `PinnedGap`.
+
+### `packages/codegen/src/emitters/overlays/portable/emit/code.ts::B`
+
+The pinned typescript builders (`PinnedBuilders`) an emitter writes its module through; the module's syntax types (`Expression`, `Statement`, `TypeNode` and the rest) are read off their parameters and returns, so an emitter's helpers type-check against the pinned build's declarations.
+
+### `packages/codegen/src/emitters/overlays/portable/emit/code.ts::Built`
+
+The node a pinned builder returns.
+
+### `packages/codegen/src/emitters/overlays/portable/emit/code.ts::Expression`
+
+Any expression the pinned builders take: what a pair's `value` takes.
+
+### `packages/codegen/src/emitters/overlays/portable/emit/code.ts::Primary`
+
+An expression a member access or a call can stand on: what a member expression's `object` takes.
+
+### `packages/codegen/src/emitters/overlays/portable/emit/code.ts::Argument`
+
+A call's argument: an `Expression` or a spread.
+
+### `packages/codegen/src/emitters/overlays/portable/emit/code.ts::Operand`
+
+An expression a binary expression takes on either side.
+
+### `packages/codegen/src/emitters/overlays/portable/emit/code.ts::Statement`
+
+The statements the emitters write: `return`, `const` declarations, `if`, `switch`, `throw`, blocks and type aliases.
+
+### `packages/codegen/src/emitters/overlays/portable/emit/code.ts::Consequence`
+
+A `Statement` an `if` takes as its consequence: any but a declaration.
+
+### `packages/codegen/src/emitters/overlays/portable/emit/code.ts::TypeNode`
+
+The types the emitters write: a type name, a generic, a literal, a union, a lookup, a `typeof` query, an object type or a readonly type.
 
 ### `packages/codegen/src/emitters/overlays/portable/covered.ts::FamilyCoverage`
 
