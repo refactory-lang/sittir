@@ -288,6 +288,16 @@ describe('applyPath()', () => {
 			expect(applyPath(rule, parsePath('static:'), { type: 'BLANK' })).toEqual(seq(choice({ type: 'BLANK' }, { type: 'BLANK' }), fld('body', sym('block'))));
 		});
 
+		it('applies a field segment on a node that is no field to every field of that name below it, through precedence and wrappers', () => {
+			const rule = { type: 'PREC_DYNAMIC', value: 1, content: seq(fld('value', sym('a')), blankChoice(fld('value', sym('b')))) };
+			expect(applyPath(rule, parsePath('value:'), sym('c'))).toEqual({ type: 'PREC_DYNAMIC', value: 1, content: seq(fld('value', sym('c')), blankChoice(fld('value', sym('c')))) });
+		});
+
+		it('does not reach a field of the name under a field of another name or behind a symbol', () => {
+			expect(() => applyPath(seq(fld('outer', fld('value', sym('a')))), parsePath('value:'), sym('c'))).toThrow(/path segment 'value:' names no field of this subtree/);
+			expect(() => applyPath(seq(sym('holder')), parsePath('value:'), sym('c'))).toThrow(/path segment 'value:' names no field of this subtree/);
+		});
+
 		it('throws when the field name at that position does not match', () => {
 			const rule = fld('name', sym('identifier'));
 			expect(() => applyPath(rule, [{ kind: 'fieldName', name: 'body' }], sym('new_identifier'))).toThrow(
