@@ -684,6 +684,22 @@ describe("a paired run's guards", () => {
 		expect(parse.decision).toBe('inconclusive');
 	});
 
+	it('runs on for a row that stops agreeing, even when the row that extended its series gives no ratio', async () => {
+		const order = featureOrder();
+		const h = harness({
+			time: () => 100,
+			rows: () => ['corpus.parseMs', 'corpus.renderMs'],
+			rowTime: (request, row) => {
+				if (!isFeature(request)) return 100;
+				const at = order(request);
+				if (row === 'corpus.parseMs') return at === 4 || at === 5 ? 100 : 105;
+				return at === 5 ? 0 : 100 * [1.05, 1.0, 1.04, 1.01][at - 1]!;
+			}
+		});
+		expect(await run(options(h.out), h.seams)).toBe(0);
+		expect(h.summary().rows.find((row) => row.row === 'corpus.parseMs')!.ratios).toHaveLength(9);
+	});
+
 	it("runs a borrowed floor's slower row on to nine pairs, and stops a faster one at three", async () => {
 		const h = harness({ time: (request) => (request.grammar === 'rust' && isFeature(request) ? 110 : 100) });
 		expect(await run(options(h.out, { grammars: ['regex', 'rust'] }), h.seams)).toBe(0);
@@ -802,6 +818,32 @@ describe('a finished run decided again', () => {
 		expect(again.changes).toEqual([]);
 		expect(again.summary.rows).toEqual(h.summary().rows);
 		expect(again.summary.values).toEqual(h.summary().values);
+	});
+
+	it('takes no noise from a later run that appended to the same history', async () => {
+		const h = harness({ time: (request) => (isFeature(request) ? 105 : 100) });
+		expect(await run(options(h.out), h.seams)).toBe(0);
+		copyFileSync(h.seams.history!, join(h.out, 'noise-history.jsonl'));
+		appendNoiseHistory(join(h.out, 'noise-history.jsonl'), Array.from({ length: 20 }, () => ({ at: '2999-01-01', cpu: 'test cpu', grammar: 'regex', row: 'corpus.parseMs', ratio: 1.2 })));
+		expect(redecidedInto(h.out).changes).toEqual([]);
+	});
+
+	it('finds its raw results when a directory above the run is itself called results', async () => {
+		const h = await borrowedSlower();
+		writeFileSync(join(h.out, 'receipts.json'), JSON.stringify(h.receipts().map((r) => ({ ...r, result: `/build/results${r.result}` }))));
+		expect(redecidedInto(h.out).changes).toEqual([]);
+	});
+
+	it('refuses a pair with one side missing, a row no receipt holds, and writing over the run it reads', async () => {
+		const h = await borrowedSlower();
+		const all = h.receipts();
+		const keep = (receipts: readonly Receipt[]) => writeFileSync(join(h.out, 'receipts.json'), JSON.stringify(receipts));
+		keep(all.filter((r) => r.aa || r.pair !== 1 || r.grammar !== 'rust' || r.version !== 'feature'));
+		expect(() => redecidedInto(h.out)).toThrow('pair 1 of corpus rust in feature/master has one side');
+		keep(all.filter((r) => r.aa || r.grammar !== 'rust'));
+		expect(() => redecidedInto(h.out)).toThrow('no receipt holds');
+		keep(all);
+		expect(() => redecide(h.out, h.out)).toThrow('the run it reads');
 	});
 
 	it('does not call a borrowed row slower when its series stopped short of nine pairs', async () => {

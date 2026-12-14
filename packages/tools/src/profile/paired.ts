@@ -370,7 +370,6 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	const floorFor = (kind: WorkerKind, grammar: string) => (row: string) => floorOf([...earlier, ...measuredNoise], controls.find((entry) => entry.kind === kind)!.grammar, grammar, row);
 	const series = async (kind: WorkerKind, grammar: string, comparison: Comparison, count: number): Promise<RowSummary[]> => {
 		const tally = new PairTally();
-		const settled = new Set<string>();
 		const floors = floorFor(kind, grammar);
 		let target = PAIRS_START;
 		let pair = 0;
@@ -380,9 +379,11 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 				continue;
 			}
 			if (tally.pairs < target) continue;
-			const open = tally.rows().filter((row) => !settled.has(row) && tally.rated(row) && floors(row).floor !== null);
-			for (const row of open) if (settles(tally.ratios(row), effectiveDelta(floors(row).floor), floors(row).borrowed)) settled.add(row);
-			target += open.some((row) => !settled.has(row)) ? morePairs(tally.pairs, 'inconclusive') : 0;
+			const open = tally.rows().some((row) => {
+				const { floor, borrowed } = floors(row);
+				return floor !== null && tally.rated(row) && !settles(tally.ratios(row), effectiveDelta(floor), borrowed);
+			});
+			target += open ? morePairs(tally.pairs, 'inconclusive') : 0;
 		}
 		if (tally.contaminated) contaminated.push({ kind, grammar, versus: comparison.name, reasons: tally.reasons });
 		values.add(kind, grammar, comparison, tally);
