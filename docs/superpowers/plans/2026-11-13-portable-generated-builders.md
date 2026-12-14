@@ -247,7 +247,7 @@ What the census checked, so the task needs no new probe:
 
 ### Task 5: The projection emitter
 
-**Status:** not started. Executor: sittir-prototype, as its next work after the read's finish merges, on its own branch from `master` (the user, 2026-12-14: "Start now, in parallel"). Step 1 can start before that merge. It covers every grammar with bindings, Go and Java included, where this task says three.
+**Status:** Step 1 is half done: sittir-prototype's `feat/portable-project` picks each node's path as today's classifier does, in python and typescript, in both storages. The slots, the getter case and its size are left. Executor: sittir-tooling from here on, once its PR that decides a benchmark row on every pair is open and the two finished runs are re-read (the user, 2026-12-14: "Yes, after the runner PR"), so that sittir-prototype goes back to the arena. It starts from that branch. It covers every grammar with bindings, Go and Java included, where this task says three.
 
 Until Task 6 lands, `portable/table.ts` is still shipped and still walked at run time, which the spec rules out. So from here on:
 - A build fix goes into the generated build only, not into the interpreter. Where the generated build is ahead, the comparison test lists the structure, as it lists `INTERPRETER_REFUSES`.
