@@ -109,8 +109,10 @@ pub struct Hydration<'a> {
     tree: &'a mut dyn HydrateInto,
     extras: Option<ExtraWalk>,
     /// The records whose walks are open, outermost first, each with the
-    /// run of its children as its walk has met them.
-    open: Vec<OpenRun>,
+    /// run of its children as its walk has met them, boxed so that opening
+    /// and closing a walk moves no run.
+    #[allow(clippy::vec_box, reason = "a run is a few hundred bytes, which a walk would otherwise move each time it opens and closes one")]
+    open: Vec<Box<OpenRun>>,
     /// The node the last `meet` met.
     met: Option<NodeFacts>,
     /// The node and its descendant index the walk about to draft a record
@@ -147,7 +149,8 @@ pub struct Hydration<'a> {
     places: bool,
     /// The runs whose walks ended, kept for their vectors' room
     /// (`OpenRun::reopened`).
-    spare: Vec<OpenRun>,
+    #[allow(clippy::vec_box, reason = "a run is a few hundred bytes, which a walk would otherwise move each time it opens and closes one")]
+    spare: Vec<Box<OpenRun>>,
     /// Where the walk keeps the read's root's starts (`SideRecord::starts`),
     /// in the order it placed each side and set each item apart.
     starts: Option<Vec<u32>>,
@@ -342,9 +345,9 @@ struct OpenRun {
 impl OpenRun {
     /// The run of the record at `at`, its vectors those of `spare`, a run
     /// whose walk ended, emptied.
-    fn reopened(spare: Option<OpenRun>, at: Address, entering: Option<(NodeIndex, NodeFacts)>, own: i32, within: bool) -> OpenRun {
+    fn reopened(spare: Option<Box<OpenRun>>, at: Address, entering: Option<(NodeIndex, NodeFacts)>, own: i32, within: bool) -> Box<OpenRun> {
         let Some(mut run) = spare else {
-            return OpenRun { at, index: entering.map(|(index, _)| index), facts: entering.map(|(_, facts)| facts), entries: Vec::new(), rows: Vec::new(), last: None, early: Vec::new(), beside: Vec::new(), passes: Vec::new(), met: Vec::new(), depth: own, own, within, units: Vec::new(), numbers: Vec::new(), numbered: false, at_site: None, cell: None, named: Vec::new(), apart: Vec::new(), tops: Vec::new() };
+            return Box::new(OpenRun { at, index: entering.map(|(index, _)| index), facts: entering.map(|(_, facts)| facts), entries: Vec::new(), rows: Vec::new(), last: None, early: Vec::new(), beside: Vec::new(), passes: Vec::new(), met: Vec::new(), depth: own, own, within, units: Vec::new(), numbers: Vec::new(), numbered: false, at_site: None, cell: None, named: Vec::new(), apart: Vec::new(), tops: Vec::new() });
         };
         run.entries.clear();
         run.rows.clear();
@@ -357,7 +360,9 @@ impl OpenRun {
         run.named.clear();
         run.apart.clear();
         run.tops.clear();
-        OpenRun { at, index: entering.map(|(index, _)| index), facts: entering.map(|(_, facts)| facts), last: None, depth: own, own, within, numbered: false, at_site: None, cell: None, ..run }
+        (run.at, run.index, run.facts, run.last) = (at, entering.map(|(index, _)| index), entering.map(|(_, facts)| facts), None);
+        (run.depth, run.own, run.within, run.numbered, run.at_site, run.cell) = (own, own, within, false, None, None);
+        run
     }
 
     /// Whether the record's slot and its kind state every fact of its node,
@@ -1274,7 +1279,7 @@ impl<'a> Hydration<'a> {
     ///
     /// What the arena refuses.
     pub fn finish(&mut self, draft: Draft, span: Span, side: SideRecord, kind: KindId) -> Result<Hydrated, HydrateError> {
-        let opened = |open: &[OpenRun], at: Address| open.iter().rposition(|open| open.at == at);
+        let opened = |open: &[Box<OpenRun>], at: Address| open.iter().rposition(|open| open.at == at);
         while let Some(&(error, _, error_span)) = self.errors.last() {
             if opened(&self.open, error.at) <= opened(&self.open, draft.at) {
                 break;
@@ -1660,7 +1665,7 @@ mod tests {
     /// A run whose entries are child records at its top, in the order the
     /// walk met them, each named by the cell at the site (word, item) `sites`
     /// gives it.
-    fn run_naming(sites: &[(u32, u32)]) -> OpenRun {
+    fn run_naming(sites: &[(u32, u32)]) -> Box<OpenRun> {
         let mut run = OpenRun::reopened(None, Address(1), None, 0, false);
         for (at, &(word, item)) in (0..).zip(sites) {
             let record = Address(100 + at);
@@ -1674,7 +1679,7 @@ mod tests {
 
     /// Which entries of `run` its cells state in their place once it leaves
     /// out those of `shape`.
-    fn left_out(mut run: OpenRun, shape: RecordShape) -> Vec<bool> {
+    fn left_out(mut run: Box<OpenRun>, shape: RecordShape) -> Vec<bool> {
         run.leave_named_out(Some(shape), false);
         run.beside.iter().map(|beside| beside.in_cell).collect()
     }
