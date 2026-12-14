@@ -5645,6 +5645,42 @@
         }
       ]
     },
+    "key_value_pattern": {
+      "vocab": "pattern.object.pair",
+      "read": [
+        {
+          "vocab": "pattern.object.pair",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "key",
+          "route": "slot",
+          "slot": "key",
+          "path": [
+            {
+              "owner": "key_value_pattern",
+              "slot": "key"
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "route": "slot",
+          "slot": "value",
+          "path": [
+            {
+              "owner": "key_value_pattern",
+              "slot": "value"
+            }
+          ]
+        }
+      ]
+    },
     "keyword_argument": {
       "vocab": "argument.named",
       "read": [
@@ -9490,14 +9526,14 @@
       },
       {
         "depth": 2,
-        "paths": 71,
+        "paths": 72,
         "kinds": 73,
         "refinements": 1
       },
       {
         "depth": 3,
-        "paths": 66,
-        "kinds": 57,
+        "paths": 67,
+        "kinds": 58,
         "refinements": 38
       },
       {

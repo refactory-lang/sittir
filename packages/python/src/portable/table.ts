@@ -14065,6 +14065,48 @@ export const build: PortableBuildTable = {
 				},
 				{
 					kind: 298,
+					builder: 'keyValuePattern.negative',
+					mounted: {
+						call: 'keyed',
+						key: 'key',
+						seats: 'direct',
+						holder: 193
+					},
+					slots: [
+						{
+							name: 'value',
+							steps: [
+								{
+									key: 'value'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [298, 'value'],
+									kinds: [90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 259, 260, 293, 294, 295, 296, 297]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big'
+							}
+						}
+					],
+					presets: [],
+					flags: {},
+					when: [
+						{
+							absent: [],
+							required: ['value']
+						}
+					],
+					holders: [[193, 'key']]
+				},
+				{
+					kind: 298,
 					builder: 'keywordPattern.negative',
 					mounted: {
 						call: 'keyed',
@@ -16161,6 +16203,108 @@ export const build: PortableBuildTable = {
 					presets: [],
 					flags: {},
 					when: []
+				}
+			]
+		},
+		'pattern.object.pair': {
+			root: true,
+			arms: [
+				{
+					kind: 193,
+					builder: 'keyValuePattern',
+					slots: [
+						{
+							name: 'key',
+							steps: [
+								{
+									key: 'key'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [193, 'key'],
+									kinds: [
+										68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196,
+										251, 252, 259, 260, 284, 285, 290, 293, 294, 295, 296, 297, 298
+									],
+									tokens: {
+										_: 290
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'value',
+							steps: [
+								{
+									key: 'value',
+									stored: '_value'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [193, 'value'],
+									kinds: []
+								},
+								{
+									at: [188, 'content'],
+									kinds: [190, 194],
+									within: [
+										{
+											builder: 'casePattern',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [189, 'content'],
+									kinds: [
+										68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196,
+										251, 252, 259, 260, 284, 285, 290, 293, 294, 295, 296, 297, 298
+									],
+									tokens: {
+										_: 290
+									},
+									within: [
+										{
+											builder: 'casePattern',
+											key: 'content'
+										},
+										{
+											builder: 'simplePattern',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					flags: {},
+					when: [
+						{
+							absent: [],
+							required: ['key', 'value']
+						}
+					]
 				}
 			]
 		},

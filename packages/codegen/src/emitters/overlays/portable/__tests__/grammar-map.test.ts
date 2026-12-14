@@ -116,21 +116,6 @@ describe('emitGrammarMap, python', () => {
 		expect(armsAt(map, 'expression.interpolation.conversion', 'formatSpec')).toEqual(['never']);
 	});
 
-	it('registers the unclaimed kinds a read seat holds as their low-level nodes, and admits them by name', () => {
-		expect(armsAt(map, 'pattern.map', 'elements')).toEqual([
-			'V.Read<PythonMap, "pattern.rest.map">',
-			'V.Unmapped<"python:key_value_pattern">'
-		]);
-		const registry = map.slice(map.indexOf('declare module "@sittir/types/vocabulary" {'));
-		expect(registry.trimEnd().split('\n')).toEqual([
-			'declare module "@sittir/types/vocabulary" {',
-			'\tinterface UnmappedKinds {',
-			'\t\treadonly "python:key_value_pattern": T.KeyValuePattern.Parsed;',
-			'\t}',
-			'}'
-		]);
-	});
-
 	it('reads a capture by the kind its pattern pins, not by the whole slot it sits in', () => {
 		const doc = armsAt(map, 'declaration.type.class', 'doc');
 		expect(doc.some((arm) => arm.includes('"literal.string'))).toBe(true);
@@ -192,6 +177,19 @@ describe('emitGrammarMap, typescript', () => {
 	beforeAll(async () => {
 		map = await mapOf('typescript');
 	}, 120_000);
+
+	it('registers the unclaimed kinds a read seat holds as their low-level nodes, and admits them by name', () => {
+		expect(armsAt(map, 'clause.extends', 'types')).toEqual(['V.Unmapped<"typescript:extends_clause_single">']);
+		const registry = map.slice(map.indexOf('declare module "@sittir/types/vocabulary" {'));
+		expect(registry.trimEnd().split('\n')).toEqual([
+			'declare module "@sittir/types/vocabulary" {',
+			'\tinterface UnmappedKinds {',
+			'\t\treadonly "typescript:extends_clause_single": T.ExtendsClauseSingle.Parsed;',
+			'\t\treadonly "typescript:type_query_subscript_expression": T.TypeQuerySubscriptExpression.Parsed;',
+			'\t}',
+			'}'
+		]);
+	});
 
 	it('overrides no slot of a path the vocabulary declares as text', () => {
 		expect(entryOf(map, 'expression.call.import')?.split('\n').slice(1)).toEqual(['\t\t\treadonly $text: PortableTexts["expression.call.import"];']);

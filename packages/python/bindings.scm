@@ -285,6 +285,8 @@
 (union_pattern) @pattern.or
 (union_pattern simple_pattern: (_) @patterns)
 (dict_pattern) @pattern.dict
+(key_value_pattern) @pattern.object.pair
+(key_value_pattern key: (_) @key value: (_) @value)
 (splat_pattern_list) @pattern.splat
 (splat_pattern_list name: (_) @pattern)
 (splat_pattern_dictionary) @pattern.splat.dictionary

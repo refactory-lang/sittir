@@ -44,12 +44,6 @@ describe('exactSlotsOf', () => {
 		expect(setAt('attribute', 'path').kinds).toEqual(['identifier', 'identifier.qualified']);
 	});
 
-	it('puts an unclaimed kind in unmapped and never in raw', () => {
-		const set = setIn(python, 'pattern.map', 'elements');
-		expect(set.unmapped).toContain('python:key_value_pattern');
-		expect(set.raw.map((arm) => arm.kind)).not.toContain('key_value_pattern');
-	});
-
 	it('makes a kind with a flag no arm builds a raw arm with reason flags, in the per-kind group', () => {
 		const arm = setAt('type.array', 'length').raw.find((candidate) => candidate.kind === 'char_literal_plain');
 		expect(arm?.reasons).toContain('flags');
@@ -135,6 +129,12 @@ describe('exactSlotsOf, typescript', () => {
 		const kinds = setIn(typescript, 'clause.case.switch', 'statements').raw.map((arm) => arm.kind);
 		expect(kinds).not.toContain('lexical_declaration');
 		expect(kinds).not.toContain('export_statement_default_declaration');
+	});
+
+	it('puts an unclaimed kind in unmapped and never in raw', () => {
+		const set = setIn(typescript, 'clause.extends', 'types');
+		expect(set.unmapped).toContain('typescript:extends_clause_single');
+		expect(set.raw.map((arm) => arm.kind)).not.toContain('extends_clause_single');
 	});
 
 	it('reads an alias that only relaxes the identifier it holds as that identifier, while a kind with a slot no claim reads stays raw', () => {

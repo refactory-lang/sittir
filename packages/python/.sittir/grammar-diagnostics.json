@@ -576,22 +576,6 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.rest.map.pattern: expression.member is a path the slot's type admits that arm 303's seats don't place, though another arm of pattern.rest.map does"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "pattern.rest.map.pattern: expression.subscript is a path the slot's type admits that arm 303's seats don't place, though another arm of pattern.rest.map does"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
     "message": "pattern.rest.pattern: expression.member is a path the slot's type admits that arm 302's seats don't place, though another arm of pattern.rest does"
   },
   {
@@ -601,6 +585,22 @@
     "severity": "warning",
     "canProceed": true,
     "message": "pattern.rest.pattern: expression.subscript is a path the slot's type admits that arm 302's seats don't place, though another arm of pattern.rest does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.rest.map.pattern: expression.member is a path the slot's type admits that arm 303's seats don't place, though another arm of pattern.rest.map does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.rest.map.pattern: expression.subscript is a path the slot's type admits that arm 303's seats don't place, though another arm of pattern.rest.map does"
   },
   {
     "scope": "grammar",
@@ -992,6 +992,6 @@
     "code": "portable-emit-type",
     "severity": "warning",
     "canProceed": true,
-    "message": "portable/build.ts:91494: TS2345 Argument of type '[{ code: LeafLiteral<TSKindId.Identifier> | Bound | Parsed; globals: number | NamedExpression.Bound | NotOperator.Bound | BooleanOperator.Bound | BinaryOperator.Bound | UnaryOperator.Bound | ... 72 more ... | undefined; locals: number | ... 77 more ... | undefined; }]' is not assignable to parameter of type '[config: { readonly code: ConfigFieldValue<ExecStatement, \"code\">; readonly globals?: ConfigFieldValue<ExecStatement, \"globals\">; readonly locals?: ConfigFieldValue<...>; } & ..., options?: unknown] | ...'."
+    "message": "portable/build.ts:92139: TS2345 Argument of type '[{ code: LeafLiteral<TSKindId.Identifier> | Bound | Parsed; globals: number | NamedExpression.Bound | NotOperator.Bound | BooleanOperator.Bound | BinaryOperator.Bound | UnaryOperator.Bound | ... 72 more ... | undefined; locals: number | ... 77 more ... | undefined; }]' is not assignable to parameter of type '[config: { readonly code: ConfigFieldValue<ExecStatement, \"code\">; readonly globals?: ConfigFieldValue<ExecStatement, \"globals\">; readonly locals?: ConfigFieldValue<...>; } & ..., options?: unknown] | ...'."
   }
 ]

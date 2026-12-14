@@ -498,6 +498,7 @@ export interface PortableIds {
 		| TSKindId.IntegerLegacyOctalPlain
 		| TSKindId.IntegerOctalLong
 		| TSKindId.IntegerOctalPlain
+		| TSKindId.KeyValuePattern
 		| TSKindId.KeywordPattern
 		| TSKindId.ListPattern
 		| TSKindId.RestPattern
@@ -554,6 +555,8 @@ export interface PortableIds {
 		| TSKindId.StringFragment
 		| TSKindId.True;
 	'pattern.map': TSKindId.DictPattern;
+	'pattern.object': TSKindId.KeyValuePattern;
+	'pattern.object.pair': TSKindId.KeyValuePattern;
 	'pattern.or': TSKindId.UnionPattern;
 	'pattern.rest':
 		| TSKindId.MapRestPattern
@@ -1010,6 +1013,8 @@ export interface PortableTexts {
 	'pattern.list': never;
 	'pattern.literal': never;
 	'pattern.map': never;
+	'pattern.object': never;
+	'pattern.object.pair': never;
 	'pattern.or': never;
 	'pattern.rest': never;
 	'pattern.rest.map': never;
@@ -1524,6 +1529,7 @@ export interface PortableKindsAt {
 		readonly list: PortableKindsAt['pattern.list'];
 		readonly literal: PortableKindsAt['pattern.literal'];
 		readonly map: PortableKindsAt['pattern.map'];
+		readonly object: PortableKindsAt['pattern.object'];
 		readonly or: PortableKindsAt['pattern.or'];
 		readonly rest: PortableKindsAt['pattern.rest'];
 		readonly struct: PortableKindsAt['pattern.struct'];
@@ -1551,6 +1557,8 @@ export interface PortableKindsAt {
 	'pattern.list': { readonly $path: 'pattern.list' };
 	'pattern.literal': { readonly $namespace: 'pattern.literal' };
 	'pattern.map': { readonly $path: 'pattern.map' };
+	'pattern.object': { readonly $path: 'pattern.object'; readonly pair: PortableKindsAt['pattern.object.pair'] };
+	'pattern.object.pair': { readonly $path: 'pattern.object.pair' };
 	'pattern.or': { readonly $path: 'pattern.or' };
 	'pattern.rest': { readonly $path: 'pattern.rest'; readonly map: PortableKindsAt['pattern.rest.map'] };
 	'pattern.rest.map': { readonly $path: 'pattern.rest.map' };
@@ -2877,6 +2885,7 @@ export interface PortableIsAt {
 		readonly list: PortableIsAt['pattern.list'];
 		readonly literal: PortableIsAt['pattern.literal'];
 		readonly map: PortableIsAt['pattern.map'];
+		readonly object: PortableIsAt['pattern.object'];
 		readonly or: PortableIsAt['pattern.or'];
 		readonly rest: PortableIsAt['pattern.rest'];
 		readonly struct: PortableIsAt['pattern.struct'];
@@ -2937,6 +2946,18 @@ export interface PortableIsAt {
 		PortableTexts['pattern.literal']
 	> & {};
 	'pattern.map': PortableGuard<PortableIds['pattern.map'], PythonNode, TSKindId, PortableTexts['pattern.map']> & {};
+	'pattern.object': PortableGuard<
+		PortableIds['pattern.object'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['pattern.object']
+	> & { readonly pair: PortableIsAt['pattern.object.pair'] };
+	'pattern.object.pair': PortableGuard<
+		PortableIds['pattern.object.pair'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['pattern.object.pair']
+	> & {};
 	'pattern.or': PortableGuard<PortableIds['pattern.or'], PythonNode, TSKindId, PortableTexts['pattern.or']> & {};
 	'pattern.rest': PortableGuard<PortableIds['pattern.rest'], PythonNode, TSKindId, PortableTexts['pattern.rest']> & {
 		readonly map: PortableIsAt['pattern.rest.map'];
@@ -3805,6 +3826,7 @@ const table: PortableTable = {
 				TSKindId.IntegerLegacyOctalPlain,
 				TSKindId.IntegerOctalLong,
 				TSKindId.IntegerOctalPlain,
+				TSKindId.KeyValuePattern,
 				TSKindId.KeywordPattern,
 				TSKindId.ListPattern,
 				TSKindId.RestPattern,
@@ -3874,6 +3896,8 @@ const table: PortableTable = {
 			targets: ['literal']
 		},
 		'pattern.map': { ids: [TSKindId.DictPattern], exact: true },
+		'pattern.object': { ids: [TSKindId.KeyValuePattern], exact: true },
+		'pattern.object.pair': { ids: [TSKindId.KeyValuePattern], exact: true },
 		'pattern.or': { ids: [TSKindId.UnionPattern], exact: true },
 		'pattern.rest': {
 			ids: [TSKindId.MapRestPattern, TSKindId.RestPattern, TSKindId.SplatPatternDictionary, TSKindId.SplatPatternList],
@@ -4639,6 +4663,7 @@ const table: PortableTable = {
 		[TSKindId.IntegerOctalLong]: [{ path: 'literal.number.integer.big.octal', within: [], test: [] }],
 		[TSKindId.IntegerOctalPlain]: [{ path: 'literal.number.integer.octal', within: [], test: [] }],
 		[TSKindId.Interpolation]: [{ path: 'expression.interpolation', within: [], test: [] }],
+		[TSKindId.KeyValuePattern]: [{ path: 'pattern.object.pair', within: [], test: [] }],
 		[TSKindId.KeywordArgument]: [{ path: 'argument.named', within: [], test: [] }],
 		[TSKindId.KeywordPattern]: [{ path: 'pattern.struct.field', within: [], test: [] }],
 		[TSKindId.LambdaExpression]: [{ path: 'expression.lambda', within: [], test: [] }],

@@ -20,11 +20,5 @@ export namespace Pattern {
 			readonly left: Slot<G, K, 'left', V.Pattern.Any<G> | string>;
 			readonly right: Slot<G, K, 'right', V.Expression.Any<G>>;
 		}
-		export interface Pair<G extends GrammarMap, K extends Under<'pattern.object.pair'> = 'pattern.object.pair'> extends SubKindOf<V.Pattern.Object<G, K>> {
-			// claimed by t
-			readonly $path: K;
-			readonly key: Slot<G, K, 'key', V.Expression.Any<G> | string>;
-			readonly value?: Slot<G, K, 'value', V.Pattern.AnyWithExpression<G>>;
-		}
 	}
 }

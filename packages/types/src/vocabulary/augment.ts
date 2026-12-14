@@ -4859,7 +4859,7 @@ declare module './pattern.ts' {
 			interface Pair<
 				G extends GrammarMap,
 				K extends gate.Under<'pattern.object.pair'> = 'pattern.object.pair'
-			> extends objectPatterns.Pattern.Object.Pair<G, K> {
+			> extends keyValuePairs.Pattern.Object.Pair<G, K> {
 				readonly computed?: gate.In<G, features.ComputedKeys, computedKeys.Pattern.Object.Pair<G, K>['computed']>;
 			}
 			type Any<G extends GrammarMap> = V.Pattern.Object<G> | V.Pattern.Object.Assignment<G> | V.Pattern.Object.Pair<G>;
@@ -7234,7 +7234,7 @@ declare module './map.ts' {
 		readonly 'pattern.mutable': gate.In<G, features.RustDeclarations, V.Pattern.Mutable<G>>;
 		readonly 'pattern.object': gate.In<G, features.ObjectPatterns, V.Pattern.Object<G>>;
 		readonly 'pattern.object.assignment': gate.In<G, features.ObjectPatterns, V.Pattern.Object.Assignment<G>>;
-		readonly 'pattern.object.pair': gate.In<G, features.ObjectPatterns, V.Pattern.Object.Pair<G>>;
+		readonly 'pattern.object.pair': gate.In<G, features.KeyValuePairs, V.Pattern.Object.Pair<G>>;
 		readonly 'pattern.or': gate.In<G, features.MatchExpressions, V.Pattern.Or<G>>;
 		readonly 'pattern.parenthesized': gate.In<G, features.TuplePatterns, V.Pattern.Parenthesized<G>>;
 		readonly 'pattern.range': gate.In<G, features.RangeExpressions, V.Pattern.Range<G>>;

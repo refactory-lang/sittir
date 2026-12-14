@@ -45,12 +45,41 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['C16', 'try:\n    pass\nexcept* E:\n    pass\n', 'clause.catch', { type: 'E', $modifiers: ['group'] }, ['$flags']],
 	['Y14', 'match x:\n    case A | B | C:\n        pass\n', 'pattern.or', { patterns: [expect.objectContaining({ name: 'A' }), expect.objectContaining({ name: 'B' }), expect.objectContaining({ name: 'C' })] }, ['left', 'right']],
 	['Y20', 'with a as b:\n    pass\n', 'element.resource', { value: 'a', target: 'b' }, []],
-	['Y20', 'try:\n    pass\nexcept E as e:\n    pass\n', 'clause.catch', { type: 'E', name: 'e' }, []]
+	['Y20', 'try:\n    pass\nexcept E as e:\n    pass\n', 'clause.catch', { type: 'E', name: 'e' }, []],
+	[
+		'Y21',
+		'match x:\n    case {"k": v, **rest}:\n        pass\n',
+		'pattern.map',
+		{ elements: [{ $path: 'pattern.object.pair', key: { $path: 'literal.string' }, value: { name: 'v' } }, { $path: 'pattern.rest.map', pattern: 'rest' }] },
+		[]
+	],
+	[
+		'Y21',
+		'match x:\n    case {1 + 2j: v, a.b: w, -1: z}:\n        pass\n',
+		'pattern.map',
+		{
+			elements: [
+				{ $path: 'pattern.object.pair', key: { $path: 'pattern.complex.add' }, value: { name: 'v' } },
+				{ $path: 'pattern.object.pair', key: { $path: 'identifier.qualified', name: 'b' }, value: { name: 'w' } },
+				{ $path: 'pattern.object.pair', key: { $path: 'literal.number.negative' }, value: { name: 'z' } }
+			]
+		},
+		[]
+	]
 ];
 
 const refused: ReadonlyArray<readonly [row: string, source: string]> = [
 	['Y20', 'x = a as b\n'],
-	['Y20', 'f(a as b)\n']
+	['Y20', 'f(a as b)\n'],
+	['Y21', 'match x:\n    case {**rest, "k": v}:\n        pass\n'],
+	['Y21', 'match x:\n    case {**a, **b}:\n        pass\n'],
+	['Y28', 'match x:\n    case {_: v}:\n        pass\n'],
+	['Y28', 'match x:\n    case {[1]: v}:\n        pass\n'],
+	['Y28', 'match x:\n    case {(1, 2): v}:\n        pass\n'],
+	['Y28', 'match x:\n    case {1 | 2: v}:\n        pass\n'],
+	['Y28', 'match x:\n    case {C(): v}:\n        pass\n'],
+	['Y28', 'match x:\n    case {{}: v}:\n        pass\n'],
+	['Y28', 'match x:\n    case {a: v}:\n        pass\n']
 ];
 
 const normalized: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>, built: string]> = [

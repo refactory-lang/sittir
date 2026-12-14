@@ -1141,7 +1141,7 @@ export const vocabularyPathFeatures: Readonly<Record<string, string>> = Object.f
 	'pattern.mutable': 'RustDeclarations',
 	'pattern.object': 'ObjectPatterns',
 	'pattern.object.assignment': 'ObjectPatterns',
-	'pattern.object.pair': 'ObjectPatterns',
+	'pattern.object.pair': 'KeyValuePairs',
 	'pattern.or': 'MatchExpressions',
 	'pattern.parenthesized': 'TuplePatterns',
 	'pattern.range': 'RangeExpressions',
