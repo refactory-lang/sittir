@@ -122,10 +122,11 @@ pub(crate) mod mask {
     pub const TEXT_REFS: u32 = 1 << 26;
     pub const BREAKS_LF: u32 = 1 << 27;
     pub const AT_SITE: u32 = 1 << 28;
+    pub const UNITS: u32 = 1 << 29;
     /// The fields of a side record of rows (`RowFields`), which holds no
     /// other field.
     pub const ROWS: u32 = LEADING | TRAILING | INNER | SITES | NEXT;
-    pub const ALL: u32 = (1 << 29) - 1;
+    pub const ALL: u32 = (1 << 30) - 1;
 }
 
 /// A side record of rows: the side record it was written over, which holds
@@ -830,6 +831,11 @@ const READ_SIDE_WORDS: u32 = 4;
 /// What a side record holds.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct SideRecord {
+    /// A parsed record's units, by site: a head word, their count with
+    /// `UNITS_WIDE` set for a wide table, then each unit's offset from the
+    /// record's start above its length, 16 bits each, or a wide table's
+    /// start and end.
+    pub units: Vec<u32>,
     /// A parsed record's span: a slice `TextRef` of the blank kind naming
     /// its read's source entry, extended from 65,534 bytes. Its kind is its
     /// record header's.
@@ -1158,6 +1164,10 @@ impl SideRecord {
             words(&[u32::try_from(self.text_refs.len()).map_err(|_| ArenaError::Full)?]);
             words(&self.text_refs);
         }
+        if !self.units.is_empty() {
+            flags |= mask::UNITS;
+            words(&self.units);
+        }
         Ok(flags)
     }
 
@@ -1321,6 +1331,11 @@ impl SideRecord {
                 Field::Starts(starts) => found.starts = Some(starts),
                 Field::SpansAndStarts(at) => record.spans_and_starts = Some(Address(at)),
                 Field::TextRefs(chunks) => record.text_refs = chunks.to_vec(),
+                Field::Units(head, held) => {
+                    record.units.clear();
+                    record.units.push(head);
+                    record.units.extend_from_slice(held);
+                }
             }
             Ok(())
         })?;
@@ -1677,6 +1692,7 @@ enum Field<'a> {
     Starts(StartsAt),
     SpansAndStarts(u32),
     TextRefs(&'a [u32]),
+    Units(u32, &'a [u32]),
 }
 
 /// Hands `visit` each field the mask `flags` names, in the order the side
@@ -1779,8 +1795,17 @@ fn each_field<'a>(fields: &mut Fields<'a>, at: Address, flags: u32, mut visit: i
         }
         visit(Field::TextRefs(fields.take(len)?))?;
     }
+    if has(mask::UNITS) {
+        let [head] = fields.array()?;
+        let count = head & !UNITS_WIDE;
+        let held = fields.take(if head & UNITS_WIDE == 0 { count } else { count * 2 })?;
+        visit(Field::Units(head, held))?;
+    }
     Ok(())
 }
+
+/// The head bit of a side record's units marking a wide table.
+pub const UNITS_WIDE: u32 = 1 << 31;
 
 /// A record's span as its side record holds it: a slice `TextRef` of the
 /// blank kind whose end its offset and length reach.

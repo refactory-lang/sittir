@@ -46,6 +46,9 @@ impl<G: RecordGrammar> Engine<G> {
     fn unit_span(&self, source: &[u8], holder: crate::read::Kid, name: crate::types::NodeId) -> Result<crate::types::Span, ArenaError> {
         use crate::nodes::Nodes as _;
         let Some([word, item]) = name.site() else { return Ok(holder.span()) };
+        if let Some(span) = self.stamped_unit_span(holder, name.address(), word, item)? {
+            return Ok(span);
+        }
         let malformed = |what| ArenaError::Malformed { what, word: name.address() };
         let kind = self.written().built().readable()?.header_kind(Address(name.address()))?;
         let (key, item) = G::slot_key(kind, word, item).ok_or(malformed("unit slot word"))?;
@@ -68,6 +71,55 @@ impl<G: RecordGrammar> Engine<G> {
             .nth(item as usize)
             .map(|(child, _)| child.span())
             .ok_or(malformed("unit site item"))
+    }
+
+    fn stamped_unit_span(&self, holder: crate::read::Kid, address: u32, word: u32, item: u32) -> Result<Option<crate::types::Span>, ArenaError> {
+        use super::ListCell;
+        let built = self.written().built();
+        let arena = built.readable()?;
+        let at = Address(address);
+        let kind = arena.header_kind(at)?;
+        let Some(shape) = G::shape(kind) else { return Ok(None) };
+        let record = arena.words(at, shape.words.max(2))?.to_vec();
+        let side = super::side::SideRecord::read_facts(arena, Address(record[1]))?.0;
+        let Some((&head, entries)) = side.units.split_first() else { return Ok(None) };
+        let mut cells: Vec<_> = shape.cells.iter().collect();
+        cells.sort_by_key(|cell| cell.word);
+        let mut index = 0usize;
+        'cells: for cell in cells {
+            if cell.word > word {
+                break;
+            }
+            let held = CellWord(record[cell.word as usize]);
+            if !cell.run {
+                if cell.word == word {
+                    break;
+                }
+                if matches!(Cell::decode(held, arena)?, Cell::Unit { .. }) {
+                    index += 1;
+                }
+                continue;
+            }
+            for (n, cell_word) in (0u32..).zip(ListCell::of_word(held, arena)?.cells(arena)?) {
+                if cell.word == word && n == item {
+                    break 'cells;
+                }
+                if matches!(Cell::decode(cell_word, arena)?, Cell::Unit { .. }) {
+                    index += 1;
+                }
+            }
+            if cell.word == word {
+                break;
+            }
+        }
+        Ok(if head & super::side::UNITS_WIDE == 0 {
+            entries.get(index).map(|&entry| {
+                let start = holder.start + (entry >> 16);
+                crate::types::Span { start, end: start + (entry & 0xFFFF) }
+            })
+        } else {
+            entries.get(index * 2..index * 2 + 2).map(|pair| crate::types::Span { start: pair[0], end: pair[1] })
+        })
     }
 
     /// What `f` answers of the node a read left a record of at `at`: the

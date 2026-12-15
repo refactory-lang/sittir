@@ -297,6 +297,7 @@ impl HydrateInto for super::ParsedWriter<'_> {
 /// order the walk met them.
 struct OpenRun {
     at: Address,
+    unit_spans: Vec<(CellSite, Option<Span>, bool)>,
     index: Option<NodeIndex>,
     facts: Option<NodeFacts>,
     entries: Vec<RunEntry>,
@@ -377,7 +378,7 @@ impl HydrationRoom {
 impl OpenRun {
     /// The run of the record at `at`.
     fn new(at: Address, entering: Option<(NodeIndex, NodeFacts)>, own: i32, within: bool) -> OpenRun {
-        OpenRun { at, index: entering.map(|(index, _)| index), facts: entering.map(|(_, facts)| facts), entries: Vec::new(), rows: Vec::new(), last: None, early: Vec::new(), beside: Vec::new(), passes: Vec::new(), met: Vec::new(), depth: own, own, within, units: Vec::new(), numbers: Vec::new(), numbered: false, at_site: None, cell: None, named: Vec::new(), apart: Vec::new(), tops: Vec::new(), stated: false }
+        OpenRun { unit_spans: Vec::new(), at, index: entering.map(|(index, _)| index), facts: entering.map(|(_, facts)| facts), entries: Vec::new(), rows: Vec::new(), last: None, early: Vec::new(), beside: Vec::new(), passes: Vec::new(), met: Vec::new(), depth: own, own, within, units: Vec::new(), numbers: Vec::new(), numbered: false, at_site: None, cell: None, named: Vec::new(), apart: Vec::new(), tops: Vec::new(), stated: false }
     }
 
     /// This run, whose walk ended, emptied in place as the run of the record
@@ -390,6 +391,7 @@ impl OpenRun {
         self.passes.clear();
         self.met.clear();
         self.units.clear();
+        self.unit_spans.clear();
         self.numbers.clear();
         self.named.clear();
         self.apart.clear();
@@ -1047,6 +1049,11 @@ impl<'a> Hydration<'a> {
                 CellWord::of(self.tree.text_ref(kind, span)?, none)
             }
             Hydrated::Unit { kind, row } => {
+                if let Some(open) = self.runs[..self.open].iter_mut().rfind(|open| open.at == draft.at) {
+                    let own = row.is_some() && open.index == row;
+                    let span = row.filter(|_| !own).and_then(|row| open.entry_of(row)).map(|entry| open.beside[entry].span);
+                    open.unit_spans.push((site, span, own));
+                }
                 if let Some(row) = row.filter(|&row| self.runs[..self.open].iter().rfind(|open| open.at == draft.at).is_none_or(|open| open.index != Some(row))) {
                     self.describe(draft, row, site, None)?;
                 }
@@ -1398,7 +1405,8 @@ impl<'a> Hydration<'a> {
                 }
                 let entries = run.written_run();
                 let node = run.facts.filter(|&facts| !run.states(facts, kind, held_by_error, self.named_kind));
-                let record = SideRecord { at, parent, held_by_error, node, read: self.read, depth: run.depth, run: entries, at_site: run.at_site, ..side };
+                let units = unit_table(&mut run.unit_spans, span);
+                let record = SideRecord { at, parent, held_by_error, node, read: self.read, depth: run.depth, run: entries, at_site: run.at_site, units, ..side };
                 let at = record.write_in(&mut *self.tree);
                 run.entries = record.run;
                 at?
@@ -1453,6 +1461,25 @@ fn facts_of(text: &[u8], kid: &crate::nodes::Kid, node: &crate::tree_sitter::Nod
 /// delimiters, and the separator of its slot at a word
 /// (`list_slots::parsed_separator`).
 #[must_use]
+fn unit_table(units: &mut [(CellSite, Option<Span>, bool)], holder: Span) -> Vec<u32> {
+    if units.is_empty() {
+        return Vec::new();
+    }
+    units.sort_by_key(|&(site, ..)| (site.word, site.item));
+    let spans: Vec<Span> = units.iter().map(|&(_, span, own)| span.unwrap_or(if own { holder } else { Span { start: holder.start, end: holder.start } })).collect();
+    let narrow = spans.iter().all(|span| span.start >= holder.start && span.start - holder.start <= 0xFFFF && span.end - span.start <= 0xFFFF);
+    let count = u32::try_from(spans.len()).unwrap_or(u32::MAX >> 1);
+    let mut table = vec![if narrow { count } else { count | super::side::UNITS_WIDE }];
+    for span in spans {
+        if narrow {
+            table.push(((span.start - holder.start) << 16) | (span.end - span.start));
+        } else {
+            table.extend([span.start, span.end]);
+        }
+    }
+    table
+}
+
 pub fn parsed_side(delimiter: Option<crate::types::Delimiter>, separator: Option<(u32, KindId)>) -> SideRecord {
     let slots = separator.map(|(word, separator)| super::SideSlot { word, separator: Some(separator), ..super::SideSlot::default() }).into_iter().collect();
     SideRecord { delimiter, slots, ..SideRecord::default() }
