@@ -860,6 +860,41 @@ describe('enrich()', () => {
 				const out = runEnrich(mkGrammar({ list: listUnder((content) => prec('PREC', 1)(prec('PREC_DYNAMIC', 2)(content))) }));
 				expect(out.grammar.rules.list_group).toMatchObject({ type: 'PREC', value: 1, content: { type: 'SEQ' } });
 			});
+
+			it('merges directly nested wrappers as tree-sitter does, the outer value winning', () => {
+				const out = runEnrich(mkGrammar({ list: listUnder((content) => prec('PREC_LEFT', 7)(prec('PREC_RIGHT', 2)(content))) }));
+				expect(out.grammar.rules.list_group).toMatchObject({ type: 'PREC_LEFT', value: 7, content: { type: 'SEQ' } });
+			});
+
+			it('gives a directly nested associativity with no number the outer number', () => {
+				const out = runEnrich(mkGrammar({ list: listUnder((content) => prec('PREC', 7)(prec('PREC_LEFT', 0)(content))) }));
+				expect(out.grammar.rules.list_group).toMatchObject({ type: 'PREC_LEFT', value: 7, content: { type: 'SEQ' } });
+			});
+
+			it('merges two wrappers a field sits between, as tree-sitter does', () => {
+				const fielded = (content: Rule<'evaluate'>) => ({ type: FIELD, name: 'f', content: prec('PREC', 2)(content) }) as unknown as Rule<'evaluate'>;
+				const out = runEnrich(mkGrammar({ list: listUnder((content) => prec('PREC', 7)(fielded(content))) }));
+				const minted = Object.keys(out.grammar.rules).filter((name) => name.startsWith('list_'));
+				expect(minted.map((name) => out.grammar.rules[name])).toEqual([expect.objectContaining({ type: 'PREC', value: 7 })]);
+			});
+
+			it("keeps a minted body's own precedence over an owner's precedence a sequence separates from it", () => {
+				const pair = {
+					type: SEQ,
+					members: [
+						{ type: STRING, value: ',' },
+						{ type: FIELD, name: 'x', content: { type: SYMBOL, name: 'b' } },
+						{ type: FIELD, name: 'y', content: { type: SYMBOL, name: 'c' } }
+					]
+				};
+				const list = prec('PREC', 1)({
+					type: SEQ,
+					members: [{ type: SYMBOL, name: 'a' }, { type: OPTIONAL, content: { type: 'PREC', value: 5, content: pair } }]
+				} as unknown as Rule<'evaluate'>);
+				const out = runEnrich(mkGrammar({ list }));
+				const minted = Object.keys(out.grammar.rules).filter((name) => name.startsWith('list_'));
+				expect(minted.map((name) => out.grammar.rules[name])).toEqual([expect.objectContaining({ type: 'PREC', value: 5 })]);
+			});
 		});
 
 		it('respects pre-existing field-name claims on the inner seq of a prec wrapper', () => {

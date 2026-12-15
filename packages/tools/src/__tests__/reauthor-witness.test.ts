@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { evaluateGrammar, invoke } from '../codegen-surface.ts';
 import { loadLanguageForGrammar, treeParser, type ParserLanguage, type TSNode } from '../validate/common.ts';
 import type { MisreadWitness, RuleCause } from '../../../codegen/src/dsl/primitives/rule-cause.ts';
-import { upstreamLanguageOf } from './upstream-parse.ts';
+import { ourLanguageOf, upstreamLanguageOf } from './upstream-parse.ts';
 
 interface WitnessCase {
 	readonly grammar: string;
@@ -144,6 +144,9 @@ describe('reauthoring grammar witnesses', () => {
 		const { kinds, hasError, holds } = await upstreamParse(grammar, text, symbols);
 		if (cause === 'rejects-valid-syntax') {
 			expect(hasError).toBe(true);
+			using parser = treeParser(await ourLanguageOf(grammar));
+			using tree = parser.parse(text);
+			expect(tree.root.hasError).toBe(false);
 			return;
 		}
 		expect(hasError).toBe(false);

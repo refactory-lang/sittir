@@ -469,6 +469,31 @@ describe('a rejected-syntax witness whose form upstream refuses by precedence al
 	it('refuses the form when the grammar carries no dynamic precedences to compare, rather than read upstream as having none', () => {
 		expect(codesOf(judged(withFields))).toEqual(['rule-cause-witness-derived:generic_type']);
 	});
+
+	it.each([
+		['a reserved wrapper', { type: 'RESERVED', context_name: 'strict', content: sym('identifier') }],
+		['a reserved word set on the symbol', { ...sym('identifier'), reservedWordsets: ['strict'] }]
+	])('refuses a rule that changes its dynamic precedence and adds %s', (_, name) => {
+		const reservedName = seq(field('name', name), field('type_parameter', sym('type_parameter')));
+		expect(codesOf(judged(reservedName, { upstream: {}, landed: { generic_type: [1] } }))).toEqual(['rule-cause-witness-derived:generic_type']);
+	});
+
+	it('refuses a derivable witness of another rule, which a precedence change on the reauthored rule does not explain', () => {
+		const rules = { ...upstreamRules, type_name: sym('identifier') };
+		const ds = diagnose({
+			ruleCauses: {
+				generic_type: {
+					kind: 'reauthored',
+					causes: [{ cause: 'rejects-valid-syntax', witnesses: [{ text: 'x', kind: 'type_name', form: [{ symbol: 'identifier' }] } as never] }]
+				}
+			},
+			enriched: enriched({ ruleNames: new Set(Object.keys(rules)) }),
+			upstreamRules: rules,
+			authoredRules: { generic_type: withFields },
+			dynamicPrecedence: { upstream: {}, landed: { generic_type: [1] } }
+		});
+		expect(codesOf(ds)).toEqual(['rule-cause-witness-derived:generic_type']);
+	});
 });
 
 describe('a rule reauthored because upstream accepts a form the language excludes', () => {

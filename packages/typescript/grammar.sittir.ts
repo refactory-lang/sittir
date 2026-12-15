@@ -938,7 +938,7 @@ export default grammar(enrich(base), wire({
 			'rejects-valid-syntax',
 			[
 				{
-					text: '@(super.decorate) method() {}',
+					text: 'class C { @(super.decorate) method() {} }',
 					form: ['super', '.', { symbol: 'identifier' }],
 					kind: 'decorator_member_expression'
 				}

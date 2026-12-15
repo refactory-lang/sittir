@@ -451,13 +451,16 @@ function derivesForm({ rules, expands, word, wordMatcher, reserved }: Derivation
 	return result.includes(form.length);
 }
 
-const RULE_FACTS = ['value', 'name', 'named', 'context_name', 'flags'] as const;
+const RULE_FACTS = ['value', 'name', 'named', 'context_name', 'flags', 'reservedWordsets'] as const;
 
 function sameRuleBeneath(a: Rule<'evaluate'>, b: Rule<'evaluate'>, peeled: (rule: Rule<'evaluate'>) => boolean): boolean {
 	const beneath = (rule: Rule<'evaluate'>): Rule<'evaluate'> => (peeled(rule) ? beneath((rule as { readonly content: Rule<'evaluate'> }).content) : rule);
 	const [x, y] = [beneath(a), beneath(b)];
-	const facts = (rule: Rule<'evaluate'>): Readonly<Record<string, unknown>> => rule as unknown as Readonly<Record<string, unknown>>;
-	if (x.type !== y.type || RULE_FACTS.some((fact) => facts(x)[fact] !== facts(y)[fact])) return false;
+	const fact = (rule: Rule<'evaluate'>, key: (typeof RULE_FACTS)[number]): unknown => {
+		const value = (rule as unknown as Readonly<Record<string, unknown>>)[key];
+		return Array.isArray(value) ? value.join() : value;
+	};
+	if (x.type !== y.type || RULE_FACTS.some((key) => fact(x, key) !== fact(y, key))) return false;
 	const [xs, ys] = [ruleChildren(x), ruleChildren(y)];
 	return xs.length === ys.length && xs.every((child, at) => sameRuleBeneath(child, ys[at]!, peeled));
 }
@@ -545,12 +548,12 @@ function judgeValidSyntaxWitnesses(
 		cause,
 		witnesses,
 		cause === 'rejects-valid-syntax'
-			? 'The witness must be a form the upstream rule does not derive, unless the reauthored body changes only its precedence'
+			? 'The witness must be a form the upstream rule does not derive, unless it is a form of the reauthored rule and the reauthored body changes only its precedence'
 			: 'The witness must name the rule it is read as by upstream, another rule upstream declares',
 		(witness) => {
 			if (upstream.rules[witness.kind] === undefined) return `upstream declares no rule '${witness.kind}'`;
 			if (cause === 'rejects-valid-syntax')
-				return !precedenceOnly && derivesForm(upstream, witness.kind, witness.form)
+				return !(precedenceOnly && witness.kind === name) && derivesForm(upstream, witness.kind, witness.form)
 					? { code: 'rule-cause-witness-derived', reason: `upstream '${witness.kind}' already derives the witness form` }
 					: undefined;
 			const { read } = witness as Partial<MisreadWitness>;

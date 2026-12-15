@@ -20,7 +20,7 @@
     "code": "rule-cause-witness-derived",
     "severity": "error",
     "ownerKind": "primary_expression",
-    "message": "rules: 'primary_expression' is declared reauthored('rejects-valid-syntax') but for witness 0 ('x = using / b;\n'), upstream 'primary_expression' already derives the witness form. The witness must be a form the upstream rule does not derive, unless the reauthored body changes only its precedence",
+    "message": "rules: 'primary_expression' is declared reauthored('rejects-valid-syntax') but for witness 0 ('x = using / b;\n'), upstream 'primary_expression' already derives the witness form. The witness must be a form the upstream rule does not derive, unless it is a form of the reauthored rule and the reauthored body changes only its precedence",
     "canProceed": false,
     "details": {
       "cause": "rejects-valid-syntax",
@@ -39,7 +39,7 @@
     "code": "rule-cause-witness-derived",
     "severity": "error",
     "ownerKind": "_lhs_expression",
-    "message": "rules: '_lhs_expression' is declared reauthored('rejects-valid-syntax') but for witness 0 ('x = using / b;\n'), upstream 'primary_expression' already derives the witness form. The witness must be a form the upstream rule does not derive, unless the reauthored body changes only its precedence",
+    "message": "rules: '_lhs_expression' is declared reauthored('rejects-valid-syntax') but for witness 0 ('x = using / b;\n'), upstream 'primary_expression' already derives the witness form. The witness must be a form the upstream rule does not derive, unless it is a form of the reauthored rule and the reauthored body changes only its precedence",
     "canProceed": false,
     "details": {
       "cause": "rejects-valid-syntax",
@@ -58,7 +58,7 @@
     "code": "rule-cause-witness-derived",
     "severity": "error",
     "ownerKind": "member_expression",
-    "message": "rules: 'member_expression' is declared reauthored('rejects-valid-syntax') but for witness 0 ('a?.for;'), upstream 'member_expression' already derives the witness form. The witness must be a form the upstream rule does not derive, unless the reauthored body changes only its precedence",
+    "message": "rules: 'member_expression' is declared reauthored('rejects-valid-syntax') but for witness 0 ('a?.for;'), upstream 'member_expression' already derives the witness form. The witness must be a form the upstream rule does not derive, unless it is a form of the reauthored rule and the reauthored body changes only its precedence",
     "canProceed": false,
     "details": {
       "cause": "rejects-valid-syntax",
