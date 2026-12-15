@@ -75,6 +75,38 @@ describe('transpileOverrides', () => {
 	});
 });
 
+describe("a package's tracked copy of an upstream scanner", () => {
+	const installed = (name: GrammarName): string =>
+		(JSON.parse(readFileSync(packageRequire(grammarPackage(name)).resolve(`${upstreamPackage(name)}/package.json`), 'utf8')) as { version: string }).version;
+
+	const withCopy = (name: GrammarName, file: string, named: string): { pkg: GrammarPackage; copy: string } => {
+		const pkg = packageCopy(name, false);
+		const copy = `/*\n * ${named}\n */\nint tracked;\n`;
+		mkdirSync(dirname(join(pkg.dir, file)), { recursive: true });
+		writeFileSync(join(pkg.dir, file), copy);
+		return { pkg, copy };
+	};
+
+	it("is taken in place of upstream's scanner", () => {
+		const { pkg, copy } = withCopy('python', 'scanner.c', `${upstreamPackage('python')} ${installed('python')} src/scanner.c`);
+		transpileOverrides({ package: pkg });
+		expect(readFileSync(join(sittirDirOf(pkg), 'src', 'scanner.c'), 'utf8')).toBe(copy);
+	});
+
+	it.each([
+		['python', 'scanner.c'],
+		['typescript', 'common/scanner.h']
+	] as const)("is refused for %s when %s names another version than upstream's", (name, file) => {
+		const { pkg } = withCopy(name, file, `${upstreamPackage(name)} 0.0.1 ${file}`);
+		expect(() => transpileOverrides({ package: pkg })).toThrow(new RegExp(`0\\.0\\.1.*${installed(name).replaceAll('.', '\\.')}`));
+	});
+
+	it('is refused when it names no upstream version', () => {
+		const { pkg } = withCopy('python', 'scanner.c', 'a scanner');
+		expect(() => transpileOverrides({ package: pkg })).toThrow(/names no version of tree-sitter-python/);
+	});
+});
+
 describe('tree-sitter generate runs the grammar entry itself', () => {
 	const entryOf = (literal: string): string =>
 		`const source = (_$: unknown): string => '${literal}';\nexport default grammar({ name: 'probe', rules: { source_file: source } });\n`;
