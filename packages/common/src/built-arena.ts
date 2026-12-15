@@ -1,13 +1,13 @@
 import type { ByteSpan, CommitScope, EngineIdentity, NodeCoordinate, ParseOptions, UnitSidesWire, WireNode } from '@sittir/types';
 import { bindTree, engineOf, isLive, sameLanguage, treeArena, type TreeEngineHandle } from './engine-scope.ts';
-import { asReadOutput, coordinateIndex, coordinateOf, holdParsedCoordinate, holdParsedTree, isParsed, type KindView, keyName, type ReadOutput, refuseReleasedCoordinate } from './node-data.ts';
+import { asReadOutput, coordinateOf, holdParsedCoordinate, holdParsedTree, isParsed, type KindView, keyName, type ReadOutput, refuseReleasedCoordinate } from './node-data.ts';
 import { decodeTree, isCoordinate } from './read.ts';
 import { carryTree, mintTreeToken, registerTree, treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
 import type { ChunkWords, TreeHandle, TriviaSideName } from './read.ts';
 import type { NamedLeaf, TreeQuery } from './query.ts';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import { checkedKindId } from './kind-id.ts';
-import { addressOf, chunkOf, decodeCell, decodeListCell, decodeSideAtSite, unpackedSite, decodeSideRead, decodeSideRows, decodeSideSpan, headerGapKinds, headerKind, leafItemPastNames, packedSite, sideRowsHead, sideSiteRow, sideUnderRows, siteIndexIn, siteKey, type SideRowsHead, siteOfKey, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
+import { addressOf, chunkOf, decodeCell, decodeListCell, decodeSideAtSite, decodeSideParent, unpackedSite, decodeSideRead, decodeSideRows, decodeSideSpan, headerGapKinds, headerKind, leafItemPastNames, packedSite, sideRowsHead, sideSiteRow, sideUnderRows, siteIndexIn, siteKey, type SideRowsHead, siteOfKey, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
 import { decodeTextRef, textRefWords, type TextRefFields } from './text-ref.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { byteIndexTable, indexAt, type ByteIndexTable } from './span.ts';
@@ -81,7 +81,6 @@ export interface ArenaRecords extends Required<Pick<TreeHandle, 'snapshotLayouts
 	read(chunk: number): ParsedChunk | undefined;
 	entryText(entry: number): string;
 	parse(source: string, options?: ParseOptions): ParsedRecords;
-	unitSpan(key: number): ByteSpan;
 	readonly query: TreeQuery;
 }
 
@@ -337,7 +336,6 @@ interface LeafHolder {
 	readonly under: number;
 	readonly own: CellSite | undefined;
 	readonly kind: number;
-	replaced: ReplacedRange[] | undefined;
 	place: CellPlace | undefined;
 	near: number;
 	list: { readonly word: number; readonly len: number; readonly words: ChunkWords; readonly start: number } | undefined;
@@ -380,7 +378,6 @@ export class Arena {
 	readonly #counted: (Set<number> | undefined)[] = [];
 	readonly #sourceTexts: (Map<number, SourceText> | undefined)[] = [];
 	readonly #textRefChunks: (TextRefChunk | undefined)[] = [];
-	readonly #unitSpan: ArenaRecords['unitSpan'];
 	readonly #exemplars: object[] = [];
 	readonly #siteAlive = (holder: number): boolean => this.#words.has(chunkOf(holder, this.format)) && this.#saturated(holder);
 	readonly #minted: number[] = [];
@@ -398,7 +395,7 @@ export class Arena {
 	#scopes = 0;
 
 	constructor(records: ArenaRecords, wrap: Wrap, handle: TreeEngineHandle, views: BuiltViews) {
-		const { format, owner, kinds, words, textRefs, bump, release, cross, onFreed, read, entryText, parse, unitSpan, query, snapshotLayouts, slotLayouts, slotSeparator, isEmpty } = records;
+		const { format, owner, kinds, words, textRefs, bump, release, cross, onFreed, read, entryText, parse, query, snapshotLayouts, slotLayouts, slotSeparator, isEmpty } = records;
 		const bytes = builderBytes.get(records);
 		if (bytes === undefined) throw new Error("an arena's records carry no grant of its builder chunks");
 		this.format = format;
@@ -419,7 +416,6 @@ export class Arena {
 		this.#wrap = wrap;
 		this.#handle = handle;
 		this.#views = views;
-		this.#unitSpan = unitSpan;
 		this.token = mintTreeToken(0);
 		this.tree = {
 			arena: this,
@@ -1186,11 +1182,8 @@ export class Arena {
 		if (cell?.form !== 'leaf') throw new Error(`the cell at word ${at[0]}, item ${at[1]} of the read's record at ${holder} names no text`);
 		const text = cell.kind === kind ? cell.text : this.#retypedTextRef(cell.text, kind);
 		const ownNode = own !== undefined && own[0] === at[0] && own[1] === at[1];
-		const packed = packedSite(ownNode ? undefined : at, this.format.nodeId);
-		const replaced = (facts.replaced ??= this.#replacedOf(this.#readUnder(holder, facts.under)));
 		for (const side of SITE_SIDE_NAMES) {
-			const written = this.#writtenRow(replaced, holder, packed, side);
-			const held = ownNode ? this.#ownRow(holder, rows, side, written) : this.#siteRow(written ?? this.#siteRowNear(facts, siteKey(at[0], at[1], side, this.format)!));
+			const held = ownNode ? this.#ownRow(holder, rows, side) : this.#siteRow(this.#siteRowNear(facts, siteKey(at[0], at[1], side, this.format)!));
 			if (held === undefined) continue;
 			const row = this.#rowCells(held.row);
 			const cells = held.gaps.map((gap) => unitCell(gap, this.format));
@@ -1216,7 +1209,7 @@ export class Arena {
 		const sideWord = this.#sideWordOf(holder);
 		const rows = sideRowsHead(this, sideWord);
 		const under = rows?.next ?? sideWord;
-		const facts: LeafHolder = { holder, rows, under, own: this.#ownSiteUnder(under), kind: this.kindAt(holder), replaced: undefined, place: undefined, near: -1, list: undefined };
+		const facts: LeafHolder = { holder, rows, under, own: this.#ownSiteUnder(under), kind: this.kindAt(holder), place: undefined, near: -1, list: undefined };
 		if (this.#placing > 0) this.#leafHolder = facts;
 		return facts;
 	}
@@ -1245,9 +1238,9 @@ export class Arena {
 		return row === undefined ? undefined : { gaps: [], row };
 	}
 
-	#ownRow(holder: number, rows: SideRowsHead | undefined, side: TriviaSideName, written: number | undefined): { readonly gaps: number[]; readonly row: number } | undefined {
-		const gaps = written === undefined ? headerGapKinds(this.words(holder, 1)[wordOf(holder, this.format)]!, this.format, side) : [];
-		const row = written ?? rows?.[side];
+	#ownRow(holder: number, rows: SideRowsHead | undefined, side: TriviaSideName): { readonly gaps: number[]; readonly row: number } | undefined {
+		const gaps = headerGapKinds(this.words(holder, 1)[wordOf(holder, this.format)]!, this.format, side);
+		const row = rows?.[side];
 		if (row === undefined) return gaps.length === 0 ? undefined : { gaps, row: 0 };
 		return { gaps, row };
 	}
@@ -1301,64 +1294,57 @@ export class Arena {
 		return entries;
 	}
 
-	/** Replaces `side` of the node the key `at` names (`keyName`) with `entries`. A built record keeps the gap kinds at the side's head, as many as its header keeps codes for, as those codes, and the rest as its row, none when the codes hold the whole side. A node a parse left keeps them as the row of an entry of its read's list of replaced ranges (`#writeReplaced`). */
+	/** Replaces `side` of the node the key `at` names (`keyName`) with `entries`, in the rows of the record that keeps it: its own side's, or for a leaf or unit at a site its holder's row for the site (`#writeSiteSide`), a site that names neither refused. The gap kinds at the head of a side of its own, as many as its header keeps codes for, are kept as those codes, and the rest as its row, none when the codes hold the whole side. On a read's record the holder whose bytes hold the side is marked written (`#markWritten`): the record for its inner side, which is refused unless the node is empty, and its parent for a leading or trailing side. */
 	writeSide(at: number, side: TriviaSideName, entries: readonly WireNode[]): void {
 		const { node, site } = keyName(at, this.format.nodeId);
-		if (site !== 0 || this.parsed(node)) return this.#writeReplaced(at, node, site, side, entries);
-		this.#setRow(at, side, this.#headerSplit(at, side, this.#keptEntries(entries)));
+		if (site !== 0) {
+			const [word, item] = unpackedSite(site, this.format.nodeId);
+			const form = this.#cellAt(node, this.#cellPlace(this.kindAt(node), word), item)?.form;
+			if (form !== 'leaf' && form !== 'unit') throw new Error(`the site at word ${word}, item ${item} of the record at ${node} names no leaf or unit`);
+			return this.#writeSiteSide(node, word, item, side, entries);
+		}
+		const parsed = this.parsed(node);
+		if (parsed && side === 'inner' && !this.tree.isEmpty!(node)) throw new Error(NOT_EMPTY);
+		this.#setRow(node, side, this.#headerSplit(node, side, this.#keptEntries(entries)));
+		if (parsed) this.#markWritten(side === 'inner' ? node : (this.#parentOf(node) ?? node));
 	}
 
-	/** `side` of the node a parse left that `key` names, the record at `node` or its cell at the packed `site`, replaced with `entries`: an entry of its read's list of replaced ranges whose row holds them whole, at the byte the side starts at in the source (`#sideOffset`), in place of the entry it held for the side. A list one count holds that held one is written over, its row too where it can be (`#placeRowOver`), and a row it no longer names given back; any other list is written anew, holding each row it keeps once more, and the old one given back. A cell's inner side is refused unless empty, and so is the inner side of a node that is not empty. */
-	#writeReplaced(key: number, node: number, site: number, side: TriviaSideName, entries: readonly WireNode[]): void {
-		if (side === 'inner' && site !== 0) {
-			if (entries.length > 0) throw new Error(NO_INSIDE);
-			return;
-		}
-		if (side === 'inner' && !this.tree.isEmpty!(node)) throw new Error(NOT_EMPTY);
-		this.#leafHolder = undefined;
-		const offset = this.#sideOffset(key, node, site, side);
-		const cells = this.#keptEntries(entries).map((entry) => entry.cell);
-		const read = this.readOf(node);
+	/** Marks the read's record at `holder` written in its side record of rows (`SideRows.written`), so it renders from its template, and names it in its read's list of replaced ranges, so a render of a node above it reaches it; once. */
+	#markWritten(holder: number): void {
+		const side = this.#sideWordOf(holder);
+		const old = decodeSideRows(this, side);
+		if (old?.written === true) return;
+		const rows = editableRows(old);
+		rows.written = true;
+		this.#writeOver(holder, side, old, rows);
+		this.#nameWritten(holder);
+	}
+
+	/** Adds an entry naming the written record at `holder` to its read's list of replaced ranges: its inner side's, with no row, at where it starts. The list is written anew, holding once more each row it keeps, and the old one given back. */
+	#nameWritten(holder: number): void {
+		const read = this.readOf(holder);
 		const start = wordOf(read, this.format);
 		const list = this.#chunk(read, 2)[start + 1]!;
-		const code = this.format.sideCodes[side];
 		const ranges = this.#replacedOf(read);
-		const at = ranges.findIndex((range) => range.node === node && range.site === site && range.side === code);
-		const old = ranges[at];
-		const kept = ranges.filter((_, n) => n !== at);
-		const inPlace = old !== undefined && this.#countOf(list >>> 2) === 1;
-		if (!inPlace) for (const range of kept) if (range.row !== 0) this.hold(range.row >>> 2);
-		const row = this.#placeRowOver(inPlace ? old.row : undefined, cells);
-		const words = this.#replacedWords([...kept, { node, site, side: code, offset, row }]);
-		if (inPlace) {
-			this.#chunk(list >>> 2, words.length).set(words, wordOf(list >>> 2, this.format));
-			if (old.row !== 0 && old.row !== row) this.drop(old.row >>> 2, this.format.held.run);
-			return;
-		}
+		for (const range of ranges) if (range.row !== 0) this.hold(range.row >>> 2);
+		const words = this.#replacedWords([...ranges, { node: holder, site: 0, side: this.format.sideCodes.inner, offset: this.#parsedSpan(holder).start, row: 0 }]);
 		this.#chunk(read, 2)[start + 1] = builtCell(this.push(words, 1));
 		if (list !== 0) this.drop(list >>> 2, this.format.held.replaced);
 	}
 
-	/** Where `side` of the node a parse left that `key` names starts in its source: a trailing side where the node ends; a leading or inner side where the first record its parse placed there starts, else where the node starts. */
-	#sideOffset(key: number, node: number, site: number, side: TriviaSideName): number {
-		const span = site === 0 ? this.#parsedSpan(node) : this.#siteSpan(key, node, site);
-		if (side === 'trailing') return span.end;
-		const placed = this.#placedRow(this.#sideWordOf(node), site, side);
-		const first = placed === undefined || placed === 0 ? undefined : this.#rowEntries(placed).find((entry) => (entry as { readonly $record?: number }).$record !== undefined);
-		return first === undefined ? span.start : this.#parsedSpan((first as { readonly $record: number }).$record).start;
+	/** The record of the parent of the read's record at `at`, as its side record says; `undefined` for a source's root. */
+	#parentOf(at: number): number | undefined {
+		const side = sideUnderRows(this, this.#sideWordOf(at));
+		return side === 0 ? undefined : decodeSideParent(this.words(side, 1), wordOf(side, this.format), this.format);
+	}
+
+	/** Whether the record at `at` is marked written (`#markWritten`). */
+	#written(at: number): boolean {
+		return sideRowsHead(this, this.#sideWordOf(at))?.written === true;
 	}
 
 	#parsedSpan(at: number): ByteSpan {
 		return (coordinateOf(parsedPosition(this.tree, at)) as unknown as { readonly $span: ByteSpan }).$span;
-	}
-
-	/** The bytes of the node at the packed `site` of the record a parse left at `node`: a leaf's from its cell, a unit's, which its cell keeps no span of, from the source (`unitSpan`). */
-	#siteSpan(key: number, node: number, site: number): ByteSpan {
-		const [word, item] = unpackedSite(site, this.format.nodeId);
-		const cell = this.#cellAt(node, this.#cellPlace(this.kindAt(node), word), item);
-		if (cell?.form === 'unit') return this.#unitSpan(key);
-		if (cell?.form === 'leaf') return this.textRefSlice(cell.text).span;
-		throw new Error(`the site at word ${word}, item ${item} of the record at ${node} names no leaf or unit`);
 	}
 
 	/** `ranges` as the words of a list of replaced ranges: its length, then each entry's record, its packed site above its side's code, its offset and its row, by offset, then record, then site, then side. */
@@ -1378,16 +1364,6 @@ export class Arena {
 	writeUnitSides(at: number, units: readonly UnitSidesWire[]): void {
 		const kind = this.kindAt(at);
 		const placed = units.map((unit) => ({ unit, ...this.#slotSite(kind, unit.slot, unit.item) }));
-		if (this.parsed(at)) {
-			for (const { unit, word, item } of placed) {
-				const key = coordinateIndex({ $node: at, $site: [word, item] } as unknown as NodeCoordinate, this.format.nodeId);
-				for (const side of TRIVIA_SIDE_NAMES) {
-					const entries = unit[side];
-					if (entries !== undefined) this.writeSide(key, side, entries);
-				}
-			}
-			return;
-		}
 		for (const { unit } of placed) if (unit.inner !== undefined && unit.inner.length > 0) throw new Error(NO_INSIDE);
 		const sides = placed.flatMap(({ unit, word, item }) =>
 			SITE_SIDE_NAMES.flatMap((side) => {
@@ -1395,7 +1371,9 @@ export class Arena {
 				return entries === undefined ? [] : [{ key: siteKey(word, item, side, this.format)!, entries }];
 			})
 		);
-		this.#writeSites(at, this.#keptSites(sides), (key) => this.#siteHoldsUnit(at, kind, key));
+		const parsed = this.parsed(at);
+		this.#writeSites(at, this.#keptSites(sides), parsed ? () => false : (key) => this.#siteHoldsUnit(at, kind, key));
+		if (parsed) this.#markWritten(at);
 	}
 
 	/** `sides`, each the entries of one site's side, kept as a side keeps them (`#keptEntries`, `take` taking each record's count), each as its key and its row's cells; an entry refused gives back every count taken before it. */
@@ -1430,8 +1408,8 @@ export class Arena {
 			if (entries.length > 0) throw new Error(NO_INSIDE);
 			return;
 		}
-		if (this.parsed(holder)) throw new Error(READ_SIDE);
 		this.#setRow(holder, siteKey(word, item, side, this.format)!, this.#keptEntries(entries).map((entry) => entry.cell));
+		if (this.parsed(holder)) this.#markWritten(holder);
 	}
 
 	/** `entries` as the side holds them: a layout member as its unit, a record, built or a read's, as itself, the count its handle holds moved to the side or one more taken, a node a read left named by its record as that record, held once more, and a kind with text as a whole TextRef, which holds its TextRef chunk once more. Refuses any other entry, and a node named by no record a read left, before it takes any count; an entry refused while it takes them (a record already released, a kind no TextRef's head holds) gives back every count taken before it. */
@@ -1580,10 +1558,10 @@ export class Arena {
 	#writeOver(at: number, side: number, old: SideRows | undefined, rows: EditableRows): void {
 		rows.next = old === undefined ? side : old.next;
 		if (old === undefined) {
-			if (holdsRows(rows)) this.#setSideWord(at, this.push(this.#rowWords(rows), 1));
+			if (holdsRows(rows) || rows.written) this.#setSideWord(at, this.push(this.#rowWords(rows), 1));
 			return;
 		}
-		if (!holdsRows(rows)) {
+		if (!holdsRows(rows) && !rows.written) {
 			if (rows.next !== 0) this.hold(rows.next);
 			this.#setSideWord(at, rows.next);
 			this.drop(side, this.format.held.side);
@@ -1604,7 +1582,7 @@ export class Arena {
 			const kept = new Set(now);
 			for (const cell of was) if (cell !== 0 && !kept.has(cell)) this.drop(cell >>> 2, this.format.held.run);
 			const blank = (cell: number | undefined): number | undefined => (cell === undefined ? undefined : 0);
-			const blanked = this.#rowWords({ next: 0, leading: blank(old.leading), trailing: blank(old.trailing), inner: blank(old.inner), sites: old.sites.map(([key]) => [key, 0] as const) });
+			const blanked = this.#rowWords({ next: 0, written: old.written, leading: blank(old.leading), trailing: blank(old.trailing), inner: blank(old.inner), sites: old.sites.map(([key]) => [key, 0] as const) });
 			this.#chunk(side, blanked.length).set(blanked, wordOf(side, this.format));
 			this.drop(side, this.format.held.side, false);
 			return;
@@ -1620,7 +1598,7 @@ export class Arena {
 	#rowWords(rows: SideRows): number[] {
 		const fields = this.format.sideRows;
 		const words = [0];
-		let mask = 0;
+		let mask = rows.written ? fields.written : 0;
 		if (rows.next !== 0) {
 			mask |= fields.next;
 			words.push(rows.next);
@@ -1677,19 +1655,13 @@ export class Arena {
 		return this.#holdsUnit(at, place, held);
 	}
 
-	/** `side` of the node `key` names (`keyName`), as its wires: for a node a read left, the row its read's list of replaced ranges holds for the side, else what its record holds, each record its read left for a node that renders as its source named by that node (`#parsePlaced`); for a built record, what it holds, `undefined` when it holds neither. What a record holds is the gap kinds its header keeps for a side of its own, then the row its record's rows hold. */
+	/** `side` of the node `key` names (`keyName`), as its wires: what its record holds, for a node a read left each record its read left for a node that renders as its source named by that node (`#parsePlaced`), `undefined` for a built record that holds none. What a record holds is the gap kinds its header keeps for a side of its own, then the row its record's rows hold. */
 	readSide(key: number, side: TriviaSideName): WireNode[] | undefined {
 		const { node, site } = keyName(key, this.format.nodeId);
 		if (site !== 0 && side === 'inner') return [];
 		if (!this.parsed(node)) return this.#heldSide(node, site, side, undefined);
 		const read = this.readOf(node);
-		const replaced = this.#replacedOf(read);
-		return this.#heldSide(node, site, side, this.#writtenRow(replaced, node, site, side), (entry) => this.#parsePlaced(read, entry, replaced)) ?? [];
-	}
-
-	#writtenRow(replaced: readonly ReplacedRange[], node: number, site: number, side: TriviaSideName): number | undefined {
-		const code = this.format.sideCodes[side];
-		return replaced.find((entry) => entry.node === node && entry.site === site && entry.side === code)?.row;
+		return this.#heldSide(node, site, side, undefined, (entry) => this.#parsePlaced(read, entry)) ?? [];
 	}
 
 	/** What the record at `node` holds for `side` of its own node or of the node at the packed `site`: the gap kinds its header keeps for a side of its own, then its row's entries, each through `place` when given; `row` in place of the row its record's rows hold, and of the gap kinds; `undefined` when it holds neither. */
@@ -1716,11 +1688,11 @@ export class Arena {
 		return len === 0 ? EMPTY_ROW : this.words(run, len).subarray(start, start + len);
 	}
 
-	/** The sides of the units the record `key` names holds (`keyName`), by slot and item, as their wires: each of its site rows (`#siteRows`) whose cell is a unit's; none for a node a site names. */
+	/** The sides of the units the record `key` names holds (`keyName`), by slot and item, as their wires: each of its site rows (`#sitesOf`) whose cell is a unit's; none for a node a site names. */
 	readUnitSides(key: number): UnitSidesWire[] {
 		const { node, site } = keyName(key, this.format.nodeId);
 		if (site !== 0) return [];
-		const rows = this.parsed(node) ? this.#siteRows(node) : this.#sitesOf(node);
+		const rows = this.#sitesOf(node);
 		if (rows.length === 0) return [];
 		const kind = this.kindAt(node);
 		const units: { slot: string; item: number; leading?: WireNode[]; trailing?: WireNode[] }[] = [];
@@ -1761,11 +1733,11 @@ export class Arena {
 		});
 	}
 
-	/** `entry` of a side of a node of the read whose own side record is at `read`, as its parse placed it: a record that read left for a node that renders as its source, no entry of `replaced` replacing its inner side, as that node's coordinate, an `ERROR` as its kind and source text; any other entry as it is. */
-	#parsePlaced(read: number, entry: WireNode, replaced: readonly ReplacedRange[]): WireNode {
+	/** `entry` of a side of a node of the read whose own side record is at `read`, as its parse placed it: a record that read left for a node that renders as its source, one not marked written (`#written`), as that node's coordinate, an `ERROR` as its kind and source text; any other entry as it is. */
+	#parsePlaced(read: number, entry: WireNode): WireNode {
 		const at = typeof entry === 'object' && entry !== null ? (entry as { readonly $record?: number }).$record : undefined;
 		if (at === undefined || !this.parsed(at) || this.readOf(at) !== read) return entry;
-		if (replaced.some((range) => range.node === at && range.site === 0 && range.side === this.format.sideCodes.inner)) return entry;
+		if (this.#written(at)) return entry;
 		const coordinate = coordinateOf(parsedPosition(this.tree, at)) as unknown as { readonly $span: ByteSpan; readonly $type: number };
 		if (coordinate.$type === ERROR_KIND_ID) return { $type: ERROR_KIND_ID, $text: this.readText(at, coordinate.$span) } as WireNode;
 		return { $node: at, $span: coordinate.$span, $type: coordinate.$type } as WireNode;
@@ -1885,13 +1857,13 @@ export class Arena {
 		return cell === undefined ? undefined : readEntries(this.tree, this.#rowEntries(cell));
 	}
 
-	/** Writes the rows of every unit and leaf site of the record at `from`, a read's with its read's list of replaced ranges in their place, at the same site of the record at `to`, except a site at a word `skip` names; each copied row is held once more. */
+	/** Writes the rows of every unit and leaf site of the record at `from` at the same site of the record at `to`, except a site at a word `skip` names; each copied row is held once more. */
 	#copySites(from: number, to: number, skip: readonly number[], naming?: readonly number[]): void {
 		this.settle(from);
 		const own = this.#sitesOf(from);
 		if (own.length === 0) return;
 		const leaf = naming === undefined ? undefined : this.#ownLeafOf(naming);
-		const copied = this.#siteRows(from, own).filter(([key]) => !skip.includes(siteOfKey(key, this.format).word) && (leaf === undefined || !this.#holdsLeafAt(from, key, leaf)));
+		const copied = own.filter(([key]) => !skip.includes(siteOfKey(key, this.format).word) && (leaf === undefined || !this.#holdsLeafAt(from, key, leaf)));
 		if (copied.length === 0) return;
 		for (const [, cell] of copied) if (cell !== 0) this.hold(cell >>> 2);
 		const side = this.#sideWordOf(to);
@@ -1899,18 +1871,6 @@ export class Arena {
 		const rows = editableRows(old);
 		for (const [key, cell] of copied) setRowAt(rows, key, cell);
 		this.#writeOver(to, side, old, rows);
-	}
-
-	/** The rows of the sites of the record at `at`, by key in key order: for a record a read left, its read's list of replaced ranges holds a site's row in place of its own. */
-	#siteRows(at: number, own: readonly (readonly [key: number, cell: number])[] = this.#sitesOf(at)): (readonly [key: number, cell: number])[] {
-		if (!this.parsed(at)) return [...own];
-		const sites = new Map(own);
-		for (const entry of this.#replacedOf(this.readOf(at))) {
-			if (entry.node !== at || entry.site === 0) continue;
-			const [word, item] = unpackedSite(entry.site, this.format.nodeId);
-			sites.set(siteKey(word, item, entry.side === this.format.sideCodes.trailing ? 'trailing' : 'leading', this.format)!, entry.row);
-		}
-		return [...sites].sort(([a], [b]) => a - b);
 	}
 
 	/** The sites the record at `at` holds rows for, by key in key order: none when its side record holds no rows. */
@@ -2296,10 +2256,8 @@ interface KeptEntry {
 type KeptForm = { readonly form: 'layout'; readonly kind: number } | { readonly form: 'record'; readonly at: number; readonly adopt: boolean } | { readonly form: 'text'; readonly kind: number; readonly text: string };
 
 const NO_INSIDE = 'a record writer does not write an inner side on a node with no record, which has no inside';
-const READ_SIDE = "a record writer does not write a side of a read's node, which its read's list of replaced ranges holds";
 const NOT_EMPTY = 'a record writer does not write an inner side on a node that is not empty, whose trivia is its children\'s sides';
 const RECORD_ZERO = 'record address 0 is not one a record writer writes';
-const TRIVIA_SIDE_NAMES = ['leading', 'trailing', 'inner'] as const;
 const SITE_SIDE_NAMES = ['leading', 'trailing'] as const;
 
 /** How a side holds the wire `entry` (`Arena.#keptEntries`). */
@@ -2317,6 +2275,7 @@ function keptForm(entry: WireNode, arena: Arena): KeptForm {
 
 interface EditableRows {
 	next: number;
+	written: boolean;
 	leading: number | undefined;
 	trailing: number | undefined;
 	inner: number | undefined;
@@ -2324,7 +2283,7 @@ interface EditableRows {
 }
 
 function editableRows(rows: SideRows | undefined): EditableRows {
-	return rows === undefined ? { next: 0, leading: undefined, trailing: undefined, inner: undefined, sites: [] } : { ...rows, sites: [...rows.sites] };
+	return rows === undefined ? { next: 0, written: false, leading: undefined, trailing: undefined, inner: undefined, sites: [] } : { ...rows, sites: [...rows.sites] };
 }
 
 function holdsRows(rows: SideRows): boolean {

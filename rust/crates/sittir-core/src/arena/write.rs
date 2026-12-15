@@ -601,7 +601,7 @@ mod tests {
     type Layout = Option<Box<NodeLayout<TriviaText>>>;
 
     fn chunks() -> ArenaChunks {
-        ArenaChunks::new(|_| None)
+        ArenaChunks::new(pair_shape)
     }
 
     fn decode(chunks: &ArenaChunks, cell: CellWord) -> Cell {
@@ -697,7 +697,7 @@ mod tests {
             .write(&mut |words| read.push(words))
             .expect("a side record");
         let cell = CellWord::of(text, ChangedEdges::default()).expect("a cell").0;
-        let holder = read.push(&[crate::arena::header(PAIR, 0), side.0, 0, cell]).expect("a read's record");
+        let holder = read.push(&[crate::arena::header(PAIR, 0), side.0, 0, cell, 0]).expect("a read's record");
         crate::types::NodeId::leaf(holder.0, 3, 0)
     }
 

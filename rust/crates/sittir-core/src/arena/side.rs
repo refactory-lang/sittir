@@ -47,6 +47,7 @@ pub mod field {
     pub const SITES: u32 = super::mask::SITES;
     pub const SITE_WORDS: u32 = 2;
     pub const NEXT: u32 = super::mask::NEXT;
+    pub const WRITTEN: u32 = super::mask::WRITTEN;
     pub const REPLACED: u32 = super::mask::REPLACED;
     pub const REPLACED_WORDS: u32 = 4;
     /// The fields after a list's settings, up to a parsed node's run, each
@@ -122,10 +123,13 @@ pub(crate) mod mask {
     pub const TEXT_REFS: u32 = 1 << 26;
     pub const BREAKS_LF: u32 = 1 << 27;
     pub const AT_SITE: u32 = 1 << 28;
+    /// A side record of rows of a holder a write gave a side its bytes
+    /// hold (`RowFields::written`).
+    pub const WRITTEN: u32 = 1 << 29;
     /// The fields of a side record of rows (`RowFields`), which holds no
     /// other field.
-    pub const ROWS: u32 = LEADING | TRAILING | INNER | SITES | NEXT;
-    pub const ALL: u32 = (1 << 29) - 1;
+    pub const ROWS: u32 = LEADING | TRAILING | INNER | SITES | NEXT | WRITTEN;
+    pub const ALL: u32 = (1 << 30) - 1;
 }
 
 /// A side record of rows: the side record it was written over, which holds
@@ -143,6 +147,11 @@ pub struct RowFields {
     pub trailing: Option<CellWord>,
     pub inner: Option<CellWord>,
     pub sites: Vec<(u32, CellWord)>,
+    /// Whether a write gave a side the record's bytes hold: a unit's or a
+    /// leaf's at one of its sites, its own inner side, or a leading or
+    /// trailing side of a record whose parent it is. A read's record so
+    /// marked renders from its template.
+    pub written: bool,
 }
 
 impl RowFields {
@@ -247,6 +256,36 @@ impl RowFields {
         Ok((header, side, Self::read_site(arena, side, word, item)?))
     }
 
+    /// Whether the record at `at` is marked written (`written`), read from
+    /// its side record's mask alone; never for a record with no side
+    /// record.
+    ///
+    /// # Errors
+    ///
+    /// What reading the record's header and its side record's mask refuses.
+    pub fn written_at(arena: &dyn ArenaRead, at: Address) -> Result<bool, ArenaError> {
+        let (_, side, mask) = super::header_side_mask(arena, at)?;
+        if side == Address::NONE {
+            return Ok(false);
+        }
+        Ok(mask.map_or_else(|| arena.word(side), Ok)? & mask::WRITTEN != 0)
+    }
+
+    /// Whether a write gave a side the bytes of the record that hold `side`
+    /// of the node `name` names (`written_at`): the record that keeps it
+    /// for a unit's or a leaf's side and for its own inner side; for a
+    /// record's own leading or trailing side, its parent's record, or its
+    /// own for a source's root.
+    ///
+    /// # Errors
+    ///
+    /// What reading the records' side records refuses.
+    pub fn holder_written(arena: &dyn ArenaRead, name: crate::types::NodeId, side: TriviaSide) -> Result<bool, ArenaError> {
+        let at = Address(name.address());
+        let holder = if name.site().is_some() || side == TriviaSide::Inner { at } else { SideFacts::read(arena, super::side_of(arena, at)?)?.parent.unwrap_or(at) };
+        Self::written_at(arena, holder)
+    }
+
     /// The rows of the side record at `side`, `mask` its mask when its
     /// caller read it: none for address 0 and for a side record of other
     /// fields, which `mask` tells without a read.
@@ -334,13 +373,13 @@ impl RowFields {
             None => (side != Address::NONE).then_some(side),
         };
         let Some(old) = old else {
-            if rows.holds_rows() {
+            if rows.holds_rows() || rows.written {
                 let new = writer.push(&rows.words()?)?;
                 super::set_side_of(writer, at, new)?;
             }
             return Ok(());
         };
-        if !rows.holds_rows() {
+        if !rows.holds_rows() && !rows.written {
             let under = rows.next.unwrap_or(Address::NONE);
             if under != Address::NONE {
                 writer.chunks_mut().hold(under)?;
@@ -388,7 +427,7 @@ impl RowFields {
             return Err(malformed("side record site key order", pair[1].0));
         }
         let mut words = vec![0];
-        let mut flags = 0;
+        let mut flags = if self.written { mask::WRITTEN } else { 0 };
         if let Some(next) = self.next {
             flags |= mask::NEXT;
             words.push(next.0);
@@ -462,7 +501,7 @@ impl RowFields {
     /// last.
     fn read_after(fields: &mut Fields<'_>, flags: u32, mut sites: Vec<(u32, CellWord)>, keys: Option<[u32; 2]>) -> Result<RowFields, ArenaError> {
         sites.clear();
-        let mut rows = RowFields { next: Self::next_after(fields, flags)?, sites, ..RowFields::default() };
+        let mut rows = RowFields { next: Self::next_after(fields, flags)?, sites, written: flags & mask::WRITTEN != 0, ..RowFields::default() };
         let row = |fields: &mut Fields<'_>| -> Result<CellWord, ArenaError> {
             let [cell] = fields.array()?;
             if cell & 3 != 0 {

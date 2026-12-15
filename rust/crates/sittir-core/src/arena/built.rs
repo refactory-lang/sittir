@@ -4,7 +4,7 @@
 
 
 use super::{admit, Address, ArenaError, ArenaRead, Cell, CellAt, CellWord, RecordGrammar};
-use crate::engine::{Backing, Engine, ReadSources};
+use crate::engine::{Engine, ReadSources};
 use crate::prepare::RenderContext;
 use crate::render::{RenderError, RenderResult, RenderSink};
 use crate::slot::ChangedEdges;
@@ -13,63 +13,6 @@ use crate::trivia_store::TriviaStore;
 use crate::types::{KindId, NodeIndex};
 
 impl<G: RecordGrammar> Engine<G> {
-    /// The bytes of the unit `name` names, a site of a record a read left,
-    /// in that read's source (`unit_span`).
-    ///
-    /// # Errors
-    ///
-    /// `ArenaError::Malformed` for a name whose record is address 0, names
-    /// no source or no node of its read, and what finding the unit's bytes
-    /// refuses.
-    pub fn read_unit_span(&self, name: crate::types::NodeId) -> Result<crate::types::Span, ArenaError> {
-        let record = Address(name.address()).record()?;
-        self.read_named(crate::types::NodeId::record(record.0), |tree, index| {
-            use crate::nodes::Nodes as _;
-            let holder = tree.nodes().kid(index);
-            self.unit_span(crate::engine::Backing::source(tree).as_bytes(), holder, name)
-        })?
-        .ok_or(ArenaError::Malformed { what: "read node", word: record.0 })?
-    }
-
-    /// The bytes of the unit `name` names in `holder`, a node a read left
-    /// over `source`. A parse of `source`, made for this call and dropped
-    /// when it returns, finds the node with `holder`'s span and kinds, told
-    /// from a node sharing its bytes by its kinds; its children are routed
-    /// to slots as its read routes them (`Router::Children`), and the unit
-    /// is the child the slot the site names (`RecordGrammar::slot_key`)
-    /// holds at its item.
-    ///
-    /// # Errors
-    ///
-    /// `ArenaError::Malformed` for a source the parse finds no such node
-    /// or unit in, or a kind that routes no children.
-    fn unit_span(&self, source: &[u8], holder: crate::read::Kid, name: crate::types::NodeId) -> Result<crate::types::Span, ArenaError> {
-        use crate::nodes::Nodes as _;
-        let Some([word, item]) = name.site() else { return Ok(holder.span()) };
-        let malformed = |what| ArenaError::Malformed { what, word: name.address() };
-        let kind = self.written().built().readable()?.header_kind(Address(name.address()))?;
-        let (key, item) = G::slot_key(kind, word, item).ok_or(malformed("unit slot word"))?;
-        let Some(crate::read::Router::Children(_, _, routes)) = self.grammar().router(holder.grammar, holder.display) else { return Err(malformed("unit holder routes")) };
-        let mut parser = crate::tree_sitter::Parser::new();
-        self.grammar().configure_parser(&mut parser).map_err(|_| malformed("unit parser"))?;
-        let tree = parser.parse(source, None).ok_or(malformed("unit parse"))?;
-        let work = crate::layout::LayoutWorkCounter::default();
-        let mut nodes = crate::nodes::TreeNodes::new(&tree, source, &work);
-        let mut at = nodes.kid(NodeIndex::ROOT);
-        while (at.span(), at.grammar, at.display) != (holder.span(), holder.grammar, holder.display) {
-            at = nodes.kids(at.index).iter().copied().find(|kid| kid.start <= holder.start && holder.end <= kid.end && kid.end > kid.start).ok_or(malformed("unit holder"))?;
-        }
-        let routed = routes(&mut nodes, &at).ok_or(malformed("unit holder routes"))?;
-        routed
-            .children
-            .iter()
-            .zip(&routed.routes)
-            .filter(|&(_, route)| matches!(route, crate::read::Route::Slot { slot, .. } if routed.keys.get(slot.index()) == Some(&key)))
-            .nth(item as usize)
-            .map(|(child, _)| child.span())
-            .ok_or(malformed("unit site item"))
-    }
-
     /// What `f` answers of the node a read left a record of at `at`: the
     /// tree over its source's records, made for this call, and the id the
     /// call gives the node. `None` for an address no read wrote.
@@ -133,7 +76,7 @@ impl<G: RecordGrammar> Engine<G> {
             .map(|item| match item {
                 crate::engine::Descendant::Node(kid) => {
                     let name = named(kid.index)?;
-                    Ok(match super::cell::site_text_ref(&*built, name).map_err(|e| e.to_string())? {
+                    Ok(match super::cell::site_text_ref(&built, name).map_err(|e| e.to_string())? {
                         Some(text) => NamedItem::Leaf(NamedLeaf { name, text_ref: text.0 }),
                         None => NamedItem::Node(NamedCoordinate { name, span: kid.span(), kind: ctx.stamped_kind(kid.grammar, kid.display) }),
                     })

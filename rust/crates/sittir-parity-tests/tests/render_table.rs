@@ -264,11 +264,10 @@ fn a_records_sides_read_its_header_once() {
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
     let root = engine.parse_records::<sittir_rust::render::node::AnyNode>("fn f() {}\n").expect("a parse").root.expect("a root");
     let built = engine.written().built();
-    let list = engine.written().list_of(root, &*built).expect("its read's list");
     let counted = CountedChunks(&*built, std::cell::Cell::new(0));
-    let sides = engine.written().sides_in(sittir_core::trivia_store::Place::record(root), list, &counted).expect("its sides");
+    let sides = engine.written().sides(sittir_core::trivia_store::Place::record(root), &counted).expect("its sides");
     assert_eq!(sides, None, "a record no write and no parse gave a side");
-    assert!(counted.1.get() <= 1, "{} chunk lookups for the sides of one record, its read's list in hand: one for its header", counted.1.get());
+    assert!(counted.1.get() <= 1, "{} chunk lookups for the sides of one record: one for its header", counted.1.get());
 }
 
 /// The chunk lookups one read of a read's list of replaced ranges takes

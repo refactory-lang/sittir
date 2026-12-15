@@ -64,7 +64,7 @@ describe.each(STORAGES)('a side write on a parsed node (%s storage)', (nodeStora
 });
 
 describe('a side write on a parsed node, in arena storage', () => {
-	it('crosses to native only to view the chunks its parse wrote and to give back a list it replaced, and for a unit, the bytes the unit spans', async () => {
+	it('crosses to native only to view the chunks its parse wrote and to give back what it replaced, a unit included', async () => {
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
 		const root = rs.parse('fn f() {\n    // why\n    a;\n}\n/* c */ ;\n');
 		const node = statement(root);
@@ -74,7 +74,7 @@ describe('a side write on a parsed node, in arena storage', () => {
 		expect(called.filter((name) => name !== 'readWords' && name !== 'arenaRelease')).toEqual([]);
 		called.length = 0;
 		writeUnitSides(root, [{ slot: '_statements', item: 1, trailing: [comment] }]);
-		expect(called.filter((name) => name !== 'readWords' && name !== 'arenaRelease')).toEqual(['readUnitSpan']);
+		expect(called.filter((name) => name !== 'readWords' && name !== 'arenaRelease')).toEqual([]);
 		expect(String(root.$render())).toBe('fn f() {\n    // new\n    a;\n}\n/* c */ ; // new\n');
 	});
 

@@ -49,7 +49,6 @@ const arenaOf = (): Arena =>
 				read: chunks(),
 				entryText,
 				parse: never,
-				unitSpan: never,
 				query: { descendants: never, planHolds: never },
 				snapshotLayouts: never,
 				slotLayouts: never,

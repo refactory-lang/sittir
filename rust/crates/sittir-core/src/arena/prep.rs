@@ -59,31 +59,12 @@ pub struct RecordPrep<'r, T> {
     built: &'r dyn ArenaRead,
     sources: &'r dyn SourceTable,
     store: &'r TriviaStore<T>,
-    /// The list of replaced ranges of the read last asked about, by its
-    /// own side record (`RecordPrep::replaced`).
-    replaced: std::cell::Cell<Option<(Address, super::CellWord)>>,
 }
 
 impl<'r, T> RecordPrep<'r, T> {
     #[must_use]
     pub fn new(prepared: &'r mut Prepared<T>, reads: Option<&'r dyn ArenaRead>, built: &'r dyn ArenaRead, sources: &'r dyn SourceTable, store: &'r TriviaStore<T>) -> Self {
-        Self { prepared, reads, built, sources, store, replaced: std::cell::Cell::new(None) }
-    }
-
-    /// The list of replaced ranges of the read whose own side record is at
-    /// `read` (`TriviaStore::list_of_read`), read once a render for each
-    /// read it prepares a record of; the empty list for a record of no
-    /// read's.
-    fn replaced(&self, read: Option<Address>) -> Result<super::CellWord, ArenaError> {
-        let Some(read) = read else { return Ok(super::CellWord(0)) };
-        if let Some((known, list)) = self.replaced.get() {
-            if known == read {
-                return Ok(list);
-            }
-        }
-        let list = self.store.list_of_read(read, self.built)?;
-        self.replaced.set(Some((read, list)));
-        Ok(list)
+        Self { prepared, reads, built, sources, store }
     }
 
     /// The view context of the source `node` lies in, the built arena for
@@ -239,7 +220,7 @@ impl RecordKey {
     /// rows when `place` is the record's.
     fn stored_sides<T: Clone + crate::trivia::FromTriviaText>(&self, prep: &RecordPrep<'_, T>, place: Place, side: &super::SideRecord) -> Result<Option<NodeTrivia<T>>, ArenaError> {
         match self.at {
-            Some(at) if place.as_record() == Some(at) => prep.store.sides_under(place, self.header, &side.rows, prep.replaced(side.read)?, prep.built),
+            Some(at) if place.as_record() == Some(at) => prep.store.sides_under(place, self.header, &side.rows, prep.built),
             _ => prep.store.sides(place, prep.built),
         }
     }
@@ -391,7 +372,7 @@ impl<T: Clone + crate::trivia::FromTriviaText + 'static> LayoutAt<'_, T> {
         let side = self.key.side(prep)?;
         let units = |id: crate::types::NodeId| -> Result<Vec<UnitSides<T>>, ArenaError> {
             let holder = Address(id.address());
-            let units = if self.key.at == Some(holder) { prep.store.units_in(holder, &side.rows, prep.replaced(side.read)?, prep.built)? } else { prep.store.units(holder, prep.built)? };
+            let units = if self.key.at == Some(holder) { prep.store.units_in(holder, &side.rows, prep.built)? } else { prep.store.units(holder, prep.built)? };
             units
                 .into_iter()
                 .map(|(word, item, trivia)| {

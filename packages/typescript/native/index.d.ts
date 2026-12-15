@@ -509,15 +509,6 @@ export declare function read(treeId: TreeId, index: NodeIndex, depth?: number | 
 export declare function readEntryText(engine: object, entry: number): string
 
 /**
- * r" The bytes of the unit the key `node` names, a site of a
- * r" record a read left, in that read's source, as `{ start, end }`.
- * r" Refuses an engine already disposed, a number that is no key,
- * r" a name whose record names no source, and a site the source's
- * r" parse finds no unit at.
- */
-export declare function readUnitSpan(engine: object, node: number): import('@sittir/types').ByteSpan
-
-/**
  * r" Chunk `chunk` of the built arena, which a read wrote into, with
  * r" no copy: for a chunk of its records, `data`, a `Uint32Array`
  * r" over every word of it; for a `TextRef` chunk, `refs`; and
@@ -672,6 +663,8 @@ export declare const SIDE_FIELD_SOURCE: number
 export declare const SIDE_FIELD_SPAN: number
 
 export declare const SIDE_FIELD_TRAILING: number
+
+export declare const SIDE_FIELD_WRITTEN: number
 
 export declare const SIDE_INNER: number
 

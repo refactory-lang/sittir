@@ -226,8 +226,6 @@ export interface NativeEngineLike<TNode = unknown> {
 	arenaPlanHolds?: NativeEngineLike['planHolds'];
 	/** `snapshotLayouts` for the node a read left in the built arena that the key `node` names, each pair's node by its key. Present when the addon carries the record codec. */
 	arenaSnapshotLayouts?(node: number, holderByte?: number): [number, object][];
-	/** The bytes in its source of the unit the key `node` names, a site of a record a read left in the built arena. Present when the addon carries the record codec. */
-	readUnitSpan?(node: number): ByteSpan;
 	/** `slotLayouts` for the node a read left in the built arena that the key `node` names. Present when the addon carries the record codec. */
 	arenaSlotLayouts?(node: number): SlotLayoutWire[];
 	/** `slotSeparator` for the node a read left in the built arena that the key `node` names. Present when the addon carries the record codec. */
@@ -364,7 +362,6 @@ const ENGINE_FUNCTIONS = [
 	'arenaDescendants',
 	'arenaPlanHolds',
 	'arenaSnapshotLayouts',
-	'readUnitSpan',
 	'arenaSlotLayouts',
 	'arenaSlotSeparator',
 	'arenaIsEmpty',
@@ -828,7 +825,7 @@ export function nativeArenaRecords(native: object): ArenaRecords | undefined {
 }
 
 function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: KindView): ArenaRecords {
-	const { arenaWords, arenaTextRefs, holdSaturated, arenaRelease, crossReleases, onFreed, parseRecords, readWords, readEntryText, arenaDescendants, arenaPlanHolds, arenaSnapshotLayouts, readUnitSpan, arenaSlotLayouts, arenaSlotSeparator, arenaIsEmpty } = engine;
+	const { arenaWords, arenaTextRefs, holdSaturated, arenaRelease, crossReleases, onFreed, parseRecords, readWords, readEntryText, arenaDescendants, arenaPlanHolds, arenaSnapshotLayouts, arenaSlotLayouts, arenaSlotSeparator, arenaIsEmpty } = engine;
 	const arenaBytes = builderBytes.get(engine);
 	if (
 		holdSaturated === undefined ||
@@ -844,7 +841,6 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 		arenaDescendants === undefined ||
 		arenaPlanHolds === undefined ||
 		arenaSnapshotLayouts === undefined ||
-		readUnitSpan === undefined ||
 		arenaSlotLayouts === undefined ||
 		arenaSlotSeparator === undefined ||
 		arenaIsEmpty === undefined
@@ -865,7 +861,6 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 			entryText: (entry) => readEntryText.call(engine, entry),
 			parse: (source, options) => JSON.parse(parseRecords.call(engine, source, options)) as ParsedRecords,
 			query: queryOver(arenaDescendants.bind(engine), arenaPlanHolds.bind(engine)),
-			unitSpan: (node) => readUnitSpan.call(engine, node),
 			snapshotLayouts: (node, holderByte) => arenaSnapshotLayouts.call(engine, node, holderByte),
 			slotLayouts: (node) => arenaSlotLayouts.call(engine, node),
 			slotSeparator: (node) => arenaSlotSeparator.call(engine, node) ?? undefined,

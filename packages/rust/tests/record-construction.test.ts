@@ -277,13 +277,13 @@ describe('record construction', () => {
 		}
 	});
 
-	it("asks whether a read made a rebuild's source 12 times, finding where the source sits once in the rebuild and once where it reads the source's sides", () => {
+	it("asks whether a read made a rebuild's source 11 times, finding where the source sits once in the rebuild and once where it reads the source's sides", () => {
 		const b = records.build;
 		const fn = b.functionItem({ name: b.identifier('f'), parameters: b.parameters(), body: b.block({ statements: [] }) });
 		const reads = vi.spyOn(Arena.prototype, 'parsed');
 		try {
 			const renamed = fn.$with.name(b.identifier('g'));
-			expect(reads.mock.calls.filter(([at]) => at === recordOf(fn))).toHaveLength(12);
+			expect(reads.mock.calls.filter(([at]) => at === recordOf(fn))).toHaveLength(11);
 			expect(String(renamed)).toBe('fn g() {}');
 		} finally {
 			reads.mockRestore();

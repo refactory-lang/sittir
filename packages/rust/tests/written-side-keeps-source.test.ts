@@ -155,10 +155,10 @@ describe.each(['object', 'arena'] as const)('a side written to a parsed node rep
 		};
 		const block = (text: string) => build.blockComment(build.blockCommentRegular(text));
 
-		it('inserts a leading side where the unit starts, and every other byte stays', () => {
+		it('lays its holder out from its template, the unit taking the side by its site', () => {
 			const root = engine.parse('fn f() {\n    x  +=  1;\n}\n');
 			writeUnitSides(assignmentIn(root), [{ slot: '_operator', item: 0, leading: [block(' c ')] }]);
-			rendersAs(root, 'fn f() {\n    x  /* c */ +=  1;\n}\n');
+			rendersAs(root, 'fn f() {\n    x /* c */ += 1;\n}\n');
 		});
 
 		it('finds the unit by the parse, past its text inside a comment', () => {

@@ -53,6 +53,7 @@ export interface RecordCodecConstants {
 	readonly SIDE_FIELD_DELIMITER: number;
 	readonly SIDE_FIELD_SEPARATOR_KIND: number;
 	readonly SIDE_FIELD_NEXT: number;
+	readonly SIDE_FIELD_WRITTEN: number;
 	readonly SIDE_FIELD_LEADING: number;
 	readonly SIDE_FIELD_TRAILING: number;
 	readonly SIDE_FIELD_INNER: number;
@@ -116,6 +117,7 @@ export interface HeaderLayoutFormat {
 
 export interface SideRowFields {
 	readonly next: number;
+	readonly written: number;
 	readonly leading: number;
 	readonly trailing: number;
 	readonly inner: number;
@@ -350,7 +352,7 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 		sourceEntry: { headBytes: codec.SOURCE_HEAD_BYTES },
 		sideChanged: { leading: codec.SIDE_FIELD_CHANGED_LEADING, trailing: codec.SIDE_FIELD_CHANGED_TRAILING },
 		sideSeparatorKind: codec.SIDE_FIELD_SEPARATOR_KIND,
-		sideRows: { next: codec.SIDE_FIELD_NEXT, leading: codec.SIDE_FIELD_LEADING, trailing: codec.SIDE_FIELD_TRAILING, inner: codec.SIDE_FIELD_INNER, sites: codec.SIDE_FIELD_SITES, siteWords: codec.SIDE_WORDS_SITE, siteSideBits: codec.SIDE_SITE_SIDE_BITS },
+		sideRows: { next: codec.SIDE_FIELD_NEXT, written: codec.SIDE_FIELD_WRITTEN, leading: codec.SIDE_FIELD_LEADING, trailing: codec.SIDE_FIELD_TRAILING, inner: codec.SIDE_FIELD_INNER, sites: codec.SIDE_FIELD_SITES, siteWords: codec.SIDE_WORDS_SITE, siteSideBits: codec.SIDE_SITE_SIDE_BITS },
 		sideCodes: { leading: codec.SIDE_LEADING, trailing: codec.SIDE_TRAILING, inner: codec.SIDE_INNER },
 		sideRun: {
 			fixed: [...sideBeforeDelimiter, { bit: codec.SIDE_FIELD_DELIMITER, words: 1 }, { bit: codec.SIDE_FIELD_SEPARATOR_KIND, words: 1 }, { bit: codec.SIDE_FIELD_FLANKS, words: 1 }],
@@ -449,22 +451,39 @@ export function decodeCell(records: RecordWords, word: number): RecordCell {
 
 /** The site of the cell that names its record's own node, as the side record at `at` in `words` holds it, read past the fields before it; `undefined` when no cell names it. */
 export function decodeSideAtSite(words: ArrayLike<number>, at: number, format: CellFormat): CellSite | undefined {
-	const run = format.sideRun;
-	const word = (n: number): number => {
+	const word = sideWordReader(words, at);
+	const mask = word(0);
+	if ((mask & format.sideRun.atSite.bit) === 0) return undefined;
+	return unpackedSite(word(sideRunFieldOffset(word, words, at, mask, format, 'atSite')), format.nodeId);
+}
+
+/** The record of the parent of a read's node, as the side record at `at` in `words` holds it, read past the fields before it; `undefined` for a source's root and a built record. */
+export function decodeSideParent(words: ArrayLike<number>, at: number, format: CellFormat): number | undefined {
+	const word = sideWordReader(words, at);
+	const mask = word(0);
+	if ((mask & format.sideRun.parent) === 0) return undefined;
+	return word(sideRunFieldOffset(word, words, at, mask, format, 'parent'));
+}
+
+function sideWordReader(words: ArrayLike<number>, at: number): (n: number) => number {
+	return (n) => {
 		const value = words[at + n];
 		if (value === undefined) throw new Error(`a side record's fields end at word ${at + n}`);
 		return value;
 	};
-	const mask = word(0);
-	if ((mask & run.atSite.bit) === 0) return undefined;
+}
+
+function sideRunFieldOffset(word: (n: number) => number, words: ArrayLike<number>, at: number, mask: number, format: CellFormat, field: 'parent' | 'atSite'): number {
+	const run = format.sideRun;
 	let offset = 1;
-	for (const field of run.fixed) if ((mask & field.bit) !== 0) offset += sideFieldWords(field, words, at + offset, format);
+	for (const fixed of run.fixed) if ((mask & fixed.bit) !== 0) offset += sideFieldWords(fixed, words, at + offset, format);
 	if ((mask & run.slots.bit) !== 0) offset += 1 + word(offset) * run.slots.words;
+	if (field === 'parent') return offset;
 	if ((mask & run.parent) !== 0) offset += 1;
 	if ((mask & run.node) !== 0) offset += (word(offset) & run.aliased) !== 0 && (word(offset) & run.record) === 0 ? 2 : 1;
 	if ((mask & run.depth) !== 0) offset += 1;
 	if ((mask & run.run) !== 0) offset += 1 + word(offset);
-	return unpackedSite(word(offset), format.nodeId);
+	return offset;
 }
 
 export function packedSite(site: CellSite | undefined, format: NodeIdFormat): number {
@@ -524,6 +543,7 @@ export function headerGapKinds(header: number, format: CellFormat, side: 'leadin
 /** The rows a side record of rows holds, each a list cell: the side record it was written over, its record's own sides' rows, and its sites' rows by key, in key order. */
 export interface SideRows {
 	readonly next: number;
+	readonly written: boolean;
 	readonly leading: number | undefined;
 	readonly trailing: number | undefined;
 	readonly inner: number | undefined;
@@ -537,7 +557,7 @@ export function decodeSideRows(records: RecordWords, side: number): SideRows | u
 	const { siteWords } = records.format.sideRows;
 	const { table, at } = head;
 	const sites = Array.from({ length: head.count }, (_, n) => [table[at + n * siteWords]!, table[at + n * siteWords + 1]!] as const);
-	return { next: head.next, leading: head.leading, trailing: head.trailing, inner: head.inner, sites };
+	return { next: head.next, written: head.written, leading: head.leading, trailing: head.trailing, inner: head.inner, sites };
 }
 
 /** The row the side record at `side` holds for the site whose key is `key` (`siteKey`), found by key among its sites, which it keeps in key order; `undefined` for none. */
@@ -577,7 +597,7 @@ export function sideRowsHead(records: RecordWords, side: number): SideRowsHead |
 	const rows = records.format.sideRows;
 	const start = wordOf(side, records.format);
 	const mask = records.words(side, 1)[start]!;
-	if ((mask & (rows.next | rows.leading | rows.trailing | rows.inner | rows.sites)) === 0) return undefined;
+	if ((mask & (rows.next | rows.written | rows.leading | rows.trailing | rows.inner | rows.sites)) === 0) return undefined;
 	const fields = [rows.next, rows.leading, rows.trailing, rows.inner].filter((bit) => (mask & bit) !== 0).length;
 	const head = records.words(side, 1 + fields + ((mask & rows.sites) === 0 ? 0 : 1));
 	let at = start + 1;
@@ -588,7 +608,7 @@ export function sideRowsHead(records: RecordWords, side: number): SideRowsHead |
 	const inner = field(rows.inner);
 	const count = field(rows.sites) ?? 0;
 	const table = count === 0 ? head : records.words(side, at - start + count * rows.siteWords);
-	return { next, leading, trailing, inner, count, table, at };
+	return { next, written: (mask & rows.written) !== 0, leading, trailing, inner, count, table, at };
 }
 
 /** The key of `side` of the unit or leaf at item `item` of the slot whose stamped word is `word`, as native's `RowFields::site_key` makes it; `undefined` for an inner side, which a site has none of. */

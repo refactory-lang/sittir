@@ -303,10 +303,12 @@ impl Cell {
 /// # Errors
 ///
 /// What reading the holder's cell refuses.
-pub(crate) fn site_text_ref(arena: &dyn ArenaRead, name: crate::types::NodeId) -> Result<Option<Address>, ArenaError> {
+pub(crate) fn site_text_ref(chunks: &super::ArenaChunks, name: crate::types::NodeId) -> Result<Option<Address>, ArenaError> {
     let Some([word, item]) = name.site() else { return Ok(None) };
-    let at = site_cell(arena, record(name.address())?, word, item)?.address();
-    Ok((at.chunk() != 0 && arena.chunk_kind(at.chunk()) == Some(ChunkKind::TextRefs)).then_some(at))
+    Ok(match super::site::cell_at(chunks, record(name.address())?, chunks.shape, super::site::CellSite { word, item })? {
+        Some(Cell::Leaf { text, .. } | Cell::Text { text }) => Some(text),
+        _ => None,
+    })
 }
 
 /// The byte span a read's `TextRef` names in its source: a slice's.
@@ -316,24 +318,6 @@ pub fn text_span(text: super::TextRef) -> Option<Span> {
         super::TextRef::Slice { offset, len, .. } => Some(Span { start: offset, end: offset.checked_add(len)? }),
         super::TextRef::Whole { .. } => None,
     }
-}
-
-/// The cell at `word`, item `item`, of the record at `holder`: the cell
-/// alone in its slot, or an item of the list the slot's cell names, a cell
-/// naming a word chunk at a site being a list's, since a site names a node
-/// with no record of its own.
-fn site_cell(arena: &dyn ArenaRead, holder: Address, word: u32, item: u32) -> Result<CellWord, ArenaError> {
-    if word < HEADER_WORDS {
-        return Err(malformed("cell site word", word));
-    }
-    let held = CellWord(arena.word(holder.offset(word).ok_or(malformed("cell site word", word))?)?);
-    if held.0 != 0 && arena.chunk_kind(held.address().chunk()) == Some(ChunkKind::Words) {
-        return ListCell::of_word(held, arena)?.run_words(arena, 1)?.get(item as usize).map(|&word| CellWord(word)).ok_or(malformed("cell site item", item));
-    }
-    if item != 0 {
-        return Err(malformed("cell site item", item));
-    }
-    Ok(held)
 }
 
 /// A list slot's cell: the address of its run of item cells and the items

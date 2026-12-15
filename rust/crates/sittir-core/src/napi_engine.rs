@@ -896,6 +896,8 @@ macro_rules! napi_engine {
             #[::napi_derive::napi]
             pub const SIDE_FIELD_NEXT: u32 = $crate::arena::side::field::NEXT;
             #[::napi_derive::napi]
+            pub const SIDE_FIELD_WRITTEN: u32 = $crate::arena::side::field::WRITTEN;
+            #[::napi_derive::napi]
             pub const SIDE_FIELD_LEADING: u32 = $crate::arena::side::field::LEADING;
             #[::napi_derive::napi]
             pub const SIDE_FIELD_TRAILING: u32 = $crate::arena::side::field::TRAILING;
@@ -1074,17 +1076,6 @@ macro_rules! napi_engine {
                         .filter_map(|(index, layout)| $crate::napi_engine::node_key(tree, index).map(|key| (key, layout)))
                         .collect())
                 })
-            }
-
-            /// The bytes of the unit the key `node` names, a site of a
-            /// record a read left, in that read's source, as `{ start, end }`.
-            /// Refuses an engine already disposed, a number that is no key,
-            /// a name whose record names no source, and a site the source's
-            /// parse finds no unit at.
-            #[::napi_derive::napi(ts_return_type = "import('@sittir/types').ByteSpan")]
-            pub fn read_unit_span(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64) -> ::napi::Result<$crate::types::Span> {
-                let engine = engine_of(engine)?;
-                engine.read_unit_span($crate::napi_engine::named_key(node)?).map_err(|e| ::napi::Error::from_reason(e.to_string()))
             }
 
             /// `slotLayouts` for the node a read left that the key `node` names.
