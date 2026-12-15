@@ -12,7 +12,6 @@ import {
 	type PreferenceArm,
 	type SitePreference
 } from '../compiler/model/site-preferences.ts';
-import { kindIdRef } from './kind-discriminant.ts';
 import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { isDelimiterArm } from '../dsl/primitives/spacing.ts';
 import type { HintAlias, HintBody, HintLeaf, OptionArm, OptionsEmitInput } from './inputs/consts-options.ts';
