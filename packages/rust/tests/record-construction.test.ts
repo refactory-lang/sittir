@@ -343,6 +343,22 @@ describe('record construction', () => {
 		expect(arena.textOf(other)).toBe('f');
 	});
 
+	it("places a read leaf's side written after another leaf of the same holder was placed in the same record", async () => {
+		using rs = await rust.createEngine();
+		const root = rs.parse('const A: [u8; 2] = [/* c */ a, b];\n');
+		const [a, b] = [...(root.statements()[0] as unknown as { value(): { elements(): Iterable<{ readonly $type: number; readonly $trivia: { leading(text: string): unknown } }> } }).value().elements()];
+		const { arena } = arenaRefOf(rs.build.block())!;
+		const at = (leaf: object) => coordinateOf(leaf as never) as unknown as { readonly $node: number; readonly $site: readonly [number, number] };
+		const record = arena.draft(TSKindId.Arguments, 3);
+		arena.leafTextRef(record, 2, 0, at(a!).$node, at(a!).$site, a!.$type);
+		b!.$trivia.leading('/* w */');
+		arena.leafTextRef(record, 2, 1, at(b!).$node, at(b!).$site, b!.$type);
+		expect(record.placedSides?.map(({ key, cells }) => [key, cells.map((cell) => decodeCell(arena, cell)?.form)])).toEqual([
+			[siteKey(2, 0, 'leading', arena.format), ['child']],
+			[siteKey(2, 1, 'leading', arena.format), ['child']]
+		]);
+	});
+
 	it("keeps the read's source a TextRef of another kind names alive after the read's release", async () => {
 		using rs = await rust.createEngine();
 		const root = rs.parse('fn f() {}\n');
