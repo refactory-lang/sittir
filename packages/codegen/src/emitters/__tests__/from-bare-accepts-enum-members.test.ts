@@ -101,6 +101,21 @@ describe('a wrapper over an enum-bearing slot accepts the enum members bare (rul
 		expect(emitted).toContain('(_ENUMS_OF_MEMBER[kindId] ?? []).some((e) => leafKinds.includes(e))');
 	});
 
+	it("the _ENUM_MEMBER_BY_TEXT table maps each member's text to the enums that carry it and its kind id", () => {
+		const emitted = emitFrom({ grammar: 'synth', nodeMap, generatedIdTables });
+		expect(emitted).toContain('const _ENUM_MEMBER_BY_TEXT: ReadonlyMap<string, readonly (readonly [enumKind: string, kindId: number])[]> = new Map([');
+		expect(emitted).toContain('["number", [["predefined_type",2]]]');
+		expect(emitted).toContain('["string", [["predefined_type",1]]]');
+	});
+
+	it('a string that is the text of a member of an enum the slot admits resolves to that member before the lexical rank', () => {
+		const emitted = emitFrom({ grammar: 'synth', nodeMap, generatedIdTables });
+		const member = emitted.indexOf('const member = _ENUM_MEMBER_BY_TEXT.get(v)?.find(([enumKind]) => leafKinds.includes(enumKind));');
+		expect(member).toBeGreaterThan(-1);
+		expect(emitted).toContain('if (member !== undefined) return member[1] as Admit<T>;');
+		expect(member).toBeLessThan(emitted.indexOf('const leaf = _resolveBareText(v, [...leafKinds, ...branchKinds], refused, where);'));
+	});
+
 	it('a number at a kind-enum slot is the discriminant only when it is a kind id the slot stores', () => {
 		const emitted = emitFrom({ grammar: 'synth', nodeMap, generatedIdTables });
 		expect(emitted).toContain('return typeof v === "number" && stored.includes(v) ? (v as T) : resolve();');

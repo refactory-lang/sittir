@@ -1,5 +1,6 @@
 import { regexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
+import { compareOrdinal } from '../util/ordinal.ts';
 import type { AssembledAlias } from '../compiler/model/node-map.ts';
 import { findOwnKindEntry } from '@sittir/model/symbol-table';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
@@ -1419,7 +1420,7 @@ function emitBareRoutingTables(
 	lines: string[],
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[]
-): void {
+): boolean {
 	const idOf = (kind: string): number | undefined => findKindEntry(kindEntries, kind)?.id;
 	const idStored: number[] = [];
 	for (const [kind, node] of nodeMap.nodes) {
@@ -1428,10 +1429,16 @@ function emitBareRoutingTables(
 		if (id !== undefined) idStored.push(id);
 	}
 	const enumsOfMember = new Map<number, string[]>();
+	const membersByText = new Map<string, [enumKind: string, kindId: number][]>();
 	for (const [kind, node] of nodeMap.nodes) {
 		const nodeStorage = storageNodeOf(node);
 		if (!(nodeStorage instanceof AssembledEnum)) continue;
-		for (const id of nodeStorage.resolvedKindIds) enumsOfMember.set(id, [...(enumsOfMember.get(id) ?? []), kind]);
+		for (const id of nodeStorage.resolvedKindIds) {
+			enumsOfMember.set(id, [...(enumsOfMember.get(id) ?? []), kind]);
+			const text = kindEntries.find((entry) => entry.id === id)?.literalText;
+			const held = membersByText.get(text ?? '') ?? [];
+			if (text !== undefined && !held.some(([enumKind, memberId]) => enumKind === kind && memberId === id)) membersByText.set(text, [...held, [kind, id]]);
+		}
 	}
 	const accepts: [string, number[]][] = [];
 	for (const [kind, node] of nodeMap.nodes) {
@@ -1453,6 +1460,12 @@ function emitBareRoutingTables(
 	for (const [id, kinds] of [...enumsOfMember].sort((a, b) => a[0] - b[0]))
 		lines.push(`  ${id}: ${asciiJson(kinds)},`);
 	lines.push('};');
+	if (membersByText.size === 0) return false;
+	lines.push('const _ENUM_MEMBER_BY_TEXT: ReadonlyMap<string, readonly (readonly [enumKind: string, kindId: number])[]> = new Map([');
+	for (const [text, members] of [...membersByText].sort(([a], [b]) => compareOrdinal(a, b)))
+		lines.push(`  [${asciiJson(text)}, ${asciiJson(members)}],`);
+	lines.push(']);');
+	return true;
 }
 
 const UNRESOLVED_VALUE = 'typeof v === "object" || typeof v === "number" || typeof v === "bigint" || typeof v === "boolean"';
@@ -1464,7 +1477,7 @@ function emitScalarFallthrough(lines: string[]): void {
 	lines.push('  }');
 }
 
-function emitResolveOneHelper(lines: string[], resolvesScalars: boolean): void {
+function emitResolveOneHelper(lines: string[], resolvesScalars: boolean, enumTexts: boolean): void {
 	lines.push('function _resolveOne<T>(');
 	lines.push('  v: _LooseFieldInput,');
 	lines.push('  leafKinds: readonly string[],');
@@ -1499,6 +1512,10 @@ function emitResolveOneHelper(lines: string[], resolvesScalars: boolean): void {
 	lines.push('  }');
 	if (resolvesScalars) emitScalarFallthrough(lines);
 	lines.push('  if (typeof v === "string") {');
+	if (enumTexts) {
+		lines.push('    const member = _ENUM_MEMBER_BY_TEXT.get(v)?.find(([enumKind]) => leafKinds.includes(enumKind));');
+		lines.push('    if (member !== undefined) return member[1] as Admit<T>;');
+	}
 	lines.push('    const leaf = _resolveBareText(v, [...leafKinds, ...branchKinds], refused, where);');
 	lines.push('    if (leaf !== undefined) return leaf as Admit<T>;');
 	lines.push(
@@ -1883,10 +1900,10 @@ function emitResolverHelpers(
 	for (const [id, k] of byKeywordKindId) lines.push(`  [${id}]: ${asciiJson(k)},`);
 	lines.push('};');
 	lines.push(`const _STRING_CAPABLE_BRANCHES: ReadonlySet<string> = new Set(${asciiJson(stringCapable)});`);
-	emitBareRoutingTables(lines, nodeMap, kindEntries);
+	const enumTexts = emitBareRoutingTables(lines, nodeMap, kindEntries);
 	lines.push('');
 
-	emitResolveOneHelper(lines, scalar.resolves);
+	emitResolveOneHelper(lines, scalar.resolves, enumTexts);
 
 	lines.push('function _resolveMany<T>(');
 	lines.push('  v: _LooseFieldInput,');

@@ -846,6 +846,48 @@ const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {
 	171: ['boolean_literal'],
 	172: ['boolean_literal']
 };
+const _ENUM_MEMBER_BY_TEXT: ReadonlyMap<string, readonly (readonly [enumKind: string, kindId: number])[]> = new Map([
+	['abstract', [['modifier', 30]]],
+	['async', [['modifier', 31]]],
+	['bool', [['predefined_type', 76]]],
+	['byte', [['predefined_type', 77]]],
+	['char', [['predefined_type', 78]]],
+	['const', [['modifier', 32]]],
+	['decimal', [['predefined_type', 79]]],
+	['double', [['predefined_type', 80]]],
+	['extern', [['modifier', 2]]],
+	['false', [['boolean_literal', 172]]],
+	['file', [['modifier', 33]]],
+	['fixed', [['modifier', 34]]],
+	['float', [['predefined_type', 81]]],
+	['int', [['predefined_type', 82]]],
+	['internal', [['modifier', 35]]],
+	['long', [['predefined_type', 83]]],
+	['new', [['modifier', 36]]],
+	['nint', [['predefined_type', 91]]],
+	['nuint', [['predefined_type', 92]]],
+	['object', [['predefined_type', 84]]],
+	['override', [['modifier', 37]]],
+	['partial', [['modifier', 38]]],
+	['private', [['modifier', 39]]],
+	['protected', [['modifier', 40]]],
+	['public', [['modifier', 41]]],
+	['readonly', [['modifier', 42]]],
+	['required', [['modifier', 43]]],
+	['sbyte', [['predefined_type', 85]]],
+	['sealed', [['modifier', 44]]],
+	['short', [['predefined_type', 86]]],
+	['static', [['modifier', 45]]],
+	['string', [['predefined_type', 87]]],
+	['true', [['boolean_literal', 171]]],
+	['uint', [['predefined_type', 88]]],
+	['ulong', [['predefined_type', 89]]],
+	['unsafe', [['modifier', 46]]],
+	['ushort', [['predefined_type', 90]]],
+	['virtual', [['modifier', 47]]],
+	['void', [['predefined_type', 93]]],
+	['volatile', [['modifier', 48]]]
+]);
 
 function _resolveOne<T>(
 	v: _LooseFieldInput,
@@ -881,6 +923,8 @@ function _resolveOne<T>(
 		if (scalar !== undefined) return scalar as Admit<T>;
 	}
 	if (typeof v === 'string') {
+		const member = _ENUM_MEMBER_BY_TEXT.get(v)?.find(([enumKind]) => leafKinds.includes(enumKind));
+		if (member !== undefined) return member[1] as Admit<T>;
 		const leaf = _resolveBareText(v, [...leafKinds, ...branchKinds], refused, where);
 		if (leaf !== undefined) return leaf as Admit<T>;
 		if (branchKinds.length === 0 && leafKinds.length === 1) return _resolveOneLeaf<T>(v, leafKinds[0]!, refused, where);

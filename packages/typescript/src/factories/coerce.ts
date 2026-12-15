@@ -680,6 +680,21 @@ const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {
 	125: ['predefined_type'],
 	126: ['predefined_type']
 };
+const _ENUM_MEMBER_BY_TEXT: ReadonlyMap<string, readonly (readonly [enumKind: string, kindId: number])[]> = new Map([
+	['any', [['predefined_type', 39]]],
+	['boolean', [['predefined_type', 41]]],
+	['never', [['predefined_type', 126]]],
+	['number', [['predefined_type', 40]]],
+	['object', [['predefined_type', 45]]],
+	['private', [['accessibility_modifier', 34]]],
+	['protected', [['accessibility_modifier', 35]]],
+	['public', [['accessibility_modifier', 33]]],
+	['string', [['predefined_type', 42]]],
+	['symbol', [['predefined_type', 43]]],
+	['unique symbol', [['predefined_type', 124]]],
+	['unknown', [['predefined_type', 125]]],
+	['void', [['predefined_type', 78]]]
+]);
 
 function _resolveOne<T>(
 	v: _LooseFieldInput,
@@ -715,6 +730,8 @@ function _resolveOne<T>(
 		if (scalar !== undefined) return scalar as Admit<T>;
 	}
 	if (typeof v === 'string') {
+		const member = _ENUM_MEMBER_BY_TEXT.get(v)?.find(([enumKind]) => leafKinds.includes(enumKind));
+		if (member !== undefined) return member[1] as Admit<T>;
 		const leaf = _resolveBareText(v, [...leafKinds, ...branchKinds], refused, where);
 		if (leaf !== undefined) return leaf as Admit<T>;
 		if (branchKinds.length === 0 && leafKinds.length === 1) return _resolveOneLeaf<T>(v, leafKinds[0]!, refused, where);

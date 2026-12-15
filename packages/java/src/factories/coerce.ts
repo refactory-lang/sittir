@@ -514,6 +514,17 @@ const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {
 	107: ['floating_point_type'],
 	108: ['floating_point_type']
 };
+const _ENUM_MEMBER_BY_TEXT: ReadonlyMap<string, readonly (readonly [enumKind: string, kindId: number])[]> = new Map([
+	['byte', [['integral_type', 102]]],
+	['char', [['integral_type', 106]]],
+	['double', [['floating_point_type', 108]]],
+	['float', [['floating_point_type', 107]]],
+	['int', [['integral_type', 104]]],
+	['long', [['integral_type', 105]]],
+	['short', [['integral_type', 103]]],
+	['static', [['requires_modifier', 88]]],
+	['transitive', [['requires_modifier', 87]]]
+]);
 
 function _resolveOne<T>(
 	v: _LooseFieldInput,
@@ -549,6 +560,8 @@ function _resolveOne<T>(
 		if (scalar !== undefined) return scalar as Admit<T>;
 	}
 	if (typeof v === 'string') {
+		const member = _ENUM_MEMBER_BY_TEXT.get(v)?.find(([enumKind]) => leafKinds.includes(enumKind));
+		if (member !== undefined) return member[1] as Admit<T>;
 		const leaf = _resolveBareText(v, [...leafKinds, ...branchKinds], refused, where);
 		if (leaf !== undefined) return leaf as Admit<T>;
 		if (branchKinds.length === 0 && leafKinds.length === 1) return _resolveOneLeaf<T>(v, leafKinds[0]!, refused, where);
