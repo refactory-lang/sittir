@@ -658,9 +658,7 @@ The `groups:` entries whose hidden rule (`_<key>`) no rule of a layer's final ru
 
 ### `packages/codegen/src/dsl/wire/wire.ts::buildVisibleExternalsRewritingFn`
 
-```text
-/** Wrap a rule fn so its return value has visibleExternals refs rewritten. */
-```
+A rule fn whose result records its authored aliases of externals (`recordAuthoredExternalAliases`) and has its references to the externals `WireContext.visibleAs` makes visible rewritten into named aliases, reading the record when the rule is evaluated.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::stampHoistedFn`
 
@@ -673,10 +671,7 @@ rule that serves as a pattern is an ordinary rule, and is not stamped.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::applyWireVisibleExternalsRewrite`
 
-Wraps every rule fn (authored and injected passthroughs) so the SYMBOL references its body makes to a
-`visibleExternals:` name are rewritten into named visible aliases. The names are the keys of the bodies the config
-evaluated to, with enrich's whitespace bodies (`withEnrichedWhitespace`). Every layer's wire applies it, over its
-base's rules too, so it must be idempotent.
+Wraps every rule fn (authored and injected passthroughs) so the SYMBOL references its body makes to an external the `renderAs:` record makes visible (`WireContext.visibleAs`) are rewritten into named visible aliases. The wrapper reads the record when the rule is evaluated, since wire settles it over the externals list the runtime's `externals` call returns (`evaluatingExternals`), which a layer may extend. Nothing is wrapped when the base has no externals, the record is empty and the layer appends none. Every layer's wire applies it, over its base's rules too, so it must be idempotent.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::withEnrichedWhitespace`
 
@@ -855,12 +850,31 @@ read from each rule function with `ruleCauseOf`. Together with
 
 The `rules:` entries whose function carries no declaration (bare bodies).
 
+### `packages/codegen/src/dsl/wire/wire.ts::WireContext::reservedCauses`
+
+The config's `reserved:` sets' declarations by set name, read from each set's function with `ruleCauseOf`. With
+`undeclaredReserved` it partitions the sets the config declares.
+
+### `packages/codegen/src/dsl/wire/wire.ts::WireContext::undeclaredReserved`
+
+The config's `reserved:` sets whose function carries no declaration.
+
+### `packages/codegen/src/dsl/wire/wire.ts::declaredCauses`
+
+Partitions config functions by whether `ruleCauseOf` finds a declaration on them: the declarations by name, and the
+names with none. Rules and reserved sets are declared the one way.
+
 ### `packages/codegen/src/dsl/wire/wire.ts::declaredRuleCauses`
 
 Partitions the config's `rules:` functions into `ruleCauses` and
-`undeclaredRules` for the wire context, and seeds its `patchSites` with a
+`undeclaredRules` for the wire context (`declaredCauses`), and seeds its `patchSites` with a
 `field` site for each field a `reauthored` rule declares an upstream path moved
 to (`ReauthoredOptions`).
+
+### `packages/codegen/src/dsl/wire/wire.ts::declaredReservedCauses`
+
+Partitions the config's `reserved:` sets into `reservedCauses` and `undeclaredReserved` for the wire context
+(`declaredCauses`).
 
 ### `packages/codegen/src/dsl/wire/wire.ts::PatchSite`
 
@@ -1534,7 +1548,7 @@ minted whitespace bodies.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::evaluatingExternals`
 
-Wire's `externals` callback, always present. The runtime calls it once, before it reads any rule, and wire evaluates the config there: it applies the config's `externals` callback (or passes the base's list through), records the names on `WireContext.evaluatedExternals`, builds a `$` over the rule callbacks' names, the base's rules and the externals (`layerSymbols`), evaluates the lists (`evaluateWireLists`), calls every rule callback once in key order with the base body wire holds (a rule a copy evaluated sooner gives the body it gave then, `evaluateLayerRule`), sets no body for a callback that returns its own named copy (`isOwnCopyReference`), appends each deposit no callback is declared for and no base rule holds (a kind a callback minted inline, such as a direct `variant` arm) as a rule of its own, in the order the deposits were made, and runs the whole-grammar operations over the bodies. A key of `WireContext.editedMints` that no callback has minted a body for by its turn is refused instead (`refuseEditSite`) and has no body. A second call is refused.
+Wire's `externals` callback, always present. The runtime calls it once, before it reads any rule, and wire evaluates the config there: it applies the config's `externals` callback (or passes the base's list through), records the names on `WireContext.evaluatedExternals`, settles the `renderAs:` visibility record over them (`visibleAsOf`, so an external a layer appends is made visible as an upstream one is, before any rule body reads the record), builds a `$` over the rule callbacks' names, the base's rules and the externals (`layerSymbols`), evaluates the lists (`evaluateWireLists`), calls every rule callback once in key order with the base body wire holds (a rule a copy evaluated sooner gives the body it gave then, `evaluateLayerRule`), sets no body for a callback that returns its own named copy (`isOwnCopyReference`), appends each deposit no callback is declared for and no base rule holds (a kind a callback minted inline, such as a direct `variant` arm) as a rule of its own, in the order the deposits were made, and runs the whole-grammar operations over the bodies. A key of `WireContext.editedMints` that no callback has minted a body for by its turn is refused instead (`refuseEditSite`) and has no body. A second call is refused.
 
 A whole-grammar operation sees every body at once, so its result does not depend on the order the runtime calls the rules in. The lift rename is one (`resolveLiftNames`); it refuses a renamed lift among the externals. Keyword rule naming is another (`keyword-names.ts::resolveKeywordNames`). The externals are returned unchanged: an external is never renamed.
 
@@ -1564,11 +1578,11 @@ Why an alias edit from `from` to `to` cannot stand in the running layer, or `und
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireQueueLead`
 
-Queues a lead entry for the layer's whole-grammar phase, its list the kind whose callback is running, as a `verbs/effects.ts::Lead`. Outside a layer pass the entry has no phase to run in, so it throws.
+Queues a lead entry for the layer's whole-grammar phase, as a `verbs/effects.ts::Lead` whose list is `queuedEditOwner`: a lead in an edit of a copy leads that copy. Outside a layer pass the entry has no phase to run in, so it throws.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireQueueNarrow`
 
-Queues a `narrow` entry for the layer's whole-grammar phase, as a `verbs/narrow.ts::NarrowEntry` of the kind whose callback is running, with its path. Outside a layer pass the entry has no phase to run in, so it throws.
+Queues a `narrow` entry for the layer's whole-grammar phase, as a `verbs/narrow.ts::NarrowEntry` with its path, owned by `queuedEditOwner`: a narrow in `edit(copy(x), …)` narrows the copy wherever it is made, in its own `rules:` entry, inside an entry of another name, named or not, or inside an edit of another copy. Outside a layer pass the entry has no phase to run in, so it throws.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::WireContext::editedMints`
 
@@ -1616,7 +1630,7 @@ The body of every rule callback as the entry evaluated it, in key order, then ea
 
 ### `packages/codegen/src/dsl/wire/wire.ts::WireContext::evaluatedExternals`
 
-The names the grammar's `externals` callback returned, set when the runtime calls wire's entry. Lift-name resolution, which the entry runs after the rule callbacks, refuses a renamed lift among them.
+The names the grammar's `externals` callback returned, set when the runtime calls wire's entry. Lift-name resolution, which the entry runs after the rule callbacks, refuses a renamed lift among them. The `renderAs:` visibility record is settled over them, and an authored alias of any of them outside `renderAs:` is recorded (`recordAuthoredExternalAliases`), so an external a layer appends is treated as an upstream one.
 
 ### `packages/codegen/src/dsl/wire/lift-names.ts::assertNoRenamedExternal`
 
@@ -2074,7 +2088,7 @@ After an entry, an `outside` key whose value is no longer the same object, or wh
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireQueueRename`
 
-Queues a rename entry for the layer's whole-grammar phase, as a `verbs/rename.ts::RenameEntry` from the kind whose callback is running. Outside a layer pass the entry has no phase to run in, so it throws.
+Queues a rename entry for the layer's whole-grammar phase, as a `verbs/rename.ts::RenameEntry` from `queuedEditOwner`. Outside a layer pass the entry has no phase to run in, so it throws.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireQueueMerge`
 
@@ -2405,6 +2419,10 @@ Every named precedence a rule body carries: the string value of each `prec` wrap
 ### `packages/codegen/src/dsl/wire/wire.ts::baseCopyBody`
 
 A `copy.base` copy's body, or the refusal. It selects its part from the upstream body in upstream's names, walks it there (`reachedUpstreamMints`), and only then takes the names now (`underCurrentNames`). The walk reads only the upstream bodies, never the layer's rules, so judging a copy evaluates nothing: it follows the rules enrich minted upstream (`WireContext::upstreamMints`) through their upstream bodies and stops at any rule upstream declares, which the copy shares as the grammar has it. A body that reaches an evicted upstream rule is `edit-entry-invalid` (the rule in `details.name`). The mints a base copy reaches are recorded (`WireContext::baseCopyMints`) and judged once the layer's rules settle (`refuseChangedBaseCopyMints`). A part that reaches nothing returns undefined, `copyPartOf` having refused it.
+
+### `packages/codegen/src/dsl/wire/wire.ts::queuedEditOwner`
+
+The rule a queued edit entry (a `narrow`, a `lead`, a `rename`) applies to: the copy whose body the running edit changes, the innermost of the context's `editing` copies, and the kind whose callback is running outside any copy edit. An entry's path is written against the body its edit runs on, so this pairs the two: `edit(copy(x), { '.': … })` reaches the copy wherever the copy is made.
 
 ### `packages/codegen/src/dsl/wire/options-block.ts::RunDeclaration`
 

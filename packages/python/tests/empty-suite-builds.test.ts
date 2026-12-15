@@ -63,8 +63,9 @@ describe('a python suite holder with no statements builds the empty suite', () =
 	});
 
 	it('builds a doc beside no statements as the block holding the doc, as the doc alone builds', () => {
-		const function_ = { $path: 'declaration.function', name: 'f', parameters: [], doc: 'd' };
-		const beside = runtime.build({ $path: 'declaration.function', name: 'f', parameters: [], statements: [], doc: 'd' } as never) as unknown as { body(): { $type: number } };
+		const doc = { $path: 'literal.string', elements: [{ $path: 'literal.string.text', $value: 'd' }] };
+		const function_ = { $path: 'declaration.function', name: 'f', parameters: [], doc };
+		const beside = runtime.build({ $path: 'declaration.function', name: 'f', parameters: [], statements: [], doc } as never) as unknown as { body(): { $type: number } };
 		expect(beside.body().$type).toBe(python.kinds.SuiteBlock);
 		expect(String(engine.render(beside as never))).toBe(String(engine.render(runtime.build(function_ as never) as never)));
 	});

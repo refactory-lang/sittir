@@ -13,7 +13,8 @@ import type {
 	NumericLiteral,
 	RefuseUndeclared,
 	RefusingConfig,
-	WidenSlots
+	WidenSlots,
+	RefusedWordsAt
 } from '@sittir/types';
 import {
 	currentHandle,
@@ -43,7 +44,7 @@ import {
 	listStorage,
 	numberText,
 	orDefault,
-	rejectKeywordText,
+	rejectBareText,
 	strictBooleanStorage,
 	unaffixed,
 	engineArenaOf,
@@ -303,7 +304,7 @@ function withGlobalStatement(node: object, setter: string, args: readonly unknow
 }
 
 export function buildExternAliasDirective<V extends Admit<T.Identifier>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ExternAliasDirective, 'name'>>
 ): T.ExternAliasDirective.Bound;
 export function buildExternAliasDirective(value: Admit<T.Identifier>): T.ExternAliasDirective.Bound {
 	const _name = value;
@@ -344,7 +345,7 @@ function withExternAliasDirective(node: object, setter: string, args: readonly u
 }
 
 export function buildUsingDirective<ContentSlot extends T.UsingDirective.Config['content']>(
-	config: RefusingConfig<T.UsingDirective.Config, { content: ContentSlot }>
+	config: RefusingConfig<T.UsingDirective.Config, { content: ContentSlot }, T.UsingDirective>
 ): T.UsingDirective.Bound;
 export function buildUsingDirective(config: T.UsingDirective.Config): T.UsingDirective.Bound {
 	currentHandle()?.admit?.(TSKindId.UsingDirective, [config]);
@@ -619,7 +620,11 @@ export function buildAttribute<
 	NameSlot extends T.Attribute.Config['name'],
 	AttributeArgumentListSlot extends T.Attribute.Config['attributeArgumentList']
 >(
-	config: RefusingConfig<T.Attribute.Config, { name: NameSlot; attributeArgumentList: AttributeArgumentListSlot }>
+	config: RefusingConfig<
+		T.Attribute.Config,
+		{ name: NameSlot; attributeArgumentList: AttributeArgumentListSlot },
+		T.Attribute
+	>
 ): T.Attribute.Bound;
 export function buildAttribute(config: T.Attribute.Config): T.Attribute.Bound {
 	currentHandle()?.admit?.(TSKindId.Attribute, [config]);
@@ -716,7 +721,11 @@ export function buildAttributeArgumentList<A extends Admit<T.AttributeArgument[]
 ): T.AttributeArgumentList.Bound;
 export function buildAttributeArgumentList(...children: Admit<T.AttributeArgument[]>): T.AttributeArgumentList.Bound {
 	currentHandle()?.admit?.(TSKindId.AttributeArgumentList, children);
-	const _attribute_argument = children;
+	const _attribute_argument = rejectBareText(
+		children,
+		'AttributeArgumentList.attributeArguments',
+		'a built AttributeArgument'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'attribute_argument_list', { attributeArguments: _attribute_argument });
@@ -735,7 +744,11 @@ function buildAttributeArgumentList$patch(
 	...children: Admit<T.AttributeArgument[]>
 ): T.AttributeArgumentList.Bound {
 	currentHandle()?.admit?.(TSKindId.AttributeArgumentList, children);
-	const _attribute_argument = children;
+	const _attribute_argument = rejectBareText(
+		children,
+		'AttributeArgumentList.attributeArguments',
+		'a built AttributeArgument'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'attribute_argument_list', { attributeArguments: _attribute_argument });
@@ -765,7 +778,8 @@ export function buildAttributeArgument<
 >(
 	config: RefusingConfig<
 		T.AttributeArgument.Config,
-		{ attributeArgumentArm: AttributeArgumentArmSlot; expression: ExpressionSlot }
+		{ attributeArgumentArm: AttributeArgumentArmSlot; expression: ExpressionSlot },
+		T.AttributeArgument
 	>
 ): T.AttributeArgument.Bound;
 export function buildAttributeArgument(config: T.AttributeArgument.Config): T.AttributeArgument.Bound {
@@ -1062,7 +1076,7 @@ export function buildNamespaceDeclaration<
 	NameSlot extends T.NamespaceDeclaration.Config['name'],
 	BodySlot extends T.NamespaceDeclaration.Config['body']
 >(
-	config: RefusingConfig<T.NamespaceDeclaration.Config, { name: NameSlot; body: BodySlot }>
+	config: RefusingConfig<T.NamespaceDeclaration.Config, { name: NameSlot; body: BodySlot }, T.NamespaceDeclaration>
 ): T.NamespaceDeclaration.Bound;
 export function buildNamespaceDeclaration(config: T.NamespaceDeclaration.Config): T.NamespaceDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.NamespaceDeclaration, [config]);
@@ -1208,7 +1222,9 @@ function withNamespaceDeclaration(node: object, setter: string, args: readonly u
 
 export function buildFileScopedNamespaceDeclaration<
 	V extends Admit<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>
->(value: V & RefuseUndeclared<V>): T.FileScopedNamespaceDeclaration.Bound;
+>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.FileScopedNamespaceDeclaration, 'name'>>
+): T.FileScopedNamespaceDeclaration.Bound;
 export function buildFileScopedNamespaceDeclaration(
 	value: Admit<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>
 ): T.FileScopedNamespaceDeclaration.Bound {
@@ -1267,7 +1283,8 @@ export function buildClassDeclaration<
 			elements: ElementsSlot;
 			typeParameterConstraintsClauses: TypeParameterConstraintsClausesSlot;
 			declarationListBody: DeclarationListBodySlot;
-		}
+		},
+		T.ClassDeclaration
 	>
 ): T.ClassDeclaration.Bound;
 export function buildClassDeclaration(config: T.ClassDeclaration.Config): T.ClassDeclaration.Bound {
@@ -1531,7 +1548,8 @@ export function buildStructDeclaration<
 			elements: ElementsSlot;
 			typeParameterConstraintsClauses: TypeParameterConstraintsClausesSlot;
 			declarationListBody: DeclarationListBodySlot;
-		}
+		},
+		T.StructDeclaration
 	>
 ): T.StructDeclaration.Bound;
 export function buildStructDeclaration(config: T.StructDeclaration.Config): T.StructDeclaration.Bound {
@@ -1936,7 +1954,8 @@ export function buildEnumMemberDeclaration<
 >(
 	config: RefusingConfig<
 		T.EnumMemberDeclaration.Config,
-		{ attributeLists: AttributeListsSlot; name: NameSlot; value: ValueSlot }
+		{ attributeLists: AttributeListsSlot; name: NameSlot; value: ValueSlot },
+		T.EnumMemberDeclaration
 	>
 ): T.EnumMemberDeclaration.Bound;
 export function buildEnumMemberDeclaration(config: T.EnumMemberDeclaration.Config): T.EnumMemberDeclaration.Bound {
@@ -2085,7 +2104,8 @@ export function buildInterfaceDeclaration<
 			baseList: BaseListSlot;
 			typeParameterConstraintsClauses: TypeParameterConstraintsClausesSlot;
 			declarationListBody: DeclarationListBodySlot;
-		}
+		},
+		T.InterfaceDeclaration
 	>
 ): T.InterfaceDeclaration.Bound;
 export function buildInterfaceDeclaration(config: T.InterfaceDeclaration.Config): T.InterfaceDeclaration.Bound {
@@ -2429,7 +2449,8 @@ export function buildDelegateDeclaration<
 			typeParameters: TypeParametersSlot;
 			parameters: ParametersSlot;
 			typeParameterConstraintsClauses: TypeParameterConstraintsClausesSlot;
-		}
+		},
+		T.DelegateDeclaration
 	>
 ): T.DelegateDeclaration.Bound;
 export function buildDelegateDeclaration(config: T.DelegateDeclaration.Config): T.DelegateDeclaration.Bound {
@@ -2803,7 +2824,8 @@ export function buildRecordDeclaration<
 			recordBase: RecordBaseSlot;
 			typeParameterConstraintsClauses: TypeParameterConstraintsClausesSlot;
 			declarationListBody: DeclarationListBodySlot;
-		}
+		},
+		T.RecordDeclaration
 	>
 ): T.RecordDeclaration.Bound;
 export function buildRecordDeclaration(config: T.RecordDeclaration.Config): T.RecordDeclaration.Bound {
@@ -3108,7 +3130,11 @@ export function buildPrimaryConstructorBaseType<
 	TypeSlot extends T.PrimaryConstructorBaseType.Config['type'],
 	ArgumentListSlot extends T.PrimaryConstructorBaseType.Config['argumentList']
 >(
-	config: RefusingConfig<T.PrimaryConstructorBaseType.Config, { type: TypeSlot; argumentList: ArgumentListSlot }>
+	config: RefusingConfig<
+		T.PrimaryConstructorBaseType.Config,
+		{ type: TypeSlot; argumentList: ArgumentListSlot },
+		T.PrimaryConstructorBaseType
+	>
 ): T.PrimaryConstructorBaseType.Bound;
 export function buildPrimaryConstructorBaseType(
 	config: T.PrimaryConstructorBaseType.Config
@@ -3265,7 +3291,7 @@ export function buildTypeParameterList<A extends NonEmptyArray<Admit<T.TypeParam
 ): T.TypeParameterList.Bound;
 export function buildTypeParameterList(...children: NonEmptyArray<Admit<T.TypeParameter>>): T.TypeParameterList.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParameterList, children);
-	const _type_parameter = children;
+	const _type_parameter = rejectBareText(children, 'TypeParameterList.typeParameters', 'a built TypeParameter');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_parameter_list', { typeParameters: _type_parameter });
 	const arena = engineArenaOf(handle);
@@ -3283,7 +3309,7 @@ function buildTypeParameterList$patch(
 	...children: NonEmptyArray<Admit<T.TypeParameter>>
 ): T.TypeParameterList.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParameterList, children);
-	const _type_parameter = children;
+	const _type_parameter = rejectBareText(children, 'TypeParameterList.typeParameters', 'a built TypeParameter');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_parameter_list', { typeParameters: _type_parameter });
 	const arena = engineArenaOf(handle);
@@ -3310,7 +3336,11 @@ export function buildTypeParameter<
 	AttributeListsSlot extends T.TypeParameter.Config['attributeLists'],
 	NameSlot extends T.TypeParameter.Config['name']
 >(
-	config: RefusingConfig<T.TypeParameter.Config, { attributeLists: AttributeListsSlot; name: NameSlot }>
+	config: RefusingConfig<
+		T.TypeParameter.Config,
+		{ attributeLists: AttributeListsSlot; name: NameSlot },
+		T.TypeParameter
+	>
 ): T.TypeParameter.Bound;
 export function buildTypeParameter(config: T.TypeParameter.Config): T.TypeParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParameter, [config]);
@@ -3434,7 +3464,7 @@ export function buildBaseList<
 	TypesSlot extends T.BaseList.Config['types'],
 	ArgumentListSlot extends T.BaseList.Config['argumentList']
 >(
-	config?: RefusingConfig<Partial<T.BaseList.Config>, { types: TypesSlot; argumentList: ArgumentListSlot }>
+	config?: RefusingConfig<Partial<T.BaseList.Config>, { types: TypesSlot; argumentList: ArgumentListSlot }, T.BaseList>
 ): T.BaseList.Bound;
 export function buildBaseList(config: Partial<T.BaseList.Config> = {}): T.BaseList.Bound {
 	currentHandle()?.admit?.(TSKindId.BaseList, [config]);
@@ -3527,7 +3557,8 @@ export function buildTypeParameterConstraintsClause<
 >(
 	config: RefusingConfig<
 		T.TypeParameterConstraintsClause.Config,
-		{ identifier: IdentifierSlot; typeParameterConstraints: TypeParameterConstraintsSlot }
+		{ identifier: IdentifierSlot; typeParameterConstraints: TypeParameterConstraintsSlot },
+		T.TypeParameterConstraintsClause
 	>
 ): T.TypeParameterConstraintsClause.Bound;
 export function buildTypeParameterConstraintsClause(
@@ -3673,7 +3704,8 @@ export function buildOperatorDeclaration<
 			explicitInterfaceSpecifier: ExplicitInterfaceSpecifierSlot;
 			parameters: ParametersSlot;
 			body: BodySlot;
-		}
+		},
+		T.OperatorDeclaration
 	>
 ): T.OperatorDeclaration.Bound;
 export function buildOperatorDeclaration(config: T.OperatorDeclaration.Config): T.OperatorDeclaration.Bound {
@@ -4052,7 +4084,8 @@ export function buildConversionOperatorDeclaration<
 			type: TypeSlot;
 			parameters: ParametersSlot;
 			body: BodySlot;
-		}
+		},
+		T.ConversionOperatorDeclaration
 	>
 ): T.ConversionOperatorDeclaration.Bound;
 export function buildConversionOperatorDeclaration(
@@ -4405,7 +4438,7 @@ export function buildDeclarationList<A extends Admit<T.Declaration[]>>(
 ): T.DeclarationList.Bound;
 export function buildDeclarationList(...children: Admit<T.Declaration[]>): T.DeclarationList.Bound {
 	currentHandle()?.admit?.(TSKindId.DeclarationList, children);
-	const _declarations = children;
+	const _declarations = rejectBareText(children, 'DeclarationList.declarations', 'a built Declaration');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'declaration_list', { declarations: _declarations });
 	const arena = engineArenaOf(handle);
@@ -4420,7 +4453,7 @@ export function buildDeclarationList(...children: Admit<T.Declaration[]>): T.Dec
 
 function buildDeclarationList$patch(source: object, ...children: Admit<T.Declaration[]>): T.DeclarationList.Bound {
 	currentHandle()?.admit?.(TSKindId.DeclarationList, children);
-	const _declarations = children;
+	const _declarations = rejectBareText(children, 'DeclarationList.declarations', 'a built Declaration');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'declaration_list', { declarations: _declarations });
 	const arena = engineArenaOf(handle);
@@ -4609,7 +4642,8 @@ export function buildConstructorDeclaration<
 			parameters: ParametersSlot;
 			constructorInitializer: ConstructorInitializerSlot;
 			body: BodySlot;
-		}
+		},
+		T.ConstructorDeclaration
 	>
 ): T.ConstructorDeclaration.Bound;
 export function buildConstructorDeclaration(config: T.ConstructorDeclaration.Config): T.ConstructorDeclaration.Bound {
@@ -4914,7 +4948,8 @@ export function buildDestructorDeclaration<
 >(
 	config: RefusingConfig<
 		T.DestructorDeclaration.Config,
-		{ attributeLists: AttributeListsSlot; name: NameSlot; parameters: ParametersSlot; body: BodySlot }
+		{ attributeLists: AttributeListsSlot; name: NameSlot; parameters: ParametersSlot; body: BodySlot },
+		T.DestructorDeclaration
 	>
 ): T.DestructorDeclaration.Bound;
 export function buildDestructorDeclaration(config: T.DestructorDeclaration.Config): T.DestructorDeclaration.Bound {
@@ -5184,7 +5219,8 @@ export function buildMethodDeclaration<
 			parameters: ParametersSlot;
 			typeParameterConstraintsClauses: TypeParameterConstraintsClausesSlot;
 			body: BodySlot;
-		}
+		},
+		T.MethodDeclaration
 	>
 ): T.MethodDeclaration.Bound;
 export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.MethodDeclaration.Bound {
@@ -5636,7 +5672,8 @@ export function buildEventDeclaration<
 			explicitInterfaceSpecifier: ExplicitInterfaceSpecifierSlot;
 			name: NameSlot;
 			accessors: AccessorsSlot;
-		}
+		},
+		T.EventDeclaration
 	>
 ): T.EventDeclaration.Bound;
 export function buildEventDeclaration(config: T.EventDeclaration.Config): T.EventDeclaration.Bound {
@@ -6075,7 +6112,11 @@ export function buildAccessorList<A extends Admit<T.AccessorDeclaration[]>>(
 ): T.AccessorList.Bound;
 export function buildAccessorList(...children: Admit<T.AccessorDeclaration[]>): T.AccessorList.Bound {
 	currentHandle()?.admit?.(TSKindId.AccessorList, children);
-	const _accessor_declaration = children;
+	const _accessor_declaration = rejectBareText(
+		children,
+		'AccessorList.accessorDeclarations',
+		'a built AccessorDeclaration'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'accessor_list', { accessorDeclarations: _accessor_declaration });
 	const arena = engineArenaOf(handle);
@@ -6090,7 +6131,11 @@ export function buildAccessorList(...children: Admit<T.AccessorDeclaration[]>): 
 
 function buildAccessorList$patch(source: object, ...children: Admit<T.AccessorDeclaration[]>): T.AccessorList.Bound {
 	currentHandle()?.admit?.(TSKindId.AccessorList, children);
-	const _accessor_declaration = children;
+	const _accessor_declaration = rejectBareText(
+		children,
+		'AccessorList.accessorDeclarations',
+		'a built AccessorDeclaration'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'accessor_list', { accessorDeclarations: _accessor_declaration });
 	const arena = engineArenaOf(handle);
@@ -6120,7 +6165,8 @@ export function buildAccessorDeclaration<
 >(
 	config: RefusingConfig<
 		T.AccessorDeclaration.Config,
-		{ attributeLists: AttributeListsSlot; name: NameSlot; body: BodySlot }
+		{ attributeLists: AttributeListsSlot; name: NameSlot; body: BodySlot },
+		T.AccessorDeclaration
 	>
 ): T.AccessorDeclaration.Bound;
 export function buildAccessorDeclaration(config: T.AccessorDeclaration.Config): T.AccessorDeclaration.Bound {
@@ -6129,12 +6175,7 @@ export function buildAccessorDeclaration(config: T.AccessorDeclaration.Config): 
 		config.attributeLists ?? []
 	);
 	const _modifier = listStorage<NonNullable<T.AccessorDeclaration['_modifier']>>(config.modifiers ?? [], kindIdStorage);
-	const _name = rejectKeywordText(
-		kindIdStorage<NonNullable<T.AccessorDeclaration['_name']>>(config.name),
-		'AccessorDeclaration.name',
-		TSKindId.Identifier,
-		['get', 'set', 'add', 'remove', 'init']
-	);
+	const _name = kindIdStorage<NonNullable<T.AccessorDeclaration['_name']>>(config.name);
 	const _body = config.body;
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -6166,12 +6207,7 @@ function buildAccessorDeclaration$patch(
 		config.attributeLists ?? []
 	);
 	const _modifier = listStorage<NonNullable<T.AccessorDeclaration['_modifier']>>(config.modifiers ?? [], kindIdStorage);
-	const _name = rejectKeywordText(
-		kindIdStorage<NonNullable<T.AccessorDeclaration['_name']>>(config.name),
-		'AccessorDeclaration.name',
-		TSKindId.Identifier,
-		['get', 'set', 'add', 'remove', 'init']
-	);
+	const _name = kindIdStorage<NonNullable<T.AccessorDeclaration['_name']>>(config.name);
 	const _body = config.body;
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -6243,12 +6279,7 @@ function buildAccessorDeclaration$set(
 		}
 		case 'name': {
 			const config = input;
-			const _name = rejectKeywordText(
-				kindIdStorage<NonNullable<T.AccessorDeclaration['_name']>>(config.name),
-				'AccessorDeclaration.name',
-				TSKindId.Identifier,
-				['get', 'set', 'add', 'remove', 'init']
-			);
+			const _name = kindIdStorage<NonNullable<T.AccessorDeclaration['_name']>>(config.name);
 			return setSlot(
 				source,
 				TSKindId.AccessorDeclaration as const,
@@ -6322,7 +6353,8 @@ export function buildIndexerDeclaration<
 			parameters: ParametersSlot;
 			accessors: AccessorsSlot;
 			value: ValueSlot;
-		}
+		},
+		T.IndexerDeclaration
 	>
 ): T.IndexerDeclaration.Bound;
 export function buildIndexerDeclaration(config: T.IndexerDeclaration.Config): T.IndexerDeclaration.Bound {
@@ -6669,7 +6701,7 @@ export function buildBracketedParameterList(
 	...children: Admit<(T.Parameter | T.ParameterArray)[]>
 ): T.BracketedParameterList.Bound {
 	currentHandle()?.admit?.(TSKindId.BracketedParameterList, children);
-	const _element = children;
+	const _element = rejectBareText(children, 'BracketedParameterList.elements', 'a built Parameter / ParameterArray');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'bracketed_parameter_list', { elements: _element });
 	const arena = engineArenaOf(handle);
@@ -6687,7 +6719,7 @@ function buildBracketedParameterList$patch(
 	...children: Admit<(T.Parameter | T.ParameterArray)[]>
 ): T.BracketedParameterList.Bound {
 	currentHandle()?.admit?.(TSKindId.BracketedParameterList, children);
-	const _element = children;
+	const _element = rejectBareText(children, 'BracketedParameterList.elements', 'a built Parameter / ParameterArray');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'bracketed_parameter_list', { elements: _element });
 	const arena = engineArenaOf(handle);
@@ -6725,7 +6757,8 @@ export function buildPropertyDeclaration<
 			explicitInterfaceSpecifier: ExplicitInterfaceSpecifierSlot;
 			name: NameSlot;
 			content: ContentSlot;
-		}
+		},
+		T.PropertyDeclaration
 	>
 ): T.PropertyDeclaration.Bound;
 export function buildPropertyDeclaration(config: T.PropertyDeclaration.Config): T.PropertyDeclaration.Bound {
@@ -6990,7 +7023,9 @@ function withPropertyDeclaration(node: object, setter: string, args: readonly un
 
 export function buildExplicitInterfaceSpecifier<
 	V extends Admit<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>
->(value: V & RefuseUndeclared<V>): T.ExplicitInterfaceSpecifier.Bound;
+>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ExplicitInterfaceSpecifier, 'name'>>
+): T.ExplicitInterfaceSpecifier.Bound;
 export function buildExplicitInterfaceSpecifier(
 	value: Admit<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>
 ): T.ExplicitInterfaceSpecifier.Bound {
@@ -7040,7 +7075,7 @@ export function buildParameterList<A extends Admit<(T.Parameter | T.ParameterArr
 ): T.ParameterList.Bound;
 export function buildParameterList(...children: Admit<(T.Parameter | T.ParameterArray)[]>): T.ParameterList.Bound {
 	currentHandle()?.admit?.(TSKindId.ParameterList, children);
-	const _element = children;
+	const _element = rejectBareText(children, 'ParameterList.elements', 'a built Parameter / ParameterArray');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parameter_list', { elements: _element });
 	const arena = engineArenaOf(handle);
@@ -7058,7 +7093,7 @@ function buildParameterList$patch(
 	...children: Admit<(T.Parameter | T.ParameterArray)[]>
 ): T.ParameterList.Bound {
 	currentHandle()?.admit?.(TSKindId.ParameterList, children);
-	const _element = children;
+	const _element = rejectBareText(children, 'ParameterList.elements', 'a built Parameter / ParameterArray');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parameter_list', { elements: _element });
 	const arena = engineArenaOf(handle);
@@ -7089,7 +7124,8 @@ export function buildParameter<
 >(
 	config: RefusingConfig<
 		T.Parameter.Config,
-		{ attributeLists: AttributeListsSlot; type: TypeSlot; name: NameSlot; expression: ExpressionSlot }
+		{ attributeLists: AttributeListsSlot; type: TypeSlot; name: NameSlot; expression: ExpressionSlot },
+		T.Parameter
 	>
 ): T.Parameter.Bound;
 export function buildParameter(config: T.Parameter.Config): T.Parameter.Bound {
@@ -7334,7 +7370,8 @@ export function buildParameterArray<
 >(
 	config: RefusingConfig<
 		T.ParameterArray.Config,
-		{ attributeLists: AttributeListsSlot; type: TypeSlot; name: NameSlot }
+		{ attributeLists: AttributeListsSlot; type: TypeSlot; name: NameSlot },
+		T.ParameterArray
 	>
 ): T.ParameterArray.Bound;
 export function buildParameterArray(config: T.ParameterArray.Config): T.ParameterArray.Bound {
@@ -7609,7 +7646,7 @@ export function buildArgumentList<A extends Admit<T.Argument[]>>(
 ): T.ArgumentList.Bound;
 export function buildArgumentList(...children: Admit<T.Argument[]>): T.ArgumentList.Bound {
 	currentHandle()?.admit?.(TSKindId.ArgumentList, children);
-	const _argument = children;
+	const _argument = rejectBareText(children, 'ArgumentList.arguments', 'a built Argument');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'argument_list', { arguments: _argument });
 	const arena = engineArenaOf(handle);
@@ -7624,7 +7661,7 @@ export function buildArgumentList(...children: Admit<T.Argument[]>): T.ArgumentL
 
 function buildArgumentList$patch(source: object, ...children: Admit<T.Argument[]>): T.ArgumentList.Bound {
 	currentHandle()?.admit?.(TSKindId.ArgumentList, children);
-	const _argument = children;
+	const _argument = rejectBareText(children, 'ArgumentList.arguments', 'a built Argument');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'argument_list', { arguments: _argument });
 	const arena = engineArenaOf(handle);
@@ -7648,11 +7685,11 @@ function withArgumentList(node: object, setter: string, args: readonly unknown[]
 }
 
 export function buildTuplePattern<A extends NonEmptyArray<Admit<T.TuplePatternElement>>>(
-	...children: A & RefuseUndeclared<A>
+	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.TuplePattern, 'elements'>>
 ): T.TuplePattern.Bound;
 export function buildTuplePattern(...children: NonEmptyArray<Admit<T.TuplePatternElement>>): T.TuplePattern.Bound {
 	currentHandle()?.admit?.(TSKindId.TuplePattern, children);
-	const _element = children;
+	const _element = rejectBareText(children, 'TuplePattern.elements', 'a built TuplePatternElement');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_pattern', { elements: _element });
 	const arena = engineArenaOf(handle);
@@ -7670,7 +7707,7 @@ function buildTuplePattern$patch(
 	...children: NonEmptyArray<Admit<T.TuplePatternElement>>
 ): T.TuplePattern.Bound {
 	currentHandle()?.admit?.(TSKindId.TuplePattern, children);
-	const _element = children;
+	const _element = rejectBareText(children, 'TuplePattern.elements', 'a built TuplePatternElement');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_pattern', { elements: _element });
 	const arena = engineArenaOf(handle);
@@ -7696,7 +7733,7 @@ function withTuplePattern(node: object, setter: string, args: readonly unknown[]
 export function buildArgument<
 	NameSlot extends T.Argument.Config['name'],
 	ContentSlot extends T.Argument.Config['content']
->(config: RefusingConfig<T.Argument.Config, { name: NameSlot; content: ContentSlot }>): T.Argument.Bound;
+>(config: RefusingConfig<T.Argument.Config, { name: NameSlot; content: ContentSlot }, T.Argument>): T.Argument.Bound;
 export function buildArgument(config: T.Argument.Config): T.Argument.Bound {
 	currentHandle()?.admit?.(TSKindId.Argument, [config]);
 	const _name = config.name;
@@ -7805,7 +7842,7 @@ export function buildBlock(): T.EmptyBlock;
 export function buildBlock<A extends Admit<T.Statement[]>>(...children: A & RefuseUndeclared<A>): T.Block.Bound;
 export function buildBlock(...children: Admit<T.Statement[]>): T.Block.Bound {
 	currentHandle()?.admit?.(TSKindId.Block, children);
-	const _statements = children;
+	const _statements = rejectBareText(children, 'Block.statements', 'a built Statement');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'block', { statements: _statements });
 	const arena = engineArenaOf(handle);
@@ -7820,7 +7857,7 @@ export function buildBlock(...children: Admit<T.Statement[]>): T.Block.Bound {
 
 function buildBlock$patch(source: object, ...children: Admit<T.Statement[]>): T.Block.Bound {
 	currentHandle()?.admit?.(TSKindId.Block, children);
-	const _statements = children;
+	const _statements = rejectBareText(children, 'Block.statements', 'a built Statement');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'block', { statements: _statements });
 	const arena = engineArenaOf(handle);
@@ -7844,7 +7881,7 @@ function withBlock(node: object, setter: string, args: readonly unknown[]): unkn
 }
 
 export function buildArrowExpressionClause<V extends Admit<T.Expression>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ArrowExpressionClause, 'expression'>>
 ): T.ArrowExpressionClause.Bound;
 export function buildArrowExpressionClause(value: Admit<T.Expression>): T.ArrowExpressionClause.Bound {
 	const _expression = kindIdStorage<NonNullable<T.ArrowExpressionClause['_expression']>>(value);
@@ -7888,7 +7925,11 @@ export function buildVariableDeclaration<
 	TypeSlot extends T.VariableDeclaration.Config['type'],
 	VariableDeclaratorsSlot extends T.VariableDeclaration.Config['variableDeclarators']
 >(
-	config: RefusingConfig<T.VariableDeclaration.Config, { type: TypeSlot; variableDeclarators: VariableDeclaratorsSlot }>
+	config: RefusingConfig<
+		T.VariableDeclaration.Config,
+		{ type: TypeSlot; variableDeclarators: VariableDeclaratorsSlot },
+		T.VariableDeclaration
+	>
 ): T.VariableDeclaration.Bound;
 export function buildVariableDeclaration(config: T.VariableDeclaration.Config): T.VariableDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.VariableDeclaration, [config]);
@@ -8000,7 +8041,8 @@ export function buildUsingVariableDeclaration<
 >(
 	config: RefusingConfig<
 		T.UsingVariableDeclaration.Config,
-		{ type: TypeSlot; usingVariableDeclarators: UsingVariableDeclaratorsSlot }
+		{ type: TypeSlot; usingVariableDeclarators: UsingVariableDeclaratorsSlot },
+		T.UsingVariableDeclaration
 	>
 ): T.UsingVariableDeclaration.Bound;
 export function buildUsingVariableDeclaration(
@@ -8125,7 +8167,8 @@ export function buildVariableDeclarator<
 >(
 	config: RefusingConfig<
 		T.VariableDeclarator.Config,
-		{ content: ContentSlot; bracketedArgumentList: BracketedArgumentListSlot; expression: ExpressionSlot }
+		{ content: ContentSlot; bracketedArgumentList: BracketedArgumentListSlot; expression: ExpressionSlot },
+		T.VariableDeclarator
 	>
 ): T.VariableDeclarator.Bound;
 export function buildVariableDeclarator(config: T.VariableDeclarator.Config): T.VariableDeclarator.Bound {
@@ -8312,7 +8355,11 @@ export function buildUsingVariableDeclarator<
 	NameSlot extends T.UsingVariableDeclarator.Config['name'],
 	ExpressionSlot extends T.UsingVariableDeclarator.Config['expression']
 >(
-	config: RefusingConfig<T.UsingVariableDeclarator.Config, { name: NameSlot; expression: ExpressionSlot }>
+	config: RefusingConfig<
+		T.UsingVariableDeclarator.Config,
+		{ name: NameSlot; expression: ExpressionSlot },
+		T.UsingVariableDeclarator
+	>
 ): T.UsingVariableDeclarator.Bound;
 export function buildUsingVariableDeclarator(
 	config: T.UsingVariableDeclarator.Config
@@ -8529,7 +8576,7 @@ export function buildAliasQualifiedName<
 	AliasSlot extends T.AliasQualifiedName.Config['alias'],
 	NameSlot extends T.AliasQualifiedName.Config['name']
 >(
-	config: RefusingConfig<T.AliasQualifiedName.Config, { alias: AliasSlot; name: NameSlot }>
+	config: RefusingConfig<T.AliasQualifiedName.Config, { alias: AliasSlot; name: NameSlot }, T.AliasQualifiedName>
 ): T.AliasQualifiedName.Bound;
 export function buildAliasQualifiedName(config: T.AliasQualifiedName.Config): T.AliasQualifiedName.Bound {
 	currentHandle()?.admit?.(TSKindId.AliasQualifiedName, [config]);
@@ -8624,7 +8671,9 @@ function withAliasQualifiedName(node: object, setter: string, args: readonly unk
 export function buildQualifiedName<
 	QualifierSlot extends T.QualifiedName.Config['qualifier'],
 	NameSlot extends T.QualifiedName.Config['name']
->(config: RefusingConfig<T.QualifiedName.Config, { qualifier: QualifierSlot; name: NameSlot }>): T.QualifiedName.Bound;
+>(
+	config: RefusingConfig<T.QualifiedName.Config, { qualifier: QualifierSlot; name: NameSlot }, T.QualifiedName>
+): T.QualifiedName.Bound;
 export function buildQualifiedName(config: T.QualifiedName.Config): T.QualifiedName.Bound {
 	currentHandle()?.admit?.(TSKindId.QualifiedName, [config]);
 	const _qualifier = config.qualifier;
@@ -8716,7 +8765,11 @@ export function buildGenericName<
 	IdentifierSlot extends T.GenericName.Config['identifier'],
 	TypeArgumentListSlot extends T.GenericName.Config['typeArgumentList']
 >(
-	config: RefusingConfig<T.GenericName.Config, { identifier: IdentifierSlot; typeArgumentList: TypeArgumentListSlot }>
+	config: RefusingConfig<
+		T.GenericName.Config,
+		{ identifier: IdentifierSlot; typeArgumentList: TypeArgumentListSlot },
+		T.GenericName
+	>
 ): T.GenericName.Bound;
 export function buildGenericName(config: T.GenericName.Config): T.GenericName.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericName, [config]);
@@ -8812,34 +8865,10 @@ export const buildImplicitType: TSKindId.ImplicitType = TSKindId.ImplicitType;
 export function buildArrayType<
 	TypeSlot extends T.ArrayType.Config['type'],
 	RankSlot extends T.ArrayType.Config['rank']
->(config: RefusingConfig<T.ArrayType.Config, { type: TypeSlot; rank: RankSlot }>): T.ArrayType.Bound;
+>(config: RefusingConfig<T.ArrayType.Config, { type: TypeSlot; rank: RankSlot }, T.ArrayType>): T.ArrayType.Bound;
 export function buildArrayType(config: T.ArrayType.Config): T.ArrayType.Bound {
 	currentHandle()?.admit?.(TSKindId.ArrayType, [config]);
-	const _type = rejectKeywordText(
-		kindIdStorage<NonNullable<T.ArrayType['_type']>>(config.type),
-		'ArrayType.type',
-		TSKindId.Identifier,
-		[
-			'bool',
-			'byte',
-			'char',
-			'decimal',
-			'double',
-			'float',
-			'int',
-			'long',
-			'object',
-			'sbyte',
-			'short',
-			'string',
-			'uint',
-			'ulong',
-			'ushort',
-			'nint',
-			'nuint',
-			'void'
-		]
-	);
+	const _type = kindIdStorage<NonNullable<T.ArrayType['_type']>>(config.type);
 	const _rank = orDefault(
 		wrapHoisted(
 			config.rank,
@@ -8866,31 +8895,7 @@ export function buildArrayType(config: T.ArrayType.Config): T.ArrayType.Bound {
 
 function buildArrayType$patch(source: object, config: T.ArrayType.Config): T.ArrayType.Bound {
 	currentHandle()?.admit?.(TSKindId.ArrayType, [config]);
-	const _type = rejectKeywordText(
-		kindIdStorage<NonNullable<T.ArrayType['_type']>>(config.type),
-		'ArrayType.type',
-		TSKindId.Identifier,
-		[
-			'bool',
-			'byte',
-			'char',
-			'decimal',
-			'double',
-			'float',
-			'int',
-			'long',
-			'object',
-			'sbyte',
-			'short',
-			'string',
-			'uint',
-			'ulong',
-			'ushort',
-			'nint',
-			'nuint',
-			'void'
-		]
-	);
+	const _type = kindIdStorage<NonNullable<T.ArrayType['_type']>>(config.type);
 	const _rank = orDefault(
 		wrapHoisted(
 			config.rank,
@@ -8929,31 +8934,7 @@ function buildArrayType$set(
 	switch (slot) {
 		case 'type': {
 			const config = input;
-			const _type = rejectKeywordText(
-				kindIdStorage<NonNullable<T.ArrayType['_type']>>(config.type),
-				'ArrayType.type',
-				TSKindId.Identifier,
-				[
-					'bool',
-					'byte',
-					'char',
-					'decimal',
-					'double',
-					'float',
-					'int',
-					'long',
-					'object',
-					'sbyte',
-					'short',
-					'string',
-					'uint',
-					'ulong',
-					'ushort',
-					'nint',
-					'nuint',
-					'void'
-				]
-			);
+			const _type = kindIdStorage<NonNullable<T.ArrayType['_type']>>(config.type);
 			return setSlot(
 				source,
 				TSKindId.ArrayType as const,
@@ -9023,11 +9004,14 @@ function withArrayType(node: object, setter: string, args: readonly unknown[]): 
 
 export function buildArrayRankSpecifier(): T.EmptyArrayRankSpecifier;
 export function buildArrayRankSpecifier<A extends Admit<(T.Expression | null)[]>>(
-	...children: A & RefuseUndeclared<A>
+	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.ArrayRankSpecifier, 'expressions'>>
 ): T.ArrayRankSpecifier.Bound;
 export function buildArrayRankSpecifier(...children: Admit<(T.Expression | null)[]>): T.ArrayRankSpecifier.Bound {
 	currentHandle()?.admit?.(TSKindId.ArrayRankSpecifier, children);
-	const _expressions = admitHoles(children, 'ArrayRankSpecifier.expressions');
+	const _expressions = admitHoles(
+		rejectBareText(children, 'ArrayRankSpecifier.expressions', 'a built Expression'),
+		'ArrayRankSpecifier.expressions'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'array_rank_specifier', { expressions: _expressions });
 	const arena = engineArenaOf(handle);
@@ -9045,7 +9029,10 @@ function buildArrayRankSpecifier$patch(
 	...children: Admit<(T.Expression | null)[]>
 ): T.ArrayRankSpecifier.Bound {
 	currentHandle()?.admit?.(TSKindId.ArrayRankSpecifier, children);
-	const _expressions = admitHoles(children, 'ArrayRankSpecifier.expressions');
+	const _expressions = admitHoles(
+		rejectBareText(children, 'ArrayRankSpecifier.expressions', 'a built Expression'),
+		'ArrayRankSpecifier.expressions'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'array_rank_specifier', { expressions: _expressions });
 	const arena = engineArenaOf(handle);
@@ -9095,7 +9082,7 @@ export function buildNullableType<
 		| TSKindId.VoidKeyword
 		| T.TupleType
 	>
->(value: V & RefuseUndeclared<V>): T.NullableType.Bound;
+>(value: V & RefuseUndeclared<V, RefusedWordsAt<T.NullableType, 'type'>>): T.NullableType.Bound;
 export function buildNullableType(
 	value: Admit<
 		| T.ArrayType
@@ -9124,31 +9111,7 @@ export function buildNullableType(
 		| T.TupleType
 	>
 ): T.NullableType.Bound {
-	const _type = rejectKeywordText(
-		kindIdStorage<NonNullable<T.NullableType['_type']>>(value),
-		'NullableType.type',
-		TSKindId.Identifier,
-		[
-			'bool',
-			'byte',
-			'char',
-			'decimal',
-			'double',
-			'float',
-			'int',
-			'long',
-			'object',
-			'sbyte',
-			'short',
-			'string',
-			'uint',
-			'ulong',
-			'ushort',
-			'nint',
-			'nuint',
-			'void'
-		]
-	);
+	const _type = kindIdStorage<NonNullable<T.NullableType['_type']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'nullable_type', { type: _type });
 	const arena = engineArenaOf(handle);
@@ -9190,31 +9153,7 @@ function buildNullableType$patch(
 		| T.TupleType
 	>
 ): T.NullableType.Bound {
-	const _type = rejectKeywordText(
-		kindIdStorage<NonNullable<T.NullableType['_type']>>(value),
-		'NullableType.type',
-		TSKindId.Identifier,
-		[
-			'bool',
-			'byte',
-			'char',
-			'decimal',
-			'double',
-			'float',
-			'int',
-			'long',
-			'object',
-			'sbyte',
-			'short',
-			'string',
-			'uint',
-			'ulong',
-			'ushort',
-			'nint',
-			'nuint',
-			'void'
-		]
-	);
+	const _type = kindIdStorage<NonNullable<T.NullableType['_type']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'nullable_type', { type: _type });
 	const arena = engineArenaOf(handle);
@@ -9296,7 +9235,7 @@ export function buildPointerType<
 		| TSKindId.VoidKeyword
 		| T.TupleType
 	>
->(value: V & RefuseUndeclared<V>): T.PointerType.Bound;
+>(value: V & RefuseUndeclared<V, RefusedWordsAt<T.PointerType, 'type'>>): T.PointerType.Bound;
 export function buildPointerType(
 	value: Admit<
 		| T.AliasQualifiedName
@@ -9327,31 +9266,7 @@ export function buildPointerType(
 		| T.TupleType
 	>
 ): T.PointerType.Bound {
-	const _type = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PointerType['_type']>>(value),
-		'PointerType.type',
-		TSKindId.Identifier,
-		[
-			'bool',
-			'byte',
-			'char',
-			'decimal',
-			'double',
-			'float',
-			'int',
-			'long',
-			'object',
-			'sbyte',
-			'short',
-			'string',
-			'uint',
-			'ulong',
-			'ushort',
-			'nint',
-			'nuint',
-			'void'
-		]
-	);
+	const _type = kindIdStorage<NonNullable<T.PointerType['_type']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'pointer_type', { type: _type });
 	const arena = engineArenaOf(handle);
@@ -9395,31 +9310,7 @@ function buildPointerType$patch(
 		| T.TupleType
 	>
 ): T.PointerType.Bound {
-	const _type = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PointerType['_type']>>(value),
-		'PointerType.type',
-		TSKindId.Identifier,
-		[
-			'bool',
-			'byte',
-			'char',
-			'decimal',
-			'double',
-			'float',
-			'int',
-			'long',
-			'object',
-			'sbyte',
-			'short',
-			'string',
-			'uint',
-			'ulong',
-			'ushort',
-			'nint',
-			'nuint',
-			'void'
-		]
-	);
+	const _type = kindIdStorage<NonNullable<T.PointerType['_type']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'pointer_type', { type: _type });
 	const arena = engineArenaOf(handle);
@@ -9485,7 +9376,8 @@ export function buildFunctionPointerType<
 			callingConvention: CallingConventionSlot;
 			functionPointerParameters: FunctionPointerParametersSlot;
 			returns: ReturnsSlot;
-		}
+		},
+		T.FunctionPointerType
 	>
 ): T.FunctionPointerType.Bound;
 export function buildFunctionPointerType(config: T.FunctionPointerType.Config): T.FunctionPointerType.Bound {
@@ -9681,39 +9573,14 @@ function withCallingConvention(node: object, setter: string, args: readonly unkn
 }
 
 export function buildFunctionPointerParameter<TypeSlot extends T.FunctionPointerParameter.Config['type']>(
-	config: RefusingConfig<T.FunctionPointerParameter.Config, { type: TypeSlot }>
+	config: RefusingConfig<T.FunctionPointerParameter.Config, { type: TypeSlot }, T.FunctionPointerParameter>
 ): T.FunctionPointerParameter.Bound;
 export function buildFunctionPointerParameter(
 	config: T.FunctionPointerParameter.Config
 ): T.FunctionPointerParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.FunctionPointerParameter, [config]);
 	const _operator = kindIdStorage<NonNullable<T.FunctionPointerParameter['_operator']>>(config.operator);
-	const _type = rejectKeywordText(
-		kindIdStorage<NonNullable<T.FunctionPointerParameter['_type']>>(config.type),
-		'FunctionPointerParameter.type',
-		TSKindId.Identifier,
-		[
-			'var',
-			'bool',
-			'byte',
-			'char',
-			'decimal',
-			'double',
-			'float',
-			'int',
-			'long',
-			'object',
-			'sbyte',
-			'short',
-			'string',
-			'uint',
-			'ulong',
-			'ushort',
-			'nint',
-			'nuint',
-			'void'
-		]
-	);
+	const _type = kindIdStorage<NonNullable<T.FunctionPointerParameter['_type']>>(config.type);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'function_pointer_parameter', { operator: _operator, type: _type });
 	const arena = engineArenaOf(handle);
@@ -9733,32 +9600,7 @@ function buildFunctionPointerParameter$patch(
 ): T.FunctionPointerParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.FunctionPointerParameter, [config]);
 	const _operator = kindIdStorage<NonNullable<T.FunctionPointerParameter['_operator']>>(config.operator);
-	const _type = rejectKeywordText(
-		kindIdStorage<NonNullable<T.FunctionPointerParameter['_type']>>(config.type),
-		'FunctionPointerParameter.type',
-		TSKindId.Identifier,
-		[
-			'var',
-			'bool',
-			'byte',
-			'char',
-			'decimal',
-			'double',
-			'float',
-			'int',
-			'long',
-			'object',
-			'sbyte',
-			'short',
-			'string',
-			'uint',
-			'ulong',
-			'ushort',
-			'nint',
-			'nuint',
-			'void'
-		]
-	);
+	const _type = kindIdStorage<NonNullable<T.FunctionPointerParameter['_type']>>(config.type);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'function_pointer_parameter', { operator: _operator, type: _type });
 	const arena = engineArenaOf(handle);
@@ -9803,32 +9645,7 @@ function buildFunctionPointerParameter$set(
 		}
 		case 'type': {
 			const config = input;
-			const _type = rejectKeywordText(
-				kindIdStorage<NonNullable<T.FunctionPointerParameter['_type']>>(config.type),
-				'FunctionPointerParameter.type',
-				TSKindId.Identifier,
-				[
-					'var',
-					'bool',
-					'byte',
-					'char',
-					'decimal',
-					'double',
-					'float',
-					'int',
-					'long',
-					'object',
-					'sbyte',
-					'short',
-					'string',
-					'uint',
-					'ulong',
-					'ushort',
-					'nint',
-					'nuint',
-					'void'
-				]
-			);
+			const _type = kindIdStorage<NonNullable<T.FunctionPointerParameter['_type']>>(config.type);
 			return setSlot(
 				source,
 				TSKindId.FunctionPointerParameter as const,
@@ -9856,7 +9673,7 @@ function withFunctionPointerParameter(node: object, setter: string, args: readon
 }
 
 export function buildRefType<TypeSlot extends T.RefType.Config['type']>(
-	config: RefusingConfig<T.RefType.Config, { type: TypeSlot }>
+	config: RefusingConfig<T.RefType.Config, { type: TypeSlot }, T.RefType>
 ): T.RefType.Bound;
 export function buildRefType(config: T.RefType.Config): T.RefType.Bound {
 	currentHandle()?.admit?.(TSKindId.RefType, [config]);
@@ -9940,7 +9757,7 @@ function withRefType(node: object, setter: string, args: readonly unknown[]): un
 
 export function buildScopedType<
 	V extends Admit<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName | T.RefType>
->(value: V & RefuseUndeclared<V>): T.ScopedType.Bound;
+>(value: V & RefuseUndeclared<V, RefusedWordsAt<T.ScopedType, 'type'>>): T.ScopedType.Bound;
 export function buildScopedType(
 	value: Admit<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName | T.RefType>
 ): T.ScopedType.Bound {
@@ -9991,7 +9808,7 @@ export function buildTupleType<A extends NonEmptyArray<Admit<T.TupleElement>>>(
 ): T.TupleType.Bound;
 export function buildTupleType(...children: NonEmptyArray<Admit<T.TupleElement>>): T.TupleType.Bound {
 	currentHandle()?.admit?.(TSKindId.TupleType, children);
-	const _tuple_element = children;
+	const _tuple_element = rejectBareText(children, 'TupleType.tupleElements', 'a built TupleElement');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_type', { tupleElements: _tuple_element });
 	const arena = engineArenaOf(handle);
@@ -10006,7 +9823,7 @@ export function buildTupleType(...children: NonEmptyArray<Admit<T.TupleElement>>
 
 function buildTupleType$patch(source: object, ...children: NonEmptyArray<Admit<T.TupleElement>>): T.TupleType.Bound {
 	currentHandle()?.admit?.(TSKindId.TupleType, children);
-	const _tuple_element = children;
+	const _tuple_element = rejectBareText(children, 'TupleType.tupleElements', 'a built TupleElement');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_type', { tupleElements: _tuple_element });
 	const arena = engineArenaOf(handle);
@@ -10032,7 +9849,9 @@ function withTupleType(node: object, setter: string, args: readonly unknown[]): 
 export function buildTupleElement<
 	TypeSlot extends T.TupleElement.Config['type'],
 	NameSlot extends T.TupleElement.Config['name']
->(config: RefusingConfig<T.TupleElement.Config, { type: TypeSlot; name: NameSlot }>): T.TupleElement.Bound;
+>(
+	config: RefusingConfig<T.TupleElement.Config, { type: TypeSlot; name: NameSlot }, T.TupleElement>
+): T.TupleElement.Bound;
 export function buildTupleElement(config: T.TupleElement.Config): T.TupleElement.Bound {
 	currentHandle()?.admit?.(TSKindId.TupleElement, [config]);
 	const _type = kindIdStorage<NonNullable<T.TupleElement['_type']>>(config.type);
@@ -10260,7 +10079,9 @@ export const buildContinueStatement: TSKindId.ContinueStatement = TSKindId.Conti
 export function buildDoStatement<
 	BodySlot extends T.DoStatement.Config['body'],
 	ConditionSlot extends T.DoStatement.Config['condition']
->(config: RefusingConfig<T.DoStatement.Config, { body: BodySlot; condition: ConditionSlot }>): T.DoStatement.Bound;
+>(
+	config: RefusingConfig<T.DoStatement.Config, { body: BodySlot; condition: ConditionSlot }, T.DoStatement>
+): T.DoStatement.Bound;
 export function buildDoStatement(config: T.DoStatement.Config): T.DoStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.DoStatement, [config]);
 	const _body = kindIdStorage<NonNullable<T.DoStatement['_body']>>(config.body);
@@ -10543,7 +10364,8 @@ export function buildForStatement<
 >(
 	config: RefusingConfig<
 		T.ForStatement.Config,
-		{ initializer: InitializerSlot; condition: ConditionSlot; updates: UpdatesSlot; body: BodySlot }
+		{ initializer: InitializerSlot; condition: ConditionSlot; updates: UpdatesSlot; body: BodySlot },
+		T.ForStatement
 	>
 ): T.ForStatement.Bound;
 export function buildForStatement(config: T.ForStatement.Config): T.ForStatement.Bound {
@@ -10741,7 +10563,7 @@ function withForStatement(node: object, setter: string, args: readonly unknown[]
 
 export function buildReturnStatement(): T.EmptyReturnStatement;
 export function buildReturnStatement<V extends Admit<T.Expression>>(
-	...value: [value?: V] & RefuseUndeclared<V>
+	...value: [value?: V] & RefuseUndeclared<V, RefusedWordsAt<T.ReturnStatement, 'expression'>>
 ): T.ReturnStatement.Bound;
 export function buildReturnStatement(value?: Admit<T.Expression>): T.ReturnStatement.Bound {
 	const _expression = kindIdStorage<NonNullable<T.ReturnStatement['_expression']>>(value);
@@ -10785,7 +10607,11 @@ export function buildLockStatement<
 	ExpressionSlot extends T.LockStatement.Config['expression'],
 	StatementSlot extends T.LockStatement.Config['statement']
 >(
-	config: RefusingConfig<T.LockStatement.Config, { expression: ExpressionSlot; statement: StatementSlot }>
+	config: RefusingConfig<
+		T.LockStatement.Config,
+		{ expression: ExpressionSlot; statement: StatementSlot },
+		T.LockStatement
+	>
 ): T.LockStatement.Bound;
 export function buildLockStatement(config: T.LockStatement.Config): T.LockStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.LockStatement, [config]);
@@ -10876,7 +10702,7 @@ function withLockStatement(node: object, setter: string, args: readonly unknown[
 
 export function buildYieldStatement(): T.EmptyYieldStatement;
 export function buildYieldStatement<V extends Admit<T.Expression>>(
-	...value: [value?: V] & RefuseUndeclared<V>
+	...value: [value?: V] & RefuseUndeclared<V, RefusedWordsAt<T.YieldStatement, 'expression'>>
 ): T.YieldStatement.Bound;
 export function buildYieldStatement(value?: Admit<T.Expression>): T.YieldStatement.Bound {
 	const _expression = kindIdStorage<NonNullable<T.YieldStatement['_expression']>>(value);
@@ -10922,7 +10748,7 @@ export function buildSwitchBody<A extends Admit<T.SwitchSection[]>>(
 ): T.SwitchBody.Bound;
 export function buildSwitchBody(...children: Admit<T.SwitchSection[]>): T.SwitchBody.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchBody, children);
-	const _switch_section = children;
+	const _switch_section = rejectBareText(children, 'SwitchBody.switchSections', 'a built SwitchSection');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'switch_body', { switchSections: _switch_section });
 	const arena = engineArenaOf(handle);
@@ -10937,7 +10763,7 @@ export function buildSwitchBody(...children: Admit<T.SwitchSection[]>): T.Switch
 
 function buildSwitchBody$patch(source: object, ...children: Admit<T.SwitchSection[]>): T.SwitchBody.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchBody, children);
-	const _switch_section = children;
+	const _switch_section = rejectBareText(children, 'SwitchBody.switchSections', 'a built SwitchSection');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'switch_body', { switchSections: _switch_section });
 	const arena = engineArenaOf(handle);
@@ -11079,7 +10905,7 @@ function withSwitchSection(node: object, setter: string, args: readonly unknown[
 
 export function buildThrowStatement(): T.EmptyThrowStatement;
 export function buildThrowStatement<V extends Admit<T.Expression>>(
-	...value: [value?: V] & RefuseUndeclared<V>
+	...value: [value?: V] & RefuseUndeclared<V, RefusedWordsAt<T.ThrowStatement, 'expression'>>
 ): T.ThrowStatement.Bound;
 export function buildThrowStatement(value?: Admit<T.Expression>): T.ThrowStatement.Bound {
 	const _expression = kindIdStorage<NonNullable<T.ThrowStatement['_expression']>>(value);
@@ -11434,7 +11260,9 @@ function withCatchClause(node: object, setter: string, args: readonly unknown[])
 export function buildCatchDeclaration<
 	TypeSlot extends T.CatchDeclaration.Config['type'],
 	NameSlot extends T.CatchDeclaration.Config['name']
->(config: RefusingConfig<T.CatchDeclaration.Config, { type: TypeSlot; name: NameSlot }>): T.CatchDeclaration.Bound;
+>(
+	config: RefusingConfig<T.CatchDeclaration.Config, { type: TypeSlot; name: NameSlot }, T.CatchDeclaration>
+): T.CatchDeclaration.Bound;
 export function buildCatchDeclaration(config: T.CatchDeclaration.Config): T.CatchDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.CatchDeclaration, [config]);
 	const _type = kindIdStorage<NonNullable<T.CatchDeclaration['_type']>>(config.type);
@@ -11523,7 +11351,7 @@ function withCatchDeclaration(node: object, setter: string, args: readonly unkno
 }
 
 export function buildCatchFilterClause<V extends Admit<T.Expression>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.CatchFilterClause, 'expression'>>
 ): T.CatchFilterClause.Bound;
 export function buildCatchFilterClause(value: Admit<T.Expression>): T.CatchFilterClause.Bound {
 	const _expression = kindIdStorage<NonNullable<T.CatchFilterClause['_expression']>>(value);
@@ -11754,7 +11582,9 @@ function withUnsafeStatement(node: object, setter: string, args: readonly unknow
 export function buildUsingStatement<
 	ContentSlot extends T.UsingStatement.Config['content'],
 	BodySlot extends T.UsingStatement.Config['body']
->(config: RefusingConfig<T.UsingStatement.Config, { content: ContentSlot; body: BodySlot }>): T.UsingStatement.Bound;
+>(
+	config: RefusingConfig<T.UsingStatement.Config, { content: ContentSlot; body: BodySlot }, T.UsingStatement>
+): T.UsingStatement.Bound;
 export function buildUsingStatement(config: T.UsingStatement.Config): T.UsingStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.UsingStatement, [config]);
 	const _await = strictBooleanStorage(config.await);
@@ -11871,7 +11701,11 @@ export function buildForeachStatement<
 	RightSlot extends T.ForeachStatement.Config['right'],
 	BodySlot extends T.ForeachStatement.Config['body']
 >(
-	config: RefusingConfig<T.ForeachStatement.Config, { content: ContentSlot; right: RightSlot; body: BodySlot }>
+	config: RefusingConfig<
+		T.ForeachStatement.Config,
+		{ content: ContentSlot; right: RightSlot; body: BodySlot },
+		T.ForeachStatement
+	>
 ): T.ForeachStatement.Bound;
 export function buildForeachStatement(config: T.ForeachStatement.Config): T.ForeachStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ForeachStatement, [config]);
@@ -12010,7 +11844,7 @@ function withForeachStatement(node: object, setter: string, args: readonly unkno
 
 export function buildGotoStatement(): T.EmptyGotoStatement;
 export function buildGotoStatement<ExpressionSlot extends T.GotoStatement.Config['expression']>(
-	config?: RefusingConfig<Partial<T.GotoStatement.Config>, { expression: ExpressionSlot }>
+	config?: RefusingConfig<Partial<T.GotoStatement.Config>, { expression: ExpressionSlot }, T.GotoStatement>
 ): T.GotoStatement.Bound;
 export function buildGotoStatement(config: Partial<T.GotoStatement.Config> = {}): T.GotoStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.GotoStatement, [config]);
@@ -12103,7 +11937,11 @@ export function buildLabeledStatement<
 	IdentifierSlot extends T.LabeledStatement.Config['identifier'],
 	StatementSlot extends T.LabeledStatement.Config['statement']
 >(
-	config: RefusingConfig<T.LabeledStatement.Config, { identifier: IdentifierSlot; statement: StatementSlot }>
+	config: RefusingConfig<
+		T.LabeledStatement.Config,
+		{ identifier: IdentifierSlot; statement: StatementSlot },
+		T.LabeledStatement
+	>
 ): T.LabeledStatement.Bound;
 export function buildLabeledStatement(config: T.LabeledStatement.Config): T.LabeledStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.LabeledStatement, [config]);
@@ -12203,7 +12041,8 @@ export function buildIfStatement<
 >(
 	config: RefusingConfig<
 		T.IfStatement.Config,
-		{ condition: ConditionSlot; consequence: ConsequenceSlot; alternative: AlternativeSlot }
+		{ condition: ConditionSlot; consequence: ConsequenceSlot; alternative: AlternativeSlot },
+		T.IfStatement
 	>
 ): T.IfStatement.Bound;
 export function buildIfStatement(config: T.IfStatement.Config): T.IfStatement.Bound {
@@ -12331,7 +12170,7 @@ export function buildWhileStatement<
 	ConditionSlot extends T.WhileStatement.Config['condition'],
 	BodySlot extends T.WhileStatement.Config['body']
 >(
-	config: RefusingConfig<T.WhileStatement.Config, { condition: ConditionSlot; body: BodySlot }>
+	config: RefusingConfig<T.WhileStatement.Config, { condition: ConditionSlot; body: BodySlot }, T.WhileStatement>
 ): T.WhileStatement.Bound;
 export function buildWhileStatement(config: T.WhileStatement.Config): T.WhileStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.WhileStatement, [config]);
@@ -12629,7 +12468,8 @@ export function buildLocalFunctionStatement<
 			parameters: ParametersSlot;
 			typeParameterConstraintsClauses: TypeParameterConstraintsClausesSlot;
 			body: BodySlot;
-		}
+		},
+		T.LocalFunctionStatement
 	>
 ): T.LocalFunctionStatement.Bound;
 export function buildLocalFunctionStatement(config: T.LocalFunctionStatement.Config): T.LocalFunctionStatement.Bound {
@@ -13034,7 +12874,8 @@ export function buildParenthesizedPatternWithDesignation<
 >(
 	config: RefusingConfig<
 		WidenSlots<T.ParenthesizedPatternWithDesignation.Config, { variableDesignation: Admit<T.VariableDesignation> }>,
-		{ pattern: PatternSlot; variableDesignation: VariableDesignationSlot }
+		{ pattern: PatternSlot; variableDesignation: VariableDesignationSlot },
+		T.ParenthesizedPatternWithDesignation
 	>
 ): T.ParenthesizedPatternWithDesignation.Bound;
 export function buildParenthesizedPatternWithDesignation(
@@ -13045,17 +12886,14 @@ export function buildParenthesizedPatternWithDesignation(
 ): T.ParenthesizedPatternWithDesignation.Bound {
 	currentHandle()?.admit?.(TSKindId.ParenthesizedPatternWithDesignation, [config]);
 	const _pattern = kindIdStorage<NonNullable<T.ParenthesizedPatternWithDesignation['_pattern']>>(config.pattern);
-	const _variable_designation = rejectKeywordText(
-		admitSplicedEnvelope<NonNullable<T.ParenthesizedPatternWithDesignation['_variable_designation']>>(
-			kindIdStorage<NonNullable<T.ParenthesizedPatternWithDesignation['_variable_designation']>>(
-				config.variableDesignation
-			),
-			[TSKindId.VariableDesignation, 'content', 'variable_designation'],
-			'ParenthesizedPatternWithDesignation.variableDesignation'
+	const _variable_designation = admitSplicedEnvelope<
+		NonNullable<T.ParenthesizedPatternWithDesignation['_variable_designation']>
+	>(
+		kindIdStorage<NonNullable<T.ParenthesizedPatternWithDesignation['_variable_designation']>>(
+			config.variableDesignation
 		),
-		'ParenthesizedPatternWithDesignation.variableDesignation',
-		TSKindId.Identifier,
-		['_']
+		[TSKindId.VariableDesignation, 'content', 'variable_designation'],
+		'ParenthesizedPatternWithDesignation.variableDesignation'
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -13083,17 +12921,14 @@ function buildParenthesizedPatternWithDesignation$patch(
 ): T.ParenthesizedPatternWithDesignation.Bound {
 	currentHandle()?.admit?.(TSKindId.ParenthesizedPatternWithDesignation, [config]);
 	const _pattern = kindIdStorage<NonNullable<T.ParenthesizedPatternWithDesignation['_pattern']>>(config.pattern);
-	const _variable_designation = rejectKeywordText(
-		admitSplicedEnvelope<NonNullable<T.ParenthesizedPatternWithDesignation['_variable_designation']>>(
-			kindIdStorage<NonNullable<T.ParenthesizedPatternWithDesignation['_variable_designation']>>(
-				config.variableDesignation
-			),
-			[TSKindId.VariableDesignation, 'content', 'variable_designation'],
-			'ParenthesizedPatternWithDesignation.variableDesignation'
+	const _variable_designation = admitSplicedEnvelope<
+		NonNullable<T.ParenthesizedPatternWithDesignation['_variable_designation']>
+	>(
+		kindIdStorage<NonNullable<T.ParenthesizedPatternWithDesignation['_variable_designation']>>(
+			config.variableDesignation
 		),
-		'ParenthesizedPatternWithDesignation.variableDesignation',
-		TSKindId.Identifier,
-		['_']
+		[TSKindId.VariableDesignation, 'content', 'variable_designation'],
+		'ParenthesizedPatternWithDesignation.variableDesignation'
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -13143,17 +12978,14 @@ function buildParenthesizedPatternWithDesignation$set(
 		}
 		case 'variableDesignation': {
 			const config = input;
-			const _variable_designation = rejectKeywordText(
-				admitSplicedEnvelope<NonNullable<T.ParenthesizedPatternWithDesignation['_variable_designation']>>(
-					kindIdStorage<NonNullable<T.ParenthesizedPatternWithDesignation['_variable_designation']>>(
-						config.variableDesignation
-					),
-					[TSKindId.VariableDesignation, 'content', 'variable_designation'],
-					'ParenthesizedPatternWithDesignation.variableDesignation'
+			const _variable_designation = admitSplicedEnvelope<
+				NonNullable<T.ParenthesizedPatternWithDesignation['_variable_designation']>
+			>(
+				kindIdStorage<NonNullable<T.ParenthesizedPatternWithDesignation['_variable_designation']>>(
+					config.variableDesignation
 				),
-				'ParenthesizedPatternWithDesignation.variableDesignation',
-				TSKindId.Identifier,
-				['_']
+				[TSKindId.VariableDesignation, 'content', 'variable_designation'],
+				'ParenthesizedPatternWithDesignation.variableDesignation'
 			);
 			return setSlot(
 				source,
@@ -13204,7 +13036,7 @@ export function buildConstantPattern<
 		| T.GenericName
 		| T.Literal
 	>
->(value: V & RefuseUndeclared<V>): T.ConstantPattern.Bound;
+>(value: V & RefuseUndeclared<V, RefusedWordsAt<T.ConstantPattern, 'content'>>): T.ConstantPattern.Bound;
 export function buildConstantPattern(
 	value: Admit<
 		| T.BinaryExpression
@@ -13308,7 +13140,11 @@ export function buildNameInvocationPattern<
 	FunctionSlot extends T.NameInvocationPattern.Config['function'],
 	ArgumentsSlot extends T.NameInvocationPattern.Config['arguments']
 >(
-	config: RefusingConfig<T.NameInvocationPattern.Config, { function: FunctionSlot; arguments: ArgumentsSlot }>
+	config: RefusingConfig<
+		T.NameInvocationPattern.Config,
+		{ function: FunctionSlot; arguments: ArgumentsSlot },
+		T.NameInvocationPattern
+	>
 ): T.NameInvocationPattern.Bound;
 export function buildNameInvocationPattern(config: T.NameInvocationPattern.Config): T.NameInvocationPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.NameInvocationPattern, [config]);
@@ -13665,19 +13501,14 @@ function withParenthesizedPattern(node: object, setter: string, args: readonly u
 
 export function buildVarPattern<
 	V extends Admit<(TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier) | Admit<T.VariableDesignation>>
->(value: V & RefuseUndeclared<V>): T.VarPattern.Bound;
+>(value: V & RefuseUndeclared<V, RefusedWordsAt<T.VarPattern, 'variableDesignation'>>): T.VarPattern.Bound;
 export function buildVarPattern(
 	value: Admit<(TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier) | Admit<T.VariableDesignation>>
 ): T.VarPattern.Bound {
-	const _variable_designation = rejectKeywordText(
-		admitSplicedEnvelope<NonNullable<T.VarPattern['_variable_designation']>>(
-			kindIdStorage<NonNullable<T.VarPattern['_variable_designation']>>(value),
-			[TSKindId.VariableDesignation, 'content', 'variable_designation'],
-			'VarPattern.variableDesignation'
-		),
-		'VarPattern.variableDesignation',
-		TSKindId.Identifier,
-		['_']
+	const _variable_designation = admitSplicedEnvelope<NonNullable<T.VarPattern['_variable_designation']>>(
+		kindIdStorage<NonNullable<T.VarPattern['_variable_designation']>>(value),
+		[TSKindId.VariableDesignation, 'content', 'variable_designation'],
+		'VarPattern.variableDesignation'
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'var_pattern', { variableDesignation: _variable_designation });
@@ -13695,15 +13526,10 @@ function buildVarPattern$patch(
 	source: object,
 	value: Admit<(TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier) | Admit<T.VariableDesignation>>
 ): T.VarPattern.Bound {
-	const _variable_designation = rejectKeywordText(
-		admitSplicedEnvelope<NonNullable<T.VarPattern['_variable_designation']>>(
-			kindIdStorage<NonNullable<T.VarPattern['_variable_designation']>>(value),
-			[TSKindId.VariableDesignation, 'content', 'variable_designation'],
-			'VarPattern.variableDesignation'
-		),
-		'VarPattern.variableDesignation',
-		TSKindId.Identifier,
-		['_']
+	const _variable_designation = admitSplicedEnvelope<NonNullable<T.VarPattern['_variable_designation']>>(
+		kindIdStorage<NonNullable<T.VarPattern['_variable_designation']>>(value),
+		[TSKindId.VariableDesignation, 'content', 'variable_designation'],
+		'VarPattern.variableDesignation'
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'var_pattern', { variableDesignation: _variable_designation });
@@ -13734,7 +13560,9 @@ function withVarPattern(node: object, setter: string, args: readonly unknown[]):
 	throw new Error(`var_pattern has no $with.${setter}`);
 }
 
-export function buildTypePattern<V extends Admit<T.Type>>(value: V & RefuseUndeclared<V>): T.TypePattern.Bound;
+export function buildTypePattern<V extends Admit<T.Type>>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.TypePattern, 'type'>>
+): T.TypePattern.Bound;
 export function buildTypePattern(value: Admit<T.Type>): T.TypePattern.Bound {
 	const _type = kindIdStorage<NonNullable<T.TypePattern['_type']>>(value);
 	const handle = currentHandle();
@@ -13920,7 +13748,8 @@ export function buildRecursivePattern<
 			positionalPatternClause: PositionalPatternClauseSlot;
 			propertyPatternClause: PropertyPatternClauseSlot;
 			variableDesignation: VariableDesignationSlot;
-		}
+		},
+		T.RecursivePattern
 	>
 ): T.RecursivePattern.Bound;
 export function buildRecursivePattern(
@@ -13930,15 +13759,10 @@ export function buildRecursivePattern(
 	const _type = kindIdStorage<NonNullable<T.RecursivePattern['_type']>>(config.type);
 	const _positional_pattern_clause = config.positionalPatternClause;
 	const _property_pattern_clause = config.propertyPatternClause;
-	const _variable_designation = rejectKeywordText(
-		admitSplicedEnvelope<NonNullable<T.RecursivePattern['_variable_designation']>>(
-			kindIdStorage<NonNullable<T.RecursivePattern['_variable_designation']>>(config.variableDesignation),
-			[TSKindId.VariableDesignation, 'content', 'variable_designation'],
-			'RecursivePattern.variableDesignation'
-		),
-		'RecursivePattern.variableDesignation',
-		TSKindId.Identifier,
-		['_']
+	const _variable_designation = admitSplicedEnvelope<NonNullable<T.RecursivePattern['_variable_designation']>>(
+		kindIdStorage<NonNullable<T.RecursivePattern['_variable_designation']>>(config.variableDesignation),
+		[TSKindId.VariableDesignation, 'content', 'variable_designation'],
+		'RecursivePattern.variableDesignation'
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -13974,15 +13798,10 @@ function buildRecursivePattern$patch(
 	const _type = kindIdStorage<NonNullable<T.RecursivePattern['_type']>>(config.type);
 	const _positional_pattern_clause = config.positionalPatternClause;
 	const _property_pattern_clause = config.propertyPatternClause;
-	const _variable_designation = rejectKeywordText(
-		admitSplicedEnvelope<NonNullable<T.RecursivePattern['_variable_designation']>>(
-			kindIdStorage<NonNullable<T.RecursivePattern['_variable_designation']>>(config.variableDesignation),
-			[TSKindId.VariableDesignation, 'content', 'variable_designation'],
-			'RecursivePattern.variableDesignation'
-		),
-		'RecursivePattern.variableDesignation',
-		TSKindId.Identifier,
-		['_']
+	const _variable_designation = admitSplicedEnvelope<NonNullable<T.RecursivePattern['_variable_designation']>>(
+		kindIdStorage<NonNullable<T.RecursivePattern['_variable_designation']>>(config.variableDesignation),
+		[TSKindId.VariableDesignation, 'content', 'variable_designation'],
+		'RecursivePattern.variableDesignation'
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -14066,15 +13885,10 @@ function buildRecursivePattern$set(
 		}
 		case 'variableDesignation': {
 			const config = input;
-			const _variable_designation = rejectKeywordText(
-				admitSplicedEnvelope<NonNullable<T.RecursivePattern['_variable_designation']>>(
-					kindIdStorage<NonNullable<T.RecursivePattern['_variable_designation']>>(config.variableDesignation),
-					[TSKindId.VariableDesignation, 'content', 'variable_designation'],
-					'RecursivePattern.variableDesignation'
-				),
-				'RecursivePattern.variableDesignation',
-				TSKindId.Identifier,
-				['_']
+			const _variable_designation = admitSplicedEnvelope<NonNullable<T.RecursivePattern['_variable_designation']>>(
+				kindIdStorage<NonNullable<T.RecursivePattern['_variable_designation']>>(config.variableDesignation),
+				[TSKindId.VariableDesignation, 'content', 'variable_designation'],
+				'RecursivePattern.variableDesignation'
 			);
 			return setSlot(
 				source,
@@ -14132,7 +13946,7 @@ export function buildPositionalPatternClause<A extends Admit<T.Subpattern[]>>(
 ): T.PositionalPatternClause.Bound;
 export function buildPositionalPatternClause(...children: Admit<T.Subpattern[]>): T.PositionalPatternClause.Bound {
 	currentHandle()?.admit?.(TSKindId.PositionalPatternClause, children);
-	const _subpattern = children;
+	const _subpattern = rejectBareText(children, 'PositionalPatternClause.subpatterns', 'a built Subpattern');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'positional_pattern_clause', { subpatterns: _subpattern });
 	const arena = engineArenaOf(handle);
@@ -14150,7 +13964,7 @@ function buildPositionalPatternClause$patch(
 	...children: Admit<T.Subpattern[]>
 ): T.PositionalPatternClause.Bound {
 	currentHandle()?.admit?.(TSKindId.PositionalPatternClause, children);
-	const _subpattern = children;
+	const _subpattern = rejectBareText(children, 'PositionalPatternClause.subpatterns', 'a built Subpattern');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'positional_pattern_clause', { subpatterns: _subpattern });
 	const arena = engineArenaOf(handle);
@@ -14382,7 +14196,7 @@ function withSubpattern(node: object, setter: string, args: readonly unknown[]):
 }
 
 export function buildRelationalPattern<ExpressionSlot extends T.RelationalPattern.Config['expression']>(
-	config: RefusingConfig<T.RelationalPattern.Config, { expression: ExpressionSlot }>
+	config: RefusingConfig<T.RelationalPattern.Config, { expression: ExpressionSlot }, T.RelationalPattern>
 ): T.RelationalPattern.Bound;
 export function buildRelationalPattern(config: T.RelationalPattern.Config): T.RelationalPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.RelationalPattern, [config]);
@@ -14702,7 +14516,8 @@ export function buildDeclarationPattern<
 >(
 	config: RefusingConfig<
 		WidenSlots<T.DeclarationPattern.Config, { variableDesignation: Admit<T.VariableDesignation> }>,
-		{ type: TypeSlot; variableDesignation: VariableDesignationSlot }
+		{ type: TypeSlot; variableDesignation: VariableDesignationSlot },
+		T.DeclarationPattern
 	>
 ): T.DeclarationPattern.Bound;
 export function buildDeclarationPattern(
@@ -14710,15 +14525,10 @@ export function buildDeclarationPattern(
 ): T.DeclarationPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.DeclarationPattern, [config]);
 	const _type = kindIdStorage<NonNullable<T.DeclarationPattern['_type']>>(config.type);
-	const _variable_designation = rejectKeywordText(
-		admitSplicedEnvelope<NonNullable<T.DeclarationPattern['_variable_designation']>>(
-			kindIdStorage<NonNullable<T.DeclarationPattern['_variable_designation']>>(config.variableDesignation),
-			[TSKindId.VariableDesignation, 'content', 'variable_designation'],
-			'DeclarationPattern.variableDesignation'
-		),
-		'DeclarationPattern.variableDesignation',
-		TSKindId.Identifier,
-		['_']
+	const _variable_designation = admitSplicedEnvelope<NonNullable<T.DeclarationPattern['_variable_designation']>>(
+		kindIdStorage<NonNullable<T.DeclarationPattern['_variable_designation']>>(config.variableDesignation),
+		[TSKindId.VariableDesignation, 'content', 'variable_designation'],
+		'DeclarationPattern.variableDesignation'
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -14740,15 +14550,10 @@ function buildDeclarationPattern$patch(
 ): T.DeclarationPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.DeclarationPattern, [config]);
 	const _type = kindIdStorage<NonNullable<T.DeclarationPattern['_type']>>(config.type);
-	const _variable_designation = rejectKeywordText(
-		admitSplicedEnvelope<NonNullable<T.DeclarationPattern['_variable_designation']>>(
-			kindIdStorage<NonNullable<T.DeclarationPattern['_variable_designation']>>(config.variableDesignation),
-			[TSKindId.VariableDesignation, 'content', 'variable_designation'],
-			'DeclarationPattern.variableDesignation'
-		),
-		'DeclarationPattern.variableDesignation',
-		TSKindId.Identifier,
-		['_']
+	const _variable_designation = admitSplicedEnvelope<NonNullable<T.DeclarationPattern['_variable_designation']>>(
+		kindIdStorage<NonNullable<T.DeclarationPattern['_variable_designation']>>(config.variableDesignation),
+		[TSKindId.VariableDesignation, 'content', 'variable_designation'],
+		'DeclarationPattern.variableDesignation'
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -14792,15 +14597,10 @@ function buildDeclarationPattern$set(
 		}
 		case 'variableDesignation': {
 			const config = input;
-			const _variable_designation = rejectKeywordText(
-				admitSplicedEnvelope<NonNullable<T.DeclarationPattern['_variable_designation']>>(
-					kindIdStorage<NonNullable<T.DeclarationPattern['_variable_designation']>>(config.variableDesignation),
-					[TSKindId.VariableDesignation, 'content', 'variable_designation'],
-					'DeclarationPattern.variableDesignation'
-				),
-				'DeclarationPattern.variableDesignation',
-				TSKindId.Identifier,
-				['_']
+			const _variable_designation = admitSplicedEnvelope<NonNullable<T.DeclarationPattern['_variable_designation']>>(
+				kindIdStorage<NonNullable<T.DeclarationPattern['_variable_designation']>>(config.variableDesignation),
+				[TSKindId.VariableDesignation, 'content', 'variable_designation'],
+				'DeclarationPattern.variableDesignation'
 			);
 			return setSlot(
 				source,
@@ -14832,16 +14632,11 @@ function withDeclarationPattern(node: object, setter: string, args: readonly unk
 
 export function buildVariableDesignation<
 	V extends Admit<TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier>
->(value: V & RefuseUndeclared<V>): T.VariableDesignation.Bound;
+>(value: V & RefuseUndeclared<V, RefusedWordsAt<T.VariableDesignation, 'content'>>): T.VariableDesignation.Bound;
 export function buildVariableDesignation(
 	value: Admit<TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier>
 ): T.VariableDesignation.Bound {
-	const _content = rejectKeywordText(
-		kindIdStorage<NonNullable<T.VariableDesignation['_content']>>(value),
-		'VariableDesignation.content',
-		TSKindId.Identifier,
-		['_']
-	);
+	const _content = kindIdStorage<NonNullable<T.VariableDesignation['_content']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, '_variable_designation', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -14858,12 +14653,7 @@ function buildVariableDesignation$patch(
 	source: object,
 	value: Admit<TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier>
 ): T.VariableDesignation.Bound {
-	const _content = rejectKeywordText(
-		kindIdStorage<NonNullable<T.VariableDesignation['_content']>>(value),
-		'VariableDesignation.content',
-		TSKindId.Identifier,
-		['_']
-	);
+	const _content = kindIdStorage<NonNullable<T.VariableDesignation['_content']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, '_variable_designation', { content: _content });
 	const arena = engineArenaOf(handle);
@@ -14893,22 +14683,21 @@ export function buildParenthesizedVariableDesignation<
 	A extends Admit<
 		((TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier) | Admit<T.VariableDesignation>)[]
 	>
->(...children: A & RefuseUndeclared<A>): T.ParenthesizedVariableDesignation.Bound;
+>(
+	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.ParenthesizedVariableDesignation, 'variableDesignations'>>
+): T.ParenthesizedVariableDesignation.Bound;
 export function buildParenthesizedVariableDesignation(
 	...children: Admit<
 		((TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier) | Admit<T.VariableDesignation>)[]
 	>
 ): T.ParenthesizedVariableDesignation.Bound {
 	currentHandle()?.admit?.(TSKindId.ParenthesizedVariableDesignation, children);
-	const _variable_designation = rejectKeywordText(
-		admitSplicedEnvelope<NonNullable<T.ParenthesizedVariableDesignation['_variable_designation']>>(
-			children,
-			[TSKindId.VariableDesignation, 'content', 'variable_designation'],
-			'ParenthesizedVariableDesignation.variableDesignations'
-		),
-		'ParenthesizedVariableDesignation.variableDesignations',
-		TSKindId.Identifier,
-		['_']
+	const _variable_designation = admitSplicedEnvelope<
+		NonNullable<T.ParenthesizedVariableDesignation['_variable_designation']>
+	>(
+		rejectBareText(children, 'ParenthesizedVariableDesignation.variableDesignations', 'buildIdentifier(\u2026)'),
+		[TSKindId.VariableDesignation, 'content', 'variable_designation'],
+		'ParenthesizedVariableDesignation.variableDesignations'
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -14930,15 +14719,12 @@ function buildParenthesizedVariableDesignation$patch(
 	>
 ): T.ParenthesizedVariableDesignation.Bound {
 	currentHandle()?.admit?.(TSKindId.ParenthesizedVariableDesignation, children);
-	const _variable_designation = rejectKeywordText(
-		admitSplicedEnvelope<NonNullable<T.ParenthesizedVariableDesignation['_variable_designation']>>(
-			children,
-			[TSKindId.VariableDesignation, 'content', 'variable_designation'],
-			'ParenthesizedVariableDesignation.variableDesignations'
-		),
-		'ParenthesizedVariableDesignation.variableDesignations',
-		TSKindId.Identifier,
-		['_']
+	const _variable_designation = admitSplicedEnvelope<
+		NonNullable<T.ParenthesizedVariableDesignation['_variable_designation']>
+	>(
+		rejectBareText(children, 'ParenthesizedVariableDesignation.variableDesignations', 'buildIdentifier(\u2026)'),
+		[TSKindId.VariableDesignation, 'content', 'variable_designation'],
+		'ParenthesizedVariableDesignation.variableDesignations'
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -14975,7 +14761,7 @@ export function buildAssignmentExpression<
 	LeftSlot extends T.AssignmentExpression.Config['left'],
 	RightSlot extends T.AssignmentExpression.Config['right']
 >(
-	config: RefusingConfig<T.AssignmentExpression.Config, { left: LeftSlot; right: RightSlot }>
+	config: RefusingConfig<T.AssignmentExpression.Config, { left: LeftSlot; right: RightSlot }, T.AssignmentExpression>
 ): T.AssignmentExpression.Bound;
 export function buildAssignmentExpression(config: T.AssignmentExpression.Config): T.AssignmentExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.AssignmentExpression, [config]);
@@ -15099,7 +14885,9 @@ function withAssignmentExpression(node: object, setter: string, args: readonly u
 export function buildBinaryExpression<
 	LeftSlot extends T.BinaryExpression.Config['left'],
 	RightSlot extends T.BinaryExpression.Config['right']
->(config: RefusingConfig<T.BinaryExpression.Config, { left: LeftSlot; right: RightSlot }>): T.BinaryExpression.Bound;
+>(
+	config: RefusingConfig<T.BinaryExpression.Config, { left: LeftSlot; right: RightSlot }, T.BinaryExpression>
+): T.BinaryExpression.Bound;
 export function buildBinaryExpression(config: T.BinaryExpression.Config): T.BinaryExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.BinaryExpression, [config]);
 	const _left = kindIdStorage<NonNullable<T.BinaryExpression['_left']>>(config.left);
@@ -15214,7 +15002,7 @@ function withBinaryExpression(node: object, setter: string, args: readonly unkno
 }
 
 export function buildPostfixUnaryExpression<ExpressionSlot extends T.PostfixUnaryExpression.Config['expression']>(
-	config: RefusingConfig<T.PostfixUnaryExpression.Config, { expression: ExpressionSlot }>
+	config: RefusingConfig<T.PostfixUnaryExpression.Config, { expression: ExpressionSlot }, T.PostfixUnaryExpression>
 ): T.PostfixUnaryExpression.Bound;
 export function buildPostfixUnaryExpression(config: T.PostfixUnaryExpression.Config): T.PostfixUnaryExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.PostfixUnaryExpression, [config]);
@@ -15314,7 +15102,7 @@ function withPostfixUnaryExpression(node: object, setter: string, args: readonly
 }
 
 export function buildPrefixUnaryExpression<ExpressionSlot extends T.PrefixUnaryExpression.Config['expression']>(
-	config: RefusingConfig<T.PrefixUnaryExpression.Config, { expression: ExpressionSlot }>
+	config: RefusingConfig<T.PrefixUnaryExpression.Config, { expression: ExpressionSlot }, T.PrefixUnaryExpression>
 ): T.PrefixUnaryExpression.Bound;
 export function buildPrefixUnaryExpression(config: T.PrefixUnaryExpression.Config): T.PrefixUnaryExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.PrefixUnaryExpression, [config]);
@@ -15414,7 +15202,7 @@ function withPrefixUnaryExpression(node: object, setter: string, args: readonly 
 }
 
 export function buildPointerIndirectionExpression<V extends Admit<T.LvalueExpression>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.PointerIndirectionExpression, 'lvalueExpression'>>
 ): T.PointerIndirectionExpression.Bound;
 export function buildPointerIndirectionExpression(
 	value: Admit<T.LvalueExpression>
@@ -15662,7 +15450,11 @@ export function buildFromClause<
 	NameSlot extends T.FromClause.Config['name'],
 	ExpressionSlot extends T.FromClause.Config['expression']
 >(
-	config: RefusingConfig<T.FromClause.Config, { type: TypeSlot; name: NameSlot; expression: ExpressionSlot }>
+	config: RefusingConfig<
+		T.FromClause.Config,
+		{ type: TypeSlot; name: NameSlot; expression: ExpressionSlot },
+		T.FromClause
+	>
 ): T.FromClause.Bound;
 export function buildFromClause(config: T.FromClause.Config): T.FromClause.Bound {
 	currentHandle()?.admit?.(TSKindId.FromClause, [config]);
@@ -15792,7 +15584,8 @@ export function buildJoinClause<
 			left: LeftSlot;
 			right: RightSlot;
 			joinIntoClause: JoinIntoClauseSlot;
-		}
+		},
+		T.JoinClause
 	>
 ): T.JoinClause.Bound;
 export function buildJoinClause(config: T.JoinClause.Config): T.JoinClause.Bound {
@@ -15989,7 +15782,7 @@ function withJoinClause(node: object, setter: string, args: readonly unknown[]):
 }
 
 export function buildJoinIntoClause<V extends Admit<T.Identifier>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.JoinIntoClause, 'identifier'>>
 ): T.JoinIntoClause.Bound;
 export function buildJoinIntoClause(value: Admit<T.Identifier>): T.JoinIntoClause.Bound {
 	const _identifier = value;
@@ -16033,7 +15826,7 @@ export function buildLetClause<
 	IdentifierSlot extends T.LetClause.Config['identifier'],
 	ExpressionSlot extends T.LetClause.Config['expression']
 >(
-	config: RefusingConfig<T.LetClause.Config, { identifier: IdentifierSlot; expression: ExpressionSlot }>
+	config: RefusingConfig<T.LetClause.Config, { identifier: IdentifierSlot; expression: ExpressionSlot }, T.LetClause>
 ): T.LetClause.Bound;
 export function buildLetClause(config: T.LetClause.Config): T.LetClause.Bound {
 	currentHandle()?.admit?.(TSKindId.LetClause, [config]);
@@ -16127,7 +15920,7 @@ export function buildOrderByClause<A extends NonEmptyArray<Admit<T.Ordering>>>(
 ): T.OrderByClause.Bound;
 export function buildOrderByClause(...children: NonEmptyArray<Admit<T.Ordering>>): T.OrderByClause.Bound {
 	currentHandle()?.admit?.(TSKindId.OrderByClause, children);
-	const _orderings = children;
+	const _orderings = rejectBareText(children, 'OrderByClause.orderings', 'a built Ordering');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'order_by_clause', { orderings: _orderings });
 	const arena = engineArenaOf(handle);
@@ -16145,7 +15938,7 @@ function buildOrderByClause$patch(
 	...children: NonEmptyArray<Admit<T.Ordering>>
 ): T.OrderByClause.Bound {
 	currentHandle()?.admit?.(TSKindId.OrderByClause, children);
-	const _orderings = children;
+	const _orderings = rejectBareText(children, 'OrderByClause.orderings', 'a built Ordering');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'order_by_clause', { orderings: _orderings });
 	const arena = engineArenaOf(handle);
@@ -16168,7 +15961,9 @@ function withOrderByClause(node: object, setter: string, args: readonly unknown[
 	throw new Error(`order_by_clause has no $with.${setter}`);
 }
 
-export function buildWhereClause<V extends Admit<T.Expression>>(value: V & RefuseUndeclared<V>): T.WhereClause.Bound;
+export function buildWhereClause<V extends Admit<T.Expression>>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.WhereClause, 'expression'>>
+): T.WhereClause.Bound;
 export function buildWhereClause(value: Admit<T.Expression>): T.WhereClause.Bound {
 	const _expression = kindIdStorage<NonNullable<T.WhereClause['_expression']>>(value);
 	const handle = currentHandle();
@@ -16211,7 +16006,11 @@ export function buildGroupClause<
 	Expression1Slot extends T.GroupClause.Config['expression1'],
 	Expression2Slot extends T.GroupClause.Config['expression2']
 >(
-	config: RefusingConfig<T.GroupClause.Config, { expression1: Expression1Slot; expression2: Expression2Slot }>
+	config: RefusingConfig<
+		T.GroupClause.Config,
+		{ expression1: Expression1Slot; expression2: Expression2Slot },
+		T.GroupClause
+	>
 ): T.GroupClause.Bound;
 export function buildGroupClause(config: T.GroupClause.Config): T.GroupClause.Bound {
 	currentHandle()?.admit?.(TSKindId.GroupClause, [config]);
@@ -16302,7 +16101,9 @@ function withGroupClause(node: object, setter: string, args: readonly unknown[])
 	throw new Error(`group_clause has no $with.${setter}`);
 }
 
-export function buildSelectClause<V extends Admit<T.Expression>>(value: V & RefuseUndeclared<V>): T.SelectClause.Bound;
+export function buildSelectClause<V extends Admit<T.Expression>>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.SelectClause, 'expression'>>
+): T.SelectClause.Bound;
 export function buildSelectClause(value: Admit<T.Expression>): T.SelectClause.Bound {
 	const _expression = kindIdStorage<NonNullable<T.SelectClause['_expression']>>(value);
 	const handle = currentHandle();
@@ -16348,7 +16149,8 @@ export function buildConditionalExpression<
 >(
 	config: RefusingConfig<
 		T.ConditionalExpression.Config,
-		{ condition: ConditionSlot; consequence: ConsequenceSlot; alternative: AlternativeSlot }
+		{ condition: ConditionSlot; consequence: ConsequenceSlot; alternative: AlternativeSlot },
+		T.ConditionalExpression
 	>
 ): T.ConditionalExpression.Bound;
 export function buildConditionalExpression(config: T.ConditionalExpression.Config): T.ConditionalExpression.Bound {
@@ -16482,7 +16284,11 @@ export function buildConditionalAccessExpression<
 	ConditionSlot extends T.ConditionalAccessExpression.Config['condition'],
 	ContentSlot extends T.ConditionalAccessExpression.Config['content']
 >(
-	config: RefusingConfig<T.ConditionalAccessExpression.Config, { condition: ConditionSlot; content: ContentSlot }>
+	config: RefusingConfig<
+		T.ConditionalAccessExpression.Config,
+		{ condition: ConditionSlot; content: ContentSlot },
+		T.ConditionalAccessExpression
+	>
 ): T.ConditionalAccessExpression.Bound;
 export function buildConditionalAccessExpression(
 	config: T.ConditionalAccessExpression.Config
@@ -16586,7 +16392,9 @@ function withConditionalAccessExpression(node: object, setter: string, args: rea
 export function buildAsExpression<
 	LeftSlot extends T.AsExpression.Config['left'],
 	RightSlot extends T.AsExpression.Config['right']
->(config: RefusingConfig<T.AsExpression.Config, { left: LeftSlot; right: RightSlot }>): T.AsExpression.Bound;
+>(
+	config: RefusingConfig<T.AsExpression.Config, { left: LeftSlot; right: RightSlot }, T.AsExpression>
+): T.AsExpression.Bound;
 export function buildAsExpression(config: T.AsExpression.Config): T.AsExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.AsExpression, [config]);
 	const _left = kindIdStorage<NonNullable<T.AsExpression['_left']>>(config.left);
@@ -16677,7 +16485,9 @@ function withAsExpression(node: object, setter: string, args: readonly unknown[]
 export function buildIsExpression<
 	LeftSlot extends T.IsExpression.Config['left'],
 	RightSlot extends T.IsExpression.Config['right']
->(config: RefusingConfig<T.IsExpression.Config, { left: LeftSlot; right: RightSlot }>): T.IsExpression.Bound;
+>(
+	config: RefusingConfig<T.IsExpression.Config, { left: LeftSlot; right: RightSlot }, T.IsExpression>
+): T.IsExpression.Bound;
 export function buildIsExpression(config: T.IsExpression.Config): T.IsExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.IsExpression, [config]);
 	const _left = kindIdStorage<NonNullable<T.IsExpression['_left']>>(config.left);
@@ -16769,7 +16579,11 @@ export function buildIsPatternExpression<
 	ExpressionSlot extends T.IsPatternExpression.Config['expression'],
 	PatternSlot extends T.IsPatternExpression.Config['pattern']
 >(
-	config: RefusingConfig<T.IsPatternExpression.Config, { expression: ExpressionSlot; pattern: PatternSlot }>
+	config: RefusingConfig<
+		T.IsPatternExpression.Config,
+		{ expression: ExpressionSlot; pattern: PatternSlot },
+		T.IsPatternExpression
+	>
 ): T.IsPatternExpression.Bound;
 export function buildIsPatternExpression(config: T.IsPatternExpression.Config): T.IsPatternExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.IsPatternExpression, [config]);
@@ -16868,7 +16682,9 @@ function withIsPatternExpression(node: object, setter: string, args: readonly un
 export function buildCastExpression<
 	TypeSlot extends T.CastExpression.Config['type'],
 	ValueSlot extends T.CastExpression.Config['value']
->(config: RefusingConfig<T.CastExpression.Config, { type: TypeSlot; value: ValueSlot }>): T.CastExpression.Bound;
+>(
+	config: RefusingConfig<T.CastExpression.Config, { type: TypeSlot; value: ValueSlot }, T.CastExpression>
+): T.CastExpression.Bound;
 export function buildCastExpression(config: T.CastExpression.Config): T.CastExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.CastExpression, [config]);
 	const _type = kindIdStorage<NonNullable<T.CastExpression['_type']>>(config.type);
@@ -16957,7 +16773,7 @@ function withCastExpression(node: object, setter: string, args: readonly unknown
 }
 
 export function buildCheckedExpression<ExpressionSlot extends T.CheckedExpression.Config['expression']>(
-	config: RefusingConfig<T.CheckedExpression.Config, { expression: ExpressionSlot }>
+	config: RefusingConfig<T.CheckedExpression.Config, { expression: ExpressionSlot }, T.CheckedExpression>
 ): T.CheckedExpression.Bound;
 export function buildCheckedExpression(config: T.CheckedExpression.Config): T.CheckedExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.CheckedExpression, [config]);
@@ -17054,7 +16870,11 @@ export function buildInvocationExpression<
 	FunctionSlot extends T.InvocationExpression.Config['function'],
 	ArgumentsSlot extends T.InvocationExpression.Config['arguments']
 >(
-	config: RefusingConfig<T.InvocationExpression.Config, { function: FunctionSlot; arguments: ArgumentsSlot }>
+	config: RefusingConfig<
+		T.InvocationExpression.Config,
+		{ function: FunctionSlot; arguments: ArgumentsSlot },
+		T.InvocationExpression
+	>
 ): T.InvocationExpression.Bound;
 export function buildInvocationExpression(config: T.InvocationExpression.Config): T.InvocationExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.InvocationExpression, [config]);
@@ -17208,7 +17028,8 @@ export function buildSwitchExpression<
 >(
 	config: RefusingConfig<
 		T.SwitchExpression.Config,
-		{ expression: ExpressionSlot; switchExpressionArms: SwitchExpressionArmsSlot }
+		{ expression: ExpressionSlot; switchExpressionArms: SwitchExpressionArmsSlot },
+		T.SwitchExpression
 	>
 ): T.SwitchExpression.Bound;
 export function buildSwitchExpression(config: T.SwitchExpression.Config): T.SwitchExpression.Bound {
@@ -17362,7 +17183,8 @@ export function buildSwitchExpressionArm<
 >(
 	config: RefusingConfig<
 		T.SwitchExpressionArm.Config,
-		{ pattern: PatternSlot; whenClause: WhenClauseSlot; expression: ExpressionSlot }
+		{ pattern: PatternSlot; whenClause: WhenClauseSlot; expression: ExpressionSlot },
+		T.SwitchExpressionArm
 	>
 ): T.SwitchExpressionArm.Bound;
 export function buildSwitchExpressionArm(config: T.SwitchExpressionArm.Config): T.SwitchExpressionArm.Bound {
@@ -17504,7 +17326,9 @@ function withSwitchExpressionArm(node: object, setter: string, args: readonly un
 	throw new Error(`switch_expression_arm has no $with.${setter}`);
 }
 
-export function buildWhenClause<V extends Admit<T.Expression>>(value: V & RefuseUndeclared<V>): T.WhenClause.Bound;
+export function buildWhenClause<V extends Admit<T.Expression>>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.WhenClause, 'expression'>>
+): T.WhenClause.Bound;
 export function buildWhenClause(value: Admit<T.Expression>): T.WhenClause.Bound {
 	const _expression = kindIdStorage<NonNullable<T.WhenClause['_expression']>>(value);
 	const handle = currentHandle();
@@ -17544,7 +17368,7 @@ function withWhenClause(node: object, setter: string, args: readonly unknown[]):
 }
 
 export function buildAwaitExpression<V extends Admit<T.Expression>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.AwaitExpression, 'expression'>>
 ): T.AwaitExpression.Bound;
 export function buildAwaitExpression(value: Admit<T.Expression>): T.AwaitExpression.Bound {
 	const _expression = kindIdStorage<NonNullable<T.AwaitExpression['_expression']>>(value);
@@ -17585,7 +17409,7 @@ function withAwaitExpression(node: object, setter: string, args: readonly unknow
 }
 
 export function buildThrowExpression<V extends Admit<T.Expression>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ThrowExpression, 'expression'>>
 ): T.ThrowExpression.Bound;
 export function buildThrowExpression(value: Admit<T.Expression>): T.ThrowExpression.Bound {
 	const _expression = kindIdStorage<NonNullable<T.ThrowExpression['_expression']>>(value);
@@ -17629,7 +17453,11 @@ export function buildElementAccessExpression<
 	ExpressionSlot extends T.ElementAccessExpression.Config['expression'],
 	SubscriptSlot extends T.ElementAccessExpression.Config['subscript']
 >(
-	config: RefusingConfig<T.ElementAccessExpression.Config, { expression: ExpressionSlot; subscript: SubscriptSlot }>
+	config: RefusingConfig<
+		T.ElementAccessExpression.Config,
+		{ expression: ExpressionSlot; subscript: SubscriptSlot },
+		T.ElementAccessExpression
+	>
 ): T.ElementAccessExpression.Bound;
 export function buildElementAccessExpression(
 	config: T.ElementAccessExpression.Config
@@ -18096,7 +17924,8 @@ export function buildInterpolation<
 			interpolationAlignmentClause: InterpolationAlignmentClauseSlot;
 			interpolationFormatClause: InterpolationFormatClauseSlot;
 			interpolationCloseBrace: InterpolationCloseBraceSlot;
-		}
+		},
+		T.Interpolation
 	>
 ): T.Interpolation.Bound;
 export function buildInterpolation(config: T.Interpolation.Config): T.Interpolation.Bound {
@@ -18318,7 +18147,7 @@ function withInterpolation(node: object, setter: string, args: readonly unknown[
 }
 
 export function buildInterpolationAlignmentClause<V extends Admit<T.Expression>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.InterpolationAlignmentClause, 'expression'>>
 ): T.InterpolationAlignmentClause.Bound;
 export function buildInterpolationAlignmentClause(value: Admit<T.Expression>): T.InterpolationAlignmentClause.Bound {
 	const _expression = kindIdStorage<NonNullable<T.InterpolationAlignmentClause['_expression']>>(value);
@@ -18406,35 +18235,15 @@ export function buildMemberAccessExpression<
 	ExpressionSlot extends T.MemberAccessExpression.Config['expression'],
 	NameSlot extends T.MemberAccessExpression.Config['name']
 >(
-	config: RefusingConfig<T.MemberAccessExpression.Config, { expression: ExpressionSlot; name: NameSlot }>
+	config: RefusingConfig<
+		T.MemberAccessExpression.Config,
+		{ expression: ExpressionSlot; name: NameSlot },
+		T.MemberAccessExpression
+	>
 ): T.MemberAccessExpression.Bound;
 export function buildMemberAccessExpression(config: T.MemberAccessExpression.Config): T.MemberAccessExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.MemberAccessExpression, [config]);
-	const _expression = rejectKeywordText(
-		kindIdStorage<NonNullable<T.MemberAccessExpression['_expression']>>(config.expression),
-		'MemberAccessExpression.expression',
-		TSKindId.Identifier,
-		[
-			'bool',
-			'byte',
-			'char',
-			'decimal',
-			'double',
-			'float',
-			'int',
-			'long',
-			'object',
-			'sbyte',
-			'short',
-			'string',
-			'uint',
-			'ulong',
-			'ushort',
-			'nint',
-			'nuint',
-			'void'
-		]
-	);
+	const _expression = kindIdStorage<NonNullable<T.MemberAccessExpression['_expression']>>(config.expression);
 	const _operator = kindIdStorage<NonNullable<T.MemberAccessExpression['_operator']>>(config.operator);
 	const _name = config.name;
 	const handle = currentHandle();
@@ -18457,31 +18266,7 @@ function buildMemberAccessExpression$patch(
 	config: T.MemberAccessExpression.Config
 ): T.MemberAccessExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.MemberAccessExpression, [config]);
-	const _expression = rejectKeywordText(
-		kindIdStorage<NonNullable<T.MemberAccessExpression['_expression']>>(config.expression),
-		'MemberAccessExpression.expression',
-		TSKindId.Identifier,
-		[
-			'bool',
-			'byte',
-			'char',
-			'decimal',
-			'double',
-			'float',
-			'int',
-			'long',
-			'object',
-			'sbyte',
-			'short',
-			'string',
-			'uint',
-			'ulong',
-			'ushort',
-			'nint',
-			'nuint',
-			'void'
-		]
-	);
+	const _expression = kindIdStorage<NonNullable<T.MemberAccessExpression['_expression']>>(config.expression);
 	const _operator = kindIdStorage<NonNullable<T.MemberAccessExpression['_operator']>>(config.operator);
 	const _name = config.name;
 	const handle = currentHandle();
@@ -18520,31 +18305,7 @@ function buildMemberAccessExpression$set(
 	switch (slot) {
 		case 'expression': {
 			const config = input;
-			const _expression = rejectKeywordText(
-				kindIdStorage<NonNullable<T.MemberAccessExpression['_expression']>>(config.expression),
-				'MemberAccessExpression.expression',
-				TSKindId.Identifier,
-				[
-					'bool',
-					'byte',
-					'char',
-					'decimal',
-					'double',
-					'float',
-					'int',
-					'long',
-					'object',
-					'sbyte',
-					'short',
-					'string',
-					'uint',
-					'ulong',
-					'ushort',
-					'nint',
-					'nuint',
-					'void'
-				]
-			);
+			const _expression = kindIdStorage<NonNullable<T.MemberAccessExpression['_expression']>>(config.expression);
 			return setSlot(
 				source,
 				TSKindId.MemberAccessExpression as const,
@@ -18600,7 +18361,7 @@ function withMemberAccessExpression(node: object, setter: string, args: readonly
 }
 
 export function buildMemberBindingExpression<V extends Admit<T.Identifier | T.GenericName>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.MemberBindingExpression, 'name'>>
 ): T.MemberBindingExpression.Bound;
 export function buildMemberBindingExpression(
 	value: Admit<T.Identifier | T.GenericName>
@@ -18652,7 +18413,8 @@ export function buildObjectCreationExpression<
 >(
 	config: RefusingConfig<
 		T.ObjectCreationExpression.Config,
-		{ type: TypeSlot; arguments: ArgumentsSlot; initializer: InitializerSlot }
+		{ type: TypeSlot; arguments: ArgumentsSlot; initializer: InitializerSlot },
+		T.ObjectCreationExpression
 	>
 ): T.ObjectCreationExpression.Bound;
 export function buildObjectCreationExpression(
@@ -18838,7 +18600,7 @@ function withParenthesizedExpression(node: object, setter: string, args: readonl
 }
 
 export function buildParenthesizedLvalueExpression<V extends Admit<T.LvalueExpression>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ParenthesizedLvalueExpression, 'lvalueExpression'>>
 ): T.ParenthesizedLvalueExpression.Bound;
 export function buildParenthesizedLvalueExpression(
 	value: Admit<T.LvalueExpression>
@@ -18893,7 +18655,8 @@ export function buildLambdaExpression<
 >(
 	config: RefusingConfig<
 		T.LambdaExpression.Config,
-		{ attributeLists: AttributeListsSlot; type: TypeSlot; parameters: ParametersSlot; body: BodySlot }
+		{ attributeLists: AttributeListsSlot; type: TypeSlot; parameters: ParametersSlot; body: BodySlot },
+		T.LambdaExpression
 	>
 ): T.LambdaExpression.Bound;
 export function buildLambdaExpression(config: T.LambdaExpression.Config): T.LambdaExpression.Bound {
@@ -19436,11 +19199,13 @@ export function buildAnonymousObjectCreationExpression<
 	A extends NonEmptyArray<Admit<T.AnonymousObjectMemberDeclaratorArm | T.Expression>>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
-	...elements: A & RefuseUndeclared<A>
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.AnonymousObjectMemberDeclarators, 'items'>>
 ): ReturnType<typeof _buildAnonymousObjectCreationExpression>;
 export function buildAnonymousObjectCreationExpression<
 	A extends NonEmptyArray<Admit<T.AnonymousObjectMemberDeclaratorArm | T.Expression>>
->(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildAnonymousObjectCreationExpression>;
+>(
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.AnonymousObjectMemberDeclarators, 'items'>>
+): ReturnType<typeof _buildAnonymousObjectCreationExpression>;
 export function buildAnonymousObjectCreationExpression(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
 		return _buildAnonymousObjectCreationExpression(
@@ -19925,10 +19690,10 @@ export function buildImplicitStackallocExpression<V extends Admit<T.Expressions>
 ): ReturnType<typeof _buildImplicitStackallocExpression>;
 export function buildImplicitStackallocExpression<A extends NonEmptyArray<Admit<T.Expression>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
-	...elements: A & RefuseUndeclared<A>
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.Expressions, 'items'>>
 ): ReturnType<typeof _buildImplicitStackallocExpression>;
 export function buildImplicitStackallocExpression<A extends NonEmptyArray<Admit<T.Expression>>>(
-	...elements: A & RefuseUndeclared<A>
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.Expressions, 'items'>>
 ): ReturnType<typeof _buildImplicitStackallocExpression>;
 export function buildImplicitStackallocExpression(...args: unknown[]) {
 	if (args.length === 0 || args[0] === undefined) {
@@ -20193,7 +19958,7 @@ function withCollectionElement(node: object, setter: string, args: readonly unkn
 }
 
 export function buildExpressionElement<V extends Admit<T.Expression>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ExpressionElement, 'expression'>>
 ): T.ExpressionElement.Bound;
 export function buildExpressionElement(value: Admit<T.Expression>): T.ExpressionElement.Bound {
 	const _expression = kindIdStorage<NonNullable<T.ExpressionElement['_expression']>>(value);
@@ -20234,7 +19999,7 @@ function withExpressionElement(node: object, setter: string, args: readonly unkn
 }
 
 export function buildSpreadElement<V extends Admit<T.Expression>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.SpreadElement, 'expression'>>
 ): T.SpreadElement.Bound;
 export function buildSpreadElement(value: Admit<T.Expression>): T.SpreadElement.Bound {
 	const _expression = kindIdStorage<NonNullable<T.SpreadElement['_expression']>>(value);
@@ -20280,10 +20045,10 @@ export function buildInitializerExpression<V extends Admit<T.Expressions>>(
 ): ReturnType<typeof _buildInitializerExpression>;
 export function buildInitializerExpression<A extends NonEmptyArray<Admit<T.Expression>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
-	...elements: A & RefuseUndeclared<A>
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.Expressions, 'items'>>
 ): ReturnType<typeof _buildInitializerExpression>;
 export function buildInitializerExpression<A extends NonEmptyArray<Admit<T.Expression>>>(
-	...elements: A & RefuseUndeclared<A>
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.Expressions, 'items'>>
 ): ReturnType<typeof _buildInitializerExpression>;
 export function buildInitializerExpression(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -20388,7 +20153,7 @@ export function buildDeclarationExpression<
 	TypeSlot extends T.DeclarationExpression.Config['type'],
 	NameSlot extends T.DeclarationExpression.Config['name']
 >(
-	config: RefusingConfig<T.DeclarationExpression.Config, { type: TypeSlot; name: NameSlot }>
+	config: RefusingConfig<T.DeclarationExpression.Config, { type: TypeSlot; name: NameSlot }, T.DeclarationExpression>
 ): T.DeclarationExpression.Bound;
 export function buildDeclarationExpression(config: T.DeclarationExpression.Config): T.DeclarationExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.DeclarationExpression, [config]);
@@ -20486,7 +20251,7 @@ function withDeclarationExpression(node: object, setter: string, args: readonly 
 }
 
 export function buildDefaultExpression<V extends Admit<T.Type>>(
-	...value: [value?: V] & RefuseUndeclared<V>
+	...value: [value?: V] & RefuseUndeclared<V, RefusedWordsAt<T.DefaultExpression, 'type'>>
 ): T.DefaultExpression.Bound;
 export function buildDefaultExpression(value?: Admit<T.Type>): T.DefaultExpression.Bound {
 	const _type = kindIdStorage<NonNullable<T.DefaultExpression['_type']>>(value);
@@ -20532,7 +20297,8 @@ export function buildWithExpression<
 >(
 	config: RefusingConfig<
 		T.WithExpression.Config,
-		{ expression: ExpressionSlot; withInitializers: WithInitializersSlot }
+		{ expression: ExpressionSlot; withInitializers: WithInitializersSlot },
+		T.WithExpression
 	>
 ): T.WithExpression.Bound;
 export function buildWithExpression(config: T.WithExpression.Config): T.WithExpression.Bound {
@@ -20677,7 +20443,11 @@ export function buildWithInitializer<
 	IdentifierSlot extends T.WithInitializer.Config['identifier'],
 	ExpressionSlot extends T.WithInitializer.Config['expression']
 >(
-	config: RefusingConfig<T.WithInitializer.Config, { identifier: IdentifierSlot; expression: ExpressionSlot }>
+	config: RefusingConfig<
+		T.WithInitializer.Config,
+		{ identifier: IdentifierSlot; expression: ExpressionSlot },
+		T.WithInitializer
+	>
 ): T.WithInitializer.Bound;
 export function buildWithInitializer(config: T.WithInitializer.Config): T.WithInitializer.Bound {
 	currentHandle()?.admit?.(TSKindId.WithInitializer, [config]);
@@ -20771,7 +20541,7 @@ function withWithInitializer(node: object, setter: string, args: readonly unknow
 }
 
 export function buildSizeofExpression<V extends Admit<T.Type>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.SizeofExpression, 'type'>>
 ): T.SizeofExpression.Bound;
 export function buildSizeofExpression(value: Admit<T.Type>): T.SizeofExpression.Bound {
 	const _type = kindIdStorage<NonNullable<T.SizeofExpression['_type']>>(value);
@@ -20812,7 +20582,7 @@ function withSizeofExpression(node: object, setter: string, args: readonly unkno
 }
 
 export function buildTypeofExpression<V extends Admit<T.Type>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.TypeofExpression, 'type'>>
 ): T.TypeofExpression.Bound;
 export function buildTypeofExpression(value: Admit<T.Type>): T.TypeofExpression.Bound {
 	const _type = kindIdStorage<NonNullable<T.TypeofExpression['_type']>>(value);
@@ -20853,7 +20623,7 @@ function withTypeofExpression(node: object, setter: string, args: readonly unkno
 }
 
 export function buildMakerefExpression<V extends Admit<T.Expression>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.MakerefExpression, 'expression'>>
 ): T.MakerefExpression.Bound;
 export function buildMakerefExpression(value: Admit<T.Expression>): T.MakerefExpression.Bound {
 	const _expression = kindIdStorage<NonNullable<T.MakerefExpression['_expression']>>(value);
@@ -20894,7 +20664,7 @@ function withMakerefExpression(node: object, setter: string, args: readonly unkn
 }
 
 export function buildRefExpression<V extends Admit<T.Expression>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.RefExpression, 'expression'>>
 ): T.RefExpression.Bound;
 export function buildRefExpression(value: Admit<T.Expression>): T.RefExpression.Bound {
 	const _expression = kindIdStorage<NonNullable<T.RefExpression['_expression']>>(value);
@@ -20935,7 +20705,7 @@ function withRefExpression(node: object, setter: string, args: readonly unknown[
 }
 
 export function buildReftypeExpression<V extends Admit<T.Expression>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ReftypeExpression, 'expression'>>
 ): T.ReftypeExpression.Bound;
 export function buildReftypeExpression(value: Admit<T.Expression>): T.ReftypeExpression.Bound {
 	const _expression = kindIdStorage<NonNullable<T.ReftypeExpression['_expression']>>(value);
@@ -20979,7 +20749,7 @@ export function buildRefvalueExpression<
 	ValueSlot extends T.RefvalueExpression.Config['value'],
 	TypeSlot extends T.RefvalueExpression.Config['type']
 >(
-	config: RefusingConfig<T.RefvalueExpression.Config, { value: ValueSlot; type: TypeSlot }>
+	config: RefusingConfig<T.RefvalueExpression.Config, { value: ValueSlot; type: TypeSlot }, T.RefvalueExpression>
 ): T.RefvalueExpression.Bound;
 export function buildRefvalueExpression(config: T.RefvalueExpression.Config): T.RefvalueExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.RefvalueExpression, [config]);
@@ -21190,7 +20960,8 @@ export function buildRangeExpression<
 >(
 	config?: RefusingConfig<
 		Partial<T.RangeExpression.Config>,
-		{ expression1: Expression1Slot; expression2: Expression2Slot }
+		{ expression1: Expression1Slot; expression2: Expression2Slot },
+		T.RangeExpression
 	>
 ): T.RangeExpression.Bound;
 export function buildRangeExpression(config: Partial<T.RangeExpression.Config> = {}): T.RangeExpression.Bound {
@@ -21292,7 +21063,7 @@ export function buildTupleExpression<A extends NonEmptyArray<Admit<T.Argument>>>
 ): T.TupleExpression.Bound;
 export function buildTupleExpression(...children: NonEmptyArray<Admit<T.Argument>>): T.TupleExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.TupleExpression, children);
-	const _argument = children;
+	const _argument = rejectBareText(children, 'TupleExpression.arguments', 'a built Argument');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_expression', { arguments: _argument });
 	const arena = engineArenaOf(handle);
@@ -21310,7 +21081,7 @@ function buildTupleExpression$patch(
 	...children: NonEmptyArray<Admit<T.Argument>>
 ): T.TupleExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.TupleExpression, children);
-	const _argument = children;
+	const _argument = rejectBareText(children, 'TupleExpression.arguments', 'a built Argument');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_expression', { arguments: _argument });
 	const arena = engineArenaOf(handle);
@@ -21947,14 +21718,15 @@ function leafRawStringLiteralText(
 
 export function buildIdentifier<const W extends string>(
 	text: W extends _ReservedWord_buildIdentifier ? never : W
-): LeafLiteral<T.Identifier.Bound['$type']> {
+): LeafLiteral<T.Identifier.Bound['$type'], W> {
 	if (typeof text !== 'string') throw new Error(`identifier: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`identifier: text must be non-empty`);
 	if (!_leafRe_buildIdentifier.test(text))
 		throw new Error(`identifier: text does not match pattern: ${describeValue(text)}`);
 	if (_reservedWords_buildIdentifier.has(text)) throw new Error(`identifier: '${text}' is a reserved word`);
 	return leafLiteral(TSKindId.Identifier as const, text, O.objectIdentifier$view) as unknown as LeafLiteral<
-		T.Identifier.Bound['$type']
+		T.Identifier.Bound['$type'],
+		W
 	>;
 }
 
@@ -21986,6 +21758,16 @@ function leafIdentifier(
 	return node;
 }
 
+export function buildIdentifier_unguarded(text: string): LeafLiteral<T.Identifier.Bound['$type']> {
+	if (typeof text !== 'string') throw new Error(`identifier: text must be a string: ${describeValue(text)}`);
+	if (text.length === 0) throw new Error(`identifier: text must be non-empty`);
+	if (!_leafRe_buildIdentifier.test(text))
+		throw new Error(`identifier: text does not match pattern: ${describeValue(text)}`);
+	return leafLiteral(TSKindId.Identifier as const, text, O.objectIdentifier$view) as unknown as LeafLiteral<
+		T.Identifier.Bound['$type']
+	>;
+}
+
 export function buildPreprocIf<
 	ConditionSlot extends T.PreprocIf.Config['condition'],
 	PreprocIfText2Slot extends T.PreprocIf.Config['preprocIfText2'],
@@ -21999,17 +21781,13 @@ export function buildPreprocIf<
 			preprocIfText2: PreprocIfText2Slot;
 			declarations: DeclarationsSlot;
 			alternative: AlternativeSlot;
-		}
+		},
+		T.PreprocIf
 	>
 ): T.PreprocIf.Bound;
 export function buildPreprocIf(config: T.PreprocIf.Config): T.PreprocIf.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocIf, [config]);
-	const _condition = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocIf['_condition']>>(config.condition),
-		'PreprocIf.condition',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _condition = kindIdStorage<NonNullable<T.PreprocIf['_condition']>>(config.condition);
 	const _preproc_if_text2 = config.preprocIfText2;
 	const _declarations = listStorage<NonNullable<T.PreprocIf['_declarations']>>(config.declarations ?? []);
 	const _alternative = config.alternative;
@@ -22036,12 +21814,7 @@ export function buildPreprocIf(config: T.PreprocIf.Config): T.PreprocIf.Bound {
 
 function buildPreprocIf$patch(source: object, config: T.PreprocIf.Config): T.PreprocIf.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocIf, [config]);
-	const _condition = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocIf['_condition']>>(config.condition),
-		'PreprocIf.condition',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _condition = kindIdStorage<NonNullable<T.PreprocIf['_condition']>>(config.condition);
 	const _preproc_if_text2 = config.preprocIfText2;
 	const _declarations = listStorage<NonNullable<T.PreprocIf['_declarations']>>(config.declarations ?? []);
 	const _alternative = config.alternative;
@@ -22086,12 +21859,7 @@ function buildPreprocIf$set(
 	switch (slot) {
 		case 'condition': {
 			const config = input;
-			const _condition = rejectKeywordText(
-				kindIdStorage<NonNullable<T.PreprocIf['_condition']>>(config.condition),
-				'PreprocIf.condition',
-				TSKindId.Identifier,
-				['true', 'false']
-			);
+			const _condition = kindIdStorage<NonNullable<T.PreprocIf['_condition']>>(config.condition);
 			return setSlot(
 				source,
 				TSKindId.PreprocIf as const,
@@ -22207,7 +21975,7 @@ export function buildPreprocElse<A extends Admit<T.Declaration[]>>(
 ): T.PreprocElse.Bound;
 export function buildPreprocElse(...children: Admit<T.Declaration[]>): T.PreprocElse.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocElse, children);
-	const _declarations = children;
+	const _declarations = rejectBareText(children, 'PreprocElse.declarations', 'a built Declaration');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'preproc_else', { declarations: _declarations });
 	const arena = engineArenaOf(handle);
@@ -22222,7 +21990,7 @@ export function buildPreprocElse(...children: Admit<T.Declaration[]>): T.Preproc
 
 function buildPreprocElse$patch(source: object, ...children: Admit<T.Declaration[]>): T.PreprocElse.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocElse, children);
-	const _declarations = children;
+	const _declarations = rejectBareText(children, 'PreprocElse.declarations', 'a built Declaration');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'preproc_else', { declarations: _declarations });
 	const arena = engineArenaOf(handle);
@@ -22258,17 +22026,13 @@ export function buildPreprocElif<
 			preprocIfText2: PreprocIfText2Slot;
 			declarations: DeclarationsSlot;
 			alternative: AlternativeSlot;
-		}
+		},
+		T.PreprocElif
 	>
 ): T.PreprocElif.Bound;
 export function buildPreprocElif(config: T.PreprocElif.Config): T.PreprocElif.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocElif, [config]);
-	const _condition = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocElif['_condition']>>(config.condition),
-		'PreprocElif.condition',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _condition = kindIdStorage<NonNullable<T.PreprocElif['_condition']>>(config.condition);
 	const _preproc_if_text2 = config.preprocIfText2;
 	const _declarations = listStorage<NonNullable<T.PreprocElif['_declarations']>>(config.declarations ?? []);
 	const _alternative = config.alternative;
@@ -22295,12 +22059,7 @@ export function buildPreprocElif(config: T.PreprocElif.Config): T.PreprocElif.Bo
 
 function buildPreprocElif$patch(source: object, config: T.PreprocElif.Config): T.PreprocElif.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocElif, [config]);
-	const _condition = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocElif['_condition']>>(config.condition),
-		'PreprocElif.condition',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _condition = kindIdStorage<NonNullable<T.PreprocElif['_condition']>>(config.condition);
 	const _preproc_if_text2 = config.preprocIfText2;
 	const _declarations = listStorage<NonNullable<T.PreprocElif['_declarations']>>(config.declarations ?? []);
 	const _alternative = config.alternative;
@@ -22345,12 +22104,7 @@ function buildPreprocElif$set(
 	switch (slot) {
 		case 'condition': {
 			const config = input;
-			const _condition = rejectKeywordText(
-				kindIdStorage<NonNullable<T.PreprocElif['_condition']>>(config.condition),
-				'PreprocElif.condition',
-				TSKindId.Identifier,
-				['true', 'false']
-			);
+			const _condition = kindIdStorage<NonNullable<T.PreprocElif['_condition']>>(config.condition);
 			return setSlot(
 				source,
 				TSKindId.PreprocElif as const,
@@ -22436,17 +22190,13 @@ export function buildPreprocIfInTopLevel<
 			preprocIfText2: PreprocIfText2Slot;
 			elements: ElementsSlot;
 			alternative: AlternativeSlot;
-		}
+		},
+		T.PreprocIfInTopLevel
 	>
 ): T.PreprocIfInTopLevel.Bound;
 export function buildPreprocIfInTopLevel(config: T.PreprocIfInTopLevel.Config): T.PreprocIfInTopLevel.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocIfInTopLevel, [config]);
-	const _condition = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocIfInTopLevel['_condition']>>(config.condition),
-		'PreprocIfInTopLevel.condition',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _condition = kindIdStorage<NonNullable<T.PreprocIfInTopLevel['_condition']>>(config.condition);
 	const _preproc_if_text2 = config.preprocIfText2;
 	const _elements = listStorage<NonNullable<T.PreprocIfInTopLevel['_elements']>>(config.elements ?? [], kindIdStorage);
 	const _alternative = config.alternative;
@@ -22481,12 +22231,7 @@ function buildPreprocIfInTopLevel$patch(
 	config: T.PreprocIfInTopLevel.Config
 ): T.PreprocIfInTopLevel.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocIfInTopLevel, [config]);
-	const _condition = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocIfInTopLevel['_condition']>>(config.condition),
-		'PreprocIfInTopLevel.condition',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _condition = kindIdStorage<NonNullable<T.PreprocIfInTopLevel['_condition']>>(config.condition);
 	const _preproc_if_text2 = config.preprocIfText2;
 	const _elements = listStorage<NonNullable<T.PreprocIfInTopLevel['_elements']>>(config.elements ?? [], kindIdStorage);
 	const _alternative = config.alternative;
@@ -22536,12 +22281,7 @@ function buildPreprocIfInTopLevel$set(
 	switch (slot) {
 		case 'condition': {
 			const config = input;
-			const _condition = rejectKeywordText(
-				kindIdStorage<NonNullable<T.PreprocIfInTopLevel['_condition']>>(config.condition),
-				'PreprocIfInTopLevel.condition',
-				TSKindId.Identifier,
-				['true', 'false']
-			);
+			const _condition = kindIdStorage<NonNullable<T.PreprocIfInTopLevel['_condition']>>(config.condition);
 			return setSlot(
 				source,
 				TSKindId.PreprocIfInTopLevel as const,
@@ -22652,7 +22392,11 @@ export function buildPreprocElseInTopLevel(
 	>
 ): T.PreprocElseInTopLevel.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocElseInTopLevel, children);
-	const _elements = children;
+	const _elements = rejectBareText(
+		children,
+		'PreprocElseInTopLevel.elements',
+		'a built ExternAliasDirective / UsingDirective / GlobalAttribute / PreprocIfInTopLevel / NamespaceDeclaration / TypeDeclaration / FileScopedNamespaceDeclaration / Statement'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'preproc_else_in_top_level', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -22681,7 +22425,11 @@ function buildPreprocElseInTopLevel$patch(
 	>
 ): T.PreprocElseInTopLevel.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocElseInTopLevel, children);
-	const _elements = children;
+	const _elements = rejectBareText(
+		children,
+		'PreprocElseInTopLevel.elements',
+		'a built ExternAliasDirective / UsingDirective / GlobalAttribute / PreprocIfInTopLevel / NamespaceDeclaration / TypeDeclaration / FileScopedNamespaceDeclaration / Statement'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'preproc_else_in_top_level', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -22729,17 +22477,13 @@ export function buildPreprocElifInTopLevel<
 			preprocIfText2: PreprocIfText2Slot;
 			elements: ElementsSlot;
 			alternative: AlternativeSlot;
-		}
+		},
+		T.PreprocElifInTopLevel
 	>
 ): T.PreprocElifInTopLevel.Bound;
 export function buildPreprocElifInTopLevel(config: T.PreprocElifInTopLevel.Config): T.PreprocElifInTopLevel.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocElifInTopLevel, [config]);
-	const _condition = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocElifInTopLevel['_condition']>>(config.condition),
-		'PreprocElifInTopLevel.condition',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _condition = kindIdStorage<NonNullable<T.PreprocElifInTopLevel['_condition']>>(config.condition);
 	const _preproc_if_text2 = config.preprocIfText2;
 	const _elements = listStorage<NonNullable<T.PreprocElifInTopLevel['_elements']>>(
 		config.elements ?? [],
@@ -22777,12 +22521,7 @@ function buildPreprocElifInTopLevel$patch(
 	config: T.PreprocElifInTopLevel.Config
 ): T.PreprocElifInTopLevel.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocElifInTopLevel, [config]);
-	const _condition = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocElifInTopLevel['_condition']>>(config.condition),
-		'PreprocElifInTopLevel.condition',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _condition = kindIdStorage<NonNullable<T.PreprocElifInTopLevel['_condition']>>(config.condition);
 	const _preproc_if_text2 = config.preprocIfText2;
 	const _elements = listStorage<NonNullable<T.PreprocElifInTopLevel['_elements']>>(
 		config.elements ?? [],
@@ -22838,12 +22577,7 @@ function buildPreprocElifInTopLevel$set(
 	switch (slot) {
 		case 'condition': {
 			const config = input;
-			const _condition = rejectKeywordText(
-				kindIdStorage<NonNullable<T.PreprocElifInTopLevel['_condition']>>(config.condition),
-				'PreprocElifInTopLevel.condition',
-				TSKindId.Identifier,
-				['true', 'false']
-			);
+			const _condition = kindIdStorage<NonNullable<T.PreprocElifInTopLevel['_condition']>>(config.condition);
 			return setSlot(
 				source,
 				TSKindId.PreprocElifInTopLevel as const,
@@ -22938,17 +22672,13 @@ export function buildPreprocIfInExpression<
 			preprocIfText2: PreprocIfText2Slot;
 			expression: ExpressionSlot;
 			alternative: AlternativeSlot;
-		}
+		},
+		T.PreprocIfInExpression
 	>
 ): T.PreprocIfInExpression.Bound;
 export function buildPreprocIfInExpression(config: T.PreprocIfInExpression.Config): T.PreprocIfInExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocIfInExpression, [config]);
-	const _condition = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocIfInExpression['_condition']>>(config.condition),
-		'PreprocIfInExpression.condition',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _condition = kindIdStorage<NonNullable<T.PreprocIfInExpression['_condition']>>(config.condition);
 	const _preproc_if_text2 = config.preprocIfText2;
 	const _expression = kindIdStorage<NonNullable<T.PreprocIfInExpression['_expression']>>(config.expression);
 	const _alternative = config.alternative;
@@ -22983,12 +22713,7 @@ function buildPreprocIfInExpression$patch(
 	config: T.PreprocIfInExpression.Config
 ): T.PreprocIfInExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocIfInExpression, [config]);
-	const _condition = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocIfInExpression['_condition']>>(config.condition),
-		'PreprocIfInExpression.condition',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _condition = kindIdStorage<NonNullable<T.PreprocIfInExpression['_condition']>>(config.condition);
 	const _preproc_if_text2 = config.preprocIfText2;
 	const _expression = kindIdStorage<NonNullable<T.PreprocIfInExpression['_expression']>>(config.expression);
 	const _alternative = config.alternative;
@@ -23041,12 +22766,7 @@ function buildPreprocIfInExpression$set(
 	switch (slot) {
 		case 'condition': {
 			const config = input;
-			const _condition = rejectKeywordText(
-				kindIdStorage<NonNullable<T.PreprocIfInExpression['_condition']>>(config.condition),
-				'PreprocIfInExpression.condition',
-				TSKindId.Identifier,
-				['true', 'false']
-			);
+			const _condition = kindIdStorage<NonNullable<T.PreprocIfInExpression['_condition']>>(config.condition);
 			return setSlot(
 				source,
 				TSKindId.PreprocIfInExpression as const,
@@ -23118,7 +22838,7 @@ function withPreprocIfInExpression(node: object, setter: string, args: readonly 
 }
 
 export function buildPreprocElseInExpression<V extends Admit<T.Expression>>(
-	...value: [value?: V] & RefuseUndeclared<V>
+	...value: [value?: V] & RefuseUndeclared<V, RefusedWordsAt<T.PreprocElseInExpression, 'expression'>>
 ): T.PreprocElseInExpression.Bound;
 export function buildPreprocElseInExpression(value?: Admit<T.Expression>): T.PreprocElseInExpression.Bound {
 	const _expression = kindIdStorage<NonNullable<T.PreprocElseInExpression['_expression']>>(value);
@@ -23174,19 +22894,15 @@ export function buildPreprocElifInExpression<
 			preprocIfText2: PreprocIfText2Slot;
 			expression: ExpressionSlot;
 			alternative: AlternativeSlot;
-		}
+		},
+		T.PreprocElifInExpression
 	>
 ): T.PreprocElifInExpression.Bound;
 export function buildPreprocElifInExpression(
 	config: T.PreprocElifInExpression.Config
 ): T.PreprocElifInExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocElifInExpression, [config]);
-	const _condition = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocElifInExpression['_condition']>>(config.condition),
-		'PreprocElifInExpression.condition',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _condition = kindIdStorage<NonNullable<T.PreprocElifInExpression['_condition']>>(config.condition);
 	const _preproc_if_text2 = config.preprocIfText2;
 	const _expression = kindIdStorage<NonNullable<T.PreprocElifInExpression['_expression']>>(config.expression);
 	const _alternative = config.alternative;
@@ -23221,12 +22937,7 @@ function buildPreprocElifInExpression$patch(
 	config: T.PreprocElifInExpression.Config
 ): T.PreprocElifInExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocElifInExpression, [config]);
-	const _condition = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocElifInExpression['_condition']>>(config.condition),
-		'PreprocElifInExpression.condition',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _condition = kindIdStorage<NonNullable<T.PreprocElifInExpression['_condition']>>(config.condition);
 	const _preproc_if_text2 = config.preprocIfText2;
 	const _expression = kindIdStorage<NonNullable<T.PreprocElifInExpression['_expression']>>(config.expression);
 	const _alternative = config.alternative;
@@ -23279,12 +22990,7 @@ function buildPreprocElifInExpression$set(
 	switch (slot) {
 		case 'condition': {
 			const config = input;
-			const _condition = rejectKeywordText(
-				kindIdStorage<NonNullable<T.PreprocElifInExpression['_condition']>>(config.condition),
-				'PreprocElifInExpression.condition',
-				TSKindId.Identifier,
-				['true', 'false']
-			);
+			const _condition = kindIdStorage<NonNullable<T.PreprocElifInExpression['_condition']>>(config.condition);
 			return setSlot(
 				source,
 				TSKindId.PreprocElifInExpression as const,
@@ -23368,19 +23074,15 @@ export function buildPreprocIfInEnumMemberDeclaration<
 			preprocIfText2: PreprocIfText2Slot;
 			enumMemberDeclaration: EnumMemberDeclarationSlot;
 			alternative: AlternativeSlot;
-		}
+		},
+		T.PreprocIfInEnumMemberDeclaration
 	>
 ): T.PreprocIfInEnumMemberDeclaration.Bound;
 export function buildPreprocIfInEnumMemberDeclaration(
 	config: T.PreprocIfInEnumMemberDeclaration.Config
 ): T.PreprocIfInEnumMemberDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocIfInEnumMemberDeclaration, [config]);
-	const _condition = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocIfInEnumMemberDeclaration['_condition']>>(config.condition),
-		'PreprocIfInEnumMemberDeclaration.condition',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _condition = kindIdStorage<NonNullable<T.PreprocIfInEnumMemberDeclaration['_condition']>>(config.condition);
 	const _preproc_if_text2 = config.preprocIfText2;
 	const _enum_member_declaration = config.enumMemberDeclaration;
 	const _alternative = config.alternative;
@@ -23415,12 +23117,7 @@ function buildPreprocIfInEnumMemberDeclaration$patch(
 	config: T.PreprocIfInEnumMemberDeclaration.Config
 ): T.PreprocIfInEnumMemberDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocIfInEnumMemberDeclaration, [config]);
-	const _condition = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocIfInEnumMemberDeclaration['_condition']>>(config.condition),
-		'PreprocIfInEnumMemberDeclaration.condition',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _condition = kindIdStorage<NonNullable<T.PreprocIfInEnumMemberDeclaration['_condition']>>(config.condition);
 	const _preproc_if_text2 = config.preprocIfText2;
 	const _enum_member_declaration = config.enumMemberDeclaration;
 	const _alternative = config.alternative;
@@ -23473,12 +23170,7 @@ function buildPreprocIfInEnumMemberDeclaration$set(
 	switch (slot) {
 		case 'condition': {
 			const config = input;
-			const _condition = rejectKeywordText(
-				kindIdStorage<NonNullable<T.PreprocIfInEnumMemberDeclaration['_condition']>>(config.condition),
-				'PreprocIfInEnumMemberDeclaration.condition',
-				TSKindId.Identifier,
-				['true', 'false']
-			);
+			const _condition = kindIdStorage<NonNullable<T.PreprocIfInEnumMemberDeclaration['_condition']>>(config.condition);
 			return setSlot(
 				source,
 				TSKindId.PreprocIfInEnumMemberDeclaration as const,
@@ -23567,7 +23259,8 @@ export function buildPreprocElseInEnumMemberDeclaration<
 >(
 	config: RefusingConfig<
 		T.EnumMemberDeclaration.Config,
-		{ attributeLists: AttributeListsSlot; name: NameSlot; value: ValueSlot }
+		{ attributeLists: AttributeListsSlot; name: NameSlot; value: ValueSlot },
+		T.EnumMemberDeclaration
 	>
 ): ReturnType<typeof _buildPreprocElseInEnumMemberDeclaration>;
 export function buildPreprocElseInEnumMemberDeclaration(...args: unknown[]) {
@@ -23666,19 +23359,15 @@ export function buildPreprocElifInEnumMemberDeclaration<
 			preprocIfText2: PreprocIfText2Slot;
 			enumMemberDeclaration: EnumMemberDeclarationSlot;
 			alternative: AlternativeSlot;
-		}
+		},
+		T.PreprocElifInEnumMemberDeclaration
 	>
 ): T.PreprocElifInEnumMemberDeclaration.Bound;
 export function buildPreprocElifInEnumMemberDeclaration(
 	config: T.PreprocElifInEnumMemberDeclaration.Config
 ): T.PreprocElifInEnumMemberDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocElifInEnumMemberDeclaration, [config]);
-	const _condition = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocElifInEnumMemberDeclaration['_condition']>>(config.condition),
-		'PreprocElifInEnumMemberDeclaration.condition',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _condition = kindIdStorage<NonNullable<T.PreprocElifInEnumMemberDeclaration['_condition']>>(config.condition);
 	const _preproc_if_text2 = config.preprocIfText2;
 	const _enum_member_declaration = config.enumMemberDeclaration;
 	const _alternative = config.alternative;
@@ -23713,12 +23402,7 @@ function buildPreprocElifInEnumMemberDeclaration$patch(
 	config: T.PreprocElifInEnumMemberDeclaration.Config
 ): T.PreprocElifInEnumMemberDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocElifInEnumMemberDeclaration, [config]);
-	const _condition = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocElifInEnumMemberDeclaration['_condition']>>(config.condition),
-		'PreprocElifInEnumMemberDeclaration.condition',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _condition = kindIdStorage<NonNullable<T.PreprocElifInEnumMemberDeclaration['_condition']>>(config.condition);
 	const _preproc_if_text2 = config.preprocIfText2;
 	const _enum_member_declaration = config.enumMemberDeclaration;
 	const _alternative = config.alternative;
@@ -23771,11 +23455,8 @@ function buildPreprocElifInEnumMemberDeclaration$set(
 	switch (slot) {
 		case 'condition': {
 			const config = input;
-			const _condition = rejectKeywordText(
-				kindIdStorage<NonNullable<T.PreprocElifInEnumMemberDeclaration['_condition']>>(config.condition),
-				'PreprocElifInEnumMemberDeclaration.condition',
-				TSKindId.Identifier,
-				['true', 'false']
+			const _condition = kindIdStorage<NonNullable<T.PreprocElifInEnumMemberDeclaration['_condition']>>(
+				config.condition
 			);
 			return setSlot(
 				source,
@@ -23870,19 +23551,15 @@ export function buildPreprocIfInAttributeList<
 			preprocIfText2: PreprocIfText2Slot;
 			attributeList: AttributeListSlot;
 			alternative: AlternativeSlot;
-		}
+		},
+		T.PreprocIfInAttributeList
 	>
 ): T.PreprocIfInAttributeList.Bound;
 export function buildPreprocIfInAttributeList(
 	config: T.PreprocIfInAttributeList.Config
 ): T.PreprocIfInAttributeList.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocIfInAttributeList, [config]);
-	const _condition = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocIfInAttributeList['_condition']>>(config.condition),
-		'PreprocIfInAttributeList.condition',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _condition = kindIdStorage<NonNullable<T.PreprocIfInAttributeList['_condition']>>(config.condition);
 	const _preproc_if_text2 = config.preprocIfText2;
 	const _attribute_list = config.attributeList;
 	const _alternative = config.alternative;
@@ -23917,12 +23594,7 @@ function buildPreprocIfInAttributeList$patch(
 	config: T.PreprocIfInAttributeList.Config
 ): T.PreprocIfInAttributeList.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocIfInAttributeList, [config]);
-	const _condition = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocIfInAttributeList['_condition']>>(config.condition),
-		'PreprocIfInAttributeList.condition',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _condition = kindIdStorage<NonNullable<T.PreprocIfInAttributeList['_condition']>>(config.condition);
 	const _preproc_if_text2 = config.preprocIfText2;
 	const _attribute_list = config.attributeList;
 	const _alternative = config.alternative;
@@ -23975,12 +23647,7 @@ function buildPreprocIfInAttributeList$set(
 	switch (slot) {
 		case 'condition': {
 			const config = input;
-			const _condition = rejectKeywordText(
-				kindIdStorage<NonNullable<T.PreprocIfInAttributeList['_condition']>>(config.condition),
-				'PreprocIfInAttributeList.condition',
-				TSKindId.Identifier,
-				['true', 'false']
-			);
+			const _condition = kindIdStorage<NonNullable<T.PreprocIfInAttributeList['_condition']>>(config.condition);
 			return setSlot(
 				source,
 				TSKindId.PreprocIfInAttributeList as const,
@@ -24149,19 +23816,15 @@ export function buildPreprocElifInAttributeList<
 			preprocIfText2: PreprocIfText2Slot;
 			attributeList: AttributeListSlot;
 			alternative: AlternativeSlot;
-		}
+		},
+		T.PreprocElifInAttributeList
 	>
 ): T.PreprocElifInAttributeList.Bound;
 export function buildPreprocElifInAttributeList(
 	config: T.PreprocElifInAttributeList.Config
 ): T.PreprocElifInAttributeList.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocElifInAttributeList, [config]);
-	const _condition = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocElifInAttributeList['_condition']>>(config.condition),
-		'PreprocElifInAttributeList.condition',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _condition = kindIdStorage<NonNullable<T.PreprocElifInAttributeList['_condition']>>(config.condition);
 	const _preproc_if_text2 = config.preprocIfText2;
 	const _attribute_list = config.attributeList;
 	const _alternative = config.alternative;
@@ -24196,12 +23859,7 @@ function buildPreprocElifInAttributeList$patch(
 	config: T.PreprocElifInAttributeList.Config
 ): T.PreprocElifInAttributeList.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocElifInAttributeList, [config]);
-	const _condition = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocElifInAttributeList['_condition']>>(config.condition),
-		'PreprocElifInAttributeList.condition',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _condition = kindIdStorage<NonNullable<T.PreprocElifInAttributeList['_condition']>>(config.condition);
 	const _preproc_if_text2 = config.preprocIfText2;
 	const _attribute_list = config.attributeList;
 	const _alternative = config.alternative;
@@ -24254,12 +23912,7 @@ function buildPreprocElifInAttributeList$set(
 	switch (slot) {
 		case 'condition': {
 			const config = input;
-			const _condition = rejectKeywordText(
-				kindIdStorage<NonNullable<T.PreprocElifInAttributeList['_condition']>>(config.condition),
-				'PreprocElifInAttributeList.condition',
-				TSKindId.Identifier,
-				['true', 'false']
-			);
+			const _condition = kindIdStorage<NonNullable<T.PreprocElifInAttributeList['_condition']>>(config.condition);
 			return setSlot(
 				source,
 				TSKindId.PreprocElifInAttributeList as const,
@@ -24381,7 +24034,9 @@ export function buildPreprocParenthesizedExpression<
 		| T.PreprocBinaryExpression
 		| T.PreprocParenthesizedExpression
 	>
->(value: V & RefuseUndeclared<V>): T.PreprocParenthesizedExpression.Bound;
+>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.PreprocParenthesizedExpression, 'preprocExpression'>>
+): T.PreprocParenthesizedExpression.Bound;
 export function buildPreprocParenthesizedExpression(
 	value: Admit<
 		| T.Identifier
@@ -24394,12 +24049,8 @@ export function buildPreprocParenthesizedExpression(
 		| T.PreprocParenthesizedExpression
 	>
 ): T.PreprocParenthesizedExpression.Bound {
-	const _preproc_expression = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocParenthesizedExpression['_preproc_expression']>>(value),
-		'PreprocParenthesizedExpression.preprocExpression',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _preproc_expression =
+		kindIdStorage<NonNullable<T.PreprocParenthesizedExpression['_preproc_expression']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'preproc_parenthesized_expression', { preprocExpression: _preproc_expression });
@@ -24426,12 +24077,8 @@ function buildPreprocParenthesizedExpression$patch(
 		| T.PreprocParenthesizedExpression
 	>
 ): T.PreprocParenthesizedExpression.Bound {
-	const _preproc_expression = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocParenthesizedExpression['_preproc_expression']>>(value),
-		'PreprocParenthesizedExpression.preprocExpression',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _preproc_expression =
+		kindIdStorage<NonNullable<T.PreprocParenthesizedExpression['_preproc_expression']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'preproc_parenthesized_expression', { preprocExpression: _preproc_expression });
@@ -24480,7 +24127,7 @@ export function buildUnaryExpression<
 		| T.PreprocBinaryExpression
 		| T.PreprocParenthesizedExpression
 	>
->(value: V & RefuseUndeclared<V>): T.UnaryExpression.Bound;
+>(value: V & RefuseUndeclared<V, RefusedWordsAt<T.UnaryExpression, 'argument'>>): T.UnaryExpression.Bound;
 export function buildUnaryExpression(
 	value: Admit<
 		| T.Identifier
@@ -24493,12 +24140,7 @@ export function buildUnaryExpression(
 		| T.PreprocParenthesizedExpression
 	>
 ): T.UnaryExpression.Bound {
-	const _argument = rejectKeywordText(
-		kindIdStorage<NonNullable<T.UnaryExpression['_argument']>>(value),
-		'UnaryExpression.argument',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _argument = kindIdStorage<NonNullable<T.UnaryExpression['_argument']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'unary_expression', { argument: _argument });
 	const arena = engineArenaOf(handle);
@@ -24524,12 +24166,7 @@ function buildUnaryExpression$patch(
 		| T.PreprocParenthesizedExpression
 	>
 ): T.UnaryExpression.Bound {
-	const _argument = rejectKeywordText(
-		kindIdStorage<NonNullable<T.UnaryExpression['_argument']>>(value),
-		'UnaryExpression.argument',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _argument = kindIdStorage<NonNullable<T.UnaryExpression['_argument']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'unary_expression', { argument: _argument });
 	const arena = engineArenaOf(handle);
@@ -24570,25 +24207,19 @@ export function buildPreprocBinaryExpression<
 	LeftSlot extends T.PreprocBinaryExpression.Config['left'],
 	RightSlot extends T.PreprocBinaryExpression.Config['right']
 >(
-	config: RefusingConfig<T.PreprocBinaryExpression.Config, { left: LeftSlot; right: RightSlot }>
+	config: RefusingConfig<
+		T.PreprocBinaryExpression.Config,
+		{ left: LeftSlot; right: RightSlot },
+		T.PreprocBinaryExpression
+	>
 ): T.PreprocBinaryExpression.Bound;
 export function buildPreprocBinaryExpression(
 	config: T.PreprocBinaryExpression.Config
 ): T.PreprocBinaryExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocBinaryExpression, [config]);
-	const _left = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocBinaryExpression['_left']>>(config.left),
-		'PreprocBinaryExpression.left',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _left = kindIdStorage<NonNullable<T.PreprocBinaryExpression['_left']>>(config.left);
 	const _operator = kindIdStorage<NonNullable<T.PreprocBinaryExpression['_operator']>>(config.operator);
-	const _right = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocBinaryExpression['_right']>>(config.right),
-		'PreprocBinaryExpression.right',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _right = kindIdStorage<NonNullable<T.PreprocBinaryExpression['_right']>>(config.right);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'preproc_binary_expression', { left: _left, operator: _operator, right: _right });
@@ -24609,19 +24240,9 @@ function buildPreprocBinaryExpression$patch(
 	config: T.PreprocBinaryExpression.Config
 ): T.PreprocBinaryExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocBinaryExpression, [config]);
-	const _left = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocBinaryExpression['_left']>>(config.left),
-		'PreprocBinaryExpression.left',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _left = kindIdStorage<NonNullable<T.PreprocBinaryExpression['_left']>>(config.left);
 	const _operator = kindIdStorage<NonNullable<T.PreprocBinaryExpression['_operator']>>(config.operator);
-	const _right = rejectKeywordText(
-		kindIdStorage<NonNullable<T.PreprocBinaryExpression['_right']>>(config.right),
-		'PreprocBinaryExpression.right',
-		TSKindId.Identifier,
-		['true', 'false']
-	);
+	const _right = kindIdStorage<NonNullable<T.PreprocBinaryExpression['_right']>>(config.right);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'preproc_binary_expression', { left: _left, operator: _operator, right: _right });
@@ -24658,12 +24279,7 @@ function buildPreprocBinaryExpression$set(
 	switch (slot) {
 		case 'left': {
 			const config = input;
-			const _left = rejectKeywordText(
-				kindIdStorage<NonNullable<T.PreprocBinaryExpression['_left']>>(config.left),
-				'PreprocBinaryExpression.left',
-				TSKindId.Identifier,
-				['true', 'false']
-			);
+			const _left = kindIdStorage<NonNullable<T.PreprocBinaryExpression['_left']>>(config.left);
 			return setSlot(
 				source,
 				TSKindId.PreprocBinaryExpression as const,
@@ -24687,12 +24303,7 @@ function buildPreprocBinaryExpression$set(
 		}
 		case 'right': {
 			const config = input;
-			const _right = rejectKeywordText(
-				kindIdStorage<NonNullable<T.PreprocBinaryExpression['_right']>>(config.right),
-				'PreprocBinaryExpression.right',
-				TSKindId.Identifier,
-				['true', 'false']
-			);
+			const _right = kindIdStorage<NonNullable<T.PreprocBinaryExpression['_right']>>(config.right);
 			return setSlot(
 				source,
 				TSKindId.PreprocBinaryExpression as const,
@@ -27283,7 +26894,11 @@ function _buildEnumMemberDeclarationListElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.EnumMemberDeclarationListElements.Bound {
 	currentHandle()?.admit?.(TSKindId.EnumMemberDeclarationListElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(
+		elements,
+		'EnumMemberDeclarationListElements.items',
+		'a built EnumMemberDeclaration / PreprocIfInEnumMemberDeclaration'
+	);
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'enum_member_declaration_list_elements', { items: _item });
@@ -27304,7 +26919,11 @@ function _buildEnumMemberDeclarationListElements$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.EnumMemberDeclarationListElements.Bound {
 	currentHandle()?.admit?.(TSKindId.EnumMemberDeclarationListElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(
+		elements,
+		'EnumMemberDeclarationListElements.items',
+		'a built EnumMemberDeclaration / PreprocIfInEnumMemberDeclaration'
+	);
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'enum_member_declaration_list_elements', { items: _item });
@@ -27347,7 +26966,11 @@ function _buildEnumMemberDeclarationListElements$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(
+				elements,
+				'EnumMemberDeclarationListElements.items',
+				'a built EnumMemberDeclaration / PreprocIfInEnumMemberDeclaration'
+			);
 			return setSlot(
 				source,
 				TSKindId.EnumMemberDeclarationListElements as const,
@@ -27552,12 +27175,18 @@ function withArguments(node: object, setter: string, args: readonly unknown[]): 
 
 export function buildForStatementConditionsInitializer<
 	A extends NonEmptyArray<Admit<T.VariableDeclaration | T.Expression>>
->(...children: A & RefuseUndeclared<A>): T.ForStatementConditionsInitializer.Bound;
+>(
+	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.ForStatementConditionsInitializer, 'contents'>>
+): T.ForStatementConditionsInitializer.Bound;
 export function buildForStatementConditionsInitializer(
 	...children: NonEmptyArray<Admit<T.VariableDeclaration | T.Expression>>
 ): T.ForStatementConditionsInitializer.Bound {
 	currentHandle()?.admit?.(TSKindId.ForStatementConditionsInitializer, children);
-	const _content = children;
+	const _content = rejectBareText(
+		children,
+		'ForStatementConditionsInitializer.contents',
+		'a built VariableDeclaration / Expression'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'for_statement_conditions_initializer', { contents: _content });
 	const arena = engineArenaOf(handle);
@@ -27575,7 +27204,11 @@ function buildForStatementConditionsInitializer$patch(
 	...children: NonEmptyArray<Admit<T.VariableDeclaration | T.Expression>>
 ): T.ForStatementConditionsInitializer.Bound {
 	currentHandle()?.admit?.(TSKindId.ForStatementConditionsInitializer, children);
-	const _content = children;
+	const _content = rejectBareText(
+		children,
+		'ForStatementConditionsInitializer.contents',
+		'a built VariableDeclaration / Expression'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'for_statement_conditions_initializer', { contents: _content });
 	const arena = engineArenaOf(handle);
@@ -27711,7 +27344,7 @@ function withSwitchSectionArm1(node: object, setter: string, args: readonly unkn
 }
 
 export function buildSwitchSectionArm2<V extends Admit<T.Expression | T.SwitchSectionArm1>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.SwitchSectionArm2, 'content'>>
 ): T.SwitchSectionArm2.Bound;
 export function buildSwitchSectionArm2(value: Admit<T.Expression | T.SwitchSectionArm1>): T.SwitchSectionArm2.Bound {
 	const _content = kindIdStorage<NonNullable<T.SwitchSectionArm2['_content']>>(value);
@@ -27784,7 +27417,7 @@ function _buildListPatternElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ListPatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ListPatternElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'ListPatternElements.items', 'a built Pattern');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'list_pattern_elements', { items: _item });
@@ -27805,7 +27438,7 @@ function _buildListPatternElements$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ListPatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ListPatternElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'ListPatternElements.items', 'a built Pattern');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'list_pattern_elements', { items: _item });
@@ -27848,7 +27481,7 @@ function _buildListPatternElements$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(elements, 'ListPatternElements.items', 'a built Pattern');
 			return setSlot(
 				source,
 				TSKindId.ListPatternElements as const,
@@ -28081,7 +27714,7 @@ function _buildSwitchExpressionArms(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.SwitchExpressionArms.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchExpressionArms, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'SwitchExpressionArms.items', 'a built SwitchExpressionArm');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'switch_expression_arms', { items: _item });
@@ -28102,7 +27735,7 @@ function _buildSwitchExpressionArms$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.SwitchExpressionArms.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchExpressionArms, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'SwitchExpressionArms.items', 'a built SwitchExpressionArm');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'switch_expression_arms', { items: _item });
@@ -28145,7 +27778,7 @@ function _buildSwitchExpressionArms$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(elements, 'SwitchExpressionArms.items', 'a built SwitchExpressionArm');
 			return setSlot(
 				source,
 				TSKindId.SwitchExpressionArms as const,
@@ -28190,12 +27823,14 @@ function withSwitchExpressionArms(node: object, setter: string, args: readonly u
 
 export function buildAnonymousObjectMemberDeclarators<
 	A extends NonEmptyArray<Admit<T.AnonymousObjectMemberDeclaratorArm | T.Expression>>
->(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildAnonymousObjectMemberDeclarators>;
+>(
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.AnonymousObjectMemberDeclarators, 'items'>>
+): ReturnType<typeof _buildAnonymousObjectMemberDeclarators>;
 export function buildAnonymousObjectMemberDeclarators<
 	A extends NonEmptyArray<Admit<T.AnonymousObjectMemberDeclaratorArm | T.Expression>>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
-	...elements: A & RefuseUndeclared<A>
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.AnonymousObjectMemberDeclarators, 'items'>>
 ): ReturnType<typeof _buildAnonymousObjectMemberDeclarators>;
 export function buildAnonymousObjectMemberDeclarators(
 	...args: (
@@ -28222,7 +27857,11 @@ function _buildAnonymousObjectMemberDeclarators(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.AnonymousObjectMemberDeclarators.Bound {
 	currentHandle()?.admit?.(TSKindId.AnonymousObjectMemberDeclarators, elements);
-	const _item = elements;
+	const _item = rejectBareText(
+		elements,
+		'AnonymousObjectMemberDeclarators.items',
+		'a built AnonymousObjectMemberDeclaratorArm / Expression'
+	);
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'anonymous_object_member_declarators', { items: _item });
@@ -28243,7 +27882,11 @@ function _buildAnonymousObjectMemberDeclarators$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.AnonymousObjectMemberDeclarators.Bound {
 	currentHandle()?.admit?.(TSKindId.AnonymousObjectMemberDeclarators, elements);
-	const _item = elements;
+	const _item = rejectBareText(
+		elements,
+		'AnonymousObjectMemberDeclarators.items',
+		'a built AnonymousObjectMemberDeclaratorArm / Expression'
+	);
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'anonymous_object_member_declarators', { items: _item });
@@ -28286,7 +27929,11 @@ function _buildAnonymousObjectMemberDeclarators$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(
+				elements,
+				'AnonymousObjectMemberDeclarators.items',
+				'a built AnonymousObjectMemberDeclaratorArm / Expression'
+			);
 			return setSlot(
 				source,
 				TSKindId.AnonymousObjectMemberDeclarators as const,
@@ -28366,7 +28013,7 @@ function _buildCollectionElements(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.CollectionElements.Bound {
 	currentHandle()?.admit?.(TSKindId.CollectionElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'CollectionElements.items', 'a built CollectionElement');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'collection_elements', { items: _item });
@@ -28387,7 +28034,7 @@ function _buildCollectionElements$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.CollectionElements.Bound {
 	currentHandle()?.admit?.(TSKindId.CollectionElements, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'CollectionElements.items', 'a built CollectionElement');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'collection_elements', { items: _item });
@@ -28426,7 +28073,7 @@ function _buildCollectionElements$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(elements, 'CollectionElements.items', 'a built CollectionElement');
 			return setSlot(
 				source,
 				TSKindId.CollectionElements as const,
@@ -28485,11 +28132,11 @@ function withCollectionElements(node: object, setter: string, args: readonly unk
 }
 
 export function buildExpressions<A extends NonEmptyArray<Admit<T.Expression>>>(
-	...elements: A & RefuseUndeclared<A>
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.Expressions, 'items'>>
 ): ReturnType<typeof _buildExpressions>;
 export function buildExpressions<A extends NonEmptyArray<Admit<T.Expression>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
-	...elements: A & RefuseUndeclared<A>
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.Expressions, 'items'>>
 ): ReturnType<typeof _buildExpressions>;
 export function buildExpressions(
 	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken } | Admit<T.Expression>)[]
@@ -28511,7 +28158,7 @@ function _buildExpressions(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.Expressions.Bound {
 	currentHandle()?.admit?.(TSKindId.Expressions, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'Expressions.items', 'a built Expression');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'expressions', { items: _item });
@@ -28532,7 +28179,7 @@ function _buildExpressions$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.Expressions.Bound {
 	currentHandle()?.admit?.(TSKindId.Expressions, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'Expressions.items', 'a built Expression');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'expressions', { items: _item });
@@ -28571,7 +28218,7 @@ function _buildExpressions$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(elements, 'Expressions.items', 'a built Expression');
 			return setSlot(
 				source,
 				TSKindId.Expressions as const,
@@ -28644,7 +28291,7 @@ function _buildWithInitializers(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.WithInitializers.Bound {
 	currentHandle()?.admit?.(TSKindId.WithInitializers, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'WithInitializers.items', 'a built WithInitializer');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'with_initializers', { items: _item });
@@ -28665,7 +28312,7 @@ function _buildWithInitializers$patch(
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.WithInitializers.Bound {
 	currentHandle()?.admit?.(TSKindId.WithInitializers, elements);
-	const _item = elements;
+	const _item = rejectBareText(elements, 'WithInitializers.items', 'a built WithInitializer');
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'with_initializers', { items: _item });
@@ -28704,7 +28351,7 @@ function _buildWithInitializers$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = elements;
+			const _item = rejectBareText(elements, 'WithInitializers.items', 'a built WithInitializer');
 			return setSlot(
 				source,
 				TSKindId.WithInitializers as const,
@@ -29075,7 +28722,7 @@ function withPreprocLineArm2(node: object, setter: string, args: readonly unknow
 }
 
 export function buildPreprocPragmaArm1<ElementsSlot extends T.PreprocPragmaArm1.Config['elements']>(
-	config: RefusingConfig<T.PreprocPragmaArm1.Config, { elements: ElementsSlot }>
+	config: RefusingConfig<T.PreprocPragmaArm1.Config, { elements: ElementsSlot }, T.PreprocPragmaArm1>
 ): T.PreprocPragmaArm1.Bound;
 export function buildPreprocPragmaArm1(config: T.PreprocPragmaArm1.Config): T.PreprocPragmaArm1.Bound {
 	currentHandle()?.admit?.(TSKindId.PreprocPragmaArm1, [config]);
@@ -29295,7 +28942,7 @@ function withPreprocPragmaArm2(node: object, setter: string, args: readonly unkn
 }
 
 export function buildAttributeArgumentArm<NameSlot extends T.AttributeArgumentArm.Config['name']>(
-	config: RefusingConfig<T.AttributeArgumentArm.Config, { name: NameSlot }>
+	config: RefusingConfig<T.AttributeArgumentArm.Config, { name: NameSlot }, T.AttributeArgumentArm>
 ): T.AttributeArgumentArm.Bound;
 export function buildAttributeArgumentArm(config: T.AttributeArgumentArm.Config): T.AttributeArgumentArm.Bound {
 	currentHandle()?.admit?.(TSKindId.AttributeArgumentArm, [config]);
@@ -29396,7 +29043,11 @@ export function buildPropertyDeclarationArm<
 	AccessorsSlot extends T.PropertyDeclarationArm.Config['accessors'],
 	ValueSlot extends T.PropertyDeclarationArm.Config['value']
 >(
-	config?: RefusingConfig<Partial<T.PropertyDeclarationArm.Config>, { accessors: AccessorsSlot; value: ValueSlot }>
+	config?: RefusingConfig<
+		Partial<T.PropertyDeclarationArm.Config>,
+		{ accessors: AccessorsSlot; value: ValueSlot },
+		T.PropertyDeclarationArm
+	>
 ): T.PropertyDeclarationArm.Bound;
 export function buildPropertyDeclarationArm(
 	config: Partial<T.PropertyDeclarationArm.Config> = {}
@@ -29554,7 +29205,9 @@ export function buildCallingConventionArm<
 			| T.Identifier
 		)[]
 	>
->(...children: A & RefuseUndeclared<A>): T.CallingConventionArm.Bound;
+>(
+	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.CallingConventionArm, 'elements'>>
+): T.CallingConventionArm.Bound;
 export function buildCallingConventionArm(
 	...children: Admit<
 		(
@@ -29567,12 +29220,7 @@ export function buildCallingConventionArm(
 	>
 ): T.CallingConventionArm.Bound {
 	currentHandle()?.admit?.(TSKindId.CallingConventionArm, children);
-	const _element = rejectKeywordText(children, 'CallingConventionArm.elements', TSKindId.Identifier, [
-		'Cdecl',
-		'Stdcall',
-		'Thiscall',
-		'Fastcall'
-	]);
+	const _element = rejectBareText(children, 'CallingConventionArm.elements', 'buildIdentifier(\u2026)');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'calling_convention_arm', { elements: _element });
 	const arena = engineArenaOf(handle);
@@ -29598,12 +29246,7 @@ function buildCallingConventionArm$patch(
 	>
 ): T.CallingConventionArm.Bound {
 	currentHandle()?.admit?.(TSKindId.CallingConventionArm, children);
-	const _element = rejectKeywordText(children, 'CallingConventionArm.elements', TSKindId.Identifier, [
-		'Cdecl',
-		'Stdcall',
-		'Thiscall',
-		'Fastcall'
-	]);
+	const _element = rejectBareText(children, 'CallingConventionArm.elements', 'buildIdentifier(\u2026)');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'calling_convention_arm', { elements: _element });
 	const arena = engineArenaOf(handle);
@@ -29639,7 +29282,11 @@ export function buildForeachStatementInitializerArm<
 	TypeSlot extends T.ForeachStatementInitializerArm.Config['type'],
 	LeftSlot extends T.ForeachStatementInitializerArm.Config['left']
 >(
-	config: RefusingConfig<T.ForeachStatementInitializerArm.Config, { type: TypeSlot; left: LeftSlot }>
+	config: RefusingConfig<
+		T.ForeachStatementInitializerArm.Config,
+		{ type: TypeSlot; left: LeftSlot },
+		T.ForeachStatementInitializerArm
+	>
 ): T.ForeachStatementInitializerArm.Bound;
 export function buildForeachStatementInitializerArm(
 	config: T.ForeachStatementInitializerArm.Config
@@ -29742,7 +29389,11 @@ export function buildSubpatternArm<
 	ExpressionSlot extends T.SubpatternArm.Config['expression'],
 	IdentifierSlot extends T.SubpatternArm.Config['identifier']
 >(
-	config?: RefusingConfig<Partial<T.SubpatternArm.Config>, { expression: ExpressionSlot; identifier: IdentifierSlot }>
+	config?: RefusingConfig<
+		Partial<T.SubpatternArm.Config>,
+		{ expression: ExpressionSlot; identifier: IdentifierSlot },
+		T.SubpatternArm
+	>
 ): T.SubpatternArm.Bound;
 export function buildSubpatternArm(config: Partial<T.SubpatternArm.Config> = {}): T.SubpatternArm.Bound {
 	currentHandle()?.admit?.(TSKindId.SubpatternArm, [config]);
@@ -29815,7 +29466,8 @@ export function buildQueryBodyGroup<
 >(
 	config: RefusingConfig<
 		T.QueryBodyGroup.Config,
-		{ identifier: IdentifierSlot; queryClauses: QueryClausesSlot; selectOrGroupClause: SelectOrGroupClauseSlot }
+		{ identifier: IdentifierSlot; queryClauses: QueryClausesSlot; selectOrGroupClause: SelectOrGroupClauseSlot },
+		T.QueryBodyGroup
 	>
 ): T.QueryBodyGroup.Bound;
 export function buildQueryBodyGroup(config: T.QueryBodyGroup.Config): T.QueryBodyGroup.Bound {
@@ -29949,7 +29601,11 @@ export function buildAnonymousObjectMemberDeclaratorArm<
 	NameSlot extends T.AnonymousObjectMemberDeclaratorArm.Config['name'],
 	ValueSlot extends T.AnonymousObjectMemberDeclaratorArm.Config['value']
 >(
-	config: RefusingConfig<T.AnonymousObjectMemberDeclaratorArm.Config, { name: NameSlot; value: ValueSlot }>
+	config: RefusingConfig<
+		T.AnonymousObjectMemberDeclaratorArm.Config,
+		{ name: NameSlot; value: ValueSlot },
+		T.AnonymousObjectMemberDeclaratorArm
+	>
 ): T.AnonymousObjectMemberDeclaratorArm.Bound;
 export function buildAnonymousObjectMemberDeclaratorArm(
 	config: T.AnonymousObjectMemberDeclaratorArm.Config
@@ -30053,7 +29709,7 @@ function withAnonymousObjectMemberDeclaratorArm(node: object, setter: string, ar
 export const buildRefReadonly: TSKindId.RefReadonly = TSKindId.RefReadonly;
 
 export function buildOrdering<ExpressionSlot extends ConfigOf<T.Ordering>['expression']>(
-	config: RefusingConfig<ConfigOf<T.Ordering>, { expression: ExpressionSlot }>
+	config: RefusingConfig<ConfigOf<T.Ordering>, { expression: ExpressionSlot }, T.Ordering>
 ): T.Ordering.Bound;
 export function buildOrdering(config: ConfigOf<T.Ordering>): T.Ordering.Bound {
 	currentHandle()?.admit?.(TSKindId.Ordering, [config]);
@@ -30126,7 +29782,7 @@ function withOrdering(node: object, setter: string, args: readonly unknown[]): u
 }
 
 export function buildOrderingAscending<ExpressionSlot extends T.Ordering.Ascending.Config['expression']>(
-	config: RefusingConfig<T.Ordering.Ascending.Config, { expression: ExpressionSlot }>
+	config: RefusingConfig<T.Ordering.Ascending.Config, { expression: ExpressionSlot }, T.Ordering>
 ): T.Ordering.Ascending.Bound;
 export function buildOrderingAscending(config: T.Ordering.Ascending.Config): T.Ordering.Ascending.Bound {
 	currentHandle()?.admit?.(TSKindId.Ordering, [config], ['expression']);
@@ -30146,7 +29802,7 @@ export function buildOrderingAscending(config: T.Ordering.Ascending.Config): T.O
 }
 
 export function buildOrderingDescending<ExpressionSlot extends T.Ordering.Descending.Config['expression']>(
-	config: RefusingConfig<T.Ordering.Descending.Config, { expression: ExpressionSlot }>
+	config: RefusingConfig<T.Ordering.Descending.Config, { expression: ExpressionSlot }, T.Ordering>
 ): T.Ordering.Descending.Bound;
 export function buildOrderingDescending(config: T.Ordering.Descending.Config): T.Ordering.Descending.Bound {
 	currentHandle()?.admit?.(TSKindId.Ordering, [config], ['expression']);
@@ -30169,7 +29825,11 @@ export function buildSwitchStatementParenthesized<
 	ValueSlot extends T.SwitchStatementParenthesized.Config['value'],
 	BodySlot extends T.SwitchStatementParenthesized.Config['body']
 >(
-	config: RefusingConfig<T.SwitchStatementParenthesized.Config, { value: ValueSlot; body: BodySlot }>
+	config: RefusingConfig<
+		T.SwitchStatementParenthesized.Config,
+		{ value: ValueSlot; body: BodySlot },
+		T.SwitchStatementParenthesized
+	>
 ): T.SwitchStatementParenthesized.Bound;
 export function buildSwitchStatementParenthesized(
 	config: T.SwitchStatementParenthesized.Config
@@ -30547,7 +30207,7 @@ export const buildTypeParameterConstraintUnmanaged: TSKindId.TypeParameterConstr
 	TSKindId.TypeParameterConstraintUnmanaged;
 
 export function buildTypeParameterConstraintDefault<V extends Admit<TSKindId.ConstructorConstraint | T.Type>>(
-	value: V & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.TypeParameterConstraintDefault, 'content'>>
 ): T.TypeParameterConstraintDefault.Bound;
 export function buildTypeParameterConstraintDefault(
 	value: Admit<TSKindId.ConstructorConstraint | T.Type>
@@ -30600,7 +30260,8 @@ export function buildEnumDeclarationWithBody<
 >(
 	config: RefusingConfig<
 		T.EnumDeclarationWithBody.Config,
-		{ attributeLists: AttributeListsSlot; name: NameSlot; baseList: BaseListSlot; body: BodySlot }
+		{ attributeLists: AttributeListsSlot; name: NameSlot; baseList: BaseListSlot; body: BodySlot },
+		T.EnumDeclarationWithBody
 	>
 ): T.EnumDeclarationWithBody.Bound;
 export function buildEnumDeclarationWithBody(
@@ -30897,7 +30558,8 @@ export function buildEnumDeclarationWithoutBody<
 >(
 	config: RefusingConfig<
 		T.EnumDeclarationWithoutBody.Config,
-		{ attributeLists: AttributeListsSlot; name: NameSlot; baseList: BaseListSlot }
+		{ attributeLists: AttributeListsSlot; name: NameSlot; baseList: BaseListSlot },
+		T.EnumDeclarationWithoutBody
 	>
 ): T.EnumDeclarationWithoutBody.Bound;
 export function buildEnumDeclarationWithoutBody(
@@ -31278,11 +30940,11 @@ function withTypeArgumentListUnbound(node: object, setter: string, args: readonl
 }
 
 export function buildTypeArgumentListBound<A extends NonEmptyArray<Admit<T.Type>>>(
-	...children: A & RefuseUndeclared<A>
+	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.TypeArgumentListBound, 'types'>>
 ): T.TypeArgumentListBound.Bound;
 export function buildTypeArgumentListBound(...children: NonEmptyArray<Admit<T.Type>>): T.TypeArgumentListBound.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeArgumentListBound, children);
-	const _type = children;
+	const _type = rejectBareText(children, 'TypeArgumentListBound.types', 'a built Type');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_argument_list_bound', { types: _type });
 	const arena = engineArenaOf(handle);
@@ -31300,7 +30962,7 @@ function buildTypeArgumentListBound$patch(
 	...children: NonEmptyArray<Admit<T.Type>>
 ): T.TypeArgumentListBound.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeArgumentListBound, children);
-	const _type = children;
+	const _type = rejectBareText(children, 'TypeArgumentListBound.types', 'a built Type');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_argument_list_bound', { types: _type });
 	const arena = engineArenaOf(handle);
@@ -31325,12 +30987,12 @@ function withTypeArgumentListBound(node: object, setter: string, args: readonly 
 
 export function buildRecordBaseNames<
 	A extends NonEmptyArray<Admit<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>>
->(...children: A & RefuseUndeclared<A>): T.RecordBaseNames.Bound;
+>(...children: A & RefuseUndeclared<A, RefusedWordsAt<T.RecordBaseNames, 'names'>>): T.RecordBaseNames.Bound;
 export function buildRecordBaseNames(
 	...children: NonEmptyArray<Admit<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>>
 ): T.RecordBaseNames.Bound {
 	currentHandle()?.admit?.(TSKindId.RecordBaseNames, children);
-	const _name = children;
+	const _name = rejectBareText(children, 'RecordBaseNames.names', 'buildIdentifier(\u2026)');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'record_base_names', { names: _name });
 	const arena = engineArenaOf(handle);
@@ -31348,7 +31010,7 @@ function buildRecordBaseNames$patch(
 	...children: NonEmptyArray<Admit<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>>
 ): T.RecordBaseNames.Bound {
 	currentHandle()?.admit?.(TSKindId.RecordBaseNames, children);
-	const _name = children;
+	const _name = rejectBareText(children, 'RecordBaseNames.names', 'buildIdentifier(\u2026)');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'record_base_names', { names: _name });
 	const arena = engineArenaOf(handle);
@@ -31379,7 +31041,8 @@ export function buildRecordBasePrimaryConstructor<
 >(
 	config: RefusingConfig<
 		T.RecordBasePrimaryConstructor.Config,
-		{ primaryConstructorBaseType: PrimaryConstructorBaseTypeSlot; names: NamesSlot }
+		{ primaryConstructorBaseType: PrimaryConstructorBaseTypeSlot; names: NamesSlot },
+		T.RecordBasePrimaryConstructor
 	>
 ): T.RecordBasePrimaryConstructor.Bound;
 export function buildRecordBasePrimaryConstructor(
@@ -31499,7 +31162,7 @@ export function buildUsingDirectiveAlias<
 	NameSlot extends T.UsingDirectiveAlias.Config['name'],
 	TypeSlot extends T.UsingDirectiveAlias.Config['type']
 >(
-	config: RefusingConfig<T.UsingDirectiveAlias.Config, { name: NameSlot; type: TypeSlot }>
+	config: RefusingConfig<T.UsingDirectiveAlias.Config, { name: NameSlot; type: TypeSlot }, T.UsingDirectiveAlias>
 ): T.UsingDirectiveAlias.Bound;
 export function buildUsingDirectiveAlias(config: T.UsingDirectiveAlias.Config): T.UsingDirectiveAlias.Bound {
 	currentHandle()?.admit?.(TSKindId.UsingDirectiveAlias, [config]);

@@ -200,6 +200,7 @@ export const buildVerbatimStringLiteral = dispatched(() => backend().buildVerbat
 export const buildRawStringLiteral = dispatched(() => backend().buildRawStringLiteral);
 export const buildRawStringLiteralText = dispatched(() => backend().buildRawStringLiteralText);
 export const buildIdentifier = dispatched(() => backend().buildIdentifier);
+export const buildIdentifier_unguarded = dispatched(() => backend().buildIdentifier_unguarded);
 export const buildPreprocIf = dispatched(() => backend().buildPreprocIf);
 export const buildPreprocIfText2 = dispatched(() => backend().buildPreprocIfText2);
 export const buildPreprocElse = dispatched(() => backend().buildPreprocElse);

@@ -27,10 +27,10 @@ export type {
 	SlotNameOf,
 	SlotRef,
 	SlotSubject,
-	StepAnchor,
 	View
 } from './query.ts';
 export type {
+	PortableBranch,
 	PortableBuildArm,
 	PortableBuildPath,
 	PortableBuildTable,
@@ -63,9 +63,10 @@ export type {
 	PortableStep,
 	PortableSurface,
 	PortableTable,
-	PortableTemplate
+	PortableTemplate,
+	StepAnchor
 } from './portable.ts';
-import type { Admit, HoldsSource } from './node-surface.ts';
+import type { Admit, HoldsSource, WithRefusedWords } from './node-surface.ts';
 import type { BooleanKeywordText, IsBooleanKeyword, IsCountedKeyword } from './keyword-presence.ts';
 export type { BooleanKeyword, CountedKeyword } from './keyword-presence.ts';
 
@@ -842,11 +843,11 @@ type LooseConfigBody<
 	: {}) & {
 	readonly [K in keyof FieldsOf<T> as K extends RequiredKeys<FieldsOf<T>>
 		? SlotKey<T, K & string>
-		: never]: Exclude<WidenLooseFieldValue<T, K, Scalars, Strings, [...Depth, 0], NsMap, Visited>, undefined>;
+		: never]: WithRefusedWords<Exclude<WidenLooseFieldValue<T, K, Scalars, Strings, [...Depth, 0], NsMap, Visited>, undefined>, T, SlotKey<T, K & string>>;
 } & {
 	readonly [K in keyof FieldsOf<T> as K extends OptionalKeys<FieldsOf<T>>
 		? SlotKey<T, K & string>
-		: never]?: WidenLooseFieldValue<T, K, Scalars, Strings, [...Depth, 0], NsMap, Visited>;
+		: never]?: WithRefusedWords<WidenLooseFieldValue<T, K, Scalars, Strings, [...Depth, 0], NsMap, Visited>, T, SlotKey<T, K & string>>;
 } & (T extends { readonly $other?: infer C }
 		? {
 				readonly children?: WidenChildSlot<C, Scalars, Strings, [...Depth, 0], NsMap, Visited>;

@@ -5,7 +5,7 @@ import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { findOwnKindEntry, modelKindOfEntry, treeNameOf } from '@sittir/model/symbol-table';
 import type { AssembledAlias, SlotBearingCompound } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
-import { AssembledSupertype, foldedKindOf, isBuilderlessPunctuationLeaf, isDeclaredSupertype, isFoldedCopy, isNamelessCopy, isNodeRef, isSupertypeCopy, isUnresolvedRef, isWordOrBuilderTextLeaf, surfaceNodeOf, type NodeOrTerminal } from '../compiler/model/node-map.ts';
+import { AssembledSupertype, foldedKindOf, isBuilderlessPunctuationLeaf, isDeclaredSupertype, isFoldedCopy, isNamelessCopy, isNodeRef, isSupertypeCopy, isWordOrBuilderTextLeaf, nodeOfRef, surfaceNodeOf, type NodeOrTerminal, type NodesCtx } from '../compiler/model/node-map.ts';
 import { AbstractAssembledCompound, isFixedTextLeaf, isKindIdStored, separatorCandidateTexts, storageNodeOf } from '../compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { assertNever } from '../polymorph-variant.ts';
@@ -54,7 +54,7 @@ import { DELIMITER_IMPORT, isRequired, isMultiple, slotListTypeOf, finalSeatOf, 
 import { fromBareInput, bareValueSlot } from '../compiler/model/shared.ts';
 import { slotLiteralValues, isSlotBearingCompound, isListStorage, classifyFromEmission } from '../compiler/model/shared.ts';
 import { wrapperChainFor, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
-import { armClearsOfNode, builtTypeSurfaceOf, listViewHint, elementConfigsOf, listSlotHints, groupSeatHints, omitRegistered, spellingTypeOf, widenSlotInputs, splicedEnvelopeType, refineFormBuiltTypeSurfaceOf, separatedListSurface, listOptionStorageMembers, slotSetter, withHoles, type BuiltTypeSurface } from './factories.ts';
+import { armClearsOfNode, builtTypeSurfaceOf, listViewHint, elementConfigsOf, listSlotHints, groupSeatHints, omitRegistered, spellingTypeOf, widenSlotInputs, splicedEnvelopeType, refineFormBuiltTypeSurfaceOf, separatedListSurface, listOptionStorageMembers, slotSetter, withHoles, type BuiltTypeSurface, wordSiteOf } from './factories.ts';
 import { coOptionalBranchOfNode, constructorTargetKind } from '../compiler/model/factories.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
@@ -64,7 +64,7 @@ import type { RefineKindInfo } from './refine-emit.ts';
 import { layoutKindAliasesOf, hintEmitterOf, type AddressTables, type HintEmitter, type HintRoot } from './options.ts';
 import type { SitePreference } from '../compiler/model/site-preferences.ts';
 import { displayNameOf, displayedKinds, ownsItsDisplay } from '../compiler/model/display-name.ts';
-import { continuationTriviaKinds, emptyForms, type InnerSideCtx } from '../compiler/model/trivia.ts';
+import { continuationTriviaKinds, emptyForms, type EmptyForm, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import { slotKindNames } from '../compiler/model/slot-kinds.ts';
 import { resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
 
@@ -174,6 +174,12 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 	lines.push('// Node types: concrete interfaces');
 
 	const lookupUnion: LookupUnion = makeInliningLookupUnion();
+	const wordUnions: string[] = [];
+	const wordUnionOf = (words: ReadonlyMap<string, string>): string => {
+		const union = stringUnion([...words.keys()]);
+		const index = wordUnions.indexOf(union);
+		return `_W${index === -1 ? wordUnions.push(union) - 1 : index}`;
+	};
 
 	for (const node of structNodes) {
 		generatedTypes.add(node.typeName);
@@ -184,9 +190,11 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 			nodeMap,
 			lookupUnion,
 			stampedDiscriminant(node.kind, nodeMap, kindEntries),
-			kindEntries
+			kindEntries,
+			wordUnionOf
 		);
 	}
+	for (const [index, union] of wordUnions.entries()) lines.push(`type _W${index} = ${union};`);
 	lines.push('');
 
 	emitLeafTerminalAliases(lines, leafKinds, nodeMap, generatedTypes, kindEntries);
@@ -343,8 +351,7 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 	lines.push('');
 
 	lines.push(...emitGrammarTypeMap(config));
-	for (const [kind, empty] of emptyForms(config)) {
-		const node = nodeMap.nodes.get(kind)!;
+	for (const [node, empty] of surfacedEmptyForms(config)) {
 		const innerTrivia = (self: string): string => `readonly $trivia: TriviaSetterOf<${self}> & InnerTrivia<${self}>;`;
 		lines.push(
 			...(groupSeatHints(node, nodeMap, kindEntries).length > 0
@@ -477,19 +484,23 @@ const VOCABULARY_IMPORTS = [
 	'SetterRefusesEmpty'
 ];
 
+function surfacedEmptyForms(config: EmitTypesConfig): readonly (readonly [node: AssembledNode, empty: EmptyForm])[] {
+	return [...emptyForms(config)].flatMap(([kind, empty]) => {
+		const node = config.nodeMap.nodes.get(kind)!;
+		return surfaceNodeOf(node) === node ? [[node, empty] as const] : [];
+	});
+}
+
 function emitGrammarTypeMap(config: EmitTypesConfig): string[] {
 	const { grammar, nodeMap } = config;
 	const triviaKinds = config.triviaKinds ?? [];
 	const map = grammarTypeMapName(grammar);
 	const trivia = `${map}['trivia']`;
-	const empties = [...emptyForms(config)].flatMap(([kind, empty]) => {
-		const typeName = nodeMap.nodes.get(kind)!.typeName;
-		return [
-			`{ readonly node: ${typeName}; readonly empty: ${empty.typeName} }`,
-			`{ readonly node: ${typeName}.Bound; readonly empty: ${empty.typeName} }`,
-			`{ readonly node: ${typeName}.Parsed; readonly empty: ${empty.typeName}.Parsed }`
-		];
-	});
+	const empties = surfacedEmptyForms(config).flatMap(([{ typeName }, empty]) => [
+		`{ readonly node: ${typeName}; readonly empty: ${empty.typeName} }`,
+		`{ readonly node: ${typeName}.Bound; readonly empty: ${empty.typeName} }`,
+		`{ readonly node: ${typeName}.Parsed; readonly empty: ${empty.typeName}.Parsed }`
+	]);
 	return [
 		`export interface ${map} extends GrammarTypeMap {`,
 		'  readonly namespaces: NamespaceMap;',
@@ -1011,7 +1022,8 @@ function emitInterface(
 	nodeMap: NodeMap,
 	lookupUnion: LookupUnion | undefined,
 	kindDiscriminant: string,
-	kindEntries: readonly KindEnumEntry[]
+	kindEntries: readonly KindEnumEntry[],
+	wordUnionOf: (words: ReadonlyMap<string, string>) => string
 ): void {
 	const slots = storageNodeOf(node).slots;
 	const narrowing = foldNarrowingsOf(nodeMap, kindEntries);
@@ -1037,7 +1049,7 @@ function emitInterface(
 		lines.push('  readonly __slotNames__?: {');
 		for (const f of slots) lines.push(`    readonly ${f.storageKey}: ${asciiJson(f.propertyName)};`);
 		lines.push('  };');
-		emitFieldInputHints(lines, slots, node.kind, nodeMap, kindEntries, lookupUnion);
+		emitFieldInputHints(lines, slots, node.kind, nodeMap, kindEntries, lookupUnion, narrowing, storageElementOf, wordUnionOf);
 		emitSlotHints(lines, node, nodeMap, kindEntries);
 		if (aliasContentTypeExpr(node, nodeMap, kindEntries) !== undefined) {
 			lines.push(`  readonly __aliasContent__?: ${node.typeName}.Types;`);
@@ -1061,7 +1073,7 @@ function readTypeOf(
 	const storageElementOf = (s: AssembledNonterminal): string => withHoles(s, storageFieldTypeExpr(s, nodeMap, fieldTypeExpr(s, nodeMap, lookupUnion, narrowing, kindEntries, prefix), kindEntries, narrowing, prefix));
 	const storageInfo = resolveFieldStorageInfo(f, nodeMap);
 	const chain = wrapperChainFor(nodeMap, node.kind, f.name);
-	if (chain !== undefined) return hoistedReadItemsType(chain, f, nodeMap, lookupUnion, prefix) ?? hoistedReadType(chain, f, nodeMap, storageElementOf);
+	if (chain !== undefined) return hoistedReadItemsType(chain, f, nodeMap, lookupUnion, kindEntries, narrowing, prefix) ?? hoistedReadType(chain, f, nodeMap, storageElementOf);
 	if (isListStorage(f, nodeMap)) return slotListTypeOf(f, storageElementOf, 'readonly');
 	if (hasBlankArm(f)) return `${slotSetter(f, `T.${surfaceNodeOf(node).typeName}.Options`, nodeMap, kindEntries, undefined, narrowing).input} | undefined`;
 	const opt = isRequired(f) || storageInfo.kind === 'boolean' || storageInfo.kind === 'count' ? '' : ' | undefined';
@@ -1119,12 +1131,13 @@ function emitFoldNarrowings(internalLines: string[], nodeMap: NodeMap, generated
 	return names;
 }
 
-export function foldPositionsOf(values: readonly NodeOrTerminal[], narrowing: FoldNarrowing): ReadonlyMap<AssembledNode, readonly AssembledNode[]> {
+export function foldPositionsOf(values: readonly NodeOrTerminal[], narrowing: FoldNarrowing, ctx: NodesCtx): ReadonlyMap<AssembledNode, readonly AssembledNode[]> {
 	const byFold = new Map<AssembledNode, AssembledNode[] | null>();
 	for (const value of values) {
-		if (!isNodeRef(value) || isUnresolvedRef(value.node) || value.node.foldedKinds === undefined) continue;
-		const fold = value.node;
-		const member = foldedKindOf(value);
+		if (!isNodeRef(value)) continue;
+		const fold = nodeOfRef(value, ctx);
+		if (fold?.foldedKinds === undefined) continue;
+		const member = foldedKindOf(value, ctx);
 		const held = byFold.get(fold);
 		byFold.set(fold, member === undefined || !narrowing.has(member) || held === null ? null : [...(held ?? []), member]);
 	}
@@ -1138,10 +1151,10 @@ export function foldPositionTypes(
 	kindEntries: readonly KindEnumEntry[],
 	prefix: string
 ): ReadonlyMap<string, readonly string[]> {
-	return new Map([...foldPositionsOf(values, narrowing)].map(([fold, members]) => [`${prefix}${fold.typeName}`, members.map((member) => foldMemberTypeText(member, nodeMap, kindEntries, narrowing, prefix))] as const));
+	return new Map([...foldPositionsOf(values, narrowing, nodeMap)].map(([fold, members]) => [`${prefix}${fold.typeName}`, members.map((member) => foldMemberTypeText(member, nodeMap, kindEntries, narrowing, prefix))] as const));
 }
 
-function foldMemberTypeText(member: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], narrowing: FoldNarrowing, prefix: string): string {
+export function foldMemberTypeText(member: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], narrowing: FoldNarrowing, prefix: string): string {
 	return isFoldedCopy(member) ? narrowingTypeText(member, narrowedSlotsOf(member, nodeMap, kindEntries, narrowing, prefix), nodeMap, kindEntries) : `${prefix}${member.typeName}`;
 }
 
@@ -1231,23 +1244,36 @@ function fieldTypeExpr(
 	if (kinds.length === 0) return 'string';
 	if (!nodeMap) return 'string';
 
-	const components = fieldTypeComponents(field, nodeMap);
+	const { plain, parts: deduped } = slotTypeParts(field, nodeMap, (comp) => asciiJson(comp.value), narrowing, kindEntries, prefix);
+	const alias = deduped.length === plain.length && deduped.every((part, i) => part === plain[i]) ? lookupUnion?.(deduped) : undefined;
+	if (alias) return alias;
+	return deduped.join(' | ');
+}
+
+type LiteralComponent = Extract<ReturnType<typeof fieldTypeComponents>[number], { readonly kind: 'literal' }>;
+
+function slotTypeParts(
+	field: AssembledNonterminal,
+	nodeMap: NodeMap,
+	literalPart: ((comp: LiteralComponent) => string) | undefined,
+	narrowing: FoldNarrowing | undefined,
+	kindEntries: readonly KindEnumEntry[] | undefined,
+	prefix: string,
+	missing = true
+): { readonly plain: readonly string[]; readonly parts: readonly string[] } {
 	const parts: string[] = [];
-	for (const comp of components) {
+	for (const comp of fieldTypeComponents(field, nodeMap)) {
 		if (comp.kind === 'literal') {
-			parts.push(asciiJson(comp.value));
+			if (literalPart !== undefined) parts.push(literalPart(comp));
 		} else if (comp.kind === 'nodeKind') {
-			parts.push(nodeTypeText(comp.rawKind, comp.value, nodeMap, prefix));
-		} else {
+			parts.push(nodeTypeText(comp.rawKind, comp.value, nodeMap, prefix, narrowing === undefined || kindEntries === undefined ? undefined : (member) => foldMemberTypeText(member, nodeMap, kindEntries, narrowing, prefix)));
+		} else if (missing) {
 			missingKindTypes.set(comp.rawKind, comp.value);
 			parts.push(`${prefix}${comp.value}`);
 		}
 	}
 	const plain = [...new Set(parts)];
-	const deduped = narrowedParts(plain, field, narrowing, nodeMap, kindEntries, prefix);
-	const alias = deduped.length === plain.length && deduped.every((part, i) => part === plain[i]) ? lookupUnion?.(deduped) : undefined;
-	if (alias) return alias;
-	return deduped.join(' | ');
+	return { plain, parts: narrowedParts(plain, field, narrowing, nodeMap, kindEntries, prefix) };
 }
 
 function narrowedParts(
@@ -1331,28 +1357,19 @@ function mixedEnumStorageTypeExpr(
 	narrowing?: Pick<ReadonlySet<AssembledNode>, 'has'>,
 	prefix = ''
 ): string | undefined {
-	const parts: string[] = [];
-	for (const comp of fieldTypeComponents(f, nodeMap)) {
-		if (comp.kind === 'literal') {
-			const entry =
-				(comp.resolvedKindId !== undefined ? kindEntries.find((e) => e.id === comp.resolvedKindId) : undefined) ??
-				findKindEntryForLiteral(kindEntries, comp.value);
-			parts.push(entry ? kindIdRef(entry) : asciiJson(comp.value));
-		} else if (comp.kind === 'nodeKind') {
-			parts.push(nodeTypeText(comp.rawKind, comp.value, nodeMap, prefix));
-		} else {
-			missingKindTypes.set(comp.rawKind, comp.value);
-			parts.push(`${prefix}${comp.value}`);
-		}
-	}
-	return narrowedParts([...new Set(parts)], f, narrowing, nodeMap, kindEntries, prefix).join(' | ');
+	const literalPart = (comp: LiteralComponent): string => {
+		const entry = (comp.resolvedKindId !== undefined ? kindEntries.find((e) => e.id === comp.resolvedKindId) : undefined) ?? findKindEntryForLiteral(kindEntries, comp.value);
+		return entry ? kindIdRef(entry) : asciiJson(comp.value);
+	};
+	return slotTypeParts(f, nodeMap, literalPart, narrowing, kindEntries, prefix).parts.join(' | ');
 }
 
 function fieldInputHintTypeExpr(
 	f: AssembledNonterminal,
 	kind: string,
 	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[]
+	kindEntries: readonly KindEnumEntry[],
+	narrowing: FoldNarrowing | undefined
 ): string | undefined {
 	const owner = nodeMap.nodes.get(kind);
 	const ownerStorage = owner === undefined ? undefined : storageNodeOf(owner);
@@ -1373,12 +1390,9 @@ function fieldInputHintTypeExpr(
 		return `Bitflag<${constName}, number>`;
 	}
 	if (storageInfo.kind === 'mixedEnum') {
-		const nodeParts: string[] = [];
-		for (const comp of fieldTypeComponents(f, nodeMap)) {
-			if (comp.kind === 'nodeKind') nodeParts.push(nodeTypeText(comp.rawKind, comp.value, nodeMap, ''));
-		}
+		const nodeParts = slotTypeParts(f, nodeMap, undefined, narrowing, kindEntries, '', false).parts;
 		const mixedHint = `KindEnum<${stringUnion(storageInfo.texts)}, ${enumStorageDiscriminantExpr(storageInfo, nodeMap, kindEntries)}>`;
-		return nodeParts.length > 0 ? `${mixedHint} | ${[...new Set(nodeParts)].join(' | ')}` : mixedHint;
+		return nodeParts.length > 0 ? `${mixedHint} | ${nodeParts.join(' | ')}` : mixedHint;
 	}
 	if (storageInfo.kind === 'kindEnum') {
 		const kindEnumExpr = `KindEnum<${stringUnion(storageInfo.texts)}, ${enumStorageDiscriminantExpr(storageInfo, nodeMap, kindEntries)}>`;
@@ -1391,7 +1405,8 @@ function wrapChildrenListHint(
 	f: AssembledNonterminal,
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[],
-	lookupUnion?: LookupUnion
+	lookupUnion: LookupUnion | undefined,
+	narrowing: FoldNarrowing | undefined
 ): string | undefined {
 	if (isMultiple(f)) return undefined;
 	const kinds = slotKindNames(f);
@@ -1407,7 +1422,7 @@ function wrapChildrenListHint(
 	}
 	const elementSlot = targetStorage.slots.find((slot) => isMultiple(slot)) ?? targetStorage.slots[0];
 	if (elementSlot === undefined) return undefined;
-	const list = slotListTypeOf(elementSlot, (slot) => fieldTypeExpr(slot, nodeMap, lookupUnion), 'readonly');
+	const list = slotListTypeOf(elementSlot, (slot) => fieldTypeExpr(slot, nodeMap, lookupUnion, narrowing, kindEntries), 'readonly');
 	return finalSeatOf(elementSlot) === undefined ? list : `${list} | readonly []`;
 }
 
@@ -1416,24 +1431,28 @@ function hoistedItemsHint(
 	kind: string,
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[],
-	lookupUnion?: LookupUnion
+	lookupUnion: LookupUnion | undefined,
+	narrowing: FoldNarrowing | undefined
 ): string | undefined {
 	const chain = wrapperChainFor(nodeMap, kind, field.name);
 	if (chain === undefined) return undefined;
-	const items = hoistedItemsType(chain, field, nodeMap, lookupUnion, kindEntries);
-	if (items !== undefined) return `${items} | ${fieldTypeExpr(chain.slots[chain.slots.length - 1]!, nodeMap, lookupUnion)}`;
+	const items = hoistedItemsType(chain, field, nodeMap, lookupUnion, kindEntries, narrowing, true);
+	if (items !== undefined) return `${items} | ${fieldTypeExpr(chain.slots[chain.slots.length - 1]!, nodeMap, lookupUnion, narrowing, kindEntries)}`;
 	const listKind = chain.storage.map((name) => nodeMap.nodes.get(name)).find((node) => node !== undefined && storageNodeOf(node) instanceof AssembledList);
-	return listKind === undefined ? undefined : `${fieldLooseHintTypeExpr(field, nodeMap, kindEntries, lookupUnion) ?? ''}${fieldLooseHintTypeExpr(field, nodeMap, kindEntries, lookupUnion) === undefined ? '' : ' | '}${listKind.typeName}`;
+	const loose = fieldLooseHintTypeExpr(field, nodeMap, kindEntries, lookupUnion, narrowing);
+	return listKind === undefined ? undefined : `${loose ?? ''}${loose === undefined ? '' : ' | '}${listKind.typeName}`;
 }
 
 function hoistedReadItemsType(
 	chain: WrapperChain,
 	field: AssembledNonterminal,
 	nodeMap: NodeMap,
-	lookupUnion?: LookupUnion,
+	lookupUnion: LookupUnion | undefined,
+	kindEntries: readonly KindEnumEntry[],
+	narrowing: FoldNarrowing | undefined,
 	prefix = ''
 ): string | undefined {
-	const items = hoistedItemsType(chain, field, nodeMap, lookupUnion, undefined, prefix);
+	const items = hoistedItemsType(chain, field, nodeMap, lookupUnion, kindEntries, narrowing, false, prefix);
 	return items === undefined || isRequired(field) ? items : `${items} | undefined`;
 }
 
@@ -1446,8 +1465,10 @@ function hoistedItemsType(
 	chain: WrapperChain,
 	field: AssembledNonterminal,
 	nodeMap: NodeMap,
-	lookupUnion?: LookupUnion,
-	inputKinds?: readonly KindEnumEntry[],
+	lookupUnion: LookupUnion | undefined,
+	kindEntries: readonly KindEnumEntry[],
+	narrowing: FoldNarrowing | undefined,
+	input: boolean,
 	prefix = ''
 ): string | undefined {
 	const last = chain.slots[chain.slots.length - 1];
@@ -1458,7 +1479,7 @@ function hoistedItemsType(
 	const itemSlot = listStorage instanceof AssembledList ? listStorage.slots.find((slot) => isMultiple(slot)) : undefined;
 	if (itemSlot === undefined) return undefined;
 	const element = (slot: AssembledNonterminal): string =>
-		(inputKinds === undefined ? undefined : fieldInputHintTypeExpr(slot, list!.kind, nodeMap, inputKinds)) ?? fieldTypeExpr(slot, nodeMap, lookupUnion, undefined, undefined, prefix);
+		(input ? fieldInputHintTypeExpr(slot, list!.kind, nodeMap, kindEntries, narrowing) : undefined) ?? fieldTypeExpr(slot, nodeMap, lookupUnion, narrowing, kindEntries, prefix);
 	return hoistedListType(itemSlot, element, isRequired(field) && chain.slots.every(isRequired));
 }
 
@@ -1466,14 +1487,15 @@ function fieldLooseHintTypeExpr(
 	f: AssembledNonterminal,
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[],
-	lookupUnion?: LookupUnion
+	lookupUnion: LookupUnion | undefined,
+	narrowing: FoldNarrowing | undefined
 ): string | undefined {
 	const arms: string[] = [];
 	if (f.values.length === 1 && slotKindNames(f).length === 1) {
 		const texts = stringConstructibleTexts(slotKindNames(f)[0]!, nodeMap);
-		if (texts.length > 0) arms.push(`${fieldTypeExpr(f, nodeMap)} | ${stringUnion(texts)}`);
+		if (texts.length > 0) arms.push(`${fieldTypeExpr(f, nodeMap, undefined, narrowing, kindEntries)} | ${stringUnion(texts)}`);
 	}
-	const listHint = wrapChildrenListHint(f, nodeMap, kindEntries, lookupUnion);
+	const listHint = wrapChildrenListHint(f, nodeMap, kindEntries, lookupUnion, narrowing);
 	if (listHint !== undefined) arms.push(listHint);
 	return arms.length > 0 ? arms.join(' | ') : undefined;
 }
@@ -1484,19 +1506,20 @@ function emitFieldInputHints(
 	kind: string,
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[],
-	lookupUnion?: LookupUnion
+	lookupUnion: LookupUnion | undefined,
+	narrowing: FoldNarrowing,
+	storageElementOf: (slot: AssembledNonterminal) => string,
+	wordUnionOf: (words: ReadonlyMap<string, string>) => string
 ): void {
-	const storageElementOf = (s: AssembledNonterminal): string =>
-		withHoles(s, storageFieldTypeExpr(s, nodeMap, fieldTypeExpr(s, nodeMap, lookupUnion), kindEntries));
 	const hintLines = slots
 		.map((field) => {
 			const chain = wrapperChainFor(nodeMap, kind, field.name);
 			if (chain !== undefined) return `    readonly ${quoteKey(field.name)}${isRequired(field) ? '' : '?'}: ${hoistedReadType(chain, field, nodeMap, storageElementOf)};`;
-			const hintType = fieldInputHintTypeExpr(field, kind, nodeMap, kindEntries);
+			const hintType = fieldInputHintTypeExpr(field, kind, nodeMap, kindEntries, narrowing);
 			if (!hintType) return undefined;
 			const opt = isRequired(field) ? '' : '?';
 			if (isListStorage(field, nodeMap)) {
-				const arrType = slotListTypeOf(field, (s) => fieldInputHintTypeExpr(s, kind, nodeMap, kindEntries)!, 'readonly');
+				const arrType = slotListTypeOf(field, (s) => fieldInputHintTypeExpr(s, kind, nodeMap, kindEntries, narrowing)!, 'readonly');
 				return `    readonly ${quoteKey(field.name)}${opt}: ${arrType};`;
 			}
 			return `    readonly ${quoteKey(field.name)}${opt}: ${hintType};`;
@@ -1517,7 +1540,7 @@ function emitFieldInputHints(
 	}
 	const fromHintLines = slots
 		.map((field) => {
-			const hintType = hoistedItemsHint(field, kind, nodeMap, kindEntries, lookupUnion) ?? fieldLooseHintTypeExpr(field, nodeMap, kindEntries, lookupUnion);
+			const hintType = hoistedItemsHint(field, kind, nodeMap, kindEntries, lookupUnion, narrowing) ?? fieldLooseHintTypeExpr(field, nodeMap, kindEntries, lookupUnion, narrowing);
 			if (!hintType) return undefined;
 			const opt = isRequired(field) ? '' : '?';
 			return `    readonly ${quoteKey(field.name)}${opt}: ${hintType};`;
@@ -1528,6 +1551,11 @@ function emitFieldInputHints(
 		lines.push(...fromHintLines);
 		lines.push('  };');
 	}
+	const wordLines = slots.flatMap((field) => {
+		const words = wordSiteOf(field, nodeMap, kindEntries);
+		return words === undefined ? [] : [`    readonly ${quoteKey(field.propertyName)}: ${wordUnionOf(words)};`];
+	});
+	if (wordLines.length > 0) lines.push('  readonly __refusedWords__?: {', ...wordLines, '  };');
 }
 
 function emitNamespaceSugarBlock(
@@ -1543,7 +1571,7 @@ function emitNamespaceSugarBlock(
 	const { nodeMap } = ctx;
 	lines.push(`export namespace ${node.typeName} {`);
 	const declaredDefault = refineDefaultOf(nodeMap, kind);
-	const fullConfig = widenSlotInputs(omitRegistered(`ConfigFor<${nsKey}>`, storageNodeOf(node)), node, nodeMap);
+	const fullConfig = widenSlotInputs(omitRegistered(`ConfigFor<${nsKey}>`, storageNodeOf(node)), node, nodeMap, kindEntries);
 	if (refineInfo && refineInfo.forms.length > 0) {
 		emitRefineFormSubNamespaces(lines, node, refineInfo, nsKey, ctx, kindEntries);
 		if (declaredDefault !== undefined) {
@@ -1569,13 +1597,13 @@ function emitNamespaceSugarBlock(
 		lines.push(`  export type Parsed = BoundFor<${nsKey}>;`);
 	}
 	const looseConfig = omitRegistered(`LooseConfigFor<${nsKey}>`, storageNodeOf(node));
-	const widenedLooseConfig = widenSlotInputs(looseConfig, node, nodeMap);
+	const widenedLooseConfig = widenSlotInputs(looseConfig, node, nodeMap, kindEntries);
 	const looseWidened = widenedLooseConfig === looseConfig ? '' : ` | ${widenedLooseConfig}`;
 	const bareInterior = bareInteriorText(kind, node);
 	const bareText = bareInterior === undefined ? '' : ' | string';
 	const bareShape = kindNumberShape(kind, node);
 	const bareSlot = fromBareInput(node, nodeMap) === 'value' ? bareValueSlot(node, nodeMap) : undefined;
-	const bareEnvelope = bareSlot === undefined ? undefined : splicedEnvelopeType(bareSlot, nodeMap);
+	const bareEnvelope = bareSlot === undefined ? undefined : splicedEnvelopeType(bareSlot, nodeMap, kindEntries);
 	const looseFull = omitRegistered(`LooseFor<${nsKey}>`, storageNodeOf(node));
 	const looseHead =
 		declaredDefault === undefined

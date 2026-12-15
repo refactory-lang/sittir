@@ -845,8 +845,13 @@ function buildTypedTemplateBody(
 			const separatedList = nodeStorage instanceof AssembledList ? nodeStorage : undefined;
 			const leadingExpr = leadingExprOf(delimiters.leadingDelimiter);
 			const trailingOption = trailingExprOf(delimiters.trailingDelimiter);
+			const noTrailingKinds = separatedList?.singleElementNoTrailingKinds ?? [];
+			const loneWithoutSeparator =
+				noTrailingKinds.length === 0
+					? ''
+					: ` && !::sittir_core::view::KindTest::kind_in(&::sittir_core::view::SlotItems::item(&${items}, 0), &*w, ${rustKindIdSlice(noTrailingKinds, nodeMap, kindIdByKind, node.kind)})`;
 			const trailingExpr = separatedList?.singleElementNeedsTrailing
-				? `if ::sittir_core::view::SlotItems::count(&${f.hasNodeField ? `node.${rIdent}()` : 'NO_ITEMS'}) == 1 { ${TRAILING_ALWAYS} } else { ${trailingOption} }`
+				? `if ::sittir_core::view::SlotItems::count(&${items}) == 1${loneWithoutSeparator} { ${TRAILING_ALWAYS} } else { ${trailingOption} }`
 				: trailingOption;
 			const separatorSite = separatedList === undefined ? undefined : separatorSiteOf(plan, separatedList);
 			const fallback =

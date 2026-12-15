@@ -25,7 +25,26 @@ export default grammar(enrich(base), wire({
 	expectDiagnostics: {
 		'token-interior-unstructurable': ['int_literal_arm1', 'int_literal_arm4', 'int_literal_arm5'],
 		'unclassifiable-shape': ['field_declaration', 'slice_expression'],
-		'union-slot-mixed-row': ['field_declaration']
+		'union-slot-mixed-row': ['field_declaration'],
+		'portable-kind-unclaimed': [
+			'call_expression_arm1',
+			'communication_case',
+			'const_spec_group',
+			'field_declaration_arm',
+			'field_declaration_list_group',
+			'for_clause',
+			'import_spec_list_group',
+			'interface_type_group',
+			'literal_value',
+			'map_type',
+			'range_clause',
+			'send_statement',
+			'source_file_arm1',
+			'source_file_arm2',
+			'statement_list_arm',
+			'type_declaration_group',
+			'var_spec_arm'
+		]
 	},
 	rules: {
 		generic_type: reauthored('misreads-valid-syntax', GENERIC_TYPE_MISREAD, ($, original) =>
@@ -39,6 +58,19 @@ export default grammar(enrich(base), wire({
 				const type = (arm as unknown as SeqRule<readonly [GrammarRule, FieldRule]>).members[1];
 				return field('type', choice(replace(copy($.pointer_type), 'type:', type.content), type.content));
 			}
+		},
+		rune_literal: {
+			0: variant('plain', { default: true }),
+			1: variant('escaped'),
+			'1/0': variant('hex_byte', { default: true }),
+			'1/1': variant('octal_byte'),
+			'1/2': variant('little_u'),
+			'1/3': variant('big_u'),
+			'1/4': variant('char'),
+			'1/0/0/1/1': field('content', /x[0-9a-fA-F]{2}/),
+			'1/1/0/1/1': field('content', /[0-7]{3}/),
+			'1/2/0/1/1': field('content', /u[0-9a-fA-F]{4}/),
+			'1/3/0/1/1': field('content', /U[0-9a-fA-F]{8}/)
 		},
 		source_file: { '0/0/0/0/1': field('terminator'), '0/0/0/1/1': field('terminator') },
 		special_argument_list_group: { 0: field('type'), '1/0/1': field('expression'), '2/0': field('trailing_comma') },

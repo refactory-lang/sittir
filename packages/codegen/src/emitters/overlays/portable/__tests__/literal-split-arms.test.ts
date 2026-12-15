@@ -32,14 +32,14 @@ const portableOf = async (claims: readonly string[]) => {
 
 const LITERAL = '((meth_decl name: (identifier) @_name) @declaration.constructor (#eq? @_name "constructor"))';
 
-describe("a literal claim on the alias of the kind its split clone was taken from", () => {
-	it("builds its path through the clone alone, where the clone has an arm there", async () => {
+describe("a literal claim on the alias of the kind its split was copied from", () => {
+	it("builds its path through the split alone, where the split has an arm there", async () => {
 		const portable = await portableOf(['(meth) @declaration.method', '(meth_decl) @declaration.method', LITERAL, '(constructor_declaration) @declaration.constructor', '(klass) @declaration.class']);
 		expect(portable.pickDiagnostics.filter(({ path }) => path === 'declaration.constructor')).toEqual([]);
 		expect(portable.emit.table.paths['declaration.constructor']?.arms.map(({ builder }) => builder)).toEqual(['constructorDeclaration']);
 	});
 
-	it("keeps the alias's arm where the clone has none on the path, writing the text the claim's predicate fixes", async () => {
+	it("keeps the alias's arm where the split has none on the path, writing the text the claim's predicate fixes", async () => {
 		const portable = await portableOf(['(meth) @declaration.method', '(meth_decl) @declaration.method', LITERAL, '(klass) @declaration.class']);
 		const arms = portable.emit.table.paths['declaration.constructor']?.arms ?? [];
 		expect(arms.map(({ builder }) => builder)).toEqual(['methDecl']);

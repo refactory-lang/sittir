@@ -61,7 +61,7 @@ describe("a spelled fact's stamped text", () => {
 				.find((candidate) => candidate.claim.predicates.some((predicate) => predicate.arguments.some((argument) => 'text' in argument && argument.text === 'typing')))!;
 			const bodies = loadRenderBodies('python');
 			const attribute = bodies.get('attribute')!;
-			const spell = (body: Body) => portableSpellingOf(entry, input!.model, routes, new Map([...bodies, ['attribute', body]]));
+			const spell = (body: Body) => portableSpellingOf(entry, input!.model, routes, (kind) => (kind === 'attribute' ? body : bodies.get(kind)));
 			expect(spell(attribute).text).toEqual(['typing.override']);
 			expect(() => spell(attribute.filter((part) => part.kind !== 'text'))).toThrow('attribute spells "typing" and "override" with no gap between them');
 			expect(() => spell(attribute.filter((part) => part.kind !== 'slot' || part.name !== 'property'))).toThrow("attribute's render body places no property");

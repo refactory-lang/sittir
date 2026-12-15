@@ -100,7 +100,7 @@ export type PortableSlotRoute = (
 			readonly multiple: boolean;
 			readonly path: readonly SlotStep[] | null;
 	  }
-	| { readonly name: string; readonly route: 'delimiter'; readonly delimiter: Delimiter; readonly items?: SlotStep; readonly path: readonly SlotStep[] | null }
+	| { readonly name: string; readonly route: 'delimiter'; readonly delimiter: Delimiter; readonly items?: SlotStep; readonly singleElementNoTrailingKinds?: readonly string[]; readonly path: readonly SlotStep[] | null }
 ) & { readonly flag?: true; readonly spelled?: true };
 
 export interface PortableKind {

@@ -86,11 +86,9 @@ describe.each(['arena', 'object'] as const)('a name at a slot the word displays 
 
 	it('takes a reserved word where the grammar relaxes it and refuses it where the grammar reserves it', async () => {
 		using e = await createEngine(typescript, { nodeStorage });
-		using strict = await createEngine(typescript, { nodeStorage, api: 'strict' });
 		const member = e.build.memberExpression({ object: 'a', operator: '.', property: 'class' } as never);
 		expect(String(e.render(member))).toBe('a.class');
-		const word = strict.build.identifier('class');
-		expect(() => strict.build.variableDeclarator.plain({ name: word } as never)).toThrow("'class' is a reserved word");
+		expect(() => e.build.variableDeclarator.plain({ name: 'class' } as never)).toThrow("VariableDeclaratorPlain.name: 'class' is a reserved word");
 		expect(String(e.render(e.build.identifier('class')))).toBe('class');
 	});
 

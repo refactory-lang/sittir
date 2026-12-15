@@ -54,13 +54,11 @@ export function stampReservedWordsets(nodeMap: NodeMap, kindEntries: readonly Ge
 	const leafIds = [...holderIds].sort();
 	const relaxed = new Set(relaxedKeywordsOf(nodeMap));
 	nodeMap.wordLeafReserved = reservedWordsAdmittedIn(nodeMap.reserved, leafIds, kindEntries).filter((text) => !relaxed.has(text));
-	const leaf = new Set(nodeMap.wordLeafReserved);
 	for (const node of nodeMap.nodes.values()) {
 		for (const slot of storageNodeOf(node).slots) {
 			if (!holdsWord(slot, nodeMap)) continue;
 			const admitted = reachedRelaxedKeywords(slot.values, nodeMap);
-			const words = reservedWordsAdmittedIn(nodeMap.reserved, slot.effectiveWordsets!, kindEntries).filter((text) => !admitted.has(text));
-			slot.reservedWords = words.every((text) => leaf.has(text)) ? undefined : words;
+			slot.reservedWords = reservedWordsAdmittedIn(nodeMap.reserved, slot.effectiveWordsets!, kindEntries).filter((text) => !admitted.has(text));
 		}
 	}
 }

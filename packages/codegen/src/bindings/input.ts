@@ -137,6 +137,8 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 			layout: n.layout === true,
 			seated: n.seated === true,
 			anon: n.anon === true,
+			hidden: n.hidden === true,
+			clone: n.clone === true,
 			defaultSubtype: 'defaultVariantSubtype' in n ? (n.defaultVariantSubtype ?? null) : null,
 			slots: slotsOf(n).map((s) => ({
 				name: s.name,
@@ -168,7 +170,7 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 			spells: spells(n.kind),
 			...('templateLayout' in n && n.templateLayout !== undefined ? { templateLayout: n.templateLayout } : {}),
 			...('spelledFields' in n && n.spelledFields !== undefined ? { spelledFields: n.spelledFields } : {}),
-			...(n.modelType === 'list' ? { list: { trailing: n.trailingDelimiter, ...(n.separator === undefined ? {} : { separator: n.separator }), ...(n.singleElementNeedsTrailing === true ? { singleElementNeedsTrailing: true as const } : {}) } } : {})
+			...(n.modelType === 'list' ? { list: { trailing: n.trailingDelimiter, ...(n.separator === undefined ? {} : { separator: n.separator }), ...(n.singleElementNeedsTrailing === true ? { singleElementNeedsTrailing: true as const } : {}), ...(n.singleElementNoTrailingKinds === undefined ? {} : { singleElementNoTrailingKinds: n.singleElementNoTrailingKinds }) } } : {})
 		});
 	}
 	return out;
@@ -207,16 +209,22 @@ export async function grammarInput(
 	const effects = raw.bindingEffects ?? [];
 	const folds = new Set(effects.flatMap((effect) => (effect.kind === 'merge' ? [effect.name] : [])));
 	const aliases = effects.flatMap((effect) => (effect.kind === 'alias' && !folds.has(effect.to) ? [effect] : []));
-	const nameOf = boundNameOf(renamedFromOf(record), aliases);
+	const renamedFrom = renamedFromOf(record);
+	const nameOf = boundNameOf(renamedFrom, aliases);
 	const known = (vocabulary ?? (await readVocabulary(VOCABULARY_DIR))).composedAs(compositionOf(grammar));
+	const fieldNameOf = boundFieldNameOf(
+		effects.filter((effect) => effect.kind === 'segment'),
+		{ rules: raw.rules ?? {}, supertypes: raw.supertypes ?? [] }
+	);
+	const storageOf = (kind: string): string => {
+		const storage = model.get(nameOf(kind))?.aliasStorage;
+		return storage == null ? kind : (renamedFrom[storage] ?? storage);
+	};
 	const facts = bindFacts(
 		await readBindings(readFileSync(scmPath, 'utf8')),
 		nameOf,
 		known.shortened,
-		boundFieldNameOf(
-			effects.filter((effect) => effect.kind === 'segment'),
-			{ rules: raw.rules ?? {}, supertypes: raw.supertypes ?? [] }
-		),
+		(owner, field) => fieldNameOf(storageOf(owner), field),
 		boundNameAt(nameOf, aliases, groupLiftNames(raw.rules ?? {}))
 	);
 	return {

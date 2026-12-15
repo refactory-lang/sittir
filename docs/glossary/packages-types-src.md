@@ -304,11 +304,11 @@ What an input admits where it names a node: each member with a numeric `$type` b
 
 ### `packages/types/src/node-surface.ts::ValueSetter`
 
-A slot setter: one value admitted through `Admit` (rest arguments for a repeated slot, each admitted the same way), and no argument to clear an optional slot. It is generic over the value (`AdmitsOne`, `AdmitsEach`), so it refuses an untyped node (`RefuseUndeclared`). Otherwise `$with.<slot>` takes what the builder's matching input takes, and the generated builders refuse an untyped node the same way.
+A slot setter: one value admitted through `Admit` (rest arguments for a repeated slot, each admitted the same way), and no argument to clear an optional slot. It is generic over the value (`AdmitsOne`, `AdmitsEach`), so it refuses an untyped node, and a word whose literal text the slot refuses (`RefuseUndeclared` against `RefusedWordsAt<Of, K>`). Otherwise `$with.<slot>` takes what the builder's matching input takes, and the generated builders refuse an untyped node the same way.
 
 ### `packages/types/src/node-surface.ts::ListItems`
 
-A list slot's items form, with and without its options, each item admitted through `Admit`; the options come first as `ListOptions`. Both are generic over the items, and refuse the call when any item is untyped (`RefuseUndeclared`).
+A list slot's items form, with and without its options, each item admitted through `Admit`; the options come first as `ListOptions`. Both are generic over the items, and refuse the call when any item is untyped or is a word the slot refuses (`RefuseUndeclared` against `RefusedWordsAt`).
 
 ### `packages/types/src/node-surface.ts::ListOptions`
 
@@ -389,15 +389,15 @@ From type-fest, the walk takes `KeysOfUnion` for a union's keys (`KeyRefusals`).
 
 ### `packages/types/src/node-surface.ts::AdmitsOne`
 
-A function that admits one value: generic over it, so `RefuseUndeclared` can read what the caller passed. Every single-value setter of the node surface (a slot, a flat key, a seat) is one; when its parameters are inferred from outside, as `FormsHolding` does, the value takes its constraint and the check is `unknown`.
+A function that admits one value: generic over it, so `RefuseUndeclared` can read what the caller passed and check it against `Declared`, the slot's words (`RefusedWordsAt`). Every single-value setter of the node surface (a slot, a flat key, a seat) is one; when its parameters are inferred from outside, as `FormsHolding` does, the value takes its constraint and the check is `unknown`.
 
 ### `packages/types/src/node-surface.ts::AdmitsEach`
 
-The rest form of `AdmitsOne`: generic over the argument tuple, checked over the union of its items, so a repeated slot or a flat key's rest refuses the call when any item is untyped.
+The rest form of `AdmitsOne`: generic over the argument tuple, checked item by item against the slot's words (`ItemOf` hands each item the words), so a repeated slot or a flat key's rest refuses the call when any item is untyped or is a word the slot refuses, naming the item's index.
 
 ### `packages/types/src/node-surface.ts::RefusingConfig`
 
-The refusal sits on the config rather than on each field because of how TypeScript infers a field's parameter. An optional field typed `S & RefuseUndeclared<S>` reads as the union `(S & RefuseUndeclared<S>) | undefined`, and against a union target TypeScript infers `S` from each member of a union value separately and keeps the first. A value that may be a built or a parsed node, `{ $type } & (HoldsTree | { $render })`, then infers as its held-tree member alone and fails. A field typed by the bare parameter infers whole. The mapped config also keeps TypeScript's excess-property check, which an intersection with the config, or one parameter over the whole config, loses.
+The refusal sits on the config rather than on each field because of how TypeScript infers a field's parameter. An optional field typed `S & RefuseUndeclared<S>` reads as the union `(S & RefuseUndeclared<S>) | undefined`, and against a union target TypeScript infers `S` from each member of a union value separately and keeps the first. A value that may be a built or a parsed node, `{ $type } & (HoldsTree | { $render })`, then infers as its held-tree member alone and fails. A field typed by the bare parameter infers whole. The mapped config also keeps TypeScript's excess-property check, which an intersection with the config, or one parameter over the whole config, loses. The refusal walks the inferred slots key by key against node `N`'s words (`RefusedWordsAt<N, K>`), not against `Config`, so a refused word names its key and the signature instantiates nothing of the config.
 
 ### `packages/types/src/node-surface.ts::Refusals`
 
@@ -407,7 +407,7 @@ The walk has one termination rule: it opens at most `WalkDepth` lists and config
 
 ### `packages/types/src/node-surface.ts::MemberRefusals`
 
-One member of a union value. A `$type` that is a plain `number` is an untyped node: `` `${number}` `` is assignable to the template of `$type` only when `$type` is `number` itself, the template of an enum member or a numeric literal being one numeral, while a conditional on `number extends Id` cannot tell them apart, since `number` is assignable to any numeric enum member. A node (`NodeMarker`: a source stamp, or a held tree) ends the walk, since its fields are typed storage; a config that names `$render` or `$source` is no node, and is opened. Any other object with a key is opened (`OpenedRefusals`): a list, a config, a config tagged with a kind, and a function carrying config fields, which the coercer reads as a config. An object with no key, a bare function included, and anything that is no object (leaf text, a kind id, `undefined`) holds nothing.
+One member of a union value. A `$type` that is a plain `number` is an untyped node: `` `${number}` `` is assignable to the template of `$type` only when `$type` is `number` itself, the template of an enum member or a numeric literal being one numeral, while a conditional on `number extends Id` cannot tell them apart, since `number` is assignable to any numeric enum member. A node (`NodeMarker`: a source stamp, or a held tree) ends the walk, since its fields are typed storage, once its words are checked (`WordRefusals`); a config that names `$render` or `$source` is no node, and is opened. Any other object with a key is opened (`OpenedRefusals`): a list, a config, a config tagged with a kind, and a function carrying config fields, which the coercer reads as a config. An object with no key, a bare function included, and anything that is no object (leaf text, a kind id, `undefined`) holds nothing.
 
 ### `packages/types/src/node-surface.ts::OpenedRefusals`
 
@@ -419,7 +419,7 @@ The declared configs a config can be: the config members of its declared shape (
 
 ### `packages/types/src/node-surface.ts::Configs`
 
-The members of a declared shape that a config is checked against: its objects that are neither a list, a function nor a node (`NodeMarker`).
+The members of a declared shape that a config is checked against: its objects that are neither a list, a function nor a node (`NodeMarker`), nor hold only a slot's words (`Shaped`).
 
 ### `packages/types/src/node-surface.ts::Tagged`
 
@@ -443,7 +443,7 @@ A list's items walked beside its declared list's items (`ItemOf`). A tuple, whic
 
 ### `packages/types/src/node-surface.ts::ItemOf`
 
-The declared item at an index: a declared tuple's element there, or a declared list's item type.
+The declared item at an index: a declared tuple's element there, or a declared list's item type. A declared type that is not a list hands each item only the words it carries (`WordsOnly`).
 
 ### `packages/types/src/node-surface.ts::IsOneOf`
 
@@ -490,9 +490,9 @@ Each kind's vocabulary flags by stamped kind id, each the plan that tests the fl
 
 Each kind's slot flags by stamped kind id and slot accessor (`slotFlagsOf`): for each flag a kind the slot can hold declares, a `SlotFlagTest`, the types of the kinds that always carry it, which a slot's `is` tests by membership, and the ids of the kinds that carry it by their own slots, whose plans it runs on the node the slot holds; or a `SlotFlagRefusal` naming the kind that declares it through its context, which no plan of the slot's owner can read. A slot that holds a kind-id leaf, an enum member whose fixed text spells the flag, is how the flag is reached at all: the leaf is no node a view returns.
 
-### `packages/types/src/query.ts::StepAnchor`
+### `packages/types/src/portable-build.ts::StepAnchor`
 
-The one anchor vocabulary shared by a portable read test's `via` step and a plan's `child` step: `first`, `last`, or `only`, which reaches the node only when the slot holds exactly one.
+The one anchor vocabulary shared by a portable read test's `via` step, a plan's `child` step and a build table's step (`PortableSlotStep::anchor`), declared beside the table so the pinned emitter's input imports nothing: `first`, `last`, or `only`, which reaches the node only when the slot holds exactly one.
 
 ### `packages/types/src/query.ts::SlotSubject`
 
@@ -512,7 +512,7 @@ The minimum count a query plan requires.
 
 ### `packages/types/src/engine-api.ts::StructureRow`
 
-One kind's structure facts, as the generated types prove them, keyed by slot storage key. The two checks read different fields. On a built node, `verifyStructure` checks `required` (the slot holds a value), `nonEmpty` (the list holds an item), `nodeOnly` (the slot holds a built node, never bare text), `folds` (a node of a fold the slot stores fits one of the grammar kinds the slot holds, read through the fold's own `narrowings`) and `arms` (one arm of the kind's choice admits the slots it fills). On a builder's input, `checkInput` checks `config` (the keys the kind declares) and `lists` (each list's `holes` and `arrival`). A kind with nothing to check has no row.
+One kind's structure facts, as the generated types prove them, keyed by slot storage key. The two checks read different fields. On a built node, `verifyStructure` checks `required` (the slot holds a value), `nonEmpty` (the list holds an item), `nodeOnly` (the slot holds a built node, never bare text), `folds` (a node of a fold the slot stores fits one of the grammar kinds the slot holds, read through the fold's own `narrowings`, whose read may in turn name the folds whose nodes it holds) and `arms` (one arm of the kind's choice admits the slots it fills). On a builder's input, `checkInput` checks `config` (the keys the kind declares) and `lists` (each list's `holes` and `arrival`). A kind with nothing to check has no row.
 
 ### `packages/types/src/engine-api.ts::NodeMethods::$render`
 
@@ -1016,11 +1016,11 @@ The refusals a row adds to `RefusingInput`: `RefuseLoneEmptyList` and `RefuseNum
 
 ### `packages/types/src/node-surface.ts::LeafLiteral`
 
-The type a leaf builder returns (`LeafLiteral<T.Identifier.Bound['$type']>` in a generated factory). It carries the source mark (`HoldsSource`), so a slot admits it (`Admit`) as it admits a built node of the kind, and nothing a placed node has: no `$trivia`, `$equals`, `$with` or `toString`. The read type of the slot keeps the kind's `.Bound` members, which is where trivia is written.
+The type a leaf builder returns (`LeafLiteral<T.Identifier.Bound['$type']>` in a generated factory). It carries the source mark (`HoldsSource`), so a slot admits it (`Admit`) as it admits a built node of the kind, and nothing a placed node has: no `$trivia`, `$equals`, `$with` or `toString`. The read type of the slot keeps the kind's `.Bound` members, which is where trivia is written. `Text` is the literal a word builder was given (its text parameter is `const`), which `WordRefusals` reads against the slot's words; text known only at run time leaves it `string`.
 
 ### `packages/types/src/node-surface.ts::FoldRead`
 
-The read a fold builder's result gives for one slot, from the value its caller passed. A fold is one kind standing for several grammar kinds, and a position narrows its slot type to the grammar kind it holds, so the builder's result has to say exactly what it was given for a position to take it or refuse it. A keyword's text (`'super'`) reads as the kind id the slot stores it under, which `Texts` maps; any other text reads as `Leaf`, the leaf the slot's resolver builds from text (`never` for a strict builder, whose inputs are never text); a node reads as itself, and `SupertypeSurface` then resolves it to its bound form. It distributes over `V`, so a union-typed value reads as the union of its members' reads: a widened `'Y' | 'super'` reads as `Identifier | Super`, and a position that takes only an identifier refuses it. The strict and the loose fold builders both read through it, so the two surfaces agree on what a slot was given.
+The read a fold builder's result gives for one slot, from the value its caller passed. A fold is one kind standing for several grammar kinds, and a position narrows its slot type to the grammar kind it holds, so the builder's result has to say exactly what it was given for a position to take it or refuse it. A keyword's text (`'super'`) reads as the kind id the slot stores it under, which `Texts` maps; any other text reads as `Leaf`, the leaf the slot's resolver builds from text (`never` for a strict builder, whose inputs are never text); a node reads as itself, and `SupertypeSurface` then resolves it to its bound form. A list reads item by item (`FoldReadEach`), whether it is a strict builder's rest parameter, a config's list or a coerced one, and the read is `readonly`, as the kind's own accessor declares it: without that, the kind's bound node would not be assignable to what its builder returns. It distributes over `V`, so a union-typed value reads as the union of its members' reads: a widened `'Y' | 'super'` reads as `Identifier | Super`, and a position that takes only an identifier refuses it. The strict and the loose fold builders both read through it, so the two surfaces agree on what a slot was given.
 
 ### `packages/types/src/node-surface.ts::FoldReadEach`
 
@@ -1053,6 +1053,48 @@ The return of a fold's loose builder for input `I`. The builder hands back a nod
 ### `packages/types/src/node-surface.ts::FoldGiven`
 
 What a fold's loose list builder was given, as `FoldBuilt` reads it: the one argument past a leading options object (`AfterOptions`) when `Options`, else the arguments as given. Given a node of its own kind, alone or after an options object, the builder hands it back unchanged (python's `bareTuplePattern({ delimiter: undefined }, tuple)` returns `tuple`), so its return is that node's type, not a new list holding it.
+
+### `packages/types/src/node-surface.ts::RefusesWords`
+
+Its key, `refusedWords`, is a unique symbol that is declared and never defined, so no object literal can name it. Because the property is optional, every value assigns to a type carrying it and that type assigns back: a read node (whose text is `string`), a built node and run-time text all pass. Only a leaf whose literal text is one of the words is refused, by `WordRefusals`. `Admit`'s `NarrowedKeys` skips the key. Counted as a key, it would make a value read as a full node and lose its narrowed accessors.
+
+The words come from one source, the node's words table (`__refusedWords__`), which the codegen writes from the run-time check's site map. Every surface reads them by slot key: `RefusedWordsAt` where only the words are needed, `WithRefusedWords` on the loose bag's values.
+
+### `packages/types/src/node-surface.ts::WordsAt`
+
+The words a declared type carries under `RefusesWords`' key, as a union of their texts; `never` when it carries none. It distributes over a declared union, so the words of every member that carries some count.
+
+### `packages/types/src/node-surface.ts::WordRefusals`
+
+The refusal of a node value placed where its declared type carries words: a word leaf (`LeafLiteral<Kind, Text>`) whose literal text is one of them gives `'<text>' is a word this slot refuses`, followed by `: <path>` below the top. A leaf whose text is `string` is known only at run time, where the builder checks it, so it refuses nothing here; nor does any other node.
+
+### `packages/types/src/node-surface.ts::RefusedWordsOf`
+
+A node type's words table, the generated `__refusedWords__` member: each word slot's key mapped to the union of words it refuses. A node with no word slot has no table, and the lookups through it give nothing.
+
+### `packages/types/src/node-surface.ts::RefusedWordsAt`
+
+Read by the strict config bag per key (`RefusingConfig`), by positional and list builders and by every `$with` setter. No declared type names a node's `Config`. `NonNullable<T.<Kind>.Config>[key]` in a builder's declared type is instantiated with every instantiation of the builder. It pushes TypeScript's checks of unions over every node past its instantiation limit (TS2589 on csharp), at sites that depend on check order: one project passes while another that reaches the same files fails. The walker treats a declared type that holds only these words as shapeless (`Shaped`) and hands it to a list's items (`WordsOnly`).
+
+### `packages/types/src/node-surface.ts::WithRefusedWords`
+
+Used by the loose bag (`LooseConfigBody`), keyed by each field's slot key. There, the declared type the loose builder's refusal walks is the loose input itself, and loose bags nest, so the words ride on each value rather than beside it. A strict surface hands its refusal `RefusedWordsAt` instead; `ConfigOf` carries no words.
+
+### `packages/types/src/node-surface.ts::CarriedWords`
+
+Puts the words on a value, or on each item of a list or tuple. `undefined` stays bare, so an optional slot's absence carries nothing.
+
+### `packages/types/src/node-surface.ts::Shaped`
+
+A declared type with the members that hold only `RefusesWords`' key removed. `Configs` and `NegativeRefusals` read through it, so a words-only declared type (`RefusedWordsAt`) gives no config shape and no number constraint. A value checked against it is checked for words alone. List setters admit element config bags; read as a shape, a words-only declared type would refuse every bag key as unknown. A declared type that has the key next to members of its own, such as a loose value carrying words, keeps its shape.
+
+### `packages/types/src/node-surface.ts::WordsOnly`
+
+What `ItemOf` gives a list's items when the list's declared type is not a list: the words it carries, alone, or `never`. A rest or list setter and a list builder therefore hand their refusal one `RefusedWordsAt`, with no list-shaped variant, and each item is checked for the slot's words.
+
+### `packages/types/src/node-surface.ts::NarrowedKeys`
+
+The keys `Admit` keeps from a narrowed node, its accessors that a narrowing retyped. It gives `never`, meaning a full node (kept as its `$type` and node marker), when the node has any `_`- or `$`-prefixed, symbol or number key besides its `$type`, its node marker and `RefusesWords`' key. That last key is skipped because a value carrying a slot's words is still the narrowed node it was: counted, it would read as a full node and lose its narrowed accessors.
 
 ### `packages/types/src/engine-api.ts::StructureRow::single`
 
@@ -1154,11 +1196,15 @@ The mount the step carries.
 
 ### `packages/types/src/portable-build.ts::PortableContainer`
 
-A container step: its builder, key, optionality and mount.
+A container step: its builder, its kind where a read tests it, its key, optionality and mount.
 
 ### `packages/types/src/portable-build.ts::PortableContainer::builder`
 
 The container's builder.
+
+### `packages/types/src/portable-build.ts::PortableContainer::kind`
+
+The container's kind, stamped only on the outer container of a seat on a route with `reads`, the one place a read tests it (`readsWhole`). The read keeps such a seat's values whole when the route reads this kind, and otherwise keeps only the values whose own kinds it reads. No other reader asks for a container's kind, so no other container carries it.
 
 ### `packages/types/src/portable-build.ts::PortableContainer::key`
 
@@ -1380,6 +1426,10 @@ A template the arm fills: its member, its pattern and its holes.
 
 A path of build arms, with whether it is the root.
 
+### `packages/types/src/portable-build.ts::PortableBuildPath::scalar`
+
+Set on a path some arm of which reads its `$value` as a number (`PortableBuildArm::scalar`). The portable reader keeps a node there raw, carried as `scalar`, when none of its arms reads a number from it: a number spelling an arm's read refuses, or a kind whose arm has no number shape (`portable-value-unshaped`), such as java's `0`. Stamped once, where the build table writes the path's arms, so the reader and the typed module's raw arms (`exactSlotsOf`) read the same fact.
+
 ### `packages/types/src/portable-build.ts::PortableBuildPath::root`
 
 Whether the path builds at the root, with no holder: true when one of its arms is no holder slot's own, the arm a root build takes. A path whose every arm is built only at its holders' slots (python's suites, `*x`) has no path function, and a root build of it is refused naming the holder slots it builds in.
@@ -1522,7 +1572,7 @@ By delimiter token kind id, the facets of each delimiter token that carry meanin
 
 ### `packages/types/src/portable-build.ts::PortableBuildTable::tokens`
 
-By kind id, the accessors of the slots that can hold a token read by its interior.
+By kind id, the kinds whose read can be kept whole as `opaque`. A lexed token the external scanner makes from no rule of the grammar's own, its interior authored under `renderAs` (`AssembledLexedPattern::renderOnly`), is listed with no accessors: its text can fail that interior, and then it reads verbatim. Each holder of such a token is listed with the accessors of the slots that can hold one: python's `string`, whose `string_start` the scanner reads with a prefix like `bf` outside the prefix enum, and rust's `raw_string_literal`. A token the grammar writes as its own rule is never listed, even when the externals list holds it, as typescript's `escape_sequence` is: no scanner emits one, so its rule is its interior and its text cannot fail it. The portable reader keeps a listed kind's node raw when it, or an item at one of its accessors, reads verbatim, and throws on a verbatim token of a kind not listed (`portableReader`); a kind listed here gains the `opaque` raw arm in its read type.
 
 ### `packages/types/src/portable-build.ts::PortableDelimiterToken`
 
@@ -1611,6 +1661,30 @@ The arm applies when this member holds its `value`, the one word the arm's kind 
 ### `packages/types/src/portable-build.ts::PortablePickTest::list`
 
 In a `spelled` test, that the path declares the member a list: the arm's word is then stated as a one-item list (`spelledValueOf`), so typescript's `default:` is `labels: ['default']`, and the arm's form types the member `readonly ['default']`. Codegen stamps it from the spelled route's declared arity.
+
+### `packages/types/src/portable-build.ts::PortableBranch`
+
+The build table stamps it under the builder's key (`PortableBuildTable::branches`). The table writes it from the same `coOptionalBranchOf` that types the builder's rows as `CoOptionalRows`, so the generated build's split and the type it must satisfy read one answer. The generated build calls such a builder twice over, on whether the needed slot is stated: absent, with every branch key and option it names as `undefined`, after refusing a stated branch slot (`statement.exec: locals needs globals`); present, with the needed slot unguarded, since the test narrows it. Both calls pass one config shape, and each path runs the comparisons the unsplit call ran. A float's exponent is a branch too, spelled from `decimalSpelling`'s parts rather than stated, so its split tests the needed part and refuses nothing.
+
+### `packages/types/src/portable-build.ts::PortableBuildTable::branches`
+
+The optional branch of each builder whose config holds one (`PortableBranch`), by name.
+
+### `packages/types/src/portable-build.ts::PortableSlotStep::anchor`
+
+The anchor a binding's `.` pins on a step that holds a list: `first`, `last` or `only`. The walk takes that item of the list (`anchored`, none for `only` unless the list holds exactly one) before the step's `kinds` filter, so python's `doc` reads the string that opens a body: `def f():⏎    "s"⏎    x` reads `doc: "s"`, and `def f():⏎    x⏎    "s"` reads none, because the first statement is not a string and the filter does not look past it. The table stamps it only on a `many` step that another step follows; a step that ends its route reads the whole list. Where an anchored route takes the first item of a list route of the same arm, that list route is `anchored` (`PortableSlotRoute::anchored`).
+
+### `packages/types/src/portable-build.ts::PortableSlotRoute::anchored`
+
+The slot of the same arm whose anchored route reads this list route's first item, decided when the table is emitted: the other route walks this route's steps and anchors `first` at the step where this route ends, and every later list step it passes anchors `first` or `only`. Python's function, method, property and class bodies carry it on `statements` or `members`, naming `doc`. The read leaves the list's first item out when the named slot read a value, so a docstring is read once, as `doc`. Both builds write the named slot's item first and the list's items after it in one list: the interpreter splices the frame the anchored route built ahead of the list, and the generated build passes it as the list builder's first argument when the slot is given. The two routes share an owner (`conflicts` does not separate them), so a structure states both together. An anchored route that takes any other item of a list route fails the table emitter.
+
+### `packages/types/src/portable-build.ts::PortableSlotRoute::split`
+
+The holder slot whose count divides this route's list slot, decided when the table is emitted: the slot has two routes that one owner of an arm builds together, that reach apart (`reachApart`) and that seat a kind in common, so an item's kind does not tell its place, and this route is the second. The vocabulary declares the count as the path's `split` slot, as rustc_ast keeps a type alias's where clauses (`TyAliasWhereClauses.split`), and a path that declares none fails the table emitter. The read writes the count, the number of items read before this route, when this route reads an item. The interpreter builds the first `split` items through the other route and the rest through this one; with no count stated, the whole list builds through the other route, the place every context accepts. The generated build leaves a slot with two routes to the interpreter.
+
+### `packages/types/src/portable-build.ts::PortableSeat::part`
+
+The vocabulary path whose part a text seat's text reads as, stamped where the bindings say so of the captured kind (`#set! part`). The read gives the seat's text as `{ $path: part, $value: text }`. The build takes only that structure there, its `$value` spelled by the seat's pattern, and refuses bare text. So an arm with a part seat and an arm with a plain text seat of one slot never take each other's values, even where their patterns overlap.
 
 ### `packages/types/src/vocabulary/features/range-expressions/expression.ts::Legacy`
 

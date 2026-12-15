@@ -293,6 +293,80 @@ describe('separatedListBodyInfo: what a consumer builds the list from', () => {
 	});
 });
 
+describe('separatedListBodyInfo: a list whose last position takes a kind of its own', () => {
+	const sym = (name: string) => ({ type: 'SYMBOL', name });
+	const str = (value: string) => ({ type: 'STRING', value });
+	const seq = (...members: unknown[]) => ({ type: 'SEQ', members });
+	const choice = (...members: unknown[]) => ({ type: 'CHOICE', members });
+	const optional = (content: unknown) => choice(content, { type: 'BLANK' });
+	const pairs = { type: 'REPEAT', content: seq(sym('pair'), str(',')) };
+	const last = choice(sym('pair'), sym('rest'));
+	const read = (body: unknown) => separatedListBodyInfo(body as never, symbols);
+
+	it('reads a required last position that adds a kind, then an optional separator, as a tail list with that final position', () => {
+		expect(read(seq(pairs, last, optional(str(','))))).toMatchObject({
+			form: 'tail',
+			repeat: pairs,
+			element: sym('pair'),
+			separatorRule: str(','),
+			trailing: 'optional',
+			final: last,
+			finalKinds: ['rest']
+		});
+	});
+
+	it('reads the same list with no separator after its last position', () => {
+		const info = read(seq(pairs, last));
+		expect(info).toMatchObject({ form: 'tail', final: last, finalKinds: ['rest'] });
+		expect(info!.trailing).toBeUndefined();
+	});
+
+	it('is no list when the last position adds no kind, or does not take the repeated element', () => {
+		expect(read(seq(pairs, sym('pair'), optional(str(','))))).toBeNull();
+		expect(read(seq(pairs, choice(sym('other'), sym('rest')), optional(str(','))))).toBeNull();
+		expect(read(seq(pairs, last, optional(str(';'))))).toBeNull();
+	});
+
+	it('is no list when the kind the last position adds is not a visible symbol', () => {
+		expect(read(seq(pairs, choice(sym('pair'), sym('_rest')), optional(str(','))))).toBeNull();
+		expect(read(seq(pairs, choice(sym('pair'), str('**')), optional(str(','))))).toBeNull();
+	});
+});
+
+describe('separatedListBodyInfo: a terminated list beside a lone element written without its separator', () => {
+	const sym = (name: string) => ({ type: 'SYMBOL', name });
+	const str = (value: string) => ({ type: 'STRING', value });
+	const seq = (...members: unknown[]) => ({ type: 'SEQ', members });
+	const choice = (...members: unknown[]) => ({ type: 'CHOICE', members });
+	const optional = (content: unknown) => choice(content, { type: 'BLANK' });
+	const item = choice(sym('word'), sym('rest'));
+	const terminated = seq(seq(item, str(',')), { type: 'REPEAT', content: seq(item, str(',')) }, optional(item));
+	const read = (body: unknown) => separatedListBodyInfo(body as never, symbols);
+
+	it('reads the choice as the terminated list, naming the lone kind that spells no separator', () => {
+		expect(read(choice(terminated, sym('rest')))).toMatchObject({
+			form: 'terminated',
+			element: item,
+			separatorRule: str(','),
+			flatMembers: terminated.members,
+			singleElementNoTrailingKinds: ['rest']
+		});
+	});
+
+	it('reads the lone arm in either position', () => {
+		expect(read(choice(sym('rest'), terminated))).toMatchObject({ form: 'terminated', singleElementNoTrailingKinds: ['rest'] });
+	});
+
+	it('is no list when the lone arm is not an element kind, or no arm is a terminated list', () => {
+		expect(read(choice(terminated, sym('other')))).toBeNull();
+		expect(read(choice(seq(item, { type: 'REPEAT', content: seq(str(','), item) }), sym('rest')))).toBeNull();
+	});
+
+	it('reads a terminated list on its own with no lone kind', () => {
+		expect(read(terminated)!.singleElementNoTrailingKinds).toBeUndefined();
+	});
+});
+
 describe('hiddenChoiceClass', () => {
 	it('reads a precedence-wrapped arm by its core, so the DSL rule and the resolved rule get one class', () => {
 		const sym = (name: string) => ({ type: 'SYMBOL', name });

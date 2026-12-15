@@ -3,6 +3,7 @@ import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
 import { widenSlotInputs } from '../factories.ts';
 import { storageNodeOf } from '../../compiler/model/node-map.ts';
+import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 
 const upstream = {
 	extras: '/\\s/',
@@ -17,7 +18,8 @@ const upstream = {
 	].join(', ')
 };
 
-const modelOf = async () => assemblePredicted(await evaluateTempGrammar(upstream, '')).nodeMap;
+const assembledOf = async () => assemblePredicted(await evaluateTempGrammar(upstream, ''));
+const modelOf = async () => (await assembledOf()).nodeMap;
 
 describe('a slot that splices a materialized hidden rule takes its envelope', () => {
 	it('stamps the spliced slots and not the alias site that holds the envelope itself', async () => {
@@ -32,8 +34,9 @@ describe('a slot that splices a materialized hidden rule takes its envelope', ()
 	});
 
 	it('widens a single slot by the envelope and a repeated slot by its elements', async () => {
-		const nodeMap = await modelOf();
-		expect(widenSlotInputs('C', nodeMap.nodes.get('pair')!, nodeMap)).toBe('WidenSlots<C, { "left": Admit<T.E>; "right": Admit<T.E> }>');
-		expect(widenSlotInputs('C', nodeMap.nodes.get('list')!, nodeMap)).toBe('WidenSlots<C, {}, { "items": Admit<T.E> }>');
+		const { nodeMap, generatedIdTables } = await assembledOf();
+		const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
+		expect(widenSlotInputs('C', nodeMap.nodes.get('pair')!, nodeMap, kindEntries)).toBe('WidenSlots<C, { "left": Admit<T.E>; "right": Admit<T.E> }>');
+		expect(widenSlotInputs('C', nodeMap.nodes.get('list')!, nodeMap, kindEntries)).toBe('WidenSlots<C, {}, { "items": Admit<T.E> }>');
 	});
 });

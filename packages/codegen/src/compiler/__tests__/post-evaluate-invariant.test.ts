@@ -147,6 +147,7 @@ describe('post-evaluate invariant', () => {
 				// Nested-alias polymorph metadata — populated by alias() in transform.
 				'polymorphVariants',
 				'splitFrom',
+				'clones',
 				'leadFrom',
 				'bindingEffects',
 				// refine() form metadata — populated per ADR-0010 phase 2.

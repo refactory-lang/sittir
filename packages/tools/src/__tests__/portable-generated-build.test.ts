@@ -13,7 +13,7 @@ const STORAGES = ['object', 'arena'] as const;
 
 const INTERPRETER_REFUSES: Readonly<Record<string, readonly string[]>> = { python: ['declaration.member.property.getter', 'declaration.member.method.static'] };
 
-const UNGENERATED_CEILINGS: Readonly<Record<(typeof GRAMMARS)[number], number>> = { python: 348, rust: 603, typescript: 542 };
+const UNGENERATED_CEILINGS: Readonly<Record<(typeof GRAMMARS)[number], number>> = { python: 348, rust: 607, typescript: 542 };
 
 const NOT_GENERATED = /: (\S+) is not generated$/;
 
@@ -572,9 +572,43 @@ describe('a path the generated build leaves out names the cause it meets', () =>
 		['rust', 'modifier.visibility.public.internal', 'a preset at visibilityModifierPubScope.content passes the step at visibilityModifierPubScope, which is mounted, not a plain slot'],
 		['rust', 'modifier.visibility.public.restricted', "scope's step at visibilityModifierPubScope is mounted, not a plain slot"],
 		['java', 'declaration.member.field.private', "flag static's preset is not one keyword"],
-		['typescript', 'declaration.type.interface', 'arm 321 fills one slot twice']
+		['typescript', 'declaration.type.interface', 'arm 321 fills one slot twice'],
+		['python', 'clause.catch', 'arm 165 builds type through more than one form'],
+		['typescript', 'expression.lambda', 'arm 253 builds parameters through more than one form'],
+		['python', 'element.resource', 'a container at content with no builder of its own'],
+		['rust', 'declaration.function', 'a container at content with no builder of its own'],
+		['typescript', 'declaration.member.method.signature.public', 'a seat at name with flag-built contents'],
+		['typescript', 'type.function', "parameters's step at formalParametersElementsReceiverGroup is seated, not a plain slot"],
+		['typescript', 'statement.export', "exportClause's step at content is mounted, not a plain slot"]
 	] as const)('%s: %s', (grammar, path, cause) => {
 		expect(unfitCauseOf(grammar, path)).toBe(cause);
+	});
+});
+
+describe("a route's generated build places only what its read keeps", () => {
+	it.each([['a bare text', 'x'], ['an expression', { $path: 'expression.call', function: 'f', arguments: [] }]] as const)(
+		"python declaration.function refuses %s in its docstring, as the interpreter does",
+		async (_, doc) => {
+			using engine = await createEngine(await languageByName('python'), { api: 'strict' });
+			const runtime = await portableRuntime(engine);
+			const generated = scopeBuilders(engine, (await generatedBuild('python')) as object);
+			const structure = { $path: 'declaration.function', name: 'f', parameters: [], doc, statements: [] } as unknown as PortableStructure;
+			const run = functionAt(generated, 'declaration.function') as PathFunction;
+			expect(outcomeOf(() => engine.render(run(structure) as never).toString())).toHaveProperty('error');
+			expect(outcomeOf(() => engine.render(runtime.build(structure) as never).toString())).toHaveProperty('error');
+		}
+	);
+
+	it('python statement.if refuses a block in the else seat its read keeps only an elif from, as the interpreter does', async () => {
+		using engine = await createEngine(await languageByName('python'), { api: 'strict' });
+		const runtime = await portableRuntime(engine);
+		const generated = scopeBuilders(engine, (await generatedBuild('python')) as object);
+		const run = functionAt(generated, 'statement.if') as PathFunction;
+		const structure = (alternative: unknown) => ({ $path: 'statement.if', condition: 'a', statements: ['x'], alternative }) as unknown as PortableStructure;
+		const block = structure([{ $path: 'statement.block', statements: ['y'] }]);
+		expect(outcomeOf(() => engine.render(run(block) as never).toString())).toHaveProperty('error');
+		expect(outcomeOf(() => engine.render(runtime.build(block) as never).toString())).toHaveProperty('error');
+		expect(outcomeOf(() => engine.render(run(structure(['y'])) as never).toString())).toEqual({ text: 'if a:\n    x\nelse:\n    y\n' });
 	});
 });
 

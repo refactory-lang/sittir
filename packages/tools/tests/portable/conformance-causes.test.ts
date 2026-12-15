@@ -81,6 +81,10 @@ describe('portable conformance causes', () => {
 		).toBe('untyped reader');
 	});
 
+	it("counts a kind's view type alias that references itself as a circular alias", () => {
+		expect(causeOf(`${MODULE}(397,6): error TS2456: Type alias 'VK_ChannelTypeBidirectional' circularly references itself.`)).toBe('circular alias');
+	});
+
 	it('counts a fit check as context fill, and an error elsewhere as outside', () => {
 		expect(causeOf(`${MODULE}(40,13): error TS2344: Type '"bool"' does not satisfy the constraint 'Abstract<Ctx>'.`)).toBe('context fill');
 		expect(causeOf("packages/common/src/metrics.ts(13,31): error TS2591: Cannot find name 'node:fs'.")).toBe('outside');

@@ -94,7 +94,7 @@ The handle a parsed tree is bound to: an `EngineHandle` that also carries the en
 
 ### `packages/common/src/engine-scope.ts::hydrateStored`
 
-A coordinate a built node stores, as the parsed node it names: the coordinate's tree token selects the engine that read it, and that engine's generated `hydrate` reads and wraps it, so what a built holder, a parsed holder and a query return are `$equals` one another. Any other value passes through unchanged. A coordinate is refused rather than returned raw: one that holds no token (a copy, `assertHoldsTree`), one whose engine was disposed or whose tree was released (the message names the tree), and one read through an engine of another language. A factory resolves a list owner's read stub through it before sizing the list, the builder accessors through `hydrateStoredSlot` and `hydrateStoredSlots`, and a trivia reader through `hydrateTriviaEntry`.
+A coordinate a built node stores, as the parsed node it names: the coordinate's tree token selects the engine that read it, and that engine's generated `hydrate` reads and wraps it, so what a built holder, a parsed holder and a query return are `$equals` one another. Any other value passes through unchanged. A coordinate is refused rather than returned raw: one that holds no token (a copy, `assertHoldsTree`), one whose engine was disposed or whose tree was released (the message names the tree), and one read through an engine of another language. A factory resolves a list owner's read stub through it before sizing the list, a built node's slots through `objectSlot` and `objectSlots`, and a trivia reader through `hydrateTriviaEntry`.
 
 ### `packages/common/src/utils.ts::isNodeValue`
 
@@ -116,21 +116,13 @@ The one write-back for a single slot: the slot's value hydrated by `hydrateOne`,
 
 `hydrateSlotBy` for a list slot: every item hydrated once, the slot then holding the frozen items (`hydratedLists`). A slot that holds one element rather than an array goes through `hydrateSlotBy`.
 
-### `packages/common/src/utils.ts::hydrateSlotWith`
+### `packages/common/src/stored-slot.ts::hydrateSlotWith`
 
 A wrapped node's single-slot accessor: `hydrateSlotBy` with `hydrateWith`.
 
-### `packages/common/src/utils.ts::hydrateSlotsWith`
+### `packages/common/src/stored-slot.ts::hydrateSlotsWith`
 
 A wrapped node's list-slot accessor: `hydrateSlotsBy` with `hydrateWith`.
-
-### `packages/common/src/stored-slot.ts::hydrateStoredSlot`
-
-A built node's single-slot accessor: `hydrateSlotBy` with `hydrateStored`, so a coordinate it stores becomes the node every route returns.
-
-### `packages/common/src/stored-slot.ts::hydrateStoredSlots`
-
-A built node's list-slot accessor: `hydrateSlotsBy` with `hydrateStored`.
 
 ### `packages/common/src/tree-token.ts::registerTree`
 
@@ -479,10 +471,6 @@ The items of one list-valued input, read from a builder's arguments for the list
 
 A strict builder's storage for a boolean-keyword slot: bare text (a string or a bigint) is stored as given, so a `'runtime'` engine's verifier refuses it as `a boolean` and the native decode refuses it at render. Every other value stores as `coerceBooleanKeywordStorage` stores it. The loose surface stores keyword text through `coerceBooleanKeywordStorage` itself, so `'mut'` still reads as `true` there.
 
-### `packages/common/src/runtime.ts::rejectKeywordText`
-
-`rejectKeywordText(value, where, word, keywords)` throws `<where>: '<text>' is this slot's keyword` when the value is a word-kind node (`$type === word`) whose `$text` is one of `keywords`. Arrays are checked element-wise and every other value, including another leaf kind with the same text, passes through unchanged. The loose surface never reaches it with a keyword spelling, because its keyword extraction stores the arm's kind id first.
-
 ### `packages/common/src/runtime.ts::admitAliasContent`
 
 The runtime half of `aliasContentAdmission`: it maps arrays element-wise, reads a value's id from its `$type` (or the value itself when it is a stored kind id), and builds the alias for the first row whose ids contain it.
@@ -804,10 +792,6 @@ Whether a build arm accepts a text value: the arm carries `content`, or the arm 
 ### `packages/common/src/portable/facts.ts::entriesHolding`
 
 The read entries that hold for a value, every condition of each (`conditionHolds`), less those another holding entry refines (`portablePathHasFacts`), in entry order. The classifier reads a value as the first one's path. Codegen's family coverage check (`covered.ts::familyCoverageOf`) runs it over each case a kind's slots allow, so a family path it finds covered is one the classifier never returns.
-
-### `packages/common/src/portable/facts.ts::buildsOnlyItem`
-
-Whether a route builds a list slot's only item: the slot's declared arity is a list (`list`) and the route's form holds one node. A one-item list builds through the route its item's kind takes. Beside a route that holds the list, such a route seats only the kinds its bindings capture names (an `else` holding one `if`), and any other value builds through the list form. Where no route of the slot holds the list, a list of any other length has no form and is refused: rust's `else` holds one block or one `if`, and typescript's `catch` and a type parameter's bound are one node each. Where the slot is required and no container on the way to it may be left out, the list always holds its one item, so codegen stamps the route `nonEmpty` and the interpreter refuses `[]` by the slot's name, as it does for a list the grammar requires non-empty: typescript's `case x:` labels, go's type parameter bounds and java's method parameters. The interpreter's owner choice, the build table's undecided-owner check and its `nonEmpty` stamp read it here. The generated build's emitter keeps the same one-line test, since the pinned emitter imports nothing from `@sittir/common`; the generated-build parity test holds the two equal.
 
 ### `packages/common/src/portable/facts.ts::readsEmptyWhenAbsent`
 
@@ -1569,7 +1553,7 @@ A render handle whose text and save are the wrapped render's, written through `w
 
 ### `packages/common/src/verify-structure.ts::checkRow`
 
-One kind's structure row checked against one node's stored values: its required slots, its single-valued and non-empty lists, its `final` list rule (`checkFinal`), its node-only slots (`rejectNonNode` and `rejectForeignKind`), its boolean, kind id and text slots (`requireScalar`), each node of a fold it stores at a narrowed position (`checkFoldPlacement`, against the fold's own row in `table`), and its choice of arms (`checkArms`). `verifyStructure` runs it on each object node it walks; a record builder runs it on the values it is about to write (`storedVerifierOf`).
+One kind's structure row checked against one node's stored values: its required slots, its single-valued and non-empty lists, its `final` list rule (`checkFinal`), its node-only slots (`rejectNonNode` and `rejectForeignKind`), its boolean, kind id and text slots (`requireScalar`), each node of a fold it stores at a narrowed position (`placementMisfit`, against the fold's own row in `table`, thrown after the slot's label), and its choice of arms (`checkArms`). `verifyStructure` runs it on each object node it walks; a record builder runs it on the values it is about to write (`storedVerifierOf`).
 
 ### `packages/common/src/engine-scope.ts::dispatched`
 
@@ -1693,7 +1677,7 @@ Whether a node is read as the given path.
 
 ### `packages/common/src/portable/build.ts::portableBuilder`
 
-Returns the portable builder for a structure, built from the build context. Given an empty list for a slot whose every route in the picked arm is `nonEmpty`, where the arm has no `owners`, it refuses it as `<path>: <slot> requires at least one element`; in an arm with owners an empty list is left out, and the owner that builds without it builds. An empty list leaves out the first container on its route that may be left out, unless a step before it names an `empty` form, which it builds at that step instead, except on an `emptyContainer` route, where it builds that container empty and only an absent slot leaves it out. Where `readsEmptyWhenAbsent` holds, an absent slot builds as `[]`, in the arm pick and the slot's placement alike. A number given to a slot with a count seat is placed as it is, the count its builder stores, not taken as a scalar node. Admitting a bare number and placing it ask the same predicate (`seatTakes`). A merge mount builds its holder's kind from the slots routed through it, so it refuses a value set at the key it seats that kind at beside them, in either order: with the value held first, a route through the mount has no route beside the other slots; with the mount merged first, setting the key is refused. A structure whose slots hold the values an arm's `spelled` tests name is picked only among those arms. Where none of them sits (at the root, or in a seat that holds none of them), it is refused as `<path>'s <slot> "<value>" builds only in its holder's <slots> slot`, rather than built by another arm. `<slots>` names the slots whose seats hold one of those arms.
+Returns the portable builder for a structure, built from the build context. Given an empty list for a slot whose every route in the picked arm is `nonEmpty`, where the arm has no `owners`, it refuses it as `<path>: <slot> requires at least one element`; in an arm with owners an empty list is left out, and the owner that builds without it builds. An empty list leaves out the first container on its route that may be left out, unless a step before it names an `empty` form, which it builds at that step instead, except on an `emptyContainer` route, where it builds that container empty and only an absent slot leaves it out. Where `readsEmptyWhenAbsent` holds, an absent slot builds as `[]`, in the arm pick and the slot's placement alike. A number given to a slot with a count seat is placed as it is, the count its builder stores, not taken as a scalar node. Admitting a bare number and placing it ask the same predicate (`seatTakes`). A route with `reads` admits only a value its read keeps: one whose kind as placed (`kindOf`: a structure's arm, a token, a text's leaf, a node's own) the route reads, or one a seat holds whose outer container the route reads whole (`readsWhole`). So python's docstring refuses the text `"x"`, which would build an identifier the read never takes as the doc, naming the slot and its seat; and a structure the seats take but the read does not keep is refused by its path, not as a form that builds no such structure. The generated build narrows each such route's seats the same way when it is emitted. A merge mount builds its holder's kind from the slots routed through it, so it refuses a value set at the key it seats that kind at beside them, in either order: with the value held first, a route through the mount has no route beside the other slots; with the mount merged first, setting the key is refused. A structure whose slots hold the values an arm's `spelled` tests name is picked only among those arms. Where none of them sits (at the root, or in a seat that holds none of them), it is refused as `<path>'s <slot> "<value>" builds only in its holder's <slots> slot`, rather than built by another arm. `<slots>` names the slots whose seats hold one of those arms. A structure given on its own that states a flag a container of its kind sets builds in that container, as it would in a seat that holds it there. The root picks among the chains `flagContainersOf` gives for the arm's kind as `seatOf` picks a seat, taking the chain that sets exactly the container flags the structure states, and a structure that states none of them builds bare. Rust's `#![allow(x)]` reads `attribute` with `inner` and builds back through the inner attribute item. Among an arm's owners, a route through the form a flag's preset places fits only with that flag stated, and a route through another form at that step only without it (`flagFormOf`): rust's `{ implements, $flags: ['negative'] }` builds the negative clause and `{ implements }` the positive one, where both owners take the same slots. A list no one route admits whole is split across routes that reach apart (`reachApart`): each item goes to the first route, in stated order, whose seat holds it, and each route keeps its items' order, so a list read from two grammar slots builds back into both, and an item stated out of order builds where its kind sits and reads back in stated order. Where the routes hold one kind and the slot's second route carries the holder's count (`PortableSlotRoute::split`), a structure that states the count builds that many items through the first route and the rest through the second; a count that is no index into the list is refused by the count's name, and with none stated the whole list builds through the first route. The count is no slot of its own, so it picks no route. A slot an `anchored` list route names is placed before the other slots, and the list writes the item that slot's route built ahead of its own items: python's `{ doc, statements: ['x'] }` builds the docstring, then `x`.
 
 ### `packages/common/src/portable/build.ts::seatTakes`
 
@@ -1783,6 +1767,10 @@ Whether a structure states a member as an arm's `spelled` test spells it: the wo
 
 Whether a seat holds a node of kind id `kind`: the seat lists the kind, or the kind is a fold whose members (the build table's `folds`) include one the seat lists. The portable build places a value by `seatTakes` first and falls back to the first seat that holds its kind, so a fold's node finds the seat of the kind it builds as.
 
+### `packages/common/src/portable/facts.ts::partIs`
+
+Whether a value is one part of the given path: a structure of that `$path` with a string `$value`. The interpreter's seat test and the generated builders' arm tests and slot converters share it.
+
 ### `packages/common/src/portable/read.ts::PortableCarry`
 
 What a read carries past the structure: unclaimed, a scalar or text, or a set of flags.
@@ -1801,11 +1789,19 @@ The callback that receives each carried node and what it carries.
 
 ### `packages/common/src/portable/read.ts::PortableReadContext`
 
-What the portable reader needs: the build table, the classifier, the flag and text readers, and the flags per kind.
+What the portable reader needs: the grammar's name, the build table, a kind's name, the classifier, the flag and text readers, and the flags per kind.
+
+### `packages/common/src/portable/read.ts::PortableReadContext::language`
+
+The grammar's name, which a defect in the interior read names (`portableReader`).
 
 ### `packages/common/src/portable/read.ts::PortableReadContext::table`
 
 The build table.
+
+### `packages/common/src/portable/read.ts::PortableReadContext::kindName`
+
+A kind id's name, or undefined, which a defect in the interior read names (`portableReader`). The runtime passes the engine's `trivia.kindName`.
 
 ### `packages/common/src/portable/read.ts::PortableReadContext::classify`
 
@@ -1825,11 +1821,11 @@ The text of a value, or undefined.
 
 ### `packages/common/src/portable/read.ts::portableReader`
 
-Returns the portable reader that turns a node into a structure, given the read context. A route with `reads` keeps a walked item whose own kind it lists or whose seated value's kind it lists, so python's `Point(1, x=2)` reads `1` as an argument and `x=2` as a field from the one list of case patterns. A list slot of a reading arm that holds nothing reads `[]`, except a slot some route of the arms stamps `emptyContainer`, which keeps an empty container apart from a missing one: it reads `[]` only through a stamped route whose container is present, and is left absent otherwise. `if (a) {}` reads no `alternative`, and `if (a) {} else {}` reads `alternative: []`. A member a reading arm's `spelled` test names reads as that test's text, a one-item list of it where the member is a list (`spelledValueOf`). Where a set flag's plan steps into a holder (`flagHolders`), each holder item no set flag's text claims must be read by a chosen route or matched by a preset of the reading arms or the set flags. An item with meaningful text that neither reads makes the read unread at the holder's slot, so the node is kept whole: `public abstract class A {}` is kept rather than read as `abstract` without `public`, while `abstract class A {}` still reads `$flags: ['abstract']`.
+Returns the portable reader that turns a node into a structure, given the read context. A route with `reads` keeps a walked item whose own kind it lists or whose seated value's kind it lists, so python's `Point(1, x=2)` reads `1` as an argument and `x=2` as a field from the one list of case patterns. A slot whose routes reach two grammar slots (`reachApart`), each reading a list whether or not the slot declares its arity, reads every fitted route's items into the one list, each part read with its own route's seats, in the order the routes are stated: where an associated type's inline bounds and its where clause both route `bounds`, `type Item: Debug where Self: Sized` reads `bounds: [Debug, predicate]`. A slot with one candidate route reads it alone. Where a route of the slot carries the holder's count (`PortableSlotRoute::split`) and reads an item, the read writes that count, the number of items read through the routes before it: rust's `type A<U> where U: C = B<U> where U: D;` reads `bounds: [U: C, U: D]` and `split: 1`, and with no leading clause `split: 0`. When the node's own arms leave a slot with no fitted value, the arms of the other kinds under its fold at that path (`table.folds`) are tried too, and a fitted value from them is taken: a fold whose display is claimed stamps every kind under it with the display's id, so a member's form, such as one whose slot holds a container, is told only by where its values sit. A node its own arms fit tries nothing more. Take a seat whose container sets a flag. Its value may sit there without that container, but a node of the container's own kind is not taken bare, even where the seat's kinds hold that kind. Instead it is read through the container, as its element with the container's flag. A container whose element set holds the container itself therefore unwraps: rust's `#![allow(x)]` reads `attribute` with `$flags: ['inner']` even when its seat lists `inner_attribute_item` too. A container that sets no flag is read whole where its seat holds its kind (go's `chan chan T`). A chosen list route that is `anchored` leaves out its first item when the slot it names read a value, so python's docstring reads as `doc` and not again as the first of `statements`. A list slot of a reading arm that holds nothing reads `[]`, except a slot some route of the arms stamps `emptyContainer`, which keeps an empty container apart from a missing one: it reads `[]` only through a stamped route whose container is present, and is left absent otherwise. `if (a) {}` reads no `alternative`, and `if (a) {} else {}` reads `alternative: []`. A member a reading arm's `spelled` test names reads as that test's text, a one-item list of it where the member is a list (`spelledValueOf`). Where a set flag's plan steps into a holder (`flagHolders`), each holder item no set flag's text claims must be read by a chosen route or matched by a preset of the reading arms or the set flags. An item with meaningful text that neither reads makes the read unread at the holder's slot, so the node is kept whole: `public abstract class A {}` is kept rather than read as `abstract` without `public`, while `abstract class A {}` still reads `$flags: ['abstract']`. A kind the table lists under `tokens` (`PortableBuildTable::tokens`) is kept raw, carried as `opaque`, when its node, or an item at one of its listed accessors, reads verbatim: python's `bf"a"` keeps its `string` whole. A verbatim token of a kind the table does not list is a defect in the interior read, since the grammar writes that token as its own rule and its text cannot fail it, so the read throws, naming the grammar (`language`), the token's kind (`kindName`) and its text.
 
 ### `packages/common/src/portable/read.ts::Hop`
 
-One step of a portable read route: the key it reads and the build it names, when it names one.
+One step of a portable read route: the key it reads, the stored slot it reads instead where a claimed wrapper holds it, the build it names when it names one, the kinds it enters, and its anchor. The walk takes the anchored item of a list (`anchored`) before it filters by kind, and walks every later step from each item it keeps.
 
 ### `packages/common/src/portable/read.ts::readRoutesOf`
 
@@ -1883,7 +1879,7 @@ Spells a number in a builder's decimal parts, scientific or not, or returns `und
 
 ### `packages/common/src/stored-slot.ts::storedSlotRead`
 
-The slot `accessor` of a node whose own slot is stored under `storage`, as the tree stores it and not as a hoisted accessor returns it: the native read when the node's tree registered one, the record view's accessor for a record position (only hoisted slots have a native read), else what a built node stores under `storage`, hydrated, and `undefined` when it stores none. `many` picks the list read; it defaults to whether the stored value is an array. The portable reader and the classifier read claimed wrappers through it.
+The slot `accessor` of a node whose own slot is stored under `storage`, as the tree stores it and not as a hoisted accessor returns it: the native read when the node's tree registered one, the record view's accessor for a record position (only hoisted slots have a native read), else what an object node stores under `storage`, hydrated as its accessor hydrates it (`objectSlot`, `objectSlots`), and `undefined` when it stores none. A slot keeps what its first read hydrates, so this read and the accessor must hydrate alike: a parsed node's stored children are native data until one of them wraps them. A parsed object node (one that holds its read tree) has no native read, so it is not looked up. `many` picks the list read; it defaults to whether the stored value is an array. The portable reader and the classifier read claimed wrappers through it.
 
 ### `packages/common/src/hoist-read.ts::HoistHop`
 
@@ -1969,21 +1965,21 @@ The sides a source holder's leaf view holds, when the copy took that view's lite
 
 `$text` of an object leaf. A built leaf's view answers its literal's text (`LEAF_TEXT`). A parsed leaf answers the text of the data it was read from (`[INPUT]`, `textOf`); it reads the held data because `textOf` of the node itself calls `$text`.
 
-### `packages/common/src/utils.ts::objectSlot`
+### `packages/common/src/stored-slot.ts::objectSlot`
 
-Slot `key` of an object node as its kind's shared accessor reads it, tested on each call by whether the node holds the tree it was read from (`[READ_TREE]`). A parsed node hydrates the slot through the generated `hydrate` of the engine its tree is bound to (`hydrateOn`, looked up only when a value is wrapped); a built node hydrates its stored value (`hydrateStoredSlot`). Either way the result is written back into the slot. It lives here, not in a grammar's modules, so the objects module that holds the shared members imports nothing from its wrap module.
+Slot `key` of an object node as its kind's shared accessor reads it, tested on each call by whether the node holds the tree it was read from (`[READ_TREE]`). A parsed node hydrates the slot through the generated `hydrate` of the engine its tree is bound to (`hydrateOn`, looked up only when a value is wrapped); a built node hydrates its stored value (`hydrateStored`), so a coordinate it stores becomes the node every route returns. Either way the result is written back into the slot. It is the one place that choice is made: every read of an object node's slot, the stored read's included, comes through it. It lives here, not in a grammar's modules, so the objects module that holds the shared members imports nothing from its wrap module.
 
-### `packages/common/src/utils.ts::objectSlots`
+### `packages/common/src/stored-slot.ts::objectSlots`
 
 `objectSlot` for a slot that holds a list: each stored item hydrated the same way, parsed or built.
 
 ### `packages/common/src/utils.ts::objectHop`
 
-One hop of an object node's hoisted read: the wrapper's slot, read the way the wrapper's own origin reads it. A parsed wrapper reads it through its tree (`objectSlot`, `objectSlots`); a built one, or an arena view placed in a built node, reads it as `storedSlotRead` does.
+One hop of an object node's hoisted read: the wrapper's slot, read the way the wrapper's own origin reads it, parsed, built or an arena view placed in a built node (`storedSlotRead`).
 
 ### `packages/common/src/utils.ts::holdBuiltItems`
 
-Fills a built object-storage list's index slots from the elements stored under `key`, hydrated as its items accessor hydrates them (`hydrateStoredSlots`), so `list[i]`, iteration and the accessor hand back the same object, a placed leaf's view included; with a wrapper, an index slot holds a wrapper that carries only its content as that content (`collapseWrapper`). A list storing nothing under `key` gets no index slots. Because the slots are plain data a node holds from its build, a placed leaf's view is made here, at build, not on first read.
+Fills a built object-storage list's index slots from the elements stored under `key`, hydrated as its items accessor hydrates them (`objectSlots`), so `list[i]`, iteration and the accessor hand back the same object, a placed leaf's view included; with a wrapper, an index slot holds a wrapper that carries only its content as that content (`collapseWrapper`). A list storing nothing under `key` gets no index slots. Because the slots are plain data a node holds from its build, a placed leaf's view is made here, at build, not on first read.
 
 ### `packages/common/src/verify-structure.ts::checkHoisted`
 
@@ -2021,13 +2017,13 @@ Walks one slot value. An array is walked item by item. An object is verified onl
 
 The values a builder's arguments give one slot: the config key for a slot that arrives by key, else the list items as the generated builder finds them (`listInput`). The hoisted-kind check and the fold placement check read a slot's values through it.
 
-### `packages/common/src/verify-structure.ts::checkFoldPlacement`
+### `packages/common/src/verify-structure.ts::placementMisfit`
 
-The run-time half of a fold position: a node of the fold stored at a slot that holds it narrowed must fit one of the grammar kinds the slot holds, read through the fold row's `narrowings`. Anything else placed there (another kind, a coordinate, text) is not its concern. A misfit throws naming the slot, the grammar kinds it holds, the fold and the first read that does not fit (`field_declaration.type: holds scoped_type_identifier, which this qualified_identifier is not: its name holds super`). It runs from `checkRow` on what a builder or a setter stores, so a positional argument and a `$with` value are checked as a config key is, and only in the `'runtime'` mode; the types refuse the same placement at compile time.
+The run-time half of a fold position: why a node of the fold `[fold, held]` names, stored at a slot or held by a narrowed read, does not fit one of the grammar kinds `held` names, read through the fold row's `narrowings`, or `undefined` when it fits. Anything else placed there (another kind, a coordinate, text) is not its concern. The reason names the grammar kinds, the fold and the first read that does not fit; `checkRow` throws it after the slot's label (`field_declaration.type: holds scoped_type_identifier, which this qualified_identifier is not: its name holds super`), and `readMisfit` gives it under the read that holds the node, so a nested misfit names each step. It runs on what a builder or a setter stores, so a positional argument and a `$with` value are checked as a config key is, and only in the `'runtime'` mode; the types refuse the same placement at compile time.
 
 ### `packages/common/src/verify-structure.ts::readMisfit`
 
-Why one read of a placed fold node does not fit a narrowing, or `undefined` when it does. The read goes through the node's accessor, so it is the same in object and arena storage; an absent read fits unless the grammar kind requires it, and each item of a list read, a node or a kind id, must be a member of one of the admitted kinds.
+Why one read of a placed fold node does not fit a narrowing, or `undefined` when it does. The read goes through the node's accessor, so it is the same in object and arena storage; an absent read fits unless the grammar kind requires it, an empty list is refused where it does, and each item of a list read, a node or a kind id, must be a member of one of the admitted kinds. A read that names folds of its own (its fourth element, a list of `[fold, held]`) also places each node of them it holds (`placementMisfit`), so a narrowing whose slot holds another narrowing of a fold is checked at every depth.
 
 ### `packages/common/src/verify-structure.ts::checkArms`
 
@@ -2036,6 +2032,10 @@ A structure row's `arms` checked against one node's stored values: every slot th
 ### `packages/common/src/verify-structure.ts::fillsSlot`
 
 Whether a stored value fills its slot, for `checkArms`: any value but undefined, null, `false`, a count of 0 and an empty list. A builder stores an absent list as `[]`, and a flag that is off and a count of 0 hold no token, so none of them puts the node in an arm.
+
+### `packages/common/src/verify-structure.ts::NarrowingRead`
+
+One read of a fold's narrowing as the structure table holds it, `[accessor, kinds, required, fold?]`, taken from `@sittir/types`' `StructureRow['narrowings']`: what `readMisfit` checks.
 
 ### `packages/common/src/equals.ts::nodeEquals`
 

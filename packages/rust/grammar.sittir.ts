@@ -397,6 +397,10 @@ export default grammar(enrich(base), wire({
 			'0/1/0/0': field('byte'),
 			'0/2/0/0': field('byte'),
 			'0/3/0/0': field('byte'),
+			'0/0/0/2/1': field('content'),
+			'0/1/0/2/1': field('content'),
+			'0/2/0/2/1': field('content'),
+			'0/3/0/2/1': field('content'),
 			'1/0/0': field('byte')
 		},
 		escape_sequence: {
@@ -723,7 +727,8 @@ export default grammar(enrich(base), wire({
 			'_pattern',
 			'impl_item',
 			'reference_expression'
-		]
+		],
+		'portable-kind-unclaimed': ['impl_item_negative_clause', 'impl_item_positive_clause']
 	},
 	rules: {
 		_pattern: reauthored('alias-shape', ($) => choice($._pattern_no_top_alt, $.or_pattern)),

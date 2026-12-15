@@ -6,6 +6,6 @@ export namespace Literal {
 		// claimed by r
 		readonly $path: K;
 		readonly byte?: Flag;
-		readonly content?: Slot<G, K, 'content', string>;
+		readonly content?: Slot<G, K, 'content', string | V.Literal.String.Escape<G>>;
 	}
 }

@@ -44,7 +44,7 @@ import {
 } from '../../types/parsekind-collisions.ts';
 import { RuleWalker } from '../../dsl/rule-walker.ts';
 import { layoutOf } from '../merge-shape.ts';
-import { copyBaseOf } from '../../dsl/automatic-variants.ts';
+import { copyBaseOf, type CopyBase } from '../../dsl/automatic-variants.ts';
 import { wordCharAsciiTable } from '../../util/word-matcher.ts';
 import type { FullForm, DelimiterFacets, DelimiterFacetRole, ModelType, SlotChain, UnresolvedRef, FieldStorageKind } from '@sittir/model/node-model-members';
 import { guaranteesOne, isRepeatedMultiplicity, isSingle } from '@sittir/model/multiplicity';
@@ -256,6 +256,8 @@ export type NodeOrTerminal = NodeRef;
 export interface SubtypeRef extends ArmFacts {
 	readonly name: string;
 	readonly storageKindId?: number;
+	readonly parseKindId?: number;
+	readonly copyOf?: string;
 	readonly relaxedKeywords?: readonly string[];
 }
 
@@ -546,13 +548,22 @@ function valueKind(v: NodeOrTerminal): string | undefined {
 	return isNodeRef(v) ? storageKindOfRef(v.node) : undefined;
 }
 
-function sequenceValues([rest, last]: readonly [AssembledNonterminal, AssembledNonterminal]): NodeOrTerminal[] {
-	const settled = rest.values.map(({ final: _final, ...v }) => v as NodeOrTerminal);
+function sequencedValues([rest, last]: readonly [readonly NodeOrTerminal[], readonly NodeOrTerminal[]]): NodeOrTerminal[] {
+	const settled = rest.map(({ final: _final, ...v }) => v as NodeOrTerminal);
 	const finalSeat =
-		rest.values.every((v) => isListValue(v) && v.final !== true) &&
-		last.values.every((v) => isSingle(v.multiplicity) && isNodeRef(v)) &&
-		last.values.some((v) => !rest.values.some((r) => valueKind(r) === valueKind(v)));
-	return dedupeValues([...settled, ...(finalSeat ? last.values.map((v) => ({ ...v, final: true as const })) : last.values)]);
+		rest.every((v) => isListValue(v) && v.final !== true) &&
+		last.every((v) => isSingle(v.multiplicity) && isNodeRef(v)) &&
+		last.some((v) => !rest.some((r) => valueKind(r) === valueKind(v)));
+	return dedupeValues([...settled, ...(finalSeat ? last.map((v) => ({ ...v, final: true as const })) : last)]);
+}
+
+function sequenceValues([rest, last]: readonly [AssembledNonterminal, AssembledNonterminal]): NodeOrTerminal[] {
+	return sequencedValues([rest.values, last.values]);
+}
+
+export function finalSeatValuesOf({ values, finalKinds }: { readonly values: readonly NodeOrTerminal[]; readonly finalKinds: readonly string[] }): NodeOrTerminal[] {
+	const rest = values.filter((v) => !finalKinds.includes(valueKind(v) ?? '')).map((v) => ({ ...v, multiplicity: 'array' as const }));
+	return sequencedValues([rest, values.map((v) => ({ ...v, multiplicity: 'single' as const }))]);
 }
 
 function mergedSlot([existing, f]: readonly [AssembledNonterminal, AssembledNonterminal], ctx: SlotFoldCtx): AssembledNonterminal {
@@ -678,9 +689,16 @@ export function surfaceNodeOf(node: AssembledNode | undefined): AssembledNode | 
 	return node?.foldedInto ?? node;
 }
 
+export function nodeOfRef(ref: NodeBackedRef, ctx?: NodesCtx): AssembledNode | undefined {
+	return isUnresolvedRef(ref.node) ? ctx?.nodes.get(ref.node.name) : ref.node;
+}
+
+export function isMergeDisplay(node: AssembledNode): node is AssembledNode & { readonly foldedKinds: readonly AssembledNode[] } {
+	return node.foldedKinds !== undefined && !node.foldedKinds.includes(node);
+}
+
 export function foldedKindOf(ref: NodeBackedRef, ctx?: NodesCtx): AssembledNode | undefined {
-	const display = isUnresolvedRef(ref.node) ? ctx?.nodes.get(ref.node.name) : ref.node;
-	return display?.foldedKinds?.find((kind) => kind.kindId === ref.storageKindId);
+	return nodeOfRef(ref, ctx)?.foldedKinds?.find((kind) => kind.kindId === ref.storageKindId);
 }
 
 export function sourceKindOfRef(ref: NodeBackedRef): string {
@@ -1191,9 +1209,10 @@ export interface KindFacts {
 function provenanceOf(
 	kind: string,
 	ctx: KindFacts
-): { readonly renamedFrom?: string; readonly splitFrom?: string; readonly variantOf?: string } {
+): { readonly renamedFrom?: string; readonly splitFrom?: string; readonly clone: boolean; readonly variantOf?: string } {
 	const own = (map: Readonly<Record<string, string>> | undefined): string | undefined => (map !== undefined && Object.hasOwn(map, kind) ? map[kind] : undefined);
-	return { renamedFrom: own(ctx.provenance?.renamedFrom), splitFrom: own(ctx.provenance?.splitFrom), variantOf: own(ctx.provenance?.variantOf) };
+	const splitFrom = own(ctx.provenance?.splitFrom);
+	return { renamedFrom: own(ctx.provenance?.renamedFrom), splitFrom, clone: splitFrom !== undefined && ctx.provenance?.clones?.includes(kind) === true, variantOf: own(ctx.provenance?.variantOf) };
 }
 
 export interface KindIdentity {
@@ -1203,6 +1222,7 @@ export interface KindIdentity {
 	readonly ownSurface: boolean;
 	readonly renamedFrom: string | undefined;
 	readonly splitFrom: string | undefined;
+	readonly clone: boolean;
 	readonly variantOf: string | undefined;
 	readonly display: DisplayStamp;
 	readonly typeName: string;
@@ -1225,7 +1245,7 @@ export function kindIdentityOf(kind: string, opts: KindIdentityCtx): KindIdentit
 	const hidden = opts.hidden === true;
 	const kindEntry = findOwnKindEntry(opts.kindEntries, kind);
 	const seated = seatedOf(opts.annotations, kindEntry, opts.cycleSeats?.get(kind));
-	const { renamedFrom, splitFrom, variantOf } = provenanceOf(kind, opts);
+	const { renamedFrom, splitFrom, clone, variantOf } = provenanceOf(kind, opts);
 	return {
 		kind,
 		kindEntry,
@@ -1233,6 +1253,7 @@ export function kindIdentityOf(kind: string, opts: KindIdentityCtx): KindIdentit
 		ownSurface: !seated || opts.supertypeArms?.has(kind) === true,
 		renamedFrom,
 		splitFrom,
+		clone,
 		variantOf,
 		display: stampDisplay(kind, kindEntry, opts.kindEntries, opts.rowless ?? 'phantom'),
 		typeName: derived.typeName,
@@ -1380,6 +1401,7 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> extends 
 	readonly ownSurface: boolean;
 	readonly renamedFrom: string | undefined;
 	readonly splitFrom: string | undefined;
+	readonly clone: boolean;
 	readonly variantOf: string | undefined;
 	readonly display: DisplayStamp;
 	readonly wordMatcher: RegExp | undefined;
@@ -1455,6 +1477,7 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> extends 
 			ownSurface: this.ownSurface,
 			renamedFrom: this.renamedFrom,
 			splitFrom: this.splitFrom,
+			clone: this.clone,
 			variantOf: this.variantOf,
 			display: this.display,
 			typeName: this.typeName,
@@ -2080,7 +2103,8 @@ export function isFixedTextLeaf(node: AssembledNode): boolean {
 }
 
 export function layoutNodeOf(node: AssembledNode): StorageNode {
-	return storageNodeOf(surfaceNodeOf(node));
+	const next = storageNodeOf(surfaceNodeOf(node));
+	return next === node ? next : layoutNodeOf(next);
 }
 
 export function isBuilderTextLeaf(node: StorageNode): node is AssembledKeyword | AssembledPunctuation;
@@ -2142,6 +2166,7 @@ export interface CompoundOpts extends KindFacts {
 	simplifiedRules?: Record<string, SimplifiedRule>;
 	assembleDiagnostics?: AssembleDiagnosticsCollector;
 	aliasTypeId?: number;
+	renderOnly?: ReadonlySet<string>;
 }
 
 interface GapWalkCtx {
@@ -2627,11 +2652,13 @@ export class AssembledLexedPattern extends AbstractAssembledCompound implements 
 	readonly modelType = 'lexedPattern' as const;
 	readonly interiorTree: InteriorTree;
 	readonly immediate: boolean;
+	readonly renderOnly: boolean;
 
 	constructor(kind: string, simplifiedRule: SimplifiedRule, renderRule: RenderRule, opts: CompoundOpts) {
 		super(kind, simplifiedRule, renderRule, opts);
 		this.interiorTree = interiorTreeOf(renderRule);
 		this.immediate = renderRule.immediate === true;
+		this.renderOnly = opts.renderOnly?.has(kind) === true;
 	}
 }
 
@@ -2742,10 +2769,14 @@ export interface CompoundModelTypeCtx {
 	readonly folds?: ReadonlyMap<string, readonly string[]>;
 }
 
+export interface ClassifyCompoundCtx extends CompoundModelTypeCtx {
+	readonly copyBase: CopyBase;
+}
+
 export function compoundModelTypeFor(
 	kind: string,
 	simplifiedRule: SimplifiedRule,
-	ctx: CompoundModelTypeCtx
+	ctx: ClassifyCompoundCtx
 ): CompoundModelType {
 	const body = simplifiedRule;
 	if (isAliasEnvelopeKind(kind, ctx)) return 'supertypeEnvelope';
@@ -2755,7 +2786,7 @@ export function compoundModelTypeFor(
 		return 'envelope';
 	if (body.type === CHOICE && body.members.length > 0 && body.members.every(isLeafShapedMember)) {
 		if (body.fieldName !== undefined && ctx.variantParents?.has(kind) !== true) return 'branch';
-		return isAliasedHiddenStorage(kind, ctx.kindEntries) ? 'envelope' : 'polymorph';
+		return isAliasedHiddenStorage(ctx.copyBase(kind), ctx.kindEntries) ? 'envelope' : 'polymorph';
 	}
 	return 'branch';
 }
@@ -2792,7 +2823,7 @@ export function aliasEnvelopeOf(ref: { readonly aliasedTo?: string }, ctx: Compo
 export function aliasEnvelopeStorageIdOf(ref: { readonly aliasedTo?: string; readonly aliasedToId?: number; readonly kindId?: number }, ctx: CompoundModelTypeCtx): number | undefined {
 	return ref.aliasedTo !== undefined && foldOf(ctx.simplifiedRules[ref.aliasedTo]) !== undefined ? ref.kindId : ref.aliasedToId;
 }
-export function branchClassFor(kind: string, simplifiedRule: SimplifiedRule, ctx: CompoundModelTypeCtx): CompoundClass {
+export function branchClassFor(kind: string, simplifiedRule: SimplifiedRule, ctx: ClassifyCompoundCtx): CompoundClass {
 	return COMPOUND_CLASS_BY_MODEL_TYPE[compoundModelTypeFor(kind, simplifiedRule, ctx)];
 }
 
@@ -3100,11 +3131,11 @@ export function separatorArmsOf(rule: Rule<'normalize'>): SeparatorArms {
 
 export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, 'list'> implements ListShape {
 	override readonly modelType = 'list' as const;
-	readonly elements: readonly NodeOrTerminal[];
 	readonly separatorCandidates: readonly SeparatorCandidate[];
 	readonly separatorCandidateKindNames: readonly string[];
 	readonly nonEmpty: boolean;
 	readonly terminatedSeparator: boolean;
+	readonly singleElementNoTrailingKinds: readonly string[];
 	readonly separator: string | undefined;
 	resolvedDelimiterArm?: string;
 
@@ -3137,17 +3168,13 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 			},
 			rule
 		);
-		this.elements = deriveValuesForRule(
-			rule,
-			{ ...ctx, stampArmFieldNamesAsParseName: true },
-			rule.multiplicity === 'nonEmptyArray' ? 'nonEmptyArray' : 'array'
-		);
 		this.separatorCandidates = (separatorRule === undefined ? [] : separatorArmsOf(separatorRule).tokens).map(
 			(arm): SeparatorCandidate => (arm.type === STRING ? { type: STRING, value: arm.value } : { type: SYMBOL, name: arm.name, kindId: arm.kindId })
 		);
 		this.separatorCandidateKindNames = this.separatorCandidates.map((arm) => (arm.type === STRING ? arm.value : arm.name));
 		this.nonEmpty = rule.multiplicity === 'nonEmptyArray';
 		this.terminatedSeparator = rule.separator?.terminated === true;
+		this.singleElementNoTrailingKinds = rule.separator?.singleElementNoTrailingKinds ?? [];
 		this.separator = canonicalSeparatedListField(this).separator;
 	}
 
@@ -3165,6 +3192,10 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 
 	override argumentOptional(ctx: ArgumentOptionalCtx): boolean {
 		return !this.nonEmpty && super.argumentOptional(ctx);
+	}
+
+	get elements(): readonly NodeOrTerminal[] {
+		return canonicalSeparatedListField(this).values;
 	}
 
 	get elementKinds(): readonly string[] {
@@ -3214,6 +3245,7 @@ export class AssembledAlias<T extends StorageNode = StorageNode> extends Surface
 	readonly ownSurface: boolean;
 	readonly renamedFrom: string | undefined;
 	readonly splitFrom: string | undefined;
+	readonly clone: boolean;
 	readonly variantOf: string | undefined;
 	readonly display: DisplayStamp;
 	typeName: string;
@@ -3236,7 +3268,7 @@ export class AssembledAlias<T extends StorageNode = StorageNode> extends Surface
 
 	constructor(identity: KindIdentity, storageTypeId: number, table: ReadonlyMap<number, AssembledNode>) {
 		super();
-		({ kind: this.kind, kindEntry: this.kindEntry, seated: this.seated, ownSurface: this.ownSurface, renamedFrom: this.renamedFrom, splitFrom: this.splitFrom, variantOf: this.variantOf, display: this.display, typeName: this.typeName, hidden: this.hidden, factoryName: this.factoryName, irKey: this.irKey, tokenForm: this.tokenForm } = identity);
+		({ kind: this.kind, kindEntry: this.kindEntry, seated: this.seated, ownSurface: this.ownSurface, renamedFrom: this.renamedFrom, splitFrom: this.splitFrom, clone: this.clone, variantOf: this.variantOf, display: this.display, typeName: this.typeName, hidden: this.hidden, factoryName: this.factoryName, irKey: this.irKey, tokenForm: this.tokenForm } = identity);
 		this.storageTypeId = storageTypeId;
 		this.#table = table;
 	}
