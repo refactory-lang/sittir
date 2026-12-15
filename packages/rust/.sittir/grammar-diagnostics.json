@@ -1917,13 +1917,5 @@
     "severity": "warning",
     "canProceed": true,
     "message": "type.function: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-ungenerated-read",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "comment.line: comment.line at kind 336 has several differing arms at one path, which the reader doesn't generate yet"
   }
 ]

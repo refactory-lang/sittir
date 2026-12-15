@@ -3,7 +3,6 @@ import type { QueryPlan, QuerySubject, SlotSubject, StepAnchor } from '@sittir/t
 import type { PortableSeat, PortableSlotRoute, PortableStep } from '@sittir/types';
 import type { ProjectionArm, ProjectionEmitInput, ProjectionEntry } from '../inputs/portable-project.ts';
 import type { EmitBuilt } from './index.ts';
-import type { EmitDiagnostic } from '../inputs/index.ts';
 import { codeKit, pinnedGapsOf, regexOf, type B, type Built, type Expression, type Operand, type Primary, type Statement } from './code.ts';
 
 export function emitPortableProjection(builders: B, input: ProjectionEmitInput, pin: string): EmitBuilt {
@@ -76,6 +75,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		const row = rowOf(kind, accessor)!;
 		if (input.hoisted[kind]?.includes(accessor) !== true) return call(dot(id(at), accessor));
 		natives = true;
+		if (rootFacts !== undefined && kind === rootKindNow) rootFacts.push(`native:${kind}:${accessor}`);
 		const native = dot(t.subscriptExpression({ object: id('nativeSlots'), index: num(kind) }), accessor);
 		return call(value('storedRead'), id(at), native, str(accessor), str(row[3]));
 	};
@@ -518,18 +518,6 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 	);
 	const routeFunctions = new Map<string, string>();
 	const routeStatements: Statement[] = [];
-	const diagnostics: EmitDiagnostic[] = [];
-	const readFacts = ({ arm, ...rest }: ProjectionArm): string => {
-		const { builder: _builder, mounted: _mounted, holders: _holders, ...read } = arm;
-		return JSON.stringify([read, rest]);
-	};
-	const ungenerated = (arm: ProjectionArm): readonly string[] => {
-		const built = arm.arm;
-		return [
-			built.carriesNode === true && 'a carried node',
-			input.arms.some((other) => other.path === arm.path && other.kind === arm.kind && readFacts(other) !== readFacts(arm)) && 'several differing arms at one path'
-		].filter((found) => found !== false);
-	};
 
 	const placedFunctions: Statement[] = [];
 	const placedOf = (kind: number, container: number, facts: readonly ProjectionArm['facts'][number][]): string => {
@@ -598,12 +586,8 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 	for (const arm of input.arms) {
 		if (written.has(armNameOf(arm))) continue;
 		written.add(armNameOf(arm));
-		const missing = ungenerated(arm);
 		const body: Statement[] = [];
-		if (missing.length > 0) {
-			diagnostics.push({ code: 'portable-emit-ungenerated-read', module: 'src/portable/project.ts', path: arm.path, message: `${arm.path} at kind ${arm.kind} has ${missing.join(', ')}, which the reader doesn't generate yet` });
-			body.push(ret(call(value('refused'), str(arm.path), num(arm.kind), str(missing.join(', ')))));
-		} else scoped(body, () => compileArm(arm, body));
+		scoped(body, () => compileArm(arm, body));
 		armFunctions.push(constant(armNameOf(arm), lambda(block(...body), 'node', 'held', 'placed', 'carried', 'mode', 'extra')));
 	}
 
@@ -624,6 +608,10 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			if (preset.text !== undefined) body.push(constant(text, textOf(id(last))));
 			body.push(when(binary(not(call(dot(id('Array'), 'isArray'), id(last))), '&&', paren(contradicts)), ret(keep(reason('preset')))));
 		});
+		if (built.carriesNode === true) {
+			body.push(ret(keep(reason('text'))));
+			return;
+		}
 		if (built.literal !== undefined) {
 			body.push(ret(object(pair('$path', str(arm.path)), ...(built.literal.value === undefined ? [] : [pair('$value', typeof built.literal.value === 'boolean' ? (built.literal.value ? t.true : t.false) : num(built.literal.value))]))));
 			return;
@@ -870,12 +858,14 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 				const seated = ternary(binary(raw, '===', id('undefined')), id('undefined'), call(value('slotValue'), raw, seatOf(route), (route.list ?? route.multiple) ? t.true : t.false, route.list === false ? t.false : t.true, t.false));
 				return t.array(str(route.name), seated);
 			});
+			const spelled = Object.entries(container.tokens).reduce<Primary>((text, [kind, spelling]) => call(value('spelledToken'), text, num(Number(kind)), str(spelling)), element);
+			const unclaimedNode = call(value('unclaimed'), id('node'), id('carried'), binary(id('mode'), '===', num(2)));
 			body.push(
 				ret(
 					ternary(
 						and([call(value('isNode'), element), kindIn(dot(element, '$type'), container.kinds)]),
 						ternary(call(value('erred'), element), call(value('kept'), element, reason('error'), id('carried')), call(id('readNode'), element, id('node'), t.array(...held), id('carried'), num(1))),
-						call(value('unclaimed'), id('node'), id('carried'), binary(id('mode'), '===', num(2)))
+						Object.keys(container.tokens).length === 0 ? unclaimedNode : ternary(binary(spelled, '!==', element), spelled, unclaimedNode)
 					)
 				)
 			);
@@ -1028,5 +1018,5 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		source: str(input.imports.values)
 	});
 	const importNatives = natives ? [t.importStatement.clauseFrom({ importClause: t.importClause(t.namedImports(t.importSpecifier.name({ name: 'nativeSlots' }))), source: str(input.imports.natives) })] : [];
-	return { root: t.program({ statements: [importValues.$trivia.leading(header, unchecked), ...importNatives, fixedTextFunction, ...kindSetFunctions, ...foldFunctions, readOnlyTokens, meaningFacets, ...setsStatements, ...routeStatements, ...readerFunctions, ...openerFunctions, ...seatStatements, ...pathFunctions, pathOf, ...placedFunctions, ...armFunctions, ...kindFunctions, ...containerFunctions, readNode, readId, readAny, project] }), diagnostics };
+	return { root: t.program({ statements: [importValues.$trivia.leading(header, unchecked), ...importNatives, fixedTextFunction, ...kindSetFunctions, ...foldFunctions, readOnlyTokens, meaningFacets, ...setsStatements, ...routeStatements, ...readerFunctions, ...openerFunctions, ...seatStatements, ...pathFunctions, pathOf, ...placedFunctions, ...armFunctions, ...kindFunctions, ...containerFunctions, readNode, readId, readAny, project] }), diagnostics: [] };
 }

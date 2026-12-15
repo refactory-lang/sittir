@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { decidesKindId, otherTested, portablePathHasFacts, readableEntries, readableFlags, readSlots, textBuilt } from '@sittir/common/engine';
 import { NODE_MODEL_FILE, PORTABLE_TABLE_FILE } from '@sittir/model/grammars';
 import type { NodeModelRecord } from '@sittir/model/node-model';
-import type { PortableBuildTable, PortableRows } from '@sittir/types';
+import type { PortableBuildArm, PortableBuildTable, PortableRows } from '@sittir/types';
 import { resolvedModelNodes } from '../bindings/input.ts';
 import { PORTABLE_SURFACE_FILE } from '../grammars.ts';
 import type { ProjectionArm, ProjectionEmitInput } from './inputs/portable-project.ts';
@@ -19,9 +19,28 @@ const testedOf = (rows: PortableRows, path: string, kind: number): ProjectionArm
 	};
 };
 
+const distinct = <T>(items: readonly T[]): T[] => [...new Map(items.map((item) => [JSON.stringify(item), item] as const)).values()];
+
+const readTogether = (arms: readonly PortableBuildArm[]): PortableBuildArm => {
+	if (arms.length === 1 || new Set(arms.map((arm) => JSON.stringify(arm))).size === 1) return arms[0]!;
+	const readOnly = distinct(arms.flatMap((arm) => arm.readOnly ?? []));
+	const facts = distinct(arms.flatMap((arm) => arm.facts ?? []));
+	return {
+		...Object.assign({}, ...[...arms].reverse()),
+		when: distinct(arms.flatMap((arm) => arm.when)),
+		slots: distinct(arms.flatMap((arm) => arm.slots)),
+		presets: distinct(arms.flatMap((arm) => arm.presets)),
+		flags: Object.assign({}, ...[...arms].reverse().map((arm) => arm.flags)),
+		...(readOnly.length === 0 ? {} : { readOnly }),
+		...(facts.length === 0 ? {} : { facts }),
+		...(arms.every((arm) => arm.carriesNode === true) ? { carriesNode: true as const } : {})
+	};
+};
+
 const armsOf = (rows: PortableRows, table: PortableBuildTable): ProjectionEmitInput['arms'] =>
-	Object.entries(table.paths).flatMap(([path, { arms }]) =>
-		arms.map((arm) => ({
+	Object.entries(table.paths).flatMap(([path, { arms: found }]) => {
+		const arms = [...Map.groupBy(found, (arm) => arm.kind).values()].map(readTogether);
+		return arms.map((arm) => ({
 			path,
 			kind: arm.kind,
 			arm,
@@ -30,8 +49,8 @@ const armsOf = (rows: PortableRows, table: PortableBuildTable): ProjectionEmitIn
 			facts: rows.table.facts?.[arm.kind] ?? [],
 			textBuilt: textBuilt(table, arm),
 			tested: testedOf(rows, path, arm.kind)
-		}))
-	);
+		}));
+	});
 
 const containersOf = (table: PortableBuildTable): ProjectionEmitInput['containers'] => {
 	const found = new Map<number, ProjectionEmitInput['containers'][number]>();
@@ -46,7 +65,8 @@ const containersOf = (table: PortableBuildTable): ProjectionEmitInput['container
 								kind: seat.at[0],
 								key: within.key,
 								kinds: [...new Set([...(known?.kinds ?? []), ...seat.kinds])].sort((x, y) => x - y),
-								held: [...new Map([...(known?.held ?? []), ...within.slots].map((held) => [held.name, held])).values()]
+								held: [...new Map([...(known?.held ?? []), ...within.slots].map((held) => [held.name, held])).values()],
+								tokens: { ...known?.tokens, ...Object.fromEntries(Object.entries(seat.tokens ?? {}).map(([text, token]) => [token, text])) }
 							});
 						}
 	return [...found.values()];

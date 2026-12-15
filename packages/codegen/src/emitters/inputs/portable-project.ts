@@ -24,6 +24,7 @@ export interface ProjectionContainer {
 	readonly key: string;
 	readonly kinds: readonly number[];
 	readonly held: readonly PortableSlotRoute[];
+	readonly tokens: Readonly<Record<number, string>>;
 }
 
 export interface ProjectionEmitInput {

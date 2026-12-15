@@ -16,8 +16,6 @@ import { projectionInputOf } from '../../codegen/src/emitters/projection-input.t
 import { languageByName } from '../src/languages.ts';
 
 const GRAMMARS = ['python', 'typescript'] as const;
-const KNOWN_UNGENERATED: Readonly<Record<string, number>> = { python: 0, typescript: 0, go: 1, java: 1, rust: 1 };
-const KNOWN_GAPS: Readonly<Record<string, number>> = { python: 0, typescript: 0, go: 0, java: 4, rust: 3 };
 const READ_GRAMMARS = (process.env.READ_GRAMMARS ?? 'python,typescript,rust,java,go').split(',');
 
 mkdirSync(join(REPO_ROOT, 'packages/tools/node_modules/.cache'), { recursive: true });
@@ -111,6 +109,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 		const input = await inputFor(grammar);
 		const { text, diagnostics } = emitThroughPin('src/portable/project.ts', input);
 		if (text === undefined) throw new Error(JSON.stringify(diagnostics.slice(0, 3)));
+		expect(diagnostics).toEqual([]);
 		writeFileSync(join(dir, `${grammar}-reader.ts`), text);
 		if (process.env.KEEP_EMITTED !== undefined) writeFileSync(join(process.env.KEEP_EMITTED, `${grammar}-project.ts`), text);
 		const { project } = (await import(join(dir, `${grammar}-reader.ts`))) as { project: (value: unknown, carried?: (node: { $type: number }, carry: unknown) => void) => unknown };
@@ -140,8 +139,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 			}
 		}
 		const top = [...report.kinds].sort(([, a], [, b]) => b - a).slice(0, 12).map(([signature, count]) => `${count}  ${signature}`);
-		console.log(`PROJECTION ${grammar}: ${report.same}/${report.files} files equal; ${diagnostics.length} arms not generated${diagnostics.map((d) => `\n  ! ${d.message}`).join("")}\n${top.join('\n')}`);
-		expect(diagnostics.length).toBeLessThanOrEqual(KNOWN_UNGENERATED[grammar] ?? Number.POSITIVE_INFINITY);
-		expect(report.files - report.same).toBeLessThanOrEqual(KNOWN_GAPS[grammar] ?? Number.POSITIVE_INFINITY);
+		console.log(`PROJECTION ${grammar}: ${report.same}/${report.files} files equal;\n${top.join('\n')}`);
+		expect(report.files - report.same).toBe(0);
 	}, 600_000);
 });

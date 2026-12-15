@@ -2310,7 +2310,3 @@ The nodes among `found` wrapped as `Carrying` with the flags `setsOf` gives for 
 ### `packages/common/src/portable/project-values.ts::contentText`
 
 A node of a lexed kind that only a flag builds, read as the text of its content slot; any other value is left as it is.
-
-### `packages/common/src/portable/project-values.ts::refused`
-
-What an arm the generator could not write reads as: it throws, naming the path and kind, so no read passes through it quietly.

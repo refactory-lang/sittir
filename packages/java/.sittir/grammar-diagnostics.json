@@ -2816,13 +2816,5 @@
     "severity": "warning",
     "canProceed": true,
     "message": "type.generic: content has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-ungenerated-read",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.loop.counted: statement.loop.counted at kind 232 has several differing arms at one path, which the reader doesn't generate yet"
   }
 ]
