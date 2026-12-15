@@ -2,7 +2,8 @@ import { readPin } from '../../bootstrap/bootstrap.ts';
 import { loadPinnedBuild } from '../../bootstrap/pinned.ts';
 import type { EmitDiagnostic, EmitInputs, EmitModule, EmitOutput, EmitRequest } from '../inputs/index.ts';
 import { PinnedGap } from './code.ts';
-import type { PinnedBuilders, PinnedRustBuilders } from './engine.ts';
+import type { PinnedBuilders, PinnedKinds, PinnedRustBuilders, PinnedRustKinds } from './engine.ts';
+import { emitApi, emitBackend, emitRenderEngine } from './engine-modules.ts';
 import { emitPortableBuild } from './portable-build.ts';
 import { emitConfig, emitDescriptor, emitIndex, emitReparseHosts } from './small-modules.ts';
 
@@ -11,14 +12,17 @@ export interface EmitBuilt {
 	readonly diagnostics: readonly EmitDiagnostic[];
 }
 
-export type PinnedEmitter<M extends EmitModule> = (build: M extends `${string}.rs` ? PinnedRustBuilders : PinnedBuilders, input: EmitInputs[M], pin: string) => EmitBuilt;
+export type PinnedEmitter<M extends EmitModule> = (build: M extends `${string}.rs` ? PinnedRustBuilders : PinnedBuilders, input: EmitInputs[M], pin: string, kinds: M extends `${string}.rs` ? PinnedRustKinds : PinnedKinds) => EmitBuilt;
 
 export const EMITTERS: { readonly [M in EmitModule]: PinnedEmitter<M> } = {
 	'src/portable/build.ts': emitPortableBuild,
 	'vitest.config.ts': emitConfig,
 	'src/index.ts': emitIndex,
 	'src/descriptor.ts': emitDescriptor,
-	'src/reparse-hosts.ts': emitReparseHosts
+	'src/reparse-hosts.ts': emitReparseHosts,
+	'src/render-engine.ts': emitRenderEngine,
+	'src/backend.ts': emitBackend,
+	'src/api.ts': emitApi
 };
 
 export async function emitInProcess<M extends EmitModule>(request: EmitRequest<M>): Promise<EmitOutput> {
@@ -27,7 +31,7 @@ export async function emitInProcess<M extends EmitModule>(request: EmitRequest<M
 	using engine = module.endsWith('.rs') ? await pinned.common.createEngine(pinned.rust.default) : await pinned.common.createEngine(pinned.typescript.default);
 	const emitter: PinnedEmitter<M> = EMITTERS[module];
 	try {
-		const { root, diagnostics } = emitter(engine.build as unknown as Parameters<PinnedEmitter<M>>[0], request.input, readPin());
+		const { root, diagnostics } = emitter(engine.build as unknown as Parameters<PinnedEmitter<M>>[0], request.input, readPin(), engine.kinds as unknown as Parameters<PinnedEmitter<M>>[3]);
 		if (diagnostics.some(({ code }) => code === 'emit-pinned-gap')) return { diagnostics };
 		return { text: String((engine.render as (node: object) => unknown).call(engine, root)), diagnostics };
 	} catch (error) {

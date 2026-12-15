@@ -3,7 +3,7 @@ export interface SpelledTriviaBuilder {
 	readonly close: string;
 	readonly module: 'raw' | 'coerce';
 	readonly builder: string;
-	readonly spelledType?: string;
+	readonly spelledType?: { readonly open: string; readonly close: string };
 }
 
 export interface BuilderModeImport {

@@ -14,12 +14,18 @@ import { coerceToLineComment, coerceToBlockComment } from './factories/coerce.js
 import { RENDER_MODULE_HASH } from './hash.js';
 import { createRenderEngine, type SourceFileRoot } from './render-engine.js';
 import { wrapNode, hydrate, nativeSlots, type SourceFileTree } from './wrap.js';
-
 export interface RustAPI extends LanguageAPI {
 	readonly name: 'rust';
-	readonly build: { readonly default: typeof looseIr; readonly strict: typeof strictIr };
-	readonly is: typeof is & { readonly portable: PortableIs };
-	readonly kinds: typeof TSKindId & { readonly portable: PortableKinds };
+	readonly build: {
+		readonly default: typeof looseIr;
+		readonly strict: typeof strictIr;
+	};
+	readonly is: typeof is & {
+		readonly portable: PortableIs;
+	};
+	readonly kinds: typeof TSKindId & {
+		readonly portable: PortableKinds;
+	};
 	readonly types: KindTypes<TypeKeyOf, NamespaceMap>;
 	readonly root: SourceFileTree;
 	readonly node: RustNode;
@@ -28,7 +34,10 @@ export interface RustAPI extends LanguageAPI {
 	readonly options: Options & IndentOption<string, IndentChar>;
 	readonly indentChar: IndentChar;
 	readonly empty: RustTypeMap['empty'];
-	readonly portable: { readonly kinds: PortableKinds; readonly is: PortableIs };
+	readonly portable: {
+		readonly kinds: PortableKinds;
+		readonly is: PortableIs;
+	};
 }
 
 export const hooks: LanguageHooks<RustAPI> = Object.freeze<LanguageHooks<RustAPI>>({

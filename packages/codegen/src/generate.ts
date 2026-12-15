@@ -21,9 +21,9 @@ import { emitPortable } from './emitters/overlays/portable/index.ts';
 import { emitModule } from './bindings/read.ts';
 import type { EmitDiagnostic, EmitInputs, EmitModule, EmitRequest } from './emitters/inputs/index.ts';
 import type { PortableTypedOutput } from './emitters/overlays/portable/typed.ts';
-import { apiEmitInput, apiText, renderEngineEmitInput, renderEngineText, spelledTriviaBuilders } from './emitters/engine.ts';
+import { apiEmitInput, renderEngineEmitInput, spelledTriviaBuilders } from './emitters/engine.ts';
 import { rootKindIds } from './emitters/wrap.ts';
-import { backendEmitInput, backendText } from './emitters/grammar-runtime.ts';
+import { backendEmitInput } from './emitters/grammar-runtime.ts';
 import { emitAll } from './emitters/emit.ts';
 import type { RenderModuleBundle } from './emitters/render-module.ts';
 import { loadPackageIdTables } from './compiler/generated-metadata.ts';
@@ -268,18 +268,28 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			);
 		}
 
+		const [renderEngine, api, backend] = await Promise.all([
+			moduleText('src/render-engine.ts', 'render-engine.ts', renderEngineEmitInput({ grammar: cfg.grammar, rootTypeName, rootTreeTypeName })),
+			moduleText(
+				'src/api.ts',
+				'api.ts',
+				apiEmitInput({
+					grammar: cfg.grammar,
+					rootTypeName,
+					rootTreeTypeName,
+					rootKinds: rootKindIds(nodeMap),
+					commentCoercer: defaultTriviaForm(nodeMap)?.coercer,
+					spelledTrivia: spelledTriviaBuilders(nodeMap),
+					portable: portable !== undefined
+				})
+			),
+			moduleText('src/backend.ts', 'backend.ts', backendEmitInput({ grammar: cfg.grammar }))
+		]);
+
 		const result: GeneratedFiles = {
-			renderEngine: renderEngineText(renderEngineEmitInput({ grammar: cfg.grammar, rootTypeName, rootTreeTypeName })),
-			api: apiText(apiEmitInput({
-				grammar: cfg.grammar,
-				rootTypeName,
-				rootTreeTypeName,
-				rootKinds: rootKindIds(nodeMap),
-				commentCoercer: defaultTriviaForm(nodeMap)?.coercer,
-				spelledTrivia: spelledTriviaBuilders(nodeMap),
-				portable: portable !== undefined
-			})),
-			backend: backendText(backendEmitInput({ grammar: cfg.grammar })),
+			renderEngine,
+			api,
+			backend,
 			types: emitted.types,
 			typesInternal: emitted.typesInternal,
 			kinds: emitted.kinds,

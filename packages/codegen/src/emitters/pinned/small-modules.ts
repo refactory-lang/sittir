@@ -62,14 +62,8 @@ export function emitReparseHosts(builders: B, input: ReparseHostsEmitInput, pin:
 
 export function emitDescriptor(builders: B, input: DescriptorEmitInput, pin: string): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
-	const { id, dot, call, str, obj, typeRef } = codeKit(t);
+	const { id, dot, call, str, obj, typeRef, header, specifier, typeImported, values, types, literal, freeze } = codeKit(t);
 	const { api, grammar: self, portableSurface } = input;
-	const named = (names: readonly string[]) => {
-		const [first, ...rest] = names.map((name) => t.importSpecifier.name({ name }));
-		return t.importClause(t.namedImports(first!, ...rest));
-	};
-	const values = (names: readonly string[], source: string) => t.importStatement.clauseFrom({ importClause: named(names), source: str(source) });
-	const types = (names: readonly string[], source: string) => t.importStatement.clauseFrom({ typeKeyword: 'type', importClause: named(names), source: str(source) });
 	const exportedTypes = (names: readonly string[], source: string) => {
 		const [first, ...rest] = names.map((name) => t.exportSpecifier({ name }));
 		return t.exportStatementDefaultFrom.clauseFrom({ typeOnly: true, exportClause: t.exportClause(first!, ...rest), source: str(source) });
@@ -78,22 +72,16 @@ export function emitDescriptor(builders: B, input: DescriptorEmitInput, pin: str
 	const exported = (content: Built<B['lexicalDeclaration']> | Built<B['typeAliasDeclaration']>) => t.exportStatementDefaultDeclaration({ content });
 	const constant = (name: string, value: Expression, type?: TypeNode | Built<B['intersectionType']>) =>
 		exported(t.lexicalDeclaration({ kind: 'const', declarators: [t.variableDeclaratorPlain({ name, ...(type === undefined ? {} : { type: t.typeAnnotation(type) }), value })] }));
-	const literal = (text: string) => t.literalType(str(text));
 	const language = typeRef('Language', api);
 	const hook = (name: string) => t.lookupType({ type: language, indexType: literal(name) });
-	const descriptorTypes = ['ApiSurface', 'BuilderMode', 'CreateEngineOptions'].map((name) => t.importSpecifier.name({ name }));
 	const imports = [
-		t.importStatement.clauseFrom({
-			typeKeyword: 'type',
-			importClause: t.importClause(t.namedImports(descriptorTypes[0]!, ...descriptorTypes.slice(1), t.importSpecifier.as({ name: 'Engine', alias: 'EngineOf' }), t.importSpecifier.name({ name: 'Language' }))),
-			source: str('@sittir/types')
-		}),
-		types([api], './api.js'),
-		values(['languageGuards'], '@sittir/common/language'),
+		typeImported('@sittir/types', specifier('ApiSurface'), specifier('BuilderMode'), specifier('CreateEngineOptions'), t.importSpecifier.as({ name: 'Engine', alias: 'EngineOf' }), specifier('Language')),
+		types('./api.js', api),
+		values('@sittir/common/language', 'languageGuards'),
 		t.importStatement.clauseFrom({ importClause: t.importClause(t.namespaceImport(id(self))), source: str('./descriptor.js') }),
-		values(['TSKindId'], './kinds.js'),
-		values(['guardsWith'], './is.js'),
-		...(portableSurface === undefined ? [] : [values(['portable', 'portableGuardsOf'], '@sittir/common/portable'), types(['PortableIs', 'PortableKinds'], portableSurface)])
+		values('./kinds.js', 'TSKindId'),
+		values('./is.js', 'guardsWith'),
+		...(portableSurface === undefined ? [] : [values('@sittir/common/portable', 'portable', 'portableGuardsOf'), types(portableSurface, 'PortableIs', 'PortableKinds')])
 	];
 	const engineType = t.typeAliasDeclaration({
 		name: 'Engine',
@@ -130,7 +118,7 @@ export function emitDescriptor(builders: B, input: DescriptorEmitInput, pin: str
 	});
 	const root = t.program({
 		statements: [
-			imports[0]!.$trivia.leading(t.comment.line(` ${GENERATED_HEADER_TEXT}`)),
+			imports[0]!.$trivia.leading(header()),
 			...imports.slice(1),
 			everyType('./types.js'),
 			everyType('./options.js'),
@@ -139,7 +127,7 @@ export function emitDescriptor(builders: B, input: DescriptorEmitInput, pin: str
 			exportedTypes(['CSTNode'], '@sittir/types'),
 			exported(engineType),
 			constant('name', str(self)),
-			constant('fileTypes', call(dot(id('Object'), 'freeze'), t.array(...input.fileTypes.map(str))), t.readonlyType(t.arrayType('string'))),
+			constant('fileTypes', freeze(t.array(...input.fileTypes.map(str))), t.readonlyType(t.arrayType('string'))),
 			kinds,
 			constant('is', call(id('languageGuards'), id('guardsWith'), id(self), ...shared)),
 			constant('load', t.arrowFunction.callSignature({ parameters: t.formalParameters(), body: call(dot(call(t.import, str('./api.js')), 'then'), t.arrowFunction.parameter({ content: id('m'), body: dot(id('m'), 'hooks') })) }), hook('load')),

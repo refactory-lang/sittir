@@ -122,32 +122,50 @@ seam on the members; `seamRenderRules` reads those stamps to inject the
 token seam choices. The template, render-module and options emitters all
 read the third pass's rules.
 
-### `packages/codegen/src/emitters/engine.ts::renderEngineText`
+### `packages/codegen/src/emitters/pinned/engine-modules.ts::emitRenderEngine`
 
 The grammar's `render-engine.ts`: `createRenderEngine`, generic in the indent unit `I` it is given (`const I extends string`), so a literal `indent` in its options is checked whole against the grammar's `IndentChar` (`IndentOption`). The engine it returns is a `SittirEngine<Root, Options, IndentChar>`, whose `render` checks a per-call unit the same way.
+
+It imports no wrapper: built nodes render themselves, so `factories → utils → boundary` reaches this module, and a `wrap.ts` import here would close a cycle back onto the factories.
+
+
+### `packages/codegen/src/emitters/pinned/engine-modules.ts::emitBackend`
+
+`backend.ts`: loads the native build the package ships (`native/index.cjs`, resolved relative to the module, so the same path holds in the workspace and in an installed package) once per process and checks its render-module hash and node ABI against the package's generated `RENDER_MODULE_HASH` / `NATIVE_RENDER_NODE_ABI`. The outcome is `native` or `js`; `js` means "native unavailable" — there is no JS engine behind it, and `createRenderEngine` throws on it. `SITTIR_BACKEND` forces a choice; a forced `native` that fails to load throws. A load failure's reason comes from `nativeLoadFailure`, so it names the host platform and what the package ships.
+
+
+### `packages/codegen/src/emitters/pinned/engine-modules.ts::emitApi`
+
+The grammar's `api.ts`: the implementation a language descriptor loads. It declares the grammar's `LanguageAPI` (the builder namespaces, the guards' and kind ids' types, `kindId`, the grammar's `TSKindId`, the kind-to-node-type map keyed by each kind's ir key, the parsed root, the node union, the render options, and `indentChar`, which names the grammar's `IndentChar` alias from `options.ts`, and `empty`, the grammar's type-map member naming each kind's empty form) and exports `hooks`, which wire the package's render module hash, the builder table and trivia facts (joined by the grammar's comment coercer, `commentCoercer`, when it has a default trivia form, so a loose trivia string builds a comment), a native engine per engine through the shared `nativeLanguageEngine` adapter over `createRenderEngine`, and `wrapNode` for a parsed root and its tree, and `membership` (`isMember`, `membersOf`), the guards' member sets, from which a query's `ofType` takes the kinds it selects. The `hydrate` hook points to the existing `hydrateChild`, so factories resolve bound list stubs through the grammar's single child-hydration implementation. A grammar with bindings (`portable`) also declares the types of its `portable` surface (the portable surface's `PortableKinds` and `PortableIs`; the declaration is type-only), adds them as `portable` to its `kinds` and `is` types, and hands over the portable surface's `rows`, as the `portable` hook, and `queryFlags`; the others carry neither.
+
+`hooks` is frozen, and so is the trivia hook it carries (the grammar's facts, joined by the comment coercer when there is one), so every engine of the language shares facts that none can change.
+
+The trivia hook: the `trivia` member of the language hooks: the generated facts, the default comment kind's coercer as `comment`, and the spelled-trivia rows as `spelled`, in the model's match order. The bare facts object when there is neither. The factory imports are those builders, one line per module.
+
+
+### `packages/codegen/src/emitters/pinned/engine.ts::PinnedKinds`
+
+The kind ids of a pinned TypeScript engine. An emitter takes a keyword kind from here where no builder reaches it by text: `void` in type position is one.
+
+
+### `packages/codegen/src/emitters/pinned/engine.ts::PinnedRustKinds`
+
+The kind ids of a pinned Rust engine, which a `.rs` module's emitter is handed.
+
+
+### `packages/codegen/src/emitters/pinned/code.ts::TypeArgument`
+
+A type a generic type's argument takes: a `TypeNode`, or an intersection.
+
+
+### `packages/codegen/src/emitters/pinned/code.ts::Annotated`
+
+A type an annotation, a property signature or a type alias takes: a `TypeArgument`, a constructor type, an object type or the `void` keyword.
+
 
 ### `packages/codegen/src/emitters/engine.ts::grammarTypeMapName`
 
 The name of a grammar's type map, `<Prefix>TypeMap` (`RustTypeMap`), from the same type prefix as `grammars.ts::languageApiName`. `types.ts` declares it and `utils.ts` binds the runtime to it.
-
-### `packages/codegen/src/emitters/engine.ts::apiText`
-
-The grammar's `api.ts`: the implementation a language descriptor loads. It declares the grammar's `LanguageAPI` (the builder namespaces, the guards' and kind ids' types, `kindId`, the grammar's `TSKindId`, the kind-to-node-type map keyed by each kind's ir key, the parsed root, the node union, the render options, and `indentChar`, which names the grammar's `IndentChar` alias from `options.ts`, and `empty`, the grammar's type-map member naming each kind's empty form) and exports `hooks`, which wire the package's render module hash, the builder table and trivia facts (joined by the grammar's comment coercer, `commentCoercer`, when it has a default trivia form, so a loose trivia string builds a comment), a native engine per engine through the shared `nativeLanguageEngine` adapter over `createRenderEngine`, and `wrapNode` for a parsed root and its tree, and `membership` (`isMember`, `membersOf`), the guards' member sets, from which a query's `ofType` takes the kinds it selects. The `hydrate` hook points to the existing `hydrateChild`, so factories resolve bound list stubs through the grammar's single child-hydration implementation. A grammar with bindings (`portable`) also declares the types of its `portable` surface (`portable.ts`'s `PortableKinds` and `PortableIs`; the declaration is type-only), adds them as `portable` to its `kinds` and `is` types, and hands over `portable.ts`'s `rows`, as the `portable` hook, and `queryFlags`; the others carry neither.
-
-
-```text
-/**
- * Emit a per-grammar `engine.ts` that wires grammar-specific values
- * (KIND_NAMES, getActiveBackend) into the shared native wrapper from
- * `@sittir/common/engine`. Throws if native engine creation fails — there
- * is no JS-engine fallback.
- *
- * @param config - Grammar name (used in the JSDoc comment only).
- * @returns The full content of the emitted `engine.ts` file.
- */
-```
-
-`hooks` is frozen, and so is the trivia hook it carries (the grammar's facts, joined by the comment coercer when there is one), so every engine of the language shares facts that none can change.
 
 ### `packages/codegen/src/emitters/factories.ts::emitFluentSetterHelpers`
 
@@ -8202,14 +8220,6 @@ Whether `emitAll` emits the render module: only when asked to and for a grammar 
 
 The rows of the model's spelled-trivia table as the generated api writes them: one per opening and closing text of each kind, with the builder that takes text spelled so. An own-text leaf (`ownTextLeaf`) is built by its raw builder with the `affix` toggle off, since that is its spelled form; any other kind, a polymorph parent among them, by its coercer, which reads the spelled form itself. Empty when the grammar has no table.
 
-### `packages/codegen/src/emitters/engine.ts::triviaHook`
-
-The `trivia` member of the language hooks: the generated facts, the default comment kind's coercer as `comment`, and the spelled-trivia rows as `spelled`, in the model's match order. The bare facts object when there is neither.
-
-### `packages/codegen/src/emitters/engine.ts::factoryImports`
-
-The factory imports the language hooks need, one line per module: the coercer module's `buildByKind` (the hook the node reviver builds through), and the trivia hook's builders: raw builders for own-text leaves, coercers for the default comment kind and for kinds built through their coercer.
-
 ### `packages/codegen/src/emitters/engine.ts::EmitEngineConfig::rootTypeName`
 
 ```text
@@ -12316,10 +12326,6 @@ One crate file: its path under the crate and its contents.
 ### `packages/codegen/src/emitters/grammar-runtime.ts::EmitGrammarRuntimeConfig`
 
 The per-grammar runtime glue shared by every grammar package, emitted into `packages/<name>/src/` next to `engine.ts`. It differs between grammars only in the grammar name, so it is emitted rather than copied into each package — a new grammar gets it from its first `gen --all`.
-
-### `packages/codegen/src/emitters/grammar-runtime.ts::backendText`
-
-`backend.ts`: loads the native build the package ships (`native/index.cjs`, resolved relative to the module, so the same path holds in the workspace and in an installed package) once per process and checks its render-module hash and node ABI against the package's generated `RENDER_MODULE_HASH` / `NATIVE_RENDER_NODE_ABI`. The outcome is `native` or `js`; `js` means "native unavailable" — there is no JS engine behind it, and `createRenderEngine` throws on it. `SITTIR_BACKEND` forces a choice; a forced `native` that fails to load throws. A load failure's reason comes from `nativeLoadFailure`, so it names the host platform and what the package ships.
 
 ### `packages/codegen/src/emitters/native-crate.ts::NATIVE_RENDER_NODE_ABI`
 
