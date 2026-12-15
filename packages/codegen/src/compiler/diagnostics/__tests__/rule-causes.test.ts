@@ -453,21 +453,21 @@ describe('a rejected-syntax witness whose form upstream refuses by precedence al
 
 	it("refuses a rule that keeps upstream's own dynamic precedence and differs by a field", () => {
 		const ds = judged(seq(field('name', sym('identifier')), sym('type_parameter')), { upstream: { generic_type: [1] }, landed: { generic_type: [1] } });
-		expect(codesOf(ds)).toEqual(['rule-cause-mismatch:generic_type']);
+		expect(codesOf(ds)).toEqual(['rule-cause-witness-derived:generic_type']);
 		expect(ds[0]!.message).toContain("upstream 'generic_type' already derives the witness form");
 	});
 
 	it('refuses a rule that changes its dynamic precedence and anything beside fields', () => {
 		const changed = seq(field('name', sym('identifier')), sym('type_parameter'), { type: 'OPTIONAL', content: sym('identifier') });
-		expect(codesOf(judged(changed, { upstream: {}, landed: { generic_type: [1] } }))).toEqual(['rule-cause-mismatch:generic_type']);
+		expect(codesOf(judged(changed, { upstream: {}, landed: { generic_type: [1] } }))).toEqual(['rule-cause-witness-derived:generic_type']);
 	});
 
 	it('refuses the form where the authored body is upstream unchanged', () => {
-		expect(codesOf(judged(upstreamRules.generic_type, { upstream: {}, landed: {} }))).toEqual(['rule-cause-mismatch:generic_type']);
+		expect(codesOf(judged(upstreamRules.generic_type, { upstream: {}, landed: {} }))).toEqual(['rule-cause-witness-derived:generic_type']);
 	});
 
 	it('refuses the form when the grammar carries no dynamic precedences to compare, rather than read upstream as having none', () => {
-		expect(codesOf(judged(withFields))).toEqual(['rule-cause-mismatch:generic_type']);
+		expect(codesOf(judged(withFields))).toEqual(['rule-cause-witness-derived:generic_type']);
 	});
 });
 
