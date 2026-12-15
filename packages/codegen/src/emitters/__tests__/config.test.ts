@@ -1,18 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { emitConfig } from '../config.ts';
+import { configEmitInput, configText } from '../config.ts';
 import { isStableGrammar } from '../../grammars.ts';
 
 describe('emitConfig', () => {
 	it('lets an unstable grammar package run with no tests yet', () => {
-		expect(emitConfig({ grammar: 'new-grammar', stable: false })).toContain('passWithNoTests: true');
+		expect(configText(configEmitInput({ grammar: 'new-grammar', stable: false }))).toContain('passWithNoTests: true');
 	});
 
 	it('fails a stable grammar package whose tests go missing', () => {
-		expect(emitConfig({ grammar: 'rust', stable: true })).not.toContain('passWithNoTests');
+		expect(configText(configEmitInput({ grammar: 'rust', stable: true }))).not.toContain('passWithNoTests');
 	});
 
 	it('runs every grammar package under the shared test base', () => {
-		expect(emitConfig({ grammar: 'rust', stable: true })).toContain('...sharedTest');
+		expect(configText(configEmitInput({ grammar: 'rust', stable: true }))).toContain('...sharedTest');
 	});
 
 	it('reads stability from the grammar package manifest', () => {

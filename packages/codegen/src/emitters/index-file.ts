@@ -2,6 +2,7 @@ import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { PORTABLE_SURFACE_FILE, moduleSpecifier } from '../grammars.ts';
 import { languageApiName } from '@sittir/model/grammars';
+import type { DescriptorEmitInput, IndexEmitInput } from './inputs/small-modules.ts';
 
 export interface EmitIndexConfig {
 	grammar: string;
@@ -9,9 +10,17 @@ export interface EmitIndexConfig {
 	portable?: boolean;
 }
 
-export function emitDescriptor(config: EmitIndexConfig): string {
-	const api = languageApiName(config.grammar);
-	const self = config.grammar;
+export function descriptorEmitInput(config: EmitIndexConfig): DescriptorEmitInput {
+	return {
+		grammar: config.grammar,
+		api: languageApiName(config.grammar),
+		fileTypes: config.nodeMap.fileTypes,
+		...(config.portable === true ? { portableSurface: moduleSpecifier('descriptor.ts', PORTABLE_SURFACE_FILE) } : {})
+	};
+}
+
+export function descriptorText(input: DescriptorEmitInput): string {
+	const { api, grammar: self, portableSurface } = input;
 	return [
 		GENERATED_HEADER,
 		'',
@@ -21,10 +30,10 @@ export function emitDescriptor(config: EmitIndexConfig): string {
 		`import * as ${self} from './descriptor.js';`,
 		"import { TSKindId } from './kinds.js';",
 		"import { guardsWith } from './is.js';",
-		...(config.portable === true
+		...(portableSurface !== undefined
 			? [
 					"import { portable, portableGuardsOf } from '@sittir/common/portable';",
-					`import type { PortableIs, PortableKinds } from '${moduleSpecifier('descriptor.ts', PORTABLE_SURFACE_FILE)}';`
+					`import type { PortableIs, PortableKinds } from '${portableSurface}';`
 				]
 			: []),
 		'',
@@ -35,9 +44,9 @@ export function emitDescriptor(config: EmitIndexConfig): string {
 		"export type { CSTNode } from '@sittir/types';",
 		`export type Engine<M extends ApiSurface = 'default'> = EngineOf<${api}, M>;`,
 		'',
-		`export const name = '${config.grammar}';`,
-		`export const fileTypes: readonly string[] = Object.freeze(${asciiJson(config.nodeMap.fileTypes)});`,
-		...(config.portable === true
+		`export const name = '${self}';`,
+		`export const fileTypes: readonly string[] = Object.freeze(${asciiJson(input.fileTypes)});`,
+		...(portableSurface !== undefined
 			? [
 					'export const kinds: typeof TSKindId & { readonly portable: PortableKinds } = Object.freeze({ ...TSKindId, portable: portable.kinds as PortableKinds });',
 					`export const is = languageGuards(guardsWith, ${self}, (language) => ({ portable: portableGuardsOf(language) as PortableIs }));`
@@ -52,7 +61,11 @@ export function emitDescriptor(config: EmitIndexConfig): string {
 	].join('\n');
 }
 
-export function emitIndex(): string {
+export function indexEmitInput(): IndexEmitInput {
+	return {};
+}
+
+export function indexText(_input: IndexEmitInput): string {
 	return [
 		GENERATED_HEADER,
 		'',

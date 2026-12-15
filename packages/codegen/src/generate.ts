@@ -7,9 +7,9 @@ import { assertPackageBindingsFresh } from './bindings/module.ts';
 
 import { emitKindIdRust } from './emitters/kind-id-rust.ts';
 import { emitFieldIdRust } from './emitters/field-id-rust.ts';
-import { emitConfig } from './emitters/config.ts';
+import { configEmitInput, configText } from './emitters/config.ts';
 import { grammarPackage, isStableGrammar, REPO_ROOT, type GrammarPackage } from './grammars.ts';
-import { emitDescriptor, emitIndex } from './emitters/index-file.ts';
+import { descriptorEmitInput, descriptorText, indexEmitInput, indexText } from './emitters/index-file.ts';
 import { buildNodeModel, printNodeModel } from './emitters/node-model.ts';
 import { accessorClassDiagnostics } from './compiler/model/accessor-classes.ts';
 import { leadEffectsOf } from './dsl/verbs/effects.ts';
@@ -275,7 +275,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			types: emitted.types,
 			typesInternal: emitted.typesInternal,
 			kinds: emitted.kinds,
-			descriptor: emitDescriptor({ grammar: cfg.grammar, nodeMap, portable: portable !== undefined }),
+			descriptor: descriptorText(descriptorEmitInput({ grammar: cfg.grammar, nodeMap, portable: portable !== undefined })),
 			templates: emitted.templates,
 			factories: emitted.factories,
 			factoriesRecords: emitted.factoriesRecords,
@@ -287,9 +287,9 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			from: emitted.from,
 			consts: emitted.consts,
 			options: emitted.options,
-			index: emitIndex(),
+			index: indexText(indexEmitInput()),
 			tests: emitted.tests,
-			config: emitConfig({ grammar: cfg.grammar, stable: isStableGrammar(cfg.grammar) }),
+			config: configText(configEmitInput({ grammar: cfg.grammar, stable: isStableGrammar(cfg.grammar) })),
 			nodeModel,
 			portableNodeModel: portable?.nodeModel,
 			portable: portable?.surface,

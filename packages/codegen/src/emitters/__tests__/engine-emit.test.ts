@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { emitApi, emitRenderEngine } from '../engine.ts';
 import { languageApiName } from '@sittir/model/grammars';
-import { emitDescriptor, emitIndex } from '../index-file.ts';
+import { descriptorEmitInput, descriptorText, indexEmitInput, indexText } from '../index-file.ts';
 import { GENERATED_HEADER } from '../../util/generated-source.ts';
 
 describe('emitRenderEngine', () => {
@@ -103,12 +103,12 @@ describe('emitApi', () => {
 	});
 });
 
-describe('emitDescriptor', () => {
+describe('descriptorText', () => {
 	it('carries no file types for a grammar whose model has none', () => {
-		expect(emitDescriptor({ grammar: 'regex', nodeMap: { fileTypes: [] } as never })).toContain('export const fileTypes: readonly string[] = Object.freeze([]);');
+		expect(descriptorText(descriptorEmitInput({ grammar: 'regex', nodeMap: { fileTypes: [] } as never }))).toContain('export const fileTypes: readonly string[] = Object.freeze([]);');
 	});
 
-	const output = emitDescriptor({ grammar: 'rust', nodeMap: { fileTypes: ['rs'] } as never });
+	const output = descriptorText(descriptorEmitInput({ grammar: 'rust', nodeMap: { fileTypes: ['rs'] } as never }));
 
 	it('exports the descriptor as values: its kind ids, its language-checked guards, and the api loaded on demand', () => {
 		expect(output).toContain("export const name = 'rust';");
@@ -123,7 +123,7 @@ describe('emitDescriptor', () => {
 	});
 
 	it('builds a bound grammar\'s portable guards as a view for the language it composes against', () => {
-		const bound = emitDescriptor({ grammar: 'rust', nodeMap: { fileTypes: ['rs'] } as never, portable: true });
+		const bound = descriptorText(descriptorEmitInput({ grammar: 'rust', nodeMap: { fileTypes: ['rs'] } as never, portable: true }));
 		expect(bound).toContain("import { portable, portableGuardsOf } from '@sittir/common/portable';");
 		expect(bound).toContain('export const is = languageGuards(guardsWith, rust, (language) => ({ portable: portableGuardsOf(language) as PortableIs }));');
 	});
@@ -145,8 +145,8 @@ describe('emitDescriptor', () => {
 	});
 });
 
-describe('emitIndex', () => {
+describe('indexText', () => {
 	it('exports the descriptor module as the default, and its types by name', () => {
-		expect(emitIndex()).toBe(`${GENERATED_HEADER}\n\nexport * as default from './descriptor.js';\nexport type * from './descriptor.js';\n`);
+		expect(indexText(indexEmitInput())).toBe(`${GENERATED_HEADER}\n\nexport * as default from './descriptor.js';\nexport type * from './descriptor.js';\n`);
 	});
 });
