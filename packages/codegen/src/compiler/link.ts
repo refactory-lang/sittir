@@ -326,6 +326,7 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 		factoryInline,
 		externalRoles,
 		externals: raw.externals,
+		evaluateSynthesized: raw.evaluateSynthesized,
 		extras: raw.extras,
 		nodelessExtrasRun: nodelessExtrasRun(raw.extras, raw.rules),
 		lineEndings: admittedLineEndings(raw, generatedIdTables.parser === null ? null : treeShapeOf(generatedIdTables.parser.language)),
@@ -334,7 +335,7 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 		reserved: raw.reserved,
 		fixedNameLiterals: raw.fixedNameLiterals,
 		fileTypes: raw.fileTypes,
-		provenance: { renamedFrom: raw.renamedFrom, splitFrom: raw.splitFrom, collapsedFrom: raw.collapsedFrom },
+		provenance: { renamedFrom: raw.renamedFrom, splitFrom: raw.splitFrom, clones: raw.clones, collapsedFrom: raw.collapsedFrom },
 		references,
 		displayUnions: new Map([...displayUnions].filter(([display]) => !folds.has(display))),
 		folds: folds.size > 0 ? folds : undefined,
@@ -915,6 +916,7 @@ function renameRules(raw: RawGrammar, renames: ReadonlyMap<string, string>): Raw
 			raw.splitFrom === undefined
 				? undefined
 				: Object.fromEntries(Object.entries(raw.splitFrom).map(([to, from]) => [rename(to), rename(from)])),
+		clones: raw.clones?.map(rename),
 		references,
 		extras: raw.extras.map(renameEntry),
 		externals: raw.externals.map(renameEntry),
@@ -1109,7 +1111,10 @@ function stampCopyRefs(rules: Record<string, Rule<'link'>>, copyBase: CopyBase):
 		const base = copyBase(node.name);
 		return base === node.name ? node : { ...node, copyOf: base };
 	};
-	for (const [name, rule] of Object.entries(rules)) rules[name] = visit(copyRefWalker.map(rule, visit));
+	for (const [name, rule] of Object.entries(rules)) {
+		const mapped = visit(copyRefWalker.map(rule, visit));
+		rules[name] = mapped.type === SUPERTYPE ? { ...mapped, subtypes: mapped.subtypes.map((subtype) => visit(subtype) as typeof subtype) } : mapped;
+	}
 }
 
 function stampLinkMintedVisibility(rules: Record<string, Rule<'link'>>, ctx: LinkCtx): void {
@@ -1921,7 +1926,7 @@ function classifyHiddenChoiceRule(
 
 	if (
 		!isShownConcreteKind(name, ctx.kindEntries) &&
-		((shape === 'supertype' && !isAliasedHiddenStorage(name, ctx.kindEntries)) || supertypes.has(name))
+		((shape === 'supertype' && !isAliasedHiddenStorage(ctx.copyBase(name), ctx.kindEntries)) || supertypes.has(name))
 	) {
 		const flatMembers = flattenNestedChoiceMembers(rule.members);
 		const subtypes = collectSubtypeRefs(rule, ctx);
@@ -2032,32 +2037,33 @@ export function computeParentSets(refs: SymbolRef[]): Map<string, SymbolRef[]> {
 	return parents;
 }
 
-function liftTerminatedList(seq: SeqRule<'link'>, ctx: LinkCtx): Rule<'link'> | null {
-	const info = separatedListBodyInfo(seq, ctx.sourceSymbols);
+function liftTerminatedList(body: SeqRule<'link'> | ChoiceRule<'link'>, ctx: LinkCtx): Rule<'link'> | null {
+	const info = separatedListBodyInfo(body, ctx.sourceSymbols);
 	if (info?.form !== 'terminated') return null;
+	const lone = info.singleElementNoTrailingKinds;
 	const list = absorbDroppedIds<Repeat1Rule<'link'>>(
 		{
 			type: REPEAT1,
 			content: liftSeparators(info.element, ctx),
-			separator: { value: info.separatorRule, trailing: 'optional', terminated: true }
+			separator: { value: info.separatorRule, trailing: 'optional', terminated: true, ...(lone === undefined ? {} : { singleElementNoTrailingKinds: lone }) }
 		},
-		...seq.members
+		...body.members
 	);
-	return { ...seq, members: [list] };
+	return { ...body, type: SEQ, members: [list] } as SeqRule<'link'>;
 }
 
 function separatedListAt(seq: SeqRule<'link'>, start: number, ctx: LinkCtx): { list: Rule<'link'>; end: number; whole: boolean } | null {
 	for (let end = seq.members.length; end >= start + 2; end--) {
 		const info = separatedListBodyInfo({ type: SEQ, members: seq.members.slice(start, end) } as SeqRule<'link'>, ctx.sourceSymbols);
 		if (info === null || info.form === 'terminated' || info.repeat === undefined) continue;
-		const separator = { value: info.separatorRule, trailing: info.trailing, leading: info.leading };
-		const element = liftSeparators(info.element, ctx);
+		const separator = { value: info.separatorRule, trailing: info.trailing, leading: info.leading, ...(info.finalKinds === undefined ? {} : { finalKinds: info.finalKinds }) };
+		const element = liftSeparators(info.final ?? info.element, ctx);
 		const content = info.outerElement === undefined ? element : absorbAlignedIds(element, liftSeparators(info.outerElement, ctx));
 		const whole = info.form === 'head' && start === 0 && end === seq.members.length;
 		const list = absorbDroppedIds(
 			{
 				...(info.form !== 'head' ? info.repeat : info.carrier === undefined || whole ? {} : carrySeqAttrs(info.carrier as SeqRule<'link'>)),
-				...(info.form === 'head' ? { type: REPEAT1 } : {}),
+				...(info.form === 'head' || info.final !== undefined ? { type: REPEAT1 } : {}),
 				content,
 				separator
 			} as Rule<'link'>,
@@ -2093,7 +2099,7 @@ export function liftSeparators(rule: Rule<'link'>, ctx: LinkCtx): Rule<'link'> {
 		case SEQ:
 			return liftTerminatedList(rule, ctx) ?? liftSeq(rule, ctx);
 		case CHOICE:
-			return { ...rule, members: rule.members.map((m) => liftSeparators(m, ctx)) };
+			return liftTerminatedList(rule, ctx) ?? { ...rule, members: rule.members.map((m) => liftSeparators(m, ctx)) };
 		case REPEAT:
 		case REPEAT1: {
 			const content = liftSeparators(rule.content, ctx);

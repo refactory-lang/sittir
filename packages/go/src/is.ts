@@ -98,12 +98,12 @@ export interface KindMembers {
 		| TSKindId.ImaginaryLiteralArm9Arm1
 		| TSKindId.ImaginaryLiteralArm9Arm2
 		| TSKindId.ImaginaryLiteralArm9Arm3
-		| TSKindId.RuneLiteralArm1
-		| TSKindId.RuneLiteralArm2Arm1
-		| TSKindId.RuneLiteralArm2Arm2
-		| TSKindId.RuneLiteralArm2Arm3
-		| TSKindId.RuneLiteralArm2Arm4
-		| TSKindId.RuneLiteralArm2Arm5
+		| TSKindId.RuneLiteralPlain
+		| TSKindId.RuneLiteralEscapedHexByte
+		| TSKindId.RuneLiteralEscapedOctalByte
+		| TSKindId.RuneLiteralEscapedLittleU
+		| TSKindId.RuneLiteralEscapedBigU
+		| TSKindId.RuneLiteralEscapedChar
 		| TSKindId.Nil
 		| TSKindId.True
 		| TSKindId.False
@@ -141,12 +141,12 @@ export interface KindMembers {
 		| TSKindId.ImaginaryLiteralArm9Arm2
 		| TSKindId.ImaginaryLiteralArm9Arm3;
 	[TSKindId.RuneLiteral]:
-		| TSKindId.RuneLiteralArm1
-		| TSKindId.RuneLiteralArm2Arm1
-		| TSKindId.RuneLiteralArm2Arm2
-		| TSKindId.RuneLiteralArm2Arm3
-		| TSKindId.RuneLiteralArm2Arm4
-		| TSKindId.RuneLiteralArm2Arm5;
+		| TSKindId.RuneLiteralPlain
+		| TSKindId.RuneLiteralEscapedHexByte
+		| TSKindId.RuneLiteralEscapedOctalByte
+		| TSKindId.RuneLiteralEscapedLittleU
+		| TSKindId.RuneLiteralEscapedBigU
+		| TSKindId.RuneLiteralEscapedChar;
 	[TSKindId.FloatLiteralArm4]:
 		| TSKindId.FloatLiteralArm4Arm1
 		| TSKindId.FloatLiteralArm4Arm2
@@ -155,12 +155,12 @@ export interface KindMembers {
 		| TSKindId.ImaginaryLiteralArm9Arm1
 		| TSKindId.ImaginaryLiteralArm9Arm2
 		| TSKindId.ImaginaryLiteralArm9Arm3;
-	[TSKindId.RuneLiteralArm2]:
-		| TSKindId.RuneLiteralArm2Arm1
-		| TSKindId.RuneLiteralArm2Arm2
-		| TSKindId.RuneLiteralArm2Arm3
-		| TSKindId.RuneLiteralArm2Arm4
-		| TSKindId.RuneLiteralArm2Arm5;
+	[TSKindId.RuneLiteralEscaped]:
+		| TSKindId.RuneLiteralEscapedHexByte
+		| TSKindId.RuneLiteralEscapedOctalByte
+		| TSKindId.RuneLiteralEscapedLittleU
+		| TSKindId.RuneLiteralEscapedBigU
+		| TSKindId.RuneLiteralEscapedChar;
 }
 
 // IsGuards: per-kind + supertype type-narrowing guards.
@@ -554,24 +554,6 @@ export interface IsGuards {
 	imaginaryLiteralArm9Arm3<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ImaginaryLiteralArm9Arm3 };
-	runeLiteralArm1<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RuneLiteralArm1 };
-	runeLiteralArm2Arm1<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RuneLiteralArm2Arm1 };
-	runeLiteralArm2Arm2<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RuneLiteralArm2Arm2 };
-	runeLiteralArm2Arm3<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RuneLiteralArm2Arm3 };
-	runeLiteralArm2Arm4<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RuneLiteralArm2Arm4 };
-	runeLiteralArm2Arm5<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RuneLiteralArm2Arm5 };
 	commentArm1<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.CommentArm1 };
@@ -671,6 +653,24 @@ export interface IsGuards {
 	channelTypeReceiveOnly<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ChannelTypeReceiveOnly };
+	runeLiteralPlain<T extends { readonly $type: number } | number>(
+		v: T
+	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RuneLiteralPlain };
+	runeLiteralEscapedHexByte<T extends { readonly $type: number } | number>(
+		v: T
+	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RuneLiteralEscapedHexByte };
+	runeLiteralEscapedOctalByte<T extends { readonly $type: number } | number>(
+		v: T
+	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RuneLiteralEscapedOctalByte };
+	runeLiteralEscapedLittleU<T extends { readonly $type: number } | number>(
+		v: T
+	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RuneLiteralEscapedLittleU };
+	runeLiteralEscapedBigU<T extends { readonly $type: number } | number>(
+		v: T
+	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RuneLiteralEscapedBigU };
+	runeLiteralEscapedChar<T extends { readonly $type: number } | number>(
+		v: T
+	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RuneLiteralEscapedChar };
 	typeConstraint<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.TypeConstraint };
@@ -850,10 +850,10 @@ export interface IsGuards {
 	};
 	readonly runeLiteral: {
 		<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, KindMembers[TSKindId.RuneLiteral]>;
-		arm1<T extends { readonly $type: number } | number>(
+		plain<T extends { readonly $type: number } | number>(
 			v: T
-		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RuneLiteralArm1 };
-		arm2: IsGuards['runeLiteralArm2'];
+		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RuneLiteralPlain };
+		escaped: IsGuards['runeLiteralEscaped'];
 	};
 	readonly comment: {
 		<T extends { readonly $type: number } | number>(
@@ -890,23 +890,23 @@ export interface IsGuards {
 			v: T
 		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ImaginaryLiteralArm9Arm3 };
 	};
-	readonly runeLiteralArm2: {
-		<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, KindMembers[TSKindId.RuneLiteralArm2]>;
-		arm1<T extends { readonly $type: number } | number>(
+	readonly runeLiteralEscaped: {
+		<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, KindMembers[TSKindId.RuneLiteralEscaped]>;
+		hexByte<T extends { readonly $type: number } | number>(
 			v: T
-		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RuneLiteralArm2Arm1 };
-		runeLiteralArm2Arm2<T extends { readonly $type: number } | number>(
+		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RuneLiteralEscapedHexByte };
+		octalByte<T extends { readonly $type: number } | number>(
 			v: T
-		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RuneLiteralArm2Arm2 };
-		arm3<T extends { readonly $type: number } | number>(
+		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RuneLiteralEscapedOctalByte };
+		littleU<T extends { readonly $type: number } | number>(
 			v: T
-		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RuneLiteralArm2Arm3 };
-		arm4<T extends { readonly $type: number } | number>(
+		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RuneLiteralEscapedLittleU };
+		bigU<T extends { readonly $type: number } | number>(
 			v: T
-		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RuneLiteralArm2Arm4 };
-		arm5<T extends { readonly $type: number } | number>(
+		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RuneLiteralEscapedBigU };
+		char<T extends { readonly $type: number } | number>(
 			v: T
-		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RuneLiteralArm2Arm5 };
+		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RuneLiteralEscapedChar };
 	};
 	layout<T extends { readonly $type: number } | number>(
 		v: T
@@ -948,26 +948,26 @@ export interface IsGuards {
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ImportSpecListArm };
 }
 
-const _supertype_type_ids = new Set<number>([1, 157, 225, 159, 163, 167, 160, 162, 170, 265, 266, 267, 172, 164, 155]);
-const _supertype_simpleType_ids = new Set<number>([1, 157, 225, 159, 163, 167, 160, 162, 170, 265, 266, 267, 172, 164]);
-const _supertype_channelType_ids = new Set<number>([265, 266, 267]);
+const _supertype_type_ids = new Set<number>([1, 157, 225, 159, 163, 167, 160, 162, 170, 264, 265, 266, 172, 164, 155]);
+const _supertype_simpleType_ids = new Set<number>([1, 157, 225, 159, 163, 167, 160, 162, 170, 264, 265, 266, 172, 164]);
+const _supertype_channelType_ids = new Set<number>([264, 265, 266]);
 const _supertype_statement_ids = new Set<number>([
 	139, 152, 141, 178, 179, 181, 182, 183, 184, 191, 192, 193, 194, 195, 198, 201, 204, 185, 187, 188, 189, 190, 173, 176
 ]);
 const _supertype_simpleStatement_ids = new Set<number>([178, 179, 181, 182, 183, 184]);
 const _supertype_expression_ids = new Set<number>([
 	223, 224, 212, 213, 214, 208, 215, 216, 217, 1, 218, 222, 226, 227, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92,
-	93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 70, 71, 72, 73, 207
+	93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 118, 119, 120, 121, 122, 123, 70, 71, 72, 73, 207
 ]);
 const _supertype_escapeSequence_ids = new Set<number>([76, 77, 78, 79, 80]);
 const _supertype_intLiteral_ids = new Set<number>([81, 82, 83, 84, 85]);
 const _supertype_floatLiteral_ids = new Set<number>([86, 87, 88, 89, 90, 91]);
 const _supertype_imaginaryLiteral_ids = new Set<number>([92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102]);
-const _supertype_runeLiteral_ids = new Set<number>([103, 104, 105, 106, 107, 108]);
-const _supertype_comment_ids = new Set<number>([109, 110]);
+const _supertype_runeLiteral_ids = new Set<number>([118, 119, 120, 121, 122, 123]);
+const _supertype_comment_ids = new Set<number>([103, 104]);
 const _supertype_floatLiteralArm4_ids = new Set<number>([89, 90, 91]);
 const _supertype_imaginaryLiteralArm9_ids = new Set<number>([100, 101, 102]);
-const _supertype_runeLiteralArm2_ids = new Set<number>([104, 105, 106, 107, 108]);
+const _supertype_runeLiteralEscaped_ids = new Set<number>([119, 120, 121, 122, 123]);
 const _supertype_layout_ids = new Set<number>([124, 125, 126, 127, 128, 129, 130, 131]);
 
 const _members = new Map<number, ReadonlySet<number>>([
@@ -983,7 +983,7 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.RuneLiteral, _supertype_runeLiteral_ids],
 	[TSKindId.FloatLiteralArm4, _supertype_floatLiteralArm4_ids],
 	[TSKindId.ImaginaryLiteralArm9, _supertype_imaginaryLiteralArm9_ids],
-	[TSKindId.RuneLiteralArm2, _supertype_runeLiteralArm2_ids]
+	[TSKindId.RuneLiteralEscaped, _supertype_runeLiteralEscaped_ids]
 ]);
 const _single = new Map<number, ReadonlySet<number>>();
 function _kinds(kind: number): ReadonlySet<number> {
@@ -1081,7 +1081,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_ImaginaryLiteralArm6_guard = _g(TSKindId.ImaginaryLiteralArm6);
 	const _kind_ImaginaryLiteralArm7_guard = _g(TSKindId.ImaginaryLiteralArm7);
 	const _kind_ImaginaryLiteralArm8_guard = _g(TSKindId.ImaginaryLiteralArm8);
-	const _kind_RuneLiteralArm1_guard = _g(TSKindId.RuneLiteralArm1);
+	const _kind_RuneLiteralPlain_guard = _g(TSKindId.RuneLiteralPlain);
 	const _kind_CommentArm1_guard = _g(TSKindId.CommentArm1);
 	const _kind_CommentArm2_guard = _g(TSKindId.CommentArm2);
 	const _kind_FloatLiteralArm4Arm1_guard = _g(TSKindId.FloatLiteralArm4Arm1);
@@ -1090,11 +1090,11 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_ImaginaryLiteralArm9Arm1_guard = _g(TSKindId.ImaginaryLiteralArm9Arm1);
 	const _kind_ImaginaryLiteralArm9Arm2_guard = _g(TSKindId.ImaginaryLiteralArm9Arm2);
 	const _kind_ImaginaryLiteralArm9Arm3_guard = _g(TSKindId.ImaginaryLiteralArm9Arm3);
-	const _kind_RuneLiteralArm2Arm1_guard = _g(TSKindId.RuneLiteralArm2Arm1);
-	const _kind_RuneLiteralArm2Arm2_guard = _g(TSKindId.RuneLiteralArm2Arm2);
-	const _kind_RuneLiteralArm2Arm3_guard = _g(TSKindId.RuneLiteralArm2Arm3);
-	const _kind_RuneLiteralArm2Arm4_guard = _g(TSKindId.RuneLiteralArm2Arm4);
-	const _kind_RuneLiteralArm2Arm5_guard = _g(TSKindId.RuneLiteralArm2Arm5);
+	const _kind_RuneLiteralEscapedHexByte_guard = _g(TSKindId.RuneLiteralEscapedHexByte);
+	const _kind_RuneLiteralEscapedOctalByte_guard = _g(TSKindId.RuneLiteralEscapedOctalByte);
+	const _kind_RuneLiteralEscapedLittleU_guard = _g(TSKindId.RuneLiteralEscapedLittleU);
+	const _kind_RuneLiteralEscapedBigU_guard = _g(TSKindId.RuneLiteralEscapedBigU);
+	const _kind_RuneLiteralEscapedChar_guard = _g(TSKindId.RuneLiteralEscapedChar);
 	const _kind_SourceFile_guard = _g(TSKindId.SourceFile);
 	const _kind_PackageClause_guard = _g(TSKindId.PackageClause);
 	const _kind_ImportSpec_guard = _g(TSKindId.ImportSpec);
@@ -1314,12 +1314,12 @@ export function guardsWith(test: KindTest): IsGuards {
 		arm2: _kind_ImaginaryLiteralArm9Arm2_guard,
 		arm3: _kind_ImaginaryLiteralArm9Arm3_guard
 	});
-	const _supertype_runeLiteralArm2_guard = _vg(_mg(235), {
-		arm1: _kind_RuneLiteralArm2Arm1_guard,
-		runeLiteralArm2Arm2: _kind_RuneLiteralArm2Arm2_guard,
-		arm3: _kind_RuneLiteralArm2Arm3_guard,
-		arm4: _kind_RuneLiteralArm2Arm4_guard,
-		arm5: _kind_RuneLiteralArm2Arm5_guard
+	const _supertype_runeLiteralEscaped_guard = _vg(_mg(267), {
+		hexByte: _kind_RuneLiteralEscapedHexByte_guard,
+		octalByte: _kind_RuneLiteralEscapedOctalByte_guard,
+		littleU: _kind_RuneLiteralEscapedLittleU_guard,
+		bigU: _kind_RuneLiteralEscapedBigU_guard,
+		char: _kind_RuneLiteralEscapedChar_guard
 	});
 	const _supertype_simpleType_guard = _vg(_mg(156), {
 		identifier: _kind_Identifier_guard,
@@ -1353,8 +1353,8 @@ export function guardsWith(test: KindTest): IsGuards {
 		arm9: _supertype_imaginaryLiteralArm9_guard
 	});
 	const _supertype_runeLiteral_guard = _vg(_mg(232), {
-		arm1: _kind_RuneLiteralArm1_guard,
-		arm2: _supertype_runeLiteralArm2_guard
+		plain: _kind_RuneLiteralPlain_guard,
+		escaped: _supertype_runeLiteralEscaped_guard
 	});
 	const _supertype_type_guard = _vg(_sg(_supertype_type_ids), {
 		simple: _supertype_simpleType_guard,
@@ -1468,12 +1468,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		imaginaryLiteralArm9Arm1: _kind_ImaginaryLiteralArm9Arm1_guard,
 		imaginaryLiteralArm9Arm2: _kind_ImaginaryLiteralArm9Arm2_guard,
 		imaginaryLiteralArm9Arm3: _kind_ImaginaryLiteralArm9Arm3_guard,
-		runeLiteralArm1: _kind_RuneLiteralArm1_guard,
-		runeLiteralArm2Arm1: _kind_RuneLiteralArm2Arm1_guard,
-		runeLiteralArm2Arm2: _kind_RuneLiteralArm2Arm2_guard,
-		runeLiteralArm2Arm3: _kind_RuneLiteralArm2Arm3_guard,
-		runeLiteralArm2Arm4: _kind_RuneLiteralArm2Arm4_guard,
-		runeLiteralArm2Arm5: _kind_RuneLiteralArm2Arm5_guard,
 		commentArm1: _kind_CommentArm1_guard,
 		commentArm2: _kind_CommentArm2_guard,
 		sourceFileArm1: _kind_SourceFileArm1_guard,
@@ -1507,6 +1501,12 @@ export function guardsWith(test: KindTest): IsGuards {
 		channelTypeBidirectional: _kind_ChannelTypeBidirectional_guard,
 		channelTypeSendOnly: _kind_ChannelTypeSendOnly_guard,
 		channelTypeReceiveOnly: _kind_ChannelTypeReceiveOnly_guard,
+		runeLiteralPlain: _kind_RuneLiteralPlain_guard,
+		runeLiteralEscapedHexByte: _kind_RuneLiteralEscapedHexByte_guard,
+		runeLiteralEscapedOctalByte: _kind_RuneLiteralEscapedOctalByte_guard,
+		runeLiteralEscapedLittleU: _kind_RuneLiteralEscapedLittleU_guard,
+		runeLiteralEscapedBigU: _kind_RuneLiteralEscapedBigU_guard,
+		runeLiteralEscapedChar: _kind_RuneLiteralEscapedChar_guard,
 		typeConstraint: _kind_TypeConstraint_guard,
 		kind: (v: { readonly $type: number }, k: number): boolean => typeof v !== 'number' && test(v, _kinds(k)),
 		type: _supertype_type_guard,
@@ -1523,7 +1523,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		comment: _supertype_comment_guard,
 		floatLiteralArm4: _supertype_floatLiteralArm4_guard,
 		imaginaryLiteralArm9: _supertype_imaginaryLiteralArm9_guard,
-		runeLiteralArm2: _supertype_runeLiteralArm2_guard,
+		runeLiteralEscaped: _supertype_runeLiteralEscaped_guard,
 		layout: _sg(_supertype_layout_ids),
 		sourceFileText: _kind_SourceFileText_guard,
 		dot: _kind_Dot_guard,

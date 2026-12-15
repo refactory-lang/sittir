@@ -53,8 +53,5 @@ jobs:
           PREFIX: ${{ inputs.prefix }}
           TREES: ${{ inputs.trees }}
         run: |
-          mkdir -p "$RUNNER_TEMP/outbox"
-          for tree in $TREES; do
-            if [[ -d $RUNNER_TEMP/artifacts/$PREFIX$tree ]]; then mv "$RUNNER_TEMP/artifacts/$PREFIX$tree" "$RUNNER_TEMP/outbox/$tree"; fi
-          done
+          scripts/ci/paired-refs/take-bundles.sh "$RUNNER_TEMP/outbox" $TREES
           node scripts/ci/paired-refs/build-store.mts upload "$RUNNER_TEMP/outbox" $TREES

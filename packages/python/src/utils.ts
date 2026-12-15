@@ -1822,7 +1822,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		hoisted: [['parameters', 'LambdaExpression.parameters', 'a built LambdaParameters', [172, 198, 200]]],
 		folds: [['_body', 'lambda_expression.body', 206, ['list_splat_pattern']]],
-		narrowings: [['lambda', [['body', [63, 68, 69, 70, 210], true]]]],
+		narrowings: [['lambda', [['body', [63, 68, 69, 70, 210], true, [[219, ['lambda']]]]]]],
 		config: ['parameters', 'body']
 	},
 	222: {

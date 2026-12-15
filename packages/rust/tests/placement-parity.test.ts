@@ -10,11 +10,7 @@
 // equal the records', except for the identity and the span of a leaf's row,
 // which records place by the leaf's TextRef, its sides copied to its site,
 // giving up its identity and its read's coordinate and span (the
-// record-deduplication spec, § Links and § Ownership), and on the
-// rows named in EXCEPTIONS, where a comment owned by the replaced value goes
-// with it in object storage and stays in records (trivia-ownership design,
-// Placement rule: a comment on the replaced value's row is that value's
-// trailing, and replacing it takes the comment with it).
+// record-deduplication spec, § Links and § Ownership).
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { sharedEngine } from '@sittir/common/testing';
@@ -128,8 +124,7 @@ const oracleOf = (key: string, row: unknown): unknown => {
 	return { ...observed, span: undefined };
 };
 
-const CARRIES = PATHS.find((path) => path.name.includes('carries'))!;
-const EXCEPTIONS: readonly string[] = (['name', 'body'] as const).map((slot) => rowKey(SOURCES[0]!, slot, CARRIES));
+const EXCEPTIONS: readonly string[] = [];
 
 function rowsOf(rs: Engine): { readonly rows: Record<string, unknown>; readonly equals: Record<string, boolean> } {
 	const rows: Record<string, unknown> = {};

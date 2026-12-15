@@ -22,6 +22,8 @@ export type LayerRecords = Pick<
 	| 'spellings'
 	| 'ruleCauses'
 	| 'undeclaredRules'
+	| 'reservedCauses'
+	| 'undeclaredReserved'
 	| 'patchSites'
 	| 'externalRoles'
 	| 'expectDiagnostics'
@@ -114,6 +116,8 @@ const RECORD_MERGES: { readonly [K in keyof LayerRecords]-?: RecordMerge<K> } = 
 	spellings: mergedMap,
 	ruleCauses: mergedEntries,
 	undeclaredRules: (inherited, own) => (inherited === undefined && own === undefined ? undefined : namesOf(inherited, own)),
+	reservedCauses: mergedEntries,
+	undeclaredReserved: (inherited, own) => (inherited === undefined && own === undefined ? undefined : namesOf(inherited, own)),
 	patchSites: mergedPatchSites,
 	externalRoles: mergedMap,
 	expectDiagnostics: mergedEntries,

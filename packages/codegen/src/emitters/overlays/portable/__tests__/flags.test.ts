@@ -14,7 +14,7 @@ const SLOTS = {
 } as const satisfies Readonly<Record<string, SlotSubject>>;
 const BY_KEY: Readonly<Record<string, SlotSubject>> = SLOTS;
 const KEYWORDS: Readonly<Record<string, string>> = { 'method.static': 'static', 'item.marker': 'marker' };
-const TYPES: Readonly<Record<string, readonly number[]>> = { computed_name: [41], extern_modifier: [52], _name: [41, 42] };
+const TYPES: Readonly<Record<string, readonly number[]>> = { computed_name: [41], extern_modifier: [52], _name: [41, 42], rest: [61] };
 
 const plans = (slots: readonly SlotRoute[], tests: readonly (readonly [string, readonly PortableCondition[], boolean])[] = []) =>
 	flagPlansOf({
@@ -54,6 +54,17 @@ describe('flagPlansOf', () => {
 		expect(plans([trailing]).get('trailingComma')).toEqual({ op: 'delimiter', delimiter: 2 });
 		const counted: SlotRoute = { ...trailing, items: { owner: 'list', slot: 'items' } };
 		expect(plans([counted]).get('trailingComma')).toEqual({ op: 'and', of: [{ op: 'delimiter', delimiter: 2 }, { op: 'count', min: 2, ...SLOTS['list.items'] }] });
+	});
+
+	it('tests one item of a kind the list writes alone without its separator as a trailing separator, beside two items or more', () => {
+		const lone: SlotRoute = { route: 'delimiter', name: 'trailingComma', delimiter: 2, flag: true, path: undefined, items: { owner: 'list', slot: 'items' }, singleElementNoTrailingKinds: ['rest'] };
+		expect(plans([lone]).get('trailingComma')).toEqual({
+			op: 'and',
+			of: [
+				{ op: 'delimiter', delimiter: 2 },
+				{ op: 'or', of: [{ op: 'count', min: 2, ...SLOTS['list.items'] }, { op: 'is', types: [61], ...SLOTS['list.items'] }] }
+			]
+		});
 	});
 
 	it("tests a child list's trailing separator by its delimiter stamp at the path to it, so the flag is unset where the list is absent", () => {

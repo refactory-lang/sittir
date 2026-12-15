@@ -17,7 +17,7 @@ import { kindIdRef } from './kind-discriminant.ts';
 import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { DELIMITER_IMPORT } from './shared.ts';
 import { indentChars, newlineArms, whitespaceKindsOf, layoutKindsOf } from '../compiler/model/layout-kinds.ts';
-import { addressSegments, addressSites, matchAddress, type AddressedSite } from '../compiler/model/site-addresses.ts';
+import { addressSegments, addressSites, matchAddress, optionSlotsOf, type AddressedSite } from '../compiler/model/site-addresses.ts';
 import { formatPreferencePath, parsePreferencePath, type PreferenceSegment } from '../dsl/primitives/preference-path.ts';
 import { readOptionsBlock, type OptionsConfig, type OptionsDeclarations, listsMayBreak } from '../dsl/wire/options-block.ts';
 
@@ -212,13 +212,14 @@ export function deriveAddressTables(
 	}
 	if (declared !== undefined) {
 		const addressed = addressSites(sites, kindEntries, nodeMap);
+		const optionSlot = optionSlotsOf(nodeMap);
 		const reached = new Map<string, AddressedSite<SitePreference>[]>();
 		for (const label of declared.labels) {
-			const hits = matchAddress(addressSegments(label.address), addressed, membersOf);
+			const hits = matchAddress(addressSegments(label.address), addressed, membersOf, optionSlot);
 			reached.set(label.label, [...(reached.get(label.label) ?? []), ...hits]);
 		}
 		for (const declaration of declared.declarations) {
-			if (matchAddress(addressSegments(declaration.path), addressed, membersOf).length > 0) continue;
+			if (matchAddress(addressSegments(declaration.path), addressed, membersOf, optionSlot).length > 0) continue;
 			const bound = (reached.get(declaration.path) ?? []).filter((site) => admitsArm(site, declaration.arm));
 			if (bound.length === 0) continue;
 			const declaredSegments = parsePreferencePath(declaration.path);

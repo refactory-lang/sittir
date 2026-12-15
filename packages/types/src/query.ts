@@ -1,6 +1,7 @@
 import type { IsBooleanKeyword } from './keyword-presence.ts';
 import type { FlagsHintOf, NarrowTo, SlotFlagsHintOf, SlotHint, SlotHintsOf } from './node-surface.ts';
 import type { PortableKind, PortableNamespace } from './portable.ts';
+import type { StepAnchor } from './portable-build.ts';
 
 /**
  * A slot by its number in each kind that has it, keyed by stamped kind id: the slot's position among the kind's node
@@ -48,9 +49,6 @@ export interface SelfText {
 
 /** What a comparison reads: a slot by its numbers, or the node's own text. */
 export type QuerySubject = SlotSubject | SelfText;
-
-/** Which of the nodes a step's slot holds it reaches: the first, the last, or the one node when the slot holds exactly one. */
-export type StepAnchor = 'first' | 'last' | 'only';
 
 /**
  * A compiled condition, each comparison reading the subject `S`. A `where` condition reads slots only (the default) and is

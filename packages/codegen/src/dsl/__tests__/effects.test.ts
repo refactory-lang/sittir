@@ -272,19 +272,24 @@ describe('displayFamiliesOf', () => {
 			{ kind: 'alias', from: 'x', to: 'y' },
 			{ kind: 'rename', from: 'a', to: 'y' }
 		];
-		expect(displayFamiliesOf(effects)).toEqual(new Map([['lambda_expression', new Set(['lambda', 'inner_lambda'])]]));
+		expect(displayFamiliesOf(effects, new Map())).toEqual(new Map([['lambda_expression', new Set(['lambda', 'inner_lambda'])]]));
 	});
 
 	it('declares the family of a copy shown as its source, as the source and the copy', () => {
 		const effects = [{ kind: 'copy', copy: '_body_owner', source: 'body', display: 'body', origin: { kind: 'copy', owner: 'owner' } }] as unknown as Effect[];
-		expect(displayFamiliesOf(effects)).toEqual(new Map([['body', new Set(['body', '_body_owner'])]]));
+		expect(displayFamiliesOf(effects, new Map())).toEqual(new Map([['body', new Set(['body', '_body_owner'])]]));
 	});
 
 	it('declares nothing for a copy shown as another display, or with none', () => {
 		const other = [{ kind: 'copy', copy: '_body_owner', source: 'body', display: 'other', origin: { kind: 'copy', owner: 'owner' } }] as unknown as Effect[];
 		const none = [{ kind: 'copy', copy: '_body_owner', source: 'body', origin: { kind: 'copy', owner: 'owner' } }] as unknown as Effect[];
-		expect(displayFamiliesOf(other)).toEqual(new Map());
-		expect(displayFamiliesOf(none)).toEqual(new Map());
+		expect(displayFamiliesOf(other, new Map([['body', new Set(['context_body'])]]))).toEqual(new Map());
+		expect(displayFamiliesOf(none, new Map())).toEqual(new Map());
+	});
+
+	it('declares the family of a copy shown as a display its source is shown as, as the source and the copy', () => {
+		const effects = [{ kind: 'copy', copy: '_x_elements_y', source: '_x_elements', display: 'x_elements', origin: { kind: 'copy', owner: 'y' } }] as unknown as Effect[];
+		expect(displayFamiliesOf(effects, new Map([['_x_elements', new Set(['x_elements'])]]))).toEqual(new Map([['x_elements', new Set(['_x_elements', '_x_elements_y'])]]));
 	});
 });
 
@@ -294,14 +299,16 @@ describe('provenanceOf', () => {
 		expect(JSON.stringify(provenanceOf(layerEffects(fixture), fixture.rules))).toBe(JSON.stringify(fixture.provenance));
 	});
 
-	it('maps the copies a path or copy() made into splitFrom, and each rename target to its source', () => {
+	it('maps the copies a path or copy() made into splitFrom, names the ones a path made as clones, and maps each rename target to its source', () => {
 		const effects: Effect[] = [
 			copyEffect('_body_owner', '_body', { kind: 'path', owner: 'owner', path: 'body:/(_body)' }),
+			copyEffect('_body_copy', '_body', { kind: 'copy', owner: 'owner' }),
 			copyEffect('_item_owner', '_item', { kind: 'narrow', owner: 'owner', path: 'item:' }),
 			{ kind: 'rename', from: 'old', to: 'new' }
 		];
 		expect(provenanceOf(effects, {})).toEqual({
-			splitFrom: { _body_owner: '_body' },
+			splitFrom: { _body_owner: '_body', _body_copy: '_body' },
+			clones: ['_body_owner'],
 			renamedFrom: { new: 'old' },
 			bindingEffects: []
 		});

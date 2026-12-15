@@ -40,7 +40,7 @@ export type {
 	SittirEngine,
 	ParsedRoot
 } from './engine.ts';
-export { builtFlags, builtSlots, builtSteps, buildsOnlyItem, containerSetFlags, nullaryBuilt, portablePathHasFacts, portableRowHasFacts, readableEntries, readableFlags, readsEmptyWhenAbsent, takesTextValue, textBuilt } from './portable/facts.ts';
+export { builtFlags, builtSlots, builtSteps, containerSetFlags, containerSlots, nullaryBuilt, portablePathHasFacts, portableRowHasFacts, readableEntries, readableFlags, readsEmptyWhenAbsent, takesTextValue, textBuilt } from './portable/facts.ts';
 export { holds } from './query-holds.ts';
 export { portableRuntime, portableRuntimeTree, type PortableRuntime } from './portable/runtime.ts';
 export type { PortableCarry, PortableCarried } from './portable/read.ts';

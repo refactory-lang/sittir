@@ -29,6 +29,7 @@ import {
 	kindIdStorage,
 	listStorage,
 	numberText,
+	rejectBareText,
 	strictBooleanStorage,
 	unaffixed,
 	engineArenaOf,
@@ -116,7 +117,7 @@ export function buildAlternation<A extends NonEmptyArray<Admit<T.Term> | null>>(
 ): T.Alternation.Bound;
 export function buildAlternation(...children: NonEmptyArray<Admit<T.Term> | null>): T.Alternation.Bound {
 	currentHandle()?.admit?.(TSKindId.Alternation, children);
-	const _terms = admitHoles(children, 'Alternation.terms');
+	const _terms = admitHoles(rejectBareText(children, 'Alternation.terms', 'a built Term'), 'Alternation.terms');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'alternation', { terms: _terms });
 	const arena = engineArenaOf(handle);
@@ -131,7 +132,7 @@ export function buildAlternation(...children: NonEmptyArray<Admit<T.Term> | null
 
 function buildAlternation$patch(source: object, ...children: NonEmptyArray<Admit<T.Term> | null>): T.Alternation.Bound {
 	currentHandle()?.admit?.(TSKindId.Alternation, children);
-	const _terms = admitHoles(children, 'Alternation.terms');
+	const _terms = admitHoles(rejectBareText(children, 'Alternation.terms', 'a built Term'), 'Alternation.terms');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'alternation', { terms: _terms });
 	const arena = engineArenaOf(handle);
@@ -159,7 +160,7 @@ export function buildTerm<A extends NonEmptyArray<Admit<T.TermGroup>>>(
 ): T.Term.Bound;
 export function buildTerm(...children: NonEmptyArray<Admit<T.TermGroup>>): T.Term.Bound {
 	currentHandle()?.admit?.(TSKindId.Term, children);
-	const _term_group = children;
+	const _term_group = rejectBareText(children, 'Term.termGroups', 'a built TermGroup');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'term', { termGroups: _term_group });
 	const arena = engineArenaOf(handle);
@@ -174,7 +175,7 @@ export function buildTerm(...children: NonEmptyArray<Admit<T.TermGroup>>): T.Ter
 
 function buildTerm$patch(source: object, ...children: NonEmptyArray<Admit<T.TermGroup>>): T.Term.Bound {
 	currentHandle()?.admit?.(TSKindId.Term, children);
-	const _term_group = children;
+	const _term_group = rejectBareText(children, 'Term.termGroups', 'a built TermGroup');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'term', { termGroups: _term_group });
 	const arena = engineArenaOf(handle);

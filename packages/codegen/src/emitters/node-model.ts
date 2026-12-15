@@ -16,7 +16,7 @@ import {
 } from '@sittir/model/node-model';
 import type { ModelType } from '@sittir/model/node-model-members';
 import type { AssembledNode, AssembledNonterminal, NodeOrTerminal } from '../compiler/model/node-map.ts';
-import { isNodeRef, type NodeBackedRef, storageKindOfRef, storageKindOfValue } from '../compiler/model/node-map.ts';
+import { isNodeRef, type NodeBackedRef, storageKindOfValue } from '../compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { optionDefaultOf } from '../compiler/model/factory-map.ts';
@@ -45,8 +45,6 @@ interface Context {
 }
 
 type Writer = (value: never, owner: never, context: Context) => unknown;
-
-type ReferenceTarget = Parameters<typeof storageKindOfRef>[0];
 
 const KEYS_BY_MODEL_TYPE: Readonly<Record<ModelType, Keys>> = {
 	branch: COMPOUND_KEYS,
@@ -79,7 +77,7 @@ const WRITERS: Readonly<Record<string, Writer>> = {
 	bareAccepts: ((accepts: ReadonlySet<string>) => sorted(accepts)) as Writer,
 	storageNode: ((node: AssembledNode) => node.kind) as Writer,
 	subtypes: ((refs: readonly NodeBackedRef[]) => sorted(refs.map((ref) => storageKindOfValue(ref)))) as Writer,
-	defaultVariantSubtype: ((ref: { readonly node: ReferenceTarget }) => storageKindOfRef(ref.node)) as Writer,
+	defaultVariantSubtype: ((ref: NodeBackedRef) => storageKindOfValue(ref)) as Writer,
 	delimiterPreference: ((preference: object, _owner: unknown, context: Context) => writeMembers(DELIMITER_PREFERENCE_KEYS, preference, context)) as Writer,
 	open: ((slot: { readonly name: string }) => slot.name) as Writer,
 	token: ((node: { readonly kind: string }) => node.kind) as Writer,

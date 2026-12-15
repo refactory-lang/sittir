@@ -12,6 +12,8 @@ import { resolveRenderRules, whitespaceTextOf } from '../render-rules.ts';
 import { NO_JOINS } from '@sittir/model/join-seams';
 import { collectKindEntries } from '../kind-discriminant.ts';
 import { stampStaticSpacing } from '../../../emitters/templates.ts';
+import { buildUnsurfacedNodeMap } from '../../../__tests__/helpers/synth-node-map.ts';
+import { CHOICE, FIELD, PATTERN, REPEAT, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types';
 
 const rule = { type: 'SEQ', members: [] } as unknown as RenderRule;
 
@@ -93,6 +95,16 @@ describe('registerOptions — spelling sites', () => {
 	});
 });
 
+const collectFor = async (rules: readonly string[], options: string) => {
+	const raw = await evaluateTempGrammar({ extras: '/\\s/', rules: rules.join(', ') }, options);
+	const { nodeMap, generatedIdTables } = assemblePredicted(raw, withFixtureLexicalRanks(rawIdTablesOf(raw)));
+	nodeMap.scc = computeNodeSCC(nodeMap);
+	const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
+	const rulesConfig = { nodeMap, kindEntries, options: raw.options, whitespaceText: whitespaceTextOf(raw.renderAs, nodeMap) };
+	const renderRules = resolveRenderRules(rulesConfig, (spaced) => stampStaticSpacing(nodeMap, 'demo', spaced, kindEntries, NO_JOINS)).seamed;
+	return () => collectSitePreferences({ nodeMap, kindEntries, renderRules, options: raw.options });
+};
+
 describe('collectSitePreferences — a declaration naming an option and a spacing site', () => {
 	const RULES = [
 		'source: ($) => repeat(choice($.a, $.b))',
@@ -102,15 +114,7 @@ describe('collectSitePreferences — a declaration naming an option and a spacin
 		"bang: () => '!'",
 		'identifier: () => /[a-z]+/'
 	];
-	const collectWith = async (options: string) => {
-		const raw = await evaluateTempGrammar({ extras: '/\\s/', rules: RULES.join(', ') }, options);
-		const { nodeMap, generatedIdTables } = assemblePredicted(raw, withFixtureLexicalRanks(rawIdTablesOf(raw)));
-		nodeMap.scc = computeNodeSCC(nodeMap);
-		const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
-		const rulesConfig = { nodeMap, kindEntries, options: raw.options, whitespaceText: whitespaceTextOf(raw.renderAs, nodeMap) };
-		const renderRules = resolveRenderRules(rulesConfig, (spaced) => stampStaticSpacing(nodeMap, 'demo', spaced, kindEntries, NO_JOINS)).seamed;
-		return () => collectSitePreferences({ nodeMap, kindEntries, renderRules, options: raw.options });
-	};
+	const collectWith = (options: string) => collectFor(RULES, options);
 
 	it('is refused, since the option is registered before spacing sites exist', async () => {
 		const collect = await collectWith("options: { _: { 'end:': preference('semi') }, b: { 'end:/before': preference('tight'), 'end:/after': preference('space') } }");
@@ -120,5 +124,43 @@ describe('collectSitePreferences — a declaration naming an option and a spacin
 	it('is accepted when it names the option alone', async () => {
 		const collect = await collectWith("options: { a: { 'end:': preference('semi') } }");
 		expect(collect).not.toThrow();
+	});
+});
+
+describe('collectSitePreferences — a registered slot of several spellings', () => {
+	const RULES = ['source: ($) => repeat($.a)', "a: ($) => seq(field('sign', optional(choice('-', '+'))), $.identifier, ';')", 'identifier: () => /[a-z]+/'];
+
+	it('names the option with its bare field, and the seam its field names with /after', async () => {
+		const collect = await collectFor(RULES, "options: { a: { 'sign:': preference('blank'), 'sign:/after': preference('tight') } }");
+		const declared = collect().filter((site) => site.kind === 'a' && site.origin === 'preference');
+		expect(declared.map((site) => [site.address, site.source, site.defaultArm])).toEqual([
+			['sign_after', 'spacing', 'tight'],
+			['sign', 'choice', 'blank']
+		]);
+	});
+});
+
+describe('registerOptions — a choice whose arm holds content', () => {
+	const RULES = {
+		program: { type: REPEAT, content: { type: SYMBOL, name: 'member' } },
+		member: {
+			type: SEQ,
+			members: [
+				{ type: FIELD, name: 'name', content: { type: SYMBOL, name: 'identifier' } },
+				{ type: FIELD, name: 'type', content: { type: CHOICE, members: [{ type: SYMBOL, name: 'colon_type' }, { type: SYMBOL, name: 'optional_type' }] } },
+				{ type: STRING, value: ';' }
+			]
+		},
+		colon_type: { type: SEQ, members: [{ type: STRING, value: ':' }, { type: FIELD, name: 'type', content: { type: SYMBOL, name: 'identifier' } }] },
+		optional_type: { type: SEQ, members: [{ type: STRING, value: '?:' }, { type: FIELD, name: 'type', content: { type: SYMBOL, name: 'identifier' } }] },
+		identifier: { type: PATTERN, value: '[a-z]+' }
+	} as never;
+	const register = (arm: string) => {
+		const { nodeMap, generatedIdTables } = buildUnsurfacedNodeMap(RULES);
+		registerOptions({ nodeMap, kindEntries: collectKindEntries(nodeMap, generatedIdTables), options: { member: { 'type:': preference(arm) } } as never });
+	};
+
+	it('is refused, naming the slot and the arm that holds content', () => {
+		expect(() => register('colon_type')).toThrow(/option-arm-holds-content: options: member\.type chooses colon_type, which holds content/);
 	});
 });

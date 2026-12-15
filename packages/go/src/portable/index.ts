@@ -116,12 +116,12 @@ export interface PortableIds {
 		| TSKindId.QualifiedType
 		| TSKindId.RawStringLiteral
 		| TSKindId.RawStringLiteralContent
-		| TSKindId.RuneLiteralArm1
-		| TSKindId.RuneLiteralArm2Arm1
-		| TSKindId.RuneLiteralArm2Arm2
-		| TSKindId.RuneLiteralArm2Arm3
-		| TSKindId.RuneLiteralArm2Arm4
-		| TSKindId.RuneLiteralArm2Arm5
+		| TSKindId.RuneLiteralEscapedBigU
+		| TSKindId.RuneLiteralEscapedChar
+		| TSKindId.RuneLiteralEscapedHexByte
+		| TSKindId.RuneLiteralEscapedLittleU
+		| TSKindId.RuneLiteralEscapedOctalByte
+		| TSKindId.RuneLiteralPlain
 		| TSKindId.SelectorExpression
 		| TSKindId.SliceExpression
 		| TSKindId.True
@@ -210,12 +210,12 @@ export interface PortableIds {
 		| TSKindId.Nil
 		| TSKindId.RawStringLiteral
 		| TSKindId.RawStringLiteralContent
-		| TSKindId.RuneLiteralArm1
-		| TSKindId.RuneLiteralArm2Arm1
-		| TSKindId.RuneLiteralArm2Arm2
-		| TSKindId.RuneLiteralArm2Arm3
-		| TSKindId.RuneLiteralArm2Arm4
-		| TSKindId.RuneLiteralArm2Arm5
+		| TSKindId.RuneLiteralEscapedBigU
+		| TSKindId.RuneLiteralEscapedChar
+		| TSKindId.RuneLiteralEscapedHexByte
+		| TSKindId.RuneLiteralEscapedLittleU
+		| TSKindId.RuneLiteralEscapedOctalByte
+		| TSKindId.RuneLiteralPlain
 		| TSKindId.True;
 	'expression.member': TSKindId.SelectorExpression;
 	'expression.parenthesized': TSKindId.ParenthesizedExpression;
@@ -268,23 +268,23 @@ export interface PortableIds {
 		| TSKindId.Nil
 		| TSKindId.RawStringLiteral
 		| TSKindId.RawStringLiteralContent
-		| TSKindId.RuneLiteralArm1
-		| TSKindId.RuneLiteralArm2Arm1
-		| TSKindId.RuneLiteralArm2Arm2
-		| TSKindId.RuneLiteralArm2Arm3
-		| TSKindId.RuneLiteralArm2Arm4
-		| TSKindId.RuneLiteralArm2Arm5
+		| TSKindId.RuneLiteralEscapedBigU
+		| TSKindId.RuneLiteralEscapedChar
+		| TSKindId.RuneLiteralEscapedHexByte
+		| TSKindId.RuneLiteralEscapedLittleU
+		| TSKindId.RuneLiteralEscapedOctalByte
+		| TSKindId.RuneLiteralPlain
 		| TSKindId.True;
 	'literal.boolean': TSKindId.False | TSKindId.True;
 	'literal.boolean.false': TSKindId.False;
 	'literal.boolean.true': TSKindId.True;
 	'literal.character':
-		| TSKindId.RuneLiteralArm1
-		| TSKindId.RuneLiteralArm2Arm1
-		| TSKindId.RuneLiteralArm2Arm2
-		| TSKindId.RuneLiteralArm2Arm3
-		| TSKindId.RuneLiteralArm2Arm4
-		| TSKindId.RuneLiteralArm2Arm5;
+		| TSKindId.RuneLiteralEscapedBigU
+		| TSKindId.RuneLiteralEscapedChar
+		| TSKindId.RuneLiteralEscapedHexByte
+		| TSKindId.RuneLiteralEscapedLittleU
+		| TSKindId.RuneLiteralEscapedOctalByte
+		| TSKindId.RuneLiteralPlain;
 	'literal.null': TSKindId.Nil;
 	'literal.number':
 		| TSKindId.FloatLiteralArm1
@@ -405,12 +405,12 @@ export interface PortableIds {
 		| TSKindId.QualifiedType
 		| TSKindId.RawStringLiteral
 		| TSKindId.RawStringLiteralContent
-		| TSKindId.RuneLiteralArm1
-		| TSKindId.RuneLiteralArm2Arm1
-		| TSKindId.RuneLiteralArm2Arm2
-		| TSKindId.RuneLiteralArm2Arm3
-		| TSKindId.RuneLiteralArm2Arm4
-		| TSKindId.RuneLiteralArm2Arm5
+		| TSKindId.RuneLiteralEscapedBigU
+		| TSKindId.RuneLiteralEscapedChar
+		| TSKindId.RuneLiteralEscapedHexByte
+		| TSKindId.RuneLiteralEscapedLittleU
+		| TSKindId.RuneLiteralEscapedOctalByte
+		| TSKindId.RuneLiteralPlain
 		| TSKindId.SelectorExpression
 		| TSKindId.True;
 	'pattern.identifier': TSKindId.Identifier | TSKindId.QualifiedType;
@@ -448,12 +448,12 @@ export interface PortableIds {
 		| TSKindId.Nil
 		| TSKindId.RawStringLiteral
 		| TSKindId.RawStringLiteralContent
-		| TSKindId.RuneLiteralArm1
-		| TSKindId.RuneLiteralArm2Arm1
-		| TSKindId.RuneLiteralArm2Arm2
-		| TSKindId.RuneLiteralArm2Arm3
-		| TSKindId.RuneLiteralArm2Arm4
-		| TSKindId.RuneLiteralArm2Arm5
+		| TSKindId.RuneLiteralEscapedBigU
+		| TSKindId.RuneLiteralEscapedChar
+		| TSKindId.RuneLiteralEscapedHexByte
+		| TSKindId.RuneLiteralEscapedLittleU
+		| TSKindId.RuneLiteralEscapedOctalByte
+		| TSKindId.RuneLiteralPlain
 		| TSKindId.True;
 	'pattern.member': TSKindId.SelectorExpression;
 	'pattern.subscript': TSKindId.IndexExpression;
@@ -519,12 +519,12 @@ export interface PortableIds {
 		| TSKindId.RawStringLiteral
 		| TSKindId.RawStringLiteralContent
 		| TSKindId.ReturnStatement
-		| TSKindId.RuneLiteralArm1
-		| TSKindId.RuneLiteralArm2Arm1
-		| TSKindId.RuneLiteralArm2Arm2
-		| TSKindId.RuneLiteralArm2Arm3
-		| TSKindId.RuneLiteralArm2Arm4
-		| TSKindId.RuneLiteralArm2Arm5
+		| TSKindId.RuneLiteralEscapedBigU
+		| TSKindId.RuneLiteralEscapedChar
+		| TSKindId.RuneLiteralEscapedHexByte
+		| TSKindId.RuneLiteralEscapedLittleU
+		| TSKindId.RuneLiteralEscapedOctalByte
+		| TSKindId.RuneLiteralPlain
 		| TSKindId.SelectorExpression
 		| TSKindId.ShortVarDeclaration
 		| TSKindId.SliceExpression
@@ -601,12 +601,12 @@ export interface PortableIds {
 		| TSKindId.QualifiedType
 		| TSKindId.RawStringLiteral
 		| TSKindId.RawStringLiteralContent
-		| TSKindId.RuneLiteralArm1
-		| TSKindId.RuneLiteralArm2Arm1
-		| TSKindId.RuneLiteralArm2Arm2
-		| TSKindId.RuneLiteralArm2Arm3
-		| TSKindId.RuneLiteralArm2Arm4
-		| TSKindId.RuneLiteralArm2Arm5
+		| TSKindId.RuneLiteralEscapedBigU
+		| TSKindId.RuneLiteralEscapedChar
+		| TSKindId.RuneLiteralEscapedHexByte
+		| TSKindId.RuneLiteralEscapedLittleU
+		| TSKindId.RuneLiteralEscapedOctalByte
+		| TSKindId.RuneLiteralPlain
 		| TSKindId.SelectorExpression
 		| TSKindId.SliceExpression
 		| TSKindId.True
@@ -2318,12 +2318,12 @@ const table: PortableTable = {
 				TSKindId.QualifiedType,
 				TSKindId.RawStringLiteral,
 				TSKindId.RawStringLiteralContent,
-				TSKindId.RuneLiteralArm1,
-				TSKindId.RuneLiteralArm2Arm1,
-				TSKindId.RuneLiteralArm2Arm2,
-				TSKindId.RuneLiteralArm2Arm3,
-				TSKindId.RuneLiteralArm2Arm4,
-				TSKindId.RuneLiteralArm2Arm5,
+				TSKindId.RuneLiteralEscapedBigU,
+				TSKindId.RuneLiteralEscapedChar,
+				TSKindId.RuneLiteralEscapedHexByte,
+				TSKindId.RuneLiteralEscapedLittleU,
+				TSKindId.RuneLiteralEscapedOctalByte,
+				TSKindId.RuneLiteralPlain,
 				TSKindId.SelectorExpression,
 				TSKindId.SliceExpression,
 				TSKindId.True,
@@ -2421,12 +2421,12 @@ const table: PortableTable = {
 				TSKindId.Nil,
 				TSKindId.RawStringLiteral,
 				TSKindId.RawStringLiteralContent,
-				TSKindId.RuneLiteralArm1,
-				TSKindId.RuneLiteralArm2Arm1,
-				TSKindId.RuneLiteralArm2Arm2,
-				TSKindId.RuneLiteralArm2Arm3,
-				TSKindId.RuneLiteralArm2Arm4,
-				TSKindId.RuneLiteralArm2Arm5,
+				TSKindId.RuneLiteralEscapedBigU,
+				TSKindId.RuneLiteralEscapedChar,
+				TSKindId.RuneLiteralEscapedHexByte,
+				TSKindId.RuneLiteralEscapedLittleU,
+				TSKindId.RuneLiteralEscapedOctalByte,
+				TSKindId.RuneLiteralPlain,
 				TSKindId.True
 			],
 			exact: true,
@@ -2484,12 +2484,12 @@ const table: PortableTable = {
 				TSKindId.Nil,
 				TSKindId.RawStringLiteral,
 				TSKindId.RawStringLiteralContent,
-				TSKindId.RuneLiteralArm1,
-				TSKindId.RuneLiteralArm2Arm1,
-				TSKindId.RuneLiteralArm2Arm2,
-				TSKindId.RuneLiteralArm2Arm3,
-				TSKindId.RuneLiteralArm2Arm4,
-				TSKindId.RuneLiteralArm2Arm5,
+				TSKindId.RuneLiteralEscapedBigU,
+				TSKindId.RuneLiteralEscapedChar,
+				TSKindId.RuneLiteralEscapedHexByte,
+				TSKindId.RuneLiteralEscapedLittleU,
+				TSKindId.RuneLiteralEscapedOctalByte,
+				TSKindId.RuneLiteralPlain,
 				TSKindId.True
 			],
 			exact: true
@@ -2499,12 +2499,12 @@ const table: PortableTable = {
 		'literal.boolean.true': { ids: [TSKindId.True], exact: true },
 		'literal.character': {
 			ids: [
-				TSKindId.RuneLiteralArm1,
-				TSKindId.RuneLiteralArm2Arm1,
-				TSKindId.RuneLiteralArm2Arm2,
-				TSKindId.RuneLiteralArm2Arm3,
-				TSKindId.RuneLiteralArm2Arm4,
-				TSKindId.RuneLiteralArm2Arm5
+				TSKindId.RuneLiteralEscapedBigU,
+				TSKindId.RuneLiteralEscapedChar,
+				TSKindId.RuneLiteralEscapedHexByte,
+				TSKindId.RuneLiteralEscapedLittleU,
+				TSKindId.RuneLiteralEscapedOctalByte,
+				TSKindId.RuneLiteralPlain
 			],
 			exact: true
 		},
@@ -2656,12 +2656,12 @@ const table: PortableTable = {
 				TSKindId.QualifiedType,
 				TSKindId.RawStringLiteral,
 				TSKindId.RawStringLiteralContent,
-				TSKindId.RuneLiteralArm1,
-				TSKindId.RuneLiteralArm2Arm1,
-				TSKindId.RuneLiteralArm2Arm2,
-				TSKindId.RuneLiteralArm2Arm3,
-				TSKindId.RuneLiteralArm2Arm4,
-				TSKindId.RuneLiteralArm2Arm5,
+				TSKindId.RuneLiteralEscapedBigU,
+				TSKindId.RuneLiteralEscapedChar,
+				TSKindId.RuneLiteralEscapedHexByte,
+				TSKindId.RuneLiteralEscapedLittleU,
+				TSKindId.RuneLiteralEscapedOctalByte,
+				TSKindId.RuneLiteralPlain,
 				TSKindId.SelectorExpression,
 				TSKindId.True
 			],
@@ -2704,12 +2704,12 @@ const table: PortableTable = {
 				TSKindId.Nil,
 				TSKindId.RawStringLiteral,
 				TSKindId.RawStringLiteralContent,
-				TSKindId.RuneLiteralArm1,
-				TSKindId.RuneLiteralArm2Arm1,
-				TSKindId.RuneLiteralArm2Arm2,
-				TSKindId.RuneLiteralArm2Arm3,
-				TSKindId.RuneLiteralArm2Arm4,
-				TSKindId.RuneLiteralArm2Arm5,
+				TSKindId.RuneLiteralEscapedBigU,
+				TSKindId.RuneLiteralEscapedChar,
+				TSKindId.RuneLiteralEscapedHexByte,
+				TSKindId.RuneLiteralEscapedLittleU,
+				TSKindId.RuneLiteralEscapedOctalByte,
+				TSKindId.RuneLiteralPlain,
 				TSKindId.True
 			],
 			exact: true,
@@ -2780,12 +2780,12 @@ const table: PortableTable = {
 				TSKindId.RawStringLiteral,
 				TSKindId.RawStringLiteralContent,
 				TSKindId.ReturnStatement,
-				TSKindId.RuneLiteralArm1,
-				TSKindId.RuneLiteralArm2Arm1,
-				TSKindId.RuneLiteralArm2Arm2,
-				TSKindId.RuneLiteralArm2Arm3,
-				TSKindId.RuneLiteralArm2Arm4,
-				TSKindId.RuneLiteralArm2Arm5,
+				TSKindId.RuneLiteralEscapedBigU,
+				TSKindId.RuneLiteralEscapedChar,
+				TSKindId.RuneLiteralEscapedHexByte,
+				TSKindId.RuneLiteralEscapedLittleU,
+				TSKindId.RuneLiteralEscapedOctalByte,
+				TSKindId.RuneLiteralPlain,
 				TSKindId.SelectorExpression,
 				TSKindId.ShortVarDeclaration,
 				TSKindId.SliceExpression,
@@ -2872,12 +2872,12 @@ const table: PortableTable = {
 				TSKindId.QualifiedType,
 				TSKindId.RawStringLiteral,
 				TSKindId.RawStringLiteralContent,
-				TSKindId.RuneLiteralArm1,
-				TSKindId.RuneLiteralArm2Arm1,
-				TSKindId.RuneLiteralArm2Arm2,
-				TSKindId.RuneLiteralArm2Arm3,
-				TSKindId.RuneLiteralArm2Arm4,
-				TSKindId.RuneLiteralArm2Arm5,
+				TSKindId.RuneLiteralEscapedBigU,
+				TSKindId.RuneLiteralEscapedChar,
+				TSKindId.RuneLiteralEscapedHexByte,
+				TSKindId.RuneLiteralEscapedLittleU,
+				TSKindId.RuneLiteralEscapedOctalByte,
+				TSKindId.RuneLiteralPlain,
 				TSKindId.SelectorExpression,
 				TSKindId.SliceExpression,
 				TSKindId.True,
@@ -3080,8 +3080,8 @@ const table: PortableTable = {
 				path: 'expression.call.member',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [247], slots: { '208': 0 } } },
-					{ up: 0, via: [{ slots: { '208': 0 } }], plan: { op: 'is', types: [212], slots: { '247': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [246], slots: { '208': 0 } } },
+					{ up: 0, via: [{ slots: { '208': 0 } }], plan: { op: 'is', types: [212], slots: { '246': 0 } } }
 				]
 			}
 		],
@@ -3287,12 +3287,12 @@ const table: PortableTable = {
 		],
 		[TSKindId.RawStringLiteralContent]: [{ path: 'literal.string.text', within: [], test: [] }],
 		[TSKindId.ReturnStatement]: [{ path: 'statement.return', within: [], test: [] }],
-		[TSKindId.RuneLiteralArm1]: [{ path: 'literal.character', within: [], test: [] }],
-		[TSKindId.RuneLiteralArm2Arm1]: [{ path: 'literal.character', within: [], test: [] }],
-		[TSKindId.RuneLiteralArm2Arm2]: [{ path: 'literal.character', within: [], test: [] }],
-		[TSKindId.RuneLiteralArm2Arm3]: [{ path: 'literal.character', within: [], test: [] }],
-		[TSKindId.RuneLiteralArm2Arm4]: [{ path: 'literal.character', within: [], test: [] }],
-		[TSKindId.RuneLiteralArm2Arm5]: [{ path: 'literal.character', within: [], test: [] }],
+		[TSKindId.RuneLiteralEscapedBigU]: [{ path: 'literal.character', within: [], test: [] }],
+		[TSKindId.RuneLiteralEscapedChar]: [{ path: 'literal.character', within: [], test: [] }],
+		[TSKindId.RuneLiteralEscapedHexByte]: [{ path: 'literal.character', within: [], test: [] }],
+		[TSKindId.RuneLiteralEscapedLittleU]: [{ path: 'literal.character', within: [], test: [] }],
+		[TSKindId.RuneLiteralEscapedOctalByte]: [{ path: 'literal.character', within: [], test: [] }],
+		[TSKindId.RuneLiteralPlain]: [{ path: 'literal.character', within: [], test: [] }],
 		[TSKindId.SelectorExpression]: [{ path: 'expression.member', within: [], test: [] }],
 		[TSKindId.ShortVarDeclaration]: [{ path: 'declaration.variable', within: [], test: [] }],
 		[TSKindId.SliceExpression]: [{ path: 'expression.slice', within: [], test: [] }],

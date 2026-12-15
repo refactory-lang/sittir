@@ -1643,6 +1643,8 @@ the arm's rule), stamped where the ref is first built and copied onto the
 supertype's subtype `NodeRef`s, so consumers read `variant` / `variantOf`
 from the model instead of recovering them from the subtype's name.
 
+A subtype also carries its parse kind id (`dsl/symbol-table.ts::parseKindIdOf`) and, for a copy, the source it copies (`copyOf`, which link's `stampCopyRefs` stamps on a supertype's subtypes as on any reference), as a slot's reference does, so `alias-envelopes.ts::shownCopiesOf` weighs a copy a supertype lists as one a slot holds.
+
 ### `packages/codegen/src/compiler/model/node-map.ts::NodeBackedRef`
 
 ```text
@@ -1770,7 +1772,7 @@ The grammar-wide facts every node constructor reads about its kind: the parser's
 
 ### `packages/codegen/src/compiler/model/node-map.ts::provenanceOf`
 
-The kind's `renamedFrom`, `splitFrom` and `variantOf`, read from the construction's `KindFacts.provenance` as own keys, so a kind named like an `Object.prototype` member is never mistaken for one.
+The kind's `renamedFrom`, `splitFrom`, whether it is a clone (listed in `clones`, and only with a `splitFrom`) and `variantOf`, read from the construction's `KindFacts.provenance` as own keys, so a kind named like an `Object.prototype` member is never mistaken for one.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::renamedFrom`
 
@@ -1778,7 +1780,7 @@ The base kind grammar bindings renamed into this kind, or `undefined`. It is rea
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::splitFrom`
 
-The kind a bindings split cloned this kind from, or `undefined`. A split clone mints its own rule ids, so the split never reaches the rule catalog; the node carries it instead, read from `KindFacts.provenance` once when the node is built.
+The kind a split copied this kind from, by a path's copy or by `copy()`, or `undefined`. A split copy mints its own rule ids, so the split never reaches the rule catalog; the node carries it instead, read from `KindFacts.provenance` once when the node is built.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::variantOf`
 
@@ -2258,7 +2260,7 @@ A leaf-shaped choice over hidden storage that the parser shows under an alias
 (`isAliasedHiddenStorage`: typescript `_lhs_expression`, python
 `_simple_pattern`) is an `'envelope'`, not a `'polymorph'`: the parser issues a
 node for the display, so the kind is a real container whose one slot is the
-choice, and a built value nests the same way a read one does.
+choice, and a built value nests the same way a read one does. A copy has no alias of its own, so it asks the question of its root source (`ctx.copyBase`): a copy of such a choice is an envelope like its source.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::CompoundModelTypeCtx`
 
@@ -2669,13 +2671,11 @@ all read it.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::constructor`
 
-#### body
+The list's items are its slot's values (`AssembledList::elements`), derived once with the slot; the constructor reads only the separator and multiplicity facts off the element rule, which `assemble` peels out of the same simplified rule the slot comes from.
 
-```text
-// Fielded element arms (`choice(field('name', …), enum_assignment)`)
-// route by field label at read time — stamp the label as `parseName`
-// so the wrap capture keys can include it.
-```
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::elements`
+
+The values of the list's items: those of its one slot (`canonicalSeparatedListField`), so every stamp the slot's values carry (the field they arrive under, the separator, a seat, a final seat) is on them, and a fold linked into the slot is in them.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::terminatedSeparator`
 
@@ -2697,9 +2697,11 @@ required separator after the first element, so one element is that kind only
 with its trailing separator (`(x,)` is a tuple, `(x)` is not). The render
 module compiles it into the list's trailing condition: exactly one element
 renders the separator whatever the `delimiter` option says, for a built list
-and for a parsed one cut down to one element alike. With more elements the
-option decides. Nothing else reads the fact, and the factory accepts one
-element without the option.
+and for a parsed one cut down to one element alike, unless that element is of
+a kind the list writes alone (`singleElementNoTrailingKinds`). With more
+elements the option decides. The factory accepts one element without the
+option, and the bindings give a trailing-separator flag on such a list its
+items, so the flag reads the separator only from two elements on.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::startsImmediateWhenPresent`
 
@@ -3441,11 +3443,13 @@ Such a member joins a seam like a punctuation literal, named by the slot
 instead of the token. A fielded string that renders as plain text is a
 token, not a slot, and keeps its token seam.
 
-A slot registered as a choice (`registeredOption === 'choice'`) is named by its
-one literal's token kind, not by its field: the arms it chooses between write
-the token's own `<token>_before` sites, so the member joins the token seam and
-the field name stays free of any collision with a token's. A registered slot
-that holds more than one literal spelling is not a literal slot.
+A slot registered as a choice (`registeredOption === 'choice'`) with one literal
+spelling is named by that literal's token kind, not by its field: the arms it
+chooses between write the token's own `<token>_before` sites, so the member
+joins the token seam and the field name stays free of any collision with a
+token's. A registered slot of several spellings is named by its field, as an
+unregistered one is, so its spacing sites are `x:/before` and `x:/after`; the
+bare field address names the option (`matchAddress`).
 
 ### `packages/codegen/src/compiler/model/render-rules.ts::armSeamName`
 
@@ -3901,6 +3905,8 @@ supertype matches every site whose segment names one of its members, through
 the members' sites the way the flat `Members` fan-out did; a site path itself
 always names the concrete kind.
 
+An address that ends at a field names, on a kind whose field is a slot registered as an option (`optionSlot`, from `optionSlotsOf`), that option alone: the spacing sites beneath the field are reached only through `x:/before` and `x:/after`, so no one declaration names both an option and its own spacing sites. A caller that passes no predicate, such as a test over hand-built sites, matches by prefix alone.
+
 `matchAddressWith` is the form that says how each hit was reached: through
 the site's own path, or through one of its `cascadePaths` (the hit then names
 the token index). Only an address whose
@@ -4159,6 +4165,18 @@ different kind and slot, so the token is the only thing they share. With the
 token in the path, `_/_/separator/","/before` is that rule and a longer path
 under one kind is an exception to it, ranked by the ordinary subset test.
 
+### `packages/codegen/src/compiler/model/site-addresses.ts::optionTargetOf`
+
+The model object a choice site's registration stamps, found through the kind's storage node: the supertype itself for a variant choice, otherwise the compound's slot the site names. `registerOptions` stamps it (`registerSlot`), and `optionSlotsOf` reads the stamp back.
+
+### `packages/codegen/src/compiler/model/site-addresses.ts::OptionSlot`
+
+Whether a kind's field is a slot registered as an option. `matchAddress` takes it so that a bare field address on such a slot names the option alone.
+
+### `packages/codegen/src/compiler/model/site-addresses.ts::optionSlotsOf`
+
+The `OptionSlot` a node map answers: a field whose slot carries `registeredOption`, the stamp `registerOptions` writes (`optionTargetOf`). A supertype's variant choice is not a field and never answers true. Every production resolution passes it: `resolveSitePreferences`, the render rules' `declaredOptionArms` and the options emitter's `deriveAddressTables`. Each of these sees a different set of sites, and the stamp is the one fact all of them read, so a bare field address names the same thing in each.
+
 ### `packages/codegen/src/compiler/model/site-preferences.ts::SiteCandidate`
 
 A choice slot that could be a site, with the arms its members admit and the
@@ -4345,7 +4363,7 @@ The kinds a predicate holds for that are not reached through the end edge (`line
 
 ### `packages/codegen/src/compiler/model/trivia.ts::emptyForms`
 
-The kinds a builder can make with nothing in them, keyed by kind: every compound with a factory and an inner side (`innerKinds`). Having an inner gap already means the kind realizes empty, so no emitter checks emptiness again. Each gets an `Empty<TypeName>` form, and it throws when another kind already names that type. The result is cached per node map and tight seams (`InnerSideCtx`) because five emitters read it.
+The kinds a builder can make with nothing in them, keyed by kind: every compound with a factory and an inner side (`innerKinds`). Having an inner gap already means the kind realizes empty, so no emitter checks emptiness again. Each gets an `Empty<TypeName>` form, and it throws when another kind already names that type. The result is cached per node map and tight seams (`InnerSideCtx`) because five emitters read it. A kind under a fold is named by the fold (`surfaceNodeOf`), so the fold's builder and each of its kinds name one form, and `emitters/types.ts::surfacedEmptyForms` writes it once.
 
 ### `packages/codegen/src/compiler/model/trivia.ts::innerKinds`
 
@@ -4426,6 +4444,10 @@ content's grammar id. The reader ships it as `$displayType` beside the
 grammar symbol, and the wrap layer's `_ALIAS_ENVELOPES` set (these ids)
 makes `_kindOf` dispatch the node to the envelope.
 ```
+
+### `packages/codegen/src/compiler/model/node-map.ts::CompoundOpts::renderOnly`
+
+The kinds assemble stamps render-only: the externals list's tokens whose body evaluate supplied from `renderAs` (`SimplifiedGrammar::evaluateSynthesized`). Read by the `AssembledLexedPattern` constructor.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::CompoundOpts::aliasTypeId`
 
@@ -5015,7 +5037,7 @@ The arms of a list's separator site: for each separator token arm, its catalog k
 
 ### `packages/codegen/src/compiler/model/site-preferences.ts::registerOptions`
 
-Stamps the options a grammar declares onto its model, once per compile, right after assemble. Each choice candidate an `options:` declaration or label resolves to, with an arm its arms admit, becomes a registered option: the slot gets `registeredOption` (`'choice'` when its arms are kinds, `'spelling'` when they are only texts), `optionDefaultArm` and `optionDefaultKind`, and a supertype's variant choice gets its `optionDefaultArm`. It also stamps each list delimiter and separator site's resolved arm onto the list (`resolvedDelimiterArm`, `resolvedSeparatorArm`); an undeclared separator gets none. `stampDelimiterFacets` runs right after it, so a compiled model answers `configSlots` one way. A registered choice drops the slot's cached storage class (`storageInfo`): a registered choice is stored as a kind id, never as a presence flag (`keywordPresenceKind`), and the class may have been computed before registration.
+Stamps the options a grammar declares onto its model, once per compile, right after assemble. Each choice candidate an `options:` declaration or label resolves to, with an arm its arms admit, becomes a registered option: the slot gets `registeredOption` (`'choice'` when its arms are kinds, `'spelling'` when they are only texts), `optionDefaultArm` and `optionDefaultKind`, and a supertype's variant choice gets its `optionDefaultArm`. Before stamping, it refuses a `'choice'` registration on a slot whose arms include one that holds content (`OPTION_ARM_HOLDS_CONTENT`). It also stamps each list delimiter and separator site's resolved arm onto the list (`resolvedDelimiterArm`, `resolvedSeparatorArm`); an undeclared separator gets none. `stampDelimiterFacets` runs right after it, so a compiled model answers `configSlots` one way. A registered choice drops the slot's cached storage class (`storageInfo`): a registered choice is stored as a kind id, never as a presence flag (`keywordPresenceKind`), and the class may have been computed before registration.
 
 It resolves over the sites that exist before render rules: the choice candidates, the list delimiter sites and the separator sites. Spacing sites need the render rules, which the emitter builds from the join seams and the whitespace texts, so an address naming only spacing sites is skipped here (`requireHit` false). The emitter's own resolution sees every site and registers nothing; a declaration that names both a candidate and a spacing site is refused there (`OPTION_DECLARATION_CANDIDATE_AND_SPACING_SITE`). Two addresses that rank differently once the spacing sites are seen are refused there too (`collectSitePreferences`).
 
@@ -5025,7 +5047,13 @@ Everything after assemble reads this stamp: the grammar diagnostics, the render 
 
 The code of the emit-time refusal of an `options:` declaration or label whose address names both a choice candidate and a spacing site. The candidate's registration was resolved at compile time without the spacing sites (`registerOptions`); the emitter's resolution ranks declarations by how many sites each names, spacing sites included, so a declaration that names both could rank differently in the two and leave the registration and the emitter's choice site with different arms. One record per such declaration, all in one halt, owned by the candidate's kind; the fix is two declarations, one naming only the option and one the spacing site.
 
+A bare field address never reaches the spacing sites of a slot registered as an option (`matchAddress`), so the refusal is met only where the spacing site belongs to another slot, such as another kind's field under a wildcard.
+
 A declaration whose arm is a candidate's arm and that names a spacing site is usually refused earlier, by the render rules (`option-arm-invalid`), since a candidate's arm is never a layout. It reaches this refusal only when more specific declarations take every spacing site it names.
+
+### `packages/codegen/src/compiler/model/site-preferences.ts::OPTION_ARM_HOLDS_CONTENT`
+
+The code of `registerOptions`' refusal of an option whose slot chooses among arms one of which holds content: a node-ref value whose node is not a fixed-text leaf (`isFixedTextLeaf`), such as a type annotation that holds a type. An option chooses among equal forms, its spellings; a node that holds content has no default the build or the native fill could write, so a declaration over such a slot fails as a grammar diagnostic, owned by the slot's kind and naming the option and the arm, instead of as a factory that takes content through its options or a native trait error. A supertype's variant choice is not checked: its arms are forms by design.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::unit`
 
@@ -5066,6 +5094,10 @@ The free-text facet (`FreeText`) on this compound: the leaves whose text is free
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledLexedPattern`
 
 A compound whose kind is a lexed pattern: one token read from the source as a whole, such as a string or a number literal. Its model type is `lexedPattern`.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledLexedPattern::renderOnly`
+
+Whether the external scanner makes the token from no rule of the grammar's own, so its interior is the one `renderAs` authors (`CompoundOpts::renderOnly`). Its text can then fail that interior: python's scanner reads `bf"` as a `string_start` outside the prefix enum. A token the grammar writes as its own rule is never render-only, even when the externals list holds it: typescript's `escape_sequence` and python's `comment` have rules, and no scanner emits either, so the rule is the interior and the text cannot fail it. Render-only tokens and their holders are what the portable build table lists under `tokens` (`PortableBuildTable::tokens`), the kinds whose read can be kept whole as `opaque`.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledLexedPattern::immediate`
 
@@ -5423,11 +5455,22 @@ The node a kind is built and typed as on the surface: the fold a kind is under (
 
 ### `packages/codegen/src/compiler/model/node-map.ts::layoutNodeOf`
 
-The node whose rule lays a kind out: an alias's storage (`storageNodeOf`), the fold a folded kind is under (`surfaceNodeOf`), else the kind itself. A kind owns its layout when this is the kind: the render module emits its typed render function, struct and token tables, render rules give it kind edges, and site preferences address it. A folded kind and an alias render through the node it returns.
+The node whose rule lays a kind out: an alias's storage (`storageNodeOf`), the fold a folded kind is under (`surfaceNodeOf`), else the kind itself, followed until it settles, so an alias whose storage is under a fold lays out as the fold. A kind owns its layout when this is the kind: the render module emits its typed render function, struct and token tables, render rules give it kind edges, and site preferences address it. A folded kind and an alias render through the node it returns.
+
+### `packages/codegen/src/compiler/model/node-map.ts::nodeOfRef`
+
+The node a reference names. A reference not resolved yet (a separated list's elements name their kinds by name)
+is found in the node map of the caller's context (`NodesCtx`), and names no node without one. It is the one
+resolution `foldedKindOf`, `emitters/types.ts::foldPositionsOf` and `emitters/factories.ts::foldHoldingsOf` read,
+so a fold's type and its run-time placement are found the same way.
+
+### `packages/codegen/src/compiler/model/node-map.ts::isMergeDisplay`
+
+Whether a node is the display of a `merge`: it stands for its folded kinds and is none of them. A copy fold's display is its own source, so it is one of them. Every position holds one of its kinds, never the display alone, so it counts as no holder of a slot (`portableBuildTable`), and its kinds are compared with each other, not with it (`linkFolds`).
 
 ### `packages/codegen/src/compiler/model/node-map.ts::foldedKindOf`
 
-The kind under a fold that a slot value holds: the fold's kind whose kind id is the value's `storageKindId`. A value that holds a fold at a position holds one of its kinds, and that kind is what the position narrows the fold to. Undefined for a value that holds no fold. A value whose reference is not resolved yet finds its display in the node map of the caller's context (`NodesCtx`), and holds no fold without one.
+The kind under a fold that a slot value holds: the fold's kind whose kind id is the value's `storageKindId`. A value that holds a fold at a position holds one of its kinds, and that kind is what the position narrows the fold to. Undefined for a value that holds no fold. A value whose reference is not resolved yet finds its display through `nodeOfRef`, and holds no fold without a node map.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::aliasEnvelopeStorageIdOf`
 
@@ -7409,7 +7452,7 @@ Resolves every node's builder path and alternates from its `OwnerRoutes`. The bu
 
 ### `packages/codegen/src/compiler/model/spliced-envelopes.ts::splicedEnvelopesOf`
 
-The nonterminal slots a spliced envelope applies to, each with its envelope kind, across the whole node map. An envelope counts only when the plan exports it.
+The nonterminal slots a spliced envelope applies to, each with its envelope kind, across the whole node map. An envelope counts only when the plan exports it. A copy folded into its source envelope has no export of its own, so it counts by its source's (`foldedInto`); the slot still names the copy, which the factories admit as the source narrowed (`factories.ts::splicedEnvelopeType`).
 
 ### `packages/codegen/src/compiler/model/spelled-trivia.ts::COMMENT_IR_KEY`
 
@@ -8188,6 +8231,30 @@ The storage kind name of a node reference whose storage kind differs from its pa
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::registered`
 
 Whether the slot is a registered slot of a node that has a factory: the factory map's own answer, stamped with the slot's other factory facts when the surface is derived. It is a different fact from `registeredOption`, which is the option's form: a delimiter facet slot is registered with no option.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::singleElementNoTrailingKinds`
+
+The kinds a terminated list writes alone: a single element of one of them renders no separator after it (rust's `(..)`, beside `(p,)`). Read from link's separator stamp; empty for a list with none. The render module asks the single element's kind (`KindTest::kind_in`) only for a list that stamps one, so every other list's trailing condition is unchanged; a separator read from the source is still written.
+
+### `packages/codegen/src/compiler/model/node-map.ts::finalSeatValuesOf`
+
+The values of a list's element slot whose last position adds `finalKinds`: the elements before the last take the kinds outside `finalKinds`, as list values, and the last takes every kind, as the final seat (`sequencedValues`). `collect-slots.ts::buildSlot` applies it where the slot is derived.
+
+### `packages/codegen/src/compiler/model/node-map.ts::sequencedValues`
+
+The values of a slot written in two parts in sequence: the earlier part's values with no `final` stamp, then the later part's, stamped `final` when the earlier part holds only list values, the later only single node references, and the later adds a kind (a final seat). A slot merged from two same-named parts (`sequenceValues`) and a list's element slot stamped with `finalKinds` (`finalSeatValuesOf`) take their final seat here.
+
+### `packages/codegen/src/compiler/model/node-map.ts::sequenceValues`
+
+The values of a slot merged from two same-named parts written in sequence (`mergedSlot`): `sequencedValues` over the two parts' values.
+
+### `packages/codegen/src/compiler/model/node-map.ts::ClassifyCompoundCtx`
+
+What classifying a compound reads (`compoundModelTypeFor`, `branchClassFor`): the `CompoundModelTypeCtx`, and `copyBase`, which resolves a copy to its root source, so a copy takes the class its source's parser facts give it. The other readers of `CompoundModelTypeCtx` look up aliases and storages, which a copy has of its own, and do not take it.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::clone`
+
+Whether this kind is a clone: a copy of its `splitFrom` that a path's `(kind as name)` segment made rather than `copy()`, as `KindFacts.provenance.clones` lists it. Only a kind with a `splitFrom` is one. The node-model record writes it only when true, and the bindings read a clone as a form of its source (`bindings/routes.ts::formOfItsSource`).
 
 ### `packages/codegen/src/compiler/model/site-preferences.ts::RunSite`
 

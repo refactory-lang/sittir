@@ -490,7 +490,7 @@ Host binaries are checked for staleness only in a checkout, and in that checkout
 
 ### `packages/codegen/src/scripts/generated-manifest.ts::VerifyResult`
 
-What `verifyManifestForGrammar` found for one grammar: `ok`, and each reason it is not. `toolchainMoved` is set when the tree equals a trusted commit but was generated with another toolchain than the current one.
+What `verifyManifestForGrammar` found for one grammar: `ok`, and each reason it is not. When the source changed, `changedInputs` names the input files that differ from the trusted commit: the candidates for what moved, since a stamp records hashes and not which file. The source covers the shared modules codegen imports from outside its own tree as well as its own sources. `toolchainMoved` is set when the tree equals a trusted commit but was generated with another toolchain than the current one.
 
 ### `packages/codegen/src/scripts/generated-manifest.ts::ToolchainMove`
 

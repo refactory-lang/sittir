@@ -133,8 +133,10 @@ export interface NodeShape {
 	readonly unit?: boolean;
 	readonly layout?: boolean;
 	readonly anon?: boolean;
+	readonly hidden?: boolean;
 	readonly renamedFrom?: string;
 	readonly splitFrom?: string;
+	readonly clone?: boolean;
 	readonly foldedKinds?: readonly NodeReference[];
 	readonly kindId?: number;
 	readonly variantOf?: string;
@@ -198,6 +200,7 @@ export interface ListShape extends NodeShape {
 	readonly leadingDelimiter: ListDelimiter;
 	readonly trailingDelimiter: ListDelimiter;
 	readonly singleElementNeedsTrailing?: boolean;
+	readonly singleElementNoTrailingKinds?: readonly string[];
 	readonly defaultDelimiter: string;
 	readonly separator?: string;
 	readonly separatorCandidateKindNames?: readonly string[];
@@ -220,6 +223,7 @@ export interface AliasShape {
 	readonly seated?: boolean;
 	readonly renamedFrom?: string;
 	readonly splitFrom?: string;
+	readonly clone?: boolean;
 	readonly variantOf?: string;
 	readonly storageNode: NodeReference;
 }
@@ -297,8 +301,10 @@ export const NODE_KEYS = keysOf<NodeShape>()({
 		'unit',
 		'layout',
 		'anon',
+		'hidden',
 		'renamedFrom',
 		'splitFrom',
+		'clone',
 		'foldedKinds',
 		'kindId',
 		'variantOf',
@@ -332,12 +338,12 @@ export const SUPERTYPE_KEYS = keysOf<SupertypeShape>()({ required: [...NODE_KEYS
 
 export const LIST_KEYS = keysOf<ListShape>()({
 	required: [...NODE_KEYS.required, 'slots', 'nonEmpty', 'leadingDelimiter', 'trailingDelimiter', 'defaultDelimiter', 'elementKinds'],
-	optional: [...NODE_KEYS.optional, 'singleElementNeedsTrailing', 'separator', 'separatorCandidateKindNames', 'resolvedSeparatorArm', 'elementSeats', 'templateLayout', 'flagTokens', 'slotDefaults']
+	optional: [...NODE_KEYS.optional, 'singleElementNeedsTrailing', 'singleElementNoTrailingKinds', 'separator', 'separatorCandidateKindNames', 'resolvedSeparatorArm', 'elementSeats', 'templateLayout', 'flagTokens', 'slotDefaults']
 });
 
 export const ALIAS_KEYS = keysOf<AliasShape>()({
 	required: ['kind', 'modelType', 'typeName', 'storageNode'],
-	optional: ['exported', 'irKey', 'builderPath', 'builderPathAlternates', 'seated', 'renamedFrom', 'splitFrom', 'variantOf']
+	optional: ['exported', 'irKey', 'builderPath', 'builderPathAlternates', 'seated', 'renamedFrom', 'splitFrom', 'clone', 'variantOf']
 });
 
 export const DELIMITER_PREFERENCE_KEYS = keysOf<DelimiterPreferenceShape>()({ required: ['open', 'token', 'facet'], optional: [] });

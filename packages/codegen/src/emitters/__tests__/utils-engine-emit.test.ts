@@ -25,7 +25,7 @@ describe('utils runtime binding emission', () => {
 		const contents = emitClientUtils({ grammar: 'synth', nodeMap });
 
 		expect(contents).not.toMatch(
-			/export function (bundle|hoist|hoistRoutes|rejectBareText|rejectKeywordText|admitAliasContent|coerceMixedEnumStorage|coerceKindEnumStorage|isNodeOfKind|hasKindOf|isTreeNode)\b/
+			/export function (bundle|hoist|hoistRoutes|rejectBareText|admitAliasContent|coerceMixedEnumStorage|coerceKindEnumStorage|isNodeOfKind|hasKindOf|isTreeNode)\b/
 		);
 		expect(contents).not.toContain('export type {');
 		expect(contents).not.toContain('attachProps');

@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
+import { diagnosePredicted } from '../../__tests__/helpers/linked.ts';
+import { completeNodeMap } from '../../compiler/compile.ts';
+import { renderAsEntryRecords } from '../../emitters/surface/diagnostics.ts';
+import type { RawGrammar } from '../../compiler/types.ts';
 import { diagnoseEvaluationStages } from '../../compiler/stage.ts';
 import { diagnoseRuleCauses } from '../../compiler/diagnostics/rule-causes.ts';
 import { unexpectableExpectEntries } from '../../compiler/diagnostics/grammar-diagnostics.ts';
@@ -33,6 +37,12 @@ const UPSTREAM_ALIASING = {
 	rules: 'item: ($) => seq($.word, alias($._marker, $.mark)), other: ($) => seq("x", $._marker), source2: ($) => repeat(choice($.item, $.other))'
 };
 
+function builtDiagnostics(raw: RawGrammar) {
+	const collected = diagnosePredicted(raw);
+	completeNodeMap(collected, raw.name);
+	return [...collected.diagnostics, ...renderAsEntryRecords(collected.nodeMap, collected.linked, raw)];
+}
+
 async function diagnosticsOf(upstream: typeof UPSTREAM, config: string) {
 	const raw = await evaluateTempGrammar(upstream, config);
 	const stages = raw.stages === undefined ? undefined : diagnoseEvaluationStages(raw.stages);
@@ -59,6 +69,33 @@ describe('a hidden external with a renderAs body', () => {
 		expect(raw.visibleAs?._marker).toBeUndefined();
 		expect(referencesTo(raw.rules.item, '_marker')).toEqual([{ aliasedAs: 'mark' }]);
 		expect(referencesTo(raw.rules.other, '_marker')).toEqual([{ aliasedAs: undefined }]);
+	}, 60_000);
+});
+
+describe('an external a grammar layer appends, which its scanner emits, with a renderAs body', () => {
+	const appending = "externals: ($, previous) => [...(previous ?? []), $._layer_marker], rules: { other: ($) => seq('x', $._marker, $._layer_marker) }";
+	const appended = `${appending}, renderAs: ($) => ({ _marker: string('m'), _layer_marker: string('\\n') })`;
+
+	it('is declared and shown as an upstream external is: not refused as render-only, and aliased visible at every use', async () => {
+		const { raw, diagnostics } = await diagnosticsOf(UPSTREAM, appended);
+		expect(diagnostics.filter((d) => d.code === 'render-only-not-external')).toEqual([]);
+		expect(raw.visibleAs).toMatchObject({ _layer_marker: 'layer_marker' });
+		expect(referencesTo(raw.rules.other, '_layer_marker')).toEqual([{ aliasedAs: 'layer_marker' }]);
+		expect(builtDiagnostics(raw).filter((d) => d.ownerKind === '_layer_marker' || d.ownerKind === 'other')).toEqual([]);
+	}, 60_000);
+
+	it('stays hidden and bare without a renderAs entry, and the bare use proposes the entry', async () => {
+		const { raw } = await diagnosticsOf(UPSTREAM, `${appending}, renderAs: ($) => ({ _marker: string('m') })`);
+		expect(raw.visibleAs?._layer_marker).toBeUndefined();
+		expect(referencesTo(raw.rules.other, '_layer_marker')).toEqual([{ aliasedAs: undefined }]);
+		const found = builtDiagnostics(raw).filter((d) => d.code === 'hidden-terminal-nonliteral');
+		expect(found).toMatchObject([{ canProceed: false, ownerKind: 'other' }]);
+		expect(found[0]?.proposal).toContain('renderAs: (_$) => ({ _layer_marker: string(');
+	}, 60_000);
+
+	it('is refused when an authored rule aliases it outside renderAs', async () => {
+		const { diagnostics } = await diagnosticsOf(UPSTREAM, "externals: ($, previous) => [...(previous ?? []), $._layer_marker], rules: { other: ($) => seq('x', alias($._layer_marker, $.mark3)) }");
+		expect(diagnostics.filter((d) => d.code === 'external-alias-outside-render-as')).toMatchObject([{ canProceed: false, ownerKind: '_layer_marker' }]);
 	}, 60_000);
 });
 
