@@ -2,7 +2,7 @@ import type { Rule } from '@sittir/model/rule';
 import { isChoiceType, isPrecWrapper, isSymbolType } from '../types/runtime-shapes.ts';
 import { type RuntimeRule } from '@sittir/model/runtime-shapes';
 import { recordMintOwner, type EnrichCtx, type EnrichRuleOrigin } from './enrich-ctx.ts';
-import { ruleKey, rulesEqual, separatedListBodyInfo, unwrapPrec, type SeparatedListBodyInfo } from './rule-patterns.ts';
+import { mintedBodyPrecs, ruleKey, rulesEqual, separatedListBodyInfo, unwrapPrec, type SeparatedListBodyInfo } from './rule-patterns.ts';
 
 type AutomaticGroupContext = Pick<
 	EnrichCtx,
@@ -104,36 +104,7 @@ export function visibleGroupSynthName(
 			}\n`
 		);
 	}
-	const metadata: ReadonlySet<string> = new Set(['PREC', 'PREC_LEFT', 'PREC_RIGHT', 'PREC_DYNAMIC', 'FIELD', 'ALIAS']);
-	const associative: ReadonlySet<string> = new Set(['PREC_LEFT', 'PREC_RIGHT']);
-	const statics: ReadonlySet<string> = new Set(['PREC', ...associative]);
-	const isStatic = (wrapper: Rule): boolean => statics.has(wrapper.type);
-	const isAssociative = (wrapper: Rule): boolean => associative.has(wrapper.type);
-	const contentOf = (rule: Rule): Rule | undefined => (rule as { readonly content?: Rule }).content;
-	const mergesInto = (outer: Rule, inner: Rule): boolean => {
-		let node = contentOf(outer);
-		while (node !== undefined && node !== inner && metadata.has(node.type)) node = contentOf(node);
-		return node === inner;
-	};
-	const effective = (statics: readonly Rule[]): { readonly numbered?: Rule; readonly associated?: Rule } => {
-		const groups: Rule[][] = [];
-		for (const [at, wrapper] of statics.entries()) {
-			if (at > 0 && mergesInto(statics[at - 1]!, wrapper)) groups[groups.length - 1]!.push(wrapper);
-			else groups.push([wrapper]);
-		}
-		return { numbered: groups.at(-1)?.[0], associated: groups.findLast((group) => group.some(isAssociative))?.find(isAssociative) };
-	};
-	const leading: Rule[] = [];
-	for (let node: Rule | undefined = content; node !== undefined && metadata.has(node.type); node = contentOf(node)) if (isStatic(node)) leading.push(node);
-	const { numbered, associated } = effective([...ambientPrecs.filter(isStatic), ...leading]);
-	const own = effective(leading);
-	const valueOf = (wrapper: Rule | undefined): unknown => (wrapper as { readonly value?: unknown } | undefined)?.value;
-	const wrapped = numbered !== undefined && (valueOf(own.numbered) !== valueOf(numbered) || own.associated?.type !== associated?.type);
-	const reserved = ambientPrecs.findLast((wrapper) => ['RESERVED'].includes(wrapper.type));
-	const underAmbientPrecs = (body: Rule): Rule => {
-		const inner = wrapped ? ({ ...withContent(numbered, body), type: (associated ?? numbered).type } as Rule) : body;
-		return reserved === undefined ? inner : withContent(reserved, inner);
-	};
+	const underAmbientPrecs = (body: Rule): Rule => mintedBodyPrecs(body, ambientPrecs).reduceRight<Rule>((inner, wrapper) => withContent(wrapper, inner), body);
 	const registeredBody = underAmbientPrecs(content);
 	if (coveredByAuthoredGroup(registeredBody, ctx)) return null;
 	const key = ruleKey(registeredBody as RuntimeRule);

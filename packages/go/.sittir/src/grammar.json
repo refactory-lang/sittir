@@ -9201,35 +9201,31 @@
     },
     "channel_type_receive_only": {
       "type": "PREC_LEFT",
-      "value": 0,
+      "value": 6,
       "content": {
-        "type": "PREC",
-        "value": 6,
-        "content": {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "<-"
-            },
-            {
-              "type": "STRING",
-              "value": "chan"
-            },
-            {
-              "type": "FIELD",
-              "name": "value",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_type"
-              }
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "<-"
+          },
+          {
+            "type": "STRING",
+            "value": "chan"
+          },
+          {
+            "type": "FIELD",
+            "name": "value",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_type"
             }
-          ],
-          "annotations": {
-            "variantOf": "channel_type",
-            "definedBy": "enrich",
-            "hoisted": true
           }
+        ],
+        "annotations": {
+          "variantOf": "channel_type",
+          "definedBy": "enrich",
+          "hoisted": true
         }
       }
     },
@@ -9700,10 +9696,6 @@
     [
       "_simple_type",
       "generic_type"
-    ],
-    [
-      "channel_type_bidirectional",
-      "channel_type_receive_only"
     ],
     [
       "field_declarations"
