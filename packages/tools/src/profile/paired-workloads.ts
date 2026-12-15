@@ -126,6 +126,12 @@ interface CommentedListModule {
 	commentedLists(engine: Engine): { timed(n: number): { buildMs: number; renderMs: number; sha256: string } };
 }
 
+interface UnitSidesModule {
+	readonly UNIT_SIDE_WRITES: readonly number[];
+	unitSidesName(n: number): string;
+	unitSides(engine: Engine, writeUnitSides: (node: object, units: readonly object[]) => void): { timed(n: number): { writeMs: number; renderMs: number; sha256: string } };
+}
+
 interface HeldModule {
 	settle(): Promise<void>;
 	heldTrees(
@@ -321,6 +327,25 @@ async function rustWorkload(request: WorkloadRequest, engine: Engine): Promise<W
 					values[`${commentedListName(n)}.buildMs`] = buildMs;
 					values[`${commentedListName(n)}.renderMs`] = renderMs;
 					return { name: commentedListName(n), rendered: sha256 };
+				});
+				return { values, identity, entries: () => identity.map(({ name, rendered }) => ({ name, rendered, edits: {} })) };
+			}
+		};
+	}
+	if (request.kind === 'unit-sides') {
+		const { UNIT_SIDE_WRITES, unitSidesName, unitSides } = await scriptModule<UnitSidesModule>('scripts/ci/paired-refs/unit-sides.mjs');
+		const { writeUnitSides } = (await import(pathToFileURL(`${request.tree}/packages/common/dist/utils.js`).href)) as { writeUnitSides(node: object, units: readonly object[]): void };
+		const sides = unitSides(engine, writeUnitSides);
+		return {
+			calibrated: true,
+			warmup: () => void sides.timed(UNIT_SIDE_WRITES[0]!),
+			sample: () => {
+				const values: Record<string, number> = {};
+				const identity = UNIT_SIDE_WRITES.map((n) => {
+					const { writeMs, renderMs, sha256 } = sides.timed(n);
+					values[`${unitSidesName(n)}.writeMs`] = writeMs;
+					values[`${unitSidesName(n)}.renderMs`] = renderMs;
+					return { name: unitSidesName(n), rendered: sha256 };
 				});
 				return { values, identity, entries: () => identity.map(({ name, rendered }) => ({ name, rendered, edits: {} })) };
 			}
