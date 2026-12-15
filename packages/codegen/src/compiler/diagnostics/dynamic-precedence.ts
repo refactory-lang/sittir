@@ -1,11 +1,7 @@
-import { sourceChain } from '../../dsl/conflict-resolutions.ts';
+import { dynamicPrecedenceBySource } from '../../dsl/wire/derivation-records.ts';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import type { RawGrammar } from '../types.ts';
 import { authoredRuleNames } from './rule-causes.ts';
-
-function sortedValues(values: readonly number[]): number[] {
-	return [...values].sort((left, right) => left - right);
-}
 
 function contains(landed: readonly number[], upstream: readonly number[]): boolean {
 	const remaining = [...landed];
@@ -22,23 +18,10 @@ export function dynamicPrecedenceRecords(
 ): GrammarDiagnostic[] {
 	const records = raw.derivationRecords;
 	if (records === undefined) return [];
-	const landedBySource = new Map<string, { values: number[]; rules: string[] }>();
-	for (const [name, values] of Object.entries(records.dynamicPrecedence)) {
-		const chain = sourceChain(name, records.sourceEdges);
-		const source = chain[chain.length - 1]!;
-		const landed = landedBySource.get(source) ?? { values: [], rules: [] };
-		landed.values.push(...values);
-		landed.rules.push(name);
-		landedBySource.set(source, landed);
-	}
 	const authored = new Set(authoredRuleNames(raw));
-	const rules = [...new Set([...Object.keys(records.upstreamDynamicPrecedence), ...landedBySource.keys()])].sort();
-	return rules.flatMap((rule): GrammarDiagnostic[] => {
-		const upstream = sortedValues(records.upstreamDynamicPrecedence[rule] ?? []);
-		const landedEntry = landedBySource.get(rule) ?? { values: [], rules: [] };
-		const landed = sortedValues(landedEntry.values);
-		const details = { rule, upstream, landed, landedIn: [...landedEntry.rules].sort() };
-		if ([rule, ...landedEntry.rules].some((name) => authored.has(name))) {
+	return [...dynamicPrecedenceBySource(records)].flatMap(([rule, { upstream, landed, landedIn }]): GrammarDiagnostic[] => {
+		const details = { rule, upstream, landed, landedIn };
+		if ([rule, ...landedIn].some((name) => authored.has(name))) {
 			if (upstream.join() === landed.join()) return [];
 			return [
 				{

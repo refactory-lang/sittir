@@ -34,7 +34,8 @@ import {
 	TOKEN
 } from '@sittir/model/rule-types';
 import { assertNever } from '../../polymorph-variant.ts';
-import { isPrecWrapper, patternAccepts } from '../../types/runtime-shapes.ts';
+import { patternAccepts } from '../../types/runtime-shapes.ts';
+import { dynamicPrecedenceBySource, type SourceDynamicPrecedence } from '../../dsl/wire/derivation-records.ts';
 import type { RawGrammar, ReservedWordsets } from '../types.ts';
 import { reservedWordset } from '../../dsl/symbol-table.ts';
 import { GLOBAL_WORDSET } from '../model/reserved-wordsets.ts';
@@ -102,7 +103,7 @@ const RENDER_AS_ALIAS_MESSAGES: Readonly<Record<RenderAsAliasProblemKind, (name:
 export interface RuleCausesInput {
 	readonly grammar: string;
 	readonly raw: Pick<RawGrammar, 'ruleCauses' | 'undeclaredRules' | 'renderAs' | 'externals' | 'whitespaceCollisions' | 'visibleAs' | 'externalAliases' | 'renderAsProblems'> &
-		Partial<Pick<RawGrammar, 'references' | 'stages' | 'reservedCauses' | 'undeclaredReserved'>>;
+		Partial<Pick<RawGrammar, 'references' | 'stages' | 'reservedCauses' | 'undeclaredReserved' | 'derivationRecords'>>;
 	readonly enriched?: StageDiagnosis;
 	readonly upstream?: UpstreamGrammar;
 	readonly authored?: WordGrammar;
@@ -278,6 +279,7 @@ export function diagnoseRuleCauses(input: RuleCausesInput): GrammarDiagnostic[] 
 			)
 		);
 	}
+	const precedence = raw.derivationRecords === undefined ? undefined : dynamicPrecedenceBySource(raw.derivationRecords);
 	for (const [name, declaration] of Object.entries(raw.ruleCauses ?? {})) {
 		const diagnostics =
 			declaration.kind === 'vocabulary'
@@ -291,7 +293,7 @@ export function diagnoseRuleCauses(input: RuleCausesInput): GrammarDiagnostic[] 
 								`rules: '${name}' is declared reauthored with no cause. Declare at least one: reauthored(cause, body), or reauthored([[cause, witnesses], …], body)`
 							)
 						]
-					: declaration.causes.map((declared) => judgeReauthored(grammar, enriched, name, declared, upstream, authored));
+					: declaration.causes.map((declared) => judgeReauthored(grammar, enriched, name, declared, upstream, authored, precedence));
 		for (const diagnostic of diagnostics) if (diagnostic !== undefined) out.push(diagnostic);
 	}
 	for (const name of raw.undeclaredReserved ?? [])
@@ -448,10 +450,9 @@ function sameRuleBeneath(a: Rule<'evaluate'>, b: Rule<'evaluate'>, peeled: (rule
 	return xs.length === ys.length && xs.every((child, at) => sameRuleBeneath(child, ys[at]!, peeled));
 }
 
-function changesOnlyPrecedence(upstream: Rule<'evaluate'> | undefined, authored: Rule<'evaluate'> | undefined): boolean {
-	if (upstream === undefined || authored === undefined) return false;
-	const isField = (rule: Rule<'evaluate'>): boolean => rule.type === FIELD;
-	return sameRuleBeneath(upstream, authored, (rule) => isField(rule) || isPrecWrapper(rule)) && !sameRuleBeneath(upstream, authored, isField);
+function changesOnlyPrecedence(upstream: Rule<'evaluate'> | undefined, authored: Rule<'evaluate'> | undefined, precedence: SourceDynamicPrecedence | undefined): boolean {
+	if (upstream === undefined || authored === undefined || precedence === undefined) return false;
+	return precedence.upstream.join() !== precedence.landed.join() && sameRuleBeneath(upstream, authored, (rule) => rule.type === FIELD);
 }
 
 function judgeWitnesses<W extends OtherKindWitness>(
@@ -514,9 +515,10 @@ function judgeValidSyntaxWitnesses(
 	cause: 'rejects-valid-syntax' | 'misreads-valid-syntax',
 	witnesses: Witnesses<OtherKindWitness> | undefined,
 	upstream: Derivation,
-	authored: Derivation
+	authored: Derivation,
+	precedence: ReadonlyMap<string, SourceDynamicPrecedence> | undefined
 ): GrammarDiagnostic | undefined {
-	const precedenceOnly = cause === 'rejects-valid-syntax' && changesOnlyPrecedence(upstream.rules[name], authored.rules[name]);
+	const precedenceOnly = cause === 'rejects-valid-syntax' && changesOnlyPrecedence(upstream.rules[name], authored.rules[name], precedence?.get(name));
 	return judgeWitnesses(
 		grammar,
 		'rules',
@@ -604,7 +606,8 @@ function judgeReauthored(
 	name: string,
 	declared: DeclaredCause,
 	upstream: Derivation,
-	authored: Derivation
+	authored: Derivation,
+	precedence: ReadonlyMap<string, SourceDynamicPrecedence> | undefined
 ): GrammarDiagnostic | undefined {
 	const { cause, witnesses } = declared;
 	if (!Object.hasOwn(PROVOKING_CODES, cause)) {
@@ -630,7 +633,7 @@ function judgeReauthored(
 		);
 	}
 	if (cause === 'rejects-valid-syntax' || cause === 'misreads-valid-syntax')
-		return judgeValidSyntaxWitnesses(grammar, name, cause, witnesses, upstream, authored);
+		return judgeValidSyntaxWitnesses(grammar, name, cause, witnesses, upstream, authored, precedence);
 	if (isNarrowing(cause)) return judgeNarrowingWitnesses(grammar, 'rules', name, cause, witnesses, upstream, authored);
 	if (cause === 'accepts-other-kind' || cause === 'semantic-gap')
 		return judgeOtherKindWitnesses(grammar, name, witnesses, upstream, cause);

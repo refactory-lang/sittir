@@ -35,6 +35,7 @@ function diagnose(input: {
 	inline?: readonly string[];
 	authoredRules?: Record<string, unknown>;
 	authoredWords?: Words;
+	dynamicPrecedence?: { readonly upstream: Record<string, number[]>; readonly landed: Record<string, number[]> };
 }): GrammarDiagnostic[] {
 	return diagnoseRuleCauses({
 		grammar: 'synth',
@@ -43,6 +44,19 @@ function diagnose(input: {
 			undeclaredRules: input.undeclaredRules,
 			reservedCauses: input.reservedCauses,
 			undeclaredReserved: input.undeclaredReserved,
+			...(input.dynamicPrecedence === undefined
+				? {}
+				: {
+						derivationRecords: {
+							upstreamConflicts: [],
+							sourceEdges: {},
+							resolutions: [],
+							boundResolutions: [],
+							conflictsAuthored: false,
+							upstreamDynamicPrecedence: input.dynamicPrecedence.upstream,
+							dynamicPrecedence: input.dynamicPrecedence.landed
+						}
+					}),
 			renderAs:
 				input.renderAs === undefined
 					? undefined
@@ -418,11 +432,10 @@ describe('a rejected-syntax witness whose form upstream refuses by precedence al
 	const sym = (name: string) => ({ type: 'SYMBOL', name });
 	const seq = (...members: unknown[]) => ({ type: 'SEQ', members });
 	const field = (name: string, content: unknown) => ({ type: 'FIELD', name, content, annotations: { fieldSource: 'override' } });
-	const prec = (value: number, content: unknown) => ({ type: 'PREC', value, content });
-	const dynamic = (value: number, content: unknown) => ({ type: 'PREC_DYNAMIC', value, content });
-	const upstreamRules = { generic_type: prec(1, seq(sym('identifier'), sym('type_parameter'))) };
+	const upstreamRules = { generic_type: seq(sym('identifier'), sym('type_parameter')) };
 	const ruleNames = new Set(Object.keys(upstreamRules));
-	const judged = (authored: unknown) =>
+	const withFields = seq(field('name', sym('identifier')), field('type_parameter', sym('type_parameter')));
+	const judged = (authored: unknown, dynamicPrecedence?: { upstream: Record<string, number[]>; landed: Record<string, number[]> }) =>
 		diagnose({
 			ruleCauses: {
 				generic_type: {
@@ -437,25 +450,31 @@ describe('a rejected-syntax witness whose form upstream refuses by precedence al
 			},
 			enriched: enriched({ ruleNames }),
 			upstreamRules,
-			authoredRules: { generic_type: authored }
+			authoredRules: { generic_type: authored },
+			...(dynamicPrecedence === undefined ? {} : { dynamicPrecedence })
 		});
 
-	it('admits the form where the authored body changes only precedence, beneath the fields its edits add', () => {
-		expect(judged(dynamic(1, seq(field('name', sym('identifier')), field('type_parameter', sym('type_parameter')))))).toEqual([]);
+	it("admits python's generic_type: upstream's static precedence made dynamic, beneath the fields its edits add", () => {
+		expect(judged(withFields, { upstream: {}, landed: { generic_type: [1] } })).toEqual([]);
 	});
 
-	it('refuses the form where the authored body changes anything beside precedence', () => {
-		const ds = judged(dynamic(1, seq(field('name', sym('identifier')), sym('type_parameter'), { type: 'OPTIONAL', content: sym('identifier') })));
+	it("refuses a rule that keeps upstream's own dynamic precedence and differs by a field", () => {
+		const ds = judged(seq(field('name', sym('identifier')), sym('type_parameter')), { upstream: { generic_type: [1] }, landed: { generic_type: [1] } });
 		expect(codesOf(ds)).toEqual(['rule-cause-mismatch:generic_type']);
 		expect(ds[0]!.message).toContain("upstream 'generic_type' already derives the witness form");
 	});
 
-	it('refuses the form where the authored body is upstream unchanged', () => {
-		expect(codesOf(judged(upstreamRules.generic_type))).toEqual(['rule-cause-mismatch:generic_type']);
+	it('refuses a rule that changes its dynamic precedence and anything beside fields', () => {
+		const changed = seq(field('name', sym('identifier')), sym('type_parameter'), { type: 'OPTIONAL', content: sym('identifier') });
+		expect(codesOf(judged(changed, { upstream: {}, landed: { generic_type: [1] } }))).toEqual(['rule-cause-mismatch:generic_type']);
 	});
 
-	it('refuses the form where the authored body differs from upstream only by a field', () => {
-		expect(codesOf(judged(prec(1, seq(field('name', sym('identifier')), sym('type_parameter')))))).toEqual(['rule-cause-mismatch:generic_type']);
+	it('refuses the form where the authored body is upstream unchanged', () => {
+		expect(codesOf(judged(upstreamRules.generic_type, { upstream: {}, landed: {} }))).toEqual(['rule-cause-mismatch:generic_type']);
+	});
+
+	it('refuses the form when the grammar carries no dynamic precedences to compare, rather than read upstream as having none', () => {
+		expect(codesOf(judged(withFields))).toEqual(['rule-cause-mismatch:generic_type']);
 	});
 });
 
