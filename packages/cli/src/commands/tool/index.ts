@@ -5,6 +5,7 @@ import { registerNamespace } from '../../framework/command-module.ts';
 import { astDiff } from './ast-diff.ts';
 import { assembleShapeCensus } from './assemble-shape-census.ts';
 import { pairedReference } from './paired-reference.ts';
+import { pairedDecide } from './paired-decide.ts';
 import { pairedRefs } from './paired-refs.ts';
 import { bootstrapGrammar } from './bootstrap-grammar.ts';
 import { fetchCorpus } from './fetch-corpus.ts';
@@ -96,6 +97,7 @@ export const toolModules: readonly CommandModule[] = [
 	outputGate,
 	overrideCensus,
 	pairedRefs,
+	pairedDecide,
 	rebuildGaps,
 	pairedReference,
 	phantomKinds,

@@ -543,8 +543,11 @@ export function decodeSideRows(records: RecordWords, side: number): SideRows | u
 /** The row the side record at `side` holds for the site whose key is `key` (`siteKey`), found by key among its sites, which it keeps in key order; `undefined` for none. */
 export function sideSiteRow(records: RecordWords, side: number, key: number): number | undefined {
 	const head = sideRowsHead(records, side);
-	if (head === undefined) return undefined;
-	const { siteWords } = records.format.sideRows;
+	return head === undefined ? undefined : siteRowIn(head, key, records.format);
+}
+
+export function siteRowIn(head: SideRowsHead, key: number, format: CellFormat): number | undefined {
+	const { siteWords } = format.sideRows;
 	const { table, at } = head;
 	let low = 0;
 	let high = head.count;
@@ -556,8 +559,10 @@ export function sideSiteRow(records: RecordWords, side: number, key: number): nu
 	return low < head.count && table[at + low * siteWords] === key ? table[at + low * siteWords + 1] : undefined;
 }
 
+export type SideRowsHead = Omit<SideRows, 'sites'> & { readonly count: number; readonly table: ArrayLike<number>; readonly at: number };
+
 /** The fields of the side record of rows at `side` before its sites, and its `count` sites from word `at` of `table`; `undefined` for none or a side record that holds no rows. */
-function sideRowsHead(records: RecordWords, side: number): (Omit<SideRows, 'sites'> & { readonly count: number; readonly table: ArrayLike<number>; readonly at: number }) | undefined {
+export function sideRowsHead(records: RecordWords, side: number): SideRowsHead | undefined {
 	if (side === 0) return undefined;
 	const rows = records.format.sideRows;
 	const start = wordOf(side, records.format);
