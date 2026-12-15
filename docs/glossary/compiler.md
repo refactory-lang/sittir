@@ -110,7 +110,7 @@ Stamps each external's declared structural-whitespace role (`externalRoles`) on 
 #### body
 
 ```text
-// Link-time-pinned, carried — NOT recompiled here. See
+// Pinned in `RawGrammar.wordMatcher`, carried — NOT recompiled here. See
 // `LinkedGrammar.wordMatcher`'s doc comment for why a post-link recompile
 // from `normalized.rules`, the wrapper-deleted view, is unsound in general.
 ```
@@ -4347,26 +4347,11 @@ The names of the rules whose bodies evaluate supplied itself (`RawGrammar::evalu
 
 ### `packages/codegen/src/compiler/types.ts::LinkedGrammar::wordMatcher`
 
-```text
-/**
-	 * Link-time-pinned word-shape matcher, compiled ONCE from `raw.rules` (the
-	 * evaluate-view rule tree, where the `word` rule's authored wrappers —
-	 * notably a trailing `REPEAT` — are still intact). `undefined` when the
-	 * grammar declares no `word` rule, or the rule's shape isn't expressible as
-	 * a single regex (see `util/word-matcher.ts`'s `compileWordMatcher`).
-	 *
-	 * Every later phase CARRIES this value forward (`NormalizedGrammar` →
-	 * `SimplifiedGrammar` → `NodeMap`) rather than recompiling from its own
-	 * `rules`/`normalizedRules` view: compiling from a post-normalize view is
-	 * unsound in general — normalize's wrapper-deletion collapses
-	 * `REPEAT`/`OPTIONAL` wrappers into leaf `multiplicity` attributes that
-	 * `ruleToRegexSource`'s walker doesn't consult, so a post-link recompile
-	 * can silently undercount the regex (confirmed regression: typescript's
-	 * `identifier` word rule loses its trailing `REPEAT`). Pinning at link
-	 * time — where the wrapper is still a real node — and carrying the single
-	 * compiled result is the fix.
-	 */
-```
+The grammar's word matcher, read from `RawGrammar::wordMatcher`: link compiles none of its own. Every later phase
+carries it forward (`NormalizedGrammar` → `SimplifiedGrammar` → `NodeMap`) rather than compiling from its own rules:
+normalize collapses `REPEAT` and `OPTIONAL` wrappers into leaf `multiplicity` attributes that `ruleToRegexSource` does
+not read, so a compile from a post-normalize view undercounts the regex (typescript's `identifier` word rule loses its
+trailing `REPEAT`). `undefined` when the grammar declares no `word` rule, or the rule's shape is not one regex.
 
 ### `packages/codegen/src/compiler/types.ts::rules`
 
@@ -4420,9 +4405,7 @@ they hold — normalize's inline gate, `resolveGroupOrMultiInlineTarget`,
 
 ### `packages/codegen/src/compiler/types.ts::NormalizedGrammar::wordMatcher`
 
-```text
-/** Carried from {@link LinkedGrammar.wordMatcher} — link-time-pinned, never recompiled. See that field's doc comment. */
-```
+Carried from `LinkedGrammar::wordMatcher`, never recompiled; `RawGrammar::wordMatcher` is where it is compiled.
 
 ### `packages/codegen/src/compiler/types.ts::NormalizedGrammar::parentAliasedKinds`
 
@@ -4475,9 +4458,7 @@ Carried from `LinkedGrammar::evaluateSynthesized`. Assemble stamps a lexed token
 
 ### `packages/codegen/src/compiler/types.ts::SimplifiedGrammar::wordMatcher`
 
-```text
-/** Carried from {@link LinkedGrammar.wordMatcher} — link-time-pinned, never recompiled. See that field's doc comment. */
-```
+Carried from `LinkedGrammar::wordMatcher`, never recompiled; `RawGrammar::wordMatcher` is where it is compiled.
 
 ### `packages/codegen/src/compiler/types.ts::PhaseRuleOf`
 
@@ -4588,16 +4569,9 @@ Carried from `LinkedGrammar::evaluateSynthesized`. Assemble stamps a lexed token
 
 ### `packages/codegen/src/compiler/types.ts::NodeMap::wordMatcher`
 
-```text
-/**
-	 * Link-time-pinned word-shape matcher, carried from
-	 * `SimplifiedGrammar.wordMatcher` (itself carried from
-	 * `LinkedGrammar.wordMatcher`) — see that field's doc comment for the
-	 * pin-at-link rationale. `undefined` when the grammar declares no `word`
-	 * rule; consumers fall back to `matchesWordShape`'s `/^\w+$/` heuristic
-	 * in that case, same as before.
-	 */
-```
+The grammar's word matcher, carried from `SimplifiedGrammar::wordMatcher`; `RawGrammar::wordMatcher` is where it is
+compiled, and `LinkedGrammar::wordMatcher` says why no phase recompiles it. `undefined` when the grammar declares no
+`word` rule; consumers then fall back to `matchesWordShape`'s `/^\w+$/`.
 
 ### `packages/codegen/src/compiler/types.ts::NodeMap::externals`
 
@@ -5486,15 +5460,13 @@ wire has no protected names and prunes nothing.
 #### body
 
 ```text
-// PIN POINT (2026-07-05 design): compiled exactly ONCE here, from the spliced rules (before stamping),
-// the spliced rules — the evaluate-view rule tree, where the `word` rule's
-// authored wrappers (notably a trailing REPEAT) are still intact. This is
-// the grammar's single word-matcher compilation for the entire pipeline;
-// every later phase CARRIES `wordMatcherRegex` forward on its
+// The word matcher is read from `RawGrammar.wordMatcher`, which
+// `canonicalGrammar` compiled once from the canonical rules; link compiles
+// none. Every later phase CARRIES `wordMatcherRegex` forward on its
 // `LinkedGrammar`/`NormalizedGrammar`/`SimplifiedGrammar`/`NodeMap`
 // container rather than recompiling from its own post-link rules view
-// (see `LinkedGrammar.wordMatcher`'s doc comment for why recompiling from
-// a post-normalize view is unsound).
+// (see `LinkedGrammar.wordMatcher` for why recompiling from a
+// post-normalize view is unsound).
 ```
 
 #### body
@@ -7571,6 +7543,16 @@ The link-time rules, as on the normalized grammar.
 ### `packages/codegen/src/compiler/types.ts::SimplifiedGrammar::references`
 
 The rule references, as on the normalized grammar.
+
+### `packages/codegen/src/compiler/types.ts::RawGrammar::wordMatcher`
+
+The grammar's word matcher: the regex its word rule lexes, compiled once by `canonical-rules.ts::canonicalGrammar` from
+the canonical rules (`util/word-matcher.ts::compileWordMatcher`), where the word rule's wrappers, a trailing `REPEAT`
+among them, are still nodes. Each stage is canonicalized on its own, so the raw stage carries upstream's matcher.
+`undefined` when the grammar has no word rule or the rule is not one regex. Link reads it into
+`LinkedGrammar::wordMatcher` and every later phase carries it on; the rule-causes judge reads it to decide which texts
+the word reads (`diagnostics/rule-causes.ts::derivesForm`). Enrich compiles its own from the base it enriches
+(`dsl/enrich.ts::ENRICH_WORD_MATCHER_KEY`), which no evaluated grammar carries.
 
 ### `packages/codegen/src/compiler/simplify.ts::UniversalShapeCtx`
 

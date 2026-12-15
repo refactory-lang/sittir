@@ -37,6 +37,7 @@ function chainsOf(rules: Record<string, Raw>, options: readonly string[] = []): 
 		conflicts: [],
 		precedences: [],
 		word: null,
+		wordMatcher: undefined,
 		references: []
 	};
 	const { nodeMap } = assemblePredicted(raw, withFixtureLexicalRanks(rawIdTablesOf(raw)));

@@ -28,6 +28,7 @@ function buildNodeMap(rules: Record<string, unknown>) {
 		conflicts: [],
 		precedences: [],
 		word: null,
+		wordMatcher: undefined,
 		references: []
 	};
 	return assemblePredicted(raw);

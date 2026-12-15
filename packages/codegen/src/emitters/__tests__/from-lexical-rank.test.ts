@@ -22,6 +22,7 @@ function rawOf(): RawGrammar {
 		conflicts: [],
 		precedences: [],
 		word: null,
+		wordMatcher: undefined,
 		references: []
 	};
 }

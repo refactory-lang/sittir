@@ -7418,7 +7418,7 @@ the `keywordKindsOf` argument the emitter passes to `gateKeywordSlotSeams`.
 #### body
 
 ```text
-// Link-time-pinned, carried on `nodeMap.wordMatcher` — NOT recompiled
+// Pinned in `RawGrammar.wordMatcher`, carried on `nodeMap.wordMatcher` — NOT recompiled
 // here. See `LinkedGrammar.wordMatcher`'s doc comment (compiler/types.ts)
 // for why a post-link recompile from `nodeMap.normalizedRules`, the
 // wrapper-deleted view, is unsound in general. `?? /\w/` preserves the
