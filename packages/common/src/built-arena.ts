@@ -1253,22 +1253,61 @@ export class Arena {
 		const cells = this.#keptEntries(entries).map((entry) => entry.cell);
 		const read = this.readOf(node);
 		const start = wordOf(read, this.format);
-		const list = this.#chunk(read, 2)[start + 1]!;
-		const code = this.format.sideCodes[side];
-		const ranges = this.#replacedOf(read);
-		const at = ranges.findIndex((range) => range.node === node && range.site === site && range.side === code);
-		const old = ranges[at];
-		const kept = ranges.filter((_, n) => n !== at);
-		const inPlace = old !== undefined && this.#countOf(list >>> 2) === 1;
-		if (!inPlace) for (const range of kept) if (range.row !== 0) this.hold(range.row >>> 2);
-		const row = this.#placeRowOver(inPlace ? old.row : undefined, cells);
-		const words = this.#replacedWords([...kept, { node, site, side: code, offset, row }]);
-		if (inPlace) {
-			this.#chunk(list >>> 2, words.length).set(words, wordOf(list >>> 2, this.format));
-			if (old.row !== 0 && old.row !== row) this.drop(old.row >>> 2, this.format.held.run);
+		const head = this.#chunk(read, 2);
+		const list = head[start + 1]!;
+		const { bit, entryWords, siteShift } = this.format.sideReplaced;
+		const keyWord = site * 2 ** siteShift + this.format.sideCodes[side];
+		const { run, len } = (head[start]! & bit) === 0 ? { run: 0, len: 0 } : decodeListCell(this, list);
+		const first = len === 0 ? 0 : wordOf(run, this.format);
+		const ranges = () => (len === 0 ? new Uint32Array(0) : this.#chunk(run, len * entryWords));
+		let at = -1;
+		for (let n = 0, data = ranges(); n < len; n++) {
+			const word = first + n * entryWords;
+			if (data[word] === node && data[word + 1] === keyWord) {
+				at = n;
+				break;
+			}
+		}
+		if (at >= 0 && ranges()[first + at * entryWords + 2] === offset && this.#countOf(list >>> 2) === 1) {
+			const word = first + at * entryWords + 3;
+			const old = ranges()[word]!;
+			const row = this.#placeRowOver(old, cells);
+			ranges()[word] = row;
+			if (old !== 0 && old !== row) this.drop(old >>> 2, this.format.held.run);
 			return;
 		}
-		this.#chunk(read, 2)[start + 1] = builtCell(this.push(words, 1));
+		for (let n = 0, data = ranges(); n < len; n++) {
+			const row = data[first + n * entryWords + 3]!;
+			if (n !== at && row !== 0) this.hold(row >>> 2);
+		}
+		const row = this.#placeRowOver(undefined, cells);
+		const count = len - (at >= 0 ? 1 : 0) + 1;
+		const place = this.#place(1 + count * entryWords, 1);
+		const out = place.data;
+		const data = ranges();
+		let to = place.base;
+		out[to++] = count;
+		let placed = false;
+		const own = (): void => {
+			out[to] = node;
+			out[to + 1] = keyWord;
+			out[to + 2] = offset;
+			out[to + 3] = row;
+			to += entryWords;
+			placed = true;
+		};
+		for (let n = 0; n < len; n++) {
+			if (n === at) continue;
+			const word = first + n * entryWords;
+			const kept = data[word + 2]!;
+			const keptNode = data[word]!;
+			const keptKey = data[word + 1]!;
+			if (!placed && (offset < kept || (offset === kept && (node < keptNode || (node === keptNode && keyWord < keptKey))))) own();
+			for (let w = 0; w < entryWords; w++) out[to + w] = data[word + w]!;
+			to += entryWords;
+		}
+		if (!placed) own();
+		this.#chunk(read, 2)[start + 1] = builtCell(place.at);
 		if (list !== 0) this.drop(list >>> 2, this.format.held.replaced);
 	}
 
@@ -1292,13 +1331,6 @@ export class Arena {
 		if (cell?.form === 'unit') return this.#unitSpan(key);
 		if (cell?.form === 'leaf') return this.textRefSlice(cell.text).span;
 		throw new Error(`the site at word ${word}, item ${item} of the record at ${node} names no leaf or unit`);
-	}
-
-	/** `ranges` as the words of a list of replaced ranges: its length, then each entry's record, its packed site above its side's code, its offset and its row, by offset, then record, then site, then side. */
-	#replacedWords(ranges: ReplacedRange[]): number[] {
-		const shift = 2 ** this.format.sideReplaced.siteShift;
-		ranges.sort((a, b) => a.offset - b.offset || a.node - b.node || a.site - b.site || a.side - b.side);
-		return [ranges.length, ...ranges.flatMap((range) => [range.node, range.site * shift + range.side, range.offset, range.row])];
 	}
 
 	/** Replaces `side` of the built leaf at the site `holder`, `word` and `item` name with `entries`, the site's row holding them anew. */
