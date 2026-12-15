@@ -4,6 +4,7 @@ import { PORTABLE_TABLE_FILE, grammarTypePrefix, languageApiName } from '@sittir
 import type { NodeMap } from '../compiler/types.ts';
 import { ownTextLeaf } from '../compiler/model/shared.ts';
 import { BUILDER_MODES, irModuleOf } from './overlays/module.ts';
+import type { ApiEmitInput, RenderEngineEmitInput, SpelledTriviaBuilder } from './inputs/engine-modules.ts';
 
 export interface EmitEngineConfig {
 	grammar: string;
@@ -16,14 +17,6 @@ export interface EmitEngineConfig {
 
 export interface EmitApiConfig extends EmitEngineConfig {
 	readonly rootKinds: readonly number[];
-}
-
-export interface SpelledTriviaBuilder {
-	readonly open: string;
-	readonly close: string;
-	readonly module: 'raw' | 'coerce';
-	readonly builder: string;
-	readonly spelledType?: string;
 }
 
 export function spelledTriviaBuilders(nodeMap: NodeMap): SpelledTriviaBuilder[] {
@@ -40,14 +33,14 @@ export function spelledTriviaBuilders(nodeMap: NodeMap): SpelledTriviaBuilder[] 
 	});
 }
 
-function triviaHook(config: EmitEngineConfig): string {
+function triviaHook(input: ApiEmitInput): string {
 	const members = [
 		'...triviaFacts',
-		...(config.commentCoercer === undefined ? [] : [`comment: ${config.commentCoercer}`]),
-		...(config.spelledTrivia === undefined || config.spelledTrivia.length === 0
+		...(input.commentCoercer === undefined ? [] : [`comment: ${input.commentCoercer}`]),
+		...(input.spelledTrivia.length === 0
 			? []
 			: [
-					`spelled: Object.freeze([${config.spelledTrivia
+					`spelled: Object.freeze([${input.spelledTrivia
 						.map(
 							(form) =>
 								`{ open: ${asciiJson(form.open)}, close: ${asciiJson(form.close)}, build: (text: string) => ${
@@ -60,11 +53,11 @@ function triviaHook(config: EmitEngineConfig): string {
 	return members.length === 1 ? 'triviaFacts' : `Object.freeze({ ${members.join(', ')} })`;
 }
 
-function factoryImports(config: EmitEngineConfig): string {
+function factoryImports(input: ApiEmitInput): string {
 	const names = (module: 'raw' | 'coerce'): string[] => [
 		...new Set([
-			...(module === 'coerce' && config.commentCoercer !== undefined ? [config.commentCoercer] : []),
-			...(config.spelledTrivia ?? []).filter((form) => form.module === module).map((form) => form.builder)
+			...(module === 'coerce' && input.commentCoercer !== undefined ? [input.commentCoercer] : []),
+			...input.spelledTrivia.filter((form) => form.module === module).map((form) => form.builder)
 		])
 	];
 	return (['raw', 'coerce'] as const)
@@ -74,8 +67,12 @@ function factoryImports(config: EmitEngineConfig): string {
 		.join('');
 }
 
-export function emitRenderEngine(config: EmitEngineConfig): string {
-	const { grammar, rootTypeName } = config;
+export function renderEngineEmitInput(config: EmitEngineConfig): RenderEngineEmitInput {
+	return { grammar: config.grammar, rootTypeName: config.rootTypeName };
+}
+
+export function renderEngineText(input: RenderEngineEmitInput): string {
+	const { grammar, rootTypeName } = input;
 	return `${GENERATED_HEADER}
 /**
  * Render-only engine for @sittir/${grammar}.
@@ -133,53 +130,69 @@ export function grammarTypeMapName(grammar: string): string {
 	return `${grammarTypePrefix(grammar)}TypeMap`;
 }
 
-export function emitApi(config: EmitApiConfig): string {
-	const { grammar, rootTypeName, rootTreeTypeName } = config;
-	const api = languageApiName(grammar);
+export function apiEmitInput(config: EmitApiConfig): ApiEmitInput {
+	const { grammar } = config;
+	return {
+		grammar,
+		api: languageApiName(grammar),
+		nodeType: grammarNodeTypeName(grammar),
+		typeMap: grammarTypeMapName(grammar),
+		rootTypeName: config.rootTypeName,
+		rootTreeTypeName: config.rootTreeTypeName,
+		rootKinds: config.rootKinds,
+		builderModes: BUILDER_MODES.map(({ mode, surface, alias }) => ({ mode, module: irModuleOf(surface), alias })),
+		...(config.commentCoercer === undefined ? {} : { commentCoercer: config.commentCoercer }),
+		spelledTrivia: config.spelledTrivia ?? [],
+		...(config.portable === true ? { portable: { surface: moduleSpecifier('api.ts', PORTABLE_SURFACE_FILE), table: moduleSpecifier('api.ts', PORTABLE_TABLE_FILE) } } : {})
+	};
+}
+
+export function apiText(input: ApiEmitInput): string {
+	const { grammar, api, nodeType, typeMap, rootTypeName, rootTreeTypeName, portable } = input;
 	return `${GENERATED_HEADER}
 import type { IndentOption, KindTypes, LanguageAPI, LanguageHooks } from '@sittir/types';
 import type { TreeHandle } from '@sittir/common/utils';
 import { nativeLanguageEngine, type ParsedRoot } from '@sittir/common/engine';
-${BUILDER_MODES.map(({ surface, alias }) => `import type { ir as ${alias} } from './${irModuleOf(surface)}.js';\n`).join('')}import { isMember, membersOf, type is } from './is.js';
-${config.portable === true ? `import { rows, queryFlags, querySlotFlags, type PortableIs, type PortableKinds } from '${moduleSpecifier('api.ts', PORTABLE_SURFACE_FILE)}';\n` : ''}import type { TSKindId } from './kinds.js';
-import type { FixedTextKindId, TypeKeyOf, NamespaceMap, ${grammarNodeTypeName(grammar)}, ${grammarTypeMapName(grammar)} } from './types.js';
+${input.builderModes.map(({ module, alias }) => `import type { ir as ${alias} } from './${module}.js';\n`).join('')}import { isMember, membersOf, type is } from './is.js';
+${portable !== undefined ? `import { rows, queryFlags, querySlotFlags, type PortableIs, type PortableKinds } from '${portable.surface}';\n` : ''}import type { TSKindId } from './kinds.js';
+import type { FixedTextKindId, TypeKeyOf, NamespaceMap, ${nodeType}, ${typeMap} } from './types.js';
 import type { IndentChar, Options } from './options.js';
 import { querySlots, structure, triviaFacts } from './utils.js';
-${factoryImports(config)}import { RENDER_MODULE_HASH } from './hash.js';
+${factoryImports(input)}import { RENDER_MODULE_HASH } from './hash.js';
 import { createRenderEngine, type ${rootTypeName}Root } from './render-engine.js';
 import { wrapNode, hydrate, nativeSlots, type ${rootTreeTypeName} } from './wrap.js';
 
 export interface ${api} extends LanguageAPI {
 	readonly name: '${grammar}';
-	readonly build: { ${BUILDER_MODES.map(({ mode, alias }) => `readonly ${mode}: typeof ${alias}`).join('; ')} };
-	readonly is: typeof is${config.portable === true ? ' & { readonly portable: PortableIs }' : ''};
-	readonly kinds: typeof TSKindId${config.portable === true ? ' & { readonly portable: PortableKinds }' : ''};
+	readonly build: { ${input.builderModes.map(({ mode, alias }) => `readonly ${mode}: typeof ${alias}`).join('; ')} };
+	readonly is: typeof is${portable !== undefined ? ' & { readonly portable: PortableIs }' : ''};
+	readonly kinds: typeof TSKindId${portable !== undefined ? ' & { readonly portable: PortableKinds }' : ''};
 	readonly types: KindTypes<TypeKeyOf, NamespaceMap>;
 	readonly root: ${rootTreeTypeName};
-	readonly node: ${grammarNodeTypeName(grammar)};
+	readonly node: ${nodeType};
 	readonly fixedTextKindId: FixedTextKindId;
 	readonly kindId: TSKindId;
 	readonly options: Options & IndentOption<string, IndentChar>;
 	readonly indentChar: IndentChar;
-	readonly empty: ${grammarTypeMapName(grammar)}['empty'];
-${config.portable === true ? '\treadonly portable: { readonly kinds: PortableKinds; readonly is: PortableIs };\n' : ''}}
+	readonly empty: ${typeMap}['empty'];
+${portable !== undefined ? '\treadonly portable: { readonly kinds: PortableKinds; readonly is: PortableIs };\n' : ''}}
 
 export const hooks: LanguageHooks<${api}> = Object.freeze<LanguageHooks<${api}>>({
 	name: '${grammar}',
 	renderModuleHash: RENDER_MODULE_HASH,
 	namespaces: Object.freeze({
-${BUILDER_MODES.map(({ mode, surface }) => `\t\t${mode}: () => import('./${irModuleOf(surface)}.js').then((m) => m.ir)`).join(',\n')}
+${input.builderModes.map(({ mode, module }) => `\t\t${mode}: () => import('./${module}.js').then((m) => m.ir)`).join(',\n')}
 	}),
 	records: () => import('./factories/records.js'),
-	trivia: ${triviaHook(config)},
-	rootKinds: Object.freeze([${config.rootKinds.join(', ')}]),
+	trivia: ${triviaHook(input)},
+	rootKinds: Object.freeze([${input.rootKinds.join(', ')}]),
 	querySlots,
 	nativeSlots,
 	structure,
 	membership: Object.freeze({ isMember, membersOf }),
 	createNative: (options) => nativeLanguageEngine<${api}, IndentChar>(createRenderEngine(options)),
 	wrap: (root, tree) => wrapNode(root as ${rootTypeName}Root & ParsedRoot, tree as TreeHandle),
-	hydrate: (node, tree) => hydrate(node, tree as TreeHandle)${config.portable === true ? `,\n\tportable: rows,\n\tportableBuild: () => import('${moduleSpecifier('api.ts', PORTABLE_TABLE_FILE)}').then((m) => m.build),\n\tqueryFlags,\n\tquerySlotFlags` : ''}
+	hydrate: (node, tree) => hydrate(node, tree as TreeHandle)${portable !== undefined ? `,\n\tportable: rows,\n\tportableBuild: () => import('${portable.table}').then((m) => m.build),\n\tqueryFlags,\n\tquerySlotFlags` : ''}
 });
 `;
 }

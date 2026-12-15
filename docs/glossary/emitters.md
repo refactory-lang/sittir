@@ -122,7 +122,7 @@ seam on the members; `seamRenderRules` reads those stamps to inject the
 token seam choices. The template, render-module and options emitters all
 read the third pass's rules.
 
-### `packages/codegen/src/emitters/engine.ts::emitRenderEngine`
+### `packages/codegen/src/emitters/engine.ts::renderEngineText`
 
 The grammar's `render-engine.ts`: `createRenderEngine`, generic in the indent unit `I` it is given (`const I extends string`), so a literal `indent` in its options is checked whole against the grammar's `IndentChar` (`IndentOption`). The engine it returns is a `SittirEngine<Root, Options, IndentChar>`, whose `render` checks a per-call unit the same way.
 
@@ -130,7 +130,7 @@ The grammar's `render-engine.ts`: `createRenderEngine`, generic in the indent un
 
 The name of a grammar's type map, `<Prefix>TypeMap` (`RustTypeMap`), from the same type prefix as `grammars.ts::languageApiName`. `types.ts` declares it and `utils.ts` binds the runtime to it.
 
-### `packages/codegen/src/emitters/engine.ts::emitApi`
+### `packages/codegen/src/emitters/engine.ts::apiText`
 
 The grammar's `api.ts`: the implementation a language descriptor loads. It declares the grammar's `LanguageAPI` (the builder namespaces, the guards' and kind ids' types, `kindId`, the grammar's `TSKindId`, the kind-to-node-type map keyed by each kind's ir key, the parsed root, the node union, the render options, and `indentChar`, which names the grammar's `IndentChar` alias from `options.ts`, and `empty`, the grammar's type-map member naming each kind's empty form) and exports `hooks`, which wire the package's render module hash, the builder table and trivia facts (joined by the grammar's comment coercer, `commentCoercer`, when it has a default trivia form, so a loose trivia string builds a comment), a native engine per engine through the shared `nativeLanguageEngine` adapter over `createRenderEngine`, and `wrapNode` for a parsed root and its tree, and `membership` (`isMember`, `membersOf`), the guards' member sets, from which a query's `ofType` takes the kinds it selects. The `hydrate` hook points to the existing `hydrateChild`, so factories resolve bound list stubs through the grammar's single child-hydration implementation. A grammar with bindings (`portable`) also declares the types of its `portable` surface (`portable.ts`'s `PortableKinds` and `PortableIs`; the declaration is type-only), adds them as `portable` to its `kinds` and `is` types, and hands over `portable.ts`'s `rows`, as the `portable` hook, and `queryFlags`; the others carry neither.
 
@@ -12317,7 +12317,7 @@ One crate file: its path under the crate and its contents.
 
 The per-grammar runtime glue shared by every grammar package, emitted into `packages/<name>/src/` next to `engine.ts`. It differs between grammars only in the grammar name, so it is emitted rather than copied into each package — a new grammar gets it from its first `gen --all`.
 
-### `packages/codegen/src/emitters/grammar-runtime.ts::emitBackend`
+### `packages/codegen/src/emitters/grammar-runtime.ts::backendText`
 
 `backend.ts`: loads the native build the package ships (`native/index.cjs`, resolved relative to the module, so the same path holds in the workspace and in an installed package) once per process and checks its render-module hash and node ABI against the package's generated `RENDER_MODULE_HASH` / `NATIVE_RENDER_NODE_ABI`. The outcome is `native` or `js`; `js` means "native unavailable" — there is no JS engine behind it, and `createRenderEngine` throws on it. `SITTIR_BACKEND` forces a choice; a forced `native` that fails to load throws. A load failure's reason comes from `nativeLoadFailure`, so it names the host platform and what the package ships.
 
@@ -14469,3 +14469,31 @@ The grammar's `descriptor.ts`, the language descriptor. A namespace cannot merge
 ### `packages/codegen/src/emitters/pinned/small-modules.ts::emitReparseHosts`
 
 Writes the grammar's `reparseHosts` block as the generated `reparse-hosts.ts`: the host templates, the priority list and the gated kinds. A python expression host is written `_ = (…)`, because python allows a line break inside an expression only within brackets: a fragment read inside brackets, such as a `concatenated_string` whose strings sit on separate lines, is valid only in a bracketed context, and the parentheses supply it while the reparsed node at the fragment's offset is still the fragment.
+
+### `packages/codegen/src/emitters/engine.ts::renderEngineEmitInput`
+
+What `src/render-engine.ts` depends on: the grammar's name and its root type's.
+
+### `packages/codegen/src/emitters/engine.ts::apiEmitInput`
+
+What `src/api.ts` depends on: the language API's type names, the root kinds, the builder modes and their modules, the trivia builders, and, for a bound grammar, the specifiers of its portable surface and table.
+
+### `packages/codegen/src/emitters/grammar-runtime.ts::backendEmitInput`
+
+What `src/backend.ts` depends on: the grammar's native loader, binary and platform package, and the render node ABI the loaded build must report.
+
+### `packages/codegen/src/emitters/inputs/engine-modules.ts::BuilderModeImport`
+
+One builder mode of the language API: the mode, the module its builders are in and the alias that module's `ir` is imported as.
+
+### `packages/codegen/src/emitters/inputs/engine-modules.ts::RenderEngineEmitInput`
+
+The emit input of `src/render-engine.ts`.
+
+### `packages/codegen/src/emitters/inputs/engine-modules.ts::ApiEmitInput`
+
+The emit input of `src/api.ts`. `portable` is present for a grammar with a portable surface.
+
+### `packages/codegen/src/emitters/inputs/engine-modules.ts::BackendEmitInput`
+
+The emit input of `src/backend.ts`.

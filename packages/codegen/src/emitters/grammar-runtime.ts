@@ -1,12 +1,24 @@
 import { GENERATED_HEADER } from '../util/generated-source.ts';
 import { NATIVE_LOADER, nativeBinaryName, nativePlatformPackage } from '@sittir/model/grammars';
 import { NATIVE_RENDER_NODE_ABI } from './native-crate.ts';
+import type { BackendEmitInput } from './inputs/engine-modules.ts';
 
 export interface EmitGrammarRuntimeConfig {
 	grammar: string;
 }
 
-export function emitBackend({ grammar }: EmitGrammarRuntimeConfig): string {
+export function backendEmitInput({ grammar }: EmitGrammarRuntimeConfig): BackendEmitInput {
+	return {
+		grammar,
+		loader: NATIVE_LOADER,
+		binaryName: nativeBinaryName(grammar),
+		platformPackage: nativePlatformPackage(grammar),
+		renderNodeAbi: NATIVE_RENDER_NODE_ABI
+	};
+}
+
+export function backendText(input: BackendEmitInput): string {
+	const { grammar } = input;
 	return `${GENERATED_HEADER}
 /**
  * Backend selection. Loads the grammar-local \`sittir-${grammar}\` native build
@@ -32,7 +44,7 @@ import type {
 } from '@sittir/common/engine';
 import { RENDER_MODULE_HASH } from './hash.js';
 
-const NATIVE_RENDER_NODE_ABI = ${NATIVE_RENDER_NODE_ABI};
+const NATIVE_RENDER_NODE_ABI = ${input.renderNodeAbi};
 
 /** Which backend is currently serving render/read/splice. */
 export type BackendName = 'native' | 'js';
@@ -80,7 +92,7 @@ let debugEmitted = false;
 const PACKAGE_ID = 'sittir/${grammar}';
 
 /** The native loader this package ships beside its binaries, at the same depth from \`src/\` and \`dist/\`. */
-const NATIVE_MODULE_PATH = fileURLToPath(new URL('../native/${NATIVE_LOADER}', import.meta.url));
+const NATIVE_MODULE_PATH = fileURLToPath(new URL('../native/${input.loader}', import.meta.url));
 
 function createJsStatus(reason: string, hashMatch?: false): JsBackendStatus {
 	if (hashMatch === false) {
@@ -128,8 +140,8 @@ function tryLoadNative(): NativeModule | { reason: string } {
 			reason: nativeLoadFailure(
 				{
 					packageName: '@sittir/${grammar}',
-					binaryName: '${nativeBinaryName(grammar)}',
-					platformPackage: '${nativePlatformPackage(grammar)}',
+					binaryName: '${input.binaryName}',
+					platformPackage: '${input.platformPackage}',
 					dir: dirname(NATIVE_MODULE_PATH)
 				},
 				err

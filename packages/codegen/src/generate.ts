@@ -21,9 +21,9 @@ import { emitPortable } from './emitters/overlays/portable/index.ts';
 import { emitModule } from './bindings/read.ts';
 import type { EmitDiagnostic, EmitInputs, EmitModule, EmitRequest } from './emitters/inputs/index.ts';
 import type { PortableTypedOutput } from './emitters/overlays/portable/typed.ts';
-import { emitApi, emitRenderEngine, spelledTriviaBuilders } from './emitters/engine.ts';
+import { apiEmitInput, apiText, renderEngineEmitInput, renderEngineText, spelledTriviaBuilders } from './emitters/engine.ts';
 import { rootKindIds } from './emitters/wrap.ts';
-import { emitBackend } from './emitters/grammar-runtime.ts';
+import { backendEmitInput, backendText } from './emitters/grammar-runtime.ts';
 import { emitAll } from './emitters/emit.ts';
 import type { RenderModuleBundle } from './emitters/render-module.ts';
 import { loadPackageIdTables } from './compiler/generated-metadata.ts';
@@ -269,8 +269,8 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 		}
 
 		const result: GeneratedFiles = {
-			renderEngine: emitRenderEngine({ grammar: cfg.grammar, rootTypeName, rootTreeTypeName }),
-			api: emitApi({
+			renderEngine: renderEngineText(renderEngineEmitInput({ grammar: cfg.grammar, rootTypeName, rootTreeTypeName })),
+			api: apiText(apiEmitInput({
 				grammar: cfg.grammar,
 				rootTypeName,
 				rootTreeTypeName,
@@ -278,8 +278,8 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 				commentCoercer: defaultTriviaForm(nodeMap)?.coercer,
 				spelledTrivia: spelledTriviaBuilders(nodeMap),
 				portable: portable !== undefined
-			}),
-			backend: emitBackend({ grammar: cfg.grammar }),
+			})),
+			backend: backendText(backendEmitInput({ grammar: cfg.grammar })),
 			types: emitted.types,
 			typesInternal: emitted.typesInternal,
 			kinds: emitted.kinds,

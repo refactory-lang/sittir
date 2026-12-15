@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { emitApi, emitRenderEngine } from '../engine.ts';
+import { apiEmitInput, apiText, renderEngineEmitInput, renderEngineText } from '../engine.ts';
 import { languageApiName } from '@sittir/model/grammars';
 
-describe('emitRenderEngine', () => {
-	const output = emitRenderEngine({ grammar: 'rust', rootTypeName: 'SourceFile', rootTreeTypeName: 'SourceFileTree' });
+describe('renderEngineText', () => {
+	const output = renderEngineText(renderEngineEmitInput({ grammar: 'rust', rootTypeName: 'SourceFile', rootTreeTypeName: 'SourceFileTree' }));
 
 	it('imports from @sittir/common/engine', () => {
 		expect(output).toContain("from '@sittir/common/engine'");
 	});
 
 	it('throws when native engine is unavailable (no JS-engine fallback)', () => {
-		const ts = emitRenderEngine({ grammar: 'typescript', rootTypeName: 'Program', rootTreeTypeName: 'ProgramTree' });
+		const ts = renderEngineText(renderEngineEmitInput({ grammar: 'typescript', rootTypeName: 'Program', rootTreeTypeName: 'ProgramTree' }));
 		expect(ts).not.toContain('createJsEngine');
 		expect(ts).toContain('createNativeEngine<');
 		expect(ts).toContain('throw new Error');
@@ -37,8 +37,8 @@ describe('emitRenderEngine', () => {
 	});
 });
 
-describe('emitApi', () => {
-	const output = emitApi({ grammar: 'python', rootTypeName: 'Module', rootTreeTypeName: 'ModuleTree', rootKinds: [108] });
+describe('apiText', () => {
+	const output = apiText(apiEmitInput({ grammar: 'python', rootTypeName: 'Module', rootTreeTypeName: 'ModuleTree', rootKinds: [108] }));
 
 	it('names the language API after the grammar', () => {
 		expect(languageApiName('python')).toBe('PythonAPI');
@@ -67,13 +67,13 @@ describe('emitApi', () => {
 	});
 
 	it('carries the comment builder in the trivia hook when the grammar has a comment coercer', () => {
-		const withComment = emitApi({
+		const withComment = apiText(apiEmitInput({
 			grammar: 'python',
 			rootTypeName: 'Module',
 			rootTreeTypeName: 'ModuleTree',
 			rootKinds: [108],
 			commentCoercer: 'coerceToComment'
-		});
+		}));
 		expect(withComment).toContain('trivia: Object.freeze({ ...triviaFacts, comment: coerceToComment }),');
 		expect(withComment).toContain("import { coerceToComment } from './factories/coerce.js';");
 	});
@@ -85,7 +85,7 @@ describe('emitApi', () => {
 	it('declares the portable views and hands over the portable rows, the build table and the flag table only for a grammar with bindings', () => {
 		expect(output).not.toContain('portable');
 		expect(output).not.toContain('queryFlags');
-		const bound = emitApi({ grammar: 'python', rootTypeName: 'Module', rootTreeTypeName: 'ModuleTree', rootKinds: [108], portable: true });
+		const bound = apiText(apiEmitInput({ grammar: 'python', rootTypeName: 'Module', rootTreeTypeName: 'ModuleTree', rootKinds: [108], portable: true }));
 		expect(bound).toContain("import { rows, queryFlags, querySlotFlags, type PortableIs, type PortableKinds } from './portable/index.js';");
 		expect(bound).toContain('readonly portable: { readonly kinds: PortableKinds; readonly is: PortableIs };');
 		expect(bound).toContain("\tportable: rows,\n\tportableBuild: () => import('./portable/table.js').then((m) => m.build),\n\tqueryFlags,\n\tquerySlotFlags\n});");
