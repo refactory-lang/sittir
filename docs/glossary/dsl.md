@@ -507,7 +507,7 @@ the list would be split across two nodes.
 // CHOICE containing the alias reference, but the newly-registered
 // hidden rule's OWN definition has none) — a genuine new tree-sitter LR
 // ambiguity, not a naming collision. Threaded through every recursive
-// call so a mint under a prec wrapper can re-apply the SAME wrapper to
+// call so a mint under prec wrappers can re-apply the SAME wrappers to
 // its own registered body.
 ```
 
@@ -770,12 +770,14 @@ the list would be split across two nodes.
 #### body
 
 ```text
-// (2026-07-21 union-slot design): entering a PREC wrapper updates
-// the ambient prec context for everything beneath it — a mint
-// under here should carry THIS wrapper's precedence, not an outer
-// one (innermost wins, matching how prec actually scopes). `rule`
-// itself is reused as the wrapper shape; its own `content` gets
-// swapped out wherever it's applied later.
+// Entering a PREC wrapper appends it to the ambient wrappers for
+// everything beneath it — a mint under here carries every enclosing
+// wrapper, outermost first, as the inline rule had them. Tree-sitter
+// lets the innermost wrapper of each kind win, so a `prec.dynamic`
+// inside a `prec` keeps the outer static value; carrying only the
+// innermost wrapper would drop it. `rule` itself is reused as the
+// wrapper shape; its own `content` gets swapped out wherever it's
+// applied later.
 ```
 
 #### body
@@ -866,9 +868,9 @@ Records the parent as an owner of the name, whether the name is minted or reused
 #### body
 
 ```text
-// (2026-07-21 union-slot design): the PREC wrapper (if any) enclosing
-// the CHOICE this content was extracted from — see
-// `applyClauseHoist`'s `ambientPrec` doc comment. Applied to the
+// The PREC wrappers (if any), outermost first, enclosing the CHOICE
+// this content was extracted from — see `applyClauseHoist`'s
+// `ambientPrecs`. Applied to the
 // registered hidden rule's OWN body so extracting an arm out of a
 // deliberately low/high-precedence choice (e.g. rust's `or_pattern: $
 // => prec.left(-2, choice)`) doesn't strip that precedence from the
@@ -5725,8 +5727,8 @@ field labels instead of taking the minted `element` field.
 #### body
 
 ```text
-// Thread this prec wrapper down as `ambientPrec` (mirrors
-// `applyClauseHoist`'s `innerAmbientPrec` at the analogous descent) so
+// Append this prec wrapper to `ambientPrecs` (mirrors
+// `applyClauseHoist`'s `innerAmbientPrecs` at the analogous descent) so
 // `visibleGroupSynthName` also applies it to the minted hidden rule's
 // OWN body, not only to the outer alias re-wrapped below. A choice arm
 // like `prec('call', seq(field('function', choice($.expression, ...)),

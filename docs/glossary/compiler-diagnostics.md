@@ -528,15 +528,14 @@ The table lists only codes the enriched stages are observed to report:
 alias codes, the four collect-slots shape codes and
 `hidden-terminal-nonliteral`, a visible rule over a hidden terminal the model
 can't read, which an alias restructure clears (C#'s `identifier` over its
-hidden word, python's `string_content` over its external); `'ambiguity'` has none,
-because no detector for an upstream generate conflict exists yet. A rule whose
-cause has no detector lands on its grammar's
-`rule-reauthored-without-cause` floor, named per rule, and leaves it when the
-detector lands. `kindid-unstamped-anon-literal` is deliberately absent: the
+hidden word, python's `string_content` over its external). An `'alias-shape'`
+rule no code provokes lands on its grammar's
+`rule-reauthored-without-cause` floor, named per rule, and leaves it when a
+detector for its shape lands. `kindid-unstamped-anon-literal` is deliberately absent: the
 enriched stage has no generated parser, so it fires on every anonymous literal.
 `content-collision` and `storagename-collision` are absent too: a `field()`
 patch resolves them, so they are patch-site provocations, not rule causes.
-The witnessed causes (`WITNESSED_CAUSES`) have none either, for a different
+The witnessed causes (`WITNESSED_CAUSES`) have none, for a different
 reason: no diagnostic provokes them, their witnesses are their justification
 (`judgeWitnesses`).
 
