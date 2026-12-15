@@ -1,6 +1,6 @@
 # What a surviving comment holds
 
-The experiment starts at `0c21a95`, where Task 16 of the record deduplication plan was parked. The input is a Rust array with one block comment per identifier. The destination holds one identifier and one comment.
+The experiment starts at `0c21a95`. The input is a Rust array with one block comment per identifier. The destination is a new list that keeps either one or 32 identifiers with their comments.
 
 Run `node docs/superpowers/probes/2026-12-15-root-backing/retention.mjs` from a built checkout with its matching Rust addon. Set `SITTIR_DIR` to a second built checkout to run the same script there. The script uses a fresh arena for every case, checks rendering after source release, and requires zero live entries after releasing the destination.
 
@@ -25,7 +25,18 @@ These are `diagnostics.arenaMemory().chunks` immediately after releasing the sou
 | 12,800 | 246,605 | 732,412 | 9,912 | 737,548 | 106,704 |
 | 25,600 | 515,405 | 1,359,229 | 9,912 | 1,364,365 | 106,704 |
 
-Keeping the first comment explicitly retained 35,184 bytes at every size. An explicitly shared record pins the word chunk that contains its address. Many records scattered across chunks can therefore retain more memory than one record would suggest.
+Keeping the first comment explicitly retained 35,184 bytes at every size. An explicitly shared record pins the word chunk that contains its address.
+
+## Keeping 32 comments
+
+The same 25,600-item input shows why the location of shared comments matters. The adjacent case keeps the first 32 items. The scattered case samples evenly from the first to the last.
+
+| Selection | Placed on base | Placed here | Explicit on base | Explicit here |
+| --- | ---: | ---: | ---: | ---: |
+| Adjacent | 1,282,933 | 9,912 | 1,297,161 | 44,276 |
+| Scattered | 3,075,893 | 9,912 | 3,090,121 | 1,837,236 |
+
+The scattered case can retain more than the entire input's byte length even after releasing the source. Sharing the original comments preserves their addresses across many chunks. Copying the observed comments on placement avoids that cost. All 48 cases on each checkout reached zero live entries after the destination was released.
 
 ## Checks against the base
 
