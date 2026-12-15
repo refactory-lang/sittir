@@ -547,16 +547,26 @@ export function sideSiteRow(records: RecordWords, side: number, key: number): nu
 }
 
 export function siteRowIn(head: SideRowsHead, key: number, format: CellFormat): number | undefined {
+	const at = siteIndexIn(head, key, format);
+	return at < 0 ? undefined : head.table[head.at + at * format.sideRows.siteWords + 1];
+}
+
+export function siteIndexIn(head: SideRowsHead, key: number, format: CellFormat, near = -1): number {
 	const { siteWords } = format.sideRows;
-	const { table, at } = head;
+	const { table, at, count } = head;
+	if (near >= 0 && near < count) {
+		if (table[at + near * siteWords] === key) return near;
+		if (near > 0 && table[at + (near - 1) * siteWords] === key) return near - 1;
+		if (near + 1 < count && table[at + (near + 1) * siteWords] === key) return near + 1;
+	}
 	let low = 0;
-	let high = head.count;
+	let high = count;
 	while (low < high) {
 		const middle = (low + high) >>> 1;
 		if (table[at + middle * siteWords]! < key) low = middle + 1;
 		else high = middle;
 	}
-	return low < head.count && table[at + low * siteWords] === key ? table[at + low * siteWords + 1] : undefined;
+	return low < count && table[at + low * siteWords] === key ? low : -1;
 }
 
 export type SideRowsHead = Omit<SideRows, 'sites'> & { readonly count: number; readonly table: ArrayLike<number>; readonly at: number };

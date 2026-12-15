@@ -335,7 +335,7 @@ The rest is Task 19, the next PR from master (the user, 2026-12-12: "Land the ga
 
 ### Task 19: The commented list's build, continued
 
-**Status:** Steps 1 to 3 are done. Step 2 landed B alone (the user, 2026-12-14: "Land B alone"), measured by paired run 49429299812. The user picked "B + C, keep the ruling" on 2026-12-14, knowing that neither reaches object storage's time and that "the 1× placement" is designed separately (Steps 3 and 4). Step 3's pick is the floor (the user, 2026-12-15: "Build the floor (×2.9)"), and Step 4 is built on `perf/commented-list-floor`, measured by paired run 49442123317. The task follows the deduplication PR (the user, 2026-12-12: "Land the gain, continue next"). Arena storage slower than object storage on any workflow is a defect (the user, 2026-11-09); for this row the user accepted, with the floor, that it stays above 1× (2026-12-15).
+**Status:** Steps 1 to 4 are done. Step 2 landed B alone (the user, 2026-12-14: "Land B alone"), measured by paired run 49429299812. The user picked "B + C, keep the ruling" on 2026-12-14, knowing that neither reaches object storage's time and that "the 1× placement" is designed separately (Steps 3 and 4). Step 3's pick is the floor (the user, 2026-12-15: "Build the floor (×2.9)"), and Step 4 is built on `perf/commented-list-floor`, measured by paired run 49442123317. The task follows the deduplication PR (the user, 2026-12-12: "Land the gain, continue next"). Arena storage slower than object storage on any workflow is a defect (the user, 2026-11-09); for this row the user accepted, with the floor, that it stays above 1× (2026-12-15).
 
 After Task 18, arena's build of Task 17's list is about 6× object storage's at every N, as on master (×5.8 to ×6.6 at 800 to 6,400 items on the PR's paired session at `c0164ff7d`). A profile of 120 such builds before Task 18's Step 4 (882 ms with the coercion both storages share) names what is left past that step's 154 ms:
 
@@ -392,7 +392,19 @@ One site of Task 18 Step 4's second fill stays, outside this list's build (not m
   | both reopened | **×1.1–1.2** |
 
   1× isn't reachable even with both reopened. The user picked the floor on 2026-12-15 ("Build the floor (×2.9)"), whose terms are to keep every ruling, measure on the paired runner, and "accept that the row stays above 1×". Retention under per-chunk ownership stays a separate question, which the user didn't take up.
-- [ ] **Step 4: The floor,** red first, on Task 17's row: walk a holder's cells and rows once for a run of its leaves, hold counts per chunk in one pass, and write the site rows in one pass. Arena's build is faster than B's on the paired runner at every N, no other row is worse, and no ruling's test changes. The row stays above 1× object storage's, as the pick accepts.
+- [x] **Step 4: The floor,** red first, on Task 17's row: walk a holder's cells and rows once for a run of its leaves, hold counts per chunk in one pass, and write the site rows in one pass. Arena's build is faster than B's on the paired runner at every N, no other row is worse, and no ruling's test changes. The row stays above 1× object storage's, as the pick accepts.
+
+  On paired run 49442123317 (ARM64, 9 pairs, the floor at 6bd71bbae against B at cf803face), arena's build is ×0.774, ×0.751, ×0.752 and ×0.723 B's arena at 800, 1,600, 3,200 and 6,400 items, faster at every N. The render is equal at every N, and object storage's rows are equal or inconclusive. Arena's build is ×3.17, ×3.11 and ×2.15 object storage's at 1,600, 3,200 and 6,400 items; at 800 the ratio is ×2.30 but inconclusive. Profiled as in Step 3's note, the build is 415 ms against B's 528. The table below sets each part against the note's estimate. A list's leaves read their holder's facts once inside `Arena.placingLeaves`, and nothing there writes a read's record. Tests are only added:
+  - `kindAt` is asked once for a list of three leaves of one holder; it was asked three times before.
+  - Two holders' leaves interleaved in one list each keep their own sides.
+
+  | part | B (ms) | floor (ms) | note's estimate (ms) |
+  |---|---|---|---|
+  | finding each leaf | ~174 | ~94 | ~40 (most of the gap is the `cellOf` and `parsedCell` checks each leaf passes through) |
+  | finding and copying its side rows | ~45 | 36 | ~25 |
+  | holding the copied comment records | 47.5 | 23 | ~25 |
+  | writing the site rows | 37 | 32 | ~20 (19 of the 32 is the row run's allocation, which stays) |
+  | the owner's item fill | 114 | 121 | 114 |
 
 ### Task 20: The read's finish
 
