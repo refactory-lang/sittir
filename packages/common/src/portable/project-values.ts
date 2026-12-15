@@ -65,8 +65,11 @@ export const delimitersOf = (item: unknown): readonly number[] => {
 	return typeof stamped === 'number' ? [stamped] : [];
 };
 
-export const anchoredValues = <T>(items: readonly T[], anchor: 'first' | 'last' | 'only' | undefined): readonly T[] =>
-	anchor === undefined ? items : anchor === 'first' ? items.slice(0, 1) : anchor === 'last' ? items.slice(-1) : items.length === 1 ? items : [];
+export function anchoredValues<T>(items: readonly T[], anchor: 'first' | 'last' | 'only' | undefined): readonly T[];
+export function anchoredValues<T>(items: T, anchor: 'first' | 'last' | 'only' | undefined): T;
+export function anchoredValues(items: unknown, anchor: 'first' | 'last' | 'only' | undefined): unknown {
+	return !Array.isArray(items) || anchor === undefined ? items : anchor === 'first' ? items.slice(0, 1) : anchor === 'last' ? items.slice(-1) : items.length === 1 ? items : [];
+}
 
 export const asList = (value: unknown): readonly unknown[] => (Array.isArray(value) ? value : value === undefined || value === null ? [] : [value]);
 

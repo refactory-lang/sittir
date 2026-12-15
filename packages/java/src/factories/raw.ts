@@ -141,6 +141,7 @@ export const buildCompactConstructorDeclaration = dispatched(() => backend().bui
 export const buildThis = O.buildThis;
 export const buildSuper = O.buildSuper;
 export const buildIdentifier = dispatched(() => backend().buildIdentifier);
+export const buildIdentifier_unguarded = dispatched(() => backend().buildIdentifier_unguarded);
 export const buildLineComment = dispatched(() => backend().buildLineComment);
 export const buildBlockComment = dispatched(() => backend().buildBlockComment);
 export const buildDecimalIntegerLiteralArm1 = dispatched(() => backend().buildDecimalIntegerLiteralArm1);

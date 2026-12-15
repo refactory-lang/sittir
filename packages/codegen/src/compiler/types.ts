@@ -34,6 +34,7 @@ export type RulePathSegment =
 export interface KindProvenance {
 	readonly renamedFrom?: Readonly<Record<string, string>>;
 	readonly splitFrom?: Readonly<Record<string, string>>;
+	readonly clones?: readonly string[];
 	readonly collapsedFrom?: Readonly<Record<string, string>>;
 	readonly variantOf?: Readonly<Record<string, string>>;
 }
@@ -166,6 +167,8 @@ export interface RawGrammar {
 	readonly reparseHosts?: ReparseHostsConfig;
 	readonly ruleCauses?: Readonly<Record<string, RuleCauseDeclaration>>;
 	readonly undeclaredRules?: readonly string[];
+	readonly reservedCauses?: Readonly<Record<string, RuleCauseDeclaration>>;
+	readonly undeclaredReserved?: readonly string[];
 	readonly patchSites?: readonly PatchSite[];
 	readonly stages?: EvaluationStages;
 	readonly orphanedSyntheticGroups?: readonly string[];
@@ -181,6 +184,7 @@ export interface RawGrammar {
 	readonly derivationRecords?: DerivationRecords;
 	readonly renamedFrom?: Readonly<Record<string, string>>;
 	readonly splitFrom?: Readonly<Record<string, string>>;
+	readonly clones?: readonly string[];
 	readonly collapsedFrom?: Readonly<Record<string, string>>;
 }
 
@@ -232,6 +236,7 @@ export interface LinkedGrammar {
 	readonly factoryInline: ReadonlySet<string>;
 	readonly externalRoles: Map<string, ExternalRole>;
 	readonly externals?: readonly RuleListEntry[];
+	readonly evaluateSynthesized?: ReadonlySet<string>;
 	readonly extras?: readonly RuleListEntry[];
 	readonly nodelessExtrasRun?: RegExp;
 	readonly lineEndings: LineEndings;
@@ -314,6 +319,7 @@ export interface SimplifiedGrammar {
 	readonly references: SymbolRef[];
 	readonly linkedRules: Record<string, Rule<'link'>>;
 	readonly externals?: readonly RuleListEntry[];
+	readonly evaluateSynthesized?: ReadonlySet<string>;
 	readonly extras?: readonly RuleListEntry[];
 	readonly nodelessExtrasRun?: RegExp;
 	readonly lineEndings: LineEndings;

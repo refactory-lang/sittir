@@ -32,6 +32,36 @@ export function mergeDifference(first: MergeShape, other: MergeShape): string | 
 	return undefined;
 }
 
+function slotMultiplicities(layout: unknown, into = new Map<string, unknown>()): Map<string, unknown> {
+	if (Array.isArray(layout)) for (const each of layout) slotMultiplicities(each, into);
+	else if (layout !== null && typeof layout === 'object') {
+		const { slot, multiplicity } = layout as { readonly slot?: unknown; readonly multiplicity?: unknown };
+		if (typeof slot === 'string') into.set(slot, multiplicity);
+		for (const value of Object.values(layout)) slotMultiplicities(value, into);
+	}
+	return into;
+}
+
+function withSlotMultiplicities(layout: unknown, multiplicities: ReadonlyMap<string, unknown>): unknown {
+	if (Array.isArray(layout)) return layout.map((each) => withSlotMultiplicities(each, multiplicities));
+	if (layout === null || typeof layout !== 'object') return layout;
+	const { slot } = layout as { readonly slot?: unknown };
+	const relaxed = typeof slot === 'string' && multiplicities.has(slot);
+	return Object.fromEntries(Object.entries(layout).map(([key, value]) => [key, relaxed && key === 'multiplicity' ? multiplicities.get(slot) : withSlotMultiplicities(value, multiplicities)]));
+}
+
+export function asSourceHolds({ source, copy }: { readonly source: MergeShape; readonly copy: MergeShape }): MergeShape {
+	const optional = new Set(source.slots.filter((slot) => !slot.required).map((slot) => slot.name));
+	const required = copy.slots.filter((slot) => slot.required && optional.has(slot.name)).map((slot) => slot.name);
+	if (required.length === 0) return copy;
+	const held = slotMultiplicities(source.template);
+	return {
+		...copy,
+		slots: copy.slots.map((slot) => (required.includes(slot.name) ? { ...slot, required: false } : slot)),
+		template: withSlotMultiplicities(copy.template, new Map(required.flatMap((name) => (held.has(name) ? [[name, held.get(name)] as const] : []))))
+	};
+}
+
 const layoutWalker = new RuleWalker<RenderRule>();
 
 export function withoutSlotNames(layout: unknown): unknown {

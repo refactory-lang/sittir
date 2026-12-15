@@ -556,6 +556,26 @@
   {
     "scope": "grammar",
     "grammar": "python",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "as_pattern",
+    "slotName": "value",
+    "message": "argument.named.value: as_pattern is seated here and at 109 other routes, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "key_value_pattern",
+    "slotName": "elements",
+    "message": "pattern.map.elements: key_value_pattern is seated here, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
     "code": "portable-narrowing-intersected",
     "severity": "info",
     "canProceed": true,
@@ -754,7 +774,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.resource: arm 169 builds value through more than one form"
+    "message": "element.resource: a container at content with no builder of its own"
   },
   {
     "scope": "grammar",

@@ -26,7 +26,8 @@ import { ruleOf, symbolNames } from './rule-patterns.ts';
 import { isRecord, type GrammarRecord } from '@sittir/model/rule-patterns';
 import { spellingFieldsOf } from './primitives/spellings.ts';
 import { RuleWalker } from './rule-walker.ts';
-import type { DisplayFamilies } from './rule-transforms.ts';
+import { shownDisplaysOf } from './rule-transforms.ts';
+import type { AnyRule } from '@sittir/model/rule';
 import { baseRulesOf, VERIFIED_TREE_SITTER } from './shared.ts';
 import { enlistWholeCopies, verbCtxOf, type VerbCtx } from './verbs/copy.ts';
 import { appendProvenance, displayFamiliesOf, effectsForOwners, provenanceOf, renameMapOf, rewriteInherited, scopedAlias, type Effect, type Provenance } from './verbs/effects.ts';
@@ -325,8 +326,9 @@ function layerResult(ctx: LayerCtx, bodies: ReadonlyMap<string, unknown>, lists:
 	});
 }
 
-function enrichFixpoint(result: GrammarResult, ctx: LayerCtx, displayFamilies: DisplayFamilies): LayerFixpoint {
+function enrichFixpoint(result: GrammarResult, ctx: LayerCtx, effects: readonly Effect[]): LayerFixpoint {
 	const before = baseRulesOf<unknown>(result) ?? {};
+	const displayFamilies = displayFamiliesOf(effects, shownDisplaysOf(before as Record<string, AnyRule>));
 	const checked = enrich(withEnrichSidecarsOf(result, ctx.base), { displayFamilies }) as unknown as GrammarResult;
 	const after = baseRulesOf<unknown>(checked) ?? {};
 	const changed = [...new Set([...Object.keys(before), ...Object.keys(after)])]
@@ -516,7 +518,7 @@ function factoryInlineNames(source: GrammarResult, config: LayerConfig): Readonl
 }
 
 function departsFromBase(wire: WireContext, config: LayerConfig): boolean {
-	return wire.authoredRuleNames.size > 0 || Object.keys(config.edits ?? {}).length > 0;
+	return wire.authoredRuleNames.size > 0 || wire.reservedCauses.size > 0 || wire.undeclaredReserved.size > 0 || Object.keys(config.edits ?? {}).length > 0;
 }
 
 function layerView(name: string, rules: Record<string, Rule<'evaluate'>>, evaluated: Omit<LayerLists, 'conflicts'>, base: GrammarResult): GrammarRecord {
@@ -587,7 +589,7 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 	const provenanceHere = withoutDeadSources(provenanceOf(ctx.effects, rules), rules, reachable);
 	const projections: Provenance =
 		ctx.inherited === undefined
-			? { splitFrom: provenanceHere.splitFrom, bindingEffects: [] }
+			? { splitFrom: provenanceHere.splitFrom, ...(provenanceHere.clones === undefined ? {} : { clones: provenanceHere.clones }), bindingEffects: [] }
 			: withoutDeadSources(appendProvenance(ctx.inherited.projections, provenanceHere), rules, reachable);
 	stampWiredVariants(view, ctx.base, wire.automaticVariants, new Set(wire.elementSupertypes.keys()), copyBaseOf(projections.splitFrom));
 	const dead = deadEnrichMints(view.grammar, getEnrichMints(ctx.base), reachable);
@@ -612,9 +614,8 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 	};
 	const effects = [...(ctx.inherited?.effects ?? []), ...ctx.effects];
 	const result = layerResult(ctx, bodies, lists);
-	const displayFamilies = displayFamiliesOf(effects);
 	let fixpointResult: LayerFixpoint | undefined;
-	const fixpoint = (): LayerFixpoint => (fixpointResult ??= enrichFixpoint(result, ctx, displayFamilies));
+	const fixpoint = (): LayerFixpoint => (fixpointResult ??= enrichFixpoint(result, ctx, effects));
 	const generated = ctx.config.generated === true;
 	if (!generated) ctx.diagnostics.push(...fixpoint().diagnostics);
 	const own = ownRecordsOf(wire, { supertypes: [...symbolNamesOf(supertypes)], roles, unmatchedGroups: unmatchedGroupPatterns(rules, baseRules, wire) });
@@ -651,7 +652,9 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 
 function withoutDeadSources(provenance: Provenance, rules: Readonly<Record<string, unknown>>, reachable: ReadonlySet<string>): Provenance {
 	const splitFrom = Object.fromEntries(Object.entries(provenance.splitFrom).filter(([copy, source]) => !reachable.has(copy) || !Object.hasOwn(rules, source) || reachable.has(source)));
-	return { ...provenance, splitFrom };
+	const { clones, ...rest } = provenance;
+	const live = clones?.filter((copy) => Object.hasOwn(splitFrom, copy)) ?? [];
+	return { ...rest, splitFrom, ...(live.length === 0 ? {} : { clones: live }) };
 }
 
 function blankedEmptyChoices(rules: Readonly<Record<string, unknown>>, dead: ReadonlySet<string>): ReadonlyMap<string, readonly string[]> {
@@ -682,6 +685,7 @@ export interface OwnRecordFacts {
 
 export function ownRecordsOf(wire: WireContext, facts: OwnRecordFacts): LayerRecords {
 	const undeclaredRules = [...wire.undeclaredRules].sort();
+	const undeclaredReserved = [...wire.undeclaredReserved].sort();
 	const patchSites = [...wire.patchSites]
 		.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
 		.map(([key, site]) => {
@@ -702,6 +706,8 @@ export function ownRecordsOf(wire: WireContext, facts: OwnRecordFacts): LayerRec
 		refineDefaults: wire.refineDefaults.size === 0 ? undefined : new Map(wire.refineDefaults),
 		ruleCauses: wire.ruleCauses.size === 0 ? undefined : Object.fromEntries(wire.ruleCauses),
 		undeclaredRules: undeclaredRules.length === 0 ? undefined : undeclaredRules,
+		reservedCauses: wire.reservedCauses.size === 0 ? undefined : Object.fromEntries(wire.reservedCauses),
+		undeclaredReserved: undeclaredReserved.length === 0 ? undefined : undeclaredReserved,
 		patchSites: patchSites.length === 0 ? undefined : patchSites,
 		externalRoles: facts.roles.size === 0 ? undefined : new Map(facts.roles),
 		expectDiagnostics: definedEntries(wire.expectDiagnostics),

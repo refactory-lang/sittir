@@ -365,6 +365,63 @@ describe('the pinned child emits a portable build module', () => {
 		expect(text).not.toContain('const listed');
 	}, 60_000);
 
+	it('writes the first item an anchored route takes ahead of its list when the slot is given, and the list alone when it is not', async () => {
+		const { text, diagnostics } = await emitBuild({
+			grammar: 'python',
+			node: 'PythonNode',
+			map: 'PythonMap',
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
+			table: {
+				builders: { functionDefinition: 'config', block: 'elements', expressionStatement: 'direct' },
+				paths: {
+					'declaration.function': {
+						root: true,
+						arms: [
+							{
+								kind: 1,
+								builder: 'functionDefinition',
+								when: [],
+								slots: [
+									{ name: 'statements', steps: [{ key: 'body', builder: 'block' }, { key: 'statements' }], multiple: false, list: true, anchored: 'doc', seats: [{ at: [2, 'statements'], kinds: [7], many: true }] },
+									{
+										name: 'doc',
+										steps: [{ key: 'body', builder: 'block' }, { key: 'statements', builder: 'expressionStatement', optional: true, many: true, kinds: [3], anchor: 'first' }, { key: 'content' }],
+										multiple: false,
+										list: false,
+										seats: [{ at: [3, 'content'], kinds: [8] }]
+									}
+								],
+								presets: [],
+								flags: {}
+							}
+						]
+					}
+				}
+			},
+			slots: {
+				'declaration.function': {
+					statements: { paths: [], texts: [], unmapped: [], string: false, scalars: [], optional: true, narrowed: [] },
+					doc: { paths: [], texts: [], unmapped: [], string: false, scalars: [], optional: true, narrowed: [] }
+				}
+			},
+			viewed: [],
+			textPaths: [],
+			textInputs: [],
+			textValues: [],
+			textKinds: [],
+			flags: {},
+			facts: {},
+			holes: [],
+			decided: {},
+			narrowings: {}
+		});
+		expect(diagnostics).toEqual([]);
+		expect(text).toContain(
+			'body: input.doc === undefined ? b.block(...(input.statements ?? []).map(declaration_function$1_statements$item)) : b.block(declaration_function$1_doc(input.doc), ...(input.statements ?? []).map(declaration_function$1_statements$item))'
+		);
+		expect(text).toContain('return b.expressionStatement(value);');
+	}, 60_000);
+
 	it('places a token in its seat\'s containers, and refuses a text no token, leaf or text seat takes, whatever the slot\'s type admits', async () => {
 		const { text, diagnostics } = await emitBuild({
 			grammar: 'python',
@@ -732,6 +789,80 @@ describe('the pinned child emits a portable build module', () => {
 		expect(text).toContain('const unspelled = (owner: string, value: number | bigint): never => {');
 	}, 60_000);
 
+	it('imports the key a narrowed surface carries beside the surface, so a declaration of an inferred type that holds it can name it', async () => {
+		const emitted = (narrowings: Readonly<Record<number, string>>) =>
+			emitBuild({
+				grammar: 'python',
+				node: 'PythonNode',
+				map: 'PythonMap',
+				imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
+				table: { builders: { passStatement: 'nullary' }, paths: { 'statement.empty': { root: true, arms: [{ kind: 1, builder: 'passStatement', when: [], slots: [], presets: [], flags: {} }] } } },
+				slots: {},
+				viewed: ['statement.empty'],
+				textPaths: [],
+				textInputs: [],
+				textValues: [],
+				textKinds: [],
+				flags: {},
+				facts: {},
+				holes: [],
+				decided: {},
+				narrowings
+			});
+		const narrowed = await emitted({ 1: 'PassNarrowing' });
+		expect(narrowed.diagnostics).toEqual([]);
+		expect(narrowed.text).toContain("import type { NarrowingMember, SupertypeSurface } from '@sittir/types';");
+		expect((await emitted({})).text).not.toContain('NarrowingMember');
+	}, 60_000);
+
+	it("splits a float's builder call on the key its optional branch needs, and names the branch's keys undefined where the branch is absent", async () => {
+		const { text, diagnostics } = await emitBuild({
+			grammar: 'typescript',
+			node: 'TypeScriptNode',
+			map: 'TypeScriptMap',
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
+			table: {
+				builders: { numberFloatPoint: 'config' },
+				options: { numberFloatPoint: ['marker'] },
+				branches: { numberFloatPoint: { keys: ['sign', 'power'], needed: ['power'], options: ['marker'] } },
+				paths: {
+					'literal.number.float': {
+						root: true,
+						builds: { float: 7 },
+						arms: [
+							{
+								kind: 7,
+								builder: 'numberFloatPoint',
+								scalar: 'float',
+								numeric: { integer: 'integer', fraction: 'fraction', exponentSign: 'sign', exponent: 'power', marker: 'marker' },
+								when: [],
+								slots: [],
+								presets: [],
+								flags: {}
+							}
+						]
+					}
+				}
+			},
+			slots: {},
+			viewed: [],
+			textPaths: [],
+			textInputs: [],
+			textValues: [],
+			textKinds: [],
+			flags: {},
+			facts: {},
+			holes: [],
+			decided: {},
+			narrowings: {}
+		});
+		expect(diagnostics).toEqual([]);
+		expect(text).toContain(
+			'if (parts.power === undefined) return b.numberFloatPoint({ integer: parts.integer, fraction: parts.fraction, sign: undefined, power: undefined }, { marker: undefined });'
+		);
+		expect(text).toContain('return b.numberFloatPoint({ integer: parts.integer, fraction: parts.fraction, sign: parts.sign, power: parts.power }, { marker: parts.marker });');
+	}, 60_000);
+
 	it('builds a slot that takes one value or a list by whether it holds a list, and wraps a single value in an elements container', async () => {
 		const run = (seats: readonly PortableSeat[], paths: readonly string[] = []) =>
 			emitBuild({
@@ -969,10 +1100,12 @@ describe('the pinned child emits a portable build module', () => {
 		);
 	}, 60_000);
 
-	it('leaves out an arm whose forms build one slot through different routes', async () => {
+	it('builds an arm whose forms seat one slot apart through the form its value seats in, each by its own route', async () => {
 		const { text, diagnostics } = await formsOf([body, { ...body, seats: [{ at: [1, 'body'], kinds: [5] }] }], [[0], [1]]);
-		expect(diagnostics.map(({ code, path, message }) => [code, path, message])).toEqual([['portable-emit-unfit-slot', 'declaration.function', 'arm 1 builds body through more than one form']]);
-		expect(text).not.toContain('declaration_function$1');
+		expect(diagnostics).toEqual([]);
+		expect(text).toContain("[7].includes(typeof input.body === 'number' ? input.body : input.body.$type))))) return b.functionDefinition({ body: declaration_function$1_body(input.body) });");
+		expect(text).toContain("[5].includes(typeof input.body === 'number' ? input.body : input.body.$type))))) return b.functionDefinition({ body: declaration_function$1_body$1(input.body) });");
+		expect(text).toContain('if (seated(value, [5])) return value;');
 	}, 60_000);
 
 	const imported = async (module: string): Promise<Record<string, unknown>> => {
@@ -982,6 +1115,47 @@ describe('the pinned child emits a portable build module', () => {
 		writeFileSync(join(dir, 'build.ts'), module);
 		return ((await import(join(dir, 'build.ts'))) as { readonly portableBuild: Record<string, unknown> }).portableBuild;
 	};
+
+	it('calls a builder whose config holds an optional branch with the branch present as a whole or absent as a whole, and refuses a branch slot stated without the slot the branch needs', async () => {
+		const set = (optional: boolean) => ({ paths: [], texts: [], unmapped: [], string: true, scalars: [], optional, narrowed: [] });
+		const slot = (name: string, optional: boolean): PortableSlotRoute => ({
+			name,
+			steps: [{ key: name, ...(optional ? { optional: true as const } : {}) }],
+			multiple: false,
+			seats: [{ at: [1, name], kinds: [2], leaf: 'identifier' }]
+		});
+		const { text, diagnostics } = await emitBuild({
+			grammar: 'python',
+			node: 'PythonNode',
+			map: 'PythonMap',
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
+			table: {
+				builders: { execStatement: 'config', identifier: 'text' },
+				branches: { execStatement: { keys: ['globals', 'locals'], needed: ['globals'], options: [] } },
+				paths: {
+					'statement.exec': { root: true, arms: [{ kind: 1, builder: 'execStatement', when: [], slots: [slot('code', false), slot('globals', true), slot('locals', true)], presets: [], flags: {} }] }
+				}
+			},
+			slots: { 'statement.exec': { code: set(false), globals: set(true), locals: set(true) } },
+			viewed: ['statement.exec'],
+			textPaths: [],
+			textInputs: [],
+			textValues: [],
+			textKinds: [],
+			flags: {},
+			facts: {},
+			holes: [],
+			decided: {},
+			narrowings: {}
+		});
+		expect(diagnostics).toEqual([]);
+		const { statement } = (await imported(text)) as { readonly statement: { readonly exec: (input: object) => unknown } };
+		const exec = (slots: object) => statement.exec({ $path: 'statement.exec', code: 'c', ...slots });
+		expect(exec({})).toStrictEqual({ execStatement: { code: { identifier: 'c' }, globals: undefined, locals: undefined } });
+		expect(exec({ globals: 'g' })).toStrictEqual({ execStatement: { code: { identifier: 'c' }, globals: { identifier: 'g' }, locals: undefined } });
+		expect(exec({ globals: 'g', locals: 'l' })).toStrictEqual({ execStatement: { code: { identifier: 'c' }, globals: { identifier: 'g' }, locals: { identifier: 'l' } } });
+		expect(() => exec({ locals: 'l' })).toThrow('statement.exec: locals needs globals');
+	}, 60_000);
 
 	it("picks an arm by the render options' variant as the interpreter does: by whether the texts its slots hold are ones the arm's seats spell", async () => {
 		const statements = (seats: readonly PortableSeat[]): PortableSlotRoute => ({ name: 'statements', steps: [{ key: 'statements' }], multiple: true, list: true, seats });
@@ -1081,7 +1255,8 @@ describe('the pinned child emits a portable build module', () => {
 		const macro = (flags?: readonly string[]) => ({ $path: 'expression.call.macro', name: 'foo', ...(flags === undefined ? {} : { $flags: flags }) });
 		const invocation = { macroInvocation: { name: { identifier: 'foo' } } };
 		expect(statement.block({ $path: 'statement.block', statements: [macro(['terminated']), macro()] })).toEqual({ block: { statements: [{ expressionStatement: { expression: invocation } }, invocation] } });
-		expect(() => expression.call.macro(macro(['terminated']))).toThrow('expression.call.macro builds no flag terminated');
+		expect(expression.call.macro(macro(['terminated']))).toEqual({ expressionStatement: { expression: invocation } });
+		expect(expression.call.macro(macro())).toEqual(invocation);
 	}, 60_000);
 
 	it("picks an arm by the kinds a slot builds, sends a path the arm's kinds test excludes to another arm, and reports no unplaced arm for that path", async () => {

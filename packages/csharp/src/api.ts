@@ -14,10 +14,12 @@ import { coerceToCommentArm1 } from './factories/coerce.js';
 import { RENDER_MODULE_HASH } from './hash.js';
 import { createRenderEngine, type CompilationUnitRoot } from './render-engine.js';
 import { wrapNode, hydrate, nativeSlots, type CompilationUnitTree } from './wrap.js';
-
 export interface CsharpAPI extends LanguageAPI {
 	readonly name: 'csharp';
-	readonly build: { readonly default: typeof looseIr; readonly strict: typeof strictIr };
+	readonly build: {
+		readonly default: typeof looseIr;
+		readonly strict: typeof strictIr;
+	};
 	readonly is: typeof is;
 	readonly kinds: typeof TSKindId;
 	readonly types: KindTypes<TypeKeyOf, NamespaceMap>;

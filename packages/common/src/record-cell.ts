@@ -543,21 +543,36 @@ export function decodeSideRows(records: RecordWords, side: number): SideRows | u
 /** The row the side record at `side` holds for the site whose key is `key` (`siteKey`), found by key among its sites, which it keeps in key order; `undefined` for none. */
 export function sideSiteRow(records: RecordWords, side: number, key: number): number | undefined {
 	const head = sideRowsHead(records, side);
-	if (head === undefined) return undefined;
-	const { siteWords } = records.format.sideRows;
-	const { table, at } = head;
+	return head === undefined ? undefined : siteRowIn(head, key, records.format);
+}
+
+export function siteRowIn(head: SideRowsHead, key: number, format: CellFormat): number | undefined {
+	const at = siteIndexIn(head, key, format);
+	return at < 0 ? undefined : head.table[head.at + at * format.sideRows.siteWords + 1];
+}
+
+export function siteIndexIn(head: SideRowsHead, key: number, format: CellFormat, near = -1): number {
+	const { siteWords } = format.sideRows;
+	const { table, at, count } = head;
+	if (near >= 0 && near < count) {
+		if (table[at + near * siteWords] === key) return near;
+		if (near > 0 && table[at + (near - 1) * siteWords] === key) return near - 1;
+		if (near + 1 < count && table[at + (near + 1) * siteWords] === key) return near + 1;
+	}
 	let low = 0;
-	let high = head.count;
+	let high = count;
 	while (low < high) {
 		const middle = (low + high) >>> 1;
 		if (table[at + middle * siteWords]! < key) low = middle + 1;
 		else high = middle;
 	}
-	return low < head.count && table[at + low * siteWords] === key ? table[at + low * siteWords + 1] : undefined;
+	return low < count && table[at + low * siteWords] === key ? low : -1;
 }
 
+export type SideRowsHead = Omit<SideRows, 'sites'> & { readonly count: number; readonly table: ArrayLike<number>; readonly at: number };
+
 /** The fields of the side record of rows at `side` before its sites, and its `count` sites from word `at` of `table`; `undefined` for none or a side record that holds no rows. */
-function sideRowsHead(records: RecordWords, side: number): (Omit<SideRows, 'sites'> & { readonly count: number; readonly table: ArrayLike<number>; readonly at: number }) | undefined {
+export function sideRowsHead(records: RecordWords, side: number): SideRowsHead | undefined {
 	if (side === 0) return undefined;
 	const rows = records.format.sideRows;
 	const start = wordOf(side, records.format);

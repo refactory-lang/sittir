@@ -1,5 +1,5 @@
 {
 	"extends": "../../scratchpad/pinned-types/tsconfig.json",
 	"include": ["src/emitters/pinned", "src/bindings/pinned-reader.child.ts", "src/bindings/pinned-typescript.ts"],
-	"exclude": []
+	"exclude": ["src/emitters/pinned/__tests__/**/*.test.ts"]
 }

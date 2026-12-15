@@ -159,12 +159,6 @@ export const records = {
 	ImaginaryLiteralArm9Arm1Node: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
 	ImaginaryLiteralArm9Arm2Node: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
 	ImaginaryLiteralArm9Arm3Node: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
-	RuneLiteralArm1Node: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
-	RuneLiteralArm2Arm1Node: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
-	RuneLiteralArm2Arm2Node: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
-	RuneLiteralArm2Arm3Node: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
-	RuneLiteralArm2Arm4Node: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
-	RuneLiteralArm2Arm5Node: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
 	CommentArm1Node: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
 	CommentArm2Node: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
 	SourceFileArm1Node: { words: 4, statement: { word: 2 }, terminator: { word: 3 } },
@@ -203,5 +197,11 @@ export const records = {
 	},
 	ChannelTypeBidirectionalNode: { words: 3, value: { word: 2 } },
 	ChannelTypeSendOnlyNode: { words: 3, value: { word: 2 } },
-	ChannelTypeReceiveOnlyNode: { words: 3, value: { word: 2 } }
+	ChannelTypeReceiveOnlyNode: { words: 3, value: { word: 2 } },
+	RuneLiteralPlainNode: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
+	RuneLiteralEscapedHexByteNode: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
+	RuneLiteralEscapedOctalByteNode: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
+	RuneLiteralEscapedLittleUNode: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
+	RuneLiteralEscapedBigUNode: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
+	RuneLiteralEscapedCharNode: { words: 4, content: { word: 2 }, verbatim: { word: 3 } }
 } as const;

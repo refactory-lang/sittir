@@ -243,16 +243,6 @@ function dataAccessExpr(dataExpr: string, storageKey: string): string {
 	return SAFE_IDENT_KEY.test(storageKey) ? `${dataExpr}.${storageKey}` : `${dataExpr}[${asciiJson(storageKey)}]`;
 }
 
-export function buildSeparatedListContentSlot(node: AssembledList): AssembledNonterminal {
-	return new AssembledNonterminal({
-		values: node.elements,
-		fieldName: undefined,
-		hasTrailingDelimiter: false,
-		hasLeadingDelimiter: false,
-		sourceRuleIds: []
-	});
-}
-
 interface AccessorSlot {
 	readonly slot: SlotModel;
 	readonly config: SlotAccessorConfig;
@@ -272,11 +262,10 @@ function fieldAccessorSlots(
 
 function listAccessorSlots(node: AssembledList, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap): AccessorSlot[] {
 	if (node.slots.length > 1) return fieldAccessorSlots(node.slots, kindEntries, nodeMap);
-	const content = buildSeparatedListContentSlot(node);
-	const canonical = canonicalSeparatedListField(storageNodeOf(node));
+	const content = canonicalSeparatedListField(node);
 	return [
 		{
-			slot: { name: canonical.name, propertyName: canonical.propertyName, storageKey: canonical.storageKey, arity: 'many' },
+			slot: { name: content.name, propertyName: content.propertyName, storageKey: content.storageKey, arity: 'many' },
 			config: { elemType: fieldElementType(content, nodeMap, kindEntries), required: node.nonEmpty, storageInfo: resolveFieldStorageInfo(content, nodeMap), blank: hasBlankArm(content), source: content }
 		}
 	];
@@ -645,7 +634,7 @@ function inlineSetters(node: AuthoredCompound | AssembledList | AssembledAlias<A
 	const kindId = kindIdRef(kindEnumEntryOf(node.kindEntry, kindEntries));
 	return nodeStorage.slots.filter((f) => !formDefined.has(f.propertyName)).map((f) => {
 		const method = f.propertyName;
-		const envelopeType = splicedEnvelopeType(f, nodeMap);
+		const envelopeType = splicedEnvelopeType(f, nodeMap, kindEntries);
 		const admitted = envelopeType === undefined ? '' : ` | ${envelopeType}`;
 		const crossed = isAuthoredCompound(node) ? armCrossingClears(node, nodeStorage.slots, f) : [];
 		const clearedKeys = clearedSlotEntries(crossed, 'storage').map((entry) => `${entry}, `).join('');

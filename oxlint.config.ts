@@ -51,6 +51,16 @@ export default defineConfig({
 			}
 		},
 		{
+			// The portable build imports `NarrowingMember`, the key a fold's
+			// narrowed surface carries, so that the declaration of an export
+			// whose inferred type holds that key can name it. Only declaration
+			// emit reads it.
+			files: ['packages/*/src/portable/build.ts'],
+			rules: {
+				'no-unused-vars': ['error', { varsIgnorePattern: '^NarrowingMember$' }]
+			}
+		},
+		{
 			// Every vocabulary kind interface declares the grammar map `G` and
 			// its path `K`, and declaration merging needs the same parameters
 			// on every declaration of a kind, including ones that read neither.

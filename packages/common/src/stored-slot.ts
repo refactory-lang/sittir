@@ -1,8 +1,8 @@
 import { hydrateOn, hydrateStored } from './engine-scope.ts';
-import { isCoordinate, readNode, type TreeHandle } from './read.ts';
 import { isRecordPosition, READ_TREE, type Held } from './handle.ts';
 import { viewOfLiteral } from './leaf-literal.ts';
 import { undoIfFillFails } from './list-fills.ts';
+import { isCoordinate, readNode, type TreeHandle } from './read.ts';
 import { nativeSlotReader } from './record-view.ts';
 
 export type HydrateOne = (value: unknown) => unknown;
@@ -29,14 +29,6 @@ export function hydrateSlotsBy(node: object, key: string, hydrateOne: HydrateOne
 	undoIfFillFails(slots, key, stored);
 	slots[key] = children;
 	return children;
-}
-
-export function hydrateStoredSlot(node: object, key: string): unknown {
-	return hydrateSlotBy(node, key, hydrateStored);
-}
-
-export function hydrateStoredSlots(node: object, key: string): readonly unknown[] {
-	return hydrateSlotsBy(node, key, hydrateStored);
 }
 
 /** Whether `node` is typed: it carries the methods `withMethods` attaches, so a wrap or a builder produced it. */
@@ -74,20 +66,22 @@ export function hydrateSlotsWith(node: object, key: string, tree: TreeHandle, wr
 
 const wrapOn: WrapNode = (data, tree) => hydrateOn(tree, data);
 
-export function objectSlot(node: Held, key: string): unknown {
-	const tree = node[READ_TREE];
-	return tree === undefined ? hydrateStoredSlot(node, key) : hydrateSlotWith(node, key, tree, wrapOn);
+export function objectSlot(node: object, key: string): unknown {
+	const tree = (node as Held)[READ_TREE];
+	return tree === undefined ? hydrateSlotBy(node, key, hydrateStored) : hydrateSlotWith(node, key, tree, wrapOn);
 }
 
-export function objectSlots(node: Held, key: string): readonly unknown[] {
-	const tree = node[READ_TREE];
-	return tree === undefined ? hydrateStoredSlots(node, key) : hydrateSlotsWith(node, key, tree, wrapOn);
+export function objectSlots(node: object, key: string): readonly unknown[] {
+	const tree = (node as Held)[READ_TREE];
+	return tree === undefined ? hydrateSlotsBy(node, key, hydrateStored) : hydrateSlotsWith(node, key, tree, wrapOn);
 }
 
 export function storedSlotRead(node: object, accessor: string, storage: string, many = Array.isArray((node as Record<string, unknown>)[storage])): unknown {
-	const native = nativeSlotReader(node, accessor);
-	if (native !== undefined) return native.call(node);
-	if (isRecordPosition(node)) return (node as unknown as Record<string, (() => unknown) | undefined>)[accessor]?.call(node);
+	if ((node as Held)[READ_TREE] === undefined) {
+		const native = nativeSlotReader(node, accessor);
+		if (native !== undefined) return native.call(node);
+		if (isRecordPosition(node)) return (node as unknown as Record<string, (() => unknown) | undefined>)[accessor]?.call(node);
+	}
 	if (!(storage in node)) return undefined;
-	return many ? objectSlots(node as Held, storage) : objectSlot(node as Held, storage);
+	return many ? objectSlots(node, storage) : objectSlot(node, storage);
 }

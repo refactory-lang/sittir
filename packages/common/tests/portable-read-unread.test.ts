@@ -11,6 +11,8 @@ const table = await (await rust.load()).portableBuild!();
 
 const readerOf = (built: PortableBuildTable) =>
 	portableReader({
+		language: rust.name,
+		kindName: (kind) => engine.trivia.kindName(kind),
 		table: built,
 		classify: classifierOf(rows),
 		factsOf: () => [],

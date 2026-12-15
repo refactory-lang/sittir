@@ -463,8 +463,10 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		}
 		const found = chains.length === 0 ? id('item') : call(openerOf(chains, direct, refined), id('item'));
 		const result = tokens.size === 0 && leaves.length === 0 && contents.size === 0 ? found : call(value('mapped'), found, lambda(spelled, 'held'));
+		const part = route.seats.find((seat) => seat.part !== undefined)?.part;
+		const parted = part === undefined ? result : call(value('mapped'), result, lambda(ternary(binary(t.unaryExpression({ operator: 'typeof', argument: id('held') }), '===', str('string')), object(pair('$path', str(part)), pair('$value', id('held'))), id('held')), 'held'));
 		const sets = route.seats.flatMap((seat) => (seat.within?.length !== 1 || seat.within[0]!.sets === undefined || (seat.within[0]!.through ?? []).length > 0 ? [] : [seat.within[0]!.sets]));
-		return sets.length === 0 ? result : call(value('carry'), result, id('item'), setsFunctionOf(sets));
+		return sets.length === 0 ? parted : call(value('carry'), parted, id('item'), setsFunctionOf(sets));
 	};
 
 	const hopsOf = (route: PortableSlotRoute, root: string, rootKind: number, prefix: string): { readonly statements: readonly Statement[]; readonly last: string; readonly through: readonly string[] } => {
@@ -479,12 +481,13 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			if (kindsReading(step.key).length === 0) throw new Error(`portable projection: no kind reads the slot ${step.key} on the route of ${route.name || 'a preset'}, which the reader doesn't generate yet`);
 			const known = !list && lastKind !== undefined && rowOf(lastKind, step.key) !== undefined;
 			let reached: Expression = list
-				? call(dot(id(last), 'flatMap'), lambda(call(value('asList'), call(readerOf(step.key), id('at'))), 'at'))
+				? call(dot(id(last), 'flatMap'), lambda(anchored(call(value('asList'), call(readerOf(step.key), id('at'))), step.anchor), 'at'))
 				: !known
 					? call(readerOf(step.key), id(last))
 					: last === root
 						? slotRead(root, lastKind!, step.key)
 						: ternary(call(value('isNode'), id(last)), directRead(last, lastKind!, step.key), id('undefined'));
+			if (!list) reached = anchored(reached, step.anchor);
 			lastKind = step.kinds?.length === 1 ? step.kinds[0] : undefined;
 			if (step.kinds !== undefined) {
 				const admits = (held: string) => some(call(value('valueKinds'), id(held)), kindIn(id('kind'), step.kinds!), 'kind');
@@ -497,7 +500,6 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			last = name;
 			if (step.many === true) {
 				list = true;
-				if (step.builder !== undefined) i++;
 			}
 		}
 		return { statements, last, through };
@@ -787,10 +789,15 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 				const own = heldOwners(name).sort((a, b) => b.steps.length - a.steps.length);
 				const listed = own[0]!.list ?? own[0]!.multiple;
 				const apart = own.some((route) => route.emptyContainer === true);
+				const leader = own[0]!.anchored;
+				const items: Expression =
+					leader === undefined || !allNames.includes(leader)
+						? id(`${name}_seated`)
+						: ternary(and([binary(id(`${leader}_seated`), '!==', id('undefined')), call(dot(id('Array'), 'isArray'), id(`${name}_seated`))]), call(dot(id(`${name}_seated`), 'slice'), num(1)), id(`${name}_seated`));
 				routeMembers.push(
 					listed && !apart
-						? pair(name, ternary(binary(id(`${name}_seated`), '===', id('undefined')), t.array(), readItem(id(`${name}_seated`), modeOf(own[0]!), own[0])))
-						: optional(name, `${name}_seated`, readItem(id(`${name}_seated`), modeOf(own[0]!), own[0]))
+						? pair(name, ternary(binary(id(`${name}_seated`), '===', id('undefined')), t.array(), readItem(items, modeOf(own[0]!), own[0])))
+						: optional(name, `${name}_seated`, readItem(items, modeOf(own[0]!), own[0]))
 				);
 			}
 			if (allNames.length > 0) {

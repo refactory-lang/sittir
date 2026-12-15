@@ -490,7 +490,7 @@ Host binaries are checked for staleness only in a checkout, and in that checkout
 
 ### `packages/codegen/src/scripts/generated-manifest.ts::VerifyResult`
 
-What `verifyManifestForGrammar` found for one grammar: `ok`, and each reason it is not. `toolchainMoved` is set when the tree equals a trusted commit but was generated with another toolchain than the current one.
+What `verifyManifestForGrammar` found for one grammar: `ok`, and each reason it is not. When the source changed, `changedInputs` names the input files that differ from the trusted commit: the candidates for what moved, since a stamp records hashes and not which file. The source covers the shared modules codegen imports from outside its own tree as well as its own sources. `toolchainMoved` is set when the tree equals a trusted commit but was generated with another toolchain than the current one.
 
 ### `packages/codegen/src/scripts/generated-manifest.ts::ToolchainMove`
 
@@ -636,7 +636,7 @@ Materializes the files of the index under the given pathspecs into a scratch dir
 
 ### `packages/codegen/src/scripts/generated-manifest.ts::grammarSourceInputs`
 
-The files a generation depends on besides the codegen source and the upstream: `grammar.sittir.ts`, `base.ts` (which loads the upstream grammar), `package.json`, the `bindings.scm` path and `pnpm-lock.yaml` (every installed tool generation runs or spawns, the formatter and the napi CLI among them), whether or not the file exists, so deleting it is a difference to the trusted commit; and for a grammar that ships a `bindings.scm`, `bootstrap.json` and every source of the vocabulary (`bindings/vocabulary.ts::vocabularySources`), since `node-model-portable.json5` is read from `bindings.scm` through the pinned reader and its routes against the vocabulary. A grammar with no `bindings.scm` depends on neither the pin nor the vocabulary, so changing them leaves that grammar fresh. A tree with no vocabulary directory hashes none, as an absent input is not hashed.
+The files a generation depends on besides the codegen source and the upstream: `grammar.sittir.ts`, `base.ts` (which loads the upstream grammar), `package.json`, the `bindings.scm` path, `pnpm-lock.yaml` (every installed tool generation runs or spawns, the formatter and the napi CLI among them) and the package's tracked scanner copies (`TRACKED_SCANNER_COPIES`), whether or not the file exists, so deleting it is a difference to the trusted commit; and for a grammar that ships a `bindings.scm`, `bootstrap.json` and every source of the vocabulary (`bindings/vocabulary.ts::vocabularySources`), since `node-model-portable.json5` is read from `bindings.scm` through the pinned reader and its routes against the vocabulary. A grammar with no `bindings.scm` depends on neither the pin nor the vocabulary, so changing them leaves that grammar fresh. A tree with no vocabulary directory hashes none, as an absent input is not hashed.
 
 ### `packages/codegen/src/scripts/generated-manifest.ts::VOCABULARY_SOURCE_DIR`
 

@@ -24846,7 +24846,7 @@ function viewUseClauses$items(this: RecordHandle) {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| T.Identifier
-		| T.QualifiedIdentifier
+		| T.ScopedIdentifier
 		| T.UseAsClause
 		| T.UseList
 		| T.ScopedUseList

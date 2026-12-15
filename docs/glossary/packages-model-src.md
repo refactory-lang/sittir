@@ -339,7 +339,7 @@ What a slot holds that the record writes: its name and property name, whether it
 
 ### `packages/model/src/node-model.ts::NodeShape`
 
-What every node holds that the record writes: its kind, model type, type name, `ir` key and exportedness, its builder paths, whether it is seated, a unit, a layout kind, anonymous or a leaf, where it was renamed or split from, the kinds folded into it, its kind id, the variant it belongs to, and its factory facts.
+What every node holds that the record writes: its kind, model type, type name, `ir` key and exportedness, its builder paths, whether it is seated, a unit, a layout kind, anonymous or a leaf, hidden, where it was renamed or split from and whether it is a clone, the kinds folded into it, its kind id, the variant it belongs to, and its factory facts.
 
 ### `packages/model/src/node-model.ts::CompoundShape`
 
@@ -367,7 +367,7 @@ A supertype's shape: its subtypes, node references only, in declaration order (t
 
 ### `packages/model/src/node-model.ts::ListShape`
 
-A separated list's shape: its slots, whether it is non-empty, its leading and trailing delimiters, its default delimiter, its separator and the kind names of its separator candidates, its element kinds and seats, its template layout, flag tokens and slot defaults.
+A separated list's shape: its slots, whether it is non-empty, its leading and trailing delimiters, its default delimiter, whether one element alone still takes the trailing separator and the kinds whose lone element does not, its separator and the kind names of its separator candidates, its element kinds and seats, its template layout, flag tokens and slot defaults.
 
 ### `packages/model/src/node-model.ts::AliasShape`
 
@@ -599,7 +599,7 @@ One family a kind covers, as written: its path, the cases the family allows, the
 
 ### `packages/model/src/node-model-portable.ts::PortableSlotRoute`
 
-A slot route as the portable node model writes it, by route: `slot` (the slot's name and an except list), `kind`, `presence` (its token), `nested` (its parent and slot) or `delimiter`, each with its name and path, and a flag or spelled marker where the route has one.
+A slot route as the portable node model writes it, by route: `slot` (the slot's name and an except list), `kind`, `presence` (its token), `nested` (its parent and slot) or `delimiter` (its delimiter, and the step to its items with the kinds whose lone element writes no separator, where one element alone still writes it), each with its name and path, and a flag or spelled marker where the route has one.
 
 ### `packages/model/src/node-model.ts::DELIMITER_PREFERENCE_KEYS`
 
@@ -608,6 +608,34 @@ The key list of a delimiter preference's written form: the opening slot, the tok
 ### `packages/model/src/node-model.ts::VALUE_KEYS_COVER`
 
 A compile-time proof that the two value variants' key lists together hold every member of `ValueShape`: a member added to the shape and listed in neither fails to compile here.
+
+### `packages/model/src/portable-seats.ts::readsWhole`
+
+Whether a route that reads only the kinds `reads` lists keeps a seat's values whole. It does at a seat inside a container whose outer container the route reads, or whose outer container's kind isn't stamped (a hidden kind, or a container passed `through`), since the read can't tell that container apart. The read keeps a walked item when the route reads its own kind or the kind seated in it, and at a container seat the walked item is the outer container. Both builds ask it. The interpreter admits a value whose kind such a seat holds, and the generated build leaves such a seat whole and narrows every other seat to the kinds the route reads. Python's `statement.if` reads only `elif_clause` on one route of `alternative`, so that route's `else_clause` seats narrow away and a block given there is refused. Typescript's `clause.import.names` reads `named_imports`, its specifiers seat's outer container, so that seat stays whole.
+
+### `packages/model/src/portable-seats.ts::setsOn`
+
+The flags a container sets on an element of `kind`: its `sets.flags`, unless its `sets.elements` names the kinds it sets them on and leaves `kind` out. The read lifts them onto the element it walks down to, and both builds place an element that states them in a seat whose containers set them: the interpreter through `seatSets`, the generated build through each seat's group of containers. The root takes its containers from `flagContainersOf`, which asks this same predicate.
+
+### `packages/model/src/portable-seats.ts::flagContainersOf`
+
+The containers that wrap a node of `kind` given on its own, so that it carries the flags its seats' containers set on it. For each seat that holds `kind`, the chain runs from the outermost container that sets a flag on `kind` (`setsOn`) inward, and each distinct chain is kept once. A chain whose outermost container is built only inside its holder is left out: one with no builder of its own, one mounted on the holder, or one flattened into it. A flag only such a chain sets is therefore refused at the root, never built as something other than a node. Both builds take their root choices from it, the interpreter's root seats (`portableBuilder`) and the generated build's root groups (`emitPortableModule`), so a structure whose flag the read lifted from a container builds back in that container whichever build runs it: rust's `a!();` reads `expression.call.macro` with `terminated` and builds back as the statement that holds the call. It and `setsOn` import nothing: each parameter is typed by the members the function reads, and the chains it returns are the caller's own containers. The pinned emitter types its table input from the checkout's build table while a model module it imports resolves `@sittir/types` to the pinned build, so a model function typed by `PortableContainer` would read the pin's older container there and hand the emitter containers of the wrong type.
+
+### `packages/model/src/portable-seats.ts::holdsList`
+
+Whether a route holds a whole list in one place: the route is repeated (`multiple`), or one of its seats holds many nodes (`many`). A route of a list slot that holds none builds the list's only item (`buildsOnlyItem`). It, `buildsOnlyItem` and `reachApart` import nothing, for the reason `flagContainersOf` gives, so the table emitter, the interpreter and the pinned generated build's emitter share one test.
+
+### `packages/model/src/portable-seats.ts::buildsOnlyItem`
+
+Whether a route builds a list slot's only item: the slot's declared arity is a list (`list`) and the route's form holds one node. A one-item list builds through the route its item's kind takes. Beside a route that holds the list, such a route seats only the kinds its bindings capture names (an `else` holding one `if`), and any other value builds through the list form. Where no route of the slot holds the list, a list of any other length has no form and is refused: rust's `else` holds one block or one `if`, and typescript's `catch` and a type parameter's bound are one node each. Where the slot is required and no container on the way to it may be left out, the list always holds its one item, so codegen stamps the route `nonEmpty` and the interpreter refuses `[]` by the slot's name, as it does for a list the grammar requires non-empty: typescript's `case x:` labels, go's type parameter bounds and java's method parameters. The interpreter's owner choice, the build table's undecided-owner check and its `nonEmpty` stamp, and the generated build's emitter all read it here.
+
+### `packages/model/src/portable-seats.ts::reachApart`
+
+Whether two routes reach different grammar slots: their steps part at some key, so neither runs through the other's slot. Two routes one of which runs through the other reach the same slot, one deeper, and the read keeps the deeper. The read joins a list slot's routes, and the build splits a list across them, only where they reach apart. The table emitter asks it too: a list slot whose two routes one owner builds together, reaching apart and seating a kind in common, is divided by the holder's count (`PortableSlotRoute::split`).
+
+### `packages/model/src/portable-forms.ts::flagFormOf`
+
+The flag that picks the form a route's steps build through, and the state the route needs it in. A flag's preset whose every step names a builder places that form, as rust's kind-tested `negative` places `impl_item_negative_clause` at an impl's `trait`. A route whose steps start at the same keys through the same builders needs the flag `set`; one whose steps reach those keys through another builder needs it unset, since one step holds one form. A preset with a step that names no builder places a keyword, not a form, and decides nothing. It imports nothing: each parameter is typed by the members it reads, so the interpreter and the table emitter pass their own steps. The interpreter's owner choice (`portableBuilder`) takes a route only where the structure's flags agree with it, and the table emitter does not report two owners as undecided when a flag tells them apart (`portable-owner-undecided`).
 
 ### `packages/model/src/wire.ts::SittirRuleFn`
 
@@ -1390,6 +1418,8 @@ tree-sitter's end-of-input rule, in every phase's union. It matches no text, tak
  *  structurally through their rules, as it does for every other rule
  *  position. */
 ```
+
+Beside its flanks and `terminated`, it carries the kinds a list's positions add: `finalKinds` (only its last element takes them) and `singleElementNoTrailingKinds` (a terminated list writes them alone). They ride the separator because link's list lowering is where the recognizer's reading becomes a stamp every later phase carries.
 
 ### `packages/model/src/rule.ts::FieldRule`
 
@@ -2207,6 +2237,14 @@ The fields simplify stripped from under the rule because each held one fixed wor
 ### `packages/model/src/rule.ts::Placement`
 
 The fact that a narrow placed this string or alias at a site through a supertype: the kind the narrow is reported on (`ownerKind`), the entry's name (`entry`) and the outermost supertype. It is kept in the rule's annotation bag, so it travels with the node and reaches `grammar.json`.
+
+### `packages/model/src/rule.ts::RuleSeparator::finalKinds`
+
+The kinds only a list's last element takes. Link stamps it from the recognizer (`SeparatedListBodyInfo::finalKinds`) on a list whose element rule is its last position's; slot derivation reads it into the element slot's final seat (`finalSeatValuesOf`).
+
+### `packages/model/src/rule.ts::RuleSeparator::singleElementNoTrailingKinds`
+
+The kinds a terminated list writes alone, with no separator after a single element of one of them. Link stamps it from the recognizer (`SeparatedListBodyInfo::singleElementNoTrailingKinds`); `AssembledList::singleElementNoTrailingKinds` reads it.
 
 ### `packages/model/src/rule-annotations-brand.ts::RuleAnnotations`
 

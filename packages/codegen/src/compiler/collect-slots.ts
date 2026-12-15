@@ -23,6 +23,7 @@ import {
 	dedupeValues,
 	extractSeparatorKindId,
 	extractSeparatorString,
+	finalSeatValuesOf,
 	foldedRequired,
 	isRequired,
 	mergeArmsHeld,
@@ -286,7 +287,7 @@ function buildSlot(
 				`slot-value stamp path (see this guard's comment in collect-slots.ts).`
 		});
 	}
-	const values: readonly NodeOrTerminal[] = stampListFactsOnValues([...dedupedValues], {
+	const values: readonly NodeOrTerminal[] = stampListFactsOnValues(sep?.finalKinds === undefined ? [...dedupedValues] : finalSeatValuesOf({ values: dedupedValues, finalKinds: sep.finalKinds }), {
 		separator: separatorStr,
 		separatorKindId: isMultiSlot ? extractSeparatorKindId(sep) : undefined,
 		optionalElement: (rule as { optionalElement?: boolean }).optionalElement

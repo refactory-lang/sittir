@@ -8,8 +8,7 @@ import { engineArenaOf as handleArena, currentHandle, engineOf, hydrateOn, hydra
 import { Delimiter } from './delimiter.ts';
 import { isCoordinate, readNode, type TreeHandle, type TriviaSideName } from './read.ts';
 import { undoIfFillFails } from './list-fills.ts';
-import { hydrateSlotWith, hydrateSlotsWith, hydrateStoredSlot, hydrateStoredSlots, hydrateWith, isTypedNode, objectSlot, objectSlots, storedSlotRead, type WrapNode } from './stored-slot.ts';
-export { hydrateSlotWith, hydrateSlotsWith, hydrateWith, isTypedNode, objectSlot, objectSlots, type WrapNode } from './stored-slot.ts';
+import { hydrateWith, objectSlot, objectSlots, storedSlotRead, type WrapNode } from './stored-slot.ts';
 import { treeOf, treeOfToken, treeTokenOf } from './tree-token.ts';
 import { sourceOf } from './source-stamp.ts';
 import { spelledForm } from './interior.ts';
@@ -339,14 +338,14 @@ function carryLeafSides(source: Record<string, unknown>, result: object): void {
 		const taken = fresh[key];
 		if (!Array.isArray(held)) {
 			const sides = heldLeafSides(held, source, taken);
-			if (sides !== undefined) writeTrivia(hydrateStoredSlot(result, key) as object, sides);
+			if (sides !== undefined) writeTrivia(objectSlot(result, key) as object, sides);
 			continue;
 		}
 		if (!Array.isArray(taken)) continue;
 		let items: readonly unknown[] | undefined;
 		for (let index = 0; index < held.length; index++) {
 			const sides = heldLeafSides(held[index], source, taken[index]);
-			if (sides !== undefined) writeTrivia((items ??= hydrateStoredSlots(result, key))[index] as object, sides);
+			if (sides !== undefined) writeTrivia((items ??= objectSlots(result, key))[index] as object, sides);
 		}
 	}
 }
@@ -619,7 +618,7 @@ export { holdListItems, holdReadItems } from './list-fills.ts';
 
 export function holdBuiltItems(node: object, key: string, wrapper?: ListViewWrapper): void {
 	if ((node as Record<string, unknown>)[key] == null) return;
-	const items = hydrateStoredSlots(node, key);
+	const items = objectSlots(node, key);
 	const held = node as Record<number, unknown>;
 	for (let index = 0; index < items.length; index++) held[index] = collapseWrapper(items[index], wrapper);
 }
@@ -930,8 +929,7 @@ export function childItems(node: RecordHandle, word: number, run: boolean, wrap?
 
 export function objectHop(accessor: string, storage: string, many: boolean): HoistHop {
 	return function (this: Held) {
-		if (this[READ_TREE] === undefined) return storedSlotRead(this, accessor, storage, many);
-		return many ? objectSlots(this, storage) : objectSlot(this, storage);
+		return storedSlotRead(this, accessor, storage, many);
 	};
 }
 
@@ -993,7 +991,7 @@ export function wrapHoistedEach<R>(value: unknown, wrap: (value: never) => R, ki
 	return (Array.isArray(value) ? value : [value]).map((item) => wrapHoisted(item, wrap, kind) as R);
 }
 
-export { hydrateStoredSlot, hydrateStoredSlots } from './stored-slot.ts';
+export { hydrateSlotsWith, hydrateSlotWith, hydrateWith, isTypedNode, objectSlot, objectSlots, type WrapNode } from './stored-slot.ts';
 export { numberRefusal, numberText, type NumberBase } from './number.ts';
 export {
 	decodeIndex,

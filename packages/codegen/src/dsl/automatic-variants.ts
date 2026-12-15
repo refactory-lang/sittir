@@ -4,7 +4,7 @@ import type { RuleAnnotationsShape } from '@sittir/model/annotations';
 import { armNameOf, undisplayedKindAddress } from './arm-names.ts';
 import { collectSymbolRefs } from '../util/reachable-rules.ts';
 import { isChoiceType } from '../types/runtime-shapes.ts';
-import { hiddenChoiceClass, isArmChoice, isBlank, isNamedArmChoice, optionalContentOf, separatedListBodyInfo, throughPrec, unwrapPrec, type SymbolSource } from './rule-patterns.ts';
+import { choicesAreListPositions, hiddenChoiceClass, isArmChoice, isBlank, isNamedArmChoice, optionalContentOf, separatedListBodyInfo, throughPrec, unwrapPrec, type SymbolSource } from './rule-patterns.ts';
 import { isParserHiddenName } from '@sittir/model/rule-patterns';
 
 export const ENRICH_AUTOMATIC_VARIANTS_KEY = '__enrichedAutomaticVariants__' as const;
@@ -149,6 +149,7 @@ function stampRuleVariants(
 		return isChoiceType(underOptionals(core).type ?? '') ? visit(member) : throughPrec(member, label);
 	};
 	const visit = (node: ArmShape): ArmShape => {
+		if (choicesAreListPositions(separatedListBodyInfo(node as Rule, symbols))) return node;
 		if (node.type === 'CHOICE' && node.members !== undefined) {
 			const choosable = node.members.filter((m) => !isBlank(m)).length >= 2;
 			const members = node.members.map((member) => (choosable && !isBlank(member) ? stamp(member) : visit(member)));
@@ -158,7 +159,6 @@ function stampRuleVariants(
 			return isHoistedChoiceGroup(ruleOf(node.name) as ArmShape | undefined, elementChoices) ? label(node) : node;
 		}
 		if (node.type !== undefined && SLOT_BOUNDARIES.has(node.type)) return node;
-		if (separatedListBodyInfo(node as Rule, symbols)?.form === 'terminated') return node;
 		if (node.members !== undefined) {
 			const members = node.members.map(visit);
 			return members.some((m, i) => m !== node.members![i]) ? { ...node, members } : node;

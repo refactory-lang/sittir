@@ -1,3 +1,6 @@
+/** Which of the nodes a step's slot holds it reaches: the first, the last, or the one node when the slot holds exactly one. */
+export type StepAnchor = 'first' | 'last' | 'only';
+
 /** Where a read found a fact its container spells: the index of its item among the container's items, and the item's spelling as read. */
 export interface PortablePlace {
 	readonly index: number;
@@ -41,7 +44,8 @@ export type PortableMount =
  * the kind built for the next step is the one element of it. A step with `kinds` enters one form of the kinds its grammar slot holds: a read takes
  * only a node of those kinds there, and refuses the route for a node of another kind. A step with `empty` names the builder of the form of its
  * grammar slot that holds nothing, beside the form the step enters: an empty list, or an absent one that reads as empty, builds that form at the
- * step and nothing past it, as python's `def f():` holds `suite_empty`.
+ * step and nothing past it, as python's `def f():` holds `suite_empty`. A `many` step with an `anchor` enters only the first, the last or the
+ * only one of the nodes its slot holds, as the bindings' `.` anchors pin them.
  */
 export interface PortableSlotStep {
 	readonly key: string;
@@ -54,6 +58,7 @@ export interface PortableSlotStep {
 	readonly mounted?: PortableMount;
 	readonly kinds?: readonly number[];
 	readonly empty?: string;
+	readonly anchor?: StepAnchor;
 }
 
 /**
@@ -69,6 +74,7 @@ export interface PortableSlotStep {
  */
 export interface PortableContainer {
 	readonly builder?: string;
+	readonly kind?: number;
 	readonly key: string;
 	readonly optional?: true;
 	readonly mounted?: PortableMount;
@@ -94,6 +100,7 @@ export interface PortableSeat {
 	readonly leaf?: string;
 	readonly texts?: readonly number[];
 	readonly text?: true;
+	readonly part?: string;
 	readonly count?: true;
 	readonly tokens?: Readonly<Record<string, number>>;
 	readonly pattern?: { readonly source: string; readonly flags: string };
@@ -117,7 +124,9 @@ export interface PortableSeat {
  * `takers` names, for each scalar type, the path a bare number of that type builds through here: of the paths whose `builds` arm for that
  * type sits in one of the slot's seats, the one inside none of the others. A safe integer is an `integer`, any other number a `float`. In a
  * slot with takers a number is always a number, never a kind id. Its `true` and `false` name the path a bare boolean builds through, the
- * same way, from the paths whose every arm is a literal arm that reads that value.
+ * same way, from the paths whose every arm is a literal arm that reads that value. A list route is `anchored` by the slot of its arm whose
+ * anchored route reads the list's first item, as python's `doc` reads the string that opens a body: when that slot holds a value, the list
+ * leaves its first item out, and a build writes that slot's item before the list's items.
  */
 export interface PortableSlotRoute {
 	readonly name: string;
@@ -130,6 +139,8 @@ export interface PortableSlotRoute {
 	readonly requires?: readonly (readonly string[])[];
 	readonly reads?: readonly number[];
 	readonly takers?: Readonly<Partial<Record<NonNullable<PortableBuildArm['scalar']> | 'true' | 'false', string>>>;
+	readonly anchored?: string;
+	readonly split?: string;
 }
 
 /** A value an arm or a flag sets at the end of its steps: a fixed literal's kind id (with `presence`, a keyword alone in a presence slot, which a builder takes as `true`), a token's text (with `builder`, the leaf builder that builds that text where the slot holds a leaf node; with `among`, the canonical texts a read may hold there without contradicting it, of which `text` is the one built), or the builder that builds the value there; a preset whose last step is mounted sets only that mount. A preset builder takes the slot routed to those steps, or the slots routed beneath them, as its input, and no input when no slot reaches them. */
@@ -228,7 +239,8 @@ export interface PortableDecimalParts {
  * `mounted.holder`, with the arm's kind seated at `mounted.key`. A text its claim fixes is a preset; its claim's other tests (a pattern its text matches, a kind it
  * holds) are the path's read tests, which a built node must pass. Where the arm's routes run through different forms of one slot, `owners`
  * lists each set of routes (by index into `slots`) that build together; a structure builds through the one owner whose routes take every
- * slot it states, by the slot's kinds and whether it is a list. A `literal` arm's kind is a token whose meaning is a value: it reads as its
+ * slot it states, by the slot's kinds and whether it is a list, and by its flags: a route through the form a flag's preset places is taken
+ * only with that flag set, and a route through another form at that step only with it unset. A `literal` arm's kind is a token whose meaning is a value: it reads as its
  * path, with the `$value` its claim declares, never as its text. A `sole` arm builds a list its claim reads by its own separator: where the
  * `slot` holds one item, the list is built with `delimiter`, the separator that makes one item that list. A `content` arm builds a lexed
  * identifier: it reads as its path with the text of its `content` slot as the `$value`, and builds by passing that text to its builder, which
@@ -264,13 +276,15 @@ export interface PortableBuildArm {
 
 /**
  * A vocabulary path's build arms, tried in order; a path with `root` false builds only inside a holder slot its arms name. Every number arm
- * reads its own `scalar`; `builds` names, for each scalar type, the kind of the one arm that builds a `$value` of that type. `flags` names every
+ * reads its own `scalar`; `builds` names, for each scalar type, the kind of the one arm that builds a `$value` of that type. `scalar` marks a path
+ * some arm of which reads a number: a node there that reads none is kept raw, carried as `scalar`. `flags` names every
  * flag the path declares, whether or not an arm builds it; a structure states a flag in its `$flags`, never as a key.
  */
 export interface PortableBuildPath {
 	readonly root: boolean;
 	readonly arms: readonly PortableBuildArm[];
 	readonly builds?: Readonly<Partial<Record<NonNullable<PortableBuildArm['scalar']>, number>>>;
+	readonly scalar?: true;
 	readonly flags?: readonly string[];
 }
 
@@ -308,16 +322,29 @@ export interface PortableDelimiterToken {
 }
 
 /**
+ * A builder's optional branch of several config slots: present as a whole, which needs every `needed` key, or absent as a whole, which names
+ * none of its `keys` nor its `options`.
+ */
+export interface PortableBranch {
+	readonly keys: readonly string[];
+	readonly needed: readonly string[];
+	readonly options: readonly string[];
+}
+
+/**
  * A bound grammar's portable build table: each strict builder's call shape by its path in the strict builder namespace, each vocabulary path's arms, at
- * a path with no arms of its own, the paths a `$value` builds through (`values`), and, by kind id, the accessors of the slots that can hold a
- * token read by its interior (`tokens`), and, by delimiter token kind id, its facets that carry meaning (`delimiters`): a delimiter's other
+ * a path with no arms of its own, the paths a `$value` builds through (`values`), and, by kind id, the kinds that can read verbatim (`tokens`):
+ * a token the external scanner makes from no rule of the grammar's, with no accessors, and each holder of one, with the accessors of the slots
+ * that can hold it, and, by delimiter token kind id, its facets that carry meaning (`delimiters`): a delimiter's other
  * facets are spelled from its content, so reading none of them loses nothing. `features` names the vocabulary features the grammar composes,
  * so a build naming a path of a feature it lacks refuses by that feature. `folds` gives, by a fold's kind id, the ids of the other grammar kinds
- * it folds: a parsed node of any of them carries the fold's id, and reads through the arm of the kind its holder's seat admits.
+ * it folds: a parsed node of any of them carries the fold's id, and reads through the arm of the kind its holder's seat admits. `branches` gives, by
+ * builder, the optional branch its config holds.
  */
 export interface PortableBuildTable {
 	readonly builders: Readonly<Record<string, PortableCallShape>>;
 	readonly options?: Readonly<Record<string, readonly string[]>>;
+	readonly branches?: Readonly<Record<string, PortableBranch>>;
 	readonly paths: Readonly<Record<string, PortableBuildPath>>;
 	readonly values?: Readonly<Record<string, PortableValueBuild>>;
 	readonly tokens?: Readonly<Record<number, readonly string[]>>;

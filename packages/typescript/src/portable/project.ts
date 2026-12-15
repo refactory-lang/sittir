@@ -26168,8 +26168,7 @@ const read191 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_shebang = node.shebang();
-	const blocked = blockedBy(node, [...asList(node_shebang)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf191(node)) {
@@ -26460,14 +26459,7 @@ const read216 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_initializer = node.initializer();
-	const node_condition = node.condition();
-	const node_increment = node.increment();
-	const blocked = blockedBy(
-		node,
-		[...asList(node_initializer), ...asList(node_condition), ...asList(node_increment)],
-		readOnlyTokens
-	);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf216(node)) {
@@ -26486,8 +26478,7 @@ const read217 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_iterable = node.iterable();
-	const blocked = blockedBy(node, [...asList(node_iterable)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf217(node)) {
@@ -26641,8 +26632,7 @@ const read226 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_expression = node.expression();
-	const blocked = blockedBy(node, [...asList(node_expression)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf226(node)) {
@@ -26661,8 +26651,7 @@ const read227 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_expression = node.expression();
-	const blocked = blockedBy(node, [...asList(node_expression)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf227(node)) {
@@ -26719,8 +26708,7 @@ const read231 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_labels = node.labels();
-	const blocked = blockedBy(node, [...asList(node_labels)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf231(node)) {
@@ -26777,8 +26765,7 @@ const read238 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_expression = node.expression();
-	const blocked = blockedBy(node, [...asList(node_expression)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf238(node)) {
@@ -26837,8 +26824,7 @@ const read241 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_right = node.right();
-	const blocked = blockedBy(node, [...asList(node_right)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf241(node)) {
@@ -26857,8 +26843,7 @@ const read242 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_right = node.right();
-	const blocked = blockedBy(node, [...asList(node_right)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf242(node)) {
@@ -26877,8 +26862,7 @@ const read243 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_elements = node.elements();
-	const blocked = blockedBy(node, [...asList(node_elements)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf243(node)) {
@@ -27051,8 +27035,7 @@ const read253 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_body = node.body();
-	const blocked = blockedBy(node, [...asList(node_body)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf253(node)) {
@@ -27071,8 +27054,7 @@ const read258 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_function = node.function();
-	const blocked = blockedBy(node, [...asList(node_function)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf258(node)) {
@@ -27093,8 +27075,7 @@ const read259 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_expression = node.expression();
-	const blocked = blockedBy(node, [...asList(node_expression)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf259(node)) {
@@ -27113,9 +27094,7 @@ const read260 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_object = node.object();
-	const node_property = node.property();
-	const blocked = blockedBy(node, [...asList(node_object), ...asList(node_property)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf260(node)) {
@@ -27134,9 +27113,7 @@ const read261 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_object = node.object();
-	const node_index = node.index();
-	const blocked = blockedBy(node, [...asList(node_object), ...asList(node_index)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf261(node)) {
@@ -27155,8 +27132,7 @@ const read263 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_right = node.right();
-	const blocked = blockedBy(node, [...asList(node_right)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf263(node)) {
@@ -27175,8 +27151,7 @@ const read265 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_right = node.right();
-	const blocked = blockedBy(node, [...asList(node_right)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf265(node)) {
@@ -27223,8 +27198,7 @@ const read268 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_expression = node.expression();
-	const blocked = blockedBy(node, [...asList(node_expression)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf268(node)) {
@@ -27243,14 +27217,7 @@ const read269 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_condition = node.condition();
-	const node_consequence = node.consequence();
-	const node_alternative = node.alternative();
-	const blocked = blockedBy(
-		node,
-		[...asList(node_condition), ...asList(node_consequence), ...asList(node_alternative)],
-		readOnlyTokens
-	);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf269(node)) {
@@ -27269,8 +27236,7 @@ const read271 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_argument = node.argument();
-	const blocked = blockedBy(node, [...asList(node_argument)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf271(node)) {
@@ -27301,8 +27267,7 @@ const read273 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_expressions = node.expressions();
-	const blocked = blockedBy(node, [...asList(node_expressions)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf273(node)) {
@@ -27321,8 +27286,7 @@ const read275 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_elements = node.elements();
-	const blocked = blockedBy(node, [...asList(node_elements)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf275(node)) {
@@ -27341,8 +27305,7 @@ const read276 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_expression = node.expression();
-	const blocked = blockedBy(node, [...asList(node_expression)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf276(node)) {
@@ -27551,9 +27514,7 @@ const read295 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_key = node.key();
-	const node_value = node.value();
-	const blocked = blockedBy(node, [...asList(node_key), ...asList(node_value)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf295(node)) {
@@ -27572,8 +27533,7 @@ const read296 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_key = node.key();
-	const blocked = blockedBy(node, [...asList(node_key)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf296(node)) {
@@ -27592,8 +27552,7 @@ const read301 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_expression = node.expression();
-	const blocked = blockedBy(node, [...asList(node_expression)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf301(node)) {
@@ -27650,8 +27609,7 @@ const read306 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_expression = node.expression();
-	const blocked = blockedBy(node, [...asList(node_expression)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf306(node)) {
@@ -27670,8 +27628,7 @@ const read307 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_expression = node.expression();
-	const blocked = blockedBy(node, [...asList(node_expression)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf307(node)) {
@@ -27690,8 +27647,7 @@ const read308 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_expression = node.expression();
-	const blocked = blockedBy(node, [...asList(node_expression)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf308(node)) {
@@ -27710,8 +27666,7 @@ const read309 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_function = node.function();
-	const blocked = blockedBy(node, [...asList(node_function)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf309(node)) {
@@ -27958,9 +27913,7 @@ const read325 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_name = node.name();
-	const node_value = node.value();
-	const blocked = blockedBy(node, [...asList(node_name), ...asList(node_value)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf325(node)) {
@@ -27998,8 +27951,7 @@ const read329 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_value = node.value();
-	const blocked = blockedBy(node, [...asList(node_value)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf329(node)) {
@@ -28024,8 +27976,7 @@ const read330 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_value = node.value();
-	const blocked = blockedBy(node, [...asList(node_value)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf330(node)) {
@@ -28050,8 +28001,7 @@ const read336 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_property = node.property();
-	const blocked = blockedBy(node, [...asList(node_property)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf336(node)) {
@@ -28222,8 +28172,7 @@ const read349 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_elements = node.elements();
-	const blocked = blockedBy(node, [...asList(node_elements)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf349(node)) {
@@ -28318,8 +28267,7 @@ const read355 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_property = node.property();
-	const blocked = blockedBy(node, [...asList(node_property)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf355(node)) {
@@ -28452,8 +28400,7 @@ const read363 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_content = node.content();
-	const blocked = blockedBy(node, [...asList(node_content)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf363(node)) {
@@ -28567,8 +28514,7 @@ const read372 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_name = node.name();
-	const blocked = blockedBy(node, [...asList(node_name)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf372(node)) {
@@ -28764,8 +28710,7 @@ const read389 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_name = node.name();
-	const blocked = blockedBy(node, [...asList(node_name)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf389(node)) {
@@ -28824,8 +28769,7 @@ const read405 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_value = node.value();
-	const blocked = blockedBy(node, [...asList(node_value)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf405(node)) {
@@ -28844,9 +28788,7 @@ const read407 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_left = node.left();
-	const node_right = node.right();
-	const blocked = blockedBy(node, [...asList(node_left), ...asList(node_right)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf407(node)) {
@@ -28865,9 +28807,7 @@ const read408 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_left = node.left();
-	const node_right = node.right();
-	const blocked = blockedBy(node, [...asList(node_left), ...asList(node_right)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf408(node)) {
@@ -29031,8 +28971,7 @@ const read421 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_expression = node.expression();
-	const blocked = blockedBy(node, [...asList(node_expression)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf421(node)) {
@@ -29070,8 +29009,7 @@ const read424 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_value = node.value();
-	const blocked = blockedBy(node, [...asList(node_value)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf424(node)) {
@@ -29109,8 +29047,7 @@ const read426 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_function = node.function();
-	const blocked = blockedBy(node, [...asList(node_function)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf426(node)) {
@@ -29131,8 +29068,7 @@ const read427 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_function = node.function();
-	const blocked = blockedBy(node, [...asList(node_function)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf427(node)) {
@@ -29151,8 +29087,7 @@ const read428 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_function = node.function();
-	const blocked = blockedBy(node, [...asList(node_function)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf428(node)) {
@@ -29171,8 +29106,7 @@ const read429 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_elements = node.elements();
-	const blocked = blockedBy(node, [...asList(node_elements)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf429(node)) {
@@ -29191,8 +29125,7 @@ const read430 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_elements = node.elements();
-	const blocked = blockedBy(node, [...asList(node_elements)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf430(node)) {
@@ -29211,8 +29144,7 @@ const read431 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_argument = node.argument();
-	const blocked = blockedBy(node, [...asList(node_argument)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf431(node)) {
@@ -29233,8 +29165,7 @@ const read432 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_argument = node.argument();
-	const blocked = blockedBy(node, [...asList(node_argument)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf432(node)) {
@@ -29297,8 +29228,7 @@ const read443 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_value = node.value();
-	const blocked = blockedBy(node, [...asList(node_value)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf443(node)) {
@@ -29519,8 +29449,7 @@ const read466 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_name = node.name();
-	const blocked = blockedBy(node, [...asList(node_name)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf466(node)) {
@@ -29545,8 +29474,7 @@ const read467 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_name = node.name();
-	const blocked = blockedBy(node, [...asList(node_name)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf467(node)) {
@@ -29571,8 +29499,7 @@ const read468 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_name = node.name();
-	const blocked = blockedBy(node, [...asList(node_name)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf468(node)) {
@@ -29597,8 +29524,7 @@ const read469 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_name = node.name();
-	const blocked = blockedBy(node, [...asList(node_name)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf469(node)) {
@@ -29623,8 +29549,7 @@ const read470 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_name = node.name();
-	const blocked = blockedBy(node, [...asList(node_name)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf470(node)) {
@@ -29649,8 +29574,7 @@ const read471 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_name = node.name();
-	const blocked = blockedBy(node, [...asList(node_name)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf471(node)) {
@@ -29675,8 +29599,7 @@ const read472 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_name = node.name();
-	const blocked = blockedBy(node, [...asList(node_name)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf472(node)) {
@@ -29701,8 +29624,7 @@ const read473 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_name = node.name();
-	const blocked = blockedBy(node, [...asList(node_name)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf473(node)) {
@@ -29741,8 +29663,7 @@ const read474 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_name = node.name();
-	const blocked = blockedBy(node, [...asList(node_name)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf474(node)) {
@@ -29781,9 +29702,7 @@ const read475 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_name = node.name();
-	const node_value = node.value();
-	const blocked = blockedBy(node, [...asList(node_name), ...asList(node_value)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf475(node)) {
@@ -29808,9 +29727,7 @@ const read476 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_name = node.name();
-	const node_value = node.value();
-	const blocked = blockedBy(node, [...asList(node_name), ...asList(node_value)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf476(node)) {
@@ -29862,8 +29779,7 @@ const read485 = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any => {
-	const node_value = node.value();
-	const blocked = blockedBy(node, [...asList(node_value)], readOnlyTokens);
+	const blocked = blockedBy(node, [], readOnlyTokens);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf485(node)) {

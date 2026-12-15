@@ -22,3 +22,11 @@ which a witness form cannot state. `packages/csharp/tests/character-literal.test
 pins the case in its place: the four forms above error, and `'a'`, `'\n'`,
 `'\x41'` and `' '` parse. The immediate `'` is a token of its own,
 which the parser folds onto `'` as `squote2`.
+
+### `global` — keywords are no names (`packages/csharp/grammar.sittir.ts`, `reserved:`)
+
+Reauthored with `accepts-invalid-syntax`. C# Identifiers: an available identifier is an identifier or keyword that
+is not a keyword, and only the verbatim `@` prefix makes a keyword a name (`@class`). Upstream declares no reserved
+set and reads `identifier` through its hidden `_identifier_token`, so `int class = 1;` parses with `class` as the
+name. The set holds the keywords; the contextual keywords stay names (`_identifier`). The witness names
+`identifier`, the grammar's word, with the one text it spells.

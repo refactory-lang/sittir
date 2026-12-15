@@ -13,7 +13,9 @@ const table = await (await python.load()).portableBuild!();
 const PATH = 'pattern.expression.call.construct';
 
 const read = portableReader({
+	language: python.name,
 	table,
+	kindName: (kind) => engine.trivia.kindName(kind),
 	classify: classifierOf(rows),
 	factsOf: (node, container) => factsOf(rows, node, container),
 	flagHolds: (value, flag) => flagHolds(rows, value, flag),

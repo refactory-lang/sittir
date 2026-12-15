@@ -681,6 +681,25 @@ Time built trees in interleaved A/B process pairs under a fixed sampling policy,
 pnpm exec tsx packages/cli/src/cli.ts tool paired-refs <versions> [options]
 ```
 
+### `tool paired-decide`
+
+Decide a finished paired run's rows again from its receipts and raw samples, under the runner's current sampling policy, without measuring anything
+
+**Arguments**
+
+- `run` (required) — The finished run's output directory (the run/ directory of its CI artifact)
+
+**Options**
+
+- `--output <dir>` — Where the summary decided again is written
+- `--seed <n>` — The bootstrap seed the run used (default: `1`)
+
+**Example**
+
+```sh
+pnpm exec tsx packages/cli/src/cli.ts tool paired-decide <run> [options]
+```
+
 ### `tool rebuild-gaps`
 
 Rebuild each top-level item of the generated files through the pinned builders and list what does not come back equal

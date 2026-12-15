@@ -1,5 +1,5 @@
-import { isAscii, unicodeEscape } from '../../util/generated-source.ts';
-import type { PinnedBuilders } from './engine.ts';
+import { GENERATED_HEADER_TEXT, isAscii, unicodeEscape } from '../../util/generated-source.ts';
+import type { PinnedBuilders, PinnedKinds } from './engine.ts';
 
 export type B = PinnedBuilders;
 export type Built<F> = F extends (...args: never[]) => infer R ? R : never;
@@ -17,9 +17,16 @@ export type Statement =
 	| Built<B['switchStatement']>
 	| Built<B['throwStatement']>
 	| Built<B['statementBlock']>
-	| Built<B['typeAliasDeclaration']>;
+	| Built<B['typeAliasDeclaration']>
+	| Built<B['expressionStatement']>
+	| Built<B['tryStatement']>;
 export type Consequence = Exclude<Statement, Built<B['lexicalDeclaration']> | Built<B['typeAliasDeclaration']>>;
 export type TypeNode = string | Built<B['genericType']> | Built<B['literalType']> | Built<B['unionType']> | Built<B['lookupType']> | Built<B['typeQuery']> | Built<B['objectType']> | Built<B['readonlyType']>;
+export type TypeArgument = TypeNode | Built<B['intersectionType']>;
+
+export type Annotated = TypeArgument | Built<B['constructorType']> | Built<B['objectType']['curly']> | PinnedKinds['VoidKeyword'];
+
+const docText = (lines: readonly string[]): string => (lines.length === 1 ? `* ${lines[0]} ` : `*\n${lines.map((line) => (line === '' ? ' *' : ` * ${line}`)).join('\n')}\n `);
 
 export class Unfit extends Error {}
 
@@ -77,7 +84,7 @@ export function codeKit(t: B) {
 	const block = (...statements: Statement[]) => t.statementBlock(...statements);
 	const when = (condition: Expression, consequence: Consequence) => t.ifStatement({ condition: paren(condition), consequence });
 	const constant = (name: string, value: Expression) => t.lexicalDeclaration({ kind: 'const', declarators: [t.variableDeclaratorPlain({ name, value })] });
-	const typeRef = (name: string, first: TypeNode, ...rest: TypeNode[]) => t.genericType({ name, typeArguments: t.typeArguments(first, ...rest) });
+	const typeRef = (name: string, first: TypeArgument, ...rest: TypeArgument[]) => t.genericType({ name, typeArguments: t.typeArguments(first, ...rest) });
 	const queried = (segments: readonly string[]): SlotOf<B['typeQueryMemberExpression'], 'object'> =>
 		segments.length === 1 ? segments[0]! : t.typeQueryMemberExpression({ object: queried(segments.slice(0, -1)), operator: '.', property: segments.at(-1)! });
 	const builtType = (builder: string) => typeRef('ReturnType', t.typeQuery({ expression: queried(['b', ...builder.split('.')]) }));
@@ -100,5 +107,25 @@ export function codeKit(t: B) {
 	const raise = (message: Expression) => t.throwStatement(t.newExpression({ function: 'Error', arguments: t.arguments(message) }));
 	const kindOf = (value: Primary) => ternary(typeIs(value, 'number'), value, dot(value, '$type'));
 	const kinded = union(['number', shaped('$type', 'number')]);
-	return { id, dot, call, builderRef, str, num, key, obj, binary, and, paren, typeIs, ternary, ret, block, when, constant, typeRef, queried, builtType, union, arrow, listOf, flagged, shaped, raise, kindOf, kinded };
+	const header = () => t.comment.line(` ${GENERATED_HEADER_TEXT}`);
+	const doc = (...lines: string[]) => t.comment.block(docText(lines));
+	const specifier = (name: string) => t.importSpecifier.name({ name });
+	const typeSpecifier = (name: string) => t.importSpecifier.name({ typeKeyword: 'type', name });
+	const renamed = (name: string, alias: string) => t.importSpecifier.as({ name, alias });
+	const clause = (specifiers: readonly (Built<B['importSpecifier']['name']> | Built<B['importSpecifier']['as']>)[]) => {
+		const [first, ...rest] = specifiers;
+		return t.importClause(t.namedImports(first!, ...rest));
+	};
+	const imported = (source: string, ...specifiers: Parameters<typeof clause>[0]) => t.importStatement.clauseFrom({ importClause: clause(specifiers), source: str(source) });
+	const typeImported = (source: string, ...specifiers: Parameters<typeof clause>[0]) => t.importStatement.clauseFrom({ typeKeyword: 'type', importClause: clause(specifiers), source: str(source) });
+	const values = (source: string, ...names: string[]) => imported(source, ...names.map(specifier));
+	const types = (source: string, ...names: string[]) => typeImported(source, ...names.map(specifier));
+	const literal = (text: string) => t.literalType(str(text));
+	const member = (name: string, type: Annotated) => t.propertySignature({ readonly: true, name, type: t.typeAnnotation(type) });
+	const lambda = (names: readonly string[], body: Expression, type?: string) => {
+		const [first, ...rest] = names.map((name) => t.requiredParameter({ name, ...(type === undefined ? {} : { type: t.typeAnnotation(type) }) }));
+		return t.arrowFunction.callSignature({ parameters: first === undefined ? t.formalParameters() : t.formalParameters(t.formalParametersElements(first, ...rest)), body });
+	};
+	const freeze = (value: Expression) => call(dot(id('Object'), 'freeze'), value);
+	return { header, doc, specifier, typeSpecifier, renamed, imported, typeImported, values, types, literal, member, lambda, freeze, id, dot, call, builderRef, str, num, key, obj, binary, and, paren, typeIs, ternary, ret, block, when, constant, typeRef, queried, builtType, union, arrow, listOf, flagged, shaped, raise, kindOf, kinded };
 }

@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { CHOICE, FIELD, PATTERN, REPEAT, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types';
+import { assemblePredicted } from '../../../../__tests__/helpers/linked.ts';
 import { buildNodeMap } from '../../../../__tests__/helpers/synth-node-map.ts';
+import { evaluateTempGrammar } from '../../../../__tests__/helpers/temp-grammar.ts';
 import { EMPTY_VOCABULARY } from '../../../../__tests__/helpers/vocabulary.ts';
 import { readBindings, slotModelOf } from '../../../../bindings/index.ts';
+import { hydrateSlotRefs } from '../../../../compiler/assemble.ts';
 import { collectKindEntries } from '../../../../compiler/model/kind-discriminant.ts';
 import { buildNodeModel } from '../../../node-model.ts';
 import { emitPortable } from '../index.ts';
@@ -41,6 +44,14 @@ const pathOf = async (binding: unknown, claims: readonly string[]) => {
 	return { root: path.root, declarator: armOf('declarator'), binding: armOf('binding') };
 };
 
+const armsAt = async (path: string, rules: never, holders: readonly string[], claims: readonly string[]) => {
+	const { nodeMap, generatedIdTables } = buildNodeMap(rules);
+	const model = slotModelOf(buildNodeModel(nodeMap, generatedIdTables), { rules, supertypes: [] });
+	const bindings = await readBindings([...holders.flatMap((holder) => [`(${holder}) @statement.${holder}`, `(${holder} item: (_) @item)`]), ...claims].join('\n'));
+	const { root, arms } = emitPortable({ grammar: 'g', bindings, model, textTokens: new Set<string>(), layoutSlots: [], vocabulary: EMPTY_VOCABULARY }, nodeMap, collectKindEntries(nodeMap, generatedIdTables), new Map()).emit.table.paths[path]!;
+	return { root, armOf: (kind: string) => arms.find((arm) => arm.kind === nodeMap.nodes.get(kind)!.kindId)! };
+};
+
 describe('a path whose arms no pick test tells apart, each taken by several seats', () => {
 	it('builds at the root through the arm whose built slots include every other arm\'s', async () => {
 		const { root, declarator, binding } = await pathOf(seq(str('@'), field('name', sym('identifier'))), ['(binding) @declaration.variable', '(binding name: (_) @name)']);
@@ -58,5 +69,74 @@ describe('a path whose arms no pick test tells apart, each taken by several seat
 		expect(root).toBe(false);
 		expect(declarator?.holders?.length).toBe(2);
 		expect(binding?.holders?.length).toBe(2);
+	});
+});
+
+describe('a path whose arms their slots tell apart, each missing from a seat that takes the other', () => {
+	it("has no root build, though one arm's built slots include the other's", async () => {
+		const held = (content: unknown) => field('item', content);
+		const rules = {
+			program: repeat(choice(sym('lets'), sym('vars'), sym('shorts'), sym('longs'))),
+			lets: seq(str('let'), held(choice(sym('short'), sym('long')))),
+			vars: seq(str('var'), held(choice(sym('short'), sym('long')))),
+			shorts: seq(str('s'), held(choice(sym('short'), sym('identifier')))),
+			longs: seq(str('l'), held(choice(sym('long'), sym('identifier')))),
+			short: seq(str('-'), field('name', sym('identifier'))),
+			long: seq(str('+'), field('name', sym('identifier')), str(':'), field('mark', sym('identifier'))),
+			identifier: { type: PATTERN, value: '[a-z]+' }
+		} as never;
+		const { root, armOf } = await armsAt('clause.arm', rules, ['lets', 'vars', 'shorts', 'longs'], ['(short) @clause.arm', '(short name: (_) @name)', '(long) @clause.arm', '(long name: (_) @name)', '(long mark: (_) @mark)']);
+		expect(root).toBe(false);
+		expect(armOf('short').holders?.length).toBe(3);
+		expect(armOf('long').holders?.length).toBe(3);
+	});
+});
+
+describe("a path whose arms their texts tell apart, each missing from a seat that takes the other", () => {
+	it("builds at the root through the arm that takes any text: a word's text arm stays in its holders", async () => {
+		const held = (content: unknown) => field('item', content);
+		const rules = {
+			program: repeat(choice(sym('lets'), sym('vars'), sym('supers'), sym('names'))),
+			lets: seq(str('let'), held(choice(sym('super'), sym('identifier')))),
+			vars: seq(str('var'), held(choice(sym('super'), sym('identifier')))),
+			supers: seq(str('up'), held(choice(sym('super'), sym('crate')))),
+			names: seq(str('name'), held(sym('identifier'))),
+			super: str('super'),
+			crate: str('crate'),
+			identifier: { type: PATTERN, value: '[a-z]+' }
+		} as never;
+		const { root, armOf } = await armsAt('identifier', rules, ['lets', 'vars', 'supers', 'names'], ['(super) @identifier', '(crate) @identifier', '(identifier) @identifier']);
+		expect(armOf('super').when).toContainEqual({ text: 'super' });
+		expect(root).toBe(true);
+		expect(armOf('identifier').holders).toBeUndefined();
+		expect(armOf('super').holders?.length).toBe(3);
+	});
+});
+
+describe('a path one of whose arms a list takes in every place, its last one included', () => {
+	it('keeps that arm to the list, a slot of another holder taking the other arm only', async () => {
+		const raw = await evaluateTempGrammar(
+			{
+				extras: '/\\s/',
+				rules: [
+					'source: ($) => repeat(choice($.block, $.goto))',
+					"block: ($) => seq('{', field('arms', repeat($.plain)), field('arms', choice($.plain, $.tail)), '}')",
+					"goto: ($) => seq('goto', field('to', choice($.tail, $.num)))",
+					"plain: ($) => seq('-', field('name', $.word))",
+					"tail: ($) => seq('+', field('mark', $.num))",
+					'num: () => /[0-9]+/'
+				].join(', ')
+			},
+			''
+		);
+		const claims = ['(block) @statement.block', '(block arms: (_) @arms)', '(goto) @statement.goto', '(goto to: (_) @to)', '(plain) @clause.arm', '(plain name: (_) @name)', '(tail) @clause.arm', '(tail mark: (_) @mark)'];
+		const { nodeMap, generatedIdTables } = assemblePredicted(raw);
+		hydrateSlotRefs(nodeMap);
+		const model = slotModelOf(buildNodeModel(nodeMap, generatedIdTables), raw);
+		const input = { grammar: 'g', bindings: await readBindings(claims.join('\n')), model, textTokens: new Set<string>(), layoutSlots: [], vocabulary: EMPTY_VOCABULARY };
+		const path = emitPortable(input, nodeMap, collectKindEntries(nodeMap, generatedIdTables), new Map()).emit.table.paths['clause.arm']!;
+		const holdersOf = (kind: string) => path.arms.find((arm) => arm.kind === nodeMap.nodes.get(kind)!.kindId)!.holders;
+		expect(holdersOf('plain')).toEqual([[nodeMap.nodes.get('block')!.kindId, 'arms']]);
+		expect(holdersOf('tail')).toBeUndefined();
 	});
 });

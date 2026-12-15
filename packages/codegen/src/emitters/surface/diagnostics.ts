@@ -5,7 +5,7 @@ import { blockedRecords } from '@sittir/model/grammar-diagnostics';
 import type { LinkedGrammar, NodeMap, RawGrammar } from '../../compiler/types.ts';
 import { ruleListParts } from '../../dsl/rule-patterns.ts';
 import { externalsReadAs } from '../../dsl/wire/render-as-visibility.ts';
-import { EmitHaltedError } from '../../types/diagnostics.ts';
+import { EmitHaltedError, PICK_DIAGNOSTIC_CODES } from '../../types/diagnostics.ts';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { textlessLeafKinds } from '../built-from-text.ts';
 import { collectInteriors } from '../interior.ts';
@@ -74,7 +74,7 @@ function placedAt(
 ): SurfacedDiagnostics {
 	const spliced = records.length === 0 || existing.includes(records[0]!) ? existing : [...existing.slice(0, at), ...records, ...existing.slice(at)];
 	const raised = spliced.filter((record) => record.code !== EXPECT_DIAGNOSTICS_STALE);
-	const stale = staleExpectEntries(evaluated, raised);
+	const stale = staleExpectEntries(evaluated, raised, (code) => !(PICK_DIAGNOSTIC_CODES as readonly string[]).includes(code));
 	return { grammarDiagnostics: [...raised, ...stale], blocked: blockedRecords([...records, ...stale], expectationsInEitherSpelling(evaluated), allowDiagnostics) };
 }
 
