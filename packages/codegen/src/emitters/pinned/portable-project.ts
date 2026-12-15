@@ -3,6 +3,7 @@ import type { QueryPlan, QuerySubject, SlotSubject, StepAnchor } from '@sittir/t
 import type { PortableSeat, PortableSlotRoute, PortableStep } from '@sittir/types';
 import type { ProjectionArm, ProjectionEmitInput, ProjectionEntry } from '../inputs/portable-project.ts';
 import type { EmitBuilt } from './index.ts';
+import type { EmitDiagnostic } from '../inputs/index.ts';
 import { codeKit, pinnedGapsOf, regexOf, type B, type Built, type Expression, type Operand, type Primary, type Statement } from './code.ts';
 
 export function emitPortableProjection(builders: B, input: ProjectionEmitInput, pin: string): EmitBuilt {
@@ -516,6 +517,9 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			[...found.arm.slots, ...(found.arm.readOnly ?? [])].flatMap((route) => route.seats.flatMap((seat) => (seat.within?.at(-1)?.sets === undefined ? [] : (seat.within.at(-1)!.sets!.elements ?? seat.kinds))))
 		)
 	);
+	const diagnostics: EmitDiagnostic[] = input.arms.some((arm) => arm.path === 'file' && arm.kind === input.root)
+		? []
+		: [{ code: 'portable-emit-no-root-arm', module: 'src/portable/project.ts', path: 'file', message: `no arm of the path file reads the root kind ${input.root} of ${input.grammar}, so a parse would not project to a file` }];
 	const routeFunctions = new Map<string, string>();
 	const routeStatements: Statement[] = [];
 
@@ -1018,5 +1022,5 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		source: str(input.imports.values)
 	});
 	const importNatives = natives ? [t.importStatement.clauseFrom({ importClause: t.importClause(t.namedImports(t.importSpecifier.name({ name: 'nativeSlots' }))), source: str(input.imports.natives) })] : [];
-	return { root: t.program({ statements: [importValues.$trivia.leading(header, unchecked), ...importNatives, fixedTextFunction, ...kindSetFunctions, ...foldFunctions, readOnlyTokens, meaningFacets, ...setsStatements, ...routeStatements, ...readerFunctions, ...openerFunctions, ...seatStatements, ...pathFunctions, pathOf, ...placedFunctions, ...armFunctions, ...kindFunctions, ...containerFunctions, readNode, readId, readAny, project] }), diagnostics: [] };
+	return { root: t.program({ statements: [importValues.$trivia.leading(header, unchecked), ...importNatives, fixedTextFunction, ...kindSetFunctions, ...foldFunctions, readOnlyTokens, meaningFacets, ...setsStatements, ...routeStatements, ...readerFunctions, ...openerFunctions, ...seatStatements, ...pathFunctions, pathOf, ...placedFunctions, ...armFunctions, ...kindFunctions, ...containerFunctions, readNode, readId, readAny, project] }), diagnostics };
 }

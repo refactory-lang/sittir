@@ -12,10 +12,13 @@ export interface ListPresetInput {
 const testsPlan = (held: unknown, kind: number | undefined, text: string | undefined): boolean => {
 	if (Array.isArray(held)) return held.some((each) => testsPlan(each, kind, text));
 	if (typeof held !== 'object' || held === null) return false;
-	const plan = held as { readonly op?: unknown; readonly text?: unknown; readonly types?: readonly unknown[] };
-	if (plan.op === 'eq' && text !== undefined && plan.text === text) return true;
-	if (plan.op === 'is' && kind !== undefined && plan.types?.includes(kind) === true) return true;
-	return Object.values(held).some((each) => testsPlan(each, kind, text));
+	const plan = held as { readonly op?: unknown; readonly text?: unknown; readonly types?: readonly unknown[]; readonly of?: unknown; readonly plan?: unknown };
+	if (plan.op === 'eq') return text !== undefined && plan.text === text;
+	if (plan.op === 'is') return kind !== undefined && plan.types?.includes(kind) === true;
+	if (plan.op === 'not') return false;
+	if (plan.op === 'or') return Array.isArray(plan.of) && plan.of.length > 0 && plan.of.every((each) => testsPlan(each, kind, text));
+	if (plan.op === 'and' || plan.op === 'child') return testsPlan(plan.of, kind, text);
+	return testsPlan(plan.plan, kind, text);
 };
 
 export function uncoveredListPresets({ table, kindOf, slotAt, textOfKind, claimsAt, flagPlanned }: ListPresetInput): readonly string[] {

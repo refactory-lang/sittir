@@ -105,6 +105,15 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 			}
 		}, 300_000);
 
+	it('refuses a grammar whose root kind has no file arm', async () => {
+		const input = await inputFor('python');
+		expect(emitThroughPin('src/portable/project.ts', input).diagnostics).toEqual([]);
+		const { diagnostics } = emitThroughPin('src/portable/project.ts', { ...input, root: input.root + 1 });
+		expect(diagnostics.map((found) => found.code)).toEqual(['portable-emit-no-root-arm']);
+		const other = { ...input, arms: input.arms.map((arm) => (arm.path === 'file' ? { ...arm, kind: input.root + 1 } : arm)) };
+		expect(emitThroughPin('src/portable/project.ts', other).diagnostics.map((found) => found.code)).toEqual(['portable-emit-no-root-arm']);
+	});
+
 	it.each(READ_GRAMMARS)('reads every %s corpus file as today does, in both storages', async (grammar) => {
 		const input = await inputFor(grammar);
 		const { text, diagnostics } = emitThroughPin('src/portable/project.ts', input);

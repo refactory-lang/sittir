@@ -6,7 +6,7 @@ import { REPO_ROOT } from '@sittir/codegen/grammars';
 
 const bundled = async (entry: string): Promise<string> => {
 	const { outputFiles } = await build({
-		stdin: { contents: entry, resolveDir: REPO_ROOT, loader: 'ts' },
+		stdin: { contents: entry, resolveDir: REPO_ROOT, loader: 'js' },
 		bundle: true,
 		write: false,
 		format: 'esm',
@@ -18,19 +18,21 @@ const bundled = async (entry: string): Promise<string> => {
 	return outputFiles[0]!.text;
 };
 
-describe.each(['python', 'typescript'])('the generated %s reader', (grammar) => {
-	const module = join(REPO_ROOT, 'packages', grammar, 'src/portable/project.ts');
+describe.each(['python', 'typescript', 'rust', 'java', 'go'])('the generated %s reader, as the built package ships it', (grammar) => {
+	const module = JSON.stringify(join(REPO_ROOT, 'packages', grammar, 'dist/portable/project.js'));
+	const wrap = JSON.stringify(join(REPO_ROOT, 'packages', grammar, 'dist/wrap.js'));
+	const beside = `import { nativeSlots } from ${wrap};\nexport { nativeSlots };\n`;
 
-	it('is dropped from a bundle that never calls project', async () => {
-		const text = await bundled(`import { project } from ${JSON.stringify(module)};\nexport const unused = 1;\n`);
-		expect(text).not.toMatch(/\$\d+ = \(node, held, placed/);
-		expect(text).not.toContain('takeErred');
-		expect(text).not.toContain('readNode');
-		expect(text.length).toBeLessThan(2000);
+	it('adds nothing to a bundle that never calls project', async () => {
+		const without = await bundled(beside);
+		const unused = await bundled(`import { project } from ${module};\n${beside}`);
+		expect(unused.length - without.length).toBeLessThan(500);
+		expect(unused).not.toMatch(/\$\d+ = \(node, held, placed/);
+		expect(unused).not.toContain('takeErred');
 	});
 
 	it('keeps every arm in a bundle that calls project', async () => {
-		const text = await bundled(`import { project } from ${JSON.stringify(module)};\nexport { project };\n`);
+		const text = await bundled(`import { project } from ${module};\nexport { project };\n`);
 		expect(text).toMatch(/\$\d+ = \(node, held, placed/);
 		expect(text).toContain('takeErred');
 		expect(text).toContain('readNode');

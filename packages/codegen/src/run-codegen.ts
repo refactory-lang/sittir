@@ -385,6 +385,8 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 		);
 	}
 
+	const projectFile = join(outDir, PORTABLE_PROJECT_FILE);
+	rmSync(projectFile, { force: true });
 	await writeFile(join(sittirDir, NODE_MODEL_FILE), result.nodeModel);
 	if (result.portableNodeModel === undefined) rmSync(join(sittirDir, PORTABLE_NODE_MODEL_FILE), { force: true });
 	else await writeFile(join(sittirDir, PORTABLE_NODE_MODEL_FILE), result.portableNodeModel);
@@ -394,22 +396,18 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 	else await writeFile(join(outDir, PORTABLE_TABLE_FILE), result.portableTable);
 	if (result.portableBuild === undefined) rmSync(join(outDir, PORTABLE_BUILD_FILE), { force: true });
 	else await writeFile(join(outDir, PORTABLE_BUILD_FILE), result.portableBuild);
-	const projectFile = join(outDir, PORTABLE_PROJECT_FILE);
-	const projectionDiagnostics: GrammarDiagnostic[] = [];
-	if (result.portableTable === undefined || result.portable === undefined) rmSync(projectFile, { force: true });
-	else {
+	if (result.portableTable !== undefined && result.portable !== undefined) {
 		const projection = await emitGenerated(grammar, {
 			module: 'src/portable/project.ts',
 			file: relative(REPO_ROOT, projectFile),
 			input: await projectionInputOf(grammar, outDir, sittirDir, moduleSpecifier(PORTABLE_PROJECT_FILE, 'wrap.ts'))
 		});
+		if (projection.diagnostics.length > 0) throw new Error(`${grammar}: the portable projection is not generated: ${projection.diagnostics.map((diagnostic) => `${diagnostic.code}: ${diagnostic.message}`).join('; ')}`);
 		await writeFile(projectFile, projection.text);
-		for (const diagnostic of projection.diagnostics)
-			projectionDiagnostics.push({ scope: 'grammar', grammar, code: diagnostic.code, severity: 'warning', canProceed: true, message: `${diagnostic.path ?? diagnostic.module}: ${diagnostic.message}` });
 	}
 	await writePortableTyped(sittirDir, result.portableTyped);
 	if (result.portableBuild === undefined) rmSync(join(sittirDir, PORTABLE_BUILD_TSCONFIG), { force: true });
-	const emitDiagnostics = [...result.emitDiagnostics, ...projectionDiagnostics, ...(result.portableBuild === undefined ? [] : await portableBuildTypeDiagnostics(grammar, sittirDir, join(outDir, PORTABLE_BUILD_FILE)))];
+	const emitDiagnostics = [...result.emitDiagnostics, ...(result.portableBuild === undefined ? [] : await portableBuildTypeDiagnostics(grammar, sittirDir, join(outDir, PORTABLE_BUILD_FILE)))];
 	if (emitDiagnostics.length > 0) {
 		writeDiagnostics(emitDiagnostics, formatGrammarDiagnostics);
 		recordEmitDiagnostics(emitDiagnostics);

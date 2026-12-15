@@ -36,6 +36,15 @@ describe('a preset whose route crosses a list', () => {
 		expect(uncoveredListPresets(input({ presets: [preset] }, [{ plan: { op: 'is', types: [8] } }]))).toEqual(['getter (method) presets parameters.items kind 7']);
 	});
 
+	it('is not covered by a claim that rejects what it writes, or accepts it only as one of several alternatives', () => {
+		const eq = { op: 'eq', text: 'self' };
+		const other = { op: 'eq', text: 'other' };
+		expect(uncoveredListPresets(input({ presets: [self] }, [{ plan: { op: 'not', of: eq } }]))).toHaveLength(1);
+		expect(uncoveredListPresets(input({ presets: [self] }, [{ plan: { op: 'or', of: [other, eq] } }]))).toHaveLength(1);
+		expect(uncoveredListPresets(input({ presets: [self] }, [{ plan: { op: 'or', of: [eq, eq] } }]))).toEqual([]);
+		expect(uncoveredListPresets(input({ presets: [self] }, [{ plan: { op: 'and', of: [other, { op: 'child', of: eq }] } }]))).toEqual([]);
+	});
+
 	it('is covered, for a flag\'s preset, by the flag\'s own read plan', () => {
 		const flags = { static: { presets: [{ steps: route('parameters', 'items'), kind: 7 }] } };
 		expect(uncoveredListPresets(input({ flags }, [], ['static']))).toEqual([]);
