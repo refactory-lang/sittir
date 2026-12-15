@@ -80,7 +80,7 @@ export function isNonterminalRuleType<Phase extends PhaseName>(rule: Rule<Phase>
 	return classifyByType(rule.type, anyChildNonterminal) === 'nonterminal';
 }
 
-function ruleChildren<Phase extends PhaseName>(rule: Rule<Phase>): readonly Rule<Phase>[] {
+export function ruleChildren<Phase extends PhaseName>(rule: Rule<Phase>): readonly Rule<Phase>[] {
 	const anyRule = rule as AnyRule;
 	switch (anyRule.type) {
 		case TOKEN:

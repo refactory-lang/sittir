@@ -711,7 +711,8 @@ belong to the declared cause. A witnessed cause is judged by its witnesses
 instead: `judgeOtherKindWitnesses`, `judgeValidSyntaxWitnesses` or
 `judgeNarrowingWitnesses`. `judgeValidSyntaxWitnesses` judges the two causes
 about valid syntax: a `'rejects-valid-syntax'` witness's form must be one the
-upstream rule does not derive, and a `'misreads-valid-syntax'` witness must name
+upstream rule does not derive, unless the reauthored rule changes only its
+precedence (`changesOnlyPrecedence`), and a `'misreads-valid-syntax'` witness must name
 `read`, a rule upstream declares other than `kind`. A misread's form may be one
 upstream derives, as it is when precedence alone picks the other tree, so the
 gate does not judge it. The witness test checks the text against both parsers:
@@ -943,6 +944,22 @@ What `servingVerdicts` reads from the evaluated grammar: the rule causes, plus t
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::servingVerdicts`
 
 One `ServingVerdict` per `vocabulary` declaration that names the rule it serves. The link is followed from the helper only, down the grammar's references: a minted rule or a copy is walked through by its own references, until an authored or upstream rule is reached. A copy does not stand for its source, since its body may no longer reach what its source reaches. A helper is linked when that set holds the served rule, or holds another helper already linked to the same rule (a fixed point, so a chain of serving helpers links in any order). A served rule that references the helper does not link it; the reverse edge would let any helper a witnessed rule mentions claim its witness. Empty when no helper serves.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::judgeValidSyntaxWitnesses`
+
+The witness judgement of `'rejects-valid-syntax'` and `'misreads-valid-syntax'`. A rejected-syntax witness's form must be one the upstream rule it names does not derive, unless the rule being reauthored changes only its precedence (`changesOnlyPrecedence`): a form that upstream's rule derives and its precedence alone refuses is then admitted, since the witness test still requires upstream's parser to report an error on the text where the grammar's own parser reports none. A misread witness names `read`, a rule upstream declares other than its `kind`, and its form is not judged.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::changesOnlyPrecedence`
+
+Whether an authored rule differs from upstream's by precedence alone: the two are the same rule with precedence and field wrappers peeled at every depth (`sameRuleBeneath`), and not the same with field wrappers alone peeled. A field names a member and changes no text the rule derives, and the fields a final authored rule carries come from the grammar's edits and from enrich, not from the reauthoring, so they are ignored on both sides. An alias, or any other change, makes the rule differ. A rule that differs only by a field, with its precedence as upstream's, is not a precedence change.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::sameRuleBeneath`
+
+Whether two evaluated rules are the same rule once every wrapper `peeled` accepts is taken off, at every depth: each pair of nodes beneath the peeled wrappers has one type and the same `RULE_FACTS`, and their children (`dsl/rule-patterns.ts::ruleChildren`) pair up the same way. A rule's metadata (its id, annotations and stamps) is not compared.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::RULE_FACTS`
+
+The properties of an evaluated rule node that say what text it derives beside its children: a literal's or pattern's `value`, a symbol's or field's `name`, an alias's `value` and `named`, a reserved block's `context_name`, a pattern's `flags`, and a precedence's `value`.
 
 ### `packages/codegen/src/compiler/diagnostics/placement.ts::placementRecords`
 

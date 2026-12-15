@@ -414,6 +414,51 @@ describe('a rule reauthored because upstream reads valid syntax as another rule'
 	});
 });
 
+describe('a rejected-syntax witness whose form upstream refuses by precedence alone', () => {
+	const sym = (name: string) => ({ type: 'SYMBOL', name });
+	const seq = (...members: unknown[]) => ({ type: 'SEQ', members });
+	const field = (name: string, content: unknown) => ({ type: 'FIELD', name, content, annotations: { fieldSource: 'override' } });
+	const prec = (value: number, content: unknown) => ({ type: 'PREC', value, content });
+	const dynamic = (value: number, content: unknown) => ({ type: 'PREC_DYNAMIC', value, content });
+	const upstreamRules = { generic_type: prec(1, seq(sym('identifier'), sym('type_parameter'))) };
+	const ruleNames = new Set(Object.keys(upstreamRules));
+	const judged = (authored: unknown) =>
+		diagnose({
+			ruleCauses: {
+				generic_type: {
+					kind: 'reauthored',
+					causes: [
+						{
+							cause: 'rejects-valid-syntax',
+							witnesses: [{ text: 'x: A[int][str]', kind: 'generic_type', form: [{ symbol: 'identifier' }, { symbol: 'type_parameter' }] } as never]
+						}
+					]
+				}
+			},
+			enriched: enriched({ ruleNames }),
+			upstreamRules,
+			authoredRules: { generic_type: authored }
+		});
+
+	it('admits the form where the authored body changes only precedence, beneath the fields its edits add', () => {
+		expect(judged(dynamic(1, seq(field('name', sym('identifier')), field('type_parameter', sym('type_parameter')))))).toEqual([]);
+	});
+
+	it('refuses the form where the authored body changes anything beside precedence', () => {
+		const ds = judged(dynamic(1, seq(field('name', sym('identifier')), sym('type_parameter'), { type: 'OPTIONAL', content: sym('identifier') })));
+		expect(codesOf(ds)).toEqual(['rule-cause-mismatch:generic_type']);
+		expect(ds[0]!.message).toContain("upstream 'generic_type' already derives the witness form");
+	});
+
+	it('refuses the form where the authored body is upstream unchanged', () => {
+		expect(codesOf(judged(upstreamRules.generic_type))).toEqual(['rule-cause-mismatch:generic_type']);
+	});
+
+	it('refuses the form where the authored body differs from upstream only by a field', () => {
+		expect(codesOf(judged(prec(1, seq(field('name', sym('identifier')), sym('type_parameter')))))).toEqual(['rule-cause-mismatch:generic_type']);
+	});
+});
+
 describe('a rule reauthored because upstream accepts a form the language excludes', () => {
 	const str = (value: string) => ({ type: 'STRING', value });
 	const sym = (name: string) => ({ type: 'SYMBOL', name });

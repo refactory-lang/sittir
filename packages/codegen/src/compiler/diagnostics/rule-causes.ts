@@ -13,7 +13,7 @@ import {
 } from '../../dsl/primitives/rule-cause.ts';
 import type { Rule } from '@sittir/model/rule';
 import { copyBaseOf } from '../../dsl/automatic-variants.ts';
-import { nodelessNamesOf, ruleListParts } from '../../dsl/rule-patterns.ts';
+import { nodelessNamesOf, ruleChildren, ruleListParts } from '../../dsl/rule-patterns.ts';
 import {
 	ALIAS,
 	CHOICE,
@@ -34,7 +34,7 @@ import {
 	TOKEN
 } from '@sittir/model/rule-types';
 import { assertNever } from '../../polymorph-variant.ts';
-import { patternAccepts } from '../../types/runtime-shapes.ts';
+import { isPrecWrapper, patternAccepts } from '../../types/runtime-shapes.ts';
 import type { RawGrammar, ReservedWordsets } from '../types.ts';
 import { reservedWordset } from '../../dsl/symbol-table.ts';
 import { GLOBAL_WORDSET } from '../model/reserved-wordsets.ts';
@@ -437,6 +437,23 @@ function derivesForm({ rules, expands, word, reserved }: Derivation, kind: strin
 	return result.includes(form.length);
 }
 
+const RULE_FACTS = ['value', 'name', 'named', 'context_name', 'flags'] as const;
+
+function sameRuleBeneath(a: Rule<'evaluate'>, b: Rule<'evaluate'>, peeled: (rule: Rule<'evaluate'>) => boolean): boolean {
+	const beneath = (rule: Rule<'evaluate'>): Rule<'evaluate'> => (peeled(rule) ? beneath((rule as { readonly content: Rule<'evaluate'> }).content) : rule);
+	const [x, y] = [beneath(a), beneath(b)];
+	const facts = (rule: Rule<'evaluate'>): Readonly<Record<string, unknown>> => rule as unknown as Readonly<Record<string, unknown>>;
+	if (x.type !== y.type || RULE_FACTS.some((fact) => facts(x)[fact] !== facts(y)[fact])) return false;
+	const [xs, ys] = [ruleChildren(x), ruleChildren(y)];
+	return xs.length === ys.length && xs.every((child, at) => sameRuleBeneath(child, ys[at]!, peeled));
+}
+
+function changesOnlyPrecedence(upstream: Rule<'evaluate'> | undefined, authored: Rule<'evaluate'> | undefined): boolean {
+	if (upstream === undefined || authored === undefined) return false;
+	const isField = (rule: Rule<'evaluate'>): boolean => rule.type === FIELD;
+	return sameRuleBeneath(upstream, authored, (rule) => isField(rule) || isPrecWrapper(rule)) && !sameRuleBeneath(upstream, authored, isField);
+}
+
 function judgeWitnesses<W extends OtherKindWitness>(
 	grammar: string,
 	section: Section,
@@ -496,8 +513,10 @@ function judgeValidSyntaxWitnesses(
 	name: string,
 	cause: 'rejects-valid-syntax' | 'misreads-valid-syntax',
 	witnesses: Witnesses<OtherKindWitness> | undefined,
-	upstream: Derivation
+	upstream: Derivation,
+	authored: Derivation
 ): GrammarDiagnostic | undefined {
+	const precedenceOnly = cause === 'rejects-valid-syntax' && changesOnlyPrecedence(upstream.rules[name], authored.rules[name]);
 	return judgeWitnesses(
 		grammar,
 		'rules',
@@ -505,11 +524,12 @@ function judgeValidSyntaxWitnesses(
 		cause,
 		witnesses,
 		cause === 'rejects-valid-syntax'
-			? 'The witness must be a form the upstream rule does not derive'
+			? 'The witness must be a form the upstream rule does not derive, unless the reauthored body changes only its precedence'
 			: 'The witness must name the rule it is read as by upstream, another rule upstream declares',
 		(witness) => {
 			if (upstream.rules[witness.kind] === undefined) return `upstream declares no rule '${witness.kind}'`;
-			if (cause === 'rejects-valid-syntax') return derivesForm(upstream, witness.kind, witness.form) ? `upstream '${witness.kind}' already derives the witness form` : undefined;
+			if (cause === 'rejects-valid-syntax')
+				return !precedenceOnly && derivesForm(upstream, witness.kind, witness.form) ? `upstream '${witness.kind}' already derives the witness form` : undefined;
 			const { read } = witness as Partial<MisreadWitness>;
 			if (typeof read !== 'string' || read.length === 0) return 'it names no kind upstream reads it as';
 			if (read === witness.kind) return `it names '${read}', the witness kind, as what upstream reads it as`;
@@ -610,7 +630,7 @@ function judgeReauthored(
 		);
 	}
 	if (cause === 'rejects-valid-syntax' || cause === 'misreads-valid-syntax')
-		return judgeValidSyntaxWitnesses(grammar, name, cause, witnesses, upstream);
+		return judgeValidSyntaxWitnesses(grammar, name, cause, witnesses, upstream, authored);
 	if (isNarrowing(cause)) return judgeNarrowingWitnesses(grammar, 'rules', name, cause, witnesses, upstream, authored);
 	if (cause === 'accepts-other-kind' || cause === 'semantic-gap')
 		return judgeOtherKindWitnesses(grammar, name, witnesses, upstream, cause);
