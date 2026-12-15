@@ -96,7 +96,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always() && matrix.grammar == 'typescript' && matrix.copy == 1
         with:
-          name: corpus-reference-bundles-${{ github.run_id }}-${{ github.run_attempt }}-feature
+          name: corpus-reference-bundles-${{ github.run_id }}-feature
+          overwrite: true
           path: ${{ runner.temp }}/outbox/feature/
           retention-days: 1
           if-no-files-found: ignore
@@ -148,7 +149,8 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: corpus-reference-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.grammar }}-copy-${{ matrix.copy }}
+          name: corpus-reference-${{ github.run_id }}-${{ matrix.grammar }}-copy-${{ matrix.copy }}
+          overwrite: true
           path: |
             ${{ runner.temp }}/corpus-reference/
             !${{ runner.temp }}/corpus-reference/corpora/*/**
@@ -173,7 +175,7 @@ jobs:
           pnpm run build:packages
       - uses: actions/download-artifact@v4
         with:
-          pattern: corpus-reference-${{ github.run_id }}-${{ github.run_attempt }}-*-copy-*
+          pattern: corpus-reference-${{ github.run_id }}-*-copy-*
           path: ${{ runner.temp }}/copies
       - name: Summarize every copy that finished
         shell: bash
@@ -197,5 +199,5 @@ jobs:
       contents: write
     uses: ./.github/workflows/benchmark-store.yml
     with:
-      prefix: corpus-reference-bundles-${{ github.run_id }}-${{ github.run_attempt }}-
+      prefix: corpus-reference-bundles-${{ github.run_id }}-
       trees: feature
