@@ -33,8 +33,7 @@ export type OptionArm =
 	| { readonly form: 'kind'; readonly member: string }
 	| { readonly form: 'nameless'; readonly id: number }
 	| { readonly form: 'blank' }
-	| { readonly form: 'delimiter'; readonly text: string }
-	| { readonly form: 'text'; readonly text: string };
+	| { readonly form: 'delimiter'; readonly text: string };
 
 export type HintAlias = 'WhitespaceKindId' | 'LayoutKindId';
 

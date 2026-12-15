@@ -13,7 +13,7 @@ const written = async (input: ConstsEmitInput): Promise<string> => {
 const input: ConstsEmitInput = {
 	interiors: [
 		{ kind: 'comment', regex: '^;(?<content>(?:[^\\x0A]*))$', slots: [{ name: 'content', propertyName: 'content' }] },
-		{ kind: 'raw_string', regex: "^'(?<flag>x)?é(?<content>.*)$", slots: [{ name: 'flag', propertyName: 'flag', flag: true }, { name: 'content', propertyName: 'content' }] }
+		{ kind: 'raw_string', regex: "^'(?<flag>x)?é\u0000\u001f(?<content>.*)$", slots: [{ name: 'flag', propertyName: 'flag', flag: true }, { name: 'content', propertyName: 'content' }] }
 	],
 	innerKinds: ['block', 'program'],
 	bitflags: [
@@ -27,7 +27,8 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the consts module through the 
 		const text = await written(input);
 		expect(text).toContain("import type { TokenInterior } from '@sittir/common/utils';");
 		expect(text).toContain("comment: { regex: '^;(?<content>(?:[^\\\\x0A]*))$', slots: [{ name: 'content', propertyName: 'content' }] }");
-		expect(text).toContain('\\u00e9');
+		expect(text).toContain('\\u00e9\\u0000\\u001f');
+		expect(text.split('').some((unit) => unit < ' ' && unit !== '\n' && unit !== '\t')).toBe(false);
 		expect(text).toContain("{ name: 'flag', propertyName: 'flag', flag: true }");
 		expect(text).toMatch(/\} as const satisfies \{\s*readonly \[kind: string\]: TokenInterior;?\s*\};/);
 		expect(text).toContain("export const INNER_SITES: ReadonlySet<string> = new Set<string>(['block', 'program']);");

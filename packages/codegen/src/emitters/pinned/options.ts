@@ -21,12 +21,10 @@ export function emitOptions(builders: B, input: OptionsEmitInput, pin: string): 
 				return t.literalType(t.number.decimal(String(arm.id)));
 			case 'blank':
 				return t.literalType(t.null);
-			case 'delimiter': {
+			default: {
 				const [qualifier, name] = arm.text.split('.') as [string, string];
 				return qualified(qualifier, name) as unknown as TypeNode;
 			}
-			default:
-				return arm.text;
 		}
 	};
 	const hintType = (hint: HintBody | HintLeaf): TypeNode => {

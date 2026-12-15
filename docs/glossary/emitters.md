@@ -11184,7 +11184,7 @@ The return carries, beside the module text, `entryRows`: every `ir` path whose e
 
 ### `packages/codegen/src/emitters/options.ts::optionArmOf`
 
-Resolves a preference arm to its `OptionArm`: a kind arm to the member of its catalog entry (or its numeric id when the entry has no name), the blank arm to `blank`, a delimiter bitflag member to `delimiter`, any other kindless arm to `text`. A kind with no catalog entry is a build error, never a string fallback.
+Resolves a preference arm to its `OptionArm`: a kind arm to the member of its catalog entry (or its numeric id when the entry has no name), the blank arm to `blank`, a delimiter bitflag member to `delimiter`. A kind with no catalog entry, and a kindless arm that is neither blank nor a delimiter member, is a build error, never a string fallback.
 
 ### `packages/codegen/src/emitters/options.ts::ArmResolver`
 
@@ -11192,7 +11192,7 @@ What `deriveAddressTables` resolves each preference arm with, so a caller can su
 
 ### `packages/codegen/src/emitters/options.ts::optionArmText`
 
-The single printer of an `OptionArm` as type text: `TSKindId.<member>`, the numeric id, `null` for blank, or the arm's own text. Every spelling of an option value, in `types.ts` and in the options module's input, goes through it.
+The single printer of an `OptionArm` as type text: `TSKindId.<member>`, the numeric id, `null` for blank, or the delimiter member's text. Every spelling of an option value, in `types.ts` and in the options module's input, goes through it.
 
 ### `packages/codegen/src/emitters/options.ts::optionArmsText`
 
@@ -14604,7 +14604,7 @@ The emit input of `src/backend.ts`.
 
 ### `packages/codegen/src/emitters/inputs/consts-options.ts::OptionArm`
 
-One value an option may take, as a fact: a kind by its `member`, a kind with no name by its `id`, `blank`, a delimiter bitflag member, or other text. The form says which import the written module needs.
+One value an option may take, as a fact: a kind by its `member`, a kind with no name by its `id`, `blank`, or a delimiter bitflag member. The form says which import the written module needs; an arm of any other kind is refused where it is resolved.
 
 ### `packages/codegen/src/emitters/inputs/consts-options.ts::HintAlias`
 

@@ -31,6 +31,13 @@ describe('the portable build emitter writes text past ASCII as escapes', () => {
 		expect(evaluated(out)).toBe(TEXT);
 	});
 
+	it('writes a control character as an escape, never as the raw byte', () => {
+		const text = 'a\u0000b\u001fc\u007fd';
+		const out = String(stringOf(printing, text));
+		expect(out.split('').some((unit) => unit < ' ')).toBe(false);
+		expect(evaluated(out)).toBe(text);
+	});
+
 	it('writes a pattern past ASCII as an ASCII RegExp of the same source and flags', () => {
 		const out = String(regexOf(printing, PATTERN));
 		expect(isAscii(out), out).toBe(true);

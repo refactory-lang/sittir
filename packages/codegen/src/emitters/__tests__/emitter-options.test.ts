@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { deriveAddressTables, hintEmitterOf, hintText, type ArmResolver } from '../options.ts';
+import { deriveAddressTables, hintEmitterOf, hintText, optionArmOf, type ArmResolver } from '../options.ts';
 import type { OptionArm } from '../inputs/consts-options.ts';
 import type { PreferenceArm, SitePreference } from '../../compiler/model/site-preferences.ts';
 import { parseSpacingAddress, siteKey, spacingLabelOf } from '../../dsl/primitives/spacing.ts';
 import type { SpacingAddress } from '@sittir/model/spacing';
 import { makeSiteKindsNodeMap } from '../../__tests__/helpers/node-map-fixtures.ts';
 
-const armType: ArmResolver = (arm) => (arm.kind === undefined ? (arm.value.startsWith('Delimiter.') ? { form: 'delimiter', text: arm.value } : { form: 'text', text: arm.value }) : { form: 'kind', member: arm.kind });
+const armType: ArmResolver = (arm) => (arm.kind === undefined ? { form: 'delimiter', text: arm.value } : { form: 'kind', member: arm.kind });
 const SPACING = ['tight', 'space', 'newline'].map((k) => ({ value: k, kind: k }));
 
 function spacing(kind: string, slot: string, spacingAddress: SpacingAddress, defaultArm = 'space'): SitePreference {
@@ -73,6 +73,24 @@ describe('hintEmitterOf', () => {
 		const edge: SitePreference = { kind: 'block', slot: 'block', address: 'block_before', label: 'block_before', arms: WHITESPACE, defaultArm: 'tight', source: 'spacing', spacing: { at: 'seam', token: 'block', side: 'before' } };
 		const hints = hintEmitterOf(deriveAddressTables([edge], kindEntries, makeSiteKindsNodeMap([edge]), armType, new Map()), kindEntries, { whitespaceType, layoutType }, new Set(['block']));
 		expect(hints.roots.map((r) => [r.key, hintText(r.body)])).toEqual([['block', '{ readonly before?: LayoutKindId }']]);
+	});
+});
+
+describe('optionArmOf', () => {
+	const entries = [{ id: 1, kind: 'semi', member: 'Semi' }, { id: 2, kind: 'anon', member: 'Anon', nameless: true }];
+
+	it('resolves a kind to its member, a nameless kind to its id, the blank arm and a delimiter member', () => {
+		const armOf = optionArmOf(entries as never);
+		expect([armOf({ value: ';', kind: 'semi' }), armOf({ value: 'x', kind: 'anon' }), armOf({ value: 'blank' }), armOf({ value: 'Delimiter.Trailing' })]).toEqual([
+			{ form: 'kind', member: 'Semi' },
+			{ form: 'nameless', id: 2 },
+			{ form: 'blank' },
+			{ form: 'delimiter', text: 'Delimiter.Trailing' }
+		]);
+	});
+
+	it('refuses a kindless arm that is neither blank nor a delimiter member, naming the arm', () => {
+		expect(() => optionArmOf(entries as never)({ value: 'TSKindId.Program' })).toThrow("arm 'TSKindId.Program' names no kind");
 	});
 });
 

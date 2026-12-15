@@ -26,7 +26,12 @@ export function optionArmOf(kindEntries: readonly KindEnumEntry[]): ArmResolver 
 	return (arm) => {
 		if (arm.kind === undefined) {
 			if (arm.value === BLANK_ARM) return { form: 'blank' };
-			return isDelimiterArm(arm.value) ? { form: 'delimiter', text: arm.value } : { form: 'text', text: arm.value };
+			if (isDelimiterArm(arm.value)) return { form: 'delimiter', text: arm.value };
+			throw emitShapeFailure({
+				code: 'option-arm-kind-unknown',
+				ownerKind: arm.value,
+				message: `options: arm '${arm.value}' names no kind and is neither blank nor a delimiter member`
+			});
 		}
 		const entry = findEntryForKindName(kindEntries, arm.kind);
 		if (entry === undefined)
