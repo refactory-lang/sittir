@@ -30,6 +30,8 @@ const node = (kind: string, slots: readonly ModelSlot[] = [], subtypes: readonly
 	layout: false,
 	seated: false,
 	anon: false,
+	hidden: false,
+	clone: false,
 	defaultSubtype: null,
 	slots,
 	subtypes,

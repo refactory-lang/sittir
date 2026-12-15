@@ -11,8 +11,7 @@ import {
 	coerceMixedEnumStorage,
 	delegate,
 	listStorage,
-	rejectBareText,
-	rejectKeywordText
+	rejectBareText
 } from '../src/utils.ts';
 
 describe('bindRuntime', () => {
@@ -46,12 +45,6 @@ describe('grammar-free runtime helpers', () => {
 		expect(() => rejectBareText([built, 'x'], 'f', 'a leaf')).toThrow("expected a leaf, or the default engine's builder, which takes loose input");
 		expect(() => rejectBareText(1n, 'f', 'a leaf')).toThrow('f: a strict factory takes a built node, not a bigint');
 		expect(rejectBareText(7, 'f', 'a leaf')).toBe(7);
-	});
-
-	it("rejectKeywordText refuses a word leaf spelling the slot's keyword", () => {
-		expect(rejectKeywordText({ $type: 7, $text: 'x' }, 'f', 7, ['fn'])).toEqual({ $type: 7, $text: 'x' });
-		expect(() => rejectKeywordText({ $type: 7, $text: 'fn' }, 'f', 7, ['fn'])).toThrow("f: 'fn' is this slot's keyword");
-		expect(rejectKeywordText({ $type: 8, $text: 'fn' }, 'f', 7, ['fn'])).toEqual({ $type: 8, $text: 'fn' });
 	});
 
 	it('admitAliasContent builds the alias whose storage holds the id', () => {

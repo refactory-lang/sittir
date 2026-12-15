@@ -10,3 +10,13 @@ export const EMPTY_VOCABULARY: Vocabulary = {
 	featuresOf: () => new Set(),
 	composedAs: () => EMPTY_VOCABULARY
 };
+
+export const flagVocabulary = (...flags: readonly string[]): Vocabulary => {
+	const built: Vocabulary = {
+		...EMPTY_VOCABULARY,
+		flags: new Set(flags),
+		slots: () => new Map(flags.map((flag) => [flag, { optional: true, flag: true }])),
+		composedAs: () => built
+	};
+	return built;
+};

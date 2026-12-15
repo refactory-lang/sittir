@@ -113,28 +113,27 @@ export const TOKEN_INTERIORS = {
 			'^(?<content>0(?:x|X)\\.(?:[0-9a-fA-F])(?:(?:_)?(?:[0-9a-fA-F]))*(?:p|P)(?:(?:\\+|-))?(?:[0-9])(?:(?:_)?(?:[0-9]))*)i$',
 		slots: [{ name: 'content', propertyName: 'content' }]
 	},
-	rune_literal_arm1: { regex: "^'(?<content>(?:[^'\\\\]))'$", slots: [{ name: 'content', propertyName: 'content' }] },
-	rune_literal_arm2_arm1: {
-		regex: "^'(?<content>\\\\x(?:[0-9a-fA-F])(?:[0-9a-fA-F]))'$",
+	rune_literal_escaped_big_u: {
+		regex: "^'\\\\(?<content>(?:U[0-9a-fA-F]{8}))'$",
 		slots: [{ name: 'content', propertyName: 'content' }]
 	},
-	rune_literal_arm2_arm2: {
-		regex: "^'(?<content>\\\\(?:[0-7])(?:[0-7])(?:[0-7]))'$",
-		slots: [{ name: 'content', propertyName: 'content' }]
-	},
-	rune_literal_arm2_arm3: {
-		regex: "^'(?<content>\\\\u(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F]))'$",
-		slots: [{ name: 'content', propertyName: 'content' }]
-	},
-	rune_literal_arm2_arm4: {
-		regex:
-			"^'(?<content>\\\\U(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F]))'$",
-		slots: [{ name: 'content', propertyName: 'content' }]
-	},
-	rune_literal_arm2_arm5: {
+	rune_literal_escaped_char: {
 		regex: "^'\\\\(?<content>a|b|f|n|r|t|v|\\\\|'|\")'$",
 		slots: [{ name: 'content', propertyName: 'content' }]
-	}
+	},
+	rune_literal_escaped_hex_byte: {
+		regex: "^'\\\\(?<content>(?:x[0-9a-fA-F]{2}))'$",
+		slots: [{ name: 'content', propertyName: 'content' }]
+	},
+	rune_literal_escaped_little_u: {
+		regex: "^'\\\\(?<content>(?:u[0-9a-fA-F]{4}))'$",
+		slots: [{ name: 'content', propertyName: 'content' }]
+	},
+	rune_literal_escaped_octal_byte: {
+		regex: "^'\\\\(?<content>(?:[0-7]{3}))'$",
+		slots: [{ name: 'content', propertyName: 'content' }]
+	},
+	rune_literal_plain: { regex: "^'(?<content>(?:[^'\\\\]))'$", slots: [{ name: 'content', propertyName: 'content' }] }
 } as const satisfies { readonly [kind: string]: TokenInterior };
 
 /** The kinds whose template renders an inner side, where an empty node of the kind holds its trivia. */

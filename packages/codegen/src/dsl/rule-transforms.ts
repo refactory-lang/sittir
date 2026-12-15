@@ -482,6 +482,21 @@ export function liftAliasedHiddenRuleBodies<R extends AnyRule>(rules: Record<str
 
 export type DisplayFamilies = ReadonlyMap<string, ReadonlySet<string>>;
 
+export function shownDisplaysOf<R extends AnyRule>(rules: Readonly<Record<string, R>>): ReadonlyMap<string, ReadonlySet<string>> {
+	const walker = new SyntacticRuleWalker<R>();
+	const shown = new Map<string, Set<string>>();
+	for (const rule of Object.values(rules)) {
+		walker.fold(rule, shown, (acc, r) => {
+			const alias = r as unknown as NamedAliasShape<R>;
+			if (alias.type !== ALIAS || alias.named !== true || !alias.value || alias.content.type !== SYMBOL) return acc;
+			const symbol = (alias.content as unknown as { name: string }).name;
+			acc.set(symbol, (acc.get(symbol) ?? new Set()).add(alias.value));
+			return acc;
+		});
+	}
+	return shown;
+}
+
 export interface OverloadedDisplayCtx {
 	readonly symbols: SymbolSource;
 	readonly families: DisplayFamilies;

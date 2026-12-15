@@ -451,7 +451,15 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
         let (node, _) = held(field.ty).ok_or_else(|| syn::Error::new_spanned(field.ty, "an envelope's content holds a `SlotValue<…>`"))?;
         quote!(#accepts.then(|| <#node as ::sittir_core::arena::RecordCells>::shape(kind)).flatten())
     } else {
-        quote!(#accepts.then_some(::sittir_core::arena::RecordShape { words: #words, cells: &[#(#cells),*], order: &[#(#order),*], edges: [&[#(#before),*], &[#(#after),*]], own_text: #own_text }))
+        quote!(#accepts.then_some({
+            const UNRANKED: ::sittir_core::arena::RecordShape = ::sittir_core::arena::RecordShape { words: #words, cells: &[#(#cells),*], order: &[#(#order),*], edges: [&[#(#before),*], &[#(#after),*]], own_text: #own_text, ranks: &[] };
+            const RANKS: [u32; #words as usize] = {
+                let mut ranks = [0; #words as usize];
+                UNRANKED.rank_words(&mut ranks);
+                ranks
+            };
+            ::sittir_core::arena::RecordShape { ranks: &RANKS, ..UNRANKED }
+        }))
     };
     let refusal = format!(
         "`{ident}`, of kind `{}`, has a record of {words} words, header included, past `sittir_core::types::NodeId::SITE_WORDS`, the most words a record takes in arena storage, where a node's name gives a cell's word `NodeId::WORD_BITS` bits: give the kind fewer cells, or widen `NodeId::WORD_BITS`",
@@ -573,7 +581,12 @@ pub fn choice(ident: &Ident, attrs: &KindAttrs, variants: &[WireVariant<'_>]) ->
         quote!(#inner: ::sittir_core::arena::RecordView<'a, __T>,)
     });
     let refused = malformed("choice cell");
-    let payload_types = payloads.iter().map(|(_, ty)| ty);
+    let shape_arms = variants.iter().filter_map(|variant| {
+        let ty = variant.payload?;
+        let kinds = &variant.claims;
+        (!kinds.is_empty()).then(|| quote!(#(#kinds)|* => <#ty as ::sittir_core::arena::RecordCells>::shape(kind),))
+    }).collect::<Vec<_>>();
+    let searched_types = variants.iter().filter(|variant| variant.claims.is_empty()).filter_map(|variant| variant.payload);
     let listed_types = payloads.iter().map(|(_, ty)| ty);
     Ok(gated(&quote! {
         #declaration
@@ -585,8 +598,12 @@ pub fn choice(ident: &Ident, attrs: &KindAttrs, variants: &[WireVariant<'_>]) ->
                 let _ = (kind, named);
                 false #(|| <#listed_types as ::sittir_core::arena::RecordCells>::listed(kind, named))*
             }
+            #[deny(unreachable_patterns)]
             fn shape(kind: ::sittir_core::types::KindId) -> ::core::option::Option<::sittir_core::arena::RecordShape> {
-                ::core::option::Option::None #(.or_else(|| <#payload_types as ::sittir_core::arena::RecordCells>::shape(kind)))*
+                match kind {
+                    #(#shape_arms)*
+                    _ => ::core::option::Option::None #(.or_else(|| <#searched_types as ::sittir_core::arena::RecordCells>::shape(kind)))*,
+                }
             }
         }
         impl<'a, __T> ::sittir_core::arena::RecordView<'a, __T> for #view
@@ -862,7 +879,8 @@ mod tests {
         .expect("expands");
         let claims = "(kind == kind::FUNCTION_ITEM || kind == kind::METHOD)";
         assert!(has(&out, &format!("fn claims(kind: ::sittir_core::types::KindId) -> bool {{ {claims} }}")));
-        assert!(has(&out, &format!("{claims}.then_some(::sittir_core::arena::RecordShape {{ words: 3u32, cells:")));
+        assert!(has(&out, &format!("{claims}.then_some({{ const UNRANKED: ::sittir_core::arena::RecordShape = ::sittir_core::arena::RecordShape {{ words: 3u32, cells:")));
+        assert!(has(&out, "const RANKS: [u32; 3u32 as usize] = { let mut ranks = [0; 3u32 as usize]; UNRANKED.rank_words(&mut ranks); ranks }; ::sittir_core::arena::RecordShape { ranks: &RANKS, ..UNRANKED }"));
         assert!(has(&out, &format!("::sittir_core::arena::Cell::Child {{ kind, at, changed }} if {claims} =>")));
         assert!(has(&out, "__layout: layout, __words: words, __at: at, kind: kind,"));
         assert!(has(&out, "fn kind(&self) -> KindId { self.kind }"));
@@ -961,10 +979,27 @@ mod tests {
         .expect("expands");
         assert!(has(&out, "pub enum PatternNodeRecord<'a> { Identifier(<IdentifierNode as ::sittir_core::arena::HasRecord>::Record<'a>), TuplePattern(<Box<TuplePatternNode> as ::sittir_core::arena::HasRecord>::Record<'a>), Wildcard(::sittir_core::options::Edges), SelfArm, Blank, Verbatim(<VerbatimNode as ::sittir_core::arena::HasRecord>::Record<'a>), }"));
         assert!(has(&out, "impl ::sittir_core::arena::HasRecord for PatternNode { type Record<'a> = PatternNodeRecord<'a>; }"));
+        assert!(has(&out, "#[deny(unreachable_patterns)] fn shape(kind: ::sittir_core::types::KindId) -> ::core::option::Option<::sittir_core::arena::RecordShape> { match kind { kind::IDENTIFIER => <IdentifierNode as ::sittir_core::arena::RecordCells>::shape(kind), kind::TUPLE_PATTERN => <Box<TuplePatternNode> as ::sittir_core::arena::RecordCells>::shape(kind), _ => ::core::option::Option::None.or_else(|| <VerbatimNode as ::sittir_core::arena::RecordCells>::shape(kind)), } }"));
         assert!(has(&out, "if [kind::WILDCARD, kind::OTHER].contains(&kind) { return ::core::result::Result::Ok(Self::Wildcard(ctx.prepared().unit_edges(site))); }"));
         assert!(has(&out, "if [kind::SELF].contains(&kind) { return ::core::result::Result::Ok(Self::SelfArm); }"));
         assert!(has(&out, "if kind == ::sittir_core::types::KindId::BLANK { return ::core::result::Result::Ok(Self::Blank); }"));
         assert!(has(&out, "if <<Box<TuplePatternNode> as ::sittir_core::arena::HasRecord>::Record<'a> as ::sittir_core::arena::RecordView<'a, __T>>::claims(kind) { return <<Box<TuplePatternNode> as ::sittir_core::arena::HasRecord>::Record<'a> as ::sittir_core::arena::RecordView<'a, __T>>::from_cell(ctx, cell, site).map(Self::TuplePattern); }"));
+    }
+
+    #[test]
+    fn a_kind_two_variants_claim_is_matched_by_both_so_the_compiler_refuses_the_second() {
+        let out = expand(&parse_quote! {
+            #[node(choice, view = PatternNodeRecord)]
+            pub enum PatternNode {
+                #[kind(kind::IDENTIFIER)]
+                Identifier(IdentifierNode),
+                #[kind(kind::IDENTIFIER, kind::TUPLE_PATTERN)]
+                TuplePattern(TuplePatternNode),
+            }
+        })
+        .expect("expands");
+        assert!(has(&out, "#[deny(unreachable_patterns)] fn shape(kind: ::sittir_core::types::KindId)"));
+        assert!(has(&out, "match kind { kind::IDENTIFIER => <IdentifierNode as ::sittir_core::arena::RecordCells>::shape(kind), kind::IDENTIFIER | kind::TUPLE_PATTERN => <TuplePatternNode as ::sittir_core::arena::RecordCells>::shape(kind),"));
     }
 
     #[test]

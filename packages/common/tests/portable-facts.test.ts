@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildsOnlyItem, portablePathHasFacts, readableEntries, tokenKind } from '../src/portable/facts.ts';
+import { buildsOnlyItem } from '@sittir/model/portable-seats';
+import { portablePathHasFacts, readableEntries, tokenKind } from '../src/portable/facts.ts';
 import type { PortableSeat, PortableSlotRoute } from '@sittir/types';
 
 describe('portablePathHasFacts', () => {

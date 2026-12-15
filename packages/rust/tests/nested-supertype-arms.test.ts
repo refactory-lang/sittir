@@ -26,17 +26,17 @@ describe('the nested escaped char literal supertype', () => {
 	});
 
 	it('resolves an unnamed escaped call through its simple default', () => {
-		expect(rs.build.charLiteral.escaped('\\n').$render()).toBe("'\\n'");
-		expect(rs.build.charLiteralEscaped('\\t').$render()).toBe("'\\t'");
+		expect(rs.build.charLiteral.escaped('n').$render()).toBe("'\\n'");
+		expect(rs.build.charLiteralEscaped('t').$render()).toBe("'\\t'");
 	});
 
 	it('reaches each nested arm by name, under every mount path', () => {
-		expect(rs.build.charLiteral.escaped.simple('\\n').$render()).toBe("'\\n'");
-		expect(rs.build.charLiteral.escaped.unicodeFixed('\\u0041').$render()).toBe("'\\u0041'");
-		expect(rs.build.charLiteral.escaped.unicodeBraced('\\u{41}').$render()).toBe("'\\u{41}'");
-		expect(rs.build.charLiteral.escaped.hex('\\x41').$render()).toBe("'\\x41'");
-		expect(rs.build.literal.char.escaped('\\n').$render()).toBe("'\\n'");
-		expect(rs.build.literalPattern.char.escaped.hex('\\x41').$render()).toBe("'\\x41'");
+		expect(rs.build.charLiteral.escaped.simple('n').$render()).toBe("'\\n'");
+		expect(rs.build.charLiteral.escaped.unicodeFixed('u0041').$render()).toBe("'\\u0041'");
+		expect(rs.build.charLiteral.escaped.unicodeBraced('u{41}').$render()).toBe("'\\u{41}'");
+		expect(rs.build.charLiteral.escaped.hex('x41').$render()).toBe("'\\x41'");
+		expect(rs.build.literal.char.escaped('n').$render()).toBe("'\\n'");
+		expect(rs.build.literalPattern.char.escaped.hex('x41').$render()).toBe("'\\x41'");
 	});
 
 	it('reads each arm back as its own kind', () => {

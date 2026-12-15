@@ -72,7 +72,11 @@ export function flagPlansOf(input: FlagPlansInput): Map<string, QueryPlan | null
 			steps.reduceRight<QueryPlan>((inner, step) => ({ op: 'child', ...subjectAt(route.name, step), ...(step.anchor === undefined ? {} : { anchor: step.anchor }), of: inner }), of);
 		if (route.route === 'delimiter') {
 			const stamped: QueryPlan = { op: 'delimiter', delimiter: route.delimiter };
-			return into(route.path ?? [], route.items === undefined ? stamped : { op: 'and', of: [stamped, { op: 'count', min: 2, ...subjectAt(route.name, route.items) }] });
+			if (route.items === undefined) return into(route.path ?? [], stamped);
+			const items = subjectAt(route.name, route.items);
+			const two: QueryPlan = { op: 'count', min: 2, ...items };
+			const lone = route.singleElementNoTrailingKinds;
+			return into(route.path ?? [], { op: 'and', of: [stamped, lone === undefined ? two : { op: 'or', of: [two, { op: 'is', types: lone.flatMap(typesOf), ...items }] }] });
 		}
 		if (route.path === undefined) return refuse(route.name, 'its route reaches no slot');
 		const last = route.path.at(-1) ?? refuse(route.name, 'its route has no step');

@@ -357,6 +357,7 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 	for (const c of claims)
 		if (
 			c.refinement === null &&
+			c.part === undefined &&
 			c.kind !== null &&
 			c.kind !== WILDCARD &&
 			c.toplevel &&
@@ -428,6 +429,10 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 	const mintedLiterals: { c: RefinedClaim; kind: string; literal: LiteralText; row: string }[] = [];
 	for (const c of claims) {
 		const row = `${c.kind ?? '(group)'} → ${c.vocab}`;
+		if (c.part !== undefined) {
+			realizedByParent.push(row);
+			continue;
+		}
 		const kind = c.kind;
 		const literal = c.refines === null && kind !== null && kind !== WILDCARD ? literalClaimOf(c) : undefined;
 		if (literal !== undefined && kind !== null) {

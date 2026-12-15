@@ -14,6 +14,7 @@ import {
 	delimiterMembersFor,
 	isNodeRef,
 	isRequired,
+	isFixedTextLeaf,
 	isTerminalValue,
 	storageKindOfRef,
 	type AssembledNode,
@@ -22,7 +23,7 @@ import {
 } from './node-map.ts';
 import { spacingSitesOf, type EdgeArm, type RenderRules, type SeatedChild } from './render-rules.ts';
 import { readOptionsBlock, runDeclarationsOf, type OptionsConfig } from '../../dsl/wire/options-block.ts';
-import { addressSegments, addressSites, matchAddress, resolveLabels } from './site-addresses.ts';
+import { addressSegments, addressSites, matchAddress, optionSlotsOf, optionTargetOf, resolveLabels } from './site-addresses.ts';
 import { supertypeMembersByDisplayName } from './supertype-members.ts';
 import { RUN_SEGMENT, type PreferenceSegment } from '../../dsl/primitives/preference-path.ts';
 import type { SpacingAddress } from '@sittir/model/spacing';
@@ -31,6 +32,7 @@ import { displayNameOf, displayNameOfEntry, displayOfParserName, displayedKinds 
 const UNDECLARED_ARM = '';
 export const BLANK_ARM = 'blank';
 export const OPTION_DECLARATION_CANDIDATE_AND_SPACING_SITE = 'option-declaration-candidate-and-spacing-site';
+export const OPTION_ARM_HOLDS_CONTENT = 'option-arm-holds-content';
 
 export function admitsArm(site: { readonly arms: readonly PreferenceArm[] }, arm: string): boolean {
 	return site.arms.some((candidate) => candidate.value === arm);
@@ -103,6 +105,7 @@ interface ResolvedPreferences {
 
 export function registerOptions(config: SitePreferencesConfig): void {
 	const { sites, registrations } = resolveSitePreferences(config, false);
+	for (const { site, mode } of registrations) if (mode === 'choice') refuseArmHoldingContent(config.nodeMap, site);
 	for (const { site, arm, mode } of registrations) registerSlot(config.nodeMap, site, arm, mode);
 	for (const site of sites) {
 		const list = listOf(config.nodeMap, site);
@@ -167,12 +170,6 @@ function siteIdOf(site: Pick<SiteCandidate, 'kind' | 'address'>): string {
 function listOf(nodeMap: NodeMap, site: Pick<SiteCandidate, 'kind'>): AssembledList | undefined {
 	const nodeStorage = storageNodeOf(nodeMap.nodes.get(site.kind));
 	return nodeStorage instanceof AssembledList ? nodeStorage : undefined;
-}
-
-function optionTargetOf(nodeMap: NodeMap, site: Pick<SiteCandidate, 'kind' | 'slot'>): AssembledSupertype | AssembledNonterminal | undefined {
-	const nodeStorage = storageNodeOf(nodeMap.nodes.get(site.kind));
-	if (nodeStorage instanceof AssembledSupertype) return nodeStorage;
-	return nodeStorage instanceof AbstractAssembledCompound ? nodeStorage.slots.find((candidate) => candidate.name === site.slot) : undefined;
 }
 
 function ownsLayout(node: AssembledNode | undefined): boolean {
@@ -306,6 +303,7 @@ function withDeclaredArms(
 		config.nodeMap
 	);
 	const membersOf = supertypeMembersByDisplayName(config.nodeMap);
+	const optionSlot = optionSlotsOf(config.nodeMap);
 
 	const armOfLabel = new Map(declarations.map((declaration) => [declaration.path, declaration.arm]));
 	const mixed: EmitShapeFailure[] = [];
@@ -313,7 +311,7 @@ function withDeclaredArms(
 		...declarations.map((declaration) => ({ address: declaration.path, arm: declaration.arm })),
 		...labels.map((label) => ({ address: label.address, arm: armOfLabel.get(label.label)! }))
 	]) {
-		const hits = matchAddress(addressSegments(address), addressed, membersOf);
+		const hits = matchAddress(addressSegments(address), addressed, membersOf, optionSlot);
 		if (hits.length > 0 && !hits.some((site) => admitsArm(site, arm))) {
 			throw emitShapeFailure({ code: 'option-site-invalid', message: 
 				`options: '${address}' is '${arm}', which no site it names admits (${[...new Set(hits.flatMap((site) => site.arms.map((a) => a.value)))].join(', ')})`
@@ -328,7 +326,7 @@ function withDeclaredArms(
 	const out = [...sites];
 	const registrations: OptionRegistration[] = [];
 	const addresses = new Map<string, string>();
-	for (const [index, { arm, origin, address: declaredAt }] of resolveLabels(declarations, labels, addressed, membersOf, requireHit)) {
+	for (const [index, { arm, origin, address: declaredAt }] of resolveLabels(declarations, labels, addressed, membersOf, requireHit, optionSlot)) {
 		const site = addressed[index]!;
 		addresses.set(siteIdOf(site), declaredAt);
 		if (!admitsArm(site, arm)) continue;
@@ -354,6 +352,25 @@ function candidateAndSpacingSite(address: string, candidate: SiteCandidate, spac
 		proposal: `Write a declaration that names only ${choice}, and another for the spacing site.`,
 		details: { address, option: choice, spacingSite: spacing.address }
 	};
+}
+
+function refuseArmHoldingContent(nodeMap: NodeMap, site: SiteCandidate): void {
+	const target = optionTargetOf(nodeMap, site);
+	if (target === undefined || target instanceof AssembledSupertype) return;
+	const at = target.values.findIndex((value) => {
+		const node = isNodeRef(value) ? nodeMap.nodes.get(storageKindOfRef(value.node)) : undefined;
+		return node !== undefined && !isFixedTextLeaf(node);
+	});
+	if (at < 0) return;
+	const option = `${displayNameOf(site.kind, nodeMap)}.${site.slot}`;
+	const arm = site.arms[at]?.value;
+	throw emitShapeFailure({
+		code: OPTION_ARM_HOLDS_CONTENT,
+		ownerKind: site.kind,
+		message: `options: ${option} chooses ${arm}, which holds content; an option chooses among spellings, and no default can be written for a node that holds content`,
+		proposal: `Declare no option on ${option}; its arms are forms of their own.`,
+		details: { option, arm }
+	});
 }
 
 function registerSlot(nodeMap: NodeMap, site: SiteCandidate, arm: string, mode: 'spelling' | 'choice'): void {

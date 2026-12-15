@@ -3,11 +3,5 @@
 	"compiling": ["python", "rust", "typescript"],
 	"vocabularyDisagreements": [],
 	"unroutedScope": [],
-	"stoppedAtClones": [
-		"python: constructor_declaration @declaration.function",
-		"typescript: constructor_declaration @declaration.member.method.private",
-		"typescript: constructor_declaration @declaration.member.method.protected",
-		"typescript: constructor_declaration @declaration.member.method.public",
-		"typescript: constructor_declaration @declaration.member.method"
-	]
+	"stoppedAtSplitCopies": []
 }

@@ -142,7 +142,7 @@ export function diagnoseGrammar(cfg: DiagnoseGrammarConfig): GrammarDiagnosis {
 			raw: evaluated,
 			enriched: stages?.enriched,
 			upstream: evaluated.stages?.raw.grammar,
-			authoredRules: evaluated.rules
+			authored: evaluated
 		}),
 		...conflictRecords(evaluated),
 		...dynamicPrecedenceRecords(evaluated),

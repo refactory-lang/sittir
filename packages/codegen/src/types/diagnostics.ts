@@ -60,16 +60,20 @@ export class EmitHaltedError extends Error {
 	}
 }
 
-export type PickDiagnosticCode =
-	| 'portable-pick-undecided'
-	| 'portable-form-product'
-	| 'portable-value-undecided'
-	| 'portable-owner-undecided'
-	| 'portable-token-ambiguous'
-	| 'portable-claim-unplaced'
-	| 'portable-kind-armless'
-	| 'portable-value-unshaped'
-	| 'portable-integer-partial'
-	| 'portable-presence-unflagged'
-	| 'portable-preset-stepless'
-	| 'portable-narrowing-intersected';
+export const PICK_DIAGNOSTIC_CODES = [
+	'portable-pick-undecided',
+	'portable-form-product',
+	'portable-value-undecided',
+	'portable-owner-undecided',
+	'portable-token-ambiguous',
+	'portable-claim-unplaced',
+	'portable-kind-armless',
+	'portable-kind-unclaimed',
+	'portable-value-unshaped',
+	'portable-integer-partial',
+	'portable-presence-unflagged',
+	'portable-preset-stepless',
+	'portable-narrowing-intersected'
+] as const;
+
+export type PickDiagnosticCode = (typeof PICK_DIAGNOSTIC_CODES)[number];

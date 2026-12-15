@@ -60,6 +60,19 @@ export function decideFinal(ratios: readonly number[], delta: number, seed: numb
 	return 'inconclusive';
 }
 
+const unproven = (decision: Decision, pairs: number, borrowed: boolean): boolean => decision === 'slower' && borrowed && pairs < PAIRS_MAX;
+
+export function settles(ratios: readonly number[], delta: number, borrowed: boolean): boolean {
+	const agreed = decidePairs(ratios, delta);
+	return agreed !== 'inconclusive' && !unproven(agreed, ratios.length, borrowed);
+}
+
+export function decideRow(ratios: readonly number[], delta: number, borrowed: boolean, seed: number): Decision {
+	const agreed = decidePairs(ratios, delta);
+	const decision = agreed === 'inconclusive' ? decideFinal(ratios, delta, seed) : agreed;
+	return unproven(decision, ratios.length, borrowed) ? 'inconclusive' : decision;
+}
+
 export function morePairs(done: number, decision: Decision): number {
 	if (decision !== 'inconclusive') return 0;
 	return Math.max(0, Math.min(PAIRS_STEP, PAIRS_MAX - done));

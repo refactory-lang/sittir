@@ -639,12 +639,12 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly arm2: typeof F.buildImaginaryLiteralArm9Arm2;
 		readonly arm3: typeof F.buildImaginaryLiteralArm9Arm3;
 	};
-	readonly runeLiteralArm2: typeof F.buildRuneLiteralArm2Arm1 & {
-		readonly arm1: typeof F.buildRuneLiteralArm2Arm1;
-		readonly runeLiteralArm2Arm2: typeof F.buildRuneLiteralArm2Arm2;
-		readonly arm3: typeof F.buildRuneLiteralArm2Arm3;
-		readonly arm4: typeof F.buildRuneLiteralArm2Arm4;
-		readonly arm5: Builders['buildRuneLiteralArm2Arm5'];
+	readonly runeLiteralEscaped: typeof F.buildRuneLiteralEscapedHexByte & {
+		readonly hexByte: typeof F.buildRuneLiteralEscapedHexByte;
+		readonly octalByte: typeof F.buildRuneLiteralEscapedOctalByte;
+		readonly littleU: typeof F.buildRuneLiteralEscapedLittleU;
+		readonly bigU: typeof F.buildRuneLiteralEscapedBigU;
+		readonly char: Builders['buildRuneLiteralEscapedChar'];
 	};
 	readonly simpleType: {
 		readonly identifier: typeof F.buildIdentifier;
@@ -677,9 +677,9 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly arm8: typeof F.buildImaginaryLiteralArm8;
 		readonly arm9: Overlay.Routes<Builders>['imaginaryLiteralArm9'];
 	};
-	readonly runeLiteral: typeof F.buildRuneLiteralArm1 & {
-		readonly arm1: typeof F.buildRuneLiteralArm1;
-		readonly arm2: Overlay.Routes<Builders>['runeLiteralArm2'];
+	readonly runeLiteral: typeof F.buildRuneLiteralPlain & {
+		readonly plain: typeof F.buildRuneLiteralPlain;
+		readonly escaped: Overlay.Routes<Builders>['runeLiteralEscaped'];
 	};
 	readonly type: {
 		readonly simple: Overlay.Routes<Builders>['simpleType'];
