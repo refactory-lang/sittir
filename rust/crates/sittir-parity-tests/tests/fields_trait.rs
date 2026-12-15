@@ -6,7 +6,7 @@ use sittir_core::layout::BodyLayout;
 use sittir_core::render::{render_to_string, Render, RenderResult, RenderSink, WhitespaceTable};
 use sittir_core::spacing::WordMatcher;
 use sittir_core::types::{ItemIndex, KindId};
-use sittir_core::view::{KindOf, KindTest, ListView, Slot, View};
+use sittir_core::view::{KindOf, KindTest, ListView, SeparatorSpacing, Slot, View};
 use sittir_core::{Node, SlotValue};
 use sittir_rust::render::{field_ids as field, kind_ids as kind};
 
@@ -72,11 +72,11 @@ fn render_function<N: FunctionFields + ?Sized>(node: &N, w: &mut dyn RenderSink)
     let parameters = ListView {
         items: node.parameters(),
         template: "({})",
-        before: KindId::BLANK,
+        before: SeparatorSpacing { stamped: None, site: None },
         token: ",",
-        after: KindId::BLANK,
+        after: SeparatorSpacing { stamped: None, site: None },
         leading: false,
-        trailing: false,
+        trailing: sittir_core::view::Trailing::No,
         head: None,
         tail: None,
         units: node.layout().list_units("_parameters"),

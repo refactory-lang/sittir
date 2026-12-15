@@ -1,5 +1,5 @@
 import { isPreference } from '../primitives/preference.ts';
-import { parsePreferencePath } from '../primitives/preference-path.ts';
+import { parsePreferencePath, RUN_SEGMENT } from '../primitives/preference-path.ts';
 
 export interface PathDeclaration {
 	readonly path: string;
@@ -61,4 +61,46 @@ export function readOptionsBlock(options: OptionsConfig, kinds: ReadonlySet<stri
 	}
 
 	return { declarations, labels, indent: isPreference(declaredIndent) ? declaredIndent.default : undefined };
+}
+
+export interface RunDeclaration {
+	readonly path: string;
+	readonly kind: string;
+	readonly slot: string;
+	readonly item: string;
+}
+
+export function runDeclarationsOf(declarations: readonly PathDeclaration[]): RunDeclaration[] {
+	return declarations.flatMap(({ path }) => {
+		const segments = parsePreferencePath(path);
+		if (!segments.some((segment) => segment.kind === 'name' && segment.name === RUN_SEGMENT)) return [];
+		const [kind, slot, item, run, side] = segments;
+		if (
+			segments.length !== 5 ||
+			kind?.kind !== 'name' ||
+			slot?.kind !== 'fieldName' ||
+			item?.kind !== 'kind-match' ||
+			run?.kind !== 'name' ||
+			run.name !== RUN_SEGMENT ||
+			side?.kind !== 'name' ||
+			side.name !== 'after'
+		) {
+			throw new Error(`options: '${path}': a run is declared as '<kind>/<slot>:/(<item kind>)/run/after'`);
+		}
+		return [{ path, kind: kind.name, slot: slot.name, item: item.name }];
+	});
+}
+
+export interface LayoutConfig {
+	readonly newline: 'lists';
+}
+
+export function listsMayBreak(layout: unknown): boolean {
+	if (layout === undefined) return false;
+	const entries = typeof layout === 'object' && layout !== null ? Object.entries(layout) : [];
+	const [first] = entries;
+	if (entries.length !== 1 || first?.[0] !== 'newline' || first[1] !== 'lists') {
+		throw new Error(`options: layout takes { newline: 'lists' }, not ${JSON.stringify(layout)}`);
+	}
+	return true;
 }

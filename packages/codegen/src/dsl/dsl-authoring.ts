@@ -10,6 +10,7 @@ import { spellings as spellingsImpl, type SpellingOptions, type SpellingRule } f
 import type { PatchMap } from './wire/wire.ts';
 import type { FieldRule, AliasRule, GrammarRule, SymbolRule, PrecRule, PrecLeftRule, PrecRightRule, PrecDynamicRule, ReservedRule, TokenRule, ImmediateTokenRule } from '@sittir/model/grammar-json';
 import type { AuthoringRule, ToGrammarRule } from '../grammar-shapes/authoring-rule.ts';
+import type { ExternalRole } from '../types/ir.ts';
 
 export { variant } from './primitives/variant.ts';
 export { group } from './primitives/group.ts';
@@ -46,7 +47,7 @@ interface AuthoringNewRule {
 export const rule = ruleImpl as unknown as AuthoringNewRule;
 
 interface AuthoringRole {
-	(symbol: SymbolRule<string>, roleName: 'indent' | 'dedent' | 'newline'): SymbolRule<string>;
+	(symbol: SymbolRule<string>, roleName: ExternalRole['role']): SymbolRule<string>;
 }
 export const role = roleImpl as unknown as AuthoringRole;
 

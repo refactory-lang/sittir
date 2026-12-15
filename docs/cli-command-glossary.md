@@ -68,6 +68,7 @@ Per-grammar raw pass/total counts for all four validators
 
 - `--isolate` — Run each grammar in a child process; attributes SIGSEGV to the last attempted kind (default: `false`)
 - `--node-storage <storage>` — Node backend: parsed/built objects (object), or arena views with record builders (arena) (default: `object`)
+- `--render-options <json>` — Render options every validator engine renders with, as a JSON object
 - `--_isolate-worker` — Internal: run as an isolation worker for a single grammar (default: `false`)
 
 **Example**
@@ -678,6 +679,25 @@ Time built trees in interleaved A/B process pairs under a fixed sampling policy,
 
 ```sh
 pnpm exec tsx packages/cli/src/cli.ts tool paired-refs <versions> [options]
+```
+
+### `tool paired-decide`
+
+Decide a finished paired run's rows again from its receipts and raw samples, under the runner's current sampling policy, without measuring anything
+
+**Arguments**
+
+- `run` (required) — The finished run's output directory (the run/ directory of its CI artifact)
+
+**Options**
+
+- `--output <dir>` — Where the summary decided again is written
+- `--seed <n>` — The bootstrap seed the run used (default: `1`)
+
+**Example**
+
+```sh
+pnpm exec tsx packages/cli/src/cli.ts tool paired-decide <run> [options]
 ```
 
 ### `tool rebuild-gaps`

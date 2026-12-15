@@ -23,17 +23,27 @@ export type NewlineOption<LineEnding extends string> = [LineEnding] extends [nev
 	? unknown
 	: { readonly layout?: { readonly newline?: LineEnding } };
 
-/** The `layout` group: the settings of the whole render, `indent` and `newline`. */
-export type LayoutOption<I extends string, IndentChar extends string, LineEnding extends string> = IndentOption<I, IndentChar> &
-	NewlineOption<LineEnding>;
+/** The column a line is kept within by breaking lists; unset, no list is broken. */
+export type WidthOption<Width extends boolean> = [Width] extends [true]
+	? { readonly layout?: { readonly width?: number } }
+	: unknown;
+
+/** The `layout` group: the settings of the whole render, `indent`, `newline` and `width`. */
+export type LayoutOption<I extends string, IndentChar extends string, LineEnding extends string, Width extends boolean = false> = IndentOption<
+	I,
+	IndentChar
+> &
+	NewlineOption<LineEnding> &
+	WidthOption<Width>;
 
 /**
  * A grammar's render options, derived from its `OptionsHintMap`: one optional
  * key per kind that has option sites, nested as the address trie is, plus the
  * `layout` group: the indentation unit when the grammar admits an indent
- * character, the line ending when it admits `_newline`. A plain
+ * character, the line ending when it admits `_newline`, the width when its
+ * lists may break. A plain
  * mapped type, so a kind's hint is resolved only when its key is read.
  */
-export type DerivedOptions<HintMap, IndentChar extends string = never, LineEnding extends string = never> = {
+export type DerivedOptions<HintMap, IndentChar extends string = never, LineEnding extends string = never, Width extends boolean = false> = {
 	readonly [K in keyof HintMap]?: OptionsHintOf<HintMap[K]>;
-} & LayoutOption<string, IndentChar, LineEnding>;
+} & LayoutOption<string, IndentChar, LineEnding, Width>;

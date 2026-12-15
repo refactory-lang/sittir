@@ -1221,6 +1221,18 @@ The node storage this process's validation engines read trees as. It is one sett
 
 Sets the run's node storage (`validationNodeStorage`), which `createNativeEngine` passes to each engine as `nodeStorage`. It refuses a change once an engine has loaded, since a cached engine reads its trees one way. `runCountsCli` calls it from `--node-storage`, and hands the same value to each isolate worker.
 
+### `packages/tools/src/validate/common.ts::ValidationRenderOptions`
+
+The render options a validation run passes to its engines: the `render` block `createEngine` takes.
+
+### `packages/tools/src/validate/common.ts::parseRenderOptions`
+
+The `--render-options` text as render options. It refuses text that is not JSON or not an object; the engine checks the keys.
+
+### `packages/tools/src/validate/common.ts::useValidationRenderOptions`
+
+Sets the render options every validation engine of the run renders with (`createNativeEngine`, `createStrictNativeEngine`), so a run can prove that a setting leaves every count unchanged. Like `useValidationNodeStorage`, it refuses a change once an engine has loaded. `runCountsCli` calls it from `--render-options`, and hands the same value to each isolate worker.
+
 ### `packages/tools/src/validate/common.ts::materializeBuildInput`
 
 A read tree as the plain data a validator hands to builders (`materialize`). Under arena storage, whose builders write records, the data holds the tree it was read from (`holdingTreeOf`), so an untouched child it passes to a builder still has its tree's token and its tree, and a built record links it rather than refusing it. Under object storage the data is `materialize`'s, unchanged.

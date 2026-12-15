@@ -358,7 +358,7 @@ export function buildExportClause<V extends Admit<T.ExportSpecifiers>>(
 export function buildExportClause<
 	A extends NonEmptyArray<Admit<T.ExportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>>
 >(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildExportClause>;
 export function buildExportClause<
@@ -923,7 +923,7 @@ export function buildNamedImports<V extends Admit<T.ImportSpecifiers>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildNamedImports>;
 export function buildNamedImports<A extends NonEmptyArray<Admit<T.ImportSpecifier>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildNamedImports>;
 export function buildNamedImports<A extends NonEmptyArray<Admit<T.ImportSpecifier>>>(
@@ -12711,7 +12711,7 @@ export function buildEnumBody<V extends Admit<T.EnumBodyElements>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildEnumBody>;
 export function buildEnumBody<A extends NonEmptyArray<Admit<T.EnumBodyElement>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildEnumBody>;
 export function buildEnumBody<A extends NonEmptyArray<Admit<T.EnumBodyElement>>>(
@@ -17094,7 +17094,7 @@ export function buildTypeArguments<V extends Admit<T.Types>>(
 	value: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildTypeArguments>;
 export function buildTypeArguments<A extends NonEmptyArray<Admit<T.Type>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildTypeArguments>;
 export function buildTypeArguments<A extends NonEmptyArray<Admit<T.Type>>>(
@@ -17911,7 +17911,7 @@ export function buildTypeParameters<V extends Admit<T.TypeParametersElements>>(
 	value: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildTypeParameters>;
 export function buildTypeParameters<A extends NonEmptyArray<Admit<T.TypeParameter | T.Identifier>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildTypeParameters>;
 export function buildTypeParameters<A extends NonEmptyArray<Admit<T.TypeParameter | T.Identifier>>>(
@@ -18672,7 +18672,7 @@ export function buildTupleType<V extends Admit<T.TupleTypeMembers>>(
 export function buildTupleType<
 	A extends NonEmptyArray<Admit<T.TupleParameter | T.OptionalTupleParameter | T.OptionalType | T.RestType | T.Type>>
 >(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildTupleType>;
 export function buildTupleType<
@@ -19315,12 +19315,12 @@ export function buildExportSpecifiers<
 export function buildExportSpecifiers<
 	A extends NonEmptyArray<Admit<T.ExportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>>
 >(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildExportSpecifiers>;
 export function buildExportSpecifiers(
 	...args: (
-		| { delimiter?: Delimiter.None | Delimiter.Trailing }
+		| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 		| Admit<T.ExportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>
 	)[]
 ) {
@@ -19330,7 +19330,9 @@ export function buildExportSpecifiers(
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<
 		Admit<T.ExportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>
 	>;
@@ -19338,7 +19340,7 @@ export function buildExportSpecifiers(
 }
 function _buildExportSpecifiers(
 	elements: NonEmptyArray<Admit<T.ExportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ExportSpecifiers.Bound {
 	currentHandle()?.admit?.(TSKindId.ExportSpecifiers, elements);
 	const _mapped = elements.map(
@@ -19366,7 +19368,7 @@ function _buildExportSpecifiers(
 function _buildExportSpecifiers$patch(
 	source: object,
 	elements: NonEmptyArray<Admit<T.ExportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ExportSpecifiers.Bound {
 	currentHandle()?.admit?.(TSKindId.ExportSpecifiers, elements);
 	const _mapped = elements.map(
@@ -19394,7 +19396,7 @@ function _buildExportSpecifiers$set(
 	source: object,
 	...[slot, input]:
 		| ['items', NonEmptyArray<Admit<T.ExportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>>]
-		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing }]
+		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }]
 ): T.ExportSpecifiers.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
@@ -19403,7 +19405,7 @@ function _buildExportSpecifiers$set(
 				return _buildExportSpecifiers$patch(
 					source,
 					input,
-					inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }
+					inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 				);
 			case 'delimiter':
 				return _buildExportSpecifiers$patch(
@@ -19411,7 +19413,10 @@ function _buildExportSpecifiers$set(
 					inputs.elements as NonEmptyArray<
 						Admit<T.ExportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>
 					>,
-					{ ...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }), ...input }
+					{
+						...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
+						...input
+					}
 				);
 		}
 	}
@@ -19436,7 +19441,10 @@ function _buildExportSpecifiers$set(
 			) as unknown as T.ExportSpecifiers.Bound;
 		}
 		case 'delimiter': {
-			const options = { ...(listSettingsOf(source) as { delimiter?: Delimiter.None | Delimiter.Trailing }), ...input };
+			const options = {
+				...(listSettingsOf(source) as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
+				...input
+			};
 			const _delimiter = options.delimiter;
 			const handle = currentHandle();
 			const arena = engineArenaOf(handle);
@@ -19465,7 +19473,7 @@ function withExportSpecifiers(node: object, setter: string, args: readonly unkno
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
 				rebuilt(node, handle, () => _buildExportSpecifiers$set(node, 'delimiter', { delimiter: v }))
 			);
 	}
@@ -19476,11 +19484,14 @@ export function buildImportSpecifiers<A extends NonEmptyArray<Admit<T.ImportSpec
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildImportSpecifiers>;
 export function buildImportSpecifiers<A extends NonEmptyArray<Admit<T.ImportSpecifier>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildImportSpecifiers>;
 export function buildImportSpecifiers(
-	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.ImportSpecifier>)[]
+	...args: (
+		| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+		| Admit<T.ImportSpecifier>
+	)[]
 ) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
@@ -19488,13 +19499,15 @@ export function buildImportSpecifiers(
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.ImportSpecifier>>;
 	return _buildImportSpecifiers(elements, options);
 }
 function _buildImportSpecifiers(
 	elements: NonEmptyArray<Admit<T.ImportSpecifier>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ImportSpecifiers.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportSpecifiers, elements);
 	const _item = elements;
@@ -19515,7 +19528,7 @@ function _buildImportSpecifiers(
 function _buildImportSpecifiers$patch(
 	source: object,
 	elements: NonEmptyArray<Admit<T.ImportSpecifier>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ImportSpecifiers.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportSpecifiers, elements);
 	const _item = elements;
@@ -19536,7 +19549,7 @@ function _buildImportSpecifiers$set(
 	source: object,
 	...[slot, input]:
 		| ['items', NonEmptyArray<Admit<T.ImportSpecifier>>]
-		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing }]
+		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }]
 ): T.ImportSpecifiers.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
@@ -19545,11 +19558,11 @@ function _buildImportSpecifiers$set(
 				return _buildImportSpecifiers$patch(
 					source,
 					input,
-					inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }
+					inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 				);
 			case 'delimiter':
 				return _buildImportSpecifiers$patch(source, inputs.elements as NonEmptyArray<Admit<T.ImportSpecifier>>, {
-					...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }),
+					...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
 					...input
 				});
 		}
@@ -19568,7 +19581,10 @@ function _buildImportSpecifiers$set(
 			) as unknown as T.ImportSpecifiers.Bound;
 		}
 		case 'delimiter': {
-			const options = { ...(listSettingsOf(source) as { delimiter?: Delimiter.None | Delimiter.Trailing }), ...input };
+			const options = {
+				...(listSettingsOf(source) as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
+				...input
+			};
 			const _delimiter = options.delimiter;
 			const handle = currentHandle();
 			const arena = engineArenaOf(handle);
@@ -19590,7 +19606,7 @@ function withImportSpecifiers(node: object, setter: string, args: readonly unkno
 				rebuilt(node, handle, () => _buildImportSpecifiers$set(node, 'items', vs))
 			);
 		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
 				rebuilt(node, handle, () => _buildImportSpecifiers$set(node, 'delimiter', { delimiter: v }))
 			);
 	}
@@ -19603,11 +19619,14 @@ export function buildFormalParametersElements<
 export function buildFormalParametersElements<
 	A extends NonEmptyArray<Admit<T.RequiredParameter | T.OptionalParameter>>
 >(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildFormalParametersElements>;
 export function buildFormalParametersElements(
-	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.RequiredParameter | T.OptionalParameter>)[]
+	...args: (
+		| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+		| Admit<T.RequiredParameter | T.OptionalParameter>
+	)[]
 ) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
@@ -19615,7 +19634,9 @@ export function buildFormalParametersElements(
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<
 		Admit<T.RequiredParameter | T.OptionalParameter>
 	>;
@@ -19623,7 +19644,7 @@ export function buildFormalParametersElements(
 }
 function _buildFormalParametersElements(
 	elements: NonEmptyArray<Admit<T.RequiredParameter | T.OptionalParameter>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.FormalParametersElements.Bound {
 	currentHandle()?.admit?.(TSKindId.FormalParametersElements, elements);
 	const _item = elements;
@@ -19644,7 +19665,7 @@ function _buildFormalParametersElements(
 function _buildFormalParametersElements$patch(
 	source: object,
 	elements: NonEmptyArray<Admit<T.RequiredParameter | T.OptionalParameter>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.FormalParametersElements.Bound {
 	currentHandle()?.admit?.(TSKindId.FormalParametersElements, elements);
 	const _item = elements;
@@ -19665,7 +19686,7 @@ function _buildFormalParametersElements$set(
 	source: object,
 	...[slot, input]:
 		| ['items', NonEmptyArray<Admit<T.RequiredParameter | T.OptionalParameter>>]
-		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing }]
+		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }]
 ): T.FormalParametersElements.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
@@ -19674,13 +19695,16 @@ function _buildFormalParametersElements$set(
 				return _buildFormalParametersElements$patch(
 					source,
 					input,
-					inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }
+					inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 				);
 			case 'delimiter':
 				return _buildFormalParametersElements$patch(
 					source,
 					inputs.elements as NonEmptyArray<Admit<T.RequiredParameter | T.OptionalParameter>>,
-					{ ...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }), ...input }
+					{
+						...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
+						...input
+					}
 				);
 		}
 	}
@@ -19698,7 +19722,10 @@ function _buildFormalParametersElements$set(
 			) as unknown as T.FormalParametersElements.Bound;
 		}
 		case 'delimiter': {
-			const options = { ...(listSettingsOf(source) as { delimiter?: Delimiter.None | Delimiter.Trailing }), ...input };
+			const options = {
+				...(listSettingsOf(source) as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
+				...input
+			};
 			const _delimiter = options.delimiter;
 			const handle = currentHandle();
 			const arena = engineArenaOf(handle);
@@ -19720,7 +19747,7 @@ function withFormalParametersElements(node: object, setter: string, args: readon
 				rebuilt(node, handle, () => _buildFormalParametersElements$set(node, 'items', vs))
 			);
 		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
 				rebuilt(node, handle, () => _buildFormalParametersElements$set(node, 'delimiter', { delimiter: v }))
 			);
 	}
@@ -19779,11 +19806,14 @@ export function buildEnumBodyElements<A extends NonEmptyArray<Admit<T.EnumBodyEl
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildEnumBodyElements>;
 export function buildEnumBodyElements<A extends NonEmptyArray<Admit<T.EnumBodyElement>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildEnumBodyElements>;
 export function buildEnumBodyElements(
-	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.EnumBodyElement>)[]
+	...args: (
+		| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+		| Admit<T.EnumBodyElement>
+	)[]
 ) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
@@ -19791,13 +19821,15 @@ export function buildEnumBodyElements(
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.EnumBodyElement>>;
 	return _buildEnumBodyElements(elements, options);
 }
 function _buildEnumBodyElements(
 	elements: NonEmptyArray<Admit<T.EnumBodyElement>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.EnumBodyElements.Bound {
 	currentHandle()?.admit?.(TSKindId.EnumBodyElements, elements);
 	const _item = elements;
@@ -19818,7 +19850,7 @@ function _buildEnumBodyElements(
 function _buildEnumBodyElements$patch(
 	source: object,
 	elements: NonEmptyArray<Admit<T.EnumBodyElement>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.EnumBodyElements.Bound {
 	currentHandle()?.admit?.(TSKindId.EnumBodyElements, elements);
 	const _item = elements;
@@ -19839,7 +19871,7 @@ function _buildEnumBodyElements$set(
 	source: object,
 	...[slot, input]:
 		| ['items', NonEmptyArray<Admit<T.EnumBodyElement>>]
-		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing }]
+		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }]
 ): T.EnumBodyElements.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
@@ -19848,11 +19880,11 @@ function _buildEnumBodyElements$set(
 				return _buildEnumBodyElements$patch(
 					source,
 					input,
-					inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }
+					inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 				);
 			case 'delimiter':
 				return _buildEnumBodyElements$patch(source, inputs.elements as NonEmptyArray<Admit<T.EnumBodyElement>>, {
-					...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }),
+					...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
 					...input
 				});
 		}
@@ -19871,7 +19903,10 @@ function _buildEnumBodyElements$set(
 			) as unknown as T.EnumBodyElements.Bound;
 		}
 		case 'delimiter': {
-			const options = { ...(listSettingsOf(source) as { delimiter?: Delimiter.None | Delimiter.Trailing }), ...input };
+			const options = {
+				...(listSettingsOf(source) as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
+				...input
+			};
 			const _delimiter = options.delimiter;
 			const handle = currentHandle();
 			const arena = engineArenaOf(handle);
@@ -19893,7 +19928,7 @@ function withEnumBodyElements(node: object, setter: string, args: readonly unkno
 				rebuilt(node, handle, () => _buildEnumBodyElements$set(node, 'items', vs))
 			);
 		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
 				rebuilt(node, handle, () => _buildEnumBodyElements$set(node, 'delimiter', { delimiter: v }))
 			);
 	}
@@ -19904,23 +19939,27 @@ export function buildTypes<A extends NonEmptyArray<Admit<T.Type>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildTypes>;
 export function buildTypes<A extends NonEmptyArray<Admit<T.Type>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildTypes>;
-export function buildTypes(...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.Type>)[]) {
+export function buildTypes(
+	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken } | Admit<T.Type>)[]
+) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.Type>>;
 	return _buildTypes(elements, options);
 }
 function _buildTypes(
 	elements: NonEmptyArray<Admit<T.Type>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.Types.Bound {
 	currentHandle()?.admit?.(TSKindId.Types, elements);
 	const _item = elements;
@@ -19941,7 +19980,7 @@ function _buildTypes(
 function _buildTypes$patch(
 	source: object,
 	elements: NonEmptyArray<Admit<T.Type>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.Types.Bound {
 	currentHandle()?.admit?.(TSKindId.Types, elements);
 	const _item = elements;
@@ -19962,16 +20001,20 @@ function _buildTypes$set(
 	source: object,
 	...[slot, input]:
 		| ['items', NonEmptyArray<Admit<T.Type>>]
-		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing }]
+		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }]
 ): T.Types.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'items':
-				return _buildTypes$patch(source, input, inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing });
+				return _buildTypes$patch(
+					source,
+					input,
+					inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+				);
 			case 'delimiter':
 				return _buildTypes$patch(source, inputs.elements as NonEmptyArray<Admit<T.Type>>, {
-					...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }),
+					...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
 					...input
 				});
 		}
@@ -19983,7 +20026,10 @@ function _buildTypes$set(
 			return setSlot(source, TSKindId.Types as const, 'types', 0, 'items', _item) as unknown as T.Types.Bound;
 		}
 		case 'delimiter': {
-			const options = { ...(listSettingsOf(source) as { delimiter?: Delimiter.None | Delimiter.Trailing }), ...input };
+			const options = {
+				...(listSettingsOf(source) as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
+				...input
+			};
 			const _delimiter = options.delimiter;
 			const handle = currentHandle();
 			const arena = engineArenaOf(handle);
@@ -20005,7 +20051,7 @@ function withTypes(node: object, setter: string, args: readonly unknown[]): unkn
 				rebuilt(node, handle, () => _buildTypes$set(node, 'items', vs))
 			);
 		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
 				rebuilt(node, handle, () => _buildTypes$set(node, 'delimiter', { delimiter: v }))
 			);
 	}
@@ -20016,11 +20062,14 @@ export function buildTypeParametersElements<A extends NonEmptyArray<Admit<T.Type
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildTypeParametersElements>;
 export function buildTypeParametersElements<A extends NonEmptyArray<Admit<T.TypeParameter | T.Identifier>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildTypeParametersElements>;
 export function buildTypeParametersElements(
-	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.TypeParameter | T.Identifier>)[]
+	...args: (
+		| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+		| Admit<T.TypeParameter | T.Identifier>
+	)[]
 ) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
@@ -20028,7 +20077,9 @@ export function buildTypeParametersElements(
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<
 		Admit<T.TypeParameter | T.Identifier>
 	>;
@@ -20036,7 +20087,7 @@ export function buildTypeParametersElements(
 }
 function _buildTypeParametersElements(
 	elements: NonEmptyArray<Admit<T.TypeParameter | T.Identifier>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.TypeParametersElements.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParametersElements, elements);
 	const _mapped = elements.map(
@@ -20064,7 +20115,7 @@ function _buildTypeParametersElements(
 function _buildTypeParametersElements$patch(
 	source: object,
 	elements: NonEmptyArray<Admit<T.TypeParameter | T.Identifier>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.TypeParametersElements.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParametersElements, elements);
 	const _mapped = elements.map(
@@ -20092,7 +20143,7 @@ function _buildTypeParametersElements$set(
 	source: object,
 	...[slot, input]:
 		| ['items', NonEmptyArray<Admit<T.TypeParameter | T.Identifier>>]
-		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing }]
+		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }]
 ): T.TypeParametersElements.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
@@ -20101,13 +20152,16 @@ function _buildTypeParametersElements$set(
 				return _buildTypeParametersElements$patch(
 					source,
 					input,
-					inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }
+					inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 				);
 			case 'delimiter':
 				return _buildTypeParametersElements$patch(
 					source,
 					inputs.elements as NonEmptyArray<Admit<T.TypeParameter | T.Identifier>>,
-					{ ...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }), ...input }
+					{
+						...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
+						...input
+					}
 				);
 		}
 	}
@@ -20132,7 +20186,10 @@ function _buildTypeParametersElements$set(
 			) as unknown as T.TypeParametersElements.Bound;
 		}
 		case 'delimiter': {
-			const options = { ...(listSettingsOf(source) as { delimiter?: Delimiter.None | Delimiter.Trailing }), ...input };
+			const options = {
+				...(listSettingsOf(source) as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
+				...input
+			};
 			const _delimiter = options.delimiter;
 			const handle = currentHandle();
 			const arena = engineArenaOf(handle);
@@ -20161,7 +20218,7 @@ function withTypeParametersElements(node: object, setter: string, args: readonly
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
 				rebuilt(node, handle, () => _buildTypeParametersElements$set(node, 'delimiter', { delimiter: v }))
 			);
 	}
@@ -20174,12 +20231,12 @@ export function buildTupleTypeMembers<
 export function buildTupleTypeMembers<
 	A extends NonEmptyArray<Admit<T.TupleParameter | T.OptionalTupleParameter | T.OptionalType | T.RestType | T.Type>>
 >(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildTupleTypeMembers>;
 export function buildTupleTypeMembers(
 	...args: (
-		| { delimiter?: Delimiter.None | Delimiter.Trailing }
+		| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 		| Admit<T.TupleParameter | T.OptionalTupleParameter | T.OptionalType | T.RestType | T.Type>
 	)[]
 ) {
@@ -20189,7 +20246,9 @@ export function buildTupleTypeMembers(
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
 	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<
 		Admit<T.TupleParameter | T.OptionalTupleParameter | T.OptionalType | T.RestType | T.Type>
 	>;
@@ -20197,7 +20256,7 @@ export function buildTupleTypeMembers(
 }
 function _buildTupleTypeMembers(
 	elements: NonEmptyArray<Admit<T.TupleParameter | T.OptionalTupleParameter | T.OptionalType | T.RestType | T.Type>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.TupleTypeMembers.Bound {
 	currentHandle()?.admit?.(TSKindId.TupleTypeMembers, elements);
 	const _item = elements;
@@ -20218,7 +20277,7 @@ function _buildTupleTypeMembers(
 function _buildTupleTypeMembers$patch(
 	source: object,
 	elements: NonEmptyArray<Admit<T.TupleParameter | T.OptionalTupleParameter | T.OptionalType | T.RestType | T.Type>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.TupleTypeMembers.Bound {
 	currentHandle()?.admit?.(TSKindId.TupleTypeMembers, elements);
 	const _item = elements;
@@ -20242,7 +20301,7 @@ function _buildTupleTypeMembers$set(
 				'items',
 				NonEmptyArray<Admit<T.TupleParameter | T.OptionalTupleParameter | T.OptionalType | T.RestType | T.Type>>
 		  ]
-		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing }]
+		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }]
 ): T.TupleTypeMembers.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
@@ -20251,7 +20310,7 @@ function _buildTupleTypeMembers$set(
 				return _buildTupleTypeMembers$patch(
 					source,
 					input,
-					inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }
+					inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 				);
 			case 'delimiter':
 				return _buildTupleTypeMembers$patch(
@@ -20259,7 +20318,10 @@ function _buildTupleTypeMembers$set(
 					inputs.elements as NonEmptyArray<
 						Admit<T.TupleParameter | T.OptionalTupleParameter | T.OptionalType | T.RestType | T.Type>
 					>,
-					{ ...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }), ...input }
+					{
+						...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
+						...input
+					}
 				);
 		}
 	}
@@ -20277,7 +20339,10 @@ function _buildTupleTypeMembers$set(
 			) as unknown as T.TupleTypeMembers.Bound;
 		}
 		case 'delimiter': {
-			const options = { ...(listSettingsOf(source) as { delimiter?: Delimiter.None | Delimiter.Trailing }), ...input };
+			const options = {
+				...(listSettingsOf(source) as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
+				...input
+			};
 			const _delimiter = options.delimiter;
 			const handle = currentHandle();
 			const arena = engineArenaOf(handle);
@@ -20304,7 +20369,7 @@ function withTupleTypeMembers(node: object, setter: string, args: readonly unkno
 				) => rebuilt(node, handle, () => _buildTupleTypeMembers$set(node, 'items', vs))
 			);
 		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
 				rebuilt(node, handle, () => _buildTupleTypeMembers$set(node, 'delimiter', { delimiter: v }))
 			);
 	}
@@ -20887,7 +20952,7 @@ export function buildObjectTypeContent<
 >(
 	options: ListOptions<{
 		separator?: TSKindId.Comma | TSKindId.Semi | TSKindId.AutomaticSemicolon;
-		delimiter?: Delimiter.None | Delimiter.Leading | Delimiter.Trailing | Delimiter.Both;
+		delimiter?: Delimiter.None | Delimiter.Leading | Delimiter.Trailing | Delimiter.Both | Delimiter.TrailingIfBroken;
 	}>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildObjectTypeContent>;
@@ -20895,7 +20960,12 @@ export function buildObjectTypeContent(
 	...args: (
 		| {
 				separator?: TSKindId.Comma | TSKindId.Semi | TSKindId.AutomaticSemicolon;
-				delimiter?: Delimiter.None | Delimiter.Leading | Delimiter.Trailing | Delimiter.Both;
+				delimiter?:
+					| Delimiter.None
+					| Delimiter.Leading
+					| Delimiter.Trailing
+					| Delimiter.Both
+					| Delimiter.TrailingIfBroken;
 		  }
 		| Admit<
 				| T.ExportStatement
@@ -20915,7 +20985,7 @@ export function buildObjectTypeContent(
 		Object.keys(args[0] as object).every((k) => ['separator', 'delimiter'].includes(k));
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		separator?: TSKindId.Comma | TSKindId.Semi | TSKindId.AutomaticSemicolon;
-		delimiter?: Delimiter.None | Delimiter.Leading | Delimiter.Trailing | Delimiter.Both;
+		delimiter?: Delimiter.None | Delimiter.Leading | Delimiter.Trailing | Delimiter.Both | Delimiter.TrailingIfBroken;
 	};
 	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<
 		Admit<
@@ -20942,7 +21012,7 @@ function _buildObjectTypeContent(
 	>,
 	options: {
 		separator?: TSKindId.Comma | TSKindId.Semi | TSKindId.AutomaticSemicolon;
-		delimiter?: Delimiter.None | Delimiter.Leading | Delimiter.Trailing | Delimiter.Both;
+		delimiter?: Delimiter.None | Delimiter.Leading | Delimiter.Trailing | Delimiter.Both | Delimiter.TrailingIfBroken;
 	}
 ): T.ObjectTypeContent.Bound {
 	currentHandle()?.admit?.(TSKindId.ObjectTypeContent, elements);
@@ -20976,7 +21046,7 @@ function _buildObjectTypeContent$patch(
 	>,
 	options: {
 		separator?: TSKindId.Comma | TSKindId.Semi | TSKindId.AutomaticSemicolon;
-		delimiter?: Delimiter.None | Delimiter.Leading | Delimiter.Trailing | Delimiter.Both;
+		delimiter?: Delimiter.None | Delimiter.Leading | Delimiter.Trailing | Delimiter.Both | Delimiter.TrailingIfBroken;
 	}
 ): T.ObjectTypeContent.Bound {
 	currentHandle()?.admit?.(TSKindId.ObjectTypeContent, elements);
@@ -21015,14 +21085,24 @@ function _buildObjectTypeContent$set(
 				'separator',
 				{
 					separator?: TSKindId.Comma | TSKindId.Semi | TSKindId.AutomaticSemicolon;
-					delimiter?: Delimiter.None | Delimiter.Leading | Delimiter.Trailing | Delimiter.Both;
+					delimiter?:
+						| Delimiter.None
+						| Delimiter.Leading
+						| Delimiter.Trailing
+						| Delimiter.Both
+						| Delimiter.TrailingIfBroken;
 				}
 		  ]
 		| [
 				'delimiter',
 				{
 					separator?: TSKindId.Comma | TSKindId.Semi | TSKindId.AutomaticSemicolon;
-					delimiter?: Delimiter.None | Delimiter.Leading | Delimiter.Trailing | Delimiter.Both;
+					delimiter?:
+						| Delimiter.None
+						| Delimiter.Leading
+						| Delimiter.Trailing
+						| Delimiter.Both
+						| Delimiter.TrailingIfBroken;
 				}
 		  ]
 ): T.ObjectTypeContent.Bound {
@@ -21035,7 +21115,12 @@ function _buildObjectTypeContent$set(
 					input,
 					inputs.options as {
 						separator?: TSKindId.Comma | TSKindId.Semi | TSKindId.AutomaticSemicolon;
-						delimiter?: Delimiter.None | Delimiter.Leading | Delimiter.Trailing | Delimiter.Both;
+						delimiter?:
+							| Delimiter.None
+							| Delimiter.Leading
+							| Delimiter.Trailing
+							| Delimiter.Both
+							| Delimiter.TrailingIfBroken;
 					}
 				);
 			case 'separator':
@@ -21055,7 +21140,12 @@ function _buildObjectTypeContent$set(
 					{
 						...(inputs.options as {
 							separator?: TSKindId.Comma | TSKindId.Semi | TSKindId.AutomaticSemicolon;
-							delimiter?: Delimiter.None | Delimiter.Leading | Delimiter.Trailing | Delimiter.Both;
+							delimiter?:
+								| Delimiter.None
+								| Delimiter.Leading
+								| Delimiter.Trailing
+								| Delimiter.Both
+								| Delimiter.TrailingIfBroken;
 						}),
 						...input
 					}
@@ -21080,7 +21170,12 @@ function _buildObjectTypeContent$set(
 			const options = {
 				...(listSettingsOf(source) as {
 					separator?: TSKindId.Comma | TSKindId.Semi | TSKindId.AutomaticSemicolon;
-					delimiter?: Delimiter.None | Delimiter.Leading | Delimiter.Trailing | Delimiter.Both;
+					delimiter?:
+						| Delimiter.None
+						| Delimiter.Leading
+						| Delimiter.Trailing
+						| Delimiter.Both
+						| Delimiter.TrailingIfBroken;
 				}),
 				...input
 			};
@@ -21122,8 +21217,10 @@ function withObjectTypeContent(node: object, setter: string, args: readonly unkn
 				rebuilt(node, handle, () => _buildObjectTypeContent$set(node, 'separator', { separator: v }))
 			);
 		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Leading | Delimiter.Trailing | Delimiter.Both) =>
-				rebuilt(node, handle, () => _buildObjectTypeContent$set(node, 'delimiter', { delimiter: v }))
+			return applySetter(
+				args,
+				(v?: Delimiter.None | Delimiter.Leading | Delimiter.Trailing | Delimiter.Both | Delimiter.TrailingIfBroken) =>
+					rebuilt(node, handle, () => _buildObjectTypeContent$set(node, 'delimiter', { delimiter: v }))
 			);
 	}
 	throw new Error(`object_type_content has no $with.${setter}`);
@@ -32658,7 +32755,7 @@ export function buildFormalParametersElementsReceiverGroup<V extends Admit<T.For
 export function buildFormalParametersElementsReceiverGroup<
 	A extends NonEmptyArray<Admit<T.RequiredParameter | T.OptionalParameter>>
 >(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildFormalParametersElementsReceiverGroup>;
 export function buildFormalParametersElementsReceiverGroup<
@@ -33788,225 +33885,225 @@ export const builtViews: BuiltViews = Object.freeze({
 		148: withNumberBigintBinary,
 		149: withNumberBigintOctal,
 		150: withNumberBigintDecimal,
-		189: withProgram,
-		191: withNamespaceExport,
-		192: withExportClause,
-		193: withExportSpecifier,
-		197: withImportStatement,
-		198: withImportClause,
-		200: withNamespaceImport,
-		201: withNamedImports,
-		203: withImportAttribute,
-		205: withExpressionStatement,
-		206: withVariableDeclaration,
-		207: withLexicalDeclaration,
-		208: withUsingDeclaration,
-		210: withStatementBlock,
-		211: withElseClause,
-		212: withIfStatement,
-		213: withSwitchStatement,
-		214: withForStatement,
-		215: withForInStatement,
-		217: withWhileStatement,
-		218: withDoStatement,
-		219: withTryStatement,
-		220: withWithStatement,
-		221: withBreakStatement,
-		222: withContinueStatement,
-		223: withDebuggerStatement,
-		224: withReturnStatement,
-		225: withThrowStatement,
-		227: withLabeledStatement,
-		228: withSwitchBody,
-		229: withSwitchCase,
-		230: withSwitchDefault,
-		231: withCatchClause,
-		232: withFinallyClause,
-		236: withYieldExpression,
-		237: withObject,
-		238: withObjectPattern,
-		239: withAssignmentPattern,
-		240: withObjectAssignmentPattern,
-		241: withArray,
-		242: withArrayPattern,
-		243: withQualifiedIdentifier,
-		244: withClass,
-		245: withClassDeclaration,
-		246: withClassHeritage,
-		247: withFunctionExpression,
-		248: withFunctionDeclaration,
-		249: withGeneratorFunction,
-		250: withGeneratorFunctionDeclaration,
-		251: withArrowFunction,
-		256: withNewExpression,
-		257: withAwaitExpression,
-		258: withMemberExpression,
-		259: withSubscriptExpression,
-		260: withLhsExpression,
-		261: withAssignmentExpression,
-		263: withAugmentedAssignmentExpression,
-		266: withSpreadElement,
-		267: withTernaryExpression,
-		269: withUnaryExpression,
-		271: withSequenceExpression,
-		273: withTemplateString,
-		274: withTemplateSubstitution,
-		275: withRegex,
-		283: withArguments,
-		284: withDecorator,
-		285: withDecoratorMemberExpression,
-		286: withDecoratorCallExpression,
-		287: withClassBody,
-		288: withFormalParameters,
-		289: withClassStaticBlock,
-		291: withRestPattern,
-		293: withPair,
-		294: withPairPattern,
-		296: withComputedPropertyName,
-		299: withNonNullExpression,
-		302: withFunctionSignature,
-		303: withDecoratorParenthesizedExpression,
-		304: withTypeAssertion,
-		305: withAsExpression,
-		306: withSatisfiesExpression,
-		307: withInstantiationExpression,
-		308: withImportRequireClause,
-		309: withExtendsClause,
-		310: withExtendsClauseSingle,
-		311: withImplementsClause,
-		312: withAmbientDeclaration,
-		313: withAbstractClassDeclaration,
-		314: withModule,
-		315: withInternalModule,
-		317: withImportAlias,
-		319: withInterfaceDeclaration,
-		320: withExtendsTypeClause,
-		321: withEnumDeclaration,
-		322: withEnumBody,
-		323: withEnumAssignment,
-		324: withTypeAliasDeclaration,
-		327: withRequiredParameter,
-		328: withOptionalParameter,
-		330: withOmittingTypeAnnotation,
-		331: withAddingTypeAnnotation,
-		332: withOptingTypeAnnotation,
-		333: withTypeAnnotation,
-		334: withTypeQueryMemberExpressionInTypeAnnotation,
-		335: withTypeQueryCallExpressionInTypeAnnotation,
-		336: withAsserts,
-		337: withAssertsAnnotation,
-		339: withTupleParameter,
-		340: withOptionalTupleParameter,
-		341: withOptionalType,
-		342: withRestType,
-		344: withConstructorType,
-		346: withTemplateType,
-		347: withTemplateLiteralType,
-		348: withInferType,
-		349: withConditionalType,
-		350: withGenericType,
-		351: withTypePredicate,
-		352: withTypePredicateAnnotation,
-		353: withTypeQueryMemberExpression,
-		354: withTypeQuerySubscriptExpression,
-		355: withTypeQueryCallExpression,
-		356: withTypeQueryInstantiationExpression,
-		357: withTypeQuery,
-		358: withIndexTypeQuery,
-		359: withLookupType,
-		360: withMappedTypeClause,
-		361: withLiteralType,
-		364: withFlowMaybeType,
-		365: withParenthesizedType,
-		367: withTypeArguments,
-		368: withObjectType,
-		369: withCallSignature,
-		370: withPropertySignature,
-		371: withTypeParameters,
-		372: withTypeParameter,
-		373: withDefaultType,
-		374: withConstraint,
-		375: withConstructSignature,
-		377: withArrayType,
-		378: withTupleType,
-		379: withReadonlyType,
-		380: withUnionType,
-		381: withIntersectionType,
-		382: withFunctionType,
-		383: withExportSpecifiers,
-		384: withImportSpecifiers,
-		386: withFormalParametersElements,
-		387: withEnumBodyElementName,
-		389: withEnumBodyElements,
-		390: withTypes,
-		391: withTypeParametersElements,
-		392: withTupleTypeMembers,
-		393: withImportClauseGroup,
-		394: withCatchClauseGroup,
-		395: withGetAccessorSignature,
-		398: withAmbientDeclarationGlobal,
-		399: withAmbientDeclarationModule,
-		401: withForBinding,
-		402: withObjectTypeContent,
-		403: withLiteralTypeNegativeNumber,
-		405: withBinaryExpressionIn,
-		406: withBinaryExpressionDefault,
-		409: withClassBodyMemberMethod,
-		410: withClassBodyMemberMethodSig,
-		411: withClassBodyMemberDeclaration,
-		412: withIndexSignatureColon,
-		413: withIndexSignatureMappedTypeClause,
-		414: withImportStatementClauseFrom,
-		415: withYieldExpressionDelegate,
-		417: withImportSpecifierName,
-		418: withImportSpecifierAs,
-		419: withParenthesizedExpressionTyped,
-		420: withParenthesizedExpressionSequence,
-		422: withExportStatementEqualsExport,
-		423: withExportStatementNamespaceExport,
-		424: withCallExpressionCall,
-		425: withCallExpressionTemplateCall,
-		426: withCallExpressionMember,
-		427: withStringDouble,
-		428: withStringSingle,
-		429: withUpdateExpressionPostfix,
-		430: withUpdateExpressionPrefix,
-		431: withArrowFunctionParameter,
-		432: withClassHeritageExtendsClause,
-		433: withImportClauseDefaultImport,
-		434: withExportStatementDefaultFrom,
-		435: withExportStatementDefaultDeclaration,
-		436: withExportStatementDefaultFromStarFrom,
-		437: withExportStatementDefaultFromNsFrom,
-		438: withExportStatementDefaultFromClauseFrom,
-		439: withExportStatementDefaultDeclarationDefaultKw,
-		440: withExportStatementDefaultDeclarationDefaultKwValue,
-		441: withVariableDeclaratorPlain,
-		442: withVariableDeclaratorDefinite,
-		445: withForDeclarationVarKind,
-		446: withForDeclarationLetConstKind,
-		447: withForDeclarationUsingKind,
-		448: withForInitializerLetConstKind,
-		449: withForInitializerVarKind,
-		450: withForInitializerUsingKind,
-		453: withSetterParameters,
-		454: withSetterParameter,
-		464: withMethodDefinitionPlain,
-		465: withMethodDefinitionGetter,
-		466: withMethodDefinitionSetter,
-		467: withMethodSignaturePlain,
-		468: withMethodSignatureGetter,
-		469: withMethodSignatureSetter,
-		470: withAbstractMethodSignaturePlain,
-		471: withAbstractMethodSignatureGetter,
-		472: withAbstractMethodSignatureSetter,
-		473: withPublicFieldDefinitionPlain,
-		474: withPublicFieldDefinitionAccessor,
-		479: withConstructorDeclaration,
-		483: withReceiverParameterDeclaration,
-		485: withFormalParametersElementsReceiver,
-		486: withFormalParametersElementsReceiverGroup,
-		513: withInterfaceBody
+		191: withProgram,
+		193: withNamespaceExport,
+		194: withExportClause,
+		195: withExportSpecifier,
+		199: withImportStatement,
+		200: withImportClause,
+		202: withNamespaceImport,
+		203: withNamedImports,
+		205: withImportAttribute,
+		207: withExpressionStatement,
+		208: withVariableDeclaration,
+		209: withLexicalDeclaration,
+		210: withUsingDeclaration,
+		212: withStatementBlock,
+		213: withElseClause,
+		214: withIfStatement,
+		215: withSwitchStatement,
+		216: withForStatement,
+		217: withForInStatement,
+		219: withWhileStatement,
+		220: withDoStatement,
+		221: withTryStatement,
+		222: withWithStatement,
+		223: withBreakStatement,
+		224: withContinueStatement,
+		225: withDebuggerStatement,
+		226: withReturnStatement,
+		227: withThrowStatement,
+		229: withLabeledStatement,
+		230: withSwitchBody,
+		231: withSwitchCase,
+		232: withSwitchDefault,
+		233: withCatchClause,
+		234: withFinallyClause,
+		238: withYieldExpression,
+		239: withObject,
+		240: withObjectPattern,
+		241: withAssignmentPattern,
+		242: withObjectAssignmentPattern,
+		243: withArray,
+		244: withArrayPattern,
+		245: withQualifiedIdentifier,
+		246: withClass,
+		247: withClassDeclaration,
+		248: withClassHeritage,
+		249: withFunctionExpression,
+		250: withFunctionDeclaration,
+		251: withGeneratorFunction,
+		252: withGeneratorFunctionDeclaration,
+		253: withArrowFunction,
+		258: withNewExpression,
+		259: withAwaitExpression,
+		260: withMemberExpression,
+		261: withSubscriptExpression,
+		262: withLhsExpression,
+		263: withAssignmentExpression,
+		265: withAugmentedAssignmentExpression,
+		268: withSpreadElement,
+		269: withTernaryExpression,
+		271: withUnaryExpression,
+		273: withSequenceExpression,
+		275: withTemplateString,
+		276: withTemplateSubstitution,
+		277: withRegex,
+		285: withArguments,
+		286: withDecorator,
+		287: withDecoratorMemberExpression,
+		288: withDecoratorCallExpression,
+		289: withClassBody,
+		290: withFormalParameters,
+		291: withClassStaticBlock,
+		293: withRestPattern,
+		295: withPair,
+		296: withPairPattern,
+		298: withComputedPropertyName,
+		301: withNonNullExpression,
+		304: withFunctionSignature,
+		305: withDecoratorParenthesizedExpression,
+		306: withTypeAssertion,
+		307: withAsExpression,
+		308: withSatisfiesExpression,
+		309: withInstantiationExpression,
+		310: withImportRequireClause,
+		311: withExtendsClause,
+		312: withExtendsClauseSingle,
+		313: withImplementsClause,
+		314: withAmbientDeclaration,
+		315: withAbstractClassDeclaration,
+		316: withModule,
+		317: withInternalModule,
+		319: withImportAlias,
+		321: withInterfaceDeclaration,
+		322: withExtendsTypeClause,
+		323: withEnumDeclaration,
+		324: withEnumBody,
+		325: withEnumAssignment,
+		326: withTypeAliasDeclaration,
+		329: withRequiredParameter,
+		330: withOptionalParameter,
+		332: withOmittingTypeAnnotation,
+		333: withAddingTypeAnnotation,
+		334: withOptingTypeAnnotation,
+		335: withTypeAnnotation,
+		336: withTypeQueryMemberExpressionInTypeAnnotation,
+		337: withTypeQueryCallExpressionInTypeAnnotation,
+		338: withAsserts,
+		339: withAssertsAnnotation,
+		341: withTupleParameter,
+		342: withOptionalTupleParameter,
+		343: withOptionalType,
+		344: withRestType,
+		346: withConstructorType,
+		348: withTemplateType,
+		349: withTemplateLiteralType,
+		350: withInferType,
+		351: withConditionalType,
+		352: withGenericType,
+		353: withTypePredicate,
+		354: withTypePredicateAnnotation,
+		355: withTypeQueryMemberExpression,
+		356: withTypeQuerySubscriptExpression,
+		357: withTypeQueryCallExpression,
+		358: withTypeQueryInstantiationExpression,
+		359: withTypeQuery,
+		360: withIndexTypeQuery,
+		361: withLookupType,
+		362: withMappedTypeClause,
+		363: withLiteralType,
+		366: withFlowMaybeType,
+		367: withParenthesizedType,
+		369: withTypeArguments,
+		370: withObjectType,
+		371: withCallSignature,
+		372: withPropertySignature,
+		373: withTypeParameters,
+		374: withTypeParameter,
+		375: withDefaultType,
+		376: withConstraint,
+		377: withConstructSignature,
+		379: withArrayType,
+		380: withTupleType,
+		381: withReadonlyType,
+		382: withUnionType,
+		383: withIntersectionType,
+		384: withFunctionType,
+		385: withExportSpecifiers,
+		386: withImportSpecifiers,
+		388: withFormalParametersElements,
+		389: withEnumBodyElementName,
+		391: withEnumBodyElements,
+		392: withTypes,
+		393: withTypeParametersElements,
+		394: withTupleTypeMembers,
+		395: withImportClauseGroup,
+		396: withCatchClauseGroup,
+		397: withGetAccessorSignature,
+		400: withAmbientDeclarationGlobal,
+		401: withAmbientDeclarationModule,
+		403: withForBinding,
+		404: withObjectTypeContent,
+		405: withLiteralTypeNegativeNumber,
+		407: withBinaryExpressionIn,
+		408: withBinaryExpressionDefault,
+		411: withClassBodyMemberMethod,
+		412: withClassBodyMemberMethodSig,
+		413: withClassBodyMemberDeclaration,
+		414: withIndexSignatureColon,
+		415: withIndexSignatureMappedTypeClause,
+		416: withImportStatementClauseFrom,
+		417: withYieldExpressionDelegate,
+		419: withImportSpecifierName,
+		420: withImportSpecifierAs,
+		421: withParenthesizedExpressionTyped,
+		422: withParenthesizedExpressionSequence,
+		424: withExportStatementEqualsExport,
+		425: withExportStatementNamespaceExport,
+		426: withCallExpressionCall,
+		427: withCallExpressionTemplateCall,
+		428: withCallExpressionMember,
+		429: withStringDouble,
+		430: withStringSingle,
+		431: withUpdateExpressionPostfix,
+		432: withUpdateExpressionPrefix,
+		433: withArrowFunctionParameter,
+		434: withClassHeritageExtendsClause,
+		435: withImportClauseDefaultImport,
+		436: withExportStatementDefaultFrom,
+		437: withExportStatementDefaultDeclaration,
+		438: withExportStatementDefaultFromStarFrom,
+		439: withExportStatementDefaultFromNsFrom,
+		440: withExportStatementDefaultFromClauseFrom,
+		441: withExportStatementDefaultDeclarationDefaultKw,
+		442: withExportStatementDefaultDeclarationDefaultKwValue,
+		443: withVariableDeclaratorPlain,
+		444: withVariableDeclaratorDefinite,
+		447: withForDeclarationVarKind,
+		448: withForDeclarationLetConstKind,
+		449: withForDeclarationUsingKind,
+		450: withForInitializerLetConstKind,
+		451: withForInitializerVarKind,
+		452: withForInitializerUsingKind,
+		455: withSetterParameters,
+		456: withSetterParameter,
+		466: withMethodDefinitionPlain,
+		467: withMethodDefinitionGetter,
+		468: withMethodDefinitionSetter,
+		469: withMethodSignaturePlain,
+		470: withMethodSignatureGetter,
+		471: withMethodSignatureSetter,
+		472: withAbstractMethodSignaturePlain,
+		473: withAbstractMethodSignatureGetter,
+		474: withAbstractMethodSignatureSetter,
+		475: withPublicFieldDefinitionPlain,
+		476: withPublicFieldDefinitionAccessor,
+		481: withConstructorDeclaration,
+		485: withReceiverParameterDeclaration,
+		487: withFormalParametersElementsReceiver,
+		488: withFormalParametersElementsReceiverGroup,
+		515: withInterfaceBody
 	}),
 	words: Object.freeze({
 		2: 4,
@@ -34025,225 +34122,225 @@ export const builtViews: BuiltViews = Object.freeze({
 		148: 4,
 		149: 4,
 		150: 4,
-		189: 4,
-		191: 3,
-		192: 3,
-		193: 5,
-		197: 6,
-		198: 3,
+		191: 4,
+		193: 3,
+		194: 3,
+		195: 5,
+		199: 6,
 		200: 3,
-		201: 3,
-		203: 4,
+		202: 3,
+		203: 3,
 		205: 4,
-		206: 4,
-		207: 5,
-		208: 5,
-		210: 4,
-		211: 3,
-		212: 5,
-		213: 4,
-		214: 6,
-		215: 7,
-		217: 4,
-		218: 5,
-		219: 5,
-		220: 4,
-		221: 4,
+		207: 4,
+		208: 4,
+		209: 5,
+		210: 5,
+		212: 4,
+		213: 3,
+		214: 5,
+		215: 4,
+		216: 6,
+		217: 7,
+		219: 4,
+		220: 5,
+		221: 5,
 		222: 4,
-		223: 3,
+		223: 4,
 		224: 4,
-		225: 4,
+		225: 3,
+		226: 4,
 		227: 4,
-		228: 3,
 		229: 4,
 		230: 3,
 		231: 4,
 		232: 3,
-		236: 3,
-		237: 3,
+		233: 4,
+		234: 3,
 		238: 3,
-		239: 4,
-		240: 4,
-		241: 3,
-		242: 3,
-		243: 4,
-		244: 7,
-		245: 8,
-		246: 3,
+		239: 3,
+		240: 3,
+		241: 4,
+		242: 4,
+		243: 3,
+		244: 3,
+		245: 4,
+		246: 7,
 		247: 8,
-		248: 9,
+		248: 3,
 		249: 8,
 		250: 9,
-		251: 5,
-		256: 5,
-		257: 3,
+		251: 8,
+		252: 9,
+		253: 5,
 		258: 5,
-		259: 5,
-		260: 3,
-		261: 4,
-		263: 5,
-		266: 3,
-		267: 5,
-		269: 4,
-		271: 3,
+		259: 3,
+		260: 5,
+		261: 5,
+		262: 3,
+		263: 4,
+		265: 5,
+		268: 3,
+		269: 5,
+		271: 4,
 		273: 3,
-		274: 3,
-		275: 4,
-		283: 3,
-		284: 3,
-		285: 4,
-		286: 5,
-		287: 3,
-		288: 3,
-		289: 4,
-		291: 3,
-		293: 4,
-		294: 4,
-		296: 3,
-		299: 3,
-		302: 8,
-		303: 3,
-		304: 4,
-		305: 4,
+		275: 3,
+		276: 3,
+		277: 4,
+		285: 3,
+		286: 3,
+		287: 4,
+		288: 5,
+		289: 3,
+		290: 3,
+		291: 4,
+		293: 3,
+		295: 4,
+		296: 4,
+		298: 3,
+		301: 3,
+		304: 8,
+		305: 3,
 		306: 4,
 		307: 4,
 		308: 4,
-		309: 3,
+		309: 4,
 		310: 4,
 		311: 3,
-		312: 3,
-		313: 7,
-		314: 4,
-		315: 4,
-		317: 5,
-		319: 6,
-		320: 3,
-		321: 5,
+		312: 4,
+		313: 3,
+		314: 3,
+		315: 7,
+		316: 4,
+		317: 4,
+		319: 5,
+		321: 6,
 		322: 3,
-		323: 4,
-		324: 6,
-		327: 8,
-		328: 8,
-		330: 3,
-		331: 3,
+		323: 5,
+		324: 3,
+		325: 4,
+		326: 6,
+		329: 8,
+		330: 8,
 		332: 3,
 		333: 3,
-		334: 4,
-		335: 4,
-		336: 3,
-		337: 3,
-		339: 4,
-		340: 4,
-		341: 3,
-		342: 3,
-		344: 6,
-		346: 3,
-		347: 3,
-		348: 4,
-		349: 6,
+		334: 3,
+		335: 3,
+		336: 4,
+		337: 4,
+		338: 3,
+		339: 3,
+		341: 4,
+		342: 4,
+		343: 3,
+		344: 3,
+		346: 6,
+		348: 3,
+		349: 3,
 		350: 4,
-		351: 4,
-		352: 3,
-		353: 5,
-		354: 5,
-		355: 3,
-		356: 4,
+		351: 6,
+		352: 4,
+		353: 4,
+		354: 3,
+		355: 5,
+		356: 5,
 		357: 3,
-		358: 3,
-		359: 4,
-		360: 5,
-		361: 3,
-		364: 3,
-		365: 3,
+		358: 4,
+		359: 3,
+		360: 3,
+		361: 4,
+		362: 5,
+		363: 3,
+		366: 3,
 		367: 3,
-		368: 5,
-		369: 5,
-		370: 6,
-		371: 3,
+		369: 3,
+		370: 5,
+		371: 5,
 		372: 6,
 		373: 3,
-		374: 4,
-		375: 6,
-		377: 3,
-		378: 3,
+		374: 6,
+		375: 3,
+		376: 4,
+		377: 6,
 		379: 3,
-		380: 4,
-		381: 4,
-		382: 5,
-		383: 3,
-		384: 3,
+		380: 3,
+		381: 3,
+		382: 4,
+		383: 4,
+		384: 5,
+		385: 3,
 		386: 3,
-		387: 3,
+		388: 3,
 		389: 3,
-		390: 3,
 		391: 3,
 		392: 3,
 		393: 3,
-		394: 4,
+		394: 3,
 		395: 3,
-		398: 3,
-		399: 5,
-		401: 3,
-		402: 3,
+		396: 4,
+		397: 3,
+		400: 3,
+		401: 5,
 		403: 3,
-		405: 4,
-		406: 5,
-		409: 5,
-		410: 4,
-		411: 4,
-		412: 7,
-		413: 6,
-		414: 4,
-		415: 3,
-		417: 4,
-		418: 5,
+		404: 3,
+		405: 3,
+		407: 4,
+		408: 5,
+		411: 5,
+		412: 4,
+		413: 4,
+		414: 7,
+		415: 6,
+		416: 4,
+		417: 3,
 		419: 4,
-		420: 3,
-		422: 4,
-		423: 4,
-		424: 5,
+		420: 5,
+		421: 4,
+		422: 3,
+		424: 4,
 		425: 4,
 		426: 5,
-		427: 3,
-		428: 3,
-		429: 4,
-		430: 4,
-		431: 3,
+		427: 4,
+		428: 5,
+		429: 3,
+		430: 3,
+		431: 4,
 		432: 4,
-		433: 4,
-		434: 5,
+		433: 3,
+		434: 4,
 		435: 4,
-		436: 3,
+		436: 5,
 		437: 4,
-		438: 4,
-		439: 3,
+		438: 3,
+		439: 4,
 		440: 4,
-		441: 5,
+		441: 3,
 		442: 4,
-		445: 3,
-		446: 5,
-		447: 5,
-		448: 4,
-		449: 3,
+		443: 5,
+		444: 4,
+		447: 3,
+		448: 5,
+		449: 5,
 		450: 4,
-		453: 4,
-		454: 7,
-		464: 9,
-		465: 7,
-		466: 7,
-		467: 8,
-		468: 6,
-		469: 6,
-		470: 8,
+		451: 3,
+		452: 4,
+		455: 4,
+		456: 7,
+		466: 9,
+		467: 7,
+		468: 7,
+		469: 8,
+		470: 6,
 		471: 6,
-		472: 6,
-		473: 9,
-		474: 8,
-		479: 5,
-		483: 7,
-		485: 4,
-		486: 3,
-		513: 5
+		472: 8,
+		473: 6,
+		474: 6,
+		475: 9,
+		476: 8,
+		481: 5,
+		485: 7,
+		487: 4,
+		488: 3,
+		515: 5
 	}),
 	cells: Object.freeze({
 		2: 2,
@@ -34262,27 +34359,25 @@ export const builtViews: BuiltViews = Object.freeze({
 		148: 2,
 		149: 2,
 		150: 2,
-		189: 2,
 		191: 2,
-		192: 2,
 		193: 2,
-		197: 2,
-		198: 2,
+		194: 2,
+		195: 2,
+		199: 2,
 		200: 2,
-		201: 2,
+		202: 2,
 		203: 2,
 		205: 2,
-		206: 2,
 		207: 2,
-		208: 3,
-		210: 2,
-		211: 2,
+		208: 2,
+		209: 2,
+		210: 3,
 		212: 2,
 		213: 2,
 		214: 2,
-		215: 3,
-		217: 2,
-		218: 2,
+		215: 2,
+		216: 2,
+		217: 3,
 		219: 2,
 		220: 2,
 		221: 2,
@@ -34290,14 +34385,14 @@ export const builtViews: BuiltViews = Object.freeze({
 		223: 2,
 		224: 2,
 		225: 2,
+		226: 2,
 		227: 2,
-		228: 2,
 		229: 2,
 		230: 2,
 		231: 2,
 		232: 2,
-		236: 2,
-		237: 2,
+		233: 2,
+		234: 2,
 		238: 2,
 		239: 2,
 		240: 2,
@@ -34307,40 +34402,40 @@ export const builtViews: BuiltViews = Object.freeze({
 		244: 2,
 		245: 2,
 		246: 2,
-		247: 3,
-		248: 3,
+		247: 2,
+		248: 2,
 		249: 3,
 		250: 3,
 		251: 3,
-		256: 2,
-		257: 2,
+		252: 3,
+		253: 3,
 		258: 2,
-		259: 3,
+		259: 2,
 		260: 2,
-		261: 2,
+		261: 3,
+		262: 2,
 		263: 2,
-		266: 2,
-		267: 2,
+		265: 2,
+		268: 2,
 		269: 2,
 		271: 2,
 		273: 2,
-		274: 2,
 		275: 2,
-		283: 2,
-		284: 2,
+		276: 2,
+		277: 2,
 		285: 2,
 		286: 2,
 		287: 2,
 		288: 2,
 		289: 2,
+		290: 2,
 		291: 2,
 		293: 2,
-		294: 2,
+		295: 2,
 		296: 2,
-		299: 2,
-		302: 3,
-		303: 2,
-		304: 2,
+		298: 2,
+		301: 2,
+		304: 3,
 		305: 2,
 		306: 2,
 		307: 2,
@@ -34352,92 +34447,92 @@ export const builtViews: BuiltViews = Object.freeze({
 		313: 2,
 		314: 2,
 		315: 2,
+		316: 2,
 		317: 2,
 		319: 2,
-		320: 2,
-		321: 3,
+		321: 2,
 		322: 2,
-		323: 2,
+		323: 3,
 		324: 2,
-		327: 3,
-		328: 3,
-		330: 2,
-		331: 2,
+		325: 2,
+		326: 2,
+		329: 3,
+		330: 3,
 		332: 2,
 		333: 2,
 		334: 2,
 		335: 2,
 		336: 2,
 		337: 2,
+		338: 2,
 		339: 2,
-		340: 2,
 		341: 2,
 		342: 2,
-		344: 3,
-		346: 2,
-		347: 2,
+		343: 2,
+		344: 2,
+		346: 3,
 		348: 2,
 		349: 2,
 		350: 2,
 		351: 2,
 		352: 2,
 		353: 2,
-		354: 3,
+		354: 2,
 		355: 2,
-		356: 2,
+		356: 3,
 		357: 2,
 		358: 2,
 		359: 2,
 		360: 2,
 		361: 2,
-		364: 2,
-		365: 2,
+		362: 2,
+		363: 2,
+		366: 2,
 		367: 2,
-		368: 2,
 		369: 2,
-		370: 3,
+		370: 2,
 		371: 2,
 		372: 3,
 		373: 2,
-		374: 2,
-		375: 3,
-		377: 2,
-		378: 2,
+		374: 3,
+		375: 2,
+		376: 2,
+		377: 3,
 		379: 2,
 		380: 2,
 		381: 2,
 		382: 2,
 		383: 2,
 		384: 2,
+		385: 2,
 		386: 2,
-		387: 2,
+		388: 2,
 		389: 2,
-		390: 2,
 		391: 2,
 		392: 2,
 		393: 2,
 		394: 2,
 		395: 2,
-		398: 2,
-		399: 2,
+		396: 2,
+		397: 2,
+		400: 2,
 		401: 2,
-		402: 2,
 		403: 2,
+		404: 2,
 		405: 2,
-		406: 2,
-		409: 2,
-		410: 2,
+		407: 2,
+		408: 2,
 		411: 2,
-		412: 3,
-		413: 3,
-		414: 2,
-		415: 2,
+		412: 2,
+		413: 2,
+		414: 3,
+		415: 3,
+		416: 2,
 		417: 2,
-		418: 2,
 		419: 2,
 		420: 2,
+		421: 2,
 		422: 2,
-		423: 2,
 		424: 2,
 		425: 2,
 		426: 2,
@@ -34448,25 +34543,25 @@ export const builtViews: BuiltViews = Object.freeze({
 		431: 2,
 		432: 2,
 		433: 2,
-		434: 3,
+		434: 2,
 		435: 2,
-		436: 2,
+		436: 3,
 		437: 2,
 		438: 2,
 		439: 2,
 		440: 2,
 		441: 2,
 		442: 2,
-		445: 2,
-		446: 2,
-		447: 3,
+		443: 2,
+		444: 2,
+		447: 2,
 		448: 2,
-		449: 2,
-		450: 3,
-		453: 2,
-		454: 3,
-		464: 3,
-		465: 3,
+		449: 3,
+		450: 2,
+		451: 2,
+		452: 3,
+		455: 2,
+		456: 3,
 		466: 3,
 		467: 3,
 		468: 3,
@@ -34476,11 +34571,13 @@ export const builtViews: BuiltViews = Object.freeze({
 		472: 3,
 		473: 3,
 		474: 3,
-		479: 2,
-		483: 3,
-		485: 2,
-		486: 2,
-		513: 2
+		475: 3,
+		476: 3,
+		481: 2,
+		485: 3,
+		487: 2,
+		488: 2,
+		515: 2
 	}),
 	places: Object.freeze({
 		2: [[2, false, '_content']],
@@ -34524,150 +34621,150 @@ export const builtViews: BuiltViews = Object.freeze({
 		148: [[2, false, '_content']],
 		149: [[2, false, '_content']],
 		150: [[2, false, '_content']],
-		189: [
+		191: [
 			[2, false, '_shebang'],
 			[3, true, '_statements']
 		],
-		191: [[2, false, '_module_export_name']],
-		192: [[2, false, '_export_specifiers']],
-		193: [
+		193: [[2, false, '_module_export_name']],
+		194: [[2, false, '_export_specifiers']],
+		195: [
 			[2, false, '_type_keyword'],
 			[3, false, '_name'],
 			[4, false, '_alias']
 		],
-		197: [
+		199: [
 			[2, false, '_type_keyword'],
 			[3, false, '_from_clause'],
 			[4, false, '_import_attribute'],
 			[5, false, '_terminator']
 		],
-		198: [[2, false, '_content']],
-		200: [[2, false, '_name']],
-		201: [[2, false, '_import_specifiers']],
-		203: [
+		200: [[2, false, '_content']],
+		202: [[2, false, '_name']],
+		203: [[2, false, '_import_specifiers']],
+		205: [
 			[2, false, '_attribute_kind'],
 			[3, false, '_object']
 		],
-		205: [
+		207: [
 			[2, false, '_expression'],
 			[3, false, '_terminator']
 		],
-		206: [
+		208: [
 			[2, true, '_declarators'],
 			[3, false, '_terminator']
 		],
-		207: [
+		209: [
 			[2, false, '_kind'],
 			[3, true, '_declarators'],
 			[4, false, '_terminator']
 		],
-		208: [
+		210: [
 			[2, 0, '_async'],
 			[3, true, '_declarators'],
 			[4, false, '_terminator']
 		],
-		210: [
+		212: [
 			[2, true, '_statements'],
 			[3, false, '_terminator']
 		],
-		211: [[2, false, '_body']],
-		212: [
+		213: [[2, false, '_body']],
+		214: [
 			[2, false, '_condition'],
 			[3, false, '_consequence'],
 			[4, false, '_alternative']
 		],
-		213: [
+		215: [
 			[2, false, '_value'],
 			[3, false, '_body']
 		],
-		214: [
+		216: [
 			[2, false, '_initializer'],
 			[3, false, '_condition'],
 			[4, false, '_increment'],
 			[5, false, '_body']
 		],
-		215: [
+		217: [
 			[2, 0, '_async'],
 			[3, false, '_target'],
 			[4, false, '_operator'],
 			[5, false, '_iterable'],
 			[6, false, '_body']
 		],
-		217: [
+		219: [
 			[2, false, '_condition'],
 			[3, false, '_body']
 		],
-		218: [
+		220: [
 			[2, false, '_body'],
 			[3, false, '_condition'],
 			[4, false, '_terminator']
 		],
-		219: [
+		221: [
 			[2, false, '_body'],
 			[3, false, '_handlers'],
 			[4, false, '_finalizer']
 		],
-		220: [
+		222: [
 			[2, false, '_object'],
 			[3, false, '_body']
 		],
-		221: [
+		223: [
 			[2, false, '_label'],
 			[3, false, '_terminator']
 		],
-		222: [
-			[2, false, '_label'],
-			[3, false, '_terminator']
-		],
-		223: [[2, false, '_terminator']],
 		224: [
-			[2, false, '_expression'],
+			[2, false, '_label'],
 			[3, false, '_terminator']
 		],
-		225: [
+		225: [[2, false, '_terminator']],
+		226: [
 			[2, false, '_expression'],
 			[3, false, '_terminator']
 		],
 		227: [
+			[2, false, '_expression'],
+			[3, false, '_terminator']
+		],
+		229: [
 			[2, false, '_label'],
 			[3, false, '_body']
 		],
-		228: [[2, true, '_cases']],
-		229: [
+		230: [[2, true, '_cases']],
+		231: [
 			[2, false, '_labels'],
 			[3, true, '_statements']
 		],
-		230: [[2, true, '_statements']],
-		231: [
+		232: [[2, true, '_statements']],
+		233: [
 			[2, false, '_catch_clause_group'],
 			[3, false, '_body']
 		],
-		232: [[2, false, '_body']],
-		236: [[2, false, '_expression']],
-		237: [[2, true, '_properties']],
-		238: [[2, true, '_properties']],
-		239: [
+		234: [[2, false, '_body']],
+		238: [[2, false, '_expression']],
+		239: [[2, true, '_properties']],
+		240: [[2, true, '_properties']],
+		241: [
 			[2, false, '_left'],
 			[3, false, '_right']
 		],
-		240: [
+		242: [
 			[2, false, '_left'],
 			[3, false, '_right']
 		],
-		241: [[2, true, '_elements']],
-		242: [[2, true, '_elements']],
-		243: [
+		243: [[2, true, '_elements']],
+		244: [[2, true, '_elements']],
+		245: [
 			[2, false, '_qualifier'],
 			[3, false, '_name']
 		],
-		244: [
+		246: [
 			[2, true, '_decorator'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
 			[5, false, '_heritage'],
 			[6, false, '_body']
 		],
-		245: [
+		247: [
 			[2, true, '_decorator'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
@@ -34675,24 +34772,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_body'],
 			[7, false, '_terminator']
 		],
-		246: [[2, false, '_content']],
-		247: [
-			[2, 0, '_async'],
-			[3, false, '_name'],
-			[4, false, '_type_parameters'],
-			[5, false, '_parameters'],
-			[6, false, '_return_type'],
-			[7, false, '_body']
-		],
-		248: [
-			[2, 0, '_async'],
-			[3, false, '_name'],
-			[4, false, '_type_parameters'],
-			[5, false, '_parameters'],
-			[6, false, '_return_type'],
-			[7, false, '_body'],
-			[8, false, '_terminator']
-		],
+		248: [[2, false, '_content']],
 		249: [
 			[2, 0, '_async'],
 			[3, false, '_name'],
@@ -34712,81 +34792,98 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		251: [
 			[2, 0, '_async'],
+			[3, false, '_name'],
+			[4, false, '_type_parameters'],
+			[5, false, '_parameters'],
+			[6, false, '_return_type'],
+			[7, false, '_body']
+		],
+		252: [
+			[2, 0, '_async'],
+			[3, false, '_name'],
+			[4, false, '_type_parameters'],
+			[5, false, '_parameters'],
+			[6, false, '_return_type'],
+			[7, false, '_body'],
+			[8, false, '_terminator']
+		],
+		253: [
+			[2, 0, '_async'],
 			[3, false, '_content'],
 			[4, false, '_body']
 		],
-		256: [
+		258: [
 			[2, false, '_function'],
 			[3, false, '_type_arguments'],
 			[4, false, '_arguments']
 		],
-		257: [[2, false, '_expression']],
-		258: [
+		259: [[2, false, '_expression']],
+		260: [
 			[2, false, '_object'],
 			[3, false, '_operator'],
 			[4, false, '_property']
 		],
-		259: [
+		261: [
 			[3, false, '_object'],
 			[2, 0, '_optional_chain'],
 			[4, false, '_index']
 		],
-		260: [[2, false, '_content']],
-		261: [
+		262: [[2, false, '_content']],
+		263: [
 			[2, false, '_left'],
 			[3, false, '_right']
 		],
-		263: [
+		265: [
 			[2, false, '_left'],
 			[3, false, '_operator'],
 			[4, false, '_right']
 		],
-		266: [[2, false, '_expression']],
-		267: [
+		268: [[2, false, '_expression']],
+		269: [
 			[2, false, '_condition'],
 			[3, false, '_consequence'],
 			[4, false, '_alternative']
 		],
-		269: [
+		271: [
 			[2, false, '_operator'],
 			[3, false, '_argument']
 		],
-		271: [[2, true, '_expression']],
-		273: [[2, true, '_elements']],
-		274: [[2, false, '_expression']],
-		275: [
+		273: [[2, true, '_expression']],
+		275: [[2, true, '_elements']],
+		276: [[2, false, '_expression']],
+		277: [
 			[2, false, '_pattern'],
 			[3, false, '_flags']
 		],
-		283: [[2, true, '_elements']],
-		284: [[2, false, '_expression']],
-		285: [
+		285: [[2, true, '_elements']],
+		286: [[2, false, '_expression']],
+		287: [
 			[2, false, '_object'],
 			[3, false, '_property']
 		],
-		286: [
+		288: [
 			[2, false, '_function'],
 			[3, false, '_type_arguments'],
 			[4, false, '_arguments']
 		],
-		287: [[2, true, '_members']],
-		288: [[2, false, '_elements']],
-		289: [
+		289: [[2, true, '_members']],
+		290: [[2, false, '_elements']],
+		291: [
 			[2, false, '_terminator'],
 			[3, false, '_body']
 		],
-		291: [[2, false, '_lhs_expression']],
-		293: [
+		293: [[2, false, '_lhs_expression']],
+		295: [
 			[2, false, '_key'],
 			[3, false, '_value']
 		],
-		294: [
+		296: [
 			[2, false, '_key'],
 			[3, false, '_value']
 		],
-		296: [[2, false, '_expression']],
-		299: [[2, false, '_expression']],
-		302: [
+		298: [[2, false, '_expression']],
+		301: [[2, false, '_expression']],
+		304: [
 			[2, 0, '_async'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
@@ -34794,78 +34891,78 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_return_type'],
 			[7, false, '_terminator']
 		],
-		303: [[2, false, '_expression']],
-		304: [
+		305: [[2, false, '_expression']],
+		306: [
 			[2, false, '_type_arguments'],
 			[3, false, '_expression']
 		],
-		305: [
-			[2, false, '_expression'],
-			[3, false, '_type']
-		],
-		306: [
-			[2, false, '_expression'],
-			[3, false, '_type']
-		],
 		307: [
+			[2, false, '_expression'],
+			[3, false, '_type']
+		],
+		308: [
+			[2, false, '_expression'],
+			[3, false, '_type']
+		],
+		309: [
 			[2, false, '_function'],
 			[3, false, '_type_arguments']
 		],
-		308: [
+		310: [
 			[2, false, '_name'],
 			[3, false, '_source']
 		],
-		309: [[2, true, '_types']],
-		310: [
+		311: [[2, true, '_types']],
+		312: [
 			[2, false, '_value'],
 			[3, false, '_type_arguments']
 		],
-		311: [[2, true, '_type']],
-		312: [[2, false, '_content']],
-		313: [
+		313: [[2, true, '_type']],
+		314: [[2, false, '_content']],
+		315: [
 			[2, true, '_decorator'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
 			[5, false, '_heritage'],
 			[6, false, '_body']
 		],
-		314: [
-			[2, false, '_name'],
-			[3, false, '_body']
-		],
-		315: [
+		316: [
 			[2, false, '_name'],
 			[3, false, '_body']
 		],
 		317: [
 			[2, false, '_name'],
+			[3, false, '_body']
+		],
+		319: [
+			[2, false, '_name'],
 			[3, false, '_value'],
 			[4, false, '_terminator']
 		],
-		319: [
+		321: [
 			[2, false, '_name'],
 			[3, false, '_type_parameters'],
 			[4, false, '_extends_type_clause'],
 			[5, false, '_body']
 		],
-		320: [[2, true, '_type']],
-		321: [
+		322: [[2, true, '_type']],
+		323: [
 			[2, 0, '_const'],
 			[3, false, '_name'],
 			[4, false, '_body']
 		],
-		322: [[2, false, '_elements']],
-		323: [
+		324: [[2, false, '_elements']],
+		325: [
 			[2, false, '_name'],
 			[3, false, '_value']
 		],
-		324: [
+		326: [
 			[2, false, '_name'],
 			[3, false, '_type_parameters'],
 			[4, false, '_value'],
 			[5, false, '_terminator']
 		],
-		327: [
+		329: [
 			[3, true, '_decorator'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
@@ -34874,7 +34971,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_type'],
 			[7, false, '_value']
 		],
-		328: [
+		330: [
 			[3, true, '_decorator'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
@@ -34883,98 +34980,98 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_type'],
 			[7, false, '_value']
 		],
-		330: [[2, false, '_type']],
-		331: [[2, false, '_type']],
 		332: [[2, false, '_type']],
 		333: [[2, false, '_type']],
-		334: [
+		334: [[2, false, '_type']],
+		335: [[2, false, '_type']],
+		336: [
 			[2, false, '_object'],
 			[3, false, '_property']
 		],
-		335: [
+		337: [
 			[2, false, '_function'],
 			[3, false, '_arguments']
 		],
-		336: [[2, false, '_value']],
-		337: [[2, false, '_asserts']],
-		339: [
+		338: [[2, false, '_value']],
+		339: [[2, false, '_asserts']],
+		341: [
 			[2, false, '_name'],
 			[3, false, '_type']
 		],
-		340: [
+		342: [
 			[2, false, '_name'],
 			[3, false, '_type']
 		],
-		341: [[2, false, '_type']],
-		342: [[2, false, '_type']],
-		344: [
+		343: [[2, false, '_type']],
+		344: [[2, false, '_type']],
+		346: [
 			[2, 0, '_abstract'],
 			[3, false, '_type_parameters'],
 			[4, false, '_parameters'],
 			[5, false, '_type']
 		],
-		346: [[2, false, '_type']],
-		347: [[2, true, '_elements']],
-		348: [
+		348: [[2, false, '_type']],
+		349: [[2, true, '_elements']],
+		350: [
 			[2, false, '_name'],
 			[3, false, '_type']
 		],
-		349: [
+		351: [
 			[2, false, '_left'],
 			[3, false, '_right'],
 			[4, false, '_consequence'],
 			[5, false, '_alternative']
 		],
-		350: [
+		352: [
 			[2, false, '_name'],
 			[3, false, '_type_arguments']
 		],
-		351: [
+		353: [
 			[2, false, '_name'],
 			[3, false, '_type']
 		],
-		352: [[2, false, '_type_predicate']],
-		353: [
+		354: [[2, false, '_type_predicate']],
+		355: [
 			[2, false, '_object'],
 			[3, false, '_operator'],
 			[4, false, '_property']
 		],
-		354: [
+		356: [
 			[3, false, '_object'],
 			[2, 0, '_optional_chain'],
 			[4, false, '_index']
 		],
-		355: [[2, false, '_arguments']],
-		356: [
+		357: [[2, false, '_arguments']],
+		358: [
 			[2, false, '_function'],
 			[3, false, '_type_arguments']
 		],
-		357: [[2, false, '_expression']],
-		358: [[2, false, '_type']],
-		359: [
+		359: [[2, false, '_expression']],
+		360: [[2, false, '_type']],
+		361: [
 			[2, false, '_type'],
 			[3, false, '_index_type']
 		],
-		360: [
+		362: [
 			[2, false, '_name'],
 			[3, false, '_type'],
 			[4, false, '_alias']
 		],
-		361: [[2, false, '_content']],
-		364: [[2, false, '_type']],
-		365: [[2, false, '_type']],
-		367: [[2, false, '_types']],
-		368: [
+		363: [[2, false, '_content']],
+		366: [[2, false, '_type']],
+		367: [[2, false, '_type']],
+		369: [[2, false, '_types']],
+		370: [
 			[2, false, '_opening'],
 			[3, false, '_members'],
 			[4, false, '_closing']
 		],
-		369: [
+		371: [
 			[2, false, '_type_parameters'],
 			[3, false, '_parameters'],
 			[4, false, '_return_type']
 		],
-		370: [
+		372: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -34983,45 +35080,41 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, 3, '_optional'],
 			[5, false, '_type']
 		],
-		371: [[2, false, '_elements']],
-		372: [
+		373: [[2, false, '_elements']],
+		374: [
 			[2, 0, '_const'],
 			[3, false, '_name'],
 			[4, false, '_constraint'],
 			[5, false, '_default']
 		],
-		373: [[2, false, '_type']],
-		374: [
+		375: [[2, false, '_type']],
+		376: [
 			[2, false, '_operator'],
 			[3, false, '_type']
 		],
-		375: [
+		377: [
 			[2, 0, '_abstract'],
 			[3, false, '_type_parameters'],
 			[4, false, '_parameters'],
 			[5, false, '_type']
 		],
-		377: [[2, false, '_type']],
-		378: [[2, false, '_tuple_type_members']],
 		379: [[2, false, '_type']],
-		380: [
-			[2, false, '_left'],
-			[3, false, '_right']
-		],
-		381: [
-			[2, false, '_left'],
-			[3, false, '_right']
-		],
+		380: [[2, false, '_tuple_type_members']],
+		381: [[2, false, '_type']],
 		382: [
+			[2, false, '_left'],
+			[3, false, '_right']
+		],
+		383: [
+			[2, false, '_left'],
+			[3, false, '_right']
+		],
+		384: [
 			[2, false, '_type_parameters'],
 			[3, false, '_parameters'],
 			[4, false, '_return_type']
 		],
-		383: [
-			[2, true, '_item'],
-			['side', true, false]
-		],
-		384: [
+		385: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
@@ -35029,15 +35122,11 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		387: [[2, false, '_name']],
-		389: [
+		388: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		390: [
-			[2, true, '_item'],
-			['side', true, false]
-		],
+		389: [[2, false, '_name']],
 		391: [
 			[2, true, '_item'],
 			['side', true, false]
@@ -35046,176 +35135,184 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		393: [[2, false, '_content']],
+		393: [
+			[2, true, '_item'],
+			['side', true, false]
+		],
 		394: [
+			[2, true, '_item'],
+			['side', true, false]
+		],
+		395: [[2, false, '_content']],
+		396: [
 			[2, false, '_parameter'],
 			[3, false, '_type']
 		],
-		395: [[2, false, '_type']],
-		398: [[2, false, '_body']],
-		399: [
+		397: [[2, false, '_type']],
+		400: [[2, false, '_body']],
+		401: [
 			[2, false, '_name'],
 			[3, false, '_type'],
 			[4, false, '_terminator']
 		],
-		401: [[2, false, '_name']],
-		402: [
+		403: [[2, false, '_name']],
+		404: [
 			[2, true, '_item'],
 			['side', true, true]
 		],
-		403: [[2, false, '_value']],
-		405: [
+		405: [[2, false, '_value']],
+		407: [
 			[2, false, '_left'],
 			[3, false, '_right']
 		],
-		406: [
+		408: [
 			[2, false, '_left'],
 			[3, false, '_operator'],
 			[4, false, '_right']
 		],
-		409: [
+		411: [
 			[2, true, '_decorator'],
 			[3, false, '_method_definition'],
 			[4, false, '_terminator']
 		],
-		410: [
+		412: [
 			[2, false, '_method_signature'],
 			[3, false, '_terminator']
 		],
-		411: [
+		413: [
 			[2, false, '_member'],
 			[3, false, '_terminator']
 		],
-		412: [
+		414: [
 			[3, false, '_sign'],
 			[2, 0, '_readonly'],
 			[4, false, '_name'],
 			[5, false, '_index_type'],
 			[6, false, '_type']
 		],
-		413: [
+		415: [
 			[3, false, '_sign'],
 			[2, 0, '_readonly'],
 			[4, false, '_mapped_type_clause'],
 			[5, false, '_type']
 		],
-		414: [
+		416: [
 			[2, false, '_import_clause'],
 			[3, false, '_source']
 		],
-		415: [[2, false, '_expression']],
-		417: [
+		417: [[2, false, '_expression']],
+		419: [
 			[2, false, '_type_keyword'],
 			[3, false, '_name']
 		],
-		418: [
+		420: [
 			[2, false, '_type_keyword'],
 			[3, false, '_name'],
 			[4, false, '_alias']
 		],
-		419: [
+		421: [
 			[2, false, '_expression'],
 			[3, false, '_type']
 		],
-		420: [[2, false, '_sequence_expression']],
-		422: [
+		422: [[2, false, '_sequence_expression']],
+		424: [
 			[2, false, '_value'],
 			[3, false, '_terminator']
 		],
-		423: [
+		425: [
 			[2, false, '_name'],
 			[3, false, '_terminator']
-		],
-		424: [
-			[2, false, '_function'],
-			[3, false, '_type_arguments'],
-			[4, false, '_arguments']
-		],
-		425: [
-			[2, false, '_function'],
-			[3, false, '_arguments']
 		],
 		426: [
 			[2, false, '_function'],
 			[3, false, '_type_arguments'],
 			[4, false, '_arguments']
 		],
-		427: [[2, true, '_elements']],
-		428: [[2, true, '_elements']],
-		429: [
+		427: [
+			[2, false, '_function'],
+			[3, false, '_arguments']
+		],
+		428: [
+			[2, false, '_function'],
+			[3, false, '_type_arguments'],
+			[4, false, '_arguments']
+		],
+		429: [[2, true, '_elements']],
+		430: [[2, true, '_elements']],
+		431: [
 			[2, false, '_argument'],
 			[3, false, '_operator']
 		],
-		430: [
+		432: [
 			[2, false, '_operator'],
 			[3, false, '_argument']
 		],
-		431: [[2, false, '_parameter']],
-		432: [
+		433: [[2, false, '_parameter']],
+		434: [
 			[2, false, '_extends_clause'],
 			[3, false, '_implements_clause']
 		],
-		433: [
+		435: [
 			[2, false, '_identifier'],
 			[3, false, '_import_clause_group']
 		],
-		434: [
+		436: [
 			[2, 0, '_type_only'],
 			[3, false, '_content'],
 			[4, false, '_terminator']
 		],
-		435: [
+		437: [
 			[2, true, '_decorator'],
 			[3, false, '_content']
 		],
-		436: [[2, false, '_source']],
-		437: [
+		438: [[2, false, '_source']],
+		439: [
 			[2, false, '_namespace_export'],
 			[3, false, '_source']
 		],
-		438: [
+		440: [
 			[2, false, '_export_clause'],
 			[3, false, '_source']
 		],
-		439: [[2, false, '_content']],
-		440: [
+		441: [[2, false, '_content']],
+		442: [
 			[2, false, '_value'],
 			[3, false, '_automatic_semicolon']
 		],
-		441: [
+		443: [
 			[2, false, '_name'],
 			[3, false, '_type'],
 			[4, false, '_value']
 		],
-		442: [
+		444: [
 			[2, false, '_name'],
 			[3, false, '_type']
 		],
-		445: [[2, false, '_declarators']],
-		446: [
-			[2, false, '_kind'],
-			[3, false, '_declarators'],
-			[4, false, '_terminator']
-		],
-		447: [
-			[2, 0, '_async'],
-			[3, false, '_declarators'],
-			[4, false, '_terminator']
-		],
+		447: [[2, false, '_declarators']],
 		448: [
 			[2, false, '_kind'],
+			[3, false, '_declarators'],
+			[4, false, '_terminator']
+		],
+		449: [
+			[2, 0, '_async'],
+			[3, false, '_declarators'],
+			[4, false, '_terminator']
+		],
+		450: [
+			[2, false, '_kind'],
 			[3, true, '_declarators']
 		],
-		449: [[2, true, '_declarators']],
-		450: [
+		451: [[2, true, '_declarators']],
+		452: [
 			[2, 0, '_async'],
 			[3, true, '_declarators']
 		],
-		453: [
+		455: [
 			[2, false, '_parameter'],
 			[3, false, '_trailing_comma']
 		],
-		454: [
+		456: [
 			[3, true, '_decorator'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
@@ -35223,7 +35320,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_pattern'],
 			[6, false, '_type']
 		],
-		464: [
+		466: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -35237,7 +35334,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, false, '_return_type'],
 			[8, false, '_body']
 		],
-		465: [
+		467: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -35245,7 +35342,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_type'],
 			[6, false, '_body']
 		],
-		466: [
+		468: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -35253,7 +35350,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_parameter'],
 			[6, false, '_body']
 		],
-		467: [
+		469: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -35266,21 +35363,21 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_parameters'],
 			[7, false, '_return_type']
 		],
-		468: [
+		470: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
 			[4, false, '_name'],
 			[5, false, '_type']
 		],
-		469: [
+		471: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
 			[4, false, '_name'],
 			[5, false, '_parameter']
 		],
-		470: [
+		472: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[2, 1, '_generator'],
@@ -35290,19 +35387,19 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_parameters'],
 			[7, false, '_return_type']
 		],
-		471: [
+		473: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[4, false, '_name'],
 			[5, false, '_type']
 		],
-		472: [
+		474: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[4, false, '_name'],
 			[5, false, '_parameter']
 		],
-		473: [
+		475: [
 			[3, true, '_decorator'],
 			[2, 0, '_declare'],
 			[4, false, '_accessibility_modifier'],
@@ -35315,7 +35412,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, false, '_type'],
 			[8, false, '_value']
 		],
-		474: [
+		476: [
 			[3, true, '_decorator'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
@@ -35325,12 +35422,12 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_type'],
 			[7, false, '_value']
 		],
-		479: [
+		481: [
 			[2, false, '_accessibility_modifier'],
 			[3, false, '_parameters'],
 			[4, false, '_body']
 		],
-		483: [
+		485: [
 			[3, true, '_decorator'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
@@ -35338,12 +35435,12 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_type'],
 			[6, false, '_value']
 		],
-		485: [
+		487: [
 			[2, false, '_receiver'],
 			[3, false, '_formal_parameters_elements_receiver_group']
 		],
-		486: [[2, false, '_elements']],
-		513: [
+		488: [[2, false, '_elements']],
+		515: [
 			[2, false, '_opening'],
 			[3, false, '_members'],
 			[4, false, '_closing']

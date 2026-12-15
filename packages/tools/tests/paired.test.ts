@@ -1,9 +1,10 @@
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { isAbsolute, join, relative } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import type { Conditions } from '../src/profile/paired-conditions.ts';
 import { run, type PairedSeams, type PairedSummary, type Receipt } from '../src/profile/paired.ts';
+import { redecide } from '../src/profile/paired-redecide.ts';
 import { appendNoiseHistory, readNoiseHistory } from '../src/profile/paired-history.ts';
 import type { BuildPath, TreeFingerprint } from '../src/profile/paired-gate.ts';
 import type { CallsRequest, CallsResult } from '../src/profile/paired-calls.ts';
@@ -56,7 +57,7 @@ function harness(script: Script) {
 			if (script.fail?.(call)) throw new Error(`worker ${call} exited 1`);
 			const ms = script.time(request, call);
 			const count = request.count ?? script.count?.(request) ?? 4;
-			return {
+			const result = {
 				count,
 				...(request.trajectory && {
 					trajectory: Array.from({ length: count }, (_, at) => ({
@@ -86,6 +87,8 @@ function harness(script: Script) {
 				v8: '13',
 				buildProfile: 'release'
 			} satisfies WorkerResult;
+			writeFileSync(request.out, JSON.stringify(result));
+			return result;
 		}
 	};
 	const summary = (): PairedSummary => JSON.parse(readFileSync(join(out, 'summary.json'), 'utf8')) as PairedSummary;
@@ -663,7 +666,7 @@ describe("a paired run's guards", () => {
 		expect(row.ratios).toHaveLength(3);
 	});
 
-	it("reports a decided row on the pairs that decided it, while a sibling row runs on", async () => {
+	it('decides a row on every pair its series ran, not only the ones that first agreed', async () => {
 		const straddle = [1.05, 1.0, 1.04, 1.01, 1.03, 0.99, 1.06, 1.0, 1.02];
 		const order = featureOrder();
 		const h = harness({
@@ -672,16 +675,42 @@ describe("a paired run's guards", () => {
 			rowTime: (request, row) => {
 				if (!isFeature(request)) return 100;
 				const at = order(request);
-				return row === 'corpus.parseMs' ? (at <= 3 ? 100 : 110) : 100 * straddle[at - 1]!;
+				return row === 'corpus.parseMs' ? (at <= 3 ? 105 : 100) : 100 * straddle[at - 1]!;
 			}
 		});
 		expect(await run(options(h.out), h.seams)).toBe(0);
-		const rows = h.summary().rows;
-		const parse = rows.find((row) => row.row === 'corpus.parseMs')!;
-		expect(rows.find((row) => row.row === 'corpus.renderMs')!.ratios).toHaveLength(9);
-		expect(parse.decision).toBe('equal');
-		expect(parse.ratios).toEqual([1, 1, 1]);
-		expect(parse.other).toBe(100);
+		const parse = h.summary().rows.find((row) => row.row === 'corpus.parseMs')!;
+		expect(parse.ratios).toHaveLength(9);
+		expect(parse.decision).toBe('inconclusive');
+	});
+
+	it('runs on for a row that stops agreeing, even when the row that extended its series gives no ratio', async () => {
+		const order = featureOrder();
+		const h = harness({
+			time: () => 100,
+			rows: () => ['corpus.parseMs', 'corpus.renderMs'],
+			rowTime: (request, row) => {
+				if (!isFeature(request)) return 100;
+				const at = order(request);
+				if (row === 'corpus.parseMs') return at === 4 || at === 5 ? 100 : 105;
+				return at === 5 ? 0 : 100 * [1.05, 1.0, 1.04, 1.01][at - 1]!;
+			}
+		});
+		expect(await run(options(h.out), h.seams)).toBe(0);
+		expect(h.summary().rows.find((row) => row.row === 'corpus.parseMs')!.ratios).toHaveLength(9);
+	});
+
+	it("runs a borrowed floor's slower row on to nine pairs, and stops a faster one at three", async () => {
+		const h = harness({ time: (request) => (request.grammar === 'rust' && isFeature(request) ? 110 : 100) });
+		expect(await run(options(h.out, { grammars: ['regex', 'rust'] }), h.seams)).toBe(0);
+		const rust = h.summary().rows.find((row) => row.grammar === 'rust')!;
+		expect(rust.decision).toBe('slower');
+		expect(rust.ratios).toHaveLength(9);
+		const faster = harness({ time: (request) => (request.grammar === 'rust' && isFeature(request) ? 90 : 100) });
+		expect(await run(options(faster.out, { grammars: ['regex', 'rust'] }), faster.seams)).toBe(0);
+		const gained = faster.summary().rows.find((row) => row.grammar === 'rust')!;
+		expect(gained.decision).toBe('faster');
+		expect(gained.ratios).toHaveLength(3);
 	});
 
 	it('demotes a row the closing control no longer lets it decide, saying so', async () => {
@@ -767,5 +796,63 @@ describe("a paired run's guards", () => {
 		};
 		await expect(run(options(h.out, { kinds: ['library'] }), { ...h.seams, installSize })).rejects.toThrow('already holds packages');
 		expect(h.requests).toHaveLength(0);
+	});
+});
+
+describe('a finished run decided again', () => {
+	const borrowedSlower = async () => {
+		const h = harness({ time: (request) => (request.grammar === 'rust' && isFeature(request) ? 110 : 100) });
+		expect(await run(options(h.out, { grammars: ['regex', 'rust'] }), h.seams)).toBe(0);
+		return h;
+	};
+	const redecidedInto = (from: string) => {
+		const into = mkdtempSync(join(tmpdir(), 'paired-redecided-'));
+		const changes = redecide(from, into);
+		return { changes, summary: JSON.parse(readFileSync(join(into, 'summary.json'), 'utf8')) as PairedSummary, markdown: readFileSync(join(into, 'summary.md'), 'utf8') };
+	};
+
+	it('gives the rows the run gave, from its receipts and results alone', async () => {
+		const h = await borrowedSlower();
+		copyFileSync(h.seams.history!, join(h.out, 'noise-history.jsonl'));
+		const again = redecidedInto(h.out);
+		expect(again.changes).toEqual([]);
+		expect(again.summary.rows).toEqual(h.summary().rows);
+		expect(again.summary.values).toEqual(h.summary().values);
+	});
+
+	it('takes no noise from a later run that appended to the same history', async () => {
+		const h = harness({ time: (request) => (isFeature(request) ? 105 : 100) });
+		expect(await run(options(h.out), h.seams)).toBe(0);
+		copyFileSync(h.seams.history!, join(h.out, 'noise-history.jsonl'));
+		appendNoiseHistory(join(h.out, 'noise-history.jsonl'), Array.from({ length: 20 }, () => ({ at: '2999-01-01', cpu: 'test cpu', grammar: 'regex', row: 'corpus.parseMs', ratio: 1.2 })));
+		expect(redecidedInto(h.out).changes).toEqual([]);
+	});
+
+	it('finds its raw results when a directory above the run is itself called results', async () => {
+		const h = await borrowedSlower();
+		writeFileSync(join(h.out, 'receipts.json'), JSON.stringify(h.receipts().map((r) => ({ ...r, result: `/build/results${r.result}` }))));
+		expect(redecidedInto(h.out).changes).toEqual([]);
+	});
+
+	it('refuses a pair with one side missing, a row no receipt holds, and writing over the run it reads', async () => {
+		const h = await borrowedSlower();
+		const all = h.receipts();
+		const keep = (receipts: readonly Receipt[]) => writeFileSync(join(h.out, 'receipts.json'), JSON.stringify(receipts));
+		keep(all.filter((r) => r.aa || r.pair !== 1 || r.grammar !== 'rust' || r.version !== 'feature'));
+		expect(() => redecidedInto(h.out)).toThrow('pair 1 of corpus rust in feature/master has one side');
+		keep(all.filter((r) => r.aa || r.grammar !== 'rust'));
+		expect(() => redecidedInto(h.out)).toThrow('no receipt holds');
+		keep(all);
+		expect(() => redecide(h.out, h.out)).toThrow('the run it reads');
+	});
+
+	it('does not call a borrowed row slower when its series stopped short of nine pairs', async () => {
+		const h = await borrowedSlower();
+		copyFileSync(h.seams.history!, join(h.out, 'noise-history.jsonl'));
+		writeFileSync(join(h.out, 'receipts.json'), JSON.stringify(h.receipts().filter((r) => r.aa || r.grammar !== 'rust' || r.pair < 3)));
+		const again = redecidedInto(h.out);
+		expect(again.summary.rows.find((row) => row.grammar === 'rust')!.decision).toBe('inconclusive');
+		expect(again.changes).toEqual([{ versus: 'feature/master', grammar: 'rust', row: 'corpus.parseMs', from: 'slower', fromPairs: 9, to: 'inconclusive', toPairs: 3 }]);
+		expect(again.markdown).toContain('| rust | corpus.parseMs | feature/master | slower | 9 | inconclusive | 3 |');
 	});
 });

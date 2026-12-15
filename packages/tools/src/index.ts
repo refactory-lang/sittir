@@ -23,6 +23,7 @@ export { run as probeValidate, type ProbeValidateOptions } from './probe/validat
 export { run as profile, type ProfileOptions } from './profile/failures.ts';
 export { run as profileFactory, type ProfileFactoryOptions } from './profile/factory.ts';
 export { run as pairedRefs, type PairedOptions } from './profile/paired.ts';
+export { redecide as pairedDecide, type RowChange } from './profile/paired-redecide.ts';
 export { updateReference as pairedReference, type ReferenceOptions } from './profile/paired-reference.ts';
 export { run as diffFailures, type DiffFailuresOptions } from './validate/diff.ts';
 export { run as defectHistogram, type DefectHistogramOptions } from './validate/defect-histogram.ts';
@@ -138,7 +139,7 @@ export {
 	resolveGrammars,
 	resolveBackends
 } from './commands.ts';
-export { parseNodeStorage } from './validate/common.ts';
+export { parseNodeStorage, parseRenderOptions } from './validate/common.ts';
 export { run as emitFactorySource, type EmitFactorySourceOptions } from './emit/factory-source.ts';
 export { run as hoistedCensus, type HoistedCensusOptions } from './census/hoisted.ts';
 export { run as hoistCensus, type HoistCensusOptions } from './census/hoist.ts';

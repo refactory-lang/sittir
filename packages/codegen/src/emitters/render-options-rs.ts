@@ -11,6 +11,7 @@ import { LAYOUT_KIND_BITS, leafEdgesOf, terminatorOnlyKinds } from '../compiler/
 import {
 	type SitePreference
 } from '../compiler/model/site-preferences.ts';
+import type { RunSite } from '../compiler/model/site-preferences.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import type { DisplayUnions, DisplayUnionMember } from '@sittir/model/node-model-members';
 import { displayNameOf } from '../compiler/model/display-name.ts';
@@ -67,6 +68,7 @@ export interface SpacingSite {
 	readonly role?: 'separator';
 	readonly defaultText?: string;
 	readonly seat?: { readonly kind: string; readonly display: string; readonly kindId?: number };
+	readonly run?: RunSite;
 	readonly path?: readonly PreferenceSegment[];
 	readonly edgeArm?: EdgeArm;
 	readonly kindEdge?: true;
@@ -111,6 +113,7 @@ export interface RenderOptionsPlan {
 	readonly indentChars: readonly string[];
 	readonly indent: string;
 	readonly newlineArms: readonly string[];
+	readonly width?: boolean;
 	readonly newline: string;
 }
 
@@ -276,6 +279,7 @@ export function planRenderOptions(
 			strength: seamStrength(site.outward && site.origin === 'literal-default' ? 'cascade' : site.origin),
 			...(place === undefined ? {} : { spacing: place }),
 			...(site.seat === undefined ? {} : { seat: { ...site.seat, ...stampOf(nodeMap, site.seat.kind) } }),
+			...(site.run === undefined ? {} : { run: site.run }),
 			...(site.path === undefined ? {} : { path: site.path }),
 			...(site.edgeArm === undefined ? {} : { edgeArm: site.edgeArm }),
 			...(site.kindEdge === undefined ? {} : { kindEdge: site.kindEdge })
@@ -608,6 +612,37 @@ export function seatTablesOf(plan: RenderOptionsPlan): SeatTable[] {
 	}));
 }
 
+export interface RunTable {
+	readonly name: string;
+	readonly anyName: string;
+	readonly rows: readonly { readonly seat: number; readonly run: number }[];
+	readonly any?: number;
+}
+
+export function runTableNames(kind: string, slot: string): Pick<RunTable, 'name' | 'anyName'> {
+	const owner = `${screaming(kind)}_${screaming(slot)}`;
+	return { name: `RUNS_${owner}`, anyName: `RUN_ANY_${owner}` };
+}
+
+export function runTablesOf(plan: RenderOptionsPlan): RunTable[] {
+	const bySlot = new Map<string, { name: string; anyName: string; rows: { seat: number; run: number }[]; any?: number }>();
+	plan.spacingSites.forEach((site, index) => {
+		if (site.run === undefined) return;
+		const names = runTableNames(site.source, site.slot);
+		const table = bySlot.get(names.name) ?? { ...names, rows: [] };
+		bySlot.set(names.name, table);
+		const ending = site.run.seat?.kind;
+		if (ending === undefined) {
+			table.any = index;
+			return;
+		}
+		const seat = plan.spacingSites.findIndex((other) => other.source === site.source && other.slot === site.slot && other.seat?.kind === ending);
+		if (seat < 0) throw new Error(`run site '${site.address}' of '${site.source}' ends '${ending}', which has no seat there`);
+		table.rows.push({ seat, run: index });
+	});
+	return [...bySlot.values()];
+}
+
 function separatorSitesOf(plan: RenderOptionsPlan): Map<number, number> {
 	const rows = new Map<number, number>();
 	plan.spacingSites.forEach((site, index) => {
@@ -827,6 +862,13 @@ export function renderOptionsRs(
 		L.push("/// Per kind id, the site a seated element's after gap reads.");
 		L.push(...denseTable(table.name, 'SiteId', new Map(table.rows.map((row) => [row.kindId, row.site]))));
 	}
+	const siteId = (index: number) => `SiteId(${index})`;
+	for (const table of runTablesOf(plan)) {
+		L.push("/// Per seat site of an item that ends a run, that kind's own run site.");
+		L.push(`pub static ${table.name}: &[(SiteId, SiteId)] = &[${table.rows.map((row) => `(${siteId(row.seat)}, ${siteId(row.run)})`).join(', ')}];`);
+		L.push("/// The run site every other kind's run takes.");
+		L.push(`pub const ${table.anyName}: Option<SiteId> = ${table.any === undefined ? 'None' : `Some(${siteId(table.any)})`};`);
+	}
 	L.push('/// Per kind id of a wrapper, the way its seat passes through to the node it holds.');
 	L.push(...denseCells('SEAT_WRAPPERS', 'SeatPath', new Map(plan.seatWrappers.map((row) => [row.id, row.field === undefined ? 'SeatPath::Content' : `SeatPath::Field(${idLiteral('FieldId', row.field)})`]))));
 	L.push("/// Per kind id of a list, the site its items' separator reads.");
@@ -845,6 +887,8 @@ export function renderOptionsRs(
 	L.push('        separator_sites: SEPARATOR_SITES,');
 	L.push('        token_seams: TOKEN_SEAMS,');
 	L.push('        sites: SITE_SPECS,');
+	L.push('        allowed,');
+	L.push('        width: None,');
 	L.push(`        newline: ${q(plan.newline)}.to_string(),`);
 	if (plan.indent !== '') L.push(`        indent: ${q(plan.indent)}.to_string(),`);
 	else L.push('        ..ResolvedOptions::default()');
@@ -865,6 +909,7 @@ export function renderOptionsRs(
 	L.push('        dedent: DEDENT_KIND,');
 	L.push(`        indent_chars: ${q(plan.indentChars.join(''))},`);
 	L.push(`        newline_arms: &[${plan.newlineArms.map(q).join(', ')}],`);
+	L.push(`        width: ${plan.width === true},`);
 	L.push('    };');
 	L.push('}', '');
 	L.push('pub type Options = ::sittir_core::options::Options<Sites>;', '');
