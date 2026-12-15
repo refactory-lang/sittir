@@ -15,6 +15,8 @@ export interface GrammarPackage {
 export const REPO_ROOT = fileURLToPath(new URL('../../..', import.meta.url)).replace(/\/$/, '');
 export const PACKAGES_DIR = join(REPO_ROOT, 'packages');
 export type GrammarLayer = (typeof GRAMMAR_LAYERS)[number];
+export const SCANNER_SOURCES: readonly string[] = ['scanner.c', 'scanner.cc'];
+export const TRACKED_SCANNER_COPIES: readonly string[] = [...SCANNER_SOURCES, 'common/scanner.h'];
 export const PORTABLE_FITS_TEST = PORTABLE_TYPE_TESTS.replace('*', 'map-fits');
 export const PORTABLE_SURFACE_FILE = 'portable/index.ts';
 export type NodeModelFile = typeof NODE_MODEL_FILE | typeof PORTABLE_NODE_MODEL_FILE;
