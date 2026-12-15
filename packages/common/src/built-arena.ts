@@ -1243,13 +1243,15 @@ export class Arena {
 	}
 
 	/** `side` of the node a parse left that `key` names, the record at `node` or its cell at the packed `site`, replaced with `entries`: an entry of its read's list of replaced ranges whose row holds them whole, at the byte the side starts at in the source (`#sideOffset`), in place of the entry it held for the side. A list one count holds that held one is written over, its row too where it can be (`#placeRowOver`), and a row it no longer names given back; any other list is written anew, holding each row it keeps once more, and the old one given back. A cell's inner side is refused unless empty, and so is the inner side of a node that is not empty. */
-	#writeReplaced(key: number, node: number, site: number, side: TriviaSideName, entries: readonly WireNode[]): void {
+	#writeReplaced(key: number, node: number, site: number, side: TriviaSideName, entries: readonly WireNode[], through = false): void {
 		if (side === 'inner' && site !== 0) {
 			if (entries.length > 0) throw new Error(NO_INSIDE);
 			return;
 		}
-		if (side === 'inner' && !this.tree.isEmpty!(node)) throw new Error(NOT_EMPTY);
-		const offset = this.#sideOffset(key, node, site, side);
+		if (side === 'inner' && !through && !this.tree.isEmpty!(node)) throw new Error(NOT_EMPTY);
+		const unit = site !== 0 && this.#siteForm(node, site) === 'unit';
+		if (unit) this.#writeReplaced(node, node, 0, 'inner', [], true);
+		const offset = unit || through ? this.#parsedSpan(node).start : this.#sideOffset(key, node, site, side);
 		const cells = this.#keptEntries(entries).map((entry) => entry.cell);
 		const read = this.readOf(node);
 		const start = wordOf(read, this.format);
@@ -1346,6 +1348,11 @@ export class Arena {
 	}
 
 	/** The bytes of the node at the packed `site` of the record a parse left at `node`: a leaf's from its cell, a unit's, which its cell keeps no span of, from the source (`unitSpan`). */
+	#siteForm(node: number, site: number): string | undefined {
+		const [word, item] = unpackedSite(site, this.format.nodeId);
+		return this.#cellAt(node, this.#cellPlace(this.kindAt(node), word), item)?.form;
+	}
+
 	#siteSpan(key: number, node: number, site: number): ByteSpan {
 		const [word, item] = unpackedSite(site, this.format.nodeId);
 		const cell = this.#cellAt(node, this.#cellPlace(this.kindAt(node), word), item);
