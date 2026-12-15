@@ -50,24 +50,24 @@ impl<G: RecordGrammar> Engine<G> {
         let kind = self.written().built().readable()?.header_kind(Address(name.address()))?;
         let (key, item) = G::slot_key(kind, word, item).ok_or(malformed("unit slot word"))?;
         let Some(crate::read::Router::Children(_, _, routes)) = self.grammar().router(holder.grammar, holder.display) else { return Err(malformed("unit holder routes")) };
-        let mut parser = crate::tree_sitter::Parser::new();
-        self.grammar().configure_parser(&mut parser).map_err(|_| malformed("unit parser"))?;
-        let tree = parser.parse(source, None).ok_or(malformed("unit parse"))?;
-        let work = crate::layout::LayoutWorkCounter::default();
-        let mut nodes = crate::nodes::TreeNodes::new(&tree, source, &work);
-        let mut at = nodes.kid(NodeIndex::ROOT);
-        while (at.span(), at.grammar, at.display) != (holder.span(), holder.grammar, holder.display) {
-            at = nodes.kids(at.index).iter().copied().find(|kid| kid.start <= holder.start && holder.end <= kid.end && kid.end > kid.start).ok_or(malformed("unit holder"))?;
-        }
-        let routed = routes(&mut nodes, &at).ok_or(malformed("unit holder routes"))?;
-        routed
-            .children
-            .iter()
-            .zip(&routed.routes)
-            .filter(|&(_, route)| matches!(route, crate::read::Route::Slot { slot, .. } if routed.keys.get(slot.index()) == Some(&key)))
-            .nth(item as usize)
-            .map(|(child, _)| child.span())
-            .ok_or(malformed("unit site item"))
+        self.unit_parse(source, |tree| {
+            let work = crate::layout::LayoutWorkCounter::default();
+            let mut nodes = crate::nodes::TreeNodes::new(tree, source, &work);
+            let mut at = nodes.kid(NodeIndex::ROOT);
+            while (at.span(), at.grammar, at.display) != (holder.span(), holder.grammar, holder.display) {
+                at = nodes.kids(at.index).iter().copied().find(|kid| kid.start <= holder.start && holder.end <= kid.end && kid.end > kid.start).ok_or(malformed("unit holder"))?;
+            }
+            let routed = routes(&mut nodes, &at).ok_or(malformed("unit holder routes"))?;
+            routed
+                .children
+                .iter()
+                .zip(&routed.routes)
+                .filter(|&(_, route)| matches!(route, crate::read::Route::Slot { slot, .. } if routed.keys.get(slot.index()) == Some(&key)))
+                .nth(item as usize)
+                .map(|(child, _)| child.span())
+                .ok_or(malformed("unit site item"))
+        })
+        .ok_or(malformed("unit parse"))?
     }
 
     /// What `f` answers of the node a read left a record of at `at`: the

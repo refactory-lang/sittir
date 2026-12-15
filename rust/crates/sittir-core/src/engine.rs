@@ -3011,6 +3011,9 @@ pub struct Engine<G: EngineGrammar> {
     /// The room each read's hydration reuses from the reads before it.
     #[cfg(feature = "arena")]
     room: crate::arena::HydrationRoom,
+    /// The last source a unit's bytes were found in, and its parse.
+    #[cfg(feature = "arena")]
+    unit_parse: std::sync::Mutex<Option<(Box<[u8]>, tree_sitter::Tree)>>,
 }
 
 impl<G: EngineGrammar> Engine<G> {
@@ -3044,6 +3047,8 @@ impl<G: EngineGrammar> Engine<G> {
             written,
             #[cfg(feature = "arena")]
             room: crate::arena::HydrationRoom::default(),
+            #[cfg(feature = "arena")]
+            unit_parse: std::sync::Mutex::new(None),
         })
     }
 
@@ -3056,6 +3061,18 @@ impl<G: EngineGrammar> Engine<G> {
     /// render takes the engine's options as they stand when it runs.
     pub fn set_options(&mut self, table: ResolvedOptions) {
         self.options = table;
+    }
+
+    /// The parse of `source`, kept until a unit of another source is asked.
+    #[cfg(feature = "arena")]
+    pub(crate) fn unit_parse<R>(&self, source: &[u8], f: impl FnOnce(&tree_sitter::Tree) -> R) -> Option<R> {
+        let mut held = self.unit_parse.lock().ok()?;
+        if held.as_ref().is_none_or(|(text, _)| text.as_ref() != source) {
+            let mut parser = tree_sitter::Parser::new();
+            self.grammar.configure_parser(&mut parser).ok()?;
+            *held = Some((source.into(), parser.parse(source, None)?));
+        }
+        held.as_ref().map(|(_, tree)| f(tree))
     }
 
     /// The grammar the engine parses and renders with.
