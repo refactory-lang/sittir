@@ -3252,22 +3252,22 @@
           }
         ]
       },
+      "member": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
       "mutable": {
         "multiple": false,
         "required": false,
         "types": [
           {
             "type": "mutable_specifier",
-            "named": true
-          }
-        ]
-      },
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
             "named": true
           }
         ]
@@ -3298,22 +3298,22 @@
           }
         ]
       },
+      "member": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
       "mutable": {
         "multiple": false,
         "required": false,
         "types": [
           {
             "type": "mutable_specifier",
-            "named": true
-          }
-        ]
-      },
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
             "named": true
           }
         ]
@@ -3835,7 +3835,7 @@
     "type": "generic_pattern",
     "named": true,
     "fields": {
-      "name": {
+      "type": {
         "multiple": false,
         "required": true,
         "types": [
@@ -4613,7 +4613,7 @@
           }
         ]
       },
-      "function": {
+      "callee": {
         "multiple": false,
         "required": true,
         "types": [
@@ -4643,7 +4643,7 @@
           }
         ]
       },
-      "function": {
+      "callee": {
         "multiple": false,
         "required": true,
         "types": [
@@ -4715,7 +4715,7 @@
           }
         ]
       },
-      "function": {
+      "callee": {
         "multiple": false,
         "required": true,
         "types": [
@@ -6572,7 +6572,7 @@
           }
         ]
       },
-      "name": {
+      "type": {
         "multiple": false,
         "required": true,
         "types": [
@@ -7558,7 +7558,7 @@
     "type": "type_binding",
     "named": true,
     "fields": {
-      "name": {
+      "associated_type": {
         "multiple": false,
         "required": true,
         "types": [

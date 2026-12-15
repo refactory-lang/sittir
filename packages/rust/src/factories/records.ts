@@ -10218,15 +10218,23 @@ function withTypeArguments(node: object, setter: string, args: readonly unknown[
 }
 
 export function buildTypeBinding<
-	NameSlot extends T.TypeBinding.Config['name'],
+	AssociatedTypeSlot extends T.TypeBinding.Config['associatedType'],
 	TypeArgumentsSlot extends T.TypeBinding.Config['typeArguments'],
 	TypeSlot extends T.TypeBinding.Config['type']
 >(
-	config: RefusingConfig<T.TypeBinding.Config, { name: NameSlot; typeArguments: TypeArgumentsSlot; type: TypeSlot }>
+	config: RefusingConfig<
+		T.TypeBinding.Config,
+		{ associatedType: AssociatedTypeSlot; typeArguments: TypeArgumentsSlot; type: TypeSlot }
+	>
 ): T.TypeBinding.Bound;
 export function buildTypeBinding(config: T.TypeBinding.Config): T.TypeBinding.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeBinding, [config]);
-	const _name = rejectReservedText(config.name, 'TypeBinding.name', TSKindId.Identifier, _reservedWordset_global);
+	const _associated_type = rejectReservedText(
+		config.associatedType,
+		'TypeBinding.associatedType',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -10245,12 +10253,16 @@ export function buildTypeBinding(config: T.TypeBinding.Config): T.TypeBinding.Bo
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'type_binding', { name: _name, typeArguments: _type_arguments, type: _type });
+		admitChildren(handle, 'type_binding', {
+			associatedType: _associated_type,
+			typeArguments: _type_arguments,
+			type: _type
+		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TypeBinding as const, { _name, _type_arguments, _type });
+	handle?.verifyStored?.(TSKindId.TypeBinding as const, { _associated_type, _type_arguments, _type });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeBinding as const);
-		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 2, _associated_type);
 		storeCell(arena, record, 3, _type_arguments);
 		storeCell(arena, record, 4, _type);
 		const node = arena.view(record);
@@ -10260,7 +10272,12 @@ export function buildTypeBinding(config: T.TypeBinding.Config): T.TypeBinding.Bo
 
 function buildTypeBinding$patch(source: object, config: T.TypeBinding.Config): T.TypeBinding.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeBinding, [config]);
-	const _name = rejectReservedText(config.name, 'TypeBinding.name', TSKindId.Identifier, _reservedWordset_global);
+	const _associated_type = rejectReservedText(
+		config.associatedType,
+		'TypeBinding.associatedType',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -10279,12 +10296,16 @@ function buildTypeBinding$patch(source: object, config: T.TypeBinding.Config): T
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'type_binding', { name: _name, typeArguments: _type_arguments, type: _type });
+		admitChildren(handle, 'type_binding', {
+			associatedType: _associated_type,
+			typeArguments: _type_arguments,
+			type: _type
+		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TypeBinding as const, { _name, _type_arguments, _type });
+	handle?.verifyStored?.(TSKindId.TypeBinding as const, { _associated_type, _type_arguments, _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeBinding as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'associatedType', _associated_type));
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeArguments', _type_arguments));
 		patchCell(arena, record, 4, 4, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
@@ -10294,30 +10315,35 @@ function buildTypeBinding$patch(source: object, config: T.TypeBinding.Config): T
 function buildTypeBinding$set(
 	source: object,
 	...[slot, input]:
-		| ['name', Partial<T.TypeBinding.Config>]
+		| ['associatedType', Partial<T.TypeBinding.Config>]
 		| ['typeArguments', Partial<T.TypeBinding.Config>]
 		| ['type', Partial<T.TypeBinding.Config>]
 ): T.TypeBinding.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'name':
+			case 'associatedType':
 			case 'typeArguments':
 			case 'type':
 				return buildTypeBinding$patch(source, { ...(inputs.config as T.TypeBinding.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'name': {
+		case 'associatedType': {
 			const config = input;
-			const _name = rejectReservedText(config.name, 'TypeBinding.name', TSKindId.Identifier, _reservedWordset_global);
+			const _associated_type = rejectReservedText(
+				config.associatedType,
+				'TypeBinding.associatedType',
+				TSKindId.Identifier,
+				_reservedWordset_global
+			);
 			return setSlot(
 				source,
 				TSKindId.TypeBinding as const,
 				'type_binding',
 				0,
-				'name',
-				_name
+				'associatedType',
+				_associated_type
 			) as unknown as T.TypeBinding.Bound;
 		}
 		case 'typeArguments': {
@@ -10363,9 +10389,9 @@ function buildTypeBinding$set(
 function withTypeBinding(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'name':
+		case 'associatedType':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildTypeBinding$set(node, 'name', { name: value }))
+				rebuilt(node, handle, () => buildTypeBinding$set(node, 'associatedType', { associatedType: value }))
 			);
 		case 'typeArguments':
 			return hoistedWith(
@@ -10751,27 +10777,27 @@ function withDynamicType(node: object, setter: string, args: readonly unknown[])
 export const buildMutableSpecifier: TSKindId.MutableSpecifier = TSKindId.MutableSpecifier;
 
 export function buildMacroInvocation<
-	FunctionSlot extends T.MacroInvocation.Config['function'],
+	CalleeSlot extends T.MacroInvocation.Config['callee'],
 	ArgumentsSlot extends T.MacroInvocation.Config['arguments']
 >(
-	config: RefusingConfig<T.MacroInvocation.Config, { function: FunctionSlot; arguments: ArgumentsSlot }>
+	config: RefusingConfig<T.MacroInvocation.Config, { callee: CalleeSlot; arguments: ArgumentsSlot }>
 ): T.MacroInvocation.Bound;
 export function buildMacroInvocation(config: T.MacroInvocation.Config): T.MacroInvocation.Bound {
 	currentHandle()?.admit?.(TSKindId.MacroInvocation, [config]);
-	const _function = rejectReservedText(
-		config.function,
-		'MacroInvocation.function',
+	const _callee = rejectReservedText(
+		config.callee,
+		'MacroInvocation.callee',
 		TSKindId.Identifier,
 		_reservedWordset_global
 	);
 	const _arguments = config.arguments;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'macro_invocation', { function: _function, arguments: _arguments });
+	if (handle !== undefined) admitChildren(handle, 'macro_invocation', { callee: _callee, arguments: _arguments });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.MacroInvocation as const, { _function, _arguments });
+	handle?.verifyStored?.(TSKindId.MacroInvocation as const, { _callee, _arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MacroInvocation as const);
-		storeCell(arena, record, 2, _function);
+		storeCell(arena, record, 2, _callee);
 		storeCell(arena, record, 3, _arguments);
 		const node = arena.view(record);
 		return node as unknown as T.MacroInvocation.Bound;
@@ -10780,20 +10806,20 @@ export function buildMacroInvocation(config: T.MacroInvocation.Config): T.MacroI
 
 function buildMacroInvocation$patch(source: object, config: T.MacroInvocation.Config): T.MacroInvocation.Bound {
 	currentHandle()?.admit?.(TSKindId.MacroInvocation, [config]);
-	const _function = rejectReservedText(
-		config.function,
-		'MacroInvocation.function',
+	const _callee = rejectReservedText(
+		config.callee,
+		'MacroInvocation.callee',
 		TSKindId.Identifier,
 		_reservedWordset_global
 	);
 	const _arguments = config.arguments;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'macro_invocation', { function: _function, arguments: _arguments });
+	if (handle !== undefined) admitChildren(handle, 'macro_invocation', { callee: _callee, arguments: _arguments });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.MacroInvocation as const, { _function, _arguments });
+	handle?.verifyStored?.(TSKindId.MacroInvocation as const, { _callee, _arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MacroInvocation as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'function', _function));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'callee', _callee));
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'arguments', _arguments));
 		const node = arena.view(record);
 		return node as unknown as T.MacroInvocation.Bound;
@@ -10801,22 +10827,22 @@ function buildMacroInvocation$patch(source: object, config: T.MacroInvocation.Co
 }
 function buildMacroInvocation$set(
 	source: object,
-	...[slot, input]: ['function', Partial<T.MacroInvocation.Config>] | ['arguments', Partial<T.MacroInvocation.Config>]
+	...[slot, input]: ['callee', Partial<T.MacroInvocation.Config>] | ['arguments', Partial<T.MacroInvocation.Config>]
 ): T.MacroInvocation.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'function':
+			case 'callee':
 			case 'arguments':
 				return buildMacroInvocation$patch(source, { ...(inputs.config as T.MacroInvocation.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'function': {
+		case 'callee': {
 			const config = input;
-			const _function = rejectReservedText(
-				config.function,
-				'MacroInvocation.function',
+			const _callee = rejectReservedText(
+				config.callee,
+				'MacroInvocation.callee',
 				TSKindId.Identifier,
 				_reservedWordset_global
 			);
@@ -10825,8 +10851,8 @@ function buildMacroInvocation$set(
 				TSKindId.MacroInvocation as const,
 				'macro_invocation',
 				0,
-				'function',
-				_function
+				'callee',
+				_callee
 			) as unknown as T.MacroInvocation.Bound;
 		}
 		case 'arguments': {
@@ -10846,9 +10872,9 @@ function buildMacroInvocation$set(
 function withMacroInvocation(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'function':
+		case 'callee':
 			return applySetter(args, (value: Admit<T.ScopedIdentifier | T.Identifier>) =>
-				rebuilt(node, handle, () => buildMacroInvocation$set(node, 'function', { function: value }))
+				rebuilt(node, handle, () => buildMacroInvocation$set(node, 'callee', { callee: value }))
 			);
 		case 'arguments':
 			return applySetter(args, (value: Admit<T.DelimTokenTree>) =>
@@ -12142,12 +12168,12 @@ function withTupleExpression(node: object, setter: string, args: readonly unknow
 export const buildUnitExpression: TSKindId.UnitExpression = TSKindId.UnitExpression;
 
 export function buildStructExpression<
-	NameSlot extends T.StructExpression.Config['name'],
+	TypeSlot extends T.StructExpression.Config['type'],
 	BodySlot extends T.StructExpression.Config['body']
->(config: RefusingConfig<T.StructExpression.Config, { name: NameSlot; body: BodySlot }>): T.StructExpression.Bound;
+>(config: RefusingConfig<T.StructExpression.Config, { type: TypeSlot; body: BodySlot }>): T.StructExpression.Bound;
 export function buildStructExpression(config: T.StructExpression.Config): T.StructExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.StructExpression, [config]);
-	const _name = rejectReservedText(config.name, 'StructExpression.name', TSKindId.Identifier, _reservedWordset_global);
+	const _type = rejectReservedText(config.type, 'StructExpression.type', TSKindId.Identifier, _reservedWordset_global);
 	const _body = orDefault(
 		wrapHoisted(
 			config.body,
@@ -12162,12 +12188,12 @@ export function buildStructExpression(config: T.StructExpression.Config): T.Stru
 		() => buildFieldInitializerList()
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'struct_expression', { name: _name, body: _body });
+	if (handle !== undefined) admitChildren(handle, 'struct_expression', { type: _type, body: _body });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.StructExpression as const, { _name, _body });
+	handle?.verifyStored?.(TSKindId.StructExpression as const, { _type, _body });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.StructExpression as const);
-		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 2, _type);
 		storeCell(arena, record, 3, _body);
 		const node = arena.view(record);
 		return node as unknown as T.StructExpression.Bound;
@@ -12176,7 +12202,7 @@ export function buildStructExpression(config: T.StructExpression.Config): T.Stru
 
 function buildStructExpression$patch(source: object, config: T.StructExpression.Config): T.StructExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.StructExpression, [config]);
-	const _name = rejectReservedText(config.name, 'StructExpression.name', TSKindId.Identifier, _reservedWordset_global);
+	const _type = rejectReservedText(config.type, 'StructExpression.type', TSKindId.Identifier, _reservedWordset_global);
 	const _body = orDefault(
 		wrapHoisted(
 			config.body,
@@ -12191,12 +12217,12 @@ function buildStructExpression$patch(source: object, config: T.StructExpression.
 		() => buildFieldInitializerList()
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'struct_expression', { name: _name, body: _body });
+	if (handle !== undefined) admitChildren(handle, 'struct_expression', { type: _type, body: _body });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.StructExpression as const, { _name, _body });
+	handle?.verifyStored?.(TSKindId.StructExpression as const, { _type, _body });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.StructExpression as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.StructExpression.Bound;
@@ -12204,22 +12230,22 @@ function buildStructExpression$patch(source: object, config: T.StructExpression.
 }
 function buildStructExpression$set(
 	source: object,
-	...[slot, input]: ['name', Partial<T.StructExpression.Config>] | ['body', Partial<T.StructExpression.Config>]
+	...[slot, input]: ['type', Partial<T.StructExpression.Config>] | ['body', Partial<T.StructExpression.Config>]
 ): T.StructExpression.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'name':
+			case 'type':
 			case 'body':
 				return buildStructExpression$patch(source, { ...(inputs.config as T.StructExpression.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'name': {
+		case 'type': {
 			const config = input;
-			const _name = rejectReservedText(
-				config.name,
-				'StructExpression.name',
+			const _type = rejectReservedText(
+				config.type,
+				'StructExpression.type',
 				TSKindId.Identifier,
 				_reservedWordset_global
 			);
@@ -12228,8 +12254,8 @@ function buildStructExpression$set(
 				TSKindId.StructExpression as const,
 				'struct_expression',
 				0,
-				'name',
-				_name
+				'type',
+				_type
 			) as unknown as T.StructExpression.Bound;
 		}
 		case 'body': {
@@ -12261,11 +12287,11 @@ function buildStructExpression$set(
 function withStructExpression(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'name':
+		case 'type':
 			return applySetter(
 				args,
 				(value: Admit<T.Identifier | T.ScopedTypeIdentifierInExpressionPosition | T.GenericTypeWithTurbofish>) =>
-					rebuilt(node, handle, () => buildStructExpression$set(node, 'name', { name: value }))
+					rebuilt(node, handle, () => buildStructExpression$set(node, 'type', { type: value }))
 			);
 		case 'body':
 			return hoistedWith(
@@ -15336,14 +15362,14 @@ function withBlock(node: object, setter: string, args: readonly unknown[]): unkn
 }
 
 export function buildGenericPattern<
-	NameSlot extends T.GenericPattern.Config['name'],
+	TypeSlot extends T.GenericPattern.Config['type'],
 	TypeArgumentsSlot extends T.GenericPattern.Config['typeArguments']
 >(
-	config: RefusingConfig<T.GenericPattern.Config, { name: NameSlot; typeArguments: TypeArgumentsSlot }>
+	config: RefusingConfig<T.GenericPattern.Config, { type: TypeSlot; typeArguments: TypeArgumentsSlot }>
 ): T.GenericPattern.Bound;
 export function buildGenericPattern(config: T.GenericPattern.Config): T.GenericPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericPattern, [config]);
-	const _name = rejectReservedText(config.name, 'GenericPattern.name', TSKindId.Identifier, _reservedWordset_global);
+	const _type = rejectReservedText(config.type, 'GenericPattern.type', TSKindId.Identifier, _reservedWordset_global);
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -15351,12 +15377,12 @@ export function buildGenericPattern(config: T.GenericPattern.Config): T.GenericP
 		TSKindId.TypeArguments
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'generic_pattern', { name: _name, typeArguments: _type_arguments });
+	if (handle !== undefined) admitChildren(handle, 'generic_pattern', { type: _type, typeArguments: _type_arguments });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.GenericPattern as const, { _name, _type_arguments });
+	handle?.verifyStored?.(TSKindId.GenericPattern as const, { _type, _type_arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.GenericPattern as const);
-		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 2, _type);
 		storeCell(arena, record, 3, _type_arguments);
 		const node = arena.view(record);
 		return node as unknown as T.GenericPattern.Bound;
@@ -15365,7 +15391,7 @@ export function buildGenericPattern(config: T.GenericPattern.Config): T.GenericP
 
 function buildGenericPattern$patch(source: object, config: T.GenericPattern.Config): T.GenericPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericPattern, [config]);
-	const _name = rejectReservedText(config.name, 'GenericPattern.name', TSKindId.Identifier, _reservedWordset_global);
+	const _type = rejectReservedText(config.type, 'GenericPattern.type', TSKindId.Identifier, _reservedWordset_global);
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -15373,12 +15399,12 @@ function buildGenericPattern$patch(source: object, config: T.GenericPattern.Conf
 		TSKindId.TypeArguments
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'generic_pattern', { name: _name, typeArguments: _type_arguments });
+	if (handle !== undefined) admitChildren(handle, 'generic_pattern', { type: _type, typeArguments: _type_arguments });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.GenericPattern as const, { _name, _type_arguments });
+	handle?.verifyStored?.(TSKindId.GenericPattern as const, { _type, _type_arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.GenericPattern as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeArguments', _type_arguments));
 		const node = arena.view(record);
 		return node as unknown as T.GenericPattern.Bound;
@@ -15386,22 +15412,22 @@ function buildGenericPattern$patch(source: object, config: T.GenericPattern.Conf
 }
 function buildGenericPattern$set(
 	source: object,
-	...[slot, input]: ['name', Partial<T.GenericPattern.Config>] | ['typeArguments', Partial<T.GenericPattern.Config>]
+	...[slot, input]: ['type', Partial<T.GenericPattern.Config>] | ['typeArguments', Partial<T.GenericPattern.Config>]
 ): T.GenericPattern.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'name':
+			case 'type':
 			case 'typeArguments':
 				return buildGenericPattern$patch(source, { ...(inputs.config as T.GenericPattern.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'name': {
+		case 'type': {
 			const config = input;
-			const _name = rejectReservedText(
-				config.name,
-				'GenericPattern.name',
+			const _type = rejectReservedText(
+				config.type,
+				'GenericPattern.type',
 				TSKindId.Identifier,
 				_reservedWordset_global
 			);
@@ -15410,8 +15436,8 @@ function buildGenericPattern$set(
 				TSKindId.GenericPattern as const,
 				'generic_pattern',
 				0,
-				'name',
-				_name
+				'type',
+				_type
 			) as unknown as T.GenericPattern.Bound;
 		}
 		case 'typeArguments': {
@@ -15438,9 +15464,9 @@ function buildGenericPattern$set(
 function withGenericPattern(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'name':
+		case 'type':
 			return applySetter(args, (value: Admit<T.Identifier | T.ScopedIdentifier>) =>
-				rebuilt(node, handle, () => buildGenericPattern$set(node, 'name', { name: value }))
+				rebuilt(node, handle, () => buildGenericPattern$set(node, 'type', { type: value }))
 			);
 		case 'typeArguments':
 			return hoistedWith(
@@ -25373,29 +25399,33 @@ function withDelimTokenTreeBrace(node: object, setter: string, args: readonly un
 	throw new Error(`delim_token_tree_brace has no $with.${setter}`);
 }
 
-export function buildFieldPatternShorthand<NameSlot extends T.FieldPatternShorthand.Config['name']>(
-	config: RefusingConfig<T.FieldPatternShorthand.Config, { name: NameSlot }>
+export function buildFieldPatternShorthand<MemberSlot extends T.FieldPatternShorthand.Config['member']>(
+	config: RefusingConfig<T.FieldPatternShorthand.Config, { member: MemberSlot }>
 ): T.FieldPatternShorthand.Bound;
 export function buildFieldPatternShorthand(config: T.FieldPatternShorthand.Config): T.FieldPatternShorthand.Bound {
 	currentHandle()?.admit?.(TSKindId.FieldPatternShorthand, [config]);
 	const _by_reference = strictBooleanStorage(config.byReference);
 	const _mutable = strictBooleanStorage(config.mutable);
-	const _name = rejectReservedText(
-		config.name,
-		'FieldPatternShorthand.name',
+	const _member = rejectReservedText(
+		config.member,
+		'FieldPatternShorthand.member',
 		TSKindId.Identifier,
 		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'field_pattern_shorthand', { byReference: _by_reference, mutable: _mutable, name: _name });
+		admitChildren(handle, 'field_pattern_shorthand', {
+			byReference: _by_reference,
+			mutable: _mutable,
+			member: _member
+		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FieldPatternShorthand as const, { _by_reference, _mutable, _name });
+	handle?.verifyStored?.(TSKindId.FieldPatternShorthand as const, { _by_reference, _mutable, _member });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FieldPatternShorthand as const);
 		if (_by_reference) storeFlag(record.data, record.base + 2, 1);
 		if (_mutable) storeFlag(record.data, record.base + 2, 2);
-		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 3, _member);
 		const node = arena.view(record);
 		return node as unknown as T.FieldPatternShorthand.Bound;
 	});
@@ -25408,22 +25438,26 @@ function buildFieldPatternShorthand$patch(
 	currentHandle()?.admit?.(TSKindId.FieldPatternShorthand, [config]);
 	const _by_reference = strictBooleanStorage(config.byReference);
 	const _mutable = strictBooleanStorage(config.mutable);
-	const _name = rejectReservedText(
-		config.name,
-		'FieldPatternShorthand.name',
+	const _member = rejectReservedText(
+		config.member,
+		'FieldPatternShorthand.member',
 		TSKindId.Identifier,
 		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'field_pattern_shorthand', { byReference: _by_reference, mutable: _mutable, name: _name });
+		admitChildren(handle, 'field_pattern_shorthand', {
+			byReference: _by_reference,
+			mutable: _mutable,
+			member: _member
+		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FieldPatternShorthand as const, { _by_reference, _mutable, _name });
+	handle?.verifyStored?.(TSKindId.FieldPatternShorthand as const, { _by_reference, _mutable, _member });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FieldPatternShorthand as const);
 		patchFlag(record, 2, 1, _by_reference);
 		patchFlag(record, 2, 2, _mutable);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'member', _member));
 		const node = arena.view(record);
 		return node as unknown as T.FieldPatternShorthand.Bound;
 	});
@@ -25433,14 +25467,14 @@ function buildFieldPatternShorthand$set(
 	...[slot, input]:
 		| ['byReference', Partial<T.FieldPatternShorthand.Config>]
 		| ['mutable', Partial<T.FieldPatternShorthand.Config>]
-		| ['name', Partial<T.FieldPatternShorthand.Config>]
+		| ['member', Partial<T.FieldPatternShorthand.Config>]
 ): T.FieldPatternShorthand.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'byReference':
 			case 'mutable':
-			case 'name':
+			case 'member':
 				return buildFieldPatternShorthand$patch(source, {
 					...(inputs.config as T.FieldPatternShorthand.Config),
 					...input
@@ -25472,11 +25506,11 @@ function buildFieldPatternShorthand$set(
 				_mutable
 			) as unknown as T.FieldPatternShorthand.Bound;
 		}
-		case 'name': {
+		case 'member': {
 			const config = input;
-			const _name = rejectReservedText(
-				config.name,
-				'FieldPatternShorthand.name',
+			const _member = rejectReservedText(
+				config.member,
+				'FieldPatternShorthand.member',
 				TSKindId.Identifier,
 				_reservedWordset_global
 			);
@@ -25485,8 +25519,8 @@ function buildFieldPatternShorthand$set(
 				TSKindId.FieldPatternShorthand as const,
 				'field_pattern_shorthand',
 				2,
-				'name',
-				_name
+				'member',
+				_member
 			) as unknown as T.FieldPatternShorthand.Bound;
 		}
 	}
@@ -25502,25 +25536,30 @@ function withFieldPatternShorthand(node: object, setter: string, args: readonly 
 			return applySetter(args, (value?: Admit<NonNullable<T.FieldPatternShorthand.Config>['mutable']>) =>
 				rebuilt(node, handle, () => buildFieldPatternShorthand$set(node, 'mutable', { mutable: value }))
 			);
-		case 'name':
+		case 'member':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildFieldPatternShorthand$set(node, 'name', { name: value }))
+				rebuilt(node, handle, () => buildFieldPatternShorthand$set(node, 'member', { member: value }))
 			);
 	}
 	throw new Error(`field_pattern_shorthand has no $with.${setter}`);
 }
 
 export function buildFieldPatternNamed<
-	NameSlot extends T.FieldPatternNamed.Config['name'],
+	MemberSlot extends T.FieldPatternNamed.Config['member'],
 	PatternSlot extends T.FieldPatternNamed.Config['pattern']
 >(
-	config: RefusingConfig<T.FieldPatternNamed.Config, { name: NameSlot; pattern: PatternSlot }>
+	config: RefusingConfig<T.FieldPatternNamed.Config, { member: MemberSlot; pattern: PatternSlot }>
 ): T.FieldPatternNamed.Bound;
 export function buildFieldPatternNamed(config: T.FieldPatternNamed.Config): T.FieldPatternNamed.Bound {
 	currentHandle()?.admit?.(TSKindId.FieldPatternNamed, [config]);
 	const _by_reference = strictBooleanStorage(config.byReference);
 	const _mutable = strictBooleanStorage(config.mutable);
-	const _name = rejectReservedText(config.name, 'FieldPatternNamed.name', TSKindId.Identifier, _reservedWordset_global);
+	const _member = rejectReservedText(
+		config.member,
+		'FieldPatternNamed.member',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
 	const _pattern = rejectReservedText(
 		kindIdStorage<NonNullable<T.FieldPatternNamed['_pattern']>>(config.pattern),
 		'FieldPatternNamed.pattern',
@@ -25532,16 +25571,16 @@ export function buildFieldPatternNamed(config: T.FieldPatternNamed.Config): T.Fi
 		admitChildren(handle, 'field_pattern_named', {
 			byReference: _by_reference,
 			mutable: _mutable,
-			name: _name,
+			member: _member,
 			pattern: _pattern
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FieldPatternNamed as const, { _by_reference, _mutable, _name, _pattern });
+	handle?.verifyStored?.(TSKindId.FieldPatternNamed as const, { _by_reference, _mutable, _member, _pattern });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FieldPatternNamed as const);
 		if (_by_reference) storeFlag(record.data, record.base + 2, 1);
 		if (_mutable) storeFlag(record.data, record.base + 2, 2);
-		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 3, _member);
 		storeCell(arena, record, 4, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.FieldPatternNamed.Bound;
@@ -25552,7 +25591,12 @@ function buildFieldPatternNamed$patch(source: object, config: T.FieldPatternName
 	currentHandle()?.admit?.(TSKindId.FieldPatternNamed, [config]);
 	const _by_reference = strictBooleanStorage(config.byReference);
 	const _mutable = strictBooleanStorage(config.mutable);
-	const _name = rejectReservedText(config.name, 'FieldPatternNamed.name', TSKindId.Identifier, _reservedWordset_global);
+	const _member = rejectReservedText(
+		config.member,
+		'FieldPatternNamed.member',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
 	const _pattern = rejectReservedText(
 		kindIdStorage<NonNullable<T.FieldPatternNamed['_pattern']>>(config.pattern),
 		'FieldPatternNamed.pattern',
@@ -25564,16 +25608,16 @@ function buildFieldPatternNamed$patch(source: object, config: T.FieldPatternName
 		admitChildren(handle, 'field_pattern_named', {
 			byReference: _by_reference,
 			mutable: _mutable,
-			name: _name,
+			member: _member,
 			pattern: _pattern
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FieldPatternNamed as const, { _by_reference, _mutable, _name, _pattern });
+	handle?.verifyStored?.(TSKindId.FieldPatternNamed as const, { _by_reference, _mutable, _member, _pattern });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FieldPatternNamed as const);
 		patchFlag(record, 2, 1, _by_reference);
 		patchFlag(record, 2, 2, _mutable);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'member', _member));
 		patchCell(arena, record, 4, 4, carriedSlot(source, 'pattern', _pattern));
 		const node = arena.view(record);
 		return node as unknown as T.FieldPatternNamed.Bound;
@@ -25584,7 +25628,7 @@ function buildFieldPatternNamed$set(
 	...[slot, input]:
 		| ['byReference', Partial<T.FieldPatternNamed.Config>]
 		| ['mutable', Partial<T.FieldPatternNamed.Config>]
-		| ['name', Partial<T.FieldPatternNamed.Config>]
+		| ['member', Partial<T.FieldPatternNamed.Config>]
 		| ['pattern', Partial<T.FieldPatternNamed.Config>]
 ): T.FieldPatternNamed.Bound {
 	if (!patchesByCopy(source)) {
@@ -25592,7 +25636,7 @@ function buildFieldPatternNamed$set(
 		switch (slot) {
 			case 'byReference':
 			case 'mutable':
-			case 'name':
+			case 'member':
 			case 'pattern':
 				return buildFieldPatternNamed$patch(source, { ...(inputs.config as T.FieldPatternNamed.Config), ...input });
 		}
@@ -25622,11 +25666,11 @@ function buildFieldPatternNamed$set(
 				_mutable
 			) as unknown as T.FieldPatternNamed.Bound;
 		}
-		case 'name': {
+		case 'member': {
 			const config = input;
-			const _name = rejectReservedText(
-				config.name,
-				'FieldPatternNamed.name',
+			const _member = rejectReservedText(
+				config.member,
+				'FieldPatternNamed.member',
 				TSKindId.Identifier,
 				_reservedWordset_global
 			);
@@ -25635,8 +25679,8 @@ function buildFieldPatternNamed$set(
 				TSKindId.FieldPatternNamed as const,
 				'field_pattern_named',
 				2,
-				'name',
-				_name
+				'member',
+				_member
 			) as unknown as T.FieldPatternNamed.Bound;
 		}
 		case 'pattern': {
@@ -25669,9 +25713,9 @@ function withFieldPatternNamed(node: object, setter: string, args: readonly unkn
 			return applySetter(args, (value?: Admit<NonNullable<T.FieldPatternNamed.Config>['mutable']>) =>
 				rebuilt(node, handle, () => buildFieldPatternNamed$set(node, 'mutable', { mutable: value }))
 			);
-		case 'name':
+		case 'member':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildFieldPatternNamed$set(node, 'name', { name: value }))
+				rebuilt(node, handle, () => buildFieldPatternNamed$set(node, 'member', { member: value }))
 			);
 		case 'pattern':
 			return applySetter(args, (value: Admit<NonNullable<T.FieldPatternNamed.Config>['pattern']>) =>
@@ -30622,25 +30666,20 @@ function withQualifiedIdentifier(node: object, setter: string, args: readonly un
 export const buildCrateVisibilityModifier: TSKindId.CrateVisibilityModifier = TSKindId.CrateVisibilityModifier;
 
 export function buildMacroType<
-	FunctionSlot extends T.MacroType.Config['function'],
+	CalleeSlot extends T.MacroType.Config['callee'],
 	ArgumentsSlot extends T.MacroType.Config['arguments']
->(config: RefusingConfig<T.MacroType.Config, { function: FunctionSlot; arguments: ArgumentsSlot }>): T.MacroType.Bound;
+>(config: RefusingConfig<T.MacroType.Config, { callee: CalleeSlot; arguments: ArgumentsSlot }>): T.MacroType.Bound;
 export function buildMacroType(config: T.MacroType.Config): T.MacroType.Bound {
 	currentHandle()?.admit?.(TSKindId.MacroType, [config]);
-	const _function = rejectReservedText(
-		config.function,
-		'MacroType.function',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
+	const _callee = rejectReservedText(config.callee, 'MacroType.callee', TSKindId.Identifier, _reservedWordset_global);
 	const _arguments = config.arguments;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'macro_type', { function: _function, arguments: _arguments });
+	if (handle !== undefined) admitChildren(handle, 'macro_type', { callee: _callee, arguments: _arguments });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.MacroType as const, { _function, _arguments });
+	handle?.verifyStored?.(TSKindId.MacroType as const, { _callee, _arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MacroType as const);
-		storeCell(arena, record, 2, _function);
+		storeCell(arena, record, 2, _callee);
 		storeCell(arena, record, 3, _arguments);
 		const node = arena.view(record);
 		return node as unknown as T.MacroType.Bound;
@@ -30649,20 +30688,15 @@ export function buildMacroType(config: T.MacroType.Config): T.MacroType.Bound {
 
 function buildMacroType$patch(source: object, config: T.MacroType.Config): T.MacroType.Bound {
 	currentHandle()?.admit?.(TSKindId.MacroType, [config]);
-	const _function = rejectReservedText(
-		config.function,
-		'MacroType.function',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
+	const _callee = rejectReservedText(config.callee, 'MacroType.callee', TSKindId.Identifier, _reservedWordset_global);
 	const _arguments = config.arguments;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'macro_type', { function: _function, arguments: _arguments });
+	if (handle !== undefined) admitChildren(handle, 'macro_type', { callee: _callee, arguments: _arguments });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.MacroType as const, { _function, _arguments });
+	handle?.verifyStored?.(TSKindId.MacroType as const, { _callee, _arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MacroType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'function', _function));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'callee', _callee));
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'arguments', _arguments));
 		const node = arena.view(record);
 		return node as unknown as T.MacroType.Bound;
@@ -30670,22 +30704,22 @@ function buildMacroType$patch(source: object, config: T.MacroType.Config): T.Mac
 }
 function buildMacroType$set(
 	source: object,
-	...[slot, input]: ['function', Partial<T.MacroType.Config>] | ['arguments', Partial<T.MacroType.Config>]
+	...[slot, input]: ['callee', Partial<T.MacroType.Config>] | ['arguments', Partial<T.MacroType.Config>]
 ): T.MacroType.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'function':
+			case 'callee':
 			case 'arguments':
 				return buildMacroType$patch(source, { ...(inputs.config as T.MacroType.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'function': {
+		case 'callee': {
 			const config = input;
-			const _function = rejectReservedText(
-				config.function,
-				'MacroType.function',
+			const _callee = rejectReservedText(
+				config.callee,
+				'MacroType.callee',
 				TSKindId.Identifier,
 				_reservedWordset_global
 			);
@@ -30694,8 +30728,8 @@ function buildMacroType$set(
 				TSKindId.MacroType as const,
 				'macro_type',
 				0,
-				'function',
-				_function
+				'callee',
+				_callee
 			) as unknown as T.MacroType.Bound;
 		}
 		case 'arguments': {
@@ -30715,9 +30749,9 @@ function buildMacroType$set(
 function withMacroType(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'function':
+		case 'callee':
 			return applySetter(args, (value: Admit<T.ScopedIdentifier | T.Identifier>) =>
-				rebuilt(node, handle, () => buildMacroType$set(node, 'function', { function: value }))
+				rebuilt(node, handle, () => buildMacroType$set(node, 'callee', { callee: value }))
 			);
 		case 'arguments':
 			return applySetter(args, (value: Admit<T.DelimTokenTree>) =>
@@ -30861,27 +30895,27 @@ function withConstPattern(node: object, setter: string, args: readonly unknown[]
 }
 
 export function buildMacroPattern<
-	FunctionSlot extends T.MacroPattern.Config['function'],
+	CalleeSlot extends T.MacroPattern.Config['callee'],
 	ArgumentsSlot extends T.MacroPattern.Config['arguments']
 >(
-	config: RefusingConfig<T.MacroPattern.Config, { function: FunctionSlot; arguments: ArgumentsSlot }>
+	config: RefusingConfig<T.MacroPattern.Config, { callee: CalleeSlot; arguments: ArgumentsSlot }>
 ): T.MacroPattern.Bound;
 export function buildMacroPattern(config: T.MacroPattern.Config): T.MacroPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.MacroPattern, [config]);
-	const _function = rejectReservedText(
-		config.function,
-		'MacroPattern.function',
+	const _callee = rejectReservedText(
+		config.callee,
+		'MacroPattern.callee',
 		TSKindId.Identifier,
 		_reservedWordset_global
 	);
 	const _arguments = config.arguments;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'macro_pattern', { function: _function, arguments: _arguments });
+	if (handle !== undefined) admitChildren(handle, 'macro_pattern', { callee: _callee, arguments: _arguments });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.MacroPattern as const, { _function, _arguments });
+	handle?.verifyStored?.(TSKindId.MacroPattern as const, { _callee, _arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MacroPattern as const);
-		storeCell(arena, record, 2, _function);
+		storeCell(arena, record, 2, _callee);
 		storeCell(arena, record, 3, _arguments);
 		const node = arena.view(record);
 		return node as unknown as T.MacroPattern.Bound;
@@ -30890,20 +30924,20 @@ export function buildMacroPattern(config: T.MacroPattern.Config): T.MacroPattern
 
 function buildMacroPattern$patch(source: object, config: T.MacroPattern.Config): T.MacroPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.MacroPattern, [config]);
-	const _function = rejectReservedText(
-		config.function,
-		'MacroPattern.function',
+	const _callee = rejectReservedText(
+		config.callee,
+		'MacroPattern.callee',
 		TSKindId.Identifier,
 		_reservedWordset_global
 	);
 	const _arguments = config.arguments;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'macro_pattern', { function: _function, arguments: _arguments });
+	if (handle !== undefined) admitChildren(handle, 'macro_pattern', { callee: _callee, arguments: _arguments });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.MacroPattern as const, { _function, _arguments });
+	handle?.verifyStored?.(TSKindId.MacroPattern as const, { _callee, _arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MacroPattern as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'function', _function));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'callee', _callee));
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'arguments', _arguments));
 		const node = arena.view(record);
 		return node as unknown as T.MacroPattern.Bound;
@@ -30911,22 +30945,22 @@ function buildMacroPattern$patch(source: object, config: T.MacroPattern.Config):
 }
 function buildMacroPattern$set(
 	source: object,
-	...[slot, input]: ['function', Partial<T.MacroPattern.Config>] | ['arguments', Partial<T.MacroPattern.Config>]
+	...[slot, input]: ['callee', Partial<T.MacroPattern.Config>] | ['arguments', Partial<T.MacroPattern.Config>]
 ): T.MacroPattern.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'function':
+			case 'callee':
 			case 'arguments':
 				return buildMacroPattern$patch(source, { ...(inputs.config as T.MacroPattern.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'function': {
+		case 'callee': {
 			const config = input;
-			const _function = rejectReservedText(
-				config.function,
-				'MacroPattern.function',
+			const _callee = rejectReservedText(
+				config.callee,
+				'MacroPattern.callee',
 				TSKindId.Identifier,
 				_reservedWordset_global
 			);
@@ -30935,8 +30969,8 @@ function buildMacroPattern$set(
 				TSKindId.MacroPattern as const,
 				'macro_pattern',
 				0,
-				'function',
-				_function
+				'callee',
+				_callee
 			) as unknown as T.MacroPattern.Bound;
 		}
 		case 'arguments': {
@@ -30956,9 +30990,9 @@ function buildMacroPattern$set(
 function withMacroPattern(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'function':
+		case 'callee':
 			return applySetter(args, (value: Admit<T.ScopedIdentifier | T.Identifier>) =>
-				rebuilt(node, handle, () => buildMacroPattern$set(node, 'function', { function: value }))
+				rebuilt(node, handle, () => buildMacroPattern$set(node, 'callee', { callee: value }))
 			);
 		case 'arguments':
 			return applySetter(args, (value: Admit<T.DelimTokenTree>) =>
@@ -33616,7 +33650,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		246: [[2, 2, 1, 1, 0, '_bounds']],
 		247: [[2, 2, 1, 1, 0, '_elements']],
 		248: [
-			[2, 2, 1, 1, 0, '_name'],
+			[2, 2, 1, 1, 0, '_associated_type'],
 			[3, 3, 1, 1, 0, '_type_arguments'],
 			[4, 4, 1, 3, 0, '_type']
 		],
@@ -33628,7 +33662,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		252: [[2, 2, 1, 1, 0, '_elements']],
 		253: [[2, 2, 1, 1, 0, '_elements']],
 		256: [
-			[2, 2, 1, 1, 0, '_function'],
+			[2, 2, 1, 1, 0, '_callee'],
 			[3, 3, 1, 1, 0, '_arguments']
 		],
 		260: [
@@ -33668,7 +33702,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		276: [[2, 2, 1, 3, 0, '_expression']],
 		277: [[2, 2, 1, 1, 0, '_elements']],
 		279: [
-			[2, 2, 1, 1, 0, '_name'],
+			[2, 2, 1, 1, 0, '_type'],
 			[3, 3, 1, 1, 0, '_body']
 		],
 		280: [[2, 2, 1, 1, 0, '_initializers']],
@@ -33759,7 +33793,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[4, 4, 1, 3, 0, '_trailing_expression']
 		],
 		312: [
-			[2, 2, 1, 1, 0, '_name'],
+			[2, 2, 1, 1, 0, '_type'],
 			[3, 3, 1, 1, 0, '_type_arguments']
 		],
 		313: [[2, 2, 1, 1, 0, '_elements']],
@@ -33967,12 +34001,12 @@ export const builtViews: BuiltViews = Object.freeze({
 		414: [
 			[2, 0, '_by_reference'],
 			[2, 1, '_mutable'],
-			[3, 3, 1, 1, 0, '_name']
+			[3, 3, 1, 1, 0, '_member']
 		],
 		415: [
 			[2, 0, '_by_reference'],
 			[2, 1, '_mutable'],
-			[3, 3, 1, 1, 0, '_name'],
+			[3, 3, 1, 1, 0, '_member'],
 			[4, 4, 1, 3, 0, '_pattern']
 		],
 		416: [
@@ -34080,11 +34114,11 @@ export const builtViews: BuiltViews = Object.freeze({
 		482: [[2, 2, 1, 3, 0, '_content']],
 		483: [[2, 2, 1, 1, 0, '_body']],
 		486: [
-			[2, 2, 1, 1, 0, '_function'],
+			[2, 2, 1, 1, 0, '_callee'],
 			[3, 3, 1, 1, 0, '_arguments']
 		],
 		487: [
-			[2, 2, 1, 1, 0, '_function'],
+			[2, 2, 1, 1, 0, '_callee'],
 			[3, 3, 1, 1, 0, '_arguments']
 		],
 		488: [

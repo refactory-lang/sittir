@@ -4043,7 +4043,7 @@ export function wrapKeywordPattern(data: T.KeywordPattern, tree: TreeHandle): T.
 		...data,
 		$type: TSKindId.KeywordPattern as const,
 		$with: undefined as unknown as object,
-		name: O.objectKeywordPattern$name,
+		member: O.objectKeywordPattern$member,
 		pattern: O.objectKeywordPattern$pattern,
 		$render: objectRender,
 		toString: handleToString,
@@ -4062,7 +4062,7 @@ export function wrapKeywordPattern(data: T.KeywordPattern, tree: TreeHandle): T.
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		name: O.objectKeywordPattern$with$name,
+		member: O.objectKeywordPattern$with$member,
 		pattern: O.objectKeywordPattern$with$pattern,
 		[RECEIVER]: node
 	};
@@ -4074,10 +4074,13 @@ function wrapKeywordPattern$with(node: Held, setter: string, args: readonly unkn
 	const data = node[INPUT] as T.KeywordPattern;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'name':
-			return applySetter(args, (v: NonNullable<T.KeywordPattern['_name']>) =>
+		case 'member':
+			return applySetter(args, (v: NonNullable<T.KeywordPattern['_member']>) =>
 				rebuilt(node, handle, () =>
-					wrapKeywordPattern({ ...$edited(data), _name: admitSlot(handle, TSKindId.KeywordPattern, 'name', v) }, tree)
+					wrapKeywordPattern(
+						{ ...$edited(data), _member: admitSlot(handle, TSKindId.KeywordPattern, 'member', v) },
+						tree
+					)
 				)
 			);
 		case 'pattern':
@@ -5502,7 +5505,7 @@ export function wrapCall(data: T.Call, tree: TreeHandle): T.Call.Parsed {
 		...data,
 		$type: TSKindId.Call as const,
 		$with: undefined as unknown as object,
-		function: O.objectCall$function,
+		callee: O.objectCall$callee,
 		arguments: O.objectCall$arguments,
 		$render: objectRender,
 		toString: handleToString,
@@ -5520,7 +5523,7 @@ export function wrapCall(data: T.Call, tree: TreeHandle): T.Call.Parsed {
 		[WITH]: wrapCall$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { function: O.objectCall$with$function, arguments: O.objectCall$with$arguments, [RECEIVER]: node };
+	node.$with = { callee: O.objectCall$with$callee, arguments: O.objectCall$with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Call.Parsed;
 }
@@ -5529,10 +5532,10 @@ function wrapCall$with(node: Held, setter: string, args: readonly unknown[]): un
 	const data = node[INPUT] as T.Call;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'function':
-			return applySetter(args, (v: NonNullable<T.Call['_function']>) =>
+		case 'callee':
+			return applySetter(args, (v: NonNullable<T.Call['_callee']>) =>
 				rebuilt(node, handle, () =>
-					wrapCall({ ...$edited(data), _function: admitSlot(handle, TSKindId.Call, 'function', v) }, tree)
+					wrapCall({ ...$edited(data), _callee: admitSlot(handle, TSKindId.Call, 'callee', v) }, tree)
 				)
 			);
 		case 'arguments':
@@ -6020,7 +6023,7 @@ export function wrapKeywordArgument(data: T.KeywordArgument, tree: TreeHandle): 
 		...data,
 		$type: TSKindId.KeywordArgument as const,
 		$with: undefined as unknown as object,
-		name: O.objectKeywordArgument$name,
+		parameter: O.objectKeywordArgument$parameter,
 		value: O.objectKeywordArgument$value,
 		$render: objectRender,
 		toString: handleToString,
@@ -6038,7 +6041,11 @@ export function wrapKeywordArgument(data: T.KeywordArgument, tree: TreeHandle): 
 		[WITH]: wrapKeywordArgument$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { name: O.objectKeywordArgument$with$name, value: O.objectKeywordArgument$with$value, [RECEIVER]: node };
+	node.$with = {
+		parameter: O.objectKeywordArgument$with$parameter,
+		value: O.objectKeywordArgument$with$value,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.KeywordArgument.Parsed;
 }
@@ -6047,10 +6054,13 @@ function wrapKeywordArgument$with(node: Held, setter: string, args: readonly unk
 	const data = node[INPUT] as T.KeywordArgument;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'name':
-			return applySetter(args, (v: NonNullable<T.KeywordArgument['_name']>) =>
+		case 'parameter':
+			return applySetter(args, (v: NonNullable<T.KeywordArgument['_parameter']>) =>
 				rebuilt(node, handle, () =>
-					wrapKeywordArgument({ ...$edited(data), _name: admitSlot(handle, TSKindId.KeywordArgument, 'name', v) }, tree)
+					wrapKeywordArgument(
+						{ ...$edited(data), _parameter: admitSlot(handle, TSKindId.KeywordArgument, 'parameter', v) },
+						tree
+					)
 				)
 			);
 		case 'value':
@@ -15845,7 +15855,7 @@ function viewKeyValuePattern(data: RecordPosition, tree: TreeHandle): T.KeyValue
 	return node as unknown as T.KeyValuePattern.Parsed;
 }
 
-function viewKeywordPattern$name(this: RecordHandle) {
+function viewKeywordPattern$member(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 2, 1, 1, 2);
 }
 function viewKeywordPattern$pattern(this: RecordHandle) {
@@ -15876,7 +15886,7 @@ function viewKeywordPattern(data: RecordPosition, tree: TreeHandle): T.KeywordPa
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		name: viewKeywordPattern$name,
+		member: viewKeywordPattern$member,
 		pattern: viewKeywordPattern$pattern,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -15889,7 +15899,7 @@ function viewKeywordPattern(data: RecordPosition, tree: TreeHandle): T.KeywordPa
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: $with$name, pattern: $with$pattern, [RECEIVER]: node };
+	node.$with = { member: $with$member, pattern: $with$pattern, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.KeywordPattern.Parsed;
 }
@@ -16722,7 +16732,7 @@ function viewSlice(data: RecordPosition, tree: TreeHandle): T.Slice.Parsed {
 	return node as unknown as T.Slice.Parsed;
 }
 
-function viewCall$function(this: RecordHandle) {
+function viewCall$callee(this: RecordHandle) {
 	return viewSlot<T.PrimaryExpression>(this, 2, 1, 3, 2);
 }
 function viewCall$arguments(this: RecordHandle) {
@@ -16736,7 +16746,7 @@ function viewCall(data: RecordPosition, tree: TreeHandle): T.Call.Parsed {
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		function: viewCall$function,
+		callee: viewCall$callee,
 		arguments: viewCall$arguments,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -16749,7 +16759,7 @@ function viewCall(data: RecordPosition, tree: TreeHandle): T.Call.Parsed {
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { function: $with$function, arguments: $with$arguments, [RECEIVER]: node };
+	node.$with = { callee: $with$callee, arguments: $with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.Call.Parsed;
 }
@@ -17080,7 +17090,7 @@ function viewMemberType(data: RecordPosition, tree: TreeHandle): T.MemberType.Pa
 	return node as unknown as T.MemberType.Parsed;
 }
 
-function viewKeywordArgument$name(this: RecordHandle) {
+function viewKeywordArgument$parameter(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 2, 1, 1, 2);
 }
 function viewKeywordArgument$value(this: RecordHandle) {
@@ -17094,7 +17104,7 @@ function viewKeywordArgument(data: RecordPosition, tree: TreeHandle): T.KeywordA
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		name: viewKeywordArgument$name,
+		parameter: viewKeywordArgument$parameter,
 		value: viewKeywordArgument$value,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -17107,7 +17117,7 @@ function viewKeywordArgument(data: RecordPosition, tree: TreeHandle): T.KeywordA
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: $with$name, value: $with$value, [RECEIVER]: node };
+	node.$with = { parameter: $with$parameter, value: $with$value, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.KeywordArgument.Parsed;
 }
@@ -21792,6 +21802,9 @@ function $with$body(this: Received<RecordPosition>, ...args: unknown[]): unknown
 function $with$bounds(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.bounds'), _wrap, 'bounds', args);
 }
+function $with$callee(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.callee'), _wrap, 'callee', args);
+}
 function $with$casePattern(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.casePattern'), _wrap, 'casePattern', args);
 }
@@ -21876,9 +21889,6 @@ function $with$formatSpec(this: Received<RecordPosition>, ...args: unknown[]): u
 function $with$fraction(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.fraction'), _wrap, 'fraction', args);
 }
-function $with$function(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.function'), _wrap, 'function', args);
-}
 function $with$globals(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.globals'), _wrap, 'globals', args);
 }
@@ -21930,6 +21940,9 @@ function $with$locals(this: Received<RecordPosition>, ...args: unknown[]): unkno
 function $with$marker(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.marker'), _wrap, 'marker', args);
 }
+function $with$member(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.member'), _wrap, 'member', args);
+}
 function $with$message(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.message'), _wrap, 'message', args);
 }
@@ -21956,6 +21969,9 @@ function $with$operator(this: Received<RecordPosition>, ...args: unknown[]): unk
 }
 function $with$operators(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.operators'), _wrap, 'operators', args);
+}
+function $with$parameter(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.parameter'), _wrap, 'parameter', args);
 }
 function $with$parameters(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.parameters'), _wrap, 'parameters', args);

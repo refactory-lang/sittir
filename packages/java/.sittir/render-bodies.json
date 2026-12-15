@@ -1763,7 +1763,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "parameter"
 		},
 		{
 			"kind": "seam",
@@ -3474,7 +3474,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "method"
 		},
 		{
 			"kind": "seam",

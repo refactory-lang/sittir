@@ -10,7 +10,7 @@ describe('the portable build through the strict table', () => {
 	it("reads a function's, a method's, a constructor's and an accessor's block as their statements, and builds the block from them", () => {
 		const firstOf = (source: string): Readonly<Record<string, unknown>> => (runtime.read(runtime.engine.parse(source)) as { readonly statements: readonly Readonly<Record<string, unknown>>[] }).statements[0]!;
 		const fn = firstOf('function f() { x(); }');
-		expect(fn).toMatchObject({ $path: 'declaration.function', statements: [{ $path: 'expression.call', function: 'x' }] });
+		expect(fn).toMatchObject({ $path: 'declaration.function', statements: [{ $path: 'expression.call', callee: 'x' }] });
 		expect(fn).not.toHaveProperty('body');
 		expect(render(runtime.build(fn as never))).toBe('function f() {\n  x();\n}');
 		expect(firstOf('function* g() { yield 1; }')).toMatchObject({ $path: 'declaration.function', statements: [{ $path: 'expression.yield' }] });
@@ -28,8 +28,8 @@ describe('the portable build through the strict table', () => {
 		expect(bare).toEqual(ifOf('if (a) { x(); } else { y(); }'));
 		expect(bare).toMatchObject({
 			$path: 'statement.if',
-			statements: [{ $path: 'expression.call', function: 'x' }],
-			alternative: [{ $path: 'expression.call', function: 'y' }]
+			statements: [{ $path: 'expression.call', callee: 'x' }],
+			alternative: [{ $path: 'expression.call', callee: 'y' }]
 		});
 		expect(render(runtime.build(bare as never))).toBe('if (a) {\n  x();\n} else {\n  y();\n}');
 		expect(ifOf('if (a) {} else if (b) {}')).toEqual(ifOf('if (a) {} else { if (b) {} }'));
@@ -40,7 +40,7 @@ describe('the portable build through the strict table', () => {
 		const loopOf = (source: string): unknown => (runtime.read(runtime.engine.parse(source)) as { readonly statements: readonly unknown[] }).statements[0];
 		const bare = loopOf('while (a) x();');
 		expect(bare).toEqual(loopOf('while (a) { x(); }'));
-		expect(bare).toMatchObject({ $path: 'statement.loop.while', statements: [{ $path: 'expression.call', function: 'x' }] });
+		expect(bare).toMatchObject({ $path: 'statement.loop.while', statements: [{ $path: 'expression.call', callee: 'x' }] });
 		expect(render(runtime.build(bare as never))).toBe('while (a) {\n  x();\n}');
 		expect(render(runtime.build({ $path: 'statement.loop.do_while', condition: { $path: 'expression.parenthesized', expression: 'a' }, statements: [] }))).toBe('do {} while (a);');
 	});
@@ -50,10 +50,10 @@ describe('the portable build through the strict table', () => {
 	});
 
 	it('builds the bare construct refinement without parentheses, and the construct call with parentheses from its arguments, which it needs as a call does', () => {
-		expect(render(runtime.build({ $path: 'expression.call.construct.bare', function: 'X' }))).toBe('new X');
-		expect(render(runtime.build({ $path: 'expression.call.construct', function: 'X', arguments: [] }))).toBe('new X()');
-		expect(() => runtime.build({ $path: 'expression.call.construct', function: 'X' })).toThrow('it needs arguments');
-		expect(() => runtime.build({ $path: 'expression.call', function: 'f' })).toThrow('it needs arguments');
+		expect(render(runtime.build({ $path: 'expression.call.construct.bare', callee: 'X' }))).toBe('new X');
+		expect(render(runtime.build({ $path: 'expression.call.construct', callee: 'X', arguments: [] }))).toBe('new X()');
+		expect(() => runtime.build({ $path: 'expression.call.construct', callee: 'X' })).toThrow('it needs arguments');
+		expect(() => runtime.build({ $path: 'expression.call', callee: 'f' })).toThrow('it needs arguments');
 	});
 
 	it("routes an in expression's operands through the form its operator preset mounts, not the holder's own operand slots", () => {

@@ -292,7 +292,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['body', 2, undefined, '_body']
 	],
 	253: [
-		['function', 0, undefined, '_function'],
+		['callee', 0, undefined, '_callee'],
 		['typeArguments', 1, undefined, '_type_arguments'],
 		['arguments', 2, undefined, '_arguments']
 	],
@@ -675,16 +675,16 @@ export const querySlots: QuerySlots = Object.freeze({
 		['terminator', 1, undefined, '_terminator']
 	],
 	421: [
-		['function', 0, undefined, '_function'],
+		['callee', 0, undefined, '_callee'],
 		['typeArguments', 1, undefined, '_type_arguments'],
 		['arguments', 2, undefined, '_arguments']
 	],
 	422: [
-		['function', 0, undefined, '_function'],
+		['callee', 0, undefined, '_callee'],
 		['arguments', 1, undefined, '_arguments']
 	],
 	423: [
-		['function', 0, undefined, '_function'],
+		['callee', 0, undefined, '_callee'],
 		['typeArguments', 1, undefined, '_type_arguments'],
 		['arguments', 2, undefined, '_arguments']
 	],
@@ -1803,19 +1803,19 @@ export const structure: StructureTable = Object.freeze({
 	},
 	253: {
 		kind: 'new_expression',
-		required: [['_function', 'function']],
+		required: [['_callee', 'callee']],
 		single: [
-			['_function', 'NewExpression.function'],
+			['_callee', 'NewExpression.callee'],
 			['_type_arguments', 'NewExpression.typeArguments'],
 			['_arguments', 'NewExpression.arguments']
 		],
 		nodeOnly: [
-			['_function', 'NewExpression.function', 'a built PrimaryExpression', [232]],
+			['_callee', 'NewExpression.callee', 'a built PrimaryExpression', [232]],
 			['_type_arguments', 'NewExpression.typeArguments', 'a built TypeArguments', [354]],
 			['_arguments', 'NewExpression.arguments', 'a built Arguments', [280]]
 		],
 		hoisted: [['typeArguments', 'NewExpression.typeArguments', 'a built TypeArguments', [329, 354, 377]]],
-		config: ['function', 'typeArguments', 'arguments']
+		config: ['callee', 'typeArguments', 'arguments']
 	},
 	254: {
 		kind: 'await_expression',
@@ -3415,16 +3415,16 @@ export const structure: StructureTable = Object.freeze({
 	421: {
 		kind: 'call_expression_call',
 		required: [
-			['_function', 'function'],
+			['_callee', 'callee'],
 			['_arguments', 'arguments']
 		],
 		single: [
-			['_function', 'CallExpressionCall.function'],
+			['_callee', 'CallExpressionCall.callee'],
 			['_type_arguments', 'CallExpressionCall.typeArguments'],
 			['_arguments', 'CallExpressionCall.arguments']
 		],
 		nodeOnly: [
-			['_function', 'CallExpressionCall.function', 'a built Expression', [193, 231]],
+			['_callee', 'CallExpressionCall.callee', 'a built Expression', [193, 231]],
 			['_type_arguments', 'CallExpressionCall.typeArguments', 'a built TypeArguments', [354]],
 			['_arguments', 'CallExpressionCall.arguments', 'a built Arguments', [280]]
 		],
@@ -3432,38 +3432,38 @@ export const structure: StructureTable = Object.freeze({
 			['typeArguments', 'CallExpressionCall.typeArguments', 'a built TypeArguments', [329, 354, 377]],
 			['arguments', 'CallExpressionCall.arguments', 'a built Arguments', [231, 263, 280]]
 		],
-		config: ['function', 'typeArguments', 'arguments']
+		config: ['callee', 'typeArguments', 'arguments']
 	},
 	422: {
 		kind: 'call_expression_template_call',
 		required: [
-			['_function', 'function'],
+			['_callee', 'callee'],
 			['_arguments', 'arguments']
 		],
 		single: [
-			['_function', 'CallExpressionTemplateCall.function'],
+			['_callee', 'CallExpressionTemplateCall.callee'],
 			['_arguments', 'CallExpressionTemplateCall.arguments']
 		],
 		nodeOnly: [
-			['_function', 'CallExpressionTemplateCall.function', 'a built PrimaryExpression / NewExpression', [232, 253]],
+			['_callee', 'CallExpressionTemplateCall.callee', 'a built PrimaryExpression / NewExpression', [232, 253]],
 			['_arguments', 'CallExpressionTemplateCall.arguments', 'a built TemplateString', [270]]
 		],
 		hoisted: [['arguments', 'CallExpressionTemplateCall.arguments', 'a built TemplateString', [92, 172, 270, 271]]],
-		config: ['function', 'arguments']
+		config: ['callee', 'arguments']
 	},
 	423: {
 		kind: 'call_expression_member',
 		required: [
-			['_function', 'function'],
+			['_callee', 'callee'],
 			['_arguments', 'arguments']
 		],
 		single: [
-			['_function', 'CallExpressionMember.function'],
+			['_callee', 'CallExpressionMember.callee'],
 			['_type_arguments', 'CallExpressionMember.typeArguments'],
 			['_arguments', 'CallExpressionMember.arguments']
 		],
 		nodeOnly: [
-			['_function', 'CallExpressionMember.function', 'a built PrimaryExpression', [232]],
+			['_callee', 'CallExpressionMember.callee', 'a built PrimaryExpression', [232]],
 			['_type_arguments', 'CallExpressionMember.typeArguments', 'a built TypeArguments', [354]],
 			['_arguments', 'CallExpressionMember.arguments', 'a built Arguments', [280]]
 		],
@@ -3471,7 +3471,7 @@ export const structure: StructureTable = Object.freeze({
 			['typeArguments', 'CallExpressionMember.typeArguments', 'a built TypeArguments', [329, 354, 377]],
 			['arguments', 'CallExpressionMember.arguments', 'a built Arguments', [231, 263, 280]]
 		],
-		config: ['function', 'typeArguments', 'arguments']
+		config: ['callee', 'typeArguments', 'arguments']
 	},
 	424: {
 		kind: 'string_double',

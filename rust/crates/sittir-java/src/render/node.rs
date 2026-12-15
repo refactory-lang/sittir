@@ -6980,8 +6980,8 @@ impl ::sittir_core::render::Render for MethodInvocationContentNodeSlotRecord<'_>
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = kind::decided_kind, view = MethodReferenceNameNodeSlotRecord)]
-pub enum MethodReferenceNameNodeSlot {
+#[node(choice, stamp = kind::decided_kind, view = MethodReferenceMethodNodeSlotRecord)]
+pub enum MethodReferenceMethodNodeSlot {
     #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::NEW_KEYWORD)]
@@ -6990,33 +6990,33 @@ pub enum MethodReferenceNameNodeSlot {
     Verbatim(VerbatimNode),
 }
 
-impl ::sittir_core::prepare::Prepare for MethodReferenceNameNodeSlot {
+impl ::sittir_core::prepare::Prepare for MethodReferenceMethodNodeSlot {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
-            MethodReferenceNameNodeSlot::Identifier(t) => t.prepare(ctx),
-            MethodReferenceNameNodeSlot::NewKeyword => Ok(()),
-            MethodReferenceNameNodeSlot::Verbatim(t) => t.prepare(ctx),
+            MethodReferenceMethodNodeSlot::Identifier(t) => t.prepare(ctx),
+            MethodReferenceMethodNodeSlot::NewKeyword => Ok(()),
+            MethodReferenceMethodNodeSlot::Verbatim(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
-            MethodReferenceNameNodeSlot::Identifier(t) => t.gap_edges(),
-            MethodReferenceNameNodeSlot::NewKeyword => None,
-            MethodReferenceNameNodeSlot::Verbatim(t) => t.gap_edges(),
+            MethodReferenceMethodNodeSlot::Identifier(t) => t.gap_edges(),
+            MethodReferenceMethodNodeSlot::NewKeyword => None,
+            MethodReferenceMethodNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
-            MethodReferenceNameNodeSlot::Identifier(t) => t.snapshot_edge(),
-            MethodReferenceNameNodeSlot::NewKeyword => None,
-            MethodReferenceNameNodeSlot::Verbatim(t) => t.snapshot_edge(),
+            MethodReferenceMethodNodeSlot::Identifier(t) => t.snapshot_edge(),
+            MethodReferenceMethodNodeSlot::NewKeyword => None,
+            MethodReferenceMethodNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
-            MethodReferenceNameNodeSlot::Identifier(t) => t.source_coordinate(),
-            MethodReferenceNameNodeSlot::NewKeyword => None,
-            MethodReferenceNameNodeSlot::Verbatim(t) => t.source_coordinate(),
+            MethodReferenceMethodNodeSlot::Identifier(t) => t.source_coordinate(),
+            MethodReferenceMethodNodeSlot::NewKeyword => None,
+            MethodReferenceMethodNodeSlot::Verbatim(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -7027,7 +7027,7 @@ impl ::sittir_core::prepare::Prepare for MethodReferenceNameNodeSlot {
     }
 }
 
-impl ::sittir_core::view::KindOf for MethodReferenceNameNodeSlot {
+impl ::sittir_core::view::KindOf for MethodReferenceMethodNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::Identifier(inner) => inner.kind_in(kinds),
@@ -7037,18 +7037,18 @@ impl ::sittir_core::view::KindOf for MethodReferenceNameNodeSlot {
     }
 }
 
-impl ::sittir_core::render::Render for MethodReferenceNameNodeSlot {
+impl ::sittir_core::render::Render for MethodReferenceMethodNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            MethodReferenceNameNodeSlot::Identifier(inner) => inner.render(w),
-            MethodReferenceNameNodeSlot::NewKeyword => render_new_keyword(w),
-            MethodReferenceNameNodeSlot::Verbatim(inner) => inner.render(w),
+            MethodReferenceMethodNodeSlot::Identifier(inner) => inner.render(w),
+            MethodReferenceMethodNodeSlot::NewKeyword => render_new_keyword(w),
+            MethodReferenceMethodNodeSlot::Verbatim(inner) => inner.render(w),
         }
     }
 }
 
 ::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for MethodReferenceNameNodeSlotRecord<'_> {
+impl ::sittir_core::view::KindOf for MethodReferenceMethodNodeSlotRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::Identifier(inner) => inner.kind_in(kinds),
@@ -7058,12 +7058,12 @@ impl ::sittir_core::view::KindOf for MethodReferenceNameNodeSlotRecord<'_> {
     }
 }
 
-impl ::sittir_core::render::Render for MethodReferenceNameNodeSlotRecord<'_> {
+impl ::sittir_core::render::Render for MethodReferenceMethodNodeSlotRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            MethodReferenceNameNodeSlotRecord::Identifier(inner) => inner.render(w),
-            MethodReferenceNameNodeSlotRecord::NewKeyword => render_new_keyword(w),
-            MethodReferenceNameNodeSlotRecord::Verbatim(inner) => inner.render(w),
+            MethodReferenceMethodNodeSlotRecord::Identifier(inner) => inner.render(w),
+            MethodReferenceMethodNodeSlotRecord::NewKeyword => render_new_keyword(w),
+            MethodReferenceMethodNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
     }
 }
@@ -15528,7 +15528,7 @@ fn prepare_argument_list<N: ArgumentListPrepare + ?Sized>(node: &mut N, overlay:
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::METHOD_REFERENCE, layout = [kind::COLON_COLON], words = 5, built_words = 5, order = [content, type_arguments, name], edges = ([slot(content)], [slot(name)]), fields = MethodReferenceFields, prepare = MethodReferencePrepare, view = MethodReferenceNodeRecord, prepare_fn = prepare_method_reference)]
+#[node(kind = kind::METHOD_REFERENCE, layout = [kind::COLON_COLON], words = 5, built_words = 5, order = [content, type_arguments, method], edges = ([slot(content)], [slot(method)]), fields = MethodReferenceFields, prepare = MethodReferencePrepare, view = MethodReferenceNodeRecord, prepare_fn = prepare_method_reference)]
 pub struct MethodReferenceNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -15541,9 +15541,9 @@ pub struct MethodReferenceNode {
     #[wire(key = "_type_arguments")]
     #[slot(field = field::TYPE_ARGUMENTS, word = 3, width = 1, forms = 1, built = 3)]
     pub type_arguments: Option<::sittir_core::SlotValue<TypeArgumentsNode>>,
-    #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 4, width = 1, forms = 3, built = 4)]
-    pub name: ::sittir_core::SlotValue<MethodReferenceNameNodeSlot>,
+    #[wire(key = "_method")]
+    #[slot(field = field::METHOD, word = 4, width = 1, forms = 3, built = 4)]
+    pub method: ::sittir_core::SlotValue<MethodReferenceMethodNodeSlot>,
 }
 
 impl ::sittir_core::view::KindOf for MethodReferenceNode {
@@ -15606,7 +15606,7 @@ fn prepare_method_reference<N: MethodReferencePrepare + ?Sized>(node: &mut N, ov
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(194), (None, None), ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.content, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.type_arguments, overlay, ctx)?;
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.method, overlay, ctx)?;
     Ok(())
 }
 
@@ -18847,16 +18847,16 @@ fn prepare_annotation_argument_list<N: AnnotationArgumentListPrepare + ?Sized>(n
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ELEMENT_VALUE_PAIR, layout = [kind::EQ], words = 4, built_words = 4, order = [name, value], edges = ([slot(name)], [slot(value)]), fields = ElementValuePairFields, prepare = ElementValuePairPrepare, view = ElementValuePairNodeRecord, prepare_fn = prepare_element_value_pair)]
+#[node(kind = kind::ELEMENT_VALUE_PAIR, layout = [kind::EQ], words = 4, built_words = 4, order = [parameter, value], edges = ([slot(parameter)], [slot(value)]), fields = ElementValuePairFields, prepare = ElementValuePairPrepare, view = ElementValuePairNodeRecord, prepare_fn = prepare_element_value_pair)]
 pub struct ElementValuePairNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2, width = 1, forms = 1, built = 2)]
-    pub name: ::sittir_core::SlotValue<IdentifierNode>,
+    #[wire(key = "_parameter")]
+    #[slot(field = field::PARAMETER, word = 2, width = 1, forms = 1, built = 2)]
+    pub parameter: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_value")]
     #[slot(field = field::VALUE, word = 3, width = 1, forms = 3, built = 3)]
     pub value: ::sittir_core::SlotValue<ElementValuePairValueNodeSlot>,
@@ -18920,7 +18920,7 @@ fn prepare_element_value_pair<N: ElementValuePairPrepare + ?Sized>(node: &mut N,
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(238), (None, None), ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.parameter, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.value, overlay, ctx)?;
     Ok(())
 }
@@ -33340,7 +33340,7 @@ fn render_argument_list<N: ArgumentListFields + ?Sized>(node: &N, w: &mut dyn ::
 
 fn render_method_reference<N: MethodReferenceFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let content = node.content();
-    let name = node.name();
+    let method = node.method();
     let type_arguments = View::new(node.type_arguments(), "{}");
     w.edge(::sittir_core::types::KindId(194), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
@@ -33348,8 +33348,8 @@ fn render_method_reference<N: MethodReferenceFields + ?Sized>(node: &N, w: &mut 
     w.text("::")?;
     w.site_at(options::SITE_METHOD_REFERENCE_COLON_COLON_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type_arguments", ::sittir_core::types::ItemIndex(0), w, |w| type_arguments.render(w))?;
-    if name.kind_in(&*w, &[::sittir_core::types::KindId(57)]) { w.site_at(options::SITE_METHOD_REFERENCE_NEW_KEYWORD_BEFORE); }
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
+    if method.kind_in(&*w, &[::sittir_core::types::KindId(57)]) { w.site_at(options::SITE_METHOD_REFERENCE_NEW_KEYWORD_BEFORE); }
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_method", ::sittir_core::types::ItemIndex(0), w, |w| method.render(w))?;
     w.edge(::sittir_core::types::KindId(194), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
@@ -34026,10 +34026,10 @@ fn render_annotation_argument_list<N: AnnotationArgumentListFields + ?Sized>(nod
 }
 
 fn render_element_value_pair<N: ElementValuePairFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let name = node.name();
+    let parameter = node.parameter();
     let value = node.value();
     w.edge(::sittir_core::types::KindId(238), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_parameter", ::sittir_core::types::ItemIndex(0), w, |w| parameter.render(w))?;
     w.site_at(options::SITE_ELEMENT_VALUE_PAIR_EQ_BEFORE);
     w.text("=")?;
     w.site_at(options::SITE_ELEMENT_VALUE_PAIR_EQ_AFTER);
@@ -38287,7 +38287,7 @@ const _: () = assert!(::core::mem::size_of::<WildcardBoundsNode>() <= 256, "Wild
 const _: () = assert!(::core::mem::size_of::<WildcardNode>() <= 256, "WildcardNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<YieldStatementNode>() <= 256, "YieldStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 
-::sittir_core::grammar_nodes!(TriviaNode; AnyNode, DecimalIntegerLiteralNode, DecimalFloatingPointLiteralNode, HexFloatingPointLiteralNode, StringLiteralNode, ExpressionNode, UpdateExpressionNode, PrimaryExpressionNode, StatementNode, TryStatementNode, DeclarationNode, ModuleDirectiveNode, TypeNode, UnannotatedTypeNode, SimpleTypeNode, FormalParametersNode, DecimalFloatingPointLiteralArm3Node, DecimalFloatingPointLiteralArm4Node, ProgramToplevelStatementsNodeSlot, MultilineStringLiteralArm1ContentNodeSlot, CastExpressionValueNodeSlot, AssignmentExpressionLeftNodeSlot, AssignmentExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, InstanceofExpressionRightNodeSlot, LambdaExpressionParametersNodeSlot, LambdaExpressionBodyNodeSlot, UnaryExpressionOperatorNodeSlot, ArrayCreationExpressionAnnotationsNodeSlot, ArrayCreationExpressionContentNodeSlot, ClassLiteralContentNodeSlot, ObjectCreationExpressionContentNodeSlot, FieldAccessObjectNodeSlot, MethodInvocationContentNodeSlot, MethodReferenceNameNodeSlot, MethodReferenceContentNodeSlot, TypeArgumentsElementNodeSlot, WildcardBoundsContentNodeSlot, SwitchBlockContentNodeSlot, SwitchRuleContentNodeSlot, SwitchLabelSwitchLabelArmNodeSlot, PatternContentNodeSlot, RecordPatternContentNodeSlot, RecordPatternBodyElementNodeSlot, RecordPatternComponentContentNodeSlot, AssertStatementContentNodeSlot, CatchFormalParameterNameNodeSlot, ResourceContentNodeSlot, ForStatementContentNodeSlot, MarkerAnnotationPathNodeSlot, AnnotationArgumentListContentNodeSlot, ElementValuePairValueNodeSlot, ImportDeclarationArgumentNodeSlot, EnumBodyDeclarationsClassBodyDeclarationsNodeSlot, ModifiersElementsNodeSlot, ClassBodyClassBodyDeclarationsNodeSlot, ExplicitConstructorInvocationContentNodeSlot, AnnotationTypeBodyElementsNodeSlot, InterfaceBodyElementsNodeSlot, VariableDeclaratorValueNodeSlot, ScopedTypeIdentifierQualifierNodeSlot, GenericTypeContentNodeSlot, ArrayCreationExpressionArm1DimensionsNodeSlot, ExplicitConstructorInvocationArm1ConstructorNodeSlot, SwitchLabelArmContentNodeSlot, FormalParametersListElementNodeSlot, StringLiteralLineElementsNodeSlot, StringLiteralTextBlockElementsNodeSlot, UpdateExpressionPostfixOperatorNodeSlot, ProgramNode, HexIntegerLiteralNode, OctalIntegerLiteralNode, BinaryIntegerLiteralNode, TrueNode, FalseNode, CharacterLiteralNode, StringFragmentNode, MultilineStringFragmentNode, StringInterpolationNode, MultilineStringLiteralArm1Node, EscapeSequenceTextNode, NullLiteralNode, CastExpressionNode, AssignmentExpressionNode, BinaryExpressionNode, InstanceofExpressionNode, LambdaExpressionNode, InferredParametersNode, TernaryExpressionNode, UnaryExpressionNode, ArrayCreationExpressionNode, DimensionsExprNode, ParenthesizedExpressionNode, ClassLiteralNode, ObjectCreationExpressionNode, UnqualifiedObjectCreationExpressionNode, FieldAccessNode, TemplateExpressionNode, ArrayAccessNode, MethodInvocationNode, ArgumentListNode, MethodReferenceNode, TypeArgumentsNode, WildcardNode, WildcardBoundsNode, DimensionsNode, SwitchExpressionNode, SwitchBlockNode, SwitchBlockStatementGroupNode, SwitchRuleNode, SwitchLabelNode, PatternNode, TypePatternNode, RecordPatternNode, RecordPatternBodyNode, RecordPatternComponentNode, UnderscorePatternNode, GuardNode, BlockNode, ExpressionStatementNode, LabeledStatementNode, AssertStatementNode, DoStatementNode, BreakStatementNode, ContinueStatementNode, ReturnStatementNode, YieldStatementNode, SynchronizedStatementNode, ThrowStatementNode, CatchClauseNode, CatchFormalParameterNode, CatchTypeNode, FinallyClauseNode, TryWithResourcesStatementNode, ResourceSpecificationNode, ResourceNode, IfStatementNode, WhileStatementNode, ForStatementNode, EnhancedForStatementNode, MarkerAnnotationNode, AnnotationNode, AnnotationArgumentListNode, ElementValuePairNode, ElementValueArrayInitializerNode, ModuleDeclarationNode, ModuleBodyNode, RequiresModuleDirectiveNode, RequiresModifierEnum, ExportsModuleDirectiveNode, OpensModuleDirectiveNode, UsesModuleDirectiveNode, ProvidesModuleDirectiveNode, PackageDeclarationNode, ImportDeclarationNode, AsteriskNode, EnumDeclarationNode, EnumBodyNode, EnumBodyDeclarationsNode, EnumConstantNode, ClassDeclarationNode, ModifiersNode, TypeParametersNode, TypeParameterNode, TypeBoundNode, SuperclassNode, SuperInterfacesNode, TypeListNode, PermitsNode, ClassBodyNode, StaticInitializerNode, ConstructorDeclarationNode, ConstructorBodyNode, ExplicitConstructorInvocationNode, ScopedIdentifierNode, FieldDeclarationNode, RecordDeclarationNode, AnnotationTypeDeclarationNode, AnnotationTypeBodyNode, AnnotationTypeElementDeclarationNode, InterfaceDeclarationNode, ExtendsInterfacesNode, InterfaceBodyNode, ConstantDeclarationNode, VariableDeclaratorNode, ArrayInitializerNode, AnnotatedTypeNode, ScopedTypeIdentifierNode, GenericTypeNode, ArrayTypeNode, IntegralTypeEnum, FloatingPointTypeEnum, BooleanTypeNode, VoidTypeNode, FormalParameterNode, ReceiverParameterNode, SpreadParameterNode, ThrowsNode, LocalVariableDeclarationNode, MethodDeclarationNode, CompactConstructorDeclarationNode, ThisNode, SuperNode, IdentifierNode, LineCommentNode, BlockCommentNode, DecimalIntegerLiteralArm1Node, DecimalIntegerLiteralArm2Node, DecimalFloatingPointLiteralArm1Node, DecimalFloatingPointLiteralArm2Node, DecimalFloatingPointLiteralArm3Arm1Node, DecimalFloatingPointLiteralArm3Arm2Node, DecimalFloatingPointLiteralArm4Arm1Node, DecimalFloatingPointLiteralArm4Arm2Node, HexFloatingPointLiteralArm1Node, HexFloatingPointLiteralArm2Node, EscapeSequenceArm1Node, EscapeSequenceArm2Node, EscapeSequenceArm3Node, EscapeSequenceArm4Node, EscapeSequenceArm5Node, ArrayCreationExpressionArm1Node, ArrayCreationExpressionArm2Node, ResourcesNode, ElementValuesNode, EnumConstantsNode, ExplicitConstructorInvocationArm1Node, ExplicitConstructorInvocationArm2Node, VariableInitializersNode, CastExpressionArmNode, ObjectCreationExpressionArmNode, MethodInvocationArmNode, WildcardBoundsArmNode, SwitchLabelArmNode, RecordPatternComponentArmNode, AssertStatementArmNode, ResourceArmNode, ForStatementArmNode, QualifiedSuperNode, QualifiedThisNode, TextBlockWhiteSpaceNode, FormalParametersReceiverNode, FormalParametersListNode, StringLiteralLineNode, StringLiteralTextBlockNode, TryStatementCatchesNode, TryStatementFinallyNode, UpdateExpressionPostfixNode, UpdateExpressionPrefixNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, BslashLbraceNode, RbraceNode, LparenNode, RparenNode, EqNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, AmpEqNode, PipeEqNode, CaretEqNode, PercentEqNode, LtLtEqNode, GtGtEqNode, GtGtGtEqNode, GtNode, LtNode, GtEqNode, LtEqNode, EqEqNode, BangEqNode, AmpAmpNode, PipePipeNode, PlusNode, DashNode, StarNode, SlashNode, AmpNode, PipeNode, CaretNode, PercentNode, LtLtNode, GtGtNode, GtGtGtNode, InstanceofKeywordNode, DashGtNode, QmarkNode, ColonNode, BangNode, TildeNode, NewKeywordNode, LbrackNode, RbrackNode, DotNode, ClassKeywordNode, ColonColonNode, ExtendsKeywordNode, SwitchKeywordNode, LbraceNode, DefaultKeywordNode, FinalKeywordNode, WhenKeywordNode, SemiNode, AssertKeywordNode, DoKeywordNode, WhileKeywordNode, BreakKeywordNode, ContinueKeywordNode, ReturnKeywordNode, YieldKeywordNode, SynchronizedKeywordNode, ThrowKeywordNode, CatchKeywordNode, FinallyKeywordNode, TryKeywordNode, IfKeywordNode, ElseKeywordNode, ForKeywordNode, AtNode, OpenKeywordNode, ModuleKeywordNode, RequiresKeywordNode, TransitiveKeywordNode, StaticKeywordNode, ExportsKeywordNode, ToKeywordNode, OpensKeywordNode, UsesKeywordNode, ProvidesKeywordNode, WithKeywordNode, PackageKeywordNode, ImportKeywordNode, EnumKeywordNode, PublicKeywordNode, ProtectedKeywordNode, PrivateKeywordNode, AbstractKeywordNode, StrictfpKeywordNode, NativeKeywordNode, TransientKeywordNode, VolatileKeywordNode, SealedKeywordNode, NonDashsealedNode, ImplementsKeywordNode, PermitsKeywordNode, RecordKeywordNode, AtinterfaceNode, InterfaceKeywordNode, ByteKeywordNode, ShortKeywordNode, IntKeywordNode, LongKeywordNode, CharKeywordNode, FloatKeywordNode, DoubleKeywordNode, DotDotDotNode, ThrowsKeywordNode, CaseKeywordNode, CommaNode, DquoteNode, DquoteDquoteDquoteNode, PlusPlusNode, DashDashNode, TriviaNode);
+::sittir_core::grammar_nodes!(TriviaNode; AnyNode, DecimalIntegerLiteralNode, DecimalFloatingPointLiteralNode, HexFloatingPointLiteralNode, StringLiteralNode, ExpressionNode, UpdateExpressionNode, PrimaryExpressionNode, StatementNode, TryStatementNode, DeclarationNode, ModuleDirectiveNode, TypeNode, UnannotatedTypeNode, SimpleTypeNode, FormalParametersNode, DecimalFloatingPointLiteralArm3Node, DecimalFloatingPointLiteralArm4Node, ProgramToplevelStatementsNodeSlot, MultilineStringLiteralArm1ContentNodeSlot, CastExpressionValueNodeSlot, AssignmentExpressionLeftNodeSlot, AssignmentExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, InstanceofExpressionRightNodeSlot, LambdaExpressionParametersNodeSlot, LambdaExpressionBodyNodeSlot, UnaryExpressionOperatorNodeSlot, ArrayCreationExpressionAnnotationsNodeSlot, ArrayCreationExpressionContentNodeSlot, ClassLiteralContentNodeSlot, ObjectCreationExpressionContentNodeSlot, FieldAccessObjectNodeSlot, MethodInvocationContentNodeSlot, MethodReferenceMethodNodeSlot, MethodReferenceContentNodeSlot, TypeArgumentsElementNodeSlot, WildcardBoundsContentNodeSlot, SwitchBlockContentNodeSlot, SwitchRuleContentNodeSlot, SwitchLabelSwitchLabelArmNodeSlot, PatternContentNodeSlot, RecordPatternContentNodeSlot, RecordPatternBodyElementNodeSlot, RecordPatternComponentContentNodeSlot, AssertStatementContentNodeSlot, CatchFormalParameterNameNodeSlot, ResourceContentNodeSlot, ForStatementContentNodeSlot, MarkerAnnotationPathNodeSlot, AnnotationArgumentListContentNodeSlot, ElementValuePairValueNodeSlot, ImportDeclarationArgumentNodeSlot, EnumBodyDeclarationsClassBodyDeclarationsNodeSlot, ModifiersElementsNodeSlot, ClassBodyClassBodyDeclarationsNodeSlot, ExplicitConstructorInvocationContentNodeSlot, AnnotationTypeBodyElementsNodeSlot, InterfaceBodyElementsNodeSlot, VariableDeclaratorValueNodeSlot, ScopedTypeIdentifierQualifierNodeSlot, GenericTypeContentNodeSlot, ArrayCreationExpressionArm1DimensionsNodeSlot, ExplicitConstructorInvocationArm1ConstructorNodeSlot, SwitchLabelArmContentNodeSlot, FormalParametersListElementNodeSlot, StringLiteralLineElementsNodeSlot, StringLiteralTextBlockElementsNodeSlot, UpdateExpressionPostfixOperatorNodeSlot, ProgramNode, HexIntegerLiteralNode, OctalIntegerLiteralNode, BinaryIntegerLiteralNode, TrueNode, FalseNode, CharacterLiteralNode, StringFragmentNode, MultilineStringFragmentNode, StringInterpolationNode, MultilineStringLiteralArm1Node, EscapeSequenceTextNode, NullLiteralNode, CastExpressionNode, AssignmentExpressionNode, BinaryExpressionNode, InstanceofExpressionNode, LambdaExpressionNode, InferredParametersNode, TernaryExpressionNode, UnaryExpressionNode, ArrayCreationExpressionNode, DimensionsExprNode, ParenthesizedExpressionNode, ClassLiteralNode, ObjectCreationExpressionNode, UnqualifiedObjectCreationExpressionNode, FieldAccessNode, TemplateExpressionNode, ArrayAccessNode, MethodInvocationNode, ArgumentListNode, MethodReferenceNode, TypeArgumentsNode, WildcardNode, WildcardBoundsNode, DimensionsNode, SwitchExpressionNode, SwitchBlockNode, SwitchBlockStatementGroupNode, SwitchRuleNode, SwitchLabelNode, PatternNode, TypePatternNode, RecordPatternNode, RecordPatternBodyNode, RecordPatternComponentNode, UnderscorePatternNode, GuardNode, BlockNode, ExpressionStatementNode, LabeledStatementNode, AssertStatementNode, DoStatementNode, BreakStatementNode, ContinueStatementNode, ReturnStatementNode, YieldStatementNode, SynchronizedStatementNode, ThrowStatementNode, CatchClauseNode, CatchFormalParameterNode, CatchTypeNode, FinallyClauseNode, TryWithResourcesStatementNode, ResourceSpecificationNode, ResourceNode, IfStatementNode, WhileStatementNode, ForStatementNode, EnhancedForStatementNode, MarkerAnnotationNode, AnnotationNode, AnnotationArgumentListNode, ElementValuePairNode, ElementValueArrayInitializerNode, ModuleDeclarationNode, ModuleBodyNode, RequiresModuleDirectiveNode, RequiresModifierEnum, ExportsModuleDirectiveNode, OpensModuleDirectiveNode, UsesModuleDirectiveNode, ProvidesModuleDirectiveNode, PackageDeclarationNode, ImportDeclarationNode, AsteriskNode, EnumDeclarationNode, EnumBodyNode, EnumBodyDeclarationsNode, EnumConstantNode, ClassDeclarationNode, ModifiersNode, TypeParametersNode, TypeParameterNode, TypeBoundNode, SuperclassNode, SuperInterfacesNode, TypeListNode, PermitsNode, ClassBodyNode, StaticInitializerNode, ConstructorDeclarationNode, ConstructorBodyNode, ExplicitConstructorInvocationNode, ScopedIdentifierNode, FieldDeclarationNode, RecordDeclarationNode, AnnotationTypeDeclarationNode, AnnotationTypeBodyNode, AnnotationTypeElementDeclarationNode, InterfaceDeclarationNode, ExtendsInterfacesNode, InterfaceBodyNode, ConstantDeclarationNode, VariableDeclaratorNode, ArrayInitializerNode, AnnotatedTypeNode, ScopedTypeIdentifierNode, GenericTypeNode, ArrayTypeNode, IntegralTypeEnum, FloatingPointTypeEnum, BooleanTypeNode, VoidTypeNode, FormalParameterNode, ReceiverParameterNode, SpreadParameterNode, ThrowsNode, LocalVariableDeclarationNode, MethodDeclarationNode, CompactConstructorDeclarationNode, ThisNode, SuperNode, IdentifierNode, LineCommentNode, BlockCommentNode, DecimalIntegerLiteralArm1Node, DecimalIntegerLiteralArm2Node, DecimalFloatingPointLiteralArm1Node, DecimalFloatingPointLiteralArm2Node, DecimalFloatingPointLiteralArm3Arm1Node, DecimalFloatingPointLiteralArm3Arm2Node, DecimalFloatingPointLiteralArm4Arm1Node, DecimalFloatingPointLiteralArm4Arm2Node, HexFloatingPointLiteralArm1Node, HexFloatingPointLiteralArm2Node, EscapeSequenceArm1Node, EscapeSequenceArm2Node, EscapeSequenceArm3Node, EscapeSequenceArm4Node, EscapeSequenceArm5Node, ArrayCreationExpressionArm1Node, ArrayCreationExpressionArm2Node, ResourcesNode, ElementValuesNode, EnumConstantsNode, ExplicitConstructorInvocationArm1Node, ExplicitConstructorInvocationArm2Node, VariableInitializersNode, CastExpressionArmNode, ObjectCreationExpressionArmNode, MethodInvocationArmNode, WildcardBoundsArmNode, SwitchLabelArmNode, RecordPatternComponentArmNode, AssertStatementArmNode, ResourceArmNode, ForStatementArmNode, QualifiedSuperNode, QualifiedThisNode, TextBlockWhiteSpaceNode, FormalParametersReceiverNode, FormalParametersListNode, StringLiteralLineNode, StringLiteralTextBlockNode, TryStatementCatchesNode, TryStatementFinallyNode, UpdateExpressionPostfixNode, UpdateExpressionPrefixNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, BslashLbraceNode, RbraceNode, LparenNode, RparenNode, EqNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, AmpEqNode, PipeEqNode, CaretEqNode, PercentEqNode, LtLtEqNode, GtGtEqNode, GtGtGtEqNode, GtNode, LtNode, GtEqNode, LtEqNode, EqEqNode, BangEqNode, AmpAmpNode, PipePipeNode, PlusNode, DashNode, StarNode, SlashNode, AmpNode, PipeNode, CaretNode, PercentNode, LtLtNode, GtGtNode, GtGtGtNode, InstanceofKeywordNode, DashGtNode, QmarkNode, ColonNode, BangNode, TildeNode, NewKeywordNode, LbrackNode, RbrackNode, DotNode, ClassKeywordNode, ColonColonNode, ExtendsKeywordNode, SwitchKeywordNode, LbraceNode, DefaultKeywordNode, FinalKeywordNode, WhenKeywordNode, SemiNode, AssertKeywordNode, DoKeywordNode, WhileKeywordNode, BreakKeywordNode, ContinueKeywordNode, ReturnKeywordNode, YieldKeywordNode, SynchronizedKeywordNode, ThrowKeywordNode, CatchKeywordNode, FinallyKeywordNode, TryKeywordNode, IfKeywordNode, ElseKeywordNode, ForKeywordNode, AtNode, OpenKeywordNode, ModuleKeywordNode, RequiresKeywordNode, TransitiveKeywordNode, StaticKeywordNode, ExportsKeywordNode, ToKeywordNode, OpensKeywordNode, UsesKeywordNode, ProvidesKeywordNode, WithKeywordNode, PackageKeywordNode, ImportKeywordNode, EnumKeywordNode, PublicKeywordNode, ProtectedKeywordNode, PrivateKeywordNode, AbstractKeywordNode, StrictfpKeywordNode, NativeKeywordNode, TransientKeywordNode, VolatileKeywordNode, SealedKeywordNode, NonDashsealedNode, ImplementsKeywordNode, PermitsKeywordNode, RecordKeywordNode, AtinterfaceNode, InterfaceKeywordNode, ByteKeywordNode, ShortKeywordNode, IntKeywordNode, LongKeywordNode, CharKeywordNode, FloatKeywordNode, DoubleKeywordNode, DotDotDotNode, ThrowsKeywordNode, CaseKeywordNode, CommaNode, DquoteNode, DquoteDquoteDquoteNode, PlusPlusNode, DashDashNode, TriviaNode);
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AbstractKeywordNode>() == 0, "AbstractKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -38699,7 +38699,7 @@ const _: () = assert!(::core::mem::size_of::<MethodInvocationNode>() == 104, "Me
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<MethodReferenceContentNodeSlot>() == 168, "MethodReferenceContentNodeSlot is not the 168 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<MethodReferenceNameNodeSlot>() == 40, "MethodReferenceNameNodeSlot is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<MethodReferenceMethodNodeSlot>() == 40, "MethodReferenceMethodNodeSlot is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<MethodReferenceNode>() == 152, "MethodReferenceNode is not the 152 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

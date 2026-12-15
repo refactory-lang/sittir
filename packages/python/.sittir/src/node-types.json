@@ -1197,7 +1197,7 @@
           }
         ]
       },
-      "function": {
+      "callee": {
         "multiple": false,
         "required": true,
         "types": [
@@ -3044,7 +3044,7 @@
     "type": "keyword_argument",
     "named": true,
     "fields": {
-      "name": {
+      "parameter": {
         "multiple": false,
         "required": true,
         "types": [
@@ -3070,7 +3070,7 @@
     "type": "keyword_pattern",
     "named": true,
     "fields": {
-      "name": {
+      "member": {
         "multiple": false,
         "required": true,
         "types": [

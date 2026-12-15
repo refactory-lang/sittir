@@ -103,11 +103,11 @@ export function privateFn(name: Identifier.Any<Composed>): Declaration.Function.
 	};
 }
 // The restricted level adds the module it names, and every owner's restricted refinement has it.
-export function superFn(name: Identifier.Any<Composed>, scope: Identifier.Any<Composed>): Declaration.Function.Public.Restricted<Composed> {
-	return { $path: 'declaration.function.public.restricted', name, parameters: [], scope };
+export function superFn(name: Identifier.Any<Composed>, module: Identifier.Any<Composed>): Declaration.Function.Public.Restricted<Composed> {
+	return { $path: 'declaration.function.public.restricted', name, parameters: [], module };
 }
-// @ts-expect-error a context without scoped visibility has no scope
-export const noScope: Declaration.Function.Public.Restricted<Bare>['scope'] = { $path: 'identifier', $value: 'crate' };
+// @ts-expect-error a context without scoped visibility has no module
+export const noModule: Declaration.Function.Public.Restricted<Bare>['module'] = { $path: 'identifier', $value: 'crate' };
 
 // A slot the contract's features lack holds no value: code over the core reads it as the feature it needs or
 // undefined, and a contract without the feature refuses a value for it.
@@ -125,7 +125,7 @@ export const bareAsync: Declaration.Function<Bare> = {
 
 // A call carries no operator; a binary expression carries no arguments.
 export function call(callee: Identifier.Any<Core>): Expression.Call<Core> {
-	return { $path: 'expression.call', function: callee, arguments: [] };
+	return { $path: 'expression.call', callee, arguments: [] };
 }
 export function binary(left: Identifier.Any<Core>, right: Identifier.Any<Core>): Expression.Binary<Core> {
 	return { $path: 'expression.binary', left, right };

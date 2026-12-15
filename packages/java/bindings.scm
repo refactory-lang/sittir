@@ -91,9 +91,9 @@
 
 ; ── expression ─────────────────────────────────────────────────────────────────
 (method_invocation) @expression.call
-(method_invocation (identifier) @function)
+(method_invocation (identifier) @callee)
 (method_invocation (method_invocation_arm object: (_))) @expression.call.member
-(method_invocation (method_invocation_arm) @function)
+(method_invocation (method_invocation_arm) @callee)
 (method_invocation (method_invocation_arm type_arguments: (_) @typeArguments))
 (field_access) @expression.member
 (field_access field: (_) @property)
@@ -105,6 +105,7 @@
 (qualified_this) @expression.member
 (qualified_this field: (this) @property)
 (method_reference) @expression.member_reference
+(method_reference name: (_) @method)
 (method_reference . (_) @object)
 (array_access) @expression.subscript
 (parenthesized_expression) @expression.parenthesized
@@ -219,7 +220,7 @@
 (marker_annotation) @attribute
 (marker_annotation name: (_) @path)
 (element_value_pair) @argument.named
-(element_value_pair key: (_) @name value: (_) @value)
+(element_value_pair key: (_) @parameter value: (_) @value)
 (element_value_array_initializer) @expression.collection.list
 (element_value_array_initializer (element_values item: (_) @elements))
 

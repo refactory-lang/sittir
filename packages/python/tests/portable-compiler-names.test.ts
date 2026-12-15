@@ -83,7 +83,11 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 			]
 		},
 		[]
-	]
+	],
+	['D1', 'f(x)\n', 'expression.call', { callee: 'f', arguments: ['x'] }, ['function']],
+	['D1', 'o.m(x)\n', 'expression.call.member', { callee: { $path: 'expression.member', object: 'o', property: 'm' } }, ['function']],
+	['D4', 'f(key=1)\n', 'argument.named', { parameter: 'key' }, ['name']],
+	['D9', 'match p:\n    case Point(x=px):\n        pass\n', 'pattern.struct.field', { member: 'x' }, ['name', 'field']]
 ];
 
 const refused: ReadonlyArray<readonly [row: string, source: string]> = [

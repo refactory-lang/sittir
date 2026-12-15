@@ -31,10 +31,10 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['C11', 'fn g() {\n    <T as Tr>::f();\n}\n', 'identifier.qualified', { qualifier: { $path: 'type.qualified', type: 'T', trait: 'Tr' } }, []],
 	['C17', 'impl !Send for X {}\n', 'declaration.extension', { type: 'X', implements: 'Send', $modifiers: ['negative'] }, ['trait', 'traitClause', '$flags']],
 	['C17', 'impl Send for X {}\n', 'declaration.extension', { type: 'X', implements: 'Send' }, ['trait', '$modifiers']],
-	['X1', 'type T = m!();\n', 'type.macro', { function: 'm', arguments: { $path: 'element.macro.token_tree.delimited.paren' } }, []],
-	['X2', 'fn f() {\n    let m!() = x;\n}\n', 'pattern.macro', { function: 'm', arguments: { $path: 'element.macro.token_tree.delimited.paren' } }, []],
+	['X1', 'type T = m!();\n', 'type.macro', { callee: 'm', arguments: { $path: 'element.macro.token_tree.delimited.paren' } }, ['function', 'macro']],
+	['X2', 'fn f() {\n    let m!() = x;\n}\n', 'pattern.macro', { callee: 'm', arguments: { $path: 'element.macro.token_tree.delimited.paren' } }, ['function', 'macro']],
 	['X3', 'fn f() {\n    match x {\n        const {\n            N\n        } => {}\n    }\n}\n', 'pattern.const', { trailingExpression: 'N' }, []],
-	['Y1', 'fn f() {\n    match x {\n        Some(m!()) | 1 => {}\n    }\n}\n', 'pattern.expression.call.construct', { type: 'Some', arguments: [{ $path: 'pattern.macro', function: 'm' }] }, []],
+	['Y1', 'fn f() {\n    match x {\n        Some(m!()) | 1 => {}\n    }\n}\n', 'pattern.expression.call.construct', { type: 'Some', arguments: [{ $path: 'pattern.macro', callee: 'm' }] }, []],
 	['Y14', 'fn f() {\n    match x {\n        A | B | C => {}\n    }\n}\n', 'pattern.or', { patterns: ['A', 'B', 'C'] }, ['left', 'right']],
 	['Y16', 'type A = Box<dyn B + Send>;\n', 'type.dynamic', { bounds: ['B', 'Send'] }, ['trait', 'left', 'right']],
 	['Y16', 'type A = B + Send;\n', 'type.dynamic.bare', { bounds: ['B', 'Send'] }, ['left', 'right']],
@@ -71,7 +71,15 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['Y23', 'fn f(x: &u8) {\n    match x {\n        &(1 | 2) => {}\n        _ => {}\n    }\n}\n', 'pattern.reference.value', { pattern: { $path: 'pattern.parenthesized', pattern: { $path: 'pattern.or' } } }, []],
 	['Y19', 'impl Send for X {}\n', 'declaration.extension', { implements: 'Send', type: 'X', members: [] }, ['trait']],
 	['Y7', '#[derive(Debug)]\nstruct S;\n', 'attribute', { path: 'derive', tokens: { tokens: ['Debug'] } }, ['input', 'value']],
-	['Y7', '#![inner]\n', 'attribute', { $flags: ['inner'], path: 'inner' }, ['input', 'tokens', 'value']]
+	['Y7', '#![inner]\n', 'attribute', { $flags: ['inner'], path: 'inner' }, ['input', 'tokens', 'value']],
+	['D1', 'fn f() {\n    f(x);\n}\n', 'expression.call', { callee: 'f', arguments: ['x'] }, ['function']],
+	['D1', 'fn f() {\n    a::b(x);\n}\n', 'expression.call.qualified', { callee: { $path: 'identifier.qualified', qualifier: 'a', name: 'b' } }, ['function']],
+	['D3', 'fn f() {\n    println!("a");\n}\n', 'expression.call.macro', { callee: 'println' }, ['function', 'macro']],
+	['D8', 'fn f() {\n    let p = Point { x: 1 };\n}\n', 'expression.collection.struct', { type: 'Point' }, ['name']],
+	['D9', 'fn f() {\n    let Point { x: px, y } = p;\n}\n', 'pattern.struct.field', { member: 'x', pattern: 'px' }, ['name', 'field']],
+	['D10', 'fn f(a: impl Iterator<Item = T>) {}\n', 'element.type_binding', { associatedType: 'Item', type: 'T' }, ['name']],
+	['D11', 'fn f() {\n    match x {\n        None::<u8> => {}\n    }\n}\n', 'pattern.generic', { type: 'None' }, ['name']],
+	['D20', 'pub(in crate::a) fn f() {}\n', 'declaration.function.public.restricted', { module: { $path: 'identifier.qualified', qualifier: 'crate', name: 'a' } }, ['scope']]
 ];
 
 const refused: ReadonlyArray<readonly [row: string, source: string]> = [

@@ -87,9 +87,9 @@ describe('an unnamed slot reads under the name of what it holds', () => {
 
 describe('an expression in a statement list reads as itself', () => {
 	it.each([
-		['python', 'f()\n', { $path: 'expression.call', function: 'f', arguments: [] }],
-		['typescript', 'f();\n', { $path: 'expression.call', function: 'f' }],
-		['rust', 'fn f() {\n    g();\n}\n', { $path: 'expression.call', function: 'g' }]
+		['python', 'f()\n', { $path: 'expression.call', callee: 'f', arguments: [] }],
+		['typescript', 'f();\n', { $path: 'expression.call', callee: 'f' }],
+		['rust', 'fn f() {\n    g();\n}\n', { $path: 'expression.call', callee: 'g' }]
 	] as const)('%s reads %j with no statement.expression around its call, and builds it back', (grammar, source, call) => {
 		const runtime = runtimes[grammar];
 		const paths = reads(readOf(runtime, source)).map((read) => read.$path);

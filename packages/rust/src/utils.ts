@@ -345,7 +345,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	246: [['bounds', 0, undefined, '_bounds']],
 	247: [['elements', 0, undefined, '_elements']],
 	248: [
-		['name', 0, undefined, '_name'],
+		['associatedType', 0, undefined, '_associated_type'],
 		['typeArguments', 1, undefined, '_type_arguments'],
 		['type', 2, undefined, '_type']
 	],
@@ -357,7 +357,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	252: [['elements', 0, undefined, '_elements']],
 	253: [['elements', 0, undefined, '_elements']],
 	256: [
-		['function', 0, undefined, '_function'],
+		['callee', 0, undefined, '_callee'],
 		['arguments', 1, undefined, '_arguments']
 	],
 	260: [
@@ -405,7 +405,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	276: [['expression', 0, undefined, '_expression']],
 	277: [['elements', 0, undefined, '_elements']],
 	279: [
-		['name', 0, undefined, '_name'],
+		['type', 0, undefined, '_type'],
 		['body', 1, undefined, '_body']
 	],
 	280: [['initializers', 0, undefined, '_initializers']],
@@ -496,7 +496,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['trailingExpression', 2, undefined, '_trailing_expression']
 	],
 	312: [
-		['name', 0, undefined, '_name'],
+		['type', 0, undefined, '_type'],
 		['typeArguments', 1, undefined, '_type_arguments']
 	],
 	313: [['elements', 0, undefined, '_elements']],
@@ -652,12 +652,12 @@ export const querySlots: QuerySlots = Object.freeze({
 	414: [
 		['byReference', 0, 'ref', '_by_reference', 116],
 		['mutable', 1, 'mut', '_mutable', 59],
-		['name', 2, undefined, '_name']
+		['member', 2, undefined, '_member']
 	],
 	415: [
 		['byReference', 0, 'ref', '_by_reference', 116],
 		['mutable', 1, 'mut', '_mutable', 59],
-		['name', 2, undefined, '_name'],
+		['member', 2, undefined, '_member'],
 		['pattern', 3, undefined, '_pattern']
 	],
 	416: [
@@ -762,11 +762,11 @@ export const querySlots: QuerySlots = Object.freeze({
 	482: [['content', 0, undefined, '_content']],
 	483: [['body', 0, undefined, '_body']],
 	486: [
-		['function', 0, undefined, '_function'],
+		['callee', 0, undefined, '_callee'],
 		['arguments', 1, undefined, '_arguments']
 	],
 	487: [
-		['function', 0, undefined, '_function'],
+		['callee', 0, undefined, '_callee'],
 		['arguments', 1, undefined, '_arguments']
 	],
 	488: [
@@ -1939,16 +1939,16 @@ export const structure: StructureTable = Object.freeze({
 	248: {
 		kind: 'type_binding',
 		required: [
-			['_name', 'name'],
+			['_associated_type', 'associatedType'],
 			['_type', 'type']
 		],
 		single: [
-			['_name', 'TypeBinding.name'],
+			['_associated_type', 'TypeBinding.associatedType'],
 			['_type_arguments', 'TypeBinding.typeArguments'],
 			['_type', 'TypeBinding.type']
 		],
 		nodeOnly: [
-			['_name', 'TypeBinding.name', 'buildIdentifier(\u2026)', [1]],
+			['_associated_type', 'TypeBinding.associatedType', 'buildIdentifier(\u2026)', [1]],
 			['_type_arguments', 'TypeBinding.typeArguments', 'a built TypeArguments', [247]],
 			['_type', 'TypeBinding.type', 'a built Type', [235]]
 		],
@@ -1956,7 +1956,7 @@ export const structure: StructureTable = Object.freeze({
 			['typeArguments', 'TypeBinding.typeArguments', 'a built TypeArguments', [235, 237, 247, 248, 310, 325, 348, 430]]
 		],
 		folds: [['_type', 'type_binding.type', 260, ['scoped_type_identifier']]],
-		config: ['name', 'typeArguments', 'type']
+		config: ['associatedType', 'typeArguments', 'type']
 	},
 	249: {
 		kind: 'reference_type',
@@ -2006,19 +2006,19 @@ export const structure: StructureTable = Object.freeze({
 	256: {
 		kind: 'macro_invocation',
 		required: [
-			['_function', 'function'],
+			['_callee', 'callee'],
 			['_arguments', 'arguments']
 		],
 		single: [
-			['_function', 'MacroInvocation.function'],
+			['_callee', 'MacroInvocation.callee'],
 			['_arguments', 'MacroInvocation.arguments']
 		],
 		nodeOnly: [
-			['_function', 'MacroInvocation.function', 'buildIdentifier(\u2026)', [1, 260]],
+			['_callee', 'MacroInvocation.callee', 'buildIdentifier(\u2026)', [1, 260]],
 			['_arguments', 'MacroInvocation.arguments', 'a built DelimTokenTree', [257]]
 		],
-		folds: [['_function', 'macro_invocation.function', 260, ['scoped_identifier']]],
-		config: ['function', 'arguments']
+		folds: [['_callee', 'macro_invocation.callee', 260, ['scoped_identifier']]],
+		config: ['callee', 'arguments']
 	},
 	260: {
 		kind: 'qualified_identifier',
@@ -2228,20 +2228,20 @@ export const structure: StructureTable = Object.freeze({
 	279: {
 		kind: 'struct_expression',
 		required: [
-			['_name', 'name'],
+			['_type', 'type'],
 			['_body', 'body']
 		],
 		single: [
-			['_name', 'StructExpression.name'],
+			['_type', 'StructExpression.type'],
 			['_body', 'StructExpression.body']
 		],
 		nodeOnly: [
-			['_name', 'StructExpression.name', 'buildIdentifier(\u2026)', [1, 244, 260]],
+			['_type', 'StructExpression.type', 'buildIdentifier(\u2026)', [1, 244, 260]],
 			['_body', 'StructExpression.body', 'a built FieldInitializerList', [280]]
 		],
 		hoisted: [['body', 'StructExpression.body', 'a built FieldInitializerList', [1, 280, 281, 282, 283, 350]]],
-		folds: [['_name', 'struct_expression.name', 260, ['scoped_type_identifier_in_expression_position']]],
-		config: ['name', 'body']
+		folds: [['_type', 'struct_expression.type', 260, ['scoped_type_identifier_in_expression_position']]],
+		config: ['type', 'body']
 	},
 	280: {
 		kind: 'field_initializer_list',
@@ -2613,15 +2613,15 @@ export const structure: StructureTable = Object.freeze({
 	312: {
 		kind: 'generic_pattern',
 		required: [
-			['_name', 'name'],
+			['_type', 'type'],
 			['_type_arguments', 'typeArguments']
 		],
 		single: [
-			['_name', 'GenericPattern.name'],
+			['_type', 'GenericPattern.type'],
 			['_type_arguments', 'GenericPattern.typeArguments']
 		],
 		nodeOnly: [
-			['_name', 'GenericPattern.name', 'buildIdentifier(\u2026)', [1, 260]],
+			['_type', 'GenericPattern.type', 'buildIdentifier(\u2026)', [1, 260]],
 			['_type_arguments', 'GenericPattern.typeArguments', 'a built TypeArguments', [247]]
 		],
 		hoisted: [
@@ -2632,8 +2632,8 @@ export const structure: StructureTable = Object.freeze({
 				[235, 237, 247, 248, 310, 325, 348, 430]
 			]
 		],
-		folds: [['_name', 'generic_pattern.name', 260, ['scoped_identifier']]],
-		config: ['name', 'typeArguments']
+		folds: [['_type', 'generic_pattern.type', 260, ['scoped_identifier']]],
+		config: ['type', 'typeArguments']
 	},
 	313: {
 		kind: 'tuple_pattern',
@@ -3459,27 +3459,27 @@ export const structure: StructureTable = Object.freeze({
 	},
 	414: {
 		kind: 'field_pattern_shorthand',
-		required: [['_name', 'name']],
-		single: [['_name', 'FieldPatternShorthand.name']],
-		nodeOnly: [['_name', 'FieldPatternShorthand.name', 'buildIdentifier(\u2026)', [1]]],
+		required: [['_member', 'member']],
+		single: [['_member', 'FieldPatternShorthand.member']],
+		nodeOnly: [['_member', 'FieldPatternShorthand.member', 'buildIdentifier(\u2026)', [1]]],
 		booleans: [
 			['_by_reference', 'FieldPatternShorthand.byReference'],
 			['_mutable', 'FieldPatternShorthand.mutable']
 		],
-		config: ['byReference', 'mutable', 'name']
+		config: ['byReference', 'mutable', 'member']
 	},
 	415: {
 		kind: 'field_pattern_named',
 		required: [
-			['_name', 'name'],
+			['_member', 'member'],
 			['_pattern', 'pattern']
 		],
 		single: [
-			['_name', 'FieldPatternNamed.name'],
+			['_member', 'FieldPatternNamed.member'],
 			['_pattern', 'FieldPatternNamed.pattern']
 		],
 		nodeOnly: [
-			['_name', 'FieldPatternNamed.name', 'buildIdentifier(\u2026)', [1]],
+			['_member', 'FieldPatternNamed.member', 'buildIdentifier(\u2026)', [1]],
 			['_pattern', 'FieldPatternNamed.pattern', 'a built Pattern', [311]]
 		],
 		booleans: [
@@ -3487,7 +3487,7 @@ export const structure: StructureTable = Object.freeze({
 			['_mutable', 'FieldPatternNamed.mutable']
 		],
 		folds: [['_pattern', 'field_pattern_named.pattern', 260, ['scoped_identifier']]],
-		config: ['byReference', 'mutable', 'name', 'pattern']
+		config: ['byReference', 'mutable', 'member', 'pattern']
 	},
 	416: {
 		kind: 'macro_definition_paren',
@@ -3985,36 +3985,36 @@ export const structure: StructureTable = Object.freeze({
 	486: {
 		kind: 'macro_pattern',
 		required: [
-			['_function', 'function'],
+			['_callee', 'callee'],
 			['_arguments', 'arguments']
 		],
 		single: [
-			['_function', 'MacroPattern.function'],
+			['_callee', 'MacroPattern.callee'],
 			['_arguments', 'MacroPattern.arguments']
 		],
 		nodeOnly: [
-			['_function', 'MacroPattern.function', 'buildIdentifier(\u2026)', [1, 260]],
+			['_callee', 'MacroPattern.callee', 'buildIdentifier(\u2026)', [1, 260]],
 			['_arguments', 'MacroPattern.arguments', 'a built DelimTokenTree', [257]]
 		],
-		folds: [['_function', 'macro_pattern.function', 260, ['scoped_identifier']]],
-		config: ['function', 'arguments']
+		folds: [['_callee', 'macro_pattern.callee', 260, ['scoped_identifier']]],
+		config: ['callee', 'arguments']
 	},
 	487: {
 		kind: 'macro_type',
 		required: [
-			['_function', 'function'],
+			['_callee', 'callee'],
 			['_arguments', 'arguments']
 		],
 		single: [
-			['_function', 'MacroType.function'],
+			['_callee', 'MacroType.callee'],
 			['_arguments', 'MacroType.arguments']
 		],
 		nodeOnly: [
-			['_function', 'MacroType.function', 'buildIdentifier(\u2026)', [1, 260]],
+			['_callee', 'MacroType.callee', 'buildIdentifier(\u2026)', [1, 260]],
 			['_arguments', 'MacroType.arguments', 'a built DelimTokenTree', [257]]
 		],
-		folds: [['_function', 'macro_type.function', 260, ['scoped_identifier']]],
-		config: ['function', 'arguments']
+		folds: [['_callee', 'macro_type.callee', 260, ['scoped_identifier']]],
+		config: ['callee', 'arguments']
 	},
 	488: {
 		kind: 'method_declaration',

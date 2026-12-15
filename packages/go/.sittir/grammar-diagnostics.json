@@ -956,14 +956,6 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.collection.struct.type: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "go",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
     "message": "expression.function.body: routed, but its interface does not declare it"
   },
   {
@@ -1961,6 +1953,15 @@
     "code": "portable-value-undecided",
     "severity": "warning",
     "canProceed": true,
+    "slotName": "callee integer",
+    "message": "expression.call: a callee integer value builds as any of imaginary_literal_arm1, int_literal_arm1, int_literal_arm4, int_literal_arm5, and the grammar declares no default arm among them"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "go",
+    "code": "portable-value-undecided",
+    "severity": "warning",
+    "canProceed": true,
     "slotName": "operand integer",
     "message": "expression.cast: a operand integer value builds as any of imaginary_literal_arm1, int_literal_arm1, int_literal_arm4, int_literal_arm5, and the grammar declares no default arm among them"
   },
@@ -2746,6 +2747,14 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
+    "message": "expression.call.member: content has no exact set"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "go",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
     "message": "expression.cast: operand has no exact set"
   },
   {
@@ -2778,7 +2787,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.collection.struct: type has no exact set"
+    "message": "expression.collection.struct: body has no exact set"
   },
   {
     "scope": "grammar",

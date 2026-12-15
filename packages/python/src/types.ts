@@ -3460,7 +3460,7 @@ export interface KeyValuePattern {
 
 export interface KeywordPattern {
 	readonly $type: TSKindId.KeywordPattern;
-	readonly _name: Identifier;
+	readonly _member: Identifier;
 	readonly _pattern:
 		| ClassPattern
 		| UnionPattern
@@ -3479,7 +3479,7 @@ export interface KeywordPattern {
 		| DottedName
 		| TSKindId.WildcardPattern;
 	readonly __slotNames__?: {
-		readonly _name: 'name';
+		readonly _member: 'member';
 		readonly _pattern: 'pattern';
 	};
 	readonly __inputHints__?: {
@@ -3502,10 +3502,10 @@ export interface KeywordPattern {
 			| DottedName;
 	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<T.Identifier>;
+		readonly member: SlotHint<T.Identifier>;
 		readonly pattern: SlotHint<NonNullable<T.KeywordPattern.Config>['pattern']>;
 	};
-	readonly name: () => Identifier;
+	readonly member: () => Identifier;
 	readonly pattern: () =>
 		| ClassPattern
 		| UnionPattern
@@ -4074,22 +4074,22 @@ export interface Slice {
 
 export interface Call {
 	readonly $type: TSKindId.Call;
-	readonly _function: PrimaryExpression;
+	readonly _callee: PrimaryExpression;
 	readonly _arguments: GeneratorExpression | ArgumentList;
 	readonly __slotNames__?: {
-		readonly _function: 'function';
+		readonly _callee: 'callee';
 		readonly _arguments: 'arguments';
 	};
 	readonly __inputHints__?: {
-		readonly function:
+		readonly callee:
 			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
 			| PrimaryExpression;
 	};
 	readonly __slotHints__?: {
-		readonly function: SlotHint<NonNullable<T.Call.Config>['function']>;
+		readonly callee: SlotHint<NonNullable<T.Call.Config>['callee']>;
 		readonly arguments: SlotHint<T.GeneratorExpression | T.ArgumentList>;
 	};
-	readonly function: () => PrimaryExpression;
+	readonly callee: () => PrimaryExpression;
 	readonly arguments: () => GeneratorExpression | ArgumentList;
 }
 
@@ -4266,10 +4266,10 @@ export interface MemberType {
 
 export interface KeywordArgument {
 	readonly $type: TSKindId.KeywordArgument;
-	readonly _name: Identifier;
+	readonly _parameter: Identifier;
 	readonly _value: Expression;
 	readonly __slotNames__?: {
-		readonly _name: 'name';
+		readonly _parameter: 'parameter';
 		readonly _value: 'value';
 	};
 	readonly __inputHints__?: {
@@ -4278,10 +4278,10 @@ export interface KeywordArgument {
 			| Expression;
 	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<T.Identifier>;
+		readonly parameter: SlotHint<T.Identifier>;
 		readonly value: SlotHint<NonNullable<T.KeywordArgument.Config>['value']>;
 	};
-	readonly name: () => Identifier;
+	readonly parameter: () => Identifier;
 	readonly value: () => Expression;
 }
 

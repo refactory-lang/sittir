@@ -4421,9 +4421,9 @@ export function coerceToOptionalChain(_input?: T.OptionalChain.Loose): typeof F.
 	return F.buildOptionalChain;
 }
 
-export function resolveNewExpression_function(
-	value: T.NewExpression.LooseConfig['function']
-): Admit<T.NewExpression['_function']> {
+export function resolveNewExpression_callee(
+	value: T.NewExpression.LooseConfig['callee']
+): Admit<T.NewExpression['_callee']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () => _resolveOne<T.PrimaryExpression>(value, _K7, _K26)),
 		[]
@@ -4457,7 +4457,7 @@ export function coerceToNewExpression(input: T.NewExpression.Loose): ReturnType<
 		return input as unknown as ReturnType<typeof F.buildNewExpression>;
 	currentHandle()?.admit?.(TSKindId.NewExpression, [input]);
 	return F.buildNewExpression({
-		function: resolveNewExpression_function(input.function),
+		callee: resolveNewExpression_callee(input.callee),
 		typeArguments: resolveNewExpression_typeArguments(input.typeArguments),
 		arguments: resolveNewExpression_arguments(input.arguments)
 	});
@@ -10146,9 +10146,9 @@ export function coerceToExportStatementNamespaceExport(
 	);
 }
 
-export function resolveCallExpressionCall_function(
-	value: T.CallExpressionCall.LooseConfig['function']
-): Admit<T.CallExpressionCall['_function']> {
+export function resolveCallExpressionCall_callee(
+	value: T.CallExpressionCall.LooseConfig['callee']
+): Admit<T.CallExpressionCall['_callee']> {
 	return _keywordOr(value, [['import', TSKindId.Import] as const], () =>
 		coerceMixedEnumStorage(
 			_resolveKindEnum(value, [TSKindId.Import], () => _resolveOne<T.Expression | TSKindId.Import>(value, _K27, _K19)),
@@ -10186,15 +10186,15 @@ export function coerceToCallExpressionCall(
 		return input as unknown as ReturnType<typeof F.buildCallExpressionCall>;
 	currentHandle()?.admit?.(TSKindId.CallExpressionCall, [input]);
 	return F.buildCallExpressionCall({
-		function: resolveCallExpressionCall_function(input.function),
+		callee: resolveCallExpressionCall_callee(input.callee),
 		typeArguments: resolveCallExpressionCall_typeArguments(input.typeArguments),
 		arguments: resolveCallExpressionCall_arguments(input.arguments)
 	});
 }
 
-export function resolveCallExpressionTemplateCall_function(
-	value: T.CallExpressionTemplateCall.LooseConfig['function']
-): Admit<T.CallExpressionTemplateCall['_function']> {
+export function resolveCallExpressionTemplateCall_callee(
+	value: T.CallExpressionTemplateCall.LooseConfig['callee']
+): Admit<T.CallExpressionTemplateCall['_callee']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () => _resolveOne<T.PrimaryExpression | T.NewExpression>(value, _K7, _K75)),
 		[]
@@ -10220,14 +10220,14 @@ export function coerceToCallExpressionTemplateCall(
 		return input as unknown as ReturnType<typeof F.buildCallExpressionTemplateCall>;
 	currentHandle()?.admit?.(TSKindId.CallExpressionTemplateCall, [input]);
 	return F.buildCallExpressionTemplateCall({
-		function: resolveCallExpressionTemplateCall_function(input.function),
+		callee: resolveCallExpressionTemplateCall_callee(input.callee),
 		arguments: resolveCallExpressionTemplateCall_arguments(input.arguments)
 	});
 }
 
-export function resolveCallExpressionMember_function(
-	value: T.CallExpressionMember.LooseConfig['function']
-): Admit<T.CallExpressionMember['_function']> {
+export function resolveCallExpressionMember_callee(
+	value: T.CallExpressionMember.LooseConfig['callee']
+): Admit<T.CallExpressionMember['_callee']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () => _resolveOne<T.PrimaryExpression>(value, _K7, _K26)),
 		[]
@@ -10263,7 +10263,7 @@ export function coerceToCallExpressionMember(
 		return input as unknown as ReturnType<typeof F.buildCallExpressionMember>;
 	currentHandle()?.admit?.(TSKindId.CallExpressionMember, [input]);
 	return F.buildCallExpressionMember({
-		function: resolveCallExpressionMember_function(input.function),
+		callee: resolveCallExpressionMember_callee(input.callee),
 		typeArguments: resolveCallExpressionMember_typeArguments(input.typeArguments),
 		arguments: resolveCallExpressionMember_arguments(input.arguments)
 	});
@@ -13277,7 +13277,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 			'terminator'
 		],
 		arrow_function: ['async', 'content', 'body'],
-		new_expression: ['function', 'typeArguments', 'arguments'],
+		new_expression: ['callee', 'typeArguments', 'arguments'],
 		await_expression: ['expression'],
 		member_expression: ['object', 'operator', 'property'],
 		subscript_expression: ['object', 'optionalChain', 'index'],
@@ -13413,9 +13413,9 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		parenthesized_expression_sequence: ['sequenceExpression'],
 		export_statement_equals_export: ['value', 'terminator'],
 		export_statement_namespace_export: ['name', 'terminator'],
-		call_expression_call: ['function', 'typeArguments', 'arguments'],
-		call_expression_template_call: ['function', 'arguments'],
-		call_expression_member: ['function', 'typeArguments', 'arguments'],
+		call_expression_call: ['callee', 'typeArguments', 'arguments'],
+		call_expression_template_call: ['callee', 'arguments'],
+		call_expression_member: ['callee', 'typeArguments', 'arguments'],
 		string_double: ['elements'],
 		string_single: ['elements'],
 		update_expression_postfix: ['argument', 'operator'],

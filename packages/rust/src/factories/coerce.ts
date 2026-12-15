@@ -5644,7 +5644,9 @@ export function coerceToTypeArguments(...args: unknown[]): ReturnType<typeof F.b
 	);
 }
 
-export function resolveTypeBinding_name(value: T.TypeBinding.LooseConfig['name']): Admit<T.TypeBinding['_name']> {
+export function resolveTypeBinding_associatedType(
+	value: T.TypeBinding.LooseConfig['associatedType']
+): Admit<T.TypeBinding['_associated_type']> {
 	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
 }
 
@@ -5678,7 +5680,7 @@ export function coerceToTypeBinding(input: T.TypeBinding.Loose): ReturnType<type
 		return input as unknown as ReturnType<typeof F.buildTypeBinding>;
 	currentHandle()?.admit?.(TSKindId.TypeBinding, [input]);
 	return F.buildTypeBinding({
-		name: resolveTypeBinding_name(input.name),
+		associatedType: resolveTypeBinding_associatedType(input.associatedType),
 		typeArguments: resolveTypeBinding_typeArguments(input.typeArguments),
 		type: resolveTypeBinding_type(input.type)
 	});
@@ -5787,9 +5789,9 @@ export function coerceToMutableSpecifier(_input?: T.MutableSpecifier.Loose): typ
 	return F.buildMutableSpecifier;
 }
 
-export function resolveMacroInvocation_function(
-	value: T.MacroInvocation.LooseConfig['function']
-): Admit<T.MacroInvocation['_function']> {
+export function resolveMacroInvocation_callee(
+	value: T.MacroInvocation.LooseConfig['callee']
+): Admit<T.MacroInvocation['_callee']> {
 	return _resolveOne<T.ScopedIdentifier | T.Identifier>(value, _K21, _K9);
 }
 
@@ -5807,7 +5809,7 @@ export function coerceToMacroInvocation(input: T.MacroInvocation.Loose): ReturnT
 		return input as unknown as ReturnType<typeof F.buildMacroInvocation>;
 	currentHandle()?.admit?.(TSKindId.MacroInvocation, [input]);
 	return F.buildMacroInvocation({
-		function: resolveMacroInvocation_function(input.function),
+		callee: resolveMacroInvocation_callee(input.callee),
 		arguments: resolveMacroInvocation_arguments(input.arguments)
 	});
 }
@@ -6355,9 +6357,9 @@ export function coerceToUnitExpression(_input?: T.UnitExpression.Loose): typeof 
 	return F.buildUnitExpression;
 }
 
-export function resolveStructExpression_name(
-	value: T.StructExpression.LooseConfig['name']
-): Admit<T.StructExpression['_name']> {
+export function resolveStructExpression_type(
+	value: T.StructExpression.LooseConfig['type']
+): Admit<T.StructExpression['_type']> {
 	return _resolveOne<T.Identifier | T.ScopedTypeIdentifierInExpressionPosition | T.GenericTypeWithTurbofish>(
 		value,
 		_K21,
@@ -6388,7 +6390,7 @@ export function coerceToStructExpression(input: T.StructExpression.Loose): Retur
 		return input as unknown as ReturnType<typeof F.buildStructExpression>;
 	currentHandle()?.admit?.(TSKindId.StructExpression, [input]);
 	return F.buildStructExpression({
-		name: resolveStructExpression_name(input.name),
+		type: resolveStructExpression_type(input.type),
 		body: resolveStructExpression_body(input.body)
 	});
 }
@@ -7244,9 +7246,9 @@ export function coerceToBlock(input?: T.Block.Loose): ReturnType<typeof F.buildB
 	});
 }
 
-export function resolveGenericPattern_name(
-	value: T.GenericPattern.LooseConfig['name']
-): Admit<T.GenericPattern['_name']> {
+export function resolveGenericPattern_type(
+	value: T.GenericPattern.LooseConfig['type']
+): Admit<T.GenericPattern['_type']> {
 	return _resolveOne<T.Identifier | T.ScopedIdentifier>(value, _K21, _K9);
 }
 
@@ -7271,7 +7273,7 @@ export function coerceToGenericPattern(input: T.GenericPattern.Loose): ReturnTyp
 		return input as unknown as ReturnType<typeof F.buildGenericPattern>;
 	currentHandle()?.admit?.(TSKindId.GenericPattern, [input]);
 	return F.buildGenericPattern({
-		name: resolveGenericPattern_name(input.name),
+		type: resolveGenericPattern_type(input.type),
 		typeArguments: resolveGenericPattern_typeArguments(input.typeArguments)
 	});
 }
@@ -10861,9 +10863,9 @@ export function resolveFieldPatternShorthand_mutable(
 	return _resolveBooleanKeyword(value);
 }
 
-export function resolveFieldPatternShorthand_name(
-	value: T.FieldPatternShorthand.LooseConfig['name']
-): Admit<T.FieldPatternShorthand['_name']> {
+export function resolveFieldPatternShorthand_member(
+	value: T.FieldPatternShorthand.LooseConfig['member']
+): Admit<T.FieldPatternShorthand['_member']> {
 	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
 }
 
@@ -10879,7 +10881,7 @@ export function coerceToFieldPatternShorthand(
 	return F.buildFieldPatternShorthand({
 		byReference: resolveFieldPatternShorthand_byReference(input.byReference),
 		mutable: resolveFieldPatternShorthand_mutable(input.mutable),
-		name: resolveFieldPatternShorthand_name(input.name)
+		member: resolveFieldPatternShorthand_member(input.member)
 	});
 }
 
@@ -10895,9 +10897,9 @@ export function resolveFieldPatternNamed_mutable(
 	return _resolveBooleanKeyword(value);
 }
 
-export function resolveFieldPatternNamed_name(
-	value: T.FieldPatternNamed.LooseConfig['name']
-): Admit<T.FieldPatternNamed['_name']> {
+export function resolveFieldPatternNamed_member(
+	value: T.FieldPatternNamed.LooseConfig['member']
+): Admit<T.FieldPatternNamed['_member']> {
 	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
 }
 
@@ -10922,7 +10924,7 @@ export function coerceToFieldPatternNamed(
 	return F.buildFieldPatternNamed({
 		byReference: resolveFieldPatternNamed_byReference(input.byReference),
 		mutable: resolveFieldPatternNamed_mutable(input.mutable),
-		name: resolveFieldPatternNamed_name(input.name),
+		member: resolveFieldPatternNamed_member(input.member),
 		pattern: resolveFieldPatternNamed_pattern(input.pattern)
 	});
 }
@@ -12296,7 +12298,7 @@ export function coerceToCrateVisibilityModifier(
 	return F.buildCrateVisibilityModifier;
 }
 
-export function resolveMacroType_function(value: T.MacroType.LooseConfig['function']): Admit<T.MacroType['_function']> {
+export function resolveMacroType_callee(value: T.MacroType.LooseConfig['callee']): Admit<T.MacroType['_callee']> {
 	return _resolveOne<T.ScopedIdentifier | T.Identifier>(value, _K21, _K9);
 }
 
@@ -12313,7 +12315,7 @@ export function coerceToMacroType(input: T.MacroType.Loose): ReturnType<typeof F
 	if (!_isLooseConfig<T.MacroType.LooseConfig>(input)) return input as unknown as ReturnType<typeof F.buildMacroType>;
 	currentHandle()?.admit?.(TSKindId.MacroType, [input]);
 	return F.buildMacroType({
-		function: resolveMacroType_function(input.function),
+		callee: resolveMacroType_callee(input.callee),
 		arguments: resolveMacroType_arguments(input.arguments)
 	});
 }
@@ -12375,9 +12377,9 @@ export function coerceToConstPattern(input?: T.ConstPattern.Loose): ReturnType<t
 	);
 }
 
-export function resolveMacroPattern_function(
-	value: T.MacroPattern.LooseConfig['function']
-): Admit<T.MacroPattern['_function']> {
+export function resolveMacroPattern_callee(
+	value: T.MacroPattern.LooseConfig['callee']
+): Admit<T.MacroPattern['_callee']> {
 	return _resolveOne<T.ScopedIdentifier | T.Identifier>(value, _K21, _K9);
 }
 
@@ -12395,7 +12397,7 @@ export function coerceToMacroPattern(input: T.MacroPattern.Loose): ReturnType<ty
 		return input as unknown as ReturnType<typeof F.buildMacroPattern>;
 	currentHandle()?.admit?.(TSKindId.MacroPattern, [input]);
 	return F.buildMacroPattern({
-		function: resolveMacroPattern_function(input.function),
+		callee: resolveMacroPattern_callee(input.callee),
 		arguments: resolveMacroPattern_arguments(input.arguments)
 	});
 }
@@ -13309,11 +13311,11 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		bounded_type: ['elements'],
 		use_bounds: ['bounds'],
 		type_arguments: ['elements'],
-		type_binding: ['name', 'typeArguments', 'type'],
+		type_binding: ['associatedType', 'typeArguments', 'type'],
 		reference_type: ['lifetime', 'exclusive', 'type'],
 		abstract_type: ['elements'],
 		dynamic_type: ['elements'],
-		macro_invocation: ['function', 'arguments'],
+		macro_invocation: ['callee', 'arguments'],
 		unary_expression: ['operator', 'argument'],
 		try_expression: ['argument'],
 		binary_expression: ['left', 'operator', 'right'],
@@ -13326,7 +13328,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		arguments: ['elements'],
 		parenthesized_expression: ['expression'],
 		tuple_expression: ['elements'],
-		struct_expression: ['name', 'body'],
+		struct_expression: ['type', 'body'],
 		field_initializer_list: ['initializers'],
 		shorthand_field_initializer: ['attributes', 'name'],
 		field_initializer: ['attributes', 'name', 'value'],
@@ -13355,7 +13357,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		gen_block: ['move', 'body'],
 		try_block: ['body'],
 		block: ['label', 'statements', 'trailingExpression'],
-		generic_pattern: ['name', 'typeArguments'],
+		generic_pattern: ['type', 'typeArguments'],
 		tuple_pattern: ['elements'],
 		slice_pattern: ['elements'],
 		tuple_struct_pattern: ['type', 'arguments'],
@@ -13447,8 +13449,8 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		delim_token_tree_paren: ['delimTokens'],
 		delim_token_tree_bracket: ['delimTokens'],
 		delim_token_tree_brace: ['delimTokens'],
-		field_pattern_shorthand: ['byReference', 'mutable', 'name'],
-		field_pattern_named: ['byReference', 'mutable', 'name', 'pattern'],
+		field_pattern_shorthand: ['byReference', 'mutable', 'member'],
+		field_pattern_named: ['byReference', 'mutable', 'member', 'pattern'],
 		macro_definition_paren: ['name', 'macroRules'],
 		macro_definition_bracket: ['name', 'macroRules'],
 		macro_definition_brace: ['name', 'macroRules'],
@@ -13480,10 +13482,10 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		parameters_elements_receiver: ['receiver', 'parametersElementsReceiverGroup'],
 		parameters_elements_receiver_group: ['elements'],
 		qualified_identifier: ['qualifier', 'name'],
-		macro_type: ['function', 'arguments'],
+		macro_type: ['callee', 'arguments'],
 		closure_parameter: ['content'],
 		const_pattern: ['body'],
-		macro_pattern: ['function', 'arguments'],
+		macro_pattern: ['callee', 'arguments'],
 		method_declaration: [
 			'visibilityModifier',
 			'defaultness',

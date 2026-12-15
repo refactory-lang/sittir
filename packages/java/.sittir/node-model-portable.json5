@@ -2320,13 +2320,13 @@
       ],
       "slots": [
         {
-          "name": "name",
+          "name": "parameter",
           "route": "slot",
-          "slot": "name",
+          "slot": "parameter",
           "path": [
             {
               "owner": "element_value_pair",
-              "slot": "name"
+              "slot": "parameter"
             }
           ]
         },
@@ -4102,7 +4102,7 @@
       ],
       "slots": [
         {
-          "name": "function",
+          "name": "callee",
           "route": "slot",
           "slot": "content",
           "path": [
@@ -4221,13 +4221,13 @@
           ]
         },
         {
-          "name": "name",
+          "name": "method",
           "route": "slot",
-          "slot": "name",
+          "slot": "method",
           "path": [
             {
               "owner": "method_reference",
-              "slot": "name"
+              "slot": "method"
             }
           ]
         }

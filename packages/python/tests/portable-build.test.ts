@@ -28,8 +28,8 @@ describe('the portable build through the strict table', () => {
 		expect(inline).toEqual(ifOf('if a:\n    x()\nelif b:\n    y()\nelse:\n    z()\n'));
 		expect(inline).toMatchObject({
 			$path: 'statement.if',
-			statements: [{ function: 'x' }],
-			alternative: [{ $path: 'statement.if', statements: [{ function: 'y' }], alternative: [{ function: 'z' }] }]
+			statements: [{ callee: 'x' }],
+			alternative: [{ $path: 'statement.if', statements: [{ callee: 'y' }], alternative: [{ callee: 'z' }] }]
 		});
 		expect(render(runtime.build(inline as never))).toBe('if a:\n    x()\nelif b:\n    y()\nelse:\n    z()\n');
 	});

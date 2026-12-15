@@ -485,16 +485,14 @@ export interface Routes<Builders extends AnyBuilders> {
 		options?: OptionsArg<Builders['buildKeywordPattern']>
 	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$dottedName: <
-		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Builders['buildDottedName']>[0];
-		}
+		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> &
+			ConfigObject<ArgsOf<Builders['buildDottedName']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
-					pattern: ArgsOf<Builders['buildDottedName']>[0];
-				}
+				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> &
+					ConfigObject<ArgsOf<Builders['buildDottedName']>[0]>
 			>,
 		options?: OptionsArg<Builders['buildKeywordPattern']>
 	) => ReturnType<Builders['buildKeywordPattern']>;
@@ -3867,11 +3865,16 @@ export const keywordPattern$complexPattern =
 export const keywordPattern$dottedName =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
-		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF>[0] },
+		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> => {
-		const { pattern: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config))) {
+			if (key === 'qualifier' || key === 'name') inner[key] = value;
+			else rest[key] = value;
+		}
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 	};
 export const keywordPattern$wildcardPattern =
 	<PF extends (config: never) => unknown>(parent: PF, value: unknown) =>

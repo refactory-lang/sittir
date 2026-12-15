@@ -17,11 +17,11 @@ describe.each(Object.entries(engines))('an annotation reads as an attribute, a n
 	it.each([
 		['@Override', attribute('Override')],
 		['@Size(5)', attribute('Size', { $path: 'literal.number.integer', $value: 5 })],
-		['@Size(max = 5)', attribute('Size', { $path: 'argument.named', name: 'max', value: { $path: 'literal.number.integer', $value: 5 } })],
+		['@Size(max = 5)', attribute('Size', { $path: 'argument.named', parameter: 'max', value: { $path: 'literal.number.integer', $value: 5 } })],
 		['@A({ x, y })', attribute('A', { $path: 'expression.collection.list', elements: ['x', 'y'] })],
 		['@A(@B)', attribute('A', attribute('B'))],
 		['@A({ @B, @C })', attribute('A', { $path: 'expression.collection.list', elements: [attribute('B'), attribute('C')] })],
-		['@A(b = @B)', attribute('A', { $path: 'argument.named', name: 'b', value: attribute('B') })],
+		['@A(b = @B)', attribute('A', { $path: 'argument.named', parameter: 'b', value: attribute('B') })],
 		['@a.B', { $path: 'attribute', path: { $path: 'identifier.qualified', name: 'B' } }]
 	])('%s', async (source, expected) => {
 		const runtime = await portableRuntime(engine);

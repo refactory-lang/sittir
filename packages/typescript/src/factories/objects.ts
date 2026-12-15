@@ -5272,20 +5272,20 @@ export function objectArrowFunction$with$body(this: WithMembers, ...args: unknow
 export const buildOptionalChain: TSKindId.OptionalChain = TSKindId.OptionalChain;
 
 export function buildNewExpression<
-	FunctionSlot extends T.NewExpression.Config['function'],
+	CalleeSlot extends T.NewExpression.Config['callee'],
 	TypeArgumentsSlot extends T.NewExpression.Config['typeArguments'],
 	ArgumentsSlot extends T.NewExpression.Config['arguments']
 >(
 	config: RefusingConfig<
 		T.NewExpression.Config,
-		{ function: FunctionSlot; typeArguments: TypeArgumentsSlot; arguments: ArgumentsSlot }
+		{ callee: CalleeSlot; typeArguments: TypeArgumentsSlot; arguments: ArgumentsSlot }
 	>
 ): T.NewExpression.Bound;
 export function buildNewExpression(config: T.NewExpression.Config): T.NewExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.NewExpression, [config]);
-	const _function = rejectReservedText(
-		kindIdStorage<NonNullable<T.NewExpression['_function']>>(config.function),
-		'NewExpression.function',
+	const _callee = rejectReservedText(
+		kindIdStorage<NonNullable<T.NewExpression['_callee']>>(config.callee),
+		'NewExpression.callee',
 		TSKindId.Identifier,
 		_reservedWordset_global_without_export_new
 	);
@@ -5300,19 +5300,15 @@ export function buildNewExpression(config: T.NewExpression.Config): T.NewExpress
 	const _arguments = config.arguments;
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'new_expression', {
-			function: _function,
-			typeArguments: _type_arguments,
-			arguments: _arguments
-		});
+		admitChildren(handle, 'new_expression', { callee: _callee, typeArguments: _type_arguments, arguments: _arguments });
 	const node = {
 		$type: TSKindId.NewExpression as const,
-		_function,
+		_callee,
 		_type_arguments,
 		_arguments,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		function: objectNewExpression$function,
+		callee: objectNewExpression$callee,
 		typeArguments: objectNewExpression$typeArguments,
 		arguments: objectNewExpression$arguments,
 		$render: objectRender,
@@ -5328,7 +5324,7 @@ export function buildNewExpression(config: T.NewExpression.Config): T.NewExpress
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		function: objectNewExpression$with$function,
+		callee: objectNewExpression$with$callee,
 		typeArguments: objectNewExpression$with$typeArguments,
 		arguments: objectNewExpression$with$arguments,
 		[RECEIVER]: node
@@ -5341,9 +5337,9 @@ function buildNewExpression$with(node: Held, setter: string, args: readonly unkn
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.NewExpression.Config;
 	switch (setter) {
-		case 'function':
-			return applySetter(args, (value: Admit<NonNullable<T.NewExpression.Config>['function']>) =>
-				rebuilt(node, handle, () => buildNewExpression({ ...config, function: value }))
+		case 'callee':
+			return applySetter(args, (value: Admit<NonNullable<T.NewExpression.Config>['callee']>) =>
+				rebuilt(node, handle, () => buildNewExpression({ ...config, callee: value }))
 			);
 		case 'typeArguments':
 			return hoistedWith(
@@ -5382,8 +5378,8 @@ function buildNewExpression$with(node: Held, setter: string, args: readonly unkn
 	}
 	throw new Error(`new_expression has no $with.${setter}`);
 }
-export function objectNewExpression$function(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_function');
+export function objectNewExpression$callee(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_callee');
 }
 const objectNewExpression$typeArguments$hops: readonly HoistHop[] = [listElementsHop('types', 'items')];
 export function objectNewExpression$typeArguments(this: Held & Readonly<Record<string, unknown>>): unknown {
@@ -5392,8 +5388,8 @@ export function objectNewExpression$typeArguments(this: Held & Readonly<Record<s
 export function objectNewExpression$arguments(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_arguments');
 }
-export function objectNewExpression$with$function(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'function', args);
+export function objectNewExpression$with$callee(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'callee', args);
 }
 export function objectNewExpression$with$typeArguments(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'typeArguments', args);
@@ -18733,20 +18729,20 @@ export function objectExportStatementNamespaceExport$with$terminator(this: WithM
 }
 
 export function buildCallExpressionCall<
-	FunctionSlot extends T.CallExpressionCall.Config['function'],
+	CalleeSlot extends T.CallExpressionCall.Config['callee'],
 	TypeArgumentsSlot extends T.CallExpressionCall.Config['typeArguments'],
 	ArgumentsSlot extends T.CallExpressionCall.Config['arguments']
 >(
 	config: RefusingConfig<
 		T.CallExpressionCall.Config,
-		{ function: FunctionSlot; typeArguments: TypeArgumentsSlot; arguments: ArgumentsSlot }
+		{ callee: CalleeSlot; typeArguments: TypeArgumentsSlot; arguments: ArgumentsSlot }
 	>
 ): T.CallExpressionCall.Bound;
 export function buildCallExpressionCall(config: T.CallExpressionCall.Config): T.CallExpressionCall.Bound {
 	currentHandle()?.admit?.(TSKindId.CallExpressionCall, [config]);
-	const _function = rejectReservedText(
-		kindIdStorage<NonNullable<T.CallExpressionCall['_function']>>(config.function),
-		'CallExpressionCall.function',
+	const _callee = rejectReservedText(
+		kindIdStorage<NonNullable<T.CallExpressionCall['_callee']>>(config.callee),
+		'CallExpressionCall.callee',
 		TSKindId.Identifier,
 		_reservedWordset_global_without_export_new
 	);
@@ -18772,18 +18768,18 @@ export function buildCallExpressionCall(config: T.CallExpressionCall.Config): T.
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'call_expression_call', {
-			function: _function,
+			callee: _callee,
 			typeArguments: _type_arguments,
 			arguments: _arguments
 		});
 	const node = {
 		$type: TSKindId.CallExpressionCall as const,
-		_function,
+		_callee,
 		_type_arguments,
 		_arguments,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		function: objectCallExpressionCall$function,
+		callee: objectCallExpressionCall$callee,
 		typeArguments: objectCallExpressionCall$typeArguments,
 		arguments: objectCallExpressionCall$arguments,
 		$render: objectRender,
@@ -18799,7 +18795,7 @@ export function buildCallExpressionCall(config: T.CallExpressionCall.Config): T.
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		function: objectCallExpressionCall$with$function,
+		callee: objectCallExpressionCall$with$callee,
 		typeArguments: objectCallExpressionCall$with$typeArguments,
 		arguments: objectCallExpressionCall$with$arguments,
 		[RECEIVER]: node
@@ -18812,9 +18808,9 @@ function buildCallExpressionCall$with(node: Held, setter: string, args: readonly
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.CallExpressionCall.Config;
 	switch (setter) {
-		case 'function':
-			return applySetter(args, (value: Admit<NonNullable<T.CallExpressionCall.Config>['function']>) =>
-				rebuilt(node, handle, () => buildCallExpressionCall({ ...config, function: value }))
+		case 'callee':
+			return applySetter(args, (value: Admit<NonNullable<T.CallExpressionCall.Config>['callee']>) =>
+				rebuilt(node, handle, () => buildCallExpressionCall({ ...config, callee: value }))
 			);
 		case 'typeArguments':
 			return hoistedWith(
@@ -18872,8 +18868,8 @@ function buildCallExpressionCall$with(node: Held, setter: string, args: readonly
 	}
 	throw new Error(`call_expression_call has no $with.${setter}`);
 }
-export function objectCallExpressionCall$function(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_function');
+export function objectCallExpressionCall$callee(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_callee');
 }
 const objectCallExpressionCall$typeArguments$hops: readonly HoistHop[] = [listElementsHop('types', 'items')];
 export function objectCallExpressionCall$typeArguments(this: Held & Readonly<Record<string, unknown>>): unknown {
@@ -18883,8 +18879,8 @@ const objectCallExpressionCall$arguments$hops: readonly HoistHop[] = [objectHop(
 export function objectCallExpressionCall$arguments(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return hoistRead(objectSlot(this, '_arguments'), objectCallExpressionCall$arguments$hops, true);
 }
-export function objectCallExpressionCall$with$function(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'function', args);
+export function objectCallExpressionCall$with$callee(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'callee', args);
 }
 export function objectCallExpressionCall$with$typeArguments(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'typeArguments', args);
@@ -18894,18 +18890,18 @@ export function objectCallExpressionCall$with$arguments(this: WithMembers, ...ar
 }
 
 export function buildCallExpressionTemplateCall<
-	FunctionSlot extends T.CallExpressionTemplateCall.Config['function'],
+	CalleeSlot extends T.CallExpressionTemplateCall.Config['callee'],
 	ArgumentsSlot extends T.CallExpressionTemplateCall.Config['arguments']
 >(
-	config: RefusingConfig<T.CallExpressionTemplateCall.Config, { function: FunctionSlot; arguments: ArgumentsSlot }>
+	config: RefusingConfig<T.CallExpressionTemplateCall.Config, { callee: CalleeSlot; arguments: ArgumentsSlot }>
 ): T.CallExpressionTemplateCall.Bound;
 export function buildCallExpressionTemplateCall(
 	config: T.CallExpressionTemplateCall.Config
 ): T.CallExpressionTemplateCall.Bound {
 	currentHandle()?.admit?.(TSKindId.CallExpressionTemplateCall, [config]);
-	const _function = rejectReservedText(
-		kindIdStorage<NonNullable<T.CallExpressionTemplateCall['_function']>>(config.function),
-		'CallExpressionTemplateCall.function',
+	const _callee = rejectReservedText(
+		kindIdStorage<NonNullable<T.CallExpressionTemplateCall['_callee']>>(config.callee),
+		'CallExpressionTemplateCall.callee',
 		TSKindId.Identifier,
 		_reservedWordset_global_without_export_new
 	);
@@ -18922,14 +18918,14 @@ export function buildCallExpressionTemplateCall(
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'call_expression_template_call', { function: _function, arguments: _arguments });
+		admitChildren(handle, 'call_expression_template_call', { callee: _callee, arguments: _arguments });
 	const node = {
 		$type: TSKindId.CallExpressionTemplateCall as const,
-		_function,
+		_callee,
 		_arguments,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		function: objectCallExpressionTemplateCall$function,
+		callee: objectCallExpressionTemplateCall$callee,
 		arguments: objectCallExpressionTemplateCall$arguments,
 		$render: objectRender,
 		toString: handleToString,
@@ -18944,7 +18940,7 @@ export function buildCallExpressionTemplateCall(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		function: objectCallExpressionTemplateCall$with$function,
+		callee: objectCallExpressionTemplateCall$with$callee,
 		arguments: objectCallExpressionTemplateCall$with$arguments,
 		[RECEIVER]: node
 	};
@@ -18956,9 +18952,9 @@ function buildCallExpressionTemplateCall$with(node: Held, setter: string, args: 
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.CallExpressionTemplateCall.Config;
 	switch (setter) {
-		case 'function':
-			return applySetter(args, (value: Admit<NonNullable<T.CallExpressionTemplateCall.Config>['function']>) =>
-				rebuilt(node, handle, () => buildCallExpressionTemplateCall({ ...config, function: value }))
+		case 'callee':
+			return applySetter(args, (value: Admit<NonNullable<T.CallExpressionTemplateCall.Config>['callee']>) =>
+				rebuilt(node, handle, () => buildCallExpressionTemplateCall({ ...config, callee: value }))
 			);
 		case 'arguments':
 			return hoistedWith(
@@ -18986,35 +18982,35 @@ function buildCallExpressionTemplateCall$with(node: Held, setter: string, args: 
 	}
 	throw new Error(`call_expression_template_call has no $with.${setter}`);
 }
-export function objectCallExpressionTemplateCall$function(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_function');
+export function objectCallExpressionTemplateCall$callee(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_callee');
 }
 const objectCallExpressionTemplateCall$arguments$hops: readonly HoistHop[] = [objectHop('elements', '_elements', true)];
 export function objectCallExpressionTemplateCall$arguments(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return hoistRead(objectSlot(this, '_arguments'), objectCallExpressionTemplateCall$arguments$hops, true);
 }
-export function objectCallExpressionTemplateCall$with$function(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'function', args);
+export function objectCallExpressionTemplateCall$with$callee(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'callee', args);
 }
 export function objectCallExpressionTemplateCall$with$arguments(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'arguments', args);
 }
 
 export function buildCallExpressionMember<
-	FunctionSlot extends T.CallExpressionMember.Config['function'],
+	CalleeSlot extends T.CallExpressionMember.Config['callee'],
 	TypeArgumentsSlot extends T.CallExpressionMember.Config['typeArguments'],
 	ArgumentsSlot extends T.CallExpressionMember.Config['arguments']
 >(
 	config: RefusingConfig<
 		T.CallExpressionMember.Config,
-		{ function: FunctionSlot; typeArguments: TypeArgumentsSlot; arguments: ArgumentsSlot }
+		{ callee: CalleeSlot; typeArguments: TypeArgumentsSlot; arguments: ArgumentsSlot }
 	>
 ): T.CallExpressionMember.Bound;
 export function buildCallExpressionMember(config: T.CallExpressionMember.Config): T.CallExpressionMember.Bound {
 	currentHandle()?.admit?.(TSKindId.CallExpressionMember, [config]);
-	const _function = rejectReservedText(
-		kindIdStorage<NonNullable<T.CallExpressionMember['_function']>>(config.function),
-		'CallExpressionMember.function',
+	const _callee = rejectReservedText(
+		kindIdStorage<NonNullable<T.CallExpressionMember['_callee']>>(config.callee),
+		'CallExpressionMember.callee',
 		TSKindId.Identifier,
 		_reservedWordset_global_without_export_new
 	);
@@ -19040,18 +19036,18 @@ export function buildCallExpressionMember(config: T.CallExpressionMember.Config)
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'call_expression_member', {
-			function: _function,
+			callee: _callee,
 			typeArguments: _type_arguments,
 			arguments: _arguments
 		});
 	const node = {
 		$type: TSKindId.CallExpressionMember as const,
-		_function,
+		_callee,
 		_type_arguments,
 		_arguments,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		function: objectCallExpressionMember$function,
+		callee: objectCallExpressionMember$callee,
 		typeArguments: objectCallExpressionMember$typeArguments,
 		arguments: objectCallExpressionMember$arguments,
 		$render: objectRender,
@@ -19067,7 +19063,7 @@ export function buildCallExpressionMember(config: T.CallExpressionMember.Config)
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		function: objectCallExpressionMember$with$function,
+		callee: objectCallExpressionMember$with$callee,
 		typeArguments: objectCallExpressionMember$with$typeArguments,
 		arguments: objectCallExpressionMember$with$arguments,
 		[RECEIVER]: node
@@ -19080,9 +19076,9 @@ function buildCallExpressionMember$with(node: Held, setter: string, args: readon
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.CallExpressionMember.Config;
 	switch (setter) {
-		case 'function':
-			return applySetter(args, (value: Admit<NonNullable<T.CallExpressionMember.Config>['function']>) =>
-				rebuilt(node, handle, () => buildCallExpressionMember({ ...config, function: value }))
+		case 'callee':
+			return applySetter(args, (value: Admit<NonNullable<T.CallExpressionMember.Config>['callee']>) =>
+				rebuilt(node, handle, () => buildCallExpressionMember({ ...config, callee: value }))
 			);
 		case 'typeArguments':
 			return hoistedWith(
@@ -19140,8 +19136,8 @@ function buildCallExpressionMember$with(node: Held, setter: string, args: readon
 	}
 	throw new Error(`call_expression_member has no $with.${setter}`);
 }
-export function objectCallExpressionMember$function(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_function');
+export function objectCallExpressionMember$callee(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_callee');
 }
 const objectCallExpressionMember$typeArguments$hops: readonly HoistHop[] = [listElementsHop('types', 'items')];
 export function objectCallExpressionMember$typeArguments(this: Held & Readonly<Record<string, unknown>>): unknown {
@@ -19151,8 +19147,8 @@ const objectCallExpressionMember$arguments$hops: readonly HoistHop[] = [objectHo
 export function objectCallExpressionMember$arguments(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return hoistRead(objectSlot(this, '_arguments'), objectCallExpressionMember$arguments$hops, true);
 }
-export function objectCallExpressionMember$with$function(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'function', args);
+export function objectCallExpressionMember$with$callee(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'callee', args);
 }
 export function objectCallExpressionMember$with$typeArguments(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'typeArguments', args);

@@ -4747,10 +4747,10 @@ declare module './modifier.ts' {
 					G extends GrammarMap,
 					K extends gate.Under<'modifier.visibility.public.restricted'> = 'modifier.visibility.public.restricted'
 				> extends moduleVisibility.Modifier.Visibility.Public.Restricted<G, K> {
-					readonly scope: gate.In<
+					readonly module: gate.In<
 						G,
 						features.ScopedVisibility,
-						scopedVisibility.Modifier.Visibility.Public.Restricted<G, K>['scope']
+						scopedVisibility.Modifier.Visibility.Public.Restricted<G, K>['module']
 					>;
 				}
 				type Any<G extends GrammarMap> =

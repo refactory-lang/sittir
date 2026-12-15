@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "75c79cb10da848d3908808a1755639e327fa44a2e3831b31dd79f1869ddcb6fe";
+export const hash = "f067bd7b5412866d24abc33644626faef54b0139ca5877e5daa28a066b56382a";
 
 export const renames = {
 	program: "file",
@@ -127,7 +127,9 @@ export default grammar(
 			as_expression: { "2": field("type") },
 			asserts: { "0": field("asserts") },
 			assignment_pattern: { "0": field("name"), "2": field("default") },
-			call_expression_member: { "1": field("optional_chain") },
+			call_expression_call: { "0": field("callee") },
+			call_expression_member: { "0": field("callee"), "1": field("optional_chain") },
+			call_expression_template_call: { "0": field("callee") },
 			class: { "0/0": field("attributes") },
 			class_declaration: { "0/0": field("attributes") },
 			conditional_type: { "0": field("check_type"), "2": field("extends_type") },
@@ -150,7 +152,7 @@ export default grammar(
 			method_signature_plain: { "5/0": field("generator") },
 			nested_identifier: [{ "0": field("qualifier"), "2": field("name") }, { ".": merge("qualified_identifier", ["nested_identifier", "nested_type_identifier"]) }],
 			nested_type_identifier: { "0": field("qualifier") },
-			new_expression: { "1": field("function") },
+			new_expression: { "1": field("callee") },
 			optional_parameter: { "1": field("optional") },
 			parenthesized_expression_typed: { "1/0": field("expression") },
 			program: { "0/0": field("shebang") },

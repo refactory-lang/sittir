@@ -3927,9 +3927,9 @@ export function coerceToKeyValuePattern(input: T.KeyValuePattern.Loose): ReturnT
 	});
 }
 
-export function resolveKeywordPattern_name(
-	value: T.KeywordPattern.LooseConfig['name']
-): Admit<T.KeywordPattern['_name']> {
+export function resolveKeywordPattern_member(
+	value: T.KeywordPattern.LooseConfig['member']
+): Admit<T.KeywordPattern['_member']> {
 	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
 }
 
@@ -3984,7 +3984,7 @@ export function coerceToKeywordPattern(input: T.KeywordPattern.Loose): ReturnTyp
 		return input as unknown as ReturnType<typeof F.buildKeywordPattern>;
 	currentHandle()?.admit?.(TSKindId.KeywordPattern, [input]);
 	return F.buildKeywordPattern({
-		name: resolveKeywordPattern_name(input.name),
+		member: resolveKeywordPattern_member(input.member),
 		pattern: resolveKeywordPattern_pattern(input.pattern)
 	});
 }
@@ -4692,7 +4692,7 @@ export function coerceToEllipsis(_input?: T.Ellipsis.Loose): typeof F.buildEllip
 	return F.buildEllipsis;
 }
 
-export function resolveCall_function(value: T.Call.LooseConfig['function']): Admit<T.Call['_function']> {
+export function resolveCall_callee(value: T.Call.LooseConfig['callee']): Admit<T.Call['_callee']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () => _resolveOne<T.PrimaryExpression>(value, _K7, _K28)),
 		[]
@@ -4710,7 +4710,7 @@ export function coerceToCall(input: T.Call.Loose): ReturnType<typeof F.buildCall
 	if (!_isLooseConfig<T.Call.LooseConfig>(input)) return input as unknown as ReturnType<typeof F.buildCall>;
 	currentHandle()?.admit?.(TSKindId.Call, [input]);
 	return F.buildCall({
-		function: resolveCall_function(input.function),
+		callee: resolveCall_callee(input.callee),
 		arguments: resolveCall_arguments(input.arguments)
 	});
 }
@@ -4890,9 +4890,9 @@ export function coerceToMemberType(input: T.MemberType.Loose): ReturnType<typeof
 	});
 }
 
-export function resolveKeywordArgument_name(
-	value: T.KeywordArgument.LooseConfig['name']
-): Admit<T.KeywordArgument['_name']> {
+export function resolveKeywordArgument_parameter(
+	value: T.KeywordArgument.LooseConfig['parameter']
+): Admit<T.KeywordArgument['_parameter']> {
 	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
 }
 
@@ -4913,7 +4913,7 @@ export function coerceToKeywordArgument(input: T.KeywordArgument.Loose): ReturnT
 		return input as unknown as ReturnType<typeof F.buildKeywordArgument>;
 	currentHandle()?.admit?.(TSKindId.KeywordArgument, [input]);
 	return F.buildKeywordArgument({
-		name: resolveKeywordArgument_name(input.name),
+		parameter: resolveKeywordArgument_parameter(input.parameter),
 		value: resolveKeywordArgument_value(input.value)
 	});
 }
@@ -9722,7 +9722,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		union_pattern: ['patterns'],
 		dict_pattern: ['elements'],
 		key_value_pattern: ['key', 'value'],
-		keyword_pattern: ['name', 'pattern'],
+		keyword_pattern: ['member', 'pattern'],
 		class_pattern: ['type', 'arguments'],
 		complex_pattern: ['negative', 'real', 'operator', 'imaginary'],
 		parameters_elements: ['items'],
@@ -9742,7 +9742,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		attribute: ['object', 'property'],
 		subscript: ['object', 'index'],
 		slice: ['start', 'stop', 'step'],
-		call: ['function', 'arguments'],
+		call: ['callee', 'arguments'],
 		typed_parameter: ['name', 'type'],
 		type: ['content'],
 		splat_type: ['type'],
@@ -9750,7 +9750,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		union_type: ['types'],
 		constrained_type: ['baseType', 'constraint'],
 		member_type: ['qualifier', 'name'],
-		keyword_argument: ['name', 'value'],
+		keyword_argument: ['parameter', 'value'],
 		list: ['elements'],
 		set: ['elements'],
 		tuple: ['elements'],

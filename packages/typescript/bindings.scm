@@ -335,10 +335,13 @@
 
 ; ── expression ─────────────────────────────────────────────────────────────────
 (call_expression_call) @expression.call
+(call_expression_call function: (_) @callee)
+(call_expression_member function: (_) @callee)
+(call_expression_template_call function: (_) @callee)
 (call_expression_member "?." @optionalChain) @expression.call
-(call_expression_call function: (member_expression) @function) @expression.call.member
+(call_expression_call function: (member_expression) @callee) @expression.call.member
 (call_expression_template_call) @expression.call.template
-(new_expression constructor: (_)? @function) @expression.call.new
+(new_expression constructor: (_)? @callee) @expression.call.new
 (new_expression !arguments) @expression.call.new.bare
 (binary_expression) @expression.binary
 (binary_expression_default operator: "+") @expression.binary.arithmetic.add

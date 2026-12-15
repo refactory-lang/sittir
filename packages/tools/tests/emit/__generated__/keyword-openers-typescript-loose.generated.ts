@@ -106,12 +106,12 @@ export function rebuildKeywordOpenersTypescriptLoose() {
 				}),
 			}), ts.build.throwStatement(ts.build.parenthesizedExpressionTyped({
 				expression: ts.build.newExpression({
-					function: "Error",
+					callee: "Error",
 					arguments: ts.build.stringDouble("x"),
 				}),
 			})), ts.build.expressionStatement(ts.build.awaitExpression(ts.build.parenthesizedExpressionTyped({
 				expression: ts.build.callExpressionCall({
-					function: "foo",
+					callee: "foo",
 					arguments: ts.build.arguments(),
 				}),
 			}))), ts.build.expressionStatement(ts.build.unaryExpression({
@@ -120,7 +120,7 @@ export function rebuildKeywordOpenersTypescriptLoose() {
 					expression: "x",
 				}),
 			})), ts.build.expressionStatement(ts.build.newExpression({
-				function: ts.build.parenthesizedExpressionTyped({
+				callee: ts.build.parenthesizedExpressionTyped({
 					expression: "Foo",
 				}),
 				arguments: ts.build.arguments(),
@@ -237,10 +237,10 @@ export function rebuildKeywordOpenersTypescriptLoose() {
 					}),
 				})],
 			}), ts.build.expressionStatement(ts.build.callExpressionCall({
-				function: ts.build.subscriptExpression({
+				callee: ts.build.subscriptExpression({
 					object: ts.build.memberExpression({
 						object: ts.build.callExpressionCall({
-							function: "foo",
+							callee: "foo",
 							arguments: "x",
 						}),
 						operator: ts.kinds.Dot,

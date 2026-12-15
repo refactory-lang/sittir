@@ -28257,7 +28257,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.UpdateExpressionPostfix.Parsed
 				| T.UpdateExpressionPrefix.Parsed
 				| T.YieldExpression.Parsed;
-			readonly function:
+			readonly callee:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.and'>
@@ -28446,7 +28446,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
 				| T.TemplateLiteralType.Parsed;
-			readonly $forms: V.Form<'arguments' | 'function'>;
+			readonly $forms: V.Form<'arguments' | 'callee'>;
 		};
 		readonly 'expression.call.construct': {
 			readonly arguments:
@@ -28581,7 +28581,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.UpdateExpressionPostfix.Parsed
 				| T.UpdateExpressionPrefix.Parsed
 				| T.YieldExpression.Parsed;
-			readonly function:
+			readonly callee:
 				| V.Read<TypeScriptMap, 'expression.call'>
 				| V.Read<TypeScriptMap, 'expression.call.member'>
 				| V.Read<TypeScriptMap, 'expression.call.template'>
@@ -28693,10 +28693,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
 				| T.TemplateLiteralType.Parsed;
-			readonly $forms: V.Form<'arguments' | 'function'>;
+			readonly $forms: V.Form<'arguments' | 'callee'>;
 		};
 		readonly 'expression.call.construct.bare': {
-			readonly function:
+			readonly callee:
 				| V.Read<TypeScriptMap, 'expression.call'>
 				| V.Read<TypeScriptMap, 'expression.call.member'>
 				| V.Read<TypeScriptMap, 'expression.call.template'>
@@ -28808,7 +28808,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
 				| T.TemplateLiteralType.Parsed;
-			readonly $forms: V.Form<'function'>;
+			readonly $forms: V.Form<'callee'>;
 		};
 		readonly 'expression.call.import': {
 			readonly $text: PortableTexts['expression.call.import'];
@@ -28946,7 +28946,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.UpdateExpressionPostfix.Parsed
 				| T.UpdateExpressionPrefix.Parsed
 				| T.YieldExpression.Parsed;
-			readonly function: V.Read<TypeScriptMap, 'expression.member'> | T.MemberExpression.Parsed;
+			readonly callee: V.Read<TypeScriptMap, 'expression.member'> | T.MemberExpression.Parsed;
 			readonly typeArguments:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -29004,11 +29004,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
 				| T.TemplateLiteralType.Parsed;
-			readonly $forms: V.Form<'arguments' | 'function'>;
+			readonly $forms: V.Form<'arguments' | 'callee'>;
 		};
 		readonly 'expression.call.template': {
 			readonly arguments: V.Read<TypeScriptMap, 'literal.string.interpolated'> | T.TemplateString.Parsed;
-			readonly function:
+			readonly callee:
 				| V.Read<TypeScriptMap, 'expression.call'>
 				| V.Read<TypeScriptMap, 'expression.call.construct'>
 				| V.Read<TypeScriptMap, 'expression.call.construct.bare'>
@@ -29067,7 +29067,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.SubscriptExpression.Parsed
 				| T.TemplateString.Parsed;
 			readonly typeArguments: never;
-			readonly $forms: V.Form<'arguments' | 'function'>;
+			readonly $forms: V.Form<'arguments' | 'callee'>;
 		};
 		readonly 'expression.cast.assertion': {
 			readonly expression:
@@ -41490,7 +41490,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.type.interface': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.type.type_alias': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'element.tuple.member': { readonly name: 'pattern.rest' };
-		readonly 'expression.call.member': { readonly function: 'expression.member' };
+		readonly 'expression.call.member': { readonly callee: 'expression.member' };
 		readonly 'expression.call.template': { readonly arguments: 'literal.string.interpolated' };
 		readonly 'expression.class': {
 			readonly attributes: 'attribute';
@@ -61687,7 +61687,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.interpolated': 'interpolated';
 			};
-			readonly function: {
+			readonly callee: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
 				readonly 'expression.assignment.compound.and': 'compound.and';
@@ -61919,7 +61919,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.interpolated': 'interpolated';
 			};
-			readonly function: {
+			readonly callee: {
 				readonly 'expression.call': 'call';
 				readonly 'expression.call.member': 'call.member';
 				readonly 'expression.call.template': 'template';
@@ -61995,7 +61995,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 		};
 		readonly 'expression.call.construct.bare': {
-			readonly function: {
+			readonly callee: {
 				readonly 'expression.call': 'call';
 				readonly 'expression.call.member': 'call.member';
 				readonly 'expression.call.template': 'template';
@@ -62208,7 +62208,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 		};
 		readonly 'expression.call.template': {
-			readonly function: {
+			readonly callee: {
 				readonly 'expression.call': 'call';
 				readonly 'expression.call.construct': 'construct';
 				readonly 'expression.call.construct.bare': 'bare';

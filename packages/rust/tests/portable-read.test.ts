@@ -59,13 +59,13 @@ describe('the portable read', () => {
 		['declaration.member.field', (v: string) => `struct S {\n    ${v} a: u8,\n}`],
 		['statement.import', (v: string) => `${v} use a::b;`]
 	] as const;
-	it.each(holders.flatMap(([path, source]) => visibilities.map(([v, refinement, scope]) => [source(v), `${path}.${refinement}`, scope] as const)))(
+	it.each(holders.flatMap(([path, source]) => visibilities.map(([v, refinement, module]) => [source(v), `${path}.${refinement}`, module] as const)))(
 		'reads the visibility of %j as %s, and builds it back as written',
-		(source, path, scope) => {
+		(source, path, module) => {
 			const read = (runtime.read(runtime.engine.parse(source)) as Read).statements as readonly Read[];
 			const holder = path.startsWith('declaration.member.field') ? ((read[0]!.fields as readonly Read[])[0] as Read) : read[0]!;
 			expect(holder.$path).toBe(path);
-			expect(holder.scope).toEqual(scope);
+			expect(holder.module).toEqual(module);
 			expect(roundTrip(source)).toBe(`${source}\n`);
 		}
 	);
@@ -134,7 +134,7 @@ describe('the portable read', () => {
 		expect(readFirst('fn f(&self, a: u8) {}')).toMatchObject({ parameters: [{ $path: 'declaration.parameter', name: 'a' }], receiver: { $path: 'declaration.parameter.receiver' } });
 	});
 
-	it('reads a receiver and the parameters after it, and a scope through the containers its mount stands in for', () => {
+	it("reads a receiver and the parameters after it, and a restricted visibility's module through the containers its mount stands in for", () => {
 		expect(roundTrip('impl S { fn f(&self, a: u8) {} }')).toBe('impl S {\n    fn f(&self, a: u8) {}\n}\n');
 		expect(roundTrip('pub(in a::b) struct S {}')).toBe('pub(in a::b) struct S {}\n');
 	});

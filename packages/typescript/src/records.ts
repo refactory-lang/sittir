@@ -268,7 +268,7 @@ export const records = {
 	NewExpressionNode: {
 		words: 5,
 		builtWords: 5,
-		function: { word: 2, width: 1, forms: 3, built: 2 },
+		callee: { word: 2, width: 1, forms: 3, built: 2 },
 		type_arguments: { word: 3, width: 1, forms: 1, built: 3 },
 		arguments: { word: 4, width: 1, forms: 1, built: 4 }
 	},
@@ -896,20 +896,20 @@ export const records = {
 	CallExpressionCallNode: {
 		words: 5,
 		builtWords: 5,
-		function: { word: 2, width: 1, forms: 3, built: 2 },
+		callee: { word: 2, width: 1, forms: 3, built: 2 },
 		type_arguments: { word: 3, width: 1, forms: 1, built: 3 },
 		arguments: { word: 4, width: 1, forms: 1, built: 4 }
 	},
 	CallExpressionTemplateCallNode: {
 		words: 4,
 		builtWords: 4,
-		function: { word: 2, width: 1, forms: 3, built: 2 },
+		callee: { word: 2, width: 1, forms: 3, built: 2 },
 		arguments: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	CallExpressionMemberNode: {
 		words: 5,
 		builtWords: 5,
-		function: { word: 2, width: 1, forms: 3, built: 2 },
+		callee: { word: 2, width: 1, forms: 3, built: 2 },
 		type_arguments: { word: 3, width: 1, forms: 1, built: 3 },
 		arguments: { word: 4, width: 1, forms: 1, built: 4 }
 	},

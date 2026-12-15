@@ -2346,11 +2346,11 @@ The members a form names in `N`, each required and typed `NonEmptyOf` its type: 
 
 ### `packages/types/src/vocabulary/features/visibility/scoped-visibility/index.ts::ScopedVisibility`
 
-The scoped-visibility feature's marker: the `scoped-visibility` flag on a type that extends `Visibility`. The scope itself lives in the `Restricted` modifier's `scope` slot, not on this marker.
+The scoped-visibility feature's marker: the `scoped-visibility` flag on a type that extends `Visibility`. The module it is limited to lives in the `Restricted` modifier's `module` slot, not on this marker.
 
 ### `packages/types/src/vocabulary/features/visibility/scoped-visibility/modifier.ts::Modifier`
 
-The namespace of the scoped-visibility modifier. It holds `Visibility.Public.Restricted`, the one restricted form, whose `scope` slot names the scope the visibility is limited to.
+The namespace of the scoped-visibility modifier. It holds `Visibility.Public.Restricted`, the one restricted form, whose `module` slot names the module the visibility is limited to.
 
 ### `packages/types/src/vocabulary/features/visibility/scoped-visibility/modifier.ts::Modifier::Visibility`
 

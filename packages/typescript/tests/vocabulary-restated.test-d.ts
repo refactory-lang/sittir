@@ -374,7 +374,7 @@ export declare namespace Expression.Call.Construct {
 	type Parent = V.Expression.Call<TypeScriptMap, 'expression.call.construct'>;
 	interface Restated {
 		readonly arguments: Fit<Child['arguments'], Parent['arguments']>;
-		readonly function: Fit<Child['function'], Parent['function']>;
+		readonly callee: Fit<Child['callee'], Parent['callee']>;
 	}
 }
 
@@ -391,7 +391,7 @@ export declare namespace Expression.Call.Member {
 	type Parent = V.Expression.Call<TypeScriptMap, 'expression.call.member'>;
 	interface Restated {
 		readonly arguments: Fit<Child['arguments'], Parent['arguments']>;
-		readonly function: Fit<Child['function'], Parent['function']>;
+		readonly callee: Fit<Child['callee'], Parent['callee']>;
 		readonly typeArguments: Fit<Child['typeArguments'], Parent['typeArguments']>;
 	}
 }
@@ -401,7 +401,7 @@ export declare namespace Expression.Call.Template {
 	type Parent = V.Expression.Call<TypeScriptMap, 'expression.call.template'>;
 	interface Restated {
 		readonly arguments: Fit<Child['arguments'], Parent['arguments']>;
-		readonly function: Fit<Child['function'], Parent['function']>;
+		readonly callee: Fit<Child['callee'], Parent['callee']>;
 	}
 }
 

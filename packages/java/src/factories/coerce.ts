@@ -2556,9 +2556,9 @@ export function resolveMethodReference_typeArguments(
 	return _resolveOneBranch<T.TypeArguments>(value, 'type_arguments', undefined, true);
 }
 
-export function resolveMethodReference_name(
-	value: T.MethodReference.LooseConfig['name']
-): Admit<T.MethodReference['_name']> {
+export function resolveMethodReference_method(
+	value: T.MethodReference.LooseConfig['method']
+): Admit<T.MethodReference['_method']> {
 	return _keywordOr(value, [['new', TSKindId.NewKeyword] as const], () =>
 		coerceMixedEnumStorage(
 			_resolveKindEnum(value, [TSKindId.NewKeyword], () =>
@@ -2579,7 +2579,7 @@ export function coerceToMethodReference(input: T.MethodReference.Loose): ReturnT
 	return F.buildMethodReference({
 		content: resolveMethodReference_content(input.content),
 		typeArguments: resolveMethodReference_typeArguments(input.typeArguments),
-		name: resolveMethodReference_name(input.name)
+		method: resolveMethodReference_method(input.method)
 	});
 }
 
@@ -3834,9 +3834,9 @@ export function coerceToAnnotationArgumentList(
 	);
 }
 
-export function resolveElementValuePair_name(
-	value: T.ElementValuePair.LooseConfig['name']
-): Admit<T.ElementValuePair['_name']> {
+export function resolveElementValuePair_parameter(
+	value: T.ElementValuePair.LooseConfig['parameter']
+): Admit<T.ElementValuePair['_parameter']> {
 	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
 }
 
@@ -3859,7 +3859,7 @@ export function coerceToElementValuePair(input: T.ElementValuePair.Loose): Retur
 		return input as unknown as ReturnType<typeof F.buildElementValuePair>;
 	currentHandle()?.admit?.(TSKindId.ElementValuePair, [input]);
 	return F.buildElementValuePair({
-		name: resolveElementValuePair_name(input.name),
+		parameter: resolveElementValuePair_parameter(input.parameter),
 		value: resolveElementValuePair_value(input.value)
 	});
 }
@@ -7762,7 +7762,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		array_access: ['array', 'index'],
 		method_invocation: ['content', 'arguments'],
 		argument_list: ['expressions'],
-		method_reference: ['content', 'typeArguments', 'name'],
+		method_reference: ['content', 'typeArguments', 'method'],
 		type_arguments: ['elements'],
 		wildcard: ['annotations', 'wildcardBounds'],
 		wildcard_bounds: ['content'],
@@ -7803,7 +7803,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		marker_annotation: ['path'],
 		annotation: ['path', 'arguments'],
 		annotation_argument_list: ['contents'],
-		element_value_pair: ['name', 'value'],
+		element_value_pair: ['parameter', 'value'],
 		element_value_array_initializer: ['elementValues'],
 		module_declaration: ['annotations', 'reflective', 'name', 'body'],
 		module_body: ['moduleDirectives'],

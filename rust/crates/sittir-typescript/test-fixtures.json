@@ -28472,7 +28472,7 @@
                           "$type": 280,
                           "_elements": []
                         },
-                        "_function": {
+                        "_callee": {
                           "$type": 255,
                           "_object": 275,
                           "_operator": 62,
@@ -28505,7 +28505,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (class_declaration name: (identifier) body: (class_body members: (class_static_block body: (statement_block statements: (expression_statement expression: (assignment_expression left: (lhs_expression (member_expression object: (this) property: (private_property_identifier))) right: (string_single))) terminator: (automatic_semicolon))) members: (class_static_block body: (statement_block statements: (expression_statement expression: (call_expression_call function: (member_expression object: (this) property: (identifier)) arguments: (arguments))) terminator: (automatic_semicolon)))) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(program statements: (class_declaration name: (identifier) body: (class_body members: (class_static_block body: (statement_block statements: (expression_statement expression: (assignment_expression left: (lhs_expression (member_expression object: (this) property: (private_property_identifier))) right: (string_single))) terminator: (automatic_semicolon))) members: (class_static_block body: (statement_block statements: (expression_statement expression: (call_expression_call callee: (member_expression object: (this) property: (identifier)) arguments: (arguments))) terminator: (automatic_semicolon)))) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "\nclass Foo {\n  static {\n    this.#bar = '';\n  }\n  static {\n    this.baz();\n  }\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -28569,7 +28569,7 @@
                       "$type": 280,
                       "_elements": []
                     },
-                    "_function": {
+                    "_callee": {
                       "$type": 255,
                       "_object": 275,
                       "_operator": 62,
@@ -28600,7 +28600,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_declaration name: (identifier) body: (class_body members: (class_static_block body: (statement_block statements: (expression_statement expression: (assignment_expression left: (lhs_expression (member_expression object: (this) property: (private_property_identifier))) right: (string_single))) terminator: (automatic_semicolon))) members: (class_static_block body: (statement_block statements: (expression_statement expression: (call_expression_call function: (member_expression object: (this) property: (identifier)) arguments: (arguments))) terminator: (automatic_semicolon)))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(class_declaration name: (identifier) body: (class_body members: (class_static_block body: (statement_block statements: (expression_statement expression: (assignment_expression left: (lhs_expression (member_expression object: (this) property: (private_property_identifier))) right: (string_single))) terminator: (automatic_semicolon))) members: (class_static_block body: (statement_block statements: (expression_statement expression: (call_expression_call callee: (member_expression object: (this) property: (identifier)) arguments: (arguments))) terminator: (automatic_semicolon)))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "class Foo {\n  static {\n    this.#bar = '';\n  }\n  static {\n    this.baz();\n  }\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -28661,7 +28661,7 @@
                     "$type": 280,
                     "_elements": []
                   },
-                  "_function": {
+                  "_callee": {
                     "$type": 255,
                     "_object": 275,
                     "_operator": 62,
@@ -28686,7 +28686,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_body members: (class_static_block body: (statement_block statements: (expression_statement expression: (assignment_expression left: (lhs_expression (member_expression object: (this) property: (private_property_identifier))) right: (string_single))) terminator: (automatic_semicolon))) members: (class_static_block body: (statement_block statements: (expression_statement expression: (call_expression_call function: (member_expression object: (this) property: (identifier)) arguments: (arguments))) terminator: (automatic_semicolon))))",
+    "expectedReparseTree": "(class_body members: (class_static_block body: (statement_block statements: (expression_statement expression: (assignment_expression left: (lhs_expression (member_expression object: (this) property: (private_property_identifier))) right: (string_single))) terminator: (automatic_semicolon))) members: (class_static_block body: (statement_block statements: (expression_statement expression: (call_expression_call callee: (member_expression object: (this) property: (identifier)) arguments: (arguments))) terminator: (automatic_semicolon))))",
     "expectedSourceOut": "{\n  static {\n    this.#bar = '';\n  }\n  static {\n    this.baz();\n  }\n}",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -28762,7 +28762,7 @@
                 "$type": 280,
                 "_elements": []
               },
-              "_function": {
+              "_callee": {
                 "$type": 255,
                 "_object": 275,
                 "_operator": 62,
@@ -28785,7 +28785,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_static_block body: (statement_block statements: (expression_statement expression: (call_expression_call function: (member_expression object: (this) property: (identifier)) arguments: (arguments))) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(class_static_block body: (statement_block statements: (expression_statement expression: (call_expression_call callee: (member_expression object: (this) property: (identifier)) arguments: (arguments))) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "static {\n  this.baz();\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -28855,7 +28855,7 @@
               "$type": 280,
               "_elements": []
             },
-            "_function": {
+            "_callee": {
               "$type": 255,
               "_object": 275,
               "_operator": 62,
@@ -28876,7 +28876,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(statement_block statements: (expression_statement expression: (call_expression_call function: (member_expression object: (this) property: (identifier)) arguments: (arguments))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(statement_block statements: (expression_statement expression: (call_expression_call callee: (member_expression object: (this) property: (identifier)) arguments: (arguments))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "{\n  this.baz();\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -28937,7 +28937,7 @@
           "$type": 280,
           "_elements": []
         },
-        "_function": {
+        "_callee": {
           "$type": 255,
           "_object": 275,
           "_operator": 62,
@@ -28955,7 +28955,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (call_expression_call function: (member_expression object: (this) property: (identifier)) arguments: (arguments)))",
+    "expectedReparseTree": "(expression_statement expression: (call_expression_call callee: (member_expression object: (this) property: (identifier)) arguments: (arguments)))",
     "expectedSourceOut": "this.baz();",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -29138,7 +29138,7 @@
         "$type": 280,
         "_elements": []
       },
-      "_function": {
+      "_callee": {
         "$type": 255,
         "_object": 275,
         "_operator": 62,
@@ -29154,7 +29154,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(call_expression_call function: (member_expression object: (this) property: (identifier)) arguments: (arguments))",
+    "expectedReparseTree": "(call_expression_call callee: (member_expression object: (this) property: (identifier)) arguments: (arguments))",
     "expectedSourceOut": "this.baz()",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -29466,7 +29466,7 @@
                               }
                             ]
                           },
-                          "_function": {
+                          "_callee": {
                             "$type": 255,
                             "_object": {
                               "$text": "console",
@@ -29538,7 +29538,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (abstract_class_declaration name: (identifier) body: (class_body)) statements: (abstract_class_declaration name: (identifier) body: (class_body members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (abstract_method_signature_plain name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (abstract_method_signature_getter name: (identifier) parameters: (formal_parameters) type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (abstract_method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type)))) members: (class_body_member_method (method_definition_plain name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type)) body: (statement_block statements: (expression_statement expression: (call_expression_call function: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (string_double elements: (string_fragment))))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon)))) statements: (abstract_class_declaration attributes: (decorator expression: (identifier)) name: (identifier) body: (class_body)))",
+    "expectedReparseTree": "(program statements: (abstract_class_declaration name: (identifier) body: (class_body)) statements: (abstract_class_declaration name: (identifier) body: (class_body members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (abstract_method_signature_plain name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (abstract_method_signature_getter name: (identifier) parameters: (formal_parameters) type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (abstract_method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type)))) members: (class_body_member_method (method_definition_plain name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type)) body: (statement_block statements: (expression_statement expression: (call_expression_call callee: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (string_double elements: (string_fragment))))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon)))) statements: (abstract_class_declaration attributes: (decorator expression: (identifier)) name: (identifier) body: (class_body)))",
     "expectedSourceOut": "\nabstract class Foo {}\n\nabstract class Animal {\n    abstract readonly prop: string;\n    requiredProp!: string;\n    abstract makeSound(): void;\n    abstract get readonlyProp(): string;\n    protected abstract readonlyProp?(): string;\n    move(): void {\n        console.log(\"roaming the earth...\");\n    }\n}\n\n@bar\nabstract class Foo {}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -29715,7 +29715,7 @@
                           }
                         ]
                       },
-                      "_function": {
+                      "_callee": {
                         "$type": 255,
                         "_object": {
                           "$text": "console",
@@ -29765,7 +29765,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(abstract_class_declaration name: (identifier) body: (class_body members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (abstract_method_signature_plain name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (abstract_method_signature_getter name: (identifier) parameters: (formal_parameters) type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (abstract_method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type)))) members: (class_body_member_method (method_definition_plain name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type)) body: (statement_block statements: (expression_statement expression: (call_expression_call function: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (string_double elements: (string_fragment))))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon))))",
+    "expectedReparseTree": "(abstract_class_declaration name: (identifier) body: (class_body members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (abstract_method_signature_plain name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (abstract_method_signature_getter name: (identifier) parameters: (formal_parameters) type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (abstract_method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type)))) members: (class_body_member_method (method_definition_plain name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type)) body: (statement_block statements: (expression_statement expression: (call_expression_call callee: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (string_double elements: (string_fragment))))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon))))",
     "expectedSourceOut": "abstract class Animal {\n    abstract readonly prop: string;\n    requiredProp!: string;\n    abstract makeSound(): void;\n    abstract get readonlyProp(): string;\n    protected abstract readonlyProp?(): string;\n    move(): void {\n        console.log(\"roaming the earth...\");\n    }\n}",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -29969,7 +29969,7 @@
                         }
                       ]
                     },
-                    "_function": {
+                    "_callee": {
                       "$type": 255,
                       "_object": {
                         "$text": "console",
@@ -30014,7 +30014,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_body members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (abstract_method_signature_plain name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (abstract_method_signature_getter name: (identifier) parameters: (formal_parameters) type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (abstract_method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type)))) members: (class_body_member_method (method_definition_plain name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type)) body: (statement_block statements: (expression_statement expression: (call_expression_call function: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (string_double elements: (string_fragment))))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(class_body members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (abstract_method_signature_plain name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (abstract_method_signature_getter name: (identifier) parameters: (formal_parameters) type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (abstract_method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type)))) members: (class_body_member_method (method_definition_plain name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type)) body: (statement_block statements: (expression_statement expression: (call_expression_call callee: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (string_double elements: (string_fragment))))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "{\n    abstract readonly prop: string;\n    requiredProp!: string;\n    abstract makeSound(): void;\n    abstract get readonlyProp(): string;\n    protected abstract readonlyProp?(): string;\n    move(): void {\n        console.log(\"roaming the earth...\");\n    }\n}",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -30634,7 +30634,7 @@
                     }
                   ]
                 },
-                "_function": {
+                "_callee": {
                   "$type": 255,
                   "_object": {
                     "$text": "console",
@@ -30677,7 +30677,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_body_member_method (method_definition_plain name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type)) body: (statement_block statements: (expression_statement expression: (call_expression_call function: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (string_double elements: (string_fragment))))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(class_body_member_method (method_definition_plain name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type)) body: (statement_block statements: (expression_statement expression: (call_expression_call callee: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (string_double elements: (string_fragment))))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "move(): void {\n    console.log(\"roaming the earth...\");\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -30713,7 +30713,7 @@
                   }
                 ]
               },
-              "_function": {
+              "_callee": {
                 "$type": 255,
                 "_object": {
                   "$text": "console",
@@ -30754,7 +30754,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(method_definition_plain name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type)) body: (statement_block statements: (expression_statement expression: (call_expression_call function: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (string_double elements: (string_fragment))))) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(method_definition_plain name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type)) body: (statement_block statements: (expression_statement expression: (call_expression_call callee: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (string_double elements: (string_fragment))))) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "move(): void {\n    console.log(\"roaming the earth...\");\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -30787,7 +30787,7 @@
                 }
               ]
             },
-            "_function": {
+            "_callee": {
               "$type": 255,
               "_object": {
                 "$text": "console",
@@ -30811,7 +30811,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(statement_block statements: (expression_statement expression: (call_expression_call function: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (string_double elements: (string_fragment))))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(statement_block statements: (expression_statement expression: (call_expression_call callee: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (string_double elements: (string_fragment))))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "{\n    console.log(\"roaming the earth...\");\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -30841,7 +30841,7 @@
             }
           ]
         },
-        "_function": {
+        "_callee": {
           "$type": 255,
           "_object": {
             "$text": "console",
@@ -30862,7 +30862,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (call_expression_call function: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (string_double elements: (string_fragment)))))",
+    "expectedReparseTree": "(expression_statement expression: (call_expression_call callee: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (string_double elements: (string_fragment)))))",
     "expectedSourceOut": "console.log(\"roaming the earth...\");",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -30890,7 +30890,7 @@
           }
         ]
       },
-      "_function": {
+      "_callee": {
         "$type": 255,
         "_object": {
           "$text": "console",
@@ -30909,7 +30909,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(call_expression_call function: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (string_double elements: (string_fragment))))",
+    "expectedReparseTree": "(call_expression_call callee: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (string_double elements: (string_fragment))))",
     "expectedSourceOut": "console.log(\"roaming the earth...\")",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -33551,7 +33551,7 @@
                           }
                         ]
                       },
-                      "_function": {
+                      "_callee": {
                         "$text": "B",
                         "$type": 1
                       },
@@ -33626,7 +33626,7 @@
                             }
                           ]
                         },
-                        "_function": {
+                        "_callee": {
                           "$text": "B",
                           "$type": 1
                         },
@@ -33705,7 +33705,7 @@
                           }
                         ]
                       },
-                      "_function": {
+                      "_callee": {
                         "$text": "B",
                         "$type": 1
                       },
@@ -33793,7 +33793,7 @@
                             }
                           ]
                         },
-                        "_function": {
+                        "_callee": {
                           "$text": "B",
                           "$type": 1
                         },
@@ -33901,7 +33901,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))))) (implements_clause type: (identifier)))) body: (class_body) terminator: (automatic_semicolon)) statements: (export_statement_default_declaration (class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))))) (implements_clause type: (identifier)))) body: (class_body) terminator: (automatic_semicolon))) statements: (class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))) type_arguments: (type_arguments (types item: (identifier))))) (implements_clause type: (identifier)))) body: (class_body) terminator: (automatic_semicolon)) statements: (export_statement_default_declaration (class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))) type_arguments: (type_arguments (types item: (identifier))))) (implements_clause type: (identifier)))) body: (class_body) terminator: (automatic_semicolon))) statements: (export_statement_default_declaration (class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (identifier) type_arguments: (type_arguments (types item: (identifier) item: (identifier))))) (implements_clause type: (identifier)))) body: (class_body) terminator: (automatic_semicolon))))",
+    "expectedReparseTree": "(program statements: (class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))))) (implements_clause type: (identifier)))) body: (class_body) terminator: (automatic_semicolon)) statements: (export_statement_default_declaration (class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))))) (implements_clause type: (identifier)))) body: (class_body) terminator: (automatic_semicolon))) statements: (class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))) type_arguments: (type_arguments (types item: (identifier))))) (implements_clause type: (identifier)))) body: (class_body) terminator: (automatic_semicolon)) statements: (export_statement_default_declaration (class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))) type_arguments: (type_arguments (types item: (identifier))))) (implements_clause type: (identifier)))) body: (class_body) terminator: (automatic_semicolon))) statements: (export_statement_default_declaration (class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (identifier) type_arguments: (type_arguments (types item: (identifier) item: (identifier))))) (implements_clause type: (identifier)))) body: (class_body) terminator: (automatic_semicolon))))",
     "expectedSourceOut": "\nclass A extends B<C>(D) implements C {}\n\nexport class A extends B<C>(D) implements C {}\n\nclass A extends B<C>(D)<E> implements C {}\n\nexport class A extends B<C>(D)<E> implements C {}\n\nexport class A extends B<C, D> implements C {}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -33940,7 +33940,7 @@
                       }
                     ]
                   },
-                  "_function": {
+                  "_callee": {
                     "$text": "B",
                     "$type": 1
                   },
@@ -33984,7 +33984,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))))) (implements_clause type: (identifier)))) body: (class_body) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))))) (implements_clause type: (identifier)))) body: (class_body) terminator: (automatic_semicolon))",
     "expectedSourceOut": "class A extends B<C>(D) implements C {}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -34023,7 +34023,7 @@
                       }
                     ]
                   },
-                  "_function": {
+                  "_callee": {
                     "$text": "B",
                     "$type": 1
                   },
@@ -34067,7 +34067,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))))) (implements_clause type: (identifier)))) body: (class_body) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))))) (implements_clause type: (identifier)))) body: (class_body) terminator: (automatic_semicolon))",
     "expectedSourceOut": "class A extends B<C>(D) implements C {}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -34119,7 +34119,7 @@
                       }
                     ]
                   },
-                  "_function": {
+                  "_callee": {
                     "$text": "B",
                     "$type": 1
                   },
@@ -34163,7 +34163,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))) type_arguments: (type_arguments (types item: (identifier))))) (implements_clause type: (identifier)))) body: (class_body) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))) type_arguments: (type_arguments (types item: (identifier))))) (implements_clause type: (identifier)))) body: (class_body) terminator: (automatic_semicolon))",
     "expectedSourceOut": "class A extends B<C>(D)<E> implements C {}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -34215,7 +34215,7 @@
                       }
                     ]
                   },
-                  "_function": {
+                  "_callee": {
                     "$text": "B",
                     "$type": 1
                   },
@@ -34259,7 +34259,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))) type_arguments: (type_arguments (types item: (identifier))))) (implements_clause type: (identifier)))) body: (class_body) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))) type_arguments: (type_arguments (types item: (identifier))))) (implements_clause type: (identifier)))) body: (class_body) terminator: (automatic_semicolon))",
     "expectedSourceOut": "class A extends B<C>(D)<E> implements C {}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -34366,7 +34366,7 @@
                     }
                   ]
                 },
-                "_function": {
+                "_callee": {
                   "$text": "B",
                   "$type": 1
                 },
@@ -34404,7 +34404,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))))) (implements_clause type: (identifier))))",
+    "expectedReparseTree": "(class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))))) (implements_clause type: (identifier))))",
     "expectedSourceOut": "extends B<C>(D) implements C",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -34436,7 +34436,7 @@
                     }
                   ]
                 },
-                "_function": {
+                "_callee": {
                   "$text": "B",
                   "$type": 1
                 },
@@ -34474,7 +34474,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))))) (implements_clause type: (identifier))))",
+    "expectedReparseTree": "(class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))))) (implements_clause type: (identifier))))",
     "expectedSourceOut": "extends B<C>(D) implements C",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -34519,7 +34519,7 @@
                     }
                   ]
                 },
-                "_function": {
+                "_callee": {
                   "$text": "B",
                   "$type": 1
                 },
@@ -34557,7 +34557,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))) type_arguments: (type_arguments (types item: (identifier))))) (implements_clause type: (identifier))))",
+    "expectedReparseTree": "(class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))) type_arguments: (type_arguments (types item: (identifier))))) (implements_clause type: (identifier))))",
     "expectedSourceOut": "extends B<C>(D)<E> implements C",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -34602,7 +34602,7 @@
                     }
                   ]
                 },
-                "_function": {
+                "_callee": {
                   "$text": "B",
                   "$type": 1
                 },
@@ -34640,7 +34640,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))) type_arguments: (type_arguments (types item: (identifier))))) (implements_clause type: (identifier))))",
+    "expectedReparseTree": "(class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))) type_arguments: (type_arguments (types item: (identifier))))) (implements_clause type: (identifier))))",
     "expectedSourceOut": "extends B<C>(D)<E> implements C",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -34732,7 +34732,7 @@
                   }
                 ]
               },
-              "_function": {
+              "_callee": {
                 "$text": "B",
                 "$type": 1
               },
@@ -34769,7 +34769,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))))) (implements_clause type: (identifier)))",
+    "expectedReparseTree": "(class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))))) (implements_clause type: (identifier)))",
     "expectedSourceOut": "extends B<C>(D) implements C",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -34799,7 +34799,7 @@
                   }
                 ]
               },
-              "_function": {
+              "_callee": {
                 "$text": "B",
                 "$type": 1
               },
@@ -34836,7 +34836,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))))) (implements_clause type: (identifier)))",
+    "expectedReparseTree": "(class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))))) (implements_clause type: (identifier)))",
     "expectedSourceOut": "extends B<C>(D) implements C",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -34879,7 +34879,7 @@
                   }
                 ]
               },
-              "_function": {
+              "_callee": {
                 "$text": "B",
                 "$type": 1
               },
@@ -34916,7 +34916,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))) type_arguments: (type_arguments (types item: (identifier))))) (implements_clause type: (identifier)))",
+    "expectedReparseTree": "(class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))) type_arguments: (type_arguments (types item: (identifier))))) (implements_clause type: (identifier)))",
     "expectedSourceOut": "extends B<C>(D)<E> implements C",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -34959,7 +34959,7 @@
                   }
                 ]
               },
-              "_function": {
+              "_callee": {
                 "$text": "B",
                 "$type": 1
               },
@@ -34996,7 +34996,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))) type_arguments: (type_arguments (types item: (identifier))))) (implements_clause type: (identifier)))",
+    "expectedReparseTree": "(class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))) type_arguments: (type_arguments (types item: (identifier))))) (implements_clause type: (identifier)))",
     "expectedSourceOut": "extends B<C>(D)<E> implements C",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -35083,7 +35083,7 @@
                 }
               ]
             },
-            "_function": {
+            "_callee": {
               "$text": "B",
               "$type": 1
             },
@@ -35110,7 +35110,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(extends_clause types: (extends_clause_single value: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier)))))",
+    "expectedReparseTree": "(extends_clause types: (extends_clause_single value: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier)))))",
     "expectedSourceOut": "extends B<C>(D)",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -35138,7 +35138,7 @@
                 }
               ]
             },
-            "_function": {
+            "_callee": {
               "$text": "B",
               "$type": 1
             },
@@ -35165,7 +35165,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(extends_clause types: (extends_clause_single value: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier)))))",
+    "expectedReparseTree": "(extends_clause types: (extends_clause_single value: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier)))))",
     "expectedSourceOut": "extends B<C>(D)",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -35206,7 +35206,7 @@
                 }
               ]
             },
-            "_function": {
+            "_callee": {
               "$text": "B",
               "$type": 1
             },
@@ -35233,7 +35233,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(extends_clause types: (extends_clause_single value: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))) type_arguments: (type_arguments (types item: (identifier)))))",
+    "expectedReparseTree": "(extends_clause types: (extends_clause_single value: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))) type_arguments: (type_arguments (types item: (identifier)))))",
     "expectedSourceOut": "extends B<C>(D)<E>",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -35274,7 +35274,7 @@
                 }
               ]
             },
-            "_function": {
+            "_callee": {
               "$text": "B",
               "$type": 1
             },
@@ -35301,7 +35301,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(extends_clause types: (extends_clause_single value: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))) type_arguments: (type_arguments (types item: (identifier)))))",
+    "expectedReparseTree": "(extends_clause types: (extends_clause_single value: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))) type_arguments: (type_arguments (types item: (identifier)))))",
     "expectedSourceOut": "extends B<C>(D)<E>",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -35373,7 +35373,7 @@
             }
           ]
         },
-        "_function": {
+        "_callee": {
           "$text": "B",
           "$type": 1
         },
@@ -35398,7 +35398,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(extends_clause_single value: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))))",
+    "expectedReparseTree": "(extends_clause_single value: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))))",
     "expectedSourceOut": "B<C>(D)",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -35423,7 +35423,7 @@
             }
           ]
         },
-        "_function": {
+        "_callee": {
           "$text": "B",
           "$type": 1
         },
@@ -35448,7 +35448,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(extends_clause_single value: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))))",
+    "expectedReparseTree": "(extends_clause_single value: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))))",
     "expectedSourceOut": "B<C>(D)",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -35486,7 +35486,7 @@
             }
           ]
         },
-        "_function": {
+        "_callee": {
           "$text": "B",
           "$type": 1
         },
@@ -35511,7 +35511,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(extends_clause_single value: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))) type_arguments: (type_arguments (types item: (identifier))))",
+    "expectedReparseTree": "(extends_clause_single value: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))) type_arguments: (type_arguments (types item: (identifier))))",
     "expectedSourceOut": "B<C>(D)<E>",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -35549,7 +35549,7 @@
             }
           ]
         },
-        "_function": {
+        "_callee": {
           "$text": "B",
           "$type": 1
         },
@@ -35574,7 +35574,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(extends_clause_single value: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))) type_arguments: (type_arguments (types item: (identifier))))",
+    "expectedReparseTree": "(extends_clause_single value: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))) type_arguments: (type_arguments (types item: (identifier))))",
     "expectedSourceOut": "B<C>(D)<E>",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -35639,7 +35639,7 @@
           }
         ]
       },
-      "_function": {
+      "_callee": {
         "$text": "B",
         "$type": 1
       },
@@ -35663,7 +35663,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier)))",
+    "expectedReparseTree": "(call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier)))",
     "expectedSourceOut": "B<C>(D)",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -35686,7 +35686,7 @@
           }
         ]
       },
-      "_function": {
+      "_callee": {
         "$text": "B",
         "$type": 1
       },
@@ -35710,7 +35710,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier)))",
+    "expectedReparseTree": "(call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier)))",
     "expectedSourceOut": "B<C>(D)",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -35733,7 +35733,7 @@
           }
         ]
       },
-      "_function": {
+      "_callee": {
         "$text": "B",
         "$type": 1
       },
@@ -35757,7 +35757,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier)))",
+    "expectedReparseTree": "(call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier)))",
     "expectedSourceOut": "B<C>(D)",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -35780,7 +35780,7 @@
           }
         ]
       },
-      "_function": {
+      "_callee": {
         "$text": "B",
         "$type": 1
       },
@@ -35804,7 +35804,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier)))",
+    "expectedReparseTree": "(call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier)))",
     "expectedSourceOut": "B<C>(D)",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -36620,7 +36620,7 @@
                         }
                       ]
                     },
-                    "_function": {
+                    "_callee": {
                       "$text": "B",
                       "$type": 1
                     },
@@ -36665,7 +36665,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_declaration (class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))))) (implements_clause type: (identifier)))) body: (class_body) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(export_statement_default_declaration (class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))))) (implements_clause type: (identifier)))) body: (class_body) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "export class A extends B<C>(D) implements C {}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -36720,7 +36720,7 @@
                         }
                       ]
                     },
-                    "_function": {
+                    "_callee": {
                       "$text": "B",
                       "$type": 1
                     },
@@ -36765,7 +36765,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_statement_default_declaration (class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))) type_arguments: (type_arguments (types item: (identifier))))) (implements_clause type: (identifier)))) body: (class_body) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(export_statement_default_declaration (class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))) type_arguments: (type_arguments (types item: (identifier))))) (implements_clause type: (identifier)))) body: (class_body) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "export class A extends B<C>(D)<E> implements C {}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -42297,7 +42297,7 @@
                     "$type": 280,
                     "_elements": []
                   },
-                  "_function": {
+                  "_callee": {
                     "$type": 255,
                     "_object": {
                       "$type": 256,
@@ -42332,7 +42332,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (if_statement condition: (parenthesized_expression_typed expression: (identifier)) consequence: (statement_block statements: (expression_statement expression: (call_expression_call function: (member_expression object: (subscript_expression object: (identifier) index: (number_decimal)) property: (identifier)) arguments: (arguments)) terminator: (automatic_semicolon)) terminator: (automatic_semicolon))))",
+    "expectedReparseTree": "(program statements: (if_statement condition: (parenthesized_expression_typed expression: (identifier)) consequence: (statement_block statements: (expression_statement expression: (call_expression_call callee: (member_expression object: (subscript_expression object: (identifier) index: (number_decimal)) property: (identifier)) arguments: (arguments)) terminator: (automatic_semicolon)) terminator: (automatic_semicolon))))",
     "expectedSourceOut": "\nif (foo) {\n\tset[1].apply()\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -42364,7 +42364,7 @@
                 "$type": 280,
                 "_elements": []
               },
-              "_function": {
+              "_callee": {
                 "$type": 255,
                 "_object": {
                   "$type": 256,
@@ -42397,7 +42397,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(if_statement condition: (parenthesized_expression_typed expression: (identifier)) consequence: (statement_block statements: (expression_statement expression: (call_expression_call function: (member_expression object: (subscript_expression object: (identifier) index: (number_decimal)) property: (identifier)) arguments: (arguments)) terminator: (automatic_semicolon)) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(if_statement condition: (parenthesized_expression_typed expression: (identifier)) consequence: (statement_block statements: (expression_statement expression: (call_expression_call callee: (member_expression object: (subscript_expression object: (identifier) index: (number_decimal)) property: (identifier)) arguments: (arguments)) terminator: (automatic_semicolon)) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "if (foo) {\n\tset[1].apply()\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -42445,7 +42445,7 @@
               "$type": 280,
               "_elements": []
             },
-            "_function": {
+            "_callee": {
               "$type": 255,
               "_object": {
                 "$type": 256,
@@ -42477,7 +42477,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(statement_block statements: (expression_statement expression: (call_expression_call function: (member_expression object: (subscript_expression object: (identifier) index: (number_decimal)) property: (identifier)) arguments: (arguments)) terminator: (automatic_semicolon)) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(statement_block statements: (expression_statement expression: (call_expression_call callee: (member_expression object: (subscript_expression object: (identifier) index: (number_decimal)) property: (identifier)) arguments: (arguments)) terminator: (automatic_semicolon)) terminator: (automatic_semicolon))",
     "expectedSourceOut": "{\n\tset[1].apply()\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -42497,7 +42497,7 @@
           "$type": 280,
           "_elements": []
         },
-        "_function": {
+        "_callee": {
           "$type": 255,
           "_object": {
             "$type": 256,
@@ -42526,7 +42526,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (call_expression_call function: (member_expression object: (subscript_expression object: (identifier) index: (number_decimal)) property: (identifier)) arguments: (arguments)) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(expression_statement expression: (call_expression_call callee: (member_expression object: (subscript_expression object: (identifier) index: (number_decimal)) property: (identifier)) arguments: (arguments)) terminator: (automatic_semicolon))",
     "expectedSourceOut": "set[1].apply()\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -42544,7 +42544,7 @@
         "$type": 280,
         "_elements": []
       },
-      "_function": {
+      "_callee": {
         "$type": 255,
         "_object": {
           "$type": 256,
@@ -42571,7 +42571,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(call_expression_call function: (member_expression object: (subscript_expression object: (identifier) index: (number_decimal)) property: (identifier)) arguments: (arguments))",
+    "expectedReparseTree": "(call_expression_call callee: (member_expression object: (subscript_expression object: (identifier) index: (number_decimal)) property: (identifier)) arguments: (arguments))",
     "expectedSourceOut": "set[1].apply()",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -43800,7 +43800,7 @@
                 }
               ]
             },
-            "_function": {
+            "_callee": {
               "$text": "f",
               "$type": 1
             },
@@ -43828,7 +43828,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (expression_statement expression: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(program statements: (expression_statement expression: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "\nf<T>(x)\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -43853,7 +43853,7 @@
             }
           ]
         },
-        "_function": {
+        "_callee": {
           "$text": "f",
           "$type": 1
         },
@@ -43879,7 +43879,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(expression_statement expression: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "f<T>(x)\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -43902,7 +43902,7 @@
           }
         ]
       },
-      "_function": {
+      "_callee": {
         "$text": "f",
         "$type": 1
       },
@@ -43926,7 +43926,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier)))",
+    "expectedReparseTree": "(call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments elements: (identifier)))",
     "expectedSourceOut": "f<T>(x)",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -48876,7 +48876,7 @@
                   "$type": 280,
                   "_elements": []
                 },
-                "_function": {
+                "_callee": {
                   "$text": "Array",
                   "$type": 1
                 },
@@ -48907,7 +48907,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (lexical_declaration declarators: (variable_declarator_plain name: (identifier) value: (new_expression function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments))) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(program statements: (lexical_declaration declarators: (variable_declarator_plain name: (identifier) value: (new_expression callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments))) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "\nconst lines = new Array<DiffLine>()\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -48934,7 +48934,7 @@
               "$type": 280,
               "_elements": []
             },
-            "_function": {
+            "_callee": {
               "$text": "Array",
               "$type": 1
             },
@@ -48963,7 +48963,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(lexical_declaration declarators: (variable_declarator_plain name: (identifier) value: (new_expression function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(lexical_declaration declarators: (variable_declarator_plain name: (identifier) value: (new_expression callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "const lines = new Array<DiffLine>()\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -48987,7 +48987,7 @@
           "$type": 280,
           "_elements": []
         },
-        "_function": {
+        "_callee": {
           "$text": "Array",
           "$type": 1
         },
@@ -49012,7 +49012,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(variable_declarator_plain name: (identifier) value: (new_expression function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments)))",
+    "expectedReparseTree": "(variable_declarator_plain name: (identifier) value: (new_expression callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments)))",
     "expectedSourceOut": "lines = new Array<DiffLine>()",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -49030,7 +49030,7 @@
         "$type": 280,
         "_elements": []
       },
-      "_function": {
+      "_callee": {
         "$text": "Array",
         "$type": 1
       },
@@ -49054,7 +49054,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(new_expression function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments))",
+    "expectedReparseTree": "(new_expression callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments))",
     "expectedSourceOut": "new Array<DiffLine>()",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -49159,7 +49159,7 @@
               "$type": 280,
               "_elements": []
             },
-            "_function": {
+            "_callee": {
               "$type": 255,
               "_object": {
                 "$text": "a",
@@ -49204,7 +49204,7 @@
               "$type": 280,
               "_elements": []
             },
-            "_function": {
+            "_callee": {
               "$text": "a",
               "$type": 1
             },
@@ -49242,7 +49242,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (expression_statement expression: (call_expression_call function: (member_expression object: (identifier) property: (identifier)) type_arguments: (type_arguments (types item: (tuple_type (tuple_type_members item: (identifier))))) arguments: (arguments))) statements: (expression_statement expression: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (array_type element: (qualified_identifier qualifier: (identifier) name: (identifier))))) arguments: (arguments))))",
+    "expectedReparseTree": "(program statements: (expression_statement expression: (call_expression_call callee: (member_expression object: (identifier) property: (identifier)) type_arguments: (type_arguments (types item: (tuple_type (tuple_type_members item: (identifier))))) arguments: (arguments))) statements: (expression_statement expression: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (array_type element: (qualified_identifier qualifier: (identifier) name: (identifier))))) arguments: (arguments))))",
     "expectedSourceOut": "\na.b<[C]>();\na<C.D[]>();\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -49262,7 +49262,7 @@
           "$type": 280,
           "_elements": []
         },
-        "_function": {
+        "_callee": {
           "$type": 255,
           "_object": {
             "$text": "a",
@@ -49305,7 +49305,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (call_expression_call function: (member_expression object: (identifier) property: (identifier)) type_arguments: (type_arguments (types item: (tuple_type (tuple_type_members item: (identifier))))) arguments: (arguments)))",
+    "expectedReparseTree": "(expression_statement expression: (call_expression_call callee: (member_expression object: (identifier) property: (identifier)) type_arguments: (type_arguments (types item: (tuple_type (tuple_type_members item: (identifier))))) arguments: (arguments)))",
     "expectedSourceOut": "a.b<[C]>();",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -49325,7 +49325,7 @@
           "$type": 280,
           "_elements": []
         },
-        "_function": {
+        "_callee": {
           "$text": "a",
           "$type": 1
         },
@@ -49361,7 +49361,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (array_type element: (qualified_identifier qualifier: (identifier) name: (identifier))))) arguments: (arguments)))",
+    "expectedReparseTree": "(expression_statement expression: (call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (array_type element: (qualified_identifier qualifier: (identifier) name: (identifier))))) arguments: (arguments)))",
     "expectedSourceOut": "a<C.D[]>();",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -49379,7 +49379,7 @@
         "$type": 280,
         "_elements": []
       },
-      "_function": {
+      "_callee": {
         "$type": 255,
         "_object": {
           "$text": "a",
@@ -49420,7 +49420,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(call_expression_call function: (member_expression object: (identifier) property: (identifier)) type_arguments: (type_arguments (types item: (tuple_type (tuple_type_members item: (identifier))))) arguments: (arguments))",
+    "expectedReparseTree": "(call_expression_call callee: (member_expression object: (identifier) property: (identifier)) type_arguments: (type_arguments (types item: (tuple_type (tuple_type_members item: (identifier))))) arguments: (arguments))",
     "expectedSourceOut": "a.b<[C]>()",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -49438,7 +49438,7 @@
         "$type": 280,
         "_elements": []
       },
-      "_function": {
+      "_callee": {
         "$text": "a",
         "$type": 1
       },
@@ -49472,7 +49472,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(call_expression_call function: (identifier) type_arguments: (type_arguments (types item: (array_type element: (qualified_identifier qualifier: (identifier) name: (identifier))))) arguments: (arguments))",
+    "expectedReparseTree": "(call_expression_call callee: (identifier) type_arguments: (type_arguments (types item: (array_type element: (qualified_identifier qualifier: (identifier) name: (identifier))))) arguments: (arguments))",
     "expectedSourceOut": "a<C.D[]>()",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -49846,7 +49846,7 @@
               "$type": 280,
               "_elements": []
             },
-            "_function": {
+            "_callee": {
               "$text": "A",
               "$type": 1
             },
@@ -49874,7 +49874,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (expression_statement expression: (call_expression_member function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments))))",
+    "expectedReparseTree": "(program statements: (expression_statement expression: (call_expression_member callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments))))",
     "expectedSourceOut": "\nA ?.<B>();\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -49894,7 +49894,7 @@
           "$type": 280,
           "_elements": []
         },
-        "_function": {
+        "_callee": {
           "$text": "A",
           "$type": 1
         },
@@ -49920,7 +49920,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (call_expression_member function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments)))",
+    "expectedReparseTree": "(expression_statement expression: (call_expression_member callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments)))",
     "expectedSourceOut": "A ?.<B>();",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -49938,7 +49938,7 @@
         "$type": 280,
         "_elements": []
       },
-      "_function": {
+      "_callee": {
         "$text": "A",
         "$type": 1
       },
@@ -49962,7 +49962,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(call_expression_member function: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments))",
+    "expectedReparseTree": "(call_expression_member callee: (identifier) type_arguments: (type_arguments (types item: (identifier))) arguments: (arguments))",
     "expectedSourceOut": "A ?.<B>()",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -52458,7 +52458,7 @@
                               }
                             ]
                           },
-                          "_function": 276
+                          "_callee": 276
                         },
                         "_terminator": 19
                       }
@@ -52533,7 +52533,7 @@
                                 "$type": 280,
                                 "_elements": []
                               },
-                              "_function": {
+                              "_callee": {
                                 "$type": 255,
                                 "_object": 276,
                                 "_operator": 62,
@@ -52619,7 +52619,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (identifier))))) body: (class_body members: (class_body_member_method (constructor_declaration name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))) item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) body: (statement_block statements: (expression_statement expression: (call_expression_call function: (super) arguments: (arguments elements: (identifier)))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon)) members: (class_body_member_method (method_definition_plain accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters) body: (statement_block statements: (return_statement expression: (binary_expression_default left: (binary_expression_default left: (call_expression_call function: (member_expression object: (super) property: (identifier)) arguments: (arguments)) right: (string_double elements: (string_fragment))) right: (member_expression object: (this) property: (identifier)))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(program statements: (class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (identifier))))) body: (class_body members: (class_body_member_method (constructor_declaration name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))) item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) body: (statement_block statements: (expression_statement expression: (call_expression_call callee: (super) arguments: (arguments elements: (identifier)))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon)) members: (class_body_member_method (method_definition_plain accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters) body: (statement_block statements: (return_statement expression: (binary_expression_default left: (binary_expression_default left: (call_expression_call callee: (member_expression object: (super) property: (identifier)) arguments: (arguments)) right: (string_double elements: (string_fragment))) right: (member_expression object: (this) property: (identifier)))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "\nclass A extends B {\n    constructor(x: number, y: number) {\n        super(x);\n    }\n    public toString() {\n        return super.toString() + \" y=\" + this.y;\n    }\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -52658,7 +52658,7 @@
                           }
                         ]
                       },
-                      "_function": 276
+                      "_callee": 276
                     },
                     "_terminator": 19
                   }
@@ -52733,7 +52733,7 @@
                             "$type": 280,
                             "_elements": []
                           },
-                          "_function": {
+                          "_callee": {
                             "$type": 255,
                             "_object": 276,
                             "_operator": 62,
@@ -52817,7 +52817,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (identifier))))) body: (class_body members: (class_body_member_method (constructor_declaration name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))) item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) body: (statement_block statements: (expression_statement expression: (call_expression_call function: (super) arguments: (arguments elements: (identifier)))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon)) members: (class_body_member_method (method_definition_plain accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters) body: (statement_block statements: (return_statement expression: (binary_expression_default left: (binary_expression_default left: (call_expression_call function: (member_expression object: (super) property: (identifier)) arguments: (arguments)) right: (string_double elements: (string_fragment))) right: (member_expression object: (this) property: (identifier)))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (identifier))))) body: (class_body members: (class_body_member_method (constructor_declaration name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))) item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) body: (statement_block statements: (expression_statement expression: (call_expression_call callee: (super) arguments: (arguments elements: (identifier)))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon)) members: (class_body_member_method (method_definition_plain accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters) body: (statement_block statements: (return_statement expression: (binary_expression_default left: (binary_expression_default left: (call_expression_call callee: (member_expression object: (super) property: (identifier)) arguments: (arguments)) right: (string_double elements: (string_fragment))) right: (member_expression object: (this) property: (identifier)))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "class A extends B {\n    constructor(x: number, y: number) {\n        super(x);\n    }\n    public toString() {\n        return super.toString() + \" y=\" + this.y;\n    }\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -52977,7 +52977,7 @@
                         }
                       ]
                     },
-                    "_function": 276
+                    "_callee": 276
                   },
                   "_terminator": 19
                 }
@@ -53052,7 +53052,7 @@
                           "$type": 280,
                           "_elements": []
                         },
-                        "_function": {
+                        "_callee": {
                           "$type": 255,
                           "_object": 276,
                           "_operator": 62,
@@ -53112,7 +53112,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_body members: (class_body_member_method (constructor_declaration name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))) item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) body: (statement_block statements: (expression_statement expression: (call_expression_call function: (super) arguments: (arguments elements: (identifier)))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon)) members: (class_body_member_method (method_definition_plain accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters) body: (statement_block statements: (return_statement expression: (binary_expression_default left: (binary_expression_default left: (call_expression_call function: (member_expression object: (super) property: (identifier)) arguments: (arguments)) right: (string_double elements: (string_fragment))) right: (member_expression object: (this) property: (identifier)))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(class_body members: (class_body_member_method (constructor_declaration name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))) item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) body: (statement_block statements: (expression_statement expression: (call_expression_call callee: (super) arguments: (arguments elements: (identifier)))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon)) members: (class_body_member_method (method_definition_plain accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters) body: (statement_block statements: (return_statement expression: (binary_expression_default left: (binary_expression_default left: (call_expression_call callee: (member_expression object: (super) property: (identifier)) arguments: (arguments)) right: (string_double elements: (string_fragment))) right: (member_expression object: (this) property: (identifier)))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "{\n    constructor(x: number, y: number) {\n        super(x);\n    }\n    public toString() {\n        return super.toString() + \" y=\" + this.y;\n    }\n}",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -53145,7 +53145,7 @@
                     }
                   ]
                 },
-                "_function": 276
+                "_callee": 276
               },
               "_terminator": 19
             }
@@ -53204,7 +53204,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_body_member_method (constructor_declaration name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))) item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) body: (statement_block statements: (expression_statement expression: (call_expression_call function: (super) arguments: (arguments elements: (identifier)))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(class_body_member_method (constructor_declaration name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))) item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) body: (statement_block statements: (expression_statement expression: (call_expression_call callee: (super) arguments: (arguments elements: (identifier)))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "constructor(x: number, y: number) {\n    super(x);\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -53238,7 +53238,7 @@
                       "$type": 280,
                       "_elements": []
                     },
-                    "_function": {
+                    "_callee": {
                       "$type": 255,
                       "_object": 276,
                       "_operator": 62,
@@ -53296,7 +53296,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_body_member_method (method_definition_plain accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters) body: (statement_block statements: (return_statement expression: (binary_expression_default left: (binary_expression_default left: (call_expression_call function: (member_expression object: (super) property: (identifier)) arguments: (arguments)) right: (string_double elements: (string_fragment))) right: (member_expression object: (this) property: (identifier)))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(class_body_member_method (method_definition_plain accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters) body: (statement_block statements: (return_statement expression: (binary_expression_default left: (binary_expression_default left: (call_expression_call callee: (member_expression object: (super) property: (identifier)) arguments: (arguments)) right: (string_double elements: (string_fragment))) right: (member_expression object: (this) property: (identifier)))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "public toString() {\n    return super.toString() + \" y=\" + this.y;\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -53326,7 +53326,7 @@
                   }
                 ]
               },
-              "_function": 276
+              "_callee": 276
             },
             "_terminator": 19
           }
@@ -53383,7 +53383,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(constructor_declaration name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))) item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) body: (statement_block statements: (expression_statement expression: (call_expression_call function: (super) arguments: (arguments elements: (identifier)))) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(constructor_declaration name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))) item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) body: (statement_block statements: (expression_statement expression: (call_expression_call callee: (super) arguments: (arguments elements: (identifier)))) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "constructor(x: number, y: number) {\n    super(x);\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -53715,7 +53715,7 @@
                 }
               ]
             },
-            "_function": 276
+            "_callee": 276
           },
           "_terminator": 19
         }
@@ -53728,7 +53728,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(statement_block statements: (expression_statement expression: (call_expression_call function: (super) arguments: (arguments elements: (identifier)))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(statement_block statements: (expression_statement expression: (call_expression_call callee: (super) arguments: (arguments elements: (identifier)))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "{\n    super(x);\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -53755,7 +53755,7 @@
                   "$type": 280,
                   "_elements": []
                 },
-                "_function": {
+                "_callee": {
                   "$type": 255,
                   "_object": 276,
                   "_operator": 62,
@@ -53798,7 +53798,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(statement_block statements: (return_statement expression: (binary_expression_default left: (binary_expression_default left: (call_expression_call function: (member_expression object: (super) property: (identifier)) arguments: (arguments)) right: (string_double elements: (string_fragment))) right: (member_expression object: (this) property: (identifier)))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(statement_block statements: (return_statement expression: (binary_expression_default left: (binary_expression_default left: (call_expression_call callee: (member_expression object: (super) property: (identifier)) arguments: (arguments)) right: (string_double elements: (string_fragment))) right: (member_expression object: (this) property: (identifier)))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "{\n    return super.toString() + \" y=\" + this.y;\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -53823,7 +53823,7 @@
             }
           ]
         },
-        "_function": 276
+        "_callee": 276
       },
       "_terminator": 19
     },
@@ -53833,7 +53833,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (call_expression_call function: (super) arguments: (arguments elements: (identifier))))",
+    "expectedReparseTree": "(expression_statement expression: (call_expression_call callee: (super) arguments: (arguments elements: (identifier))))",
     "expectedSourceOut": "super(x);",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -53856,7 +53856,7 @@
           }
         ]
       },
-      "_function": 276
+      "_callee": 276
     },
     "kind": "render",
     "pattern": "call_expression_call",
@@ -53864,7 +53864,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(call_expression_call function: (super) arguments: (arguments elements: (identifier)))",
+    "expectedReparseTree": "(call_expression_call callee: (super) arguments: (arguments elements: (identifier)))",
     "expectedSourceOut": "super(x)",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -53882,7 +53882,7 @@
         "$type": 280,
         "_elements": []
       },
-      "_function": {
+      "_callee": {
         "$type": 255,
         "_object": 276,
         "_operator": 62,
@@ -53898,7 +53898,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(call_expression_call function: (member_expression object: (super) property: (identifier)) arguments: (arguments))",
+    "expectedReparseTree": "(call_expression_call callee: (member_expression object: (super) property: (identifier)) arguments: (arguments))",
     "expectedSourceOut": "super.toString()",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -53978,7 +53978,7 @@
                     "$type": 280,
                     "_elements": []
                   },
-                  "_function": {
+                  "_callee": {
                     "$type": 255,
                     "_object": 276,
                     "_operator": 62,
@@ -54034,7 +54034,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(method_definition_plain accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters) body: (statement_block statements: (return_statement expression: (binary_expression_default left: (binary_expression_default left: (call_expression_call function: (member_expression object: (super) property: (identifier)) arguments: (arguments)) right: (string_double elements: (string_fragment))) right: (member_expression object: (this) property: (identifier)))) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(method_definition_plain accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters) body: (statement_block statements: (return_statement expression: (binary_expression_default left: (binary_expression_default left: (call_expression_call callee: (member_expression object: (super) property: (identifier)) arguments: (arguments)) right: (string_double elements: (string_fragment))) right: (member_expression object: (this) property: (identifier)))) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "public toString() {\n    return super.toString() + \" y=\" + this.y;\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -54058,7 +54058,7 @@
               "$type": 280,
               "_elements": []
             },
-            "_function": {
+            "_callee": {
               "$type": 255,
               "_object": 276,
               "_operator": 62,
@@ -54098,7 +54098,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(return_statement expression: (binary_expression_default left: (binary_expression_default left: (call_expression_call function: (member_expression object: (super) property: (identifier)) arguments: (arguments)) right: (string_double elements: (string_fragment))) right: (member_expression object: (this) property: (identifier))))",
+    "expectedReparseTree": "(return_statement expression: (binary_expression_default left: (binary_expression_default left: (call_expression_call callee: (member_expression object: (super) property: (identifier)) arguments: (arguments)) right: (string_double elements: (string_fragment))) right: (member_expression object: (this) property: (identifier))))",
     "expectedSourceOut": "return super.toString() + \" y=\" + this.y;",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -54120,7 +54120,7 @@
             "$type": 280,
             "_elements": []
           },
-          "_function": {
+          "_callee": {
             "$type": 255,
             "_object": 276,
             "_operator": 62,
@@ -54158,7 +54158,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(binary_expression_default left: (binary_expression_default left: (call_expression_call function: (member_expression object: (super) property: (identifier)) arguments: (arguments)) right: (string_double elements: (string_fragment))) right: (member_expression object: (this) property: (identifier)))",
+    "expectedReparseTree": "(binary_expression_default left: (binary_expression_default left: (call_expression_call callee: (member_expression object: (super) property: (identifier)) arguments: (arguments)) right: (string_double elements: (string_fragment))) right: (member_expression object: (this) property: (identifier)))",
     "expectedSourceOut": "super.toString() + \" y=\" + this.y",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -54178,7 +54178,7 @@
           "$type": 280,
           "_elements": []
         },
-        "_function": {
+        "_callee": {
           "$type": 255,
           "_object": 276,
           "_operator": 62,
@@ -54205,7 +54205,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(binary_expression_default left: (call_expression_call function: (member_expression object: (super) property: (identifier)) arguments: (arguments)) right: (string_double elements: (string_fragment)))",
+    "expectedReparseTree": "(binary_expression_default left: (call_expression_call callee: (member_expression object: (super) property: (identifier)) arguments: (arguments)) right: (string_double elements: (string_fragment)))",
     "expectedSourceOut": "super.toString() + \" y=\"",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -56349,7 +56349,7 @@
               "$type": 280,
               "_elements": []
             },
-            "_function": {
+            "_callee": {
               "$text": "foo",
               "$type": 1
             }
@@ -56414,7 +56414,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (function_signature name: (identifier) parameters: (formal_parameters) terminator: (automatic_semicolon)) (comment_line) statements: (expression_statement expression: (call_expression_call function: (identifier) arguments: (arguments))) statements: (function_declaration name: (identifier) parameters: (formal_parameters) (comment_line) body: (statement_block terminator: (automatic_semicolon)) terminator: (automatic_semicolon)) statements: (function_signature name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type))))",
+    "expectedReparseTree": "(program statements: (function_signature name: (identifier) parameters: (formal_parameters) terminator: (automatic_semicolon)) (comment_line) statements: (expression_statement expression: (call_expression_call callee: (identifier) arguments: (arguments))) statements: (function_declaration name: (identifier) parameters: (formal_parameters) (comment_line) body: (statement_block terminator: (automatic_semicolon)) terminator: (automatic_semicolon)) statements: (function_signature name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type))))",
     "expectedSourceOut": "\nfunction foo()\n// above is a signature\nfoo();\n\nfunction bar() // above is a function declaration\n{}\n\nfunction foo(): number;\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -56561,7 +56561,7 @@
           "$type": 280,
           "_elements": []
         },
-        "_function": {
+        "_callee": {
           "$text": "foo",
           "$type": 1
         }
@@ -56574,7 +56574,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (call_expression_call function: (identifier) arguments: (arguments)))",
+    "expectedReparseTree": "(expression_statement expression: (call_expression_call callee: (identifier) arguments: (arguments)))",
     "expectedSourceOut": "foo();",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -56592,7 +56592,7 @@
         "$type": 280,
         "_elements": []
       },
-      "_function": {
+      "_callee": {
         "$text": "foo",
         "$type": 1
       }
@@ -56603,7 +56603,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(call_expression_call function: (identifier) arguments: (arguments))",
+    "expectedReparseTree": "(call_expression_call callee: (identifier) arguments: (arguments))",
     "expectedSourceOut": "foo()",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -64607,7 +64607,7 @@
                     }
                   ]
                 },
-                "_function": {
+                "_callee": {
                   "$text": "Symbol",
                   "$type": 1
                 }
@@ -64646,7 +64646,7 @@
                     }
                   ]
                 },
-                "_function": {
+                "_callee": {
                   "$type": 255,
                   "_object": {
                     "$text": "Symbol",
@@ -64672,7 +64672,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (lexical_declaration declarators: (variable_declarator_plain name: (identifier) type: (type_annotation type: (predefined_type)) value: (call_expression_call function: (identifier) arguments: (arguments elements: (string_double elements: (string_fragment)))))) statements: (lexical_declaration declarators: (variable_declarator_plain name: (identifier) type: (type_annotation type: (predefined_type)) value: (call_expression_call function: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (string_double elements: (string_fragment)))))))",
+    "expectedReparseTree": "(program statements: (lexical_declaration declarators: (variable_declarator_plain name: (identifier) type: (type_annotation type: (predefined_type)) value: (call_expression_call callee: (identifier) arguments: (arguments elements: (string_double elements: (string_fragment)))))) statements: (lexical_declaration declarators: (variable_declarator_plain name: (identifier) type: (type_annotation type: (predefined_type)) value: (call_expression_call callee: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (string_double elements: (string_fragment)))))))",
     "expectedSourceOut": "\nconst symFoo: unique symbol = Symbol(\"foo\");\nconst symBar: symbol = Symbol.for(\"bar\");\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -64713,7 +64713,7 @@
                 }
               ]
             },
-            "_function": {
+            "_callee": {
               "$text": "Symbol",
               "$type": 1
             }
@@ -64729,7 +64729,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(lexical_declaration declarators: (variable_declarator_plain name: (identifier) type: (type_annotation type: (predefined_type)) value: (call_expression_call function: (identifier) arguments: (arguments elements: (string_double elements: (string_fragment))))))",
+    "expectedReparseTree": "(lexical_declaration declarators: (variable_declarator_plain name: (identifier) type: (type_annotation type: (predefined_type)) value: (call_expression_call callee: (identifier) arguments: (arguments elements: (string_double elements: (string_fragment))))))",
     "expectedSourceOut": "const symFoo: unique symbol = Symbol(\"foo\");",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -64770,7 +64770,7 @@
                 }
               ]
             },
-            "_function": {
+            "_callee": {
               "$type": 255,
               "_object": {
                 "$text": "Symbol",
@@ -64794,7 +64794,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(lexical_declaration declarators: (variable_declarator_plain name: (identifier) type: (type_annotation type: (predefined_type)) value: (call_expression_call function: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (string_double elements: (string_fragment))))))",
+    "expectedReparseTree": "(lexical_declaration declarators: (variable_declarator_plain name: (identifier) type: (type_annotation type: (predefined_type)) value: (call_expression_call callee: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (string_double elements: (string_fragment))))))",
     "expectedSourceOut": "const symBar: symbol = Symbol.for(\"bar\");",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -64832,7 +64832,7 @@
             }
           ]
         },
-        "_function": {
+        "_callee": {
           "$text": "Symbol",
           "$type": 1
         }
@@ -64844,7 +64844,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(variable_declarator_plain name: (identifier) type: (type_annotation type: (predefined_type)) value: (call_expression_call function: (identifier) arguments: (arguments elements: (string_double elements: (string_fragment)))))",
+    "expectedReparseTree": "(variable_declarator_plain name: (identifier) type: (type_annotation type: (predefined_type)) value: (call_expression_call callee: (identifier) arguments: (arguments elements: (string_double elements: (string_fragment)))))",
     "expectedSourceOut": "symFoo: unique symbol = Symbol(\"foo\")",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -64882,7 +64882,7 @@
             }
           ]
         },
-        "_function": {
+        "_callee": {
           "$type": 255,
           "_object": {
             "$text": "Symbol",
@@ -64902,7 +64902,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(variable_declarator_plain name: (identifier) type: (type_annotation type: (predefined_type)) value: (call_expression_call function: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (string_double elements: (string_fragment)))))",
+    "expectedReparseTree": "(variable_declarator_plain name: (identifier) type: (type_annotation type: (predefined_type)) value: (call_expression_call callee: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (string_double elements: (string_fragment)))))",
     "expectedSourceOut": "symBar: symbol = Symbol.for(\"bar\")",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -64974,7 +64974,7 @@
           }
         ]
       },
-      "_function": {
+      "_callee": {
         "$text": "Symbol",
         "$type": 1
       }
@@ -64985,7 +64985,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(call_expression_call function: (identifier) arguments: (arguments elements: (string_double elements: (string_fragment))))",
+    "expectedReparseTree": "(call_expression_call callee: (identifier) arguments: (arguments elements: (string_double elements: (string_fragment))))",
     "expectedSourceOut": "Symbol(\"foo\")",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -65013,7 +65013,7 @@
           }
         ]
       },
-      "_function": {
+      "_callee": {
         "$type": 255,
         "_object": {
           "$text": "Symbol",
@@ -65032,7 +65032,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(call_expression_call function: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (string_double elements: (string_fragment))))",
+    "expectedReparseTree": "(call_expression_call callee: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (string_double elements: (string_fragment))))",
     "expectedSourceOut": "Symbol.for(\"bar\")",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -65211,7 +65211,7 @@
                   "$type": 280,
                   "_elements": []
                 },
-                "_function": {
+                "_callee": {
                   "$type": 255,
                   "_object": {
                     "$type": 255,
@@ -65252,7 +65252,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (lexical_declaration declarators: (variable_declarator_plain name: (identifier) value: (call_expression_call function: (member_expression object: (member_expression object: (parenthesized_expression_typed expression: (identifier) type: (type_annotation type: (predefined_type))) property: (identifier)) property: (identifier)) arguments: (arguments))) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(program statements: (lexical_declaration declarators: (variable_declarator_plain name: (identifier) value: (call_expression_call callee: (member_expression object: (member_expression object: (parenthesized_expression_typed expression: (identifier) type: (type_annotation type: (predefined_type))) property: (identifier)) property: (identifier)) arguments: (arguments))) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "\nconst range = (document: any).selection.createRange()\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -65279,7 +65279,7 @@
               "$type": 280,
               "_elements": []
             },
-            "_function": {
+            "_callee": {
               "$type": 255,
               "_object": {
                 "$type": 255,
@@ -65318,7 +65318,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(lexical_declaration declarators: (variable_declarator_plain name: (identifier) value: (call_expression_call function: (member_expression object: (member_expression object: (parenthesized_expression_typed expression: (identifier) type: (type_annotation type: (predefined_type))) property: (identifier)) property: (identifier)) arguments: (arguments))) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(lexical_declaration declarators: (variable_declarator_plain name: (identifier) value: (call_expression_call callee: (member_expression object: (member_expression object: (parenthesized_expression_typed expression: (identifier) type: (type_annotation type: (predefined_type))) property: (identifier)) property: (identifier)) arguments: (arguments))) terminator: (automatic_semicolon))",
     "expectedSourceOut": "const range = (document: any).selection.createRange()\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -65342,7 +65342,7 @@
           "$type": 280,
           "_elements": []
         },
-        "_function": {
+        "_callee": {
           "$type": 255,
           "_object": {
             "$type": 255,
@@ -65377,7 +65377,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(variable_declarator_plain name: (identifier) value: (call_expression_call function: (member_expression object: (member_expression object: (parenthesized_expression_typed expression: (identifier) type: (type_annotation type: (predefined_type))) property: (identifier)) property: (identifier)) arguments: (arguments)))",
+    "expectedReparseTree": "(variable_declarator_plain name: (identifier) value: (call_expression_call callee: (member_expression object: (member_expression object: (parenthesized_expression_typed expression: (identifier) type: (type_annotation type: (predefined_type))) property: (identifier)) property: (identifier)) arguments: (arguments)))",
     "expectedSourceOut": "range = (document: any).selection.createRange()",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -65395,7 +65395,7 @@
         "$type": 280,
         "_elements": []
       },
-      "_function": {
+      "_callee": {
         "$type": 255,
         "_object": {
           "$type": 255,
@@ -65429,7 +65429,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(call_expression_call function: (member_expression object: (member_expression object: (parenthesized_expression_typed expression: (identifier) type: (type_annotation type: (predefined_type))) property: (identifier)) property: (identifier)) arguments: (arguments))",
+    "expectedReparseTree": "(call_expression_call callee: (member_expression object: (member_expression object: (parenthesized_expression_typed expression: (identifier) type: (type_annotation type: (predefined_type))) property: (identifier)) property: (identifier)) arguments: (arguments))",
     "expectedSourceOut": "(document: any).selection.createRange()",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -68063,7 +68063,7 @@
                               "$type": 280,
                               "_elements": []
                             },
-                            "_function": {
+                            "_callee": {
                               "$type": 255,
                               "_object": {
                                 "$text": "Math",
@@ -68084,7 +68084,7 @@
                         }
                       ]
                     },
-                    "_function": {
+                    "_callee": {
                       "$type": 255,
                       "_object": {
                         "$text": "Math",
@@ -68232,7 +68232,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (enum_declaration name: (identifier) body: (enum_body elements: (enum_body_elements item: (enum_body_element_name name: (identifier)) item: (enum_body_element_name name: (string_single elements: (string_fragment))) item: (enum_assignment name: (string_single elements: (string_fragment)) value: (call_expression_call function: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (binary_expression_default left: (call_expression_call function: (member_expression object: (identifier) property: (identifier)) arguments: (arguments)) right: (number_decimal))))) item: (enum_assignment name: (identifier) value: (number_decimal)) item: (enum_body_element_name name: (identifier))))) statements: (enum_declaration name: (identifier) body: (enum_body elements: (enum_body_elements item: (enum_assignment name: (identifier) value: (number_decimal)) item: (enum_assignment name: (identifier) value: (number_decimal)) item: (enum_assignment name: (identifier) value: (number_decimal)) item: (enum_assignment name: (identifier) value: (number_decimal)) item: (enum_assignment name: (identifier) value: (binary_expression_default left: (identifier) right: (identifier))) item: (enum_assignment name: (identifier) value: (binary_expression_default left: (identifier) right: (identifier)))))))",
+    "expectedReparseTree": "(program statements: (enum_declaration name: (identifier) body: (enum_body elements: (enum_body_elements item: (enum_body_element_name name: (identifier)) item: (enum_body_element_name name: (string_single elements: (string_fragment))) item: (enum_assignment name: (string_single elements: (string_fragment)) value: (call_expression_call callee: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (binary_expression_default left: (call_expression_call callee: (member_expression object: (identifier) property: (identifier)) arguments: (arguments)) right: (number_decimal))))) item: (enum_assignment name: (identifier) value: (number_decimal)) item: (enum_body_element_name name: (identifier))))) statements: (enum_declaration name: (identifier) body: (enum_body elements: (enum_body_elements item: (enum_assignment name: (identifier) value: (number_decimal)) item: (enum_assignment name: (identifier) value: (number_decimal)) item: (enum_assignment name: (identifier) value: (number_decimal)) item: (enum_assignment name: (identifier) value: (number_decimal)) item: (enum_assignment name: (identifier) value: (binary_expression_default left: (identifier) right: (identifier))) item: (enum_assignment name: (identifier) value: (binary_expression_default left: (identifier) right: (identifier)))))))",
     "expectedSourceOut": "\nenum Test {\n    A,\n    'B',\n    'C' = Math.floor(Math.random() * 1000),\n    D = 10,\n    E\n}\n\nenum Style {\n    None = 0,\n    Bold = 1,\n    Italic = 2,\n    Underline = 4,\n    Emphasis = Bold | Italic,\n    Hyperlink = Bold | Underline\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -68295,7 +68295,7 @@
                           "$type": 280,
                           "_elements": []
                         },
-                        "_function": {
+                        "_callee": {
                           "$type": 255,
                           "_object": {
                             "$text": "Math",
@@ -68316,7 +68316,7 @@
                     }
                   ]
                 },
-                "_function": {
+                "_callee": {
                   "$type": 255,
                   "_object": {
                     "$text": "Math",
@@ -68363,7 +68363,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(enum_declaration name: (identifier) body: (enum_body elements: (enum_body_elements item: (enum_body_element_name name: (identifier)) item: (enum_body_element_name name: (string_single elements: (string_fragment))) item: (enum_assignment name: (string_single elements: (string_fragment)) value: (call_expression_call function: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (binary_expression_default left: (call_expression_call function: (member_expression object: (identifier) property: (identifier)) arguments: (arguments)) right: (number_decimal))))) item: (enum_assignment name: (identifier) value: (number_decimal)) item: (enum_body_element_name name: (identifier)))))",
+    "expectedReparseTree": "(enum_declaration name: (identifier) body: (enum_body elements: (enum_body_elements item: (enum_body_element_name name: (identifier)) item: (enum_body_element_name name: (string_single elements: (string_fragment))) item: (enum_assignment name: (string_single elements: (string_fragment)) value: (call_expression_call callee: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (binary_expression_default left: (call_expression_call callee: (member_expression object: (identifier) property: (identifier)) arguments: (arguments)) right: (number_decimal))))) item: (enum_assignment name: (identifier) value: (number_decimal)) item: (enum_body_element_name name: (identifier)))))",
     "expectedSourceOut": "enum Test {\n    A,\n    'B',\n    'C' = Math.floor(Math.random() * 1000),\n    D = 10,\n    E\n}",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -68541,7 +68541,7 @@
                         "$type": 280,
                         "_elements": []
                       },
-                      "_function": {
+                      "_callee": {
                         "$type": 255,
                         "_object": {
                           "$text": "Math",
@@ -68562,7 +68562,7 @@
                   }
                 ]
               },
-              "_function": {
+              "_callee": {
                 "$type": 255,
                 "_object": {
                   "$text": "Math",
@@ -68603,7 +68603,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(enum_body elements: (enum_body_elements item: (enum_body_element_name name: (identifier)) item: (enum_body_element_name name: (string_single elements: (string_fragment))) item: (enum_assignment name: (string_single elements: (string_fragment)) value: (call_expression_call function: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (binary_expression_default left: (call_expression_call function: (member_expression object: (identifier) property: (identifier)) arguments: (arguments)) right: (number_decimal))))) item: (enum_assignment name: (identifier) value: (number_decimal)) item: (enum_body_element_name name: (identifier))))",
+    "expectedReparseTree": "(enum_body elements: (enum_body_elements item: (enum_body_element_name name: (identifier)) item: (enum_body_element_name name: (string_single elements: (string_fragment))) item: (enum_assignment name: (string_single elements: (string_fragment)) value: (call_expression_call callee: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (binary_expression_default left: (call_expression_call callee: (member_expression object: (identifier) property: (identifier)) arguments: (arguments)) right: (number_decimal))))) item: (enum_assignment name: (identifier) value: (number_decimal)) item: (enum_body_element_name name: (identifier))))",
     "expectedSourceOut": "{\n    A,\n    'B',\n    'C' = Math.floor(Math.random() * 1000),\n    D = 10,\n    E\n}",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -68771,7 +68771,7 @@
                       "$type": 280,
                       "_elements": []
                     },
-                    "_function": {
+                    "_callee": {
                       "$type": 255,
                       "_object": {
                         "$text": "Math",
@@ -68792,7 +68792,7 @@
                 }
               ]
             },
-            "_function": {
+            "_callee": {
               "$type": 255,
               "_object": {
                 "$text": "Math",
@@ -68832,7 +68832,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(enum_body_elements item: (enum_body_element_name name: (identifier)) item: (enum_body_element_name name: (string_single elements: (string_fragment))) item: (enum_assignment name: (string_single elements: (string_fragment)) value: (call_expression_call function: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (binary_expression_default left: (call_expression_call function: (member_expression object: (identifier) property: (identifier)) arguments: (arguments)) right: (number_decimal))))) item: (enum_assignment name: (identifier) value: (number_decimal)) item: (enum_body_element_name name: (identifier)))",
+    "expectedReparseTree": "(enum_body_elements item: (enum_body_element_name name: (identifier)) item: (enum_body_element_name name: (string_single elements: (string_fragment))) item: (enum_assignment name: (string_single elements: (string_fragment)) value: (call_expression_call callee: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (binary_expression_default left: (call_expression_call callee: (member_expression object: (identifier) property: (identifier)) arguments: (arguments)) right: (number_decimal))))) item: (enum_assignment name: (identifier) value: (number_decimal)) item: (enum_body_element_name name: (identifier)))",
     "expectedSourceOut": "A,\n'B',\n'C' = Math.floor(Math.random() * 1000),\nD = 10,\nE",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -69108,7 +69108,7 @@
                   "$type": 280,
                   "_elements": []
                 },
-                "_function": {
+                "_callee": {
                   "$type": 255,
                   "_object": {
                     "$text": "Math",
@@ -69129,7 +69129,7 @@
             }
           ]
         },
-        "_function": {
+        "_callee": {
           "$type": 255,
           "_object": {
             "$text": "Math",
@@ -69149,7 +69149,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(enum_assignment name: (string_single elements: (string_fragment)) value: (call_expression_call function: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (binary_expression_default left: (call_expression_call function: (member_expression object: (identifier) property: (identifier)) arguments: (arguments)) right: (number_decimal)))))",
+    "expectedReparseTree": "(enum_assignment name: (string_single elements: (string_fragment)) value: (call_expression_call callee: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (binary_expression_default left: (call_expression_call callee: (member_expression object: (identifier) property: (identifier)) arguments: (arguments)) right: (number_decimal)))))",
     "expectedSourceOut": "'C' = Math.floor(Math.random() * 1000)",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -69393,7 +69393,7 @@
                 "$type": 280,
                 "_elements": []
               },
-              "_function": {
+              "_callee": {
                 "$type": 255,
                 "_object": {
                   "$text": "Math",
@@ -69414,7 +69414,7 @@
           }
         ]
       },
-      "_function": {
+      "_callee": {
         "$type": 255,
         "_object": {
           "$text": "Math",
@@ -69433,7 +69433,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(call_expression_call function: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (binary_expression_default left: (call_expression_call function: (member_expression object: (identifier) property: (identifier)) arguments: (arguments)) right: (number_decimal))))",
+    "expectedReparseTree": "(call_expression_call callee: (member_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (binary_expression_default left: (call_expression_call callee: (member_expression object: (identifier) property: (identifier)) arguments: (arguments)) right: (number_decimal))))",
     "expectedSourceOut": "Math.floor(Math.random() * 1000)",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -69451,7 +69451,7 @@
         "$type": 280,
         "_elements": []
       },
-      "_function": {
+      "_callee": {
         "$type": 255,
         "_object": {
           "$text": "Math",
@@ -69470,7 +69470,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(call_expression_call function: (member_expression object: (identifier) property: (identifier)) arguments: (arguments))",
+    "expectedReparseTree": "(call_expression_call callee: (member_expression object: (identifier) property: (identifier)) arguments: (arguments))",
     "expectedSourceOut": "Math.random()",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -69553,7 +69553,7 @@
               "$type": 280,
               "_elements": []
             },
-            "_function": {
+            "_callee": {
               "$type": 255,
               "_object": {
                 "$text": "Math",
@@ -69580,7 +69580,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(arguments elements: (binary_expression_default left: (call_expression_call function: (member_expression object: (identifier) property: (identifier)) arguments: (arguments)) right: (number_decimal)))",
+    "expectedReparseTree": "(arguments elements: (binary_expression_default left: (call_expression_call callee: (member_expression object: (identifier) property: (identifier)) arguments: (arguments)) right: (number_decimal)))",
     "expectedSourceOut": "(Math.random() * 1000)",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -69622,7 +69622,7 @@
           "$type": 280,
           "_elements": []
         },
-        "_function": {
+        "_callee": {
           "$type": 255,
           "_object": {
             "$text": "Math",
@@ -69647,7 +69647,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(binary_expression_default left: (call_expression_call function: (member_expression object: (identifier) property: (identifier)) arguments: (arguments)) right: (number_decimal))",
+    "expectedReparseTree": "(binary_expression_default left: (call_expression_call callee: (member_expression object: (identifier) property: (identifier)) arguments: (arguments)) right: (number_decimal))",
     "expectedSourceOut": "Math.random() * 1000",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -72479,7 +72479,7 @@
                         "$type": 280,
                         "_elements": []
                       },
-                      "_function": {
+                      "_callee": {
                         "$text": "funThatEvalsToClass",
                         "$type": 1
                       }
@@ -72554,7 +72554,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (class_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier)))) body: (class_body) terminator: (automatic_semicolon)) statements: (class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (identifier) type_arguments: (type_arguments (types item: (identifier) item: (identifier))))))) body: (class_body) terminator: (automatic_semicolon)) statements: (class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call function: (identifier) arguments: (arguments)) type_arguments: (type_arguments (types item: (identifier) item: (identifier))))))) body: (class_body) terminator: (automatic_semicolon)) statements: (class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (identifier)) types: (extends_clause_single value: (identifier) type_arguments: (type_arguments (types item: (identifier))))))) body: (class_body) terminator: (automatic_semicolon)))",
+    "expectedReparseTree": "(program statements: (class_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier)))) body: (class_body) terminator: (automatic_semicolon)) statements: (class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (identifier) type_arguments: (type_arguments (types item: (identifier) item: (identifier))))))) body: (class_body) terminator: (automatic_semicolon)) statements: (class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call callee: (identifier) arguments: (arguments)) type_arguments: (type_arguments (types item: (identifier) item: (identifier))))))) body: (class_body) terminator: (automatic_semicolon)) statements: (class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (identifier)) types: (extends_clause_single value: (identifier) type_arguments: (type_arguments (types item: (identifier))))))) body: (class_body) terminator: (automatic_semicolon)))",
     "expectedSourceOut": "\nclass A<B, C,> {}\n\nclass D extends A<X, Y,> {}\n\nclass E extends funThatEvalsToClass()<X, Y,> {}\n\nclass F extends G, H<T> {}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -72727,7 +72727,7 @@
                     "$type": 280,
                     "_elements": []
                   },
-                  "_function": {
+                  "_callee": {
                     "$text": "funThatEvalsToClass",
                     "$type": 1
                   }
@@ -72749,7 +72749,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call function: (identifier) arguments: (arguments)) type_arguments: (type_arguments (types item: (identifier) item: (identifier))))))) body: (class_body) terminator: (automatic_semicolon))",
+    "expectedReparseTree": "(class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call callee: (identifier) arguments: (arguments)) type_arguments: (type_arguments (types item: (identifier) item: (identifier))))))) body: (class_body) terminator: (automatic_semicolon))",
     "expectedSourceOut": "class E extends funThatEvalsToClass()<X, Y,> {}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -73138,7 +73138,7 @@
                   "$type": 280,
                   "_elements": []
                 },
-                "_function": {
+                "_callee": {
                   "$text": "funThatEvalsToClass",
                   "$type": 1
                 }
@@ -73154,7 +73154,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call function: (identifier) arguments: (arguments)) type_arguments: (type_arguments (types item: (identifier) item: (identifier)))))))",
+    "expectedReparseTree": "(class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call callee: (identifier) arguments: (arguments)) type_arguments: (type_arguments (types item: (identifier) item: (identifier)))))))",
     "expectedSourceOut": "extends funThatEvalsToClass()<X, Y,>",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -73302,7 +73302,7 @@
                 "$type": 280,
                 "_elements": []
               },
-              "_function": {
+              "_callee": {
                 "$text": "funThatEvalsToClass",
                 "$type": 1
               }
@@ -73317,7 +73317,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call function: (identifier) arguments: (arguments)) type_arguments: (type_arguments (types item: (identifier) item: (identifier))))))",
+    "expectedReparseTree": "(class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (call_expression_call callee: (identifier) arguments: (arguments)) type_arguments: (type_arguments (types item: (identifier) item: (identifier))))))",
     "expectedSourceOut": "extends funThatEvalsToClass()<X, Y,>",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -73457,7 +73457,7 @@
               "$type": 280,
               "_elements": []
             },
-            "_function": {
+            "_callee": {
               "$text": "funThatEvalsToClass",
               "$type": 1
             }
@@ -73471,7 +73471,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(extends_clause types: (extends_clause_single value: (call_expression_call function: (identifier) arguments: (arguments)) type_arguments: (type_arguments (types item: (identifier) item: (identifier)))))",
+    "expectedReparseTree": "(extends_clause types: (extends_clause_single value: (call_expression_call callee: (identifier) arguments: (arguments)) type_arguments: (type_arguments (types item: (identifier) item: (identifier)))))",
     "expectedSourceOut": "extends funThatEvalsToClass()<X, Y,>",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -73600,7 +73600,7 @@
           "$type": 280,
           "_elements": []
         },
-        "_function": {
+        "_callee": {
           "$text": "funThatEvalsToClass",
           "$type": 1
         }
@@ -73612,7 +73612,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(extends_clause_single value: (call_expression_call function: (identifier) arguments: (arguments)) type_arguments: (type_arguments (types item: (identifier) item: (identifier))))",
+    "expectedReparseTree": "(extends_clause_single value: (call_expression_call callee: (identifier) arguments: (arguments)) type_arguments: (type_arguments (types item: (identifier) item: (identifier))))",
     "expectedSourceOut": "funThatEvalsToClass()<X, Y,>",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -73886,7 +73886,7 @@
         "$type": 280,
         "_elements": []
       },
-      "_function": {
+      "_callee": {
         "$text": "funThatEvalsToClass",
         "$type": 1
       }
@@ -73897,7 +73897,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(call_expression_call function: (identifier) arguments: (arguments))",
+    "expectedReparseTree": "(call_expression_call callee: (identifier) arguments: (arguments))",
     "expectedSourceOut": "funThatEvalsToClass()",
     "grammar": "typescript",
     "kind": "roundtrip",

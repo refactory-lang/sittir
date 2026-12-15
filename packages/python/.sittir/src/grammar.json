@@ -2718,7 +2718,7 @@
       "members": [
         {
           "type": "FIELD",
-          "name": "name",
+          "name": "member",
           "content": {
             "type": "SYMBOL",
             "name": "identifier"
@@ -4962,10 +4962,13 @@
         "members": [
           {
             "type": "FIELD",
-            "name": "function",
+            "name": "callee",
             "content": {
               "type": "SYMBOL",
               "name": "primary_expression"
+            },
+            "annotations": {
+              "fieldSource": "override"
             }
           },
           {
@@ -5302,7 +5305,7 @@
       "members": [
         {
           "type": "FIELD",
-          "name": "name",
+          "name": "parameter",
           "content": {
             "type": "CHOICE",
             "members": [
@@ -5315,6 +5318,9 @@
                 "name": "keyword_identifier"
               }
             ]
+          },
+          "annotations": {
+            "fieldSource": "override"
           }
         },
         {

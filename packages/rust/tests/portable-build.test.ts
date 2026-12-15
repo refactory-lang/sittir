@@ -54,10 +54,10 @@ describe('the portable build through the strict table', () => {
 		expect(render(runtime.build({ ...fn, $path: 'declaration.function.public' }))).toBe('pub fn f() {}');
 	});
 
-	it("builds a visibility refinement through its holder's mount, a scope's token or path through the scope's", () => {
+	it("builds a visibility refinement through its holder's mount, a module's token or path through the module's", () => {
 		expect(render(runtime.build({ ...fn, $path: 'declaration.function.private' }))).toBe('pub(self) fn f() {}');
 		expect(render(runtime.build({ ...fn, $path: 'declaration.function.public.internal' }))).toBe('pub(crate) fn f() {}');
-		expect(render(runtime.build({ $path: 'declaration.type.struct.public.restricted', name: 'S', scope: 'a', fields: [] }))).toBe('pub(in a) struct S {}');
+		expect(render(runtime.build({ $path: 'declaration.type.struct.public.restricted', name: 'S', module: 'a', fields: [] }))).toBe('pub(in a) struct S {}');
 	});
 
 	it('builds a block comment from its content text, through the one form its content seat holds', () => {
@@ -117,10 +117,10 @@ describe('the portable build through the strict table', () => {
 		}
 	});
 
-	it("builds parent visibility as `pub(super)`, and a restricted visibility's scope through the scope's path form, a keyword scope included", () => {
+	it("builds parent visibility as `pub(super)`, and a restricted visibility's module through the module's path form, a keyword module included", () => {
 		expect(render(runtime.build({ $path: 'modifier.visibility.public.parent' }))).toBe('pub(super)');
-		expect(render(runtime.build({ $path: 'modifier.visibility.public.restricted', scope: 'super' }))).toBe('pub(in super)');
-		expect(render(runtime.build({ $path: 'modifier.visibility.public.restricted', scope: 'a' }))).toBe('pub(in a)');
+		expect(render(runtime.build({ $path: 'modifier.visibility.public.restricted', module: 'super' }))).toBe('pub(in super)');
+		expect(render(runtime.build({ $path: 'modifier.visibility.public.restricted', module: 'a' }))).toBe('pub(in a)');
 	});
 
 	it("seats an attribute's delimited token tree as its tokens, and refuses a token tree the slot does not hold", () => {
@@ -174,7 +174,7 @@ describe('the portable build through the strict table', () => {
 
 	it('puts a built node in place of the slot a refinement presets, and a list in the seat that seats every item', () => {
 		const field = { $path: 'expression.member', object: 'a', property: 'b' };
-		expect(render(runtime.build({ $path: 'expression.call.member', function: field, arguments: [] }))).toBe('a.b()');
+		expect(render(runtime.build({ $path: 'expression.call.member', callee: field, arguments: [] }))).toBe('a.b()');
 		const variant = { $path: 'declaration.member.enum_member.tuple', name: 'B', fields: [{ $path: 'declaration.member.field', type: 'T' }] };
 		expect(render(runtime.build({ $path: 'declaration.type.enum', name: 'O', members: [variant] }))).toBe('enum O {\n    B(T),\n}');
 	});

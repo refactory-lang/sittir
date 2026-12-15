@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "c84f13b3979309ffe8741b95ee765d21115c043c81c52ddc3ac4c20bee7ba1e2";
+export const hash = "79be1c7aaf101ccadbded727ea29af80f746ce18c94454cefdb95ccb7af52f4e";
 
 export const renames = {
 	module: "file",
@@ -98,6 +98,7 @@ export default grammar(
 			assignment_type: { "0": field("name") },
 			assignment_typed: { "0": field("name"), "1/3": field("value") },
 			attribute: { "2": field("property") },
+			call: { "0": field("callee") },
 			case_pattern_list: { "0/0": field("elements"), "1/0/0": field("elements"), "2/0": field("elements") },
 			class_definition: [{ "3": field("bases") }, { "body:/(suite_block as suite_block_class_declaration)/(block as block_class_declaration)/(function_definition)": ($, member) => choice(alias(member, $.method_declaration), alias(edit(copy("function_definition"), { "name:": alias("__init__", $.identifier) }), $.constructor_declaration)), "body:/(suite_block as suite_block_class_declaration)/(block as block_class_declaration)/(decorated_definition as decorated_definition_class_declaration)/definition:/(function_definition)": ($, member) => choice(alias(member, $.method_declaration), alias(edit(copy("function_definition"), { "name:": alias("__init__", $.identifier) }), $.constructor_declaration)) }],
 			class_pattern: { "0": field("type") },
@@ -109,7 +110,8 @@ export default grammar(
 			for_in_clause: { "2": field("target"), "4": field("iterables") },
 			for_statement: { "2": field("target"), "4": field("iterable") },
 			interpolation: { "3/0": field("conversion"), "4/0": field("format_spec") },
-			keyword_pattern: { "2": field("pattern") },
+			keyword_argument: { "0": field("parameter") },
+			keyword_pattern: { "0": field("member"), "2": field("pattern") },
 			list: { "1/0": field("elements") },
 			list_pattern: { "1/0": field("elements") },
 			list_splat_pattern: [{ "1": field("pattern") }, { ".": merge("rest_pattern", ["list_splat_pattern", "splat_pattern_list"]) }],

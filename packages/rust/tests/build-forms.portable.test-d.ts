@@ -76,5 +76,5 @@ declare const tupleMember: At<'type.tuple'>['elements'][number];
 export const oneTupleMember: In<'type.tuple'> = { $path: 'type.tuple', elements: [tupleMember] };
 // @ts-expect-error a tuple type holds at least one type
 export const noTupleMembers: In<'type.tuple'> = { $path: 'type.tuple', elements: [] };
-declare const callee: At<'expression.call'>['function'];
-export const plainCall: In<'expression.call'> = { $path: 'expression.call', function: callee, arguments: [], typeArguments: [] };
+declare const callee: At<'expression.call'>['callee'];
+export const plainCall: In<'expression.call'> = { $path: 'expression.call', callee, arguments: [], typeArguments: [] };

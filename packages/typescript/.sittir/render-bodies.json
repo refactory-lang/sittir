@@ -1086,7 +1086,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "function"
+			"name": "callee"
 		},
 		{
 			"kind": "if",
@@ -1122,7 +1122,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "function"
+			"name": "callee"
 		},
 		{
 			"kind": "seam",
@@ -1166,7 +1166,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "function"
+			"name": "callee"
 		},
 		{
 			"kind": "slot",
@@ -6582,7 +6582,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "function",
+			"name": "callee",
 			"join": {
 				"previous": false,
 				"next": true

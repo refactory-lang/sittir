@@ -506,7 +506,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "function"
+			"name": "callee"
 		},
 		{
 			"kind": "slot",
@@ -3130,7 +3130,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "parameter"
 		},
 		{
 			"kind": "seam",
@@ -3160,7 +3160,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "member"
 		},
 		{
 			"kind": "seam",

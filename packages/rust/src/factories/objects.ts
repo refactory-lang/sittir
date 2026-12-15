@@ -7928,15 +7928,23 @@ export function objectTypeArguments$with$elements(this: WithMembers, ...args: un
 }
 
 export function buildTypeBinding<
-	NameSlot extends T.TypeBinding.Config['name'],
+	AssociatedTypeSlot extends T.TypeBinding.Config['associatedType'],
 	TypeArgumentsSlot extends T.TypeBinding.Config['typeArguments'],
 	TypeSlot extends T.TypeBinding.Config['type']
 >(
-	config: RefusingConfig<T.TypeBinding.Config, { name: NameSlot; typeArguments: TypeArgumentsSlot; type: TypeSlot }>
+	config: RefusingConfig<
+		T.TypeBinding.Config,
+		{ associatedType: AssociatedTypeSlot; typeArguments: TypeArgumentsSlot; type: TypeSlot }
+	>
 ): T.TypeBinding.Bound;
 export function buildTypeBinding(config: T.TypeBinding.Config): T.TypeBinding.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeBinding, [config]);
-	const _name = rejectReservedText(config.name, 'TypeBinding.name', TSKindId.Identifier, _reservedWordset_global);
+	const _associated_type = rejectReservedText(
+		config.associatedType,
+		'TypeBinding.associatedType',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -7955,15 +7963,19 @@ export function buildTypeBinding(config: T.TypeBinding.Config): T.TypeBinding.Bo
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'type_binding', { name: _name, typeArguments: _type_arguments, type: _type });
+		admitChildren(handle, 'type_binding', {
+			associatedType: _associated_type,
+			typeArguments: _type_arguments,
+			type: _type
+		});
 	const node = {
 		$type: TSKindId.TypeBinding as const,
-		_name,
+		_associated_type,
 		_type_arguments,
 		_type,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		name: objectTypeBinding$name,
+		associatedType: objectTypeBinding$associatedType,
 		typeArguments: objectTypeBinding$typeArguments,
 		type: objectTypeBinding$type,
 		$render: objectRender,
@@ -7979,7 +7991,7 @@ export function buildTypeBinding(config: T.TypeBinding.Config): T.TypeBinding.Bo
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		name: objectTypeBinding$with$name,
+		associatedType: objectTypeBinding$with$associatedType,
 		typeArguments: objectTypeBinding$with$typeArguments,
 		type: objectTypeBinding$with$type,
 		[RECEIVER]: node
@@ -7992,9 +8004,9 @@ function buildTypeBinding$with(node: Held, setter: string, args: readonly unknow
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.TypeBinding.Config;
 	switch (setter) {
-		case 'name':
+		case 'associatedType':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildTypeBinding({ ...config, name: value }))
+				rebuilt(node, handle, () => buildTypeBinding({ ...config, associatedType: value }))
 			);
 		case 'typeArguments':
 			return hoistedWith(
@@ -8044,8 +8056,8 @@ function buildTypeBinding$with(node: Held, setter: string, args: readonly unknow
 	}
 	throw new Error(`type_binding has no $with.${setter}`);
 }
-export function objectTypeBinding$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
+export function objectTypeBinding$associatedType(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_associated_type');
 }
 const objectTypeBinding$typeArguments$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
 export function objectTypeBinding$typeArguments(this: Held & Readonly<Record<string, unknown>>): unknown {
@@ -8054,8 +8066,8 @@ export function objectTypeBinding$typeArguments(this: Held & Readonly<Record<str
 export function objectTypeBinding$type(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_type');
 }
-export function objectTypeBinding$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
+export function objectTypeBinding$with$associatedType(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'associatedType', args);
 }
 export function objectTypeBinding$with$typeArguments(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'typeArguments', args);
@@ -8366,29 +8378,29 @@ export function objectDynamicType$with$elements(this: WithMembers, ...args: unkn
 export const buildMutableSpecifier: TSKindId.MutableSpecifier = TSKindId.MutableSpecifier;
 
 export function buildMacroInvocation<
-	FunctionSlot extends T.MacroInvocation.Config['function'],
+	CalleeSlot extends T.MacroInvocation.Config['callee'],
 	ArgumentsSlot extends T.MacroInvocation.Config['arguments']
 >(
-	config: RefusingConfig<T.MacroInvocation.Config, { function: FunctionSlot; arguments: ArgumentsSlot }>
+	config: RefusingConfig<T.MacroInvocation.Config, { callee: CalleeSlot; arguments: ArgumentsSlot }>
 ): T.MacroInvocation.Bound;
 export function buildMacroInvocation(config: T.MacroInvocation.Config): T.MacroInvocation.Bound {
 	currentHandle()?.admit?.(TSKindId.MacroInvocation, [config]);
-	const _function = rejectReservedText(
-		config.function,
-		'MacroInvocation.function',
+	const _callee = rejectReservedText(
+		config.callee,
+		'MacroInvocation.callee',
 		TSKindId.Identifier,
 		_reservedWordset_global
 	);
 	const _arguments = config.arguments;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'macro_invocation', { function: _function, arguments: _arguments });
+	if (handle !== undefined) admitChildren(handle, 'macro_invocation', { callee: _callee, arguments: _arguments });
 	const node = {
 		$type: TSKindId.MacroInvocation as const,
-		_function,
+		_callee,
 		_arguments,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		function: objectMacroInvocation$function,
+		callee: objectMacroInvocation$callee,
 		arguments: objectMacroInvocation$arguments,
 		$render: objectRender,
 		toString: handleToString,
@@ -8403,7 +8415,7 @@ export function buildMacroInvocation(config: T.MacroInvocation.Config): T.MacroI
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		function: objectMacroInvocation$with$function,
+		callee: objectMacroInvocation$with$callee,
 		arguments: objectMacroInvocation$with$arguments,
 		[RECEIVER]: node
 	};
@@ -8415,9 +8427,9 @@ function buildMacroInvocation$with(node: Held, setter: string, args: readonly un
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.MacroInvocation.Config;
 	switch (setter) {
-		case 'function':
+		case 'callee':
 			return applySetter(args, (value: Admit<T.ScopedIdentifier | T.Identifier>) =>
-				rebuilt(node, handle, () => buildMacroInvocation({ ...config, function: value }))
+				rebuilt(node, handle, () => buildMacroInvocation({ ...config, callee: value }))
 			);
 		case 'arguments':
 			return applySetter(args, (value: Admit<T.DelimTokenTree>) =>
@@ -8426,14 +8438,14 @@ function buildMacroInvocation$with(node: Held, setter: string, args: readonly un
 	}
 	throw new Error(`macro_invocation has no $with.${setter}`);
 }
-export function objectMacroInvocation$function(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_function');
+export function objectMacroInvocation$callee(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_callee');
 }
 export function objectMacroInvocation$arguments(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_arguments');
 }
-export function objectMacroInvocation$with$function(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'function', args);
+export function objectMacroInvocation$with$callee(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'callee', args);
 }
 export function objectMacroInvocation$with$arguments(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'arguments', args);
@@ -9482,12 +9494,12 @@ export function objectTupleExpression$with$elements(this: WithMembers, ...args: 
 export const buildUnitExpression: TSKindId.UnitExpression = TSKindId.UnitExpression;
 
 export function buildStructExpression<
-	NameSlot extends T.StructExpression.Config['name'],
+	TypeSlot extends T.StructExpression.Config['type'],
 	BodySlot extends T.StructExpression.Config['body']
->(config: RefusingConfig<T.StructExpression.Config, { name: NameSlot; body: BodySlot }>): T.StructExpression.Bound;
+>(config: RefusingConfig<T.StructExpression.Config, { type: TypeSlot; body: BodySlot }>): T.StructExpression.Bound;
 export function buildStructExpression(config: T.StructExpression.Config): T.StructExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.StructExpression, [config]);
-	const _name = rejectReservedText(config.name, 'StructExpression.name', TSKindId.Identifier, _reservedWordset_global);
+	const _type = rejectReservedText(config.type, 'StructExpression.type', TSKindId.Identifier, _reservedWordset_global);
 	const _body = orDefault(
 		wrapHoisted(
 			config.body,
@@ -9502,14 +9514,14 @@ export function buildStructExpression(config: T.StructExpression.Config): T.Stru
 		() => buildFieldInitializerList()
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'struct_expression', { name: _name, body: _body });
+	if (handle !== undefined) admitChildren(handle, 'struct_expression', { type: _type, body: _body });
 	const node = {
 		$type: TSKindId.StructExpression as const,
-		_name,
+		_type,
 		_body,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		name: objectStructExpression$name,
+		type: objectStructExpression$type,
 		body: objectStructExpression$body,
 		$render: objectRender,
 		toString: handleToString,
@@ -9523,7 +9535,7 @@ export function buildStructExpression(config: T.StructExpression.Config): T.Stru
 		[WITH]: buildStructExpression$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { name: objectStructExpression$with$name, body: objectStructExpression$with$body, [RECEIVER]: node };
+	node.$with = { type: objectStructExpression$with$type, body: objectStructExpression$with$body, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.StructExpression.Bound;
 }
@@ -9532,11 +9544,11 @@ function buildStructExpression$with(node: Held, setter: string, args: readonly u
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.StructExpression.Config;
 	switch (setter) {
-		case 'name':
+		case 'type':
 			return applySetter(
 				args,
 				(value: Admit<T.Identifier | T.ScopedTypeIdentifierInExpressionPosition | T.GenericTypeWithTurbofish>) =>
-					rebuilt(node, handle, () => buildStructExpression({ ...config, name: value }))
+					rebuilt(node, handle, () => buildStructExpression({ ...config, type: value }))
 			);
 		case 'body':
 			return hoistedWith(
@@ -9573,15 +9585,15 @@ function buildStructExpression$with(node: Held, setter: string, args: readonly u
 	}
 	throw new Error(`struct_expression has no $with.${setter}`);
 }
-export function objectStructExpression$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
+export function objectStructExpression$type(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_type');
 }
 const objectStructExpression$body$hops: readonly HoistHop[] = [listElementsHop('initializers', 'items')];
 export function objectStructExpression$body(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return hoistRead(objectSlot(this, '_body'), objectStructExpression$body$hops, true);
 }
-export function objectStructExpression$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
+export function objectStructExpression$with$type(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'type', args);
 }
 export function objectStructExpression$with$body(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'body', args);
@@ -11927,14 +11939,14 @@ export function objectBlock$with$trailingExpression(this: WithMembers, ...args: 
 }
 
 export function buildGenericPattern<
-	NameSlot extends T.GenericPattern.Config['name'],
+	TypeSlot extends T.GenericPattern.Config['type'],
 	TypeArgumentsSlot extends T.GenericPattern.Config['typeArguments']
 >(
-	config: RefusingConfig<T.GenericPattern.Config, { name: NameSlot; typeArguments: TypeArgumentsSlot }>
+	config: RefusingConfig<T.GenericPattern.Config, { type: TypeSlot; typeArguments: TypeArgumentsSlot }>
 ): T.GenericPattern.Bound;
 export function buildGenericPattern(config: T.GenericPattern.Config): T.GenericPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericPattern, [config]);
-	const _name = rejectReservedText(config.name, 'GenericPattern.name', TSKindId.Identifier, _reservedWordset_global);
+	const _type = rejectReservedText(config.type, 'GenericPattern.type', TSKindId.Identifier, _reservedWordset_global);
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -11942,14 +11954,14 @@ export function buildGenericPattern(config: T.GenericPattern.Config): T.GenericP
 		TSKindId.TypeArguments
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'generic_pattern', { name: _name, typeArguments: _type_arguments });
+	if (handle !== undefined) admitChildren(handle, 'generic_pattern', { type: _type, typeArguments: _type_arguments });
 	const node = {
 		$type: TSKindId.GenericPattern as const,
-		_name,
+		_type,
 		_type_arguments,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		name: objectGenericPattern$name,
+		type: objectGenericPattern$type,
 		typeArguments: objectGenericPattern$typeArguments,
 		$render: objectRender,
 		toString: handleToString,
@@ -11964,7 +11976,7 @@ export function buildGenericPattern(config: T.GenericPattern.Config): T.GenericP
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		name: objectGenericPattern$with$name,
+		type: objectGenericPattern$with$type,
 		typeArguments: objectGenericPattern$with$typeArguments,
 		[RECEIVER]: node
 	};
@@ -11976,9 +11988,9 @@ function buildGenericPattern$with(node: Held, setter: string, args: readonly unk
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.GenericPattern.Config;
 	switch (setter) {
-		case 'name':
+		case 'type':
 			return applySetter(args, (value: Admit<T.Identifier | T.ScopedIdentifier>) =>
-				rebuilt(node, handle, () => buildGenericPattern({ ...config, name: value }))
+				rebuilt(node, handle, () => buildGenericPattern({ ...config, type: value }))
 			);
 		case 'typeArguments':
 			return hoistedWith(
@@ -12022,15 +12034,15 @@ function buildGenericPattern$with(node: Held, setter: string, args: readonly unk
 	}
 	throw new Error(`generic_pattern has no $with.${setter}`);
 }
-export function objectGenericPattern$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
+export function objectGenericPattern$type(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_type');
 }
 const objectGenericPattern$typeArguments$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
 export function objectGenericPattern$typeArguments(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return hoistRead(objectSlot(this, '_type_arguments'), objectGenericPattern$typeArguments$hops, true);
 }
-export function objectGenericPattern$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
+export function objectGenericPattern$with$type(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'type', args);
 }
 export function objectGenericPattern$with$typeArguments(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'typeArguments', args);
@@ -20382,32 +20394,36 @@ export function objectDelimTokenTreeBrace$with$delimTokens(this: WithMembers, ..
 	return callSetter(this, 'delimTokens', args);
 }
 
-export function buildFieldPatternShorthand<NameSlot extends T.FieldPatternShorthand.Config['name']>(
-	config: RefusingConfig<T.FieldPatternShorthand.Config, { name: NameSlot }>
+export function buildFieldPatternShorthand<MemberSlot extends T.FieldPatternShorthand.Config['member']>(
+	config: RefusingConfig<T.FieldPatternShorthand.Config, { member: MemberSlot }>
 ): T.FieldPatternShorthand.Bound;
 export function buildFieldPatternShorthand(config: T.FieldPatternShorthand.Config): T.FieldPatternShorthand.Bound {
 	currentHandle()?.admit?.(TSKindId.FieldPatternShorthand, [config]);
 	const _by_reference = strictBooleanStorage(config.byReference);
 	const _mutable = strictBooleanStorage(config.mutable);
-	const _name = rejectReservedText(
-		config.name,
-		'FieldPatternShorthand.name',
+	const _member = rejectReservedText(
+		config.member,
+		'FieldPatternShorthand.member',
 		TSKindId.Identifier,
 		_reservedWordset_global
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'field_pattern_shorthand', { byReference: _by_reference, mutable: _mutable, name: _name });
+		admitChildren(handle, 'field_pattern_shorthand', {
+			byReference: _by_reference,
+			mutable: _mutable,
+			member: _member
+		});
 	const node = {
 		$type: TSKindId.FieldPatternShorthand as const,
 		_by_reference,
 		_mutable,
-		_name,
+		_member,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		byReference: objectFieldPatternShorthand$byReference,
 		mutable: objectFieldPatternShorthand$mutable,
-		name: objectFieldPatternShorthand$name,
+		member: objectFieldPatternShorthand$member,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -20423,7 +20439,7 @@ export function buildFieldPatternShorthand(config: T.FieldPatternShorthand.Confi
 	node.$with = {
 		byReference: objectFieldPatternShorthand$with$byReference,
 		mutable: objectFieldPatternShorthand$with$mutable,
-		name: objectFieldPatternShorthand$with$name,
+		member: objectFieldPatternShorthand$with$member,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -20442,9 +20458,9 @@ function buildFieldPatternShorthand$with(node: Held, setter: string, args: reado
 			return applySetter(args, (value?: Admit<NonNullable<T.FieldPatternShorthand.Config>['mutable']>) =>
 				rebuilt(node, handle, () => buildFieldPatternShorthand({ ...config, mutable: value }))
 			);
-		case 'name':
+		case 'member':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildFieldPatternShorthand({ ...config, name: value }))
+				rebuilt(node, handle, () => buildFieldPatternShorthand({ ...config, member: value }))
 			);
 	}
 	throw new Error(`field_pattern_shorthand has no $with.${setter}`);
@@ -20455,8 +20471,8 @@ export function objectFieldPatternShorthand$byReference(this: Held & Readonly<Re
 export function objectFieldPatternShorthand$mutable(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._mutable;
 }
-export function objectFieldPatternShorthand$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
+export function objectFieldPatternShorthand$member(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_member');
 }
 export function objectFieldPatternShorthand$with$byReference(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'byReference', args);
@@ -20464,21 +20480,26 @@ export function objectFieldPatternShorthand$with$byReference(this: WithMembers, 
 export function objectFieldPatternShorthand$with$mutable(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'mutable', args);
 }
-export function objectFieldPatternShorthand$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
+export function objectFieldPatternShorthand$with$member(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'member', args);
 }
 
 export function buildFieldPatternNamed<
-	NameSlot extends T.FieldPatternNamed.Config['name'],
+	MemberSlot extends T.FieldPatternNamed.Config['member'],
 	PatternSlot extends T.FieldPatternNamed.Config['pattern']
 >(
-	config: RefusingConfig<T.FieldPatternNamed.Config, { name: NameSlot; pattern: PatternSlot }>
+	config: RefusingConfig<T.FieldPatternNamed.Config, { member: MemberSlot; pattern: PatternSlot }>
 ): T.FieldPatternNamed.Bound;
 export function buildFieldPatternNamed(config: T.FieldPatternNamed.Config): T.FieldPatternNamed.Bound {
 	currentHandle()?.admit?.(TSKindId.FieldPatternNamed, [config]);
 	const _by_reference = strictBooleanStorage(config.byReference);
 	const _mutable = strictBooleanStorage(config.mutable);
-	const _name = rejectReservedText(config.name, 'FieldPatternNamed.name', TSKindId.Identifier, _reservedWordset_global);
+	const _member = rejectReservedText(
+		config.member,
+		'FieldPatternNamed.member',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
 	const _pattern = rejectReservedText(
 		kindIdStorage<NonNullable<T.FieldPatternNamed['_pattern']>>(config.pattern),
 		'FieldPatternNamed.pattern',
@@ -20490,20 +20511,20 @@ export function buildFieldPatternNamed(config: T.FieldPatternNamed.Config): T.Fi
 		admitChildren(handle, 'field_pattern_named', {
 			byReference: _by_reference,
 			mutable: _mutable,
-			name: _name,
+			member: _member,
 			pattern: _pattern
 		});
 	const node = {
 		$type: TSKindId.FieldPatternNamed as const,
 		_by_reference,
 		_mutable,
-		_name,
+		_member,
 		_pattern,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		byReference: objectFieldPatternNamed$byReference,
 		mutable: objectFieldPatternNamed$mutable,
-		name: objectFieldPatternNamed$name,
+		member: objectFieldPatternNamed$member,
 		pattern: objectFieldPatternNamed$pattern,
 		$render: objectRender,
 		toString: handleToString,
@@ -20520,7 +20541,7 @@ export function buildFieldPatternNamed(config: T.FieldPatternNamed.Config): T.Fi
 	node.$with = {
 		byReference: objectFieldPatternNamed$with$byReference,
 		mutable: objectFieldPatternNamed$with$mutable,
-		name: objectFieldPatternNamed$with$name,
+		member: objectFieldPatternNamed$with$member,
 		pattern: objectFieldPatternNamed$with$pattern,
 		[RECEIVER]: node
 	};
@@ -20540,9 +20561,9 @@ function buildFieldPatternNamed$with(node: Held, setter: string, args: readonly 
 			return applySetter(args, (value?: Admit<NonNullable<T.FieldPatternNamed.Config>['mutable']>) =>
 				rebuilt(node, handle, () => buildFieldPatternNamed({ ...config, mutable: value }))
 			);
-		case 'name':
+		case 'member':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildFieldPatternNamed({ ...config, name: value }))
+				rebuilt(node, handle, () => buildFieldPatternNamed({ ...config, member: value }))
 			);
 		case 'pattern':
 			return applySetter(args, (value: Admit<NonNullable<T.FieldPatternNamed.Config>['pattern']>) =>
@@ -20557,8 +20578,8 @@ export function objectFieldPatternNamed$byReference(this: Held & Readonly<Record
 export function objectFieldPatternNamed$mutable(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._mutable;
 }
-export function objectFieldPatternNamed$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
+export function objectFieldPatternNamed$member(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_member');
 }
 export function objectFieldPatternNamed$pattern(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_pattern');
@@ -20569,8 +20590,8 @@ export function objectFieldPatternNamed$with$byReference(this: WithMembers, ...a
 export function objectFieldPatternNamed$with$mutable(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'mutable', args);
 }
-export function objectFieldPatternNamed$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
+export function objectFieldPatternNamed$with$member(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'member', args);
 }
 export function objectFieldPatternNamed$with$pattern(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'pattern', args);
@@ -24333,27 +24354,22 @@ export function objectQualifiedIdentifier$with$name(this: WithMembers, ...args: 
 export const buildCrateVisibilityModifier: TSKindId.CrateVisibilityModifier = TSKindId.CrateVisibilityModifier;
 
 export function buildMacroType<
-	FunctionSlot extends T.MacroType.Config['function'],
+	CalleeSlot extends T.MacroType.Config['callee'],
 	ArgumentsSlot extends T.MacroType.Config['arguments']
->(config: RefusingConfig<T.MacroType.Config, { function: FunctionSlot; arguments: ArgumentsSlot }>): T.MacroType.Bound;
+>(config: RefusingConfig<T.MacroType.Config, { callee: CalleeSlot; arguments: ArgumentsSlot }>): T.MacroType.Bound;
 export function buildMacroType(config: T.MacroType.Config): T.MacroType.Bound {
 	currentHandle()?.admit?.(TSKindId.MacroType, [config]);
-	const _function = rejectReservedText(
-		config.function,
-		'MacroType.function',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
+	const _callee = rejectReservedText(config.callee, 'MacroType.callee', TSKindId.Identifier, _reservedWordset_global);
 	const _arguments = config.arguments;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'macro_type', { function: _function, arguments: _arguments });
+	if (handle !== undefined) admitChildren(handle, 'macro_type', { callee: _callee, arguments: _arguments });
 	const node = {
 		$type: TSKindId.MacroType as const,
-		_function,
+		_callee,
 		_arguments,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		function: objectMacroType$function,
+		callee: objectMacroType$callee,
 		arguments: objectMacroType$arguments,
 		$render: objectRender,
 		toString: handleToString,
@@ -24367,7 +24383,7 @@ export function buildMacroType(config: T.MacroType.Config): T.MacroType.Bound {
 		[WITH]: buildMacroType$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { function: objectMacroType$with$function, arguments: objectMacroType$with$arguments, [RECEIVER]: node };
+	node.$with = { callee: objectMacroType$with$callee, arguments: objectMacroType$with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.MacroType.Bound;
 }
@@ -24376,9 +24392,9 @@ function buildMacroType$with(node: Held, setter: string, args: readonly unknown[
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.MacroType.Config;
 	switch (setter) {
-		case 'function':
+		case 'callee':
 			return applySetter(args, (value: Admit<T.ScopedIdentifier | T.Identifier>) =>
-				rebuilt(node, handle, () => buildMacroType({ ...config, function: value }))
+				rebuilt(node, handle, () => buildMacroType({ ...config, callee: value }))
 			);
 		case 'arguments':
 			return applySetter(args, (value: Admit<T.DelimTokenTree>) =>
@@ -24387,14 +24403,14 @@ function buildMacroType$with(node: Held, setter: string, args: readonly unknown[
 	}
 	throw new Error(`macro_type has no $with.${setter}`);
 }
-export function objectMacroType$function(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_function');
+export function objectMacroType$callee(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_callee');
 }
 export function objectMacroType$arguments(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_arguments');
 }
-export function objectMacroType$with$function(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'function', args);
+export function objectMacroType$with$callee(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'callee', args);
 }
 export function objectMacroType$with$arguments(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'arguments', args);
@@ -24537,29 +24553,29 @@ export function objectConstPattern$with$body(this: WithMembers, ...args: unknown
 }
 
 export function buildMacroPattern<
-	FunctionSlot extends T.MacroPattern.Config['function'],
+	CalleeSlot extends T.MacroPattern.Config['callee'],
 	ArgumentsSlot extends T.MacroPattern.Config['arguments']
 >(
-	config: RefusingConfig<T.MacroPattern.Config, { function: FunctionSlot; arguments: ArgumentsSlot }>
+	config: RefusingConfig<T.MacroPattern.Config, { callee: CalleeSlot; arguments: ArgumentsSlot }>
 ): T.MacroPattern.Bound;
 export function buildMacroPattern(config: T.MacroPattern.Config): T.MacroPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.MacroPattern, [config]);
-	const _function = rejectReservedText(
-		config.function,
-		'MacroPattern.function',
+	const _callee = rejectReservedText(
+		config.callee,
+		'MacroPattern.callee',
 		TSKindId.Identifier,
 		_reservedWordset_global
 	);
 	const _arguments = config.arguments;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'macro_pattern', { function: _function, arguments: _arguments });
+	if (handle !== undefined) admitChildren(handle, 'macro_pattern', { callee: _callee, arguments: _arguments });
 	const node = {
 		$type: TSKindId.MacroPattern as const,
-		_function,
+		_callee,
 		_arguments,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		function: objectMacroPattern$function,
+		callee: objectMacroPattern$callee,
 		arguments: objectMacroPattern$arguments,
 		$render: objectRender,
 		toString: handleToString,
@@ -24574,7 +24590,7 @@ export function buildMacroPattern(config: T.MacroPattern.Config): T.MacroPattern
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		function: objectMacroPattern$with$function,
+		callee: objectMacroPattern$with$callee,
 		arguments: objectMacroPattern$with$arguments,
 		[RECEIVER]: node
 	};
@@ -24586,9 +24602,9 @@ function buildMacroPattern$with(node: Held, setter: string, args: readonly unkno
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.MacroPattern.Config;
 	switch (setter) {
-		case 'function':
+		case 'callee':
 			return applySetter(args, (value: Admit<T.ScopedIdentifier | T.Identifier>) =>
-				rebuilt(node, handle, () => buildMacroPattern({ ...config, function: value }))
+				rebuilt(node, handle, () => buildMacroPattern({ ...config, callee: value }))
 			);
 		case 'arguments':
 			return applySetter(args, (value: Admit<T.DelimTokenTree>) =>
@@ -24597,14 +24613,14 @@ function buildMacroPattern$with(node: Held, setter: string, args: readonly unkno
 	}
 	throw new Error(`macro_pattern has no $with.${setter}`);
 }
-export function objectMacroPattern$function(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_function');
+export function objectMacroPattern$callee(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_callee');
 }
 export function objectMacroPattern$arguments(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_arguments');
 }
-export function objectMacroPattern$with$function(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'function', args);
+export function objectMacroPattern$with$callee(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'callee', args);
 }
 export function objectMacroPattern$with$arguments(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'arguments', args);

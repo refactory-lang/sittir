@@ -6,6 +6,6 @@ export namespace Expression {
 		readonly $path: K;
 		readonly object: Slot<G, K, 'object', V.Expression.AnyWithType<G>>;
 		readonly typeArguments?: Slot<G, K, 'typeArguments', V.Type.AnyWithTypeArgument<G>>[];
-		readonly name: Slot<G, K, 'name', V.Identifier.Any<G>>;
+		readonly method: Slot<G, K, 'method', V.Identifier.Any<G>>;
 	}
 }

@@ -4256,10 +4256,13 @@
       "members": [
         {
           "type": "FIELD",
-          "name": "name",
+          "name": "associated_type",
           "content": {
             "type": "SYMBOL",
             "name": "_type_identifier"
+          },
+          "annotations": {
+            "fieldSource": "override"
           }
         },
         {
@@ -5026,7 +5029,7 @@
       "members": [
         {
           "type": "FIELD",
-          "name": "function",
+          "name": "callee",
           "content": {
             "type": "CHOICE",
             "members": [
@@ -6263,7 +6266,7 @@
       "members": [
         {
           "type": "FIELD",
-          "name": "name",
+          "name": "type",
           "content": {
             "type": "CHOICE",
             "members": [
@@ -6285,6 +6288,9 @@
                 "name": "generic_type_with_turbofish"
               }
             ]
+          },
+          "annotations": {
+            "fieldSource": "override"
           }
         },
         {
@@ -7554,7 +7560,7 @@
       "members": [
         {
           "type": "FIELD",
-          "name": "name",
+          "name": "type",
           "content": {
             "type": "CHOICE",
             "members": [
@@ -14143,12 +14149,13 @@
         },
         {
           "type": "FIELD",
-          "name": "name",
+          "name": "member",
           "content": {
             "type": "SYMBOL",
             "name": "identifier"
           },
           "annotations": {
+            "fieldSource": "override",
             "variantOf": "field_pattern",
             "definedBy": "enrich"
           }
@@ -14204,10 +14211,13 @@
           "members": [
             {
               "type": "FIELD",
-              "name": "name",
+              "name": "member",
               "content": {
                 "type": "SYMBOL",
                 "name": "_field_identifier"
+              },
+              "annotations": {
+                "fieldSource": "override"
               }
             },
             {

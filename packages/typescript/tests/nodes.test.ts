@@ -834,7 +834,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('delegate.new builds the parent', () => {
-			const node = ir.yieldExpression.delegate.new({ function: TSKindId.Undefined as never });
+			const node = ir.yieldExpression.delegate.new({ callee: TSKindId.Undefined as never });
 			expect(node.$type).toBe(TSKindId.YieldExpression);
 			expect((node as any).expression()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
@@ -1175,12 +1175,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('new_expression', () => {
 		it('factory produces correct type', () => {
-			const node = ir.newExpression({ function: TSKindId.Undefined as never });
+			const node = ir.newExpression({ callee: TSKindId.Undefined as never });
 			expect(node.$type).toBe(TSKindId.NewExpression);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.newExpression({ function: TSKindId.Undefined as never });
+			const node = ir.newExpression({ callee: TSKindId.Undefined as never });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -4002,7 +4002,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('call_expression_call', () => {
 		it('factory produces correct type', () => {
 			const node = ir.callExpressionCall({
-				function: TSKindId.Import as never,
+				callee: TSKindId.Import as never,
 				arguments: [TSKindId.Undefined as never]
 			});
 			expect(node.$type).toBe(TSKindId.CallExpressionCall);
@@ -4010,7 +4010,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.callExpressionCall({
-				function: TSKindId.Import as never,
+				callee: TSKindId.Import as never,
 				arguments: [TSKindId.Undefined as never]
 			});
 			const rendered = node.$render!();
@@ -4021,7 +4021,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('call_expression_template_call', () => {
 		it('factory produces correct type', () => {
 			const node = ir.callExpressionTemplateCall({
-				function: TSKindId.Undefined as never,
+				callee: TSKindId.Undefined as never,
 				arguments: [{ $type: TSKindId.TemplateChars, text: 'test' } as never]
 			});
 			expect(node.$type).toBe(TSKindId.CallExpressionTemplateCall);
@@ -4029,7 +4029,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.callExpressionTemplateCall({
-				function: TSKindId.Undefined as never,
+				callee: TSKindId.Undefined as never,
 				arguments: [{ $type: TSKindId.TemplateChars, text: 'test' } as never]
 			});
 			const rendered = node.$render!();
@@ -4040,7 +4040,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('call_expression_member', () => {
 		it('factory produces correct type', () => {
 			const node = ir.callExpressionMember({
-				function: TSKindId.Undefined as never,
+				callee: TSKindId.Undefined as never,
 				arguments: [TSKindId.Undefined as never]
 			});
 			expect(node.$type).toBe(TSKindId.CallExpressionMember);
@@ -4048,7 +4048,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.callExpressionMember({
-				function: TSKindId.Undefined as never,
+				callee: TSKindId.Undefined as never,
 				arguments: [TSKindId.Undefined as never]
 			});
 			const rendered = node.$render!();

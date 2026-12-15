@@ -5563,31 +5563,31 @@ function withKeyValuePattern(node: object, setter: string, args: readonly unknow
 }
 
 export function buildKeywordPattern<
-	NameSlot extends T.KeywordPattern.Config['name'],
+	MemberSlot extends T.KeywordPattern.Config['member'],
 	PatternSlot extends T.KeywordPattern.Config['pattern']
 >(
 	config: RefusingConfig<
 		WidenSlots<T.KeywordPattern.Config, { pattern: Admit<T.SimplePattern> }>,
-		{ name: NameSlot; pattern: PatternSlot }
+		{ member: MemberSlot; pattern: PatternSlot }
 	>
 ): T.KeywordPattern.Bound;
 export function buildKeywordPattern(
 	config: WidenSlots<T.KeywordPattern.Config, { pattern: Admit<T.SimplePattern> }>
 ): T.KeywordPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.KeywordPattern, [config]);
-	const _name = config.name;
+	const _member = config.member;
 	const _pattern = admitSplicedEnvelope<NonNullable<T.KeywordPattern['_pattern']>>(
 		kindIdStorage<NonNullable<T.KeywordPattern['_pattern']>>(config.pattern),
 		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
 		'KeywordPattern.pattern'
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'keyword_pattern', { name: _name, pattern: _pattern });
+	if (handle !== undefined) admitChildren(handle, 'keyword_pattern', { member: _member, pattern: _pattern });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.KeywordPattern as const, { _name, _pattern });
+	handle?.verifyStored?.(TSKindId.KeywordPattern as const, { _member, _pattern });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.KeywordPattern as const);
-		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 2, _member);
 		storeCell(arena, record, 3, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.KeywordPattern.Bound;
@@ -5599,19 +5599,19 @@ function buildKeywordPattern$patch(
 	config: WidenSlots<T.KeywordPattern.Config, { pattern: Admit<T.SimplePattern> }>
 ): T.KeywordPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.KeywordPattern, [config]);
-	const _name = config.name;
+	const _member = config.member;
 	const _pattern = admitSplicedEnvelope<NonNullable<T.KeywordPattern['_pattern']>>(
 		kindIdStorage<NonNullable<T.KeywordPattern['_pattern']>>(config.pattern),
 		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
 		'KeywordPattern.pattern'
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'keyword_pattern', { name: _name, pattern: _pattern });
+	if (handle !== undefined) admitChildren(handle, 'keyword_pattern', { member: _member, pattern: _pattern });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.KeywordPattern as const, { _name, _pattern });
+	handle?.verifyStored?.(TSKindId.KeywordPattern as const, { _member, _pattern });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.KeywordPattern as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'member', _member));
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'pattern', _pattern));
 		const node = arena.view(record);
 		return node as unknown as T.KeywordPattern.Bound;
@@ -5619,27 +5619,27 @@ function buildKeywordPattern$patch(
 }
 function buildKeywordPattern$set(
 	source: object,
-	...[slot, input]: ['name', Partial<T.KeywordPattern.Config>] | ['pattern', Partial<T.KeywordPattern.Config>]
+	...[slot, input]: ['member', Partial<T.KeywordPattern.Config>] | ['pattern', Partial<T.KeywordPattern.Config>]
 ): T.KeywordPattern.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'name':
+			case 'member':
 			case 'pattern':
 				return buildKeywordPattern$patch(source, { ...(inputs.config as T.KeywordPattern.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'name': {
+		case 'member': {
 			const config = input;
-			const _name = config.name;
+			const _member = config.member;
 			return setSlot(
 				source,
 				TSKindId.KeywordPattern as const,
 				'keyword_pattern',
 				0,
-				'name',
-				_name
+				'member',
+				_member
 			) as unknown as T.KeywordPattern.Bound;
 		}
 		case 'pattern': {
@@ -5663,9 +5663,9 @@ function buildKeywordPattern$set(
 function withKeywordPattern(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'name':
+		case 'member':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildKeywordPattern$set(node, 'name', { name: value }))
+				rebuilt(node, handle, () => buildKeywordPattern$set(node, 'member', { member: value }))
 			);
 		case 'pattern':
 			return applySetter(args, (value: Admit<NonNullable<T.KeywordPattern.Config>['pattern']>) =>
@@ -7727,21 +7727,20 @@ function withSlice(node: object, setter: string, args: readonly unknown[]): unkn
 
 export const buildEllipsis: TSKindId.Ellipsis = TSKindId.Ellipsis;
 
-export function buildCall<
-	FunctionSlot extends T.Call.Config['function'],
-	ArgumentsSlot extends T.Call.Config['arguments']
->(config: RefusingConfig<T.Call.Config, { function: FunctionSlot; arguments: ArgumentsSlot }>): T.Call.Bound;
+export function buildCall<CalleeSlot extends T.Call.Config['callee'], ArgumentsSlot extends T.Call.Config['arguments']>(
+	config: RefusingConfig<T.Call.Config, { callee: CalleeSlot; arguments: ArgumentsSlot }>
+): T.Call.Bound;
 export function buildCall(config: T.Call.Config): T.Call.Bound {
 	currentHandle()?.admit?.(TSKindId.Call, [config]);
-	const _function = kindIdStorage<NonNullable<T.Call['_function']>>(config.function);
+	const _callee = kindIdStorage<NonNullable<T.Call['_callee']>>(config.callee);
 	const _arguments = config.arguments;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'call', { function: _function, arguments: _arguments });
+	if (handle !== undefined) admitChildren(handle, 'call', { callee: _callee, arguments: _arguments });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.Call as const, { _function, _arguments });
+	handle?.verifyStored?.(TSKindId.Call as const, { _callee, _arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Call as const);
-		storeCell(arena, record, 2, _function);
+		storeCell(arena, record, 2, _callee);
 		storeCell(arena, record, 3, _arguments);
 		const node = arena.view(record);
 		return node as unknown as T.Call.Bound;
@@ -7750,15 +7749,15 @@ export function buildCall(config: T.Call.Config): T.Call.Bound {
 
 function buildCall$patch(source: object, config: T.Call.Config): T.Call.Bound {
 	currentHandle()?.admit?.(TSKindId.Call, [config]);
-	const _function = kindIdStorage<NonNullable<T.Call['_function']>>(config.function);
+	const _callee = kindIdStorage<NonNullable<T.Call['_callee']>>(config.callee);
 	const _arguments = config.arguments;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'call', { function: _function, arguments: _arguments });
+	if (handle !== undefined) admitChildren(handle, 'call', { callee: _callee, arguments: _arguments });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.Call as const, { _function, _arguments });
+	handle?.verifyStored?.(TSKindId.Call as const, { _callee, _arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Call as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'function', _function));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'callee', _callee));
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'arguments', _arguments));
 		const node = arena.view(record);
 		return node as unknown as T.Call.Bound;
@@ -7766,21 +7765,21 @@ function buildCall$patch(source: object, config: T.Call.Config): T.Call.Bound {
 }
 function buildCall$set(
 	source: object,
-	...[slot, input]: ['function', Partial<T.Call.Config>] | ['arguments', Partial<T.Call.Config>]
+	...[slot, input]: ['callee', Partial<T.Call.Config>] | ['arguments', Partial<T.Call.Config>]
 ): T.Call.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'function':
+			case 'callee':
 			case 'arguments':
 				return buildCall$patch(source, { ...(inputs.config as T.Call.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'function': {
+		case 'callee': {
 			const config = input;
-			const _function = kindIdStorage<NonNullable<T.Call['_function']>>(config.function);
-			return setSlot(source, TSKindId.Call as const, 'call', 0, 'function', _function) as unknown as T.Call.Bound;
+			const _callee = kindIdStorage<NonNullable<T.Call['_callee']>>(config.callee);
+			return setSlot(source, TSKindId.Call as const, 'call', 0, 'callee', _callee) as unknown as T.Call.Bound;
 		}
 		case 'arguments': {
 			const config = input;
@@ -7792,9 +7791,9 @@ function buildCall$set(
 function withCall(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'function':
-			return applySetter(args, (value: Admit<NonNullable<T.Call.Config>['function']>) =>
-				rebuilt(node, handle, () => buildCall$set(node, 'function', { function: value }))
+		case 'callee':
+			return applySetter(args, (value: Admit<NonNullable<T.Call.Config>['callee']>) =>
+				rebuilt(node, handle, () => buildCall$set(node, 'callee', { callee: value }))
 			);
 		case 'arguments':
 			return applySetter(args, (value: Admit<T.GeneratorExpression | T.ArgumentList>) =>
@@ -8428,20 +8427,22 @@ function withMemberType(node: object, setter: string, args: readonly unknown[]):
 }
 
 export function buildKeywordArgument<
-	NameSlot extends T.KeywordArgument.Config['name'],
+	ParameterSlot extends T.KeywordArgument.Config['parameter'],
 	ValueSlot extends T.KeywordArgument.Config['value']
->(config: RefusingConfig<T.KeywordArgument.Config, { name: NameSlot; value: ValueSlot }>): T.KeywordArgument.Bound;
+>(
+	config: RefusingConfig<T.KeywordArgument.Config, { parameter: ParameterSlot; value: ValueSlot }>
+): T.KeywordArgument.Bound;
 export function buildKeywordArgument(config: T.KeywordArgument.Config): T.KeywordArgument.Bound {
 	currentHandle()?.admit?.(TSKindId.KeywordArgument, [config]);
-	const _name = config.name;
+	const _parameter = config.parameter;
 	const _value = kindIdStorage<NonNullable<T.KeywordArgument['_value']>>(config.value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'keyword_argument', { name: _name, value: _value });
+	if (handle !== undefined) admitChildren(handle, 'keyword_argument', { parameter: _parameter, value: _value });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.KeywordArgument as const, { _name, _value });
+	handle?.verifyStored?.(TSKindId.KeywordArgument as const, { _parameter, _value });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.KeywordArgument as const);
-		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 2, _parameter);
 		storeCell(arena, record, 3, _value);
 		const node = arena.view(record);
 		return node as unknown as T.KeywordArgument.Bound;
@@ -8450,15 +8451,15 @@ export function buildKeywordArgument(config: T.KeywordArgument.Config): T.Keywor
 
 function buildKeywordArgument$patch(source: object, config: T.KeywordArgument.Config): T.KeywordArgument.Bound {
 	currentHandle()?.admit?.(TSKindId.KeywordArgument, [config]);
-	const _name = config.name;
+	const _parameter = config.parameter;
 	const _value = kindIdStorage<NonNullable<T.KeywordArgument['_value']>>(config.value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'keyword_argument', { name: _name, value: _value });
+	if (handle !== undefined) admitChildren(handle, 'keyword_argument', { parameter: _parameter, value: _value });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.KeywordArgument as const, { _name, _value });
+	handle?.verifyStored?.(TSKindId.KeywordArgument as const, { _parameter, _value });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.KeywordArgument as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'parameter', _parameter));
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'value', _value));
 		const node = arena.view(record);
 		return node as unknown as T.KeywordArgument.Bound;
@@ -8466,27 +8467,27 @@ function buildKeywordArgument$patch(source: object, config: T.KeywordArgument.Co
 }
 function buildKeywordArgument$set(
 	source: object,
-	...[slot, input]: ['name', Partial<T.KeywordArgument.Config>] | ['value', Partial<T.KeywordArgument.Config>]
+	...[slot, input]: ['parameter', Partial<T.KeywordArgument.Config>] | ['value', Partial<T.KeywordArgument.Config>]
 ): T.KeywordArgument.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'name':
+			case 'parameter':
 			case 'value':
 				return buildKeywordArgument$patch(source, { ...(inputs.config as T.KeywordArgument.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'name': {
+		case 'parameter': {
 			const config = input;
-			const _name = config.name;
+			const _parameter = config.parameter;
 			return setSlot(
 				source,
 				TSKindId.KeywordArgument as const,
 				'keyword_argument',
 				0,
-				'name',
-				_name
+				'parameter',
+				_parameter
 			) as unknown as T.KeywordArgument.Bound;
 		}
 		case 'value': {
@@ -8506,9 +8507,9 @@ function buildKeywordArgument$set(
 function withKeywordArgument(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'name':
+		case 'parameter':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildKeywordArgument$set(node, 'name', { name: value }))
+				rebuilt(node, handle, () => buildKeywordArgument$set(node, 'parameter', { parameter: value }))
 			);
 		case 'value':
 			return applySetter(args, (value: Admit<NonNullable<T.KeywordArgument.Config>['value']>) =>
@@ -20835,7 +20836,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, 3, 1, 1, 0, '_value']
 		],
 		194: [
-			[2, 2, 1, 1, 0, '_name'],
+			[2, 2, 1, 1, 0, '_member'],
 			[3, 3, 1, 3, 0, '_pattern']
 		],
 		195: [
@@ -20920,7 +20921,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[4, 4, 1, 1, 0, '_step']
 		],
 		228: [
-			[2, 2, 1, 3, 0, '_function'],
+			[2, 2, 1, 3, 0, '_callee'],
 			[3, 3, 1, 1, 0, '_arguments']
 		],
 		229: [
@@ -20943,7 +20944,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, 3, 1, 1, 0, '_name']
 		],
 		236: [
-			[2, 2, 1, 1, 0, '_name'],
+			[2, 2, 1, 1, 0, '_parameter'],
 			[3, 3, 1, 3, 0, '_value']
 		],
 		237: [[2, 2, 1, 1, 0, '_elements']],

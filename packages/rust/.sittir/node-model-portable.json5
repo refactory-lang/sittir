@@ -1166,7 +1166,7 @@
           ]
         },
         {
-          "name": "scope",
+          "name": "module",
           "route": "nested",
           "via": [
             {
@@ -2369,7 +2369,7 @@
       ],
       "slots": [
         {
-          "name": "function",
+          "name": "callee",
           "route": "slot",
           "slot": "function",
           "except": [
@@ -2405,7 +2405,7 @@
           ]
         },
         {
-          "name": "function",
+          "name": "callee",
           "route": "nested",
           "via": [
             {
@@ -3875,7 +3875,7 @@
           ]
         },
         {
-          "name": "scope",
+          "name": "module",
           "route": "nested",
           "via": [
             {
@@ -4848,7 +4848,7 @@
           ]
         },
         {
-          "name": "scope",
+          "name": "module",
           "route": "nested",
           "via": [
             {
@@ -6493,7 +6493,7 @@
           ]
         },
         {
-          "name": "scope",
+          "name": "module",
           "route": "nested",
           "via": [
             {
@@ -7231,7 +7231,7 @@
           ]
         },
         {
-          "name": "scope",
+          "name": "module",
           "route": "nested",
           "via": [
             {
@@ -7867,7 +7867,7 @@
           ]
         },
         {
-          "name": "scope",
+          "name": "module",
           "route": "nested",
           "via": [
             {
@@ -8073,13 +8073,13 @@
           "flag": true
         },
         {
-          "name": "name",
+          "name": "member",
           "route": "slot",
-          "slot": "name",
+          "slot": "member",
           "path": [
             {
               "owner": "field_pattern_named",
-              "slot": "name"
+              "slot": "member"
             }
           ]
         },
@@ -8134,13 +8134,13 @@
           "flag": true
         },
         {
-          "name": "name",
+          "name": "member",
           "route": "slot",
-          "slot": "name",
+          "slot": "member",
           "path": [
             {
               "owner": "field_pattern_shorthand",
-              "slot": "name"
+              "slot": "member"
             }
           ]
         },
@@ -8928,7 +8928,7 @@
           ]
         },
         {
-          "name": "scope",
+          "name": "module",
           "route": "nested",
           "via": [
             {
@@ -9731,7 +9731,7 @@
           ]
         },
         {
-          "name": "scope",
+          "name": "module",
           "route": "nested",
           "via": [
             {
@@ -10313,13 +10313,13 @@
       ],
       "slots": [
         {
-          "name": "name",
+          "name": "type",
           "route": "slot",
-          "slot": "name",
+          "slot": "type",
           "path": [
             {
               "owner": "generic_pattern",
-              "slot": "name"
+              "slot": "type"
             }
           ]
         },
@@ -11610,13 +11610,13 @@
       ],
       "slots": [
         {
-          "name": "function",
+          "name": "callee",
           "route": "slot",
-          "slot": "function",
+          "slot": "callee",
           "path": [
             {
               "owner": "macro_invocation",
-              "slot": "function"
+              "slot": "callee"
             }
           ]
         },
@@ -11646,13 +11646,13 @@
       ],
       "slots": [
         {
-          "name": "function",
+          "name": "callee",
           "route": "slot",
-          "slot": "function",
+          "slot": "callee",
           "path": [
             {
               "owner": "macro_pattern",
-              "slot": "function"
+              "slot": "callee"
             }
           ]
         },
@@ -11728,13 +11728,13 @@
       ],
       "slots": [
         {
-          "name": "function",
+          "name": "callee",
           "route": "slot",
-          "slot": "function",
+          "slot": "callee",
           "path": [
             {
               "owner": "macro_type",
-              "slot": "function"
+              "slot": "callee"
             }
           ]
         },
@@ -12712,7 +12712,7 @@
           ]
         },
         {
-          "name": "scope",
+          "name": "module",
           "route": "nested",
           "via": [
             {
@@ -13384,7 +13384,7 @@
           ]
         },
         {
-          "name": "scope",
+          "name": "module",
           "route": "nested",
           "via": [
             {
@@ -13927,7 +13927,7 @@
           ]
         },
         {
-          "name": "scope",
+          "name": "module",
           "route": "nested",
           "via": [
             {
@@ -16268,7 +16268,7 @@
           ]
         },
         {
-          "name": "scope",
+          "name": "module",
           "route": "nested",
           "via": [
             {
@@ -17054,7 +17054,7 @@
           "spelled": true
         },
         {
-          "name": "scope",
+          "name": "module",
           "route": "nested",
           "via": [
             {
@@ -17251,13 +17251,13 @@
       ],
       "slots": [
         {
-          "name": "name",
+          "name": "type",
           "route": "slot",
-          "slot": "name",
+          "slot": "type",
           "path": [
             {
               "owner": "struct_expression",
-              "slot": "name"
+              "slot": "type"
             }
           ]
         },
@@ -17783,7 +17783,7 @@
           ]
         },
         {
-          "name": "scope",
+          "name": "module",
           "route": "nested",
           "via": [
             {
@@ -18355,7 +18355,7 @@
           ]
         },
         {
-          "name": "scope",
+          "name": "module",
           "route": "nested",
           "via": [
             {
@@ -18905,7 +18905,7 @@
           ]
         },
         {
-          "name": "scope",
+          "name": "module",
           "route": "nested",
           "via": [
             {
@@ -19967,7 +19967,7 @@
           ]
         },
         {
-          "name": "scope",
+          "name": "module",
           "route": "nested",
           "via": [
             {
@@ -20437,13 +20437,13 @@
       ],
       "slots": [
         {
-          "name": "name",
+          "name": "associatedType",
           "route": "slot",
-          "slot": "name",
+          "slot": "associated_type",
           "path": [
             {
               "owner": "type_binding",
-              "slot": "name"
+              "slot": "associated_type"
             }
           ]
         },
@@ -21027,7 +21027,7 @@
           ]
         },
         {
-          "name": "scope",
+          "name": "module",
           "route": "nested",
           "via": [
             {
@@ -21870,7 +21870,7 @@
           ]
         },
         {
-          "name": "scope",
+          "name": "module",
           "route": "nested",
           "via": [
             {
@@ -22598,7 +22598,7 @@
           ]
         },
         {
-          "name": "scope",
+          "name": "module",
           "route": "nested",
           "via": [
             {
@@ -23002,7 +23002,7 @@
       ],
       "slots": [
         {
-          "name": "scope",
+          "name": "module",
           "route": "nested",
           "via": [
             {

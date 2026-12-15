@@ -180,15 +180,15 @@ export namespace Expression {
 		// claimed by prt
 		readonly $path: K;
 		readonly arguments?: Slot<G, K, 'arguments', V.Expression.AnyWithArgument<G>> | Slot<G, K, 'arguments', V.Expression.AnyWithArgument<G>>[];
-		readonly function?: Slot<G, K, 'function', V.Expression.Any<G> | string>;
+		readonly callee?: Slot<G, K, 'callee', V.Expression.Any<G> | string>;
 	}
 	export namespace Call {
-		export interface Member<G extends GrammarMap, K extends Under<'expression.call.member'> = 'expression.call.member'> extends SubKindOf<V.Expression.Call<G, K>, 'arguments' | 'function' | 'typeArguments'> {
+		export interface Member<G extends GrammarMap, K extends Under<'expression.call.member'> = 'expression.call.member'> extends SubKindOf<V.Expression.Call<G, K>, 'arguments' | 'callee' | 'typeArguments'> {
 			// claimed by prt
 			readonly $path: K;
 			readonly arguments:
 				Slot<G, K, 'arguments', V.Expression.AnyWithArgument<G>> | Slot<G, K, 'arguments', V.Expression.AnyWithArgument<G>>[];
-			readonly function: Slot<G, K, 'function', V.Expression.Any<G> | string>;
+			readonly callee: Slot<G, K, 'callee', V.Expression.Any<G> | string>;
 		}
 	}
 	export namespace Collection {

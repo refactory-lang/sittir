@@ -97,14 +97,14 @@ export function rebuildSpliceGenerated() {
 									name: rs.build.identifier("InvalidRange"),
 								}),
 								fields: [rs.build.fieldPatternShorthand({
-									name: rs.build.identifier("start"),
+									member: rs.build.identifier("start"),
 								}), rs.build.fieldPatternShorthand({
-									name: rs.build.identifier("end"),
+									member: rs.build.identifier("end"),
 								})],
 							}),
 							body: rs.build.block({
 								trailingExpression: rs.build.macroInvocation({
-									function: rs.build.identifier("write"),
+									callee: rs.build.identifier("write"),
 									arguments: rs.build.delimTokenTreeParen(rs.build.nonSpecialToken(rs.build.identifier("f")), rs.build.nonSpecialToken(rs.kinds.Comma), rs.build.nonSpecialToken(rs.build.stringLiteral({
 										stringOpen: rs.build.stringOpen("\""),
 										elements: [rs.build.stringContent("invalid edit range: start={start}, end={end}")],
@@ -118,13 +118,13 @@ export function rebuildSpliceGenerated() {
 									name: rs.build.identifier("OutOfBounds"),
 								}),
 								fields: [rs.build.fieldPatternShorthand({
-									name: rs.build.identifier("end"),
+									member: rs.build.identifier("end"),
 								}), rs.build.fieldPatternShorthand({
-									name: rs.build.identifier("source_len"),
+									member: rs.build.identifier("source_len"),
 								})],
 							}),
 							body: rs.build.macroInvocation({
-								function: rs.build.identifier("write"),
+								callee: rs.build.identifier("write"),
 								arguments: rs.build.delimTokenTreeParen(rs.build.nonSpecialToken(rs.build.identifier("f")), rs.build.nonSpecialToken(rs.kinds.Comma), rs.build.nonSpecialToken(rs.build.stringLiteral({
 									stringOpen: rs.build.stringOpen("\""),
 									elements: [rs.build.stringContent("edit out of bounds: end={end} > source length={source_len}")],
@@ -137,13 +137,13 @@ export function rebuildSpliceGenerated() {
 									name: rs.build.identifier("NonCharBoundary"),
 								}),
 								fields: [rs.build.fieldPatternShorthand({
-									name: rs.build.identifier("start"),
+									member: rs.build.identifier("start"),
 								}), rs.build.fieldPatternShorthand({
-									name: rs.build.identifier("end"),
+									member: rs.build.identifier("end"),
 								})],
 							}),
 							body: rs.build.macroInvocation({
-								function: rs.build.identifier("write"),
+								callee: rs.build.identifier("write"),
 								arguments: rs.build.delimTokenTreeParen(rs.build.nonSpecialToken(rs.build.identifier("f")), rs.build.nonSpecialToken(rs.kinds.Comma), rs.build.nonSpecialToken(rs.build.stringLiteral({
 									stringOpen: rs.build.stringOpen("\""),
 									elements: [rs.build.stringContent("edit range not at UTF-8 char boundary: start={start}, end={end}")],
@@ -215,7 +215,7 @@ export function rebuildSpliceGenerated() {
 								statements: [rs.build.expressionStatement.withSemi(rs.build.returnExpression(rs.build.callExpression({
 									function: rs.build.identifier("Err"),
 									arguments: rs.build.arguments(rs.build.structExpression({
-										name: rs.build.qualifiedIdentifier({
+										type: rs.build.qualifiedIdentifier({
 											qualifier: rs.build.identifier("SpliceError"),
 											name: rs.build.identifier("InvalidRange"),
 										}),
@@ -251,7 +251,7 @@ export function rebuildSpliceGenerated() {
 								statements: [rs.build.expressionStatement.withSemi(rs.build.returnExpression(rs.build.callExpression({
 									function: rs.build.identifier("Err"),
 									arguments: rs.build.arguments(rs.build.structExpression({
-										name: rs.build.qualifiedIdentifier({
+										type: rs.build.qualifiedIdentifier({
 											qualifier: rs.build.identifier("SpliceError"),
 											name: rs.build.identifier("OutOfBounds"),
 										}),
@@ -307,7 +307,7 @@ export function rebuildSpliceGenerated() {
 								statements: [rs.build.expressionStatement.withSemi(rs.build.returnExpression(rs.build.callExpression({
 									function: rs.build.identifier("Err"),
 									arguments: rs.build.arguments(rs.build.structExpression({
-										name: rs.build.qualifiedIdentifier({
+										type: rs.build.qualifiedIdentifier({
 											qualifier: rs.build.identifier("SpliceError"),
 											name: rs.build.identifier("NonCharBoundary"),
 										}),

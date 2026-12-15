@@ -78,27 +78,27 @@ const untexted = (owner: string, value: string): never => {
 const unnumbered = (owner: string, scalar: string): never => {
 	throw new Error(owner + ' builds no ' + scalar + ' number');
 };
-type argument_named$238_name$Item =
+type argument_named$238_parameter$Item =
 	| Text<JavaMap, 'identifier'>
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier'];
-const argument_named$238_name = (value: argument_named$238_name$Item) => {
+const argument_named$238_parameter = (value: argument_named$238_parameter$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('argument.named.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('argument.named.parameter', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1])) return value;
-		return unseated('argument.named.name', value);
+		return unseated('argument.named.parameter', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(value);
 		default:
-			return unbuilt('argument.named.name', value);
+			return unbuilt('argument.named.parameter', value);
 	}
 };
 type argument_named$238_value$Item =
@@ -21752,27 +21752,27 @@ const expression_call$192_arguments$item = (value: expression_call$192_arguments
 			return unbuilt('expression.call.arguments', value);
 	}
 };
-type expression_call$192_function$Item =
+type expression_call$192_callee$Item =
 	| Text<JavaMap, 'identifier'>
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier'];
-const expression_call$192_function = (value: expression_call$192_function$Item) => {
+const expression_call$192_callee = (value: expression_call$192_callee$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.call.function', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('expression.call.callee', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1])) return value;
-		return unseated('expression.call.function', value);
+		return unseated('expression.call.callee', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(value);
 		default:
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 	}
 };
 type expression_call_member$192_arguments$Item =
@@ -22638,19 +22638,19 @@ const expression_call_member$192_arguments$item = (value: expression_call_member
 			return unbuilt('expression.call.member.arguments', value);
 	}
 };
-type expression_call_member$192_function$Item =
+type expression_call_member$192_callee$Item =
 	| PathInput<JavaMap, 'expression.member'>
 	| JavaMap['nodes']['expression.member'];
-const expression_call_member$192_function = (value: expression_call_member$192_function$Item) => {
+const expression_call_member$192_callee = (value: expression_call_member$192_callee$Item) => {
 	if (typeof value === 'string') {
-		return untexted('expression.call.member.function', value);
+		return untexted('expression.call.member.callee', value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.call.member.function', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('expression.call.member.callee', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [319])) return value;
-		return unseated('expression.call.member.function', value);
+		return unseated('expression.call.member.callee', value);
 	}
 	if (spelledValueIs(value.property, 'super', false))
 		throw new Error('portable build: expression.member\'s property "super" builds only in its holder\'s object slot');
@@ -22658,7 +22658,7 @@ const expression_call_member$192_function = (value: expression_call_member$192_f
 		throw new Error(
 			'portable build: expression.member\'s property "this" builds only in its holder\'s alternative or arguments or array or body or condition or consequence or content or elements or expression or index or left or object or operand or right or statement or statements or templateProcessor or toplevelStatements or updates or value or variableInitializers slot'
 		);
-	return unbuilt('expression.call.member.function', value);
+	return unbuilt('expression.call.member.callee', value);
 };
 type expression_call_member$192_typeArguments$item$Item =
 	| 'boolean'
@@ -25648,12 +25648,12 @@ const expression_member$327_object = (value: expression_member$327_object$Item) 
 			return unbuilt('expression.member.object', value);
 	}
 };
-type expression_member_reference$194_name$Item =
+type expression_member_reference$194_method$Item =
 	| 'new'
 	| Text<JavaMap, 'identifier'>
 	| BuildInput<JavaMap, 'identifier'>
 	| JavaMap['nodes']['identifier'];
-const expression_member_reference$194_name = (value: expression_member_reference$194_name$Item) => {
+const expression_member_reference$194_method = (value: expression_member_reference$194_method$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'new':
@@ -25664,17 +25664,17 @@ const expression_member_reference$194_name = (value: expression_member_reference
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.member_reference.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('expression.member_reference.method', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 57])) return value;
-		return unseated('expression.member_reference.name', value);
+		return unseated('expression.member_reference.method', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(value);
 		default:
-			return unbuilt('expression.member_reference.name', value);
+			return unbuilt('expression.member_reference.method', value);
 	}
 };
 type expression_member_reference$194_object$Item =
@@ -28240,10 +28240,10 @@ const statement_throw$221_expression = (value: statement_throw$221_expression$It
 const argument_named$238 = (
 	input: PathInput<JavaMap, 'argument.named', 'named'>
 ): ReturnType<typeof b.elementValuePair> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'value']);
+	const unroutedSlot = unroutedIn(input, ['parameter', 'value']);
 	if (unroutedSlot !== undefined) return unrouted('argument.named', unroutedSlot);
 	return b.elementValuePair({
-		name: argument_named$238_name(input.name),
+		parameter: argument_named$238_parameter(input.parameter),
 		value: argument_named$238_value(input.value)
 	});
 };
@@ -28736,13 +28736,12 @@ const expression_binary_membership_instanceof$176 = (
 const expression_call$192 = (
 	input: PathInput<JavaMap, 'expression.call', 'call'>
 ): ReturnType<typeof b.methodInvocation> => {
-	const unroutedSlot = unroutedIn(input, ['arguments', 'function']);
+	const unroutedSlot = unroutedIn(input, ['arguments', 'callee']);
 	if (unroutedSlot !== undefined) return unrouted('expression.call', unroutedSlot);
 	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
 	const arguments$rest = (listed(input.arguments) ? input.arguments : []).slice(1);
 	return b.methodInvocation({
-		content:
-			input.function === undefined ? missing('expression.call.function') : expression_call$192_function(input.function),
+		content: input.callee === undefined ? missing('expression.call.callee') : expression_call$192_callee(input.callee),
 		arguments: listed(input.arguments)
 			? arguments$first === undefined
 				? b.argumentList()
@@ -28758,16 +28757,16 @@ const expression_call$192 = (
 const expression_call_member$192 = (
 	input: PathInput<JavaMap, 'expression.call.member', 'call.member'>
 ): ReturnType<typeof b.methodInvocation> => {
-	const unroutedSlot = unroutedIn(input, ['arguments', 'function', 'typeArguments']);
+	const unroutedSlot = unroutedIn(input, ['arguments', 'callee', 'typeArguments']);
 	if (unroutedSlot !== undefined) return unrouted('expression.call.member', unroutedSlot);
 	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
 	const arguments$rest = (listed(input.arguments) ? input.arguments : []).slice(1);
-	const function$given = input.function;
-	if (function$given === undefined || typeof function$given !== 'object' || isNode(function$given)) {
+	const callee$given = input.callee;
+	if (callee$given === undefined || typeof callee$given !== 'object' || isNode(callee$given)) {
 		if (!(input.typeArguments === undefined))
 			throw new Error('expression.call.member: no form of arm 192 takes the slots it states together');
 		return b.methodInvocation({
-			content: expression_call_member$192_function(input.function),
+			content: expression_call_member$192_callee(input.callee),
 			arguments: listed(input.arguments)
 				? arguments$first === undefined
 					? b.argumentList()
@@ -28779,7 +28778,7 @@ const expression_call_member$192 = (
 		});
 	}
 	{
-		const unroutedSlot = unroutedIn(function$given, ['object', 'property']);
+		const unroutedSlot = unroutedIn(callee$given, ['object', 'property']);
 		if (unroutedSlot !== undefined) return unrouted('expression.member', unroutedSlot);
 		return b.methodInvocation.arm({
 			arguments: listed(input.arguments)
@@ -28790,8 +28789,8 @@ const expression_call_member$192 = (
 							...arguments$rest.map(expression_call_member$192_arguments$item)
 						)
 				: expression_call_member$192_arguments(input.arguments),
-			object: expression_member$319$192_object(function$given.object),
-			property: expression_member$319$192_property(function$given.property),
+			object: expression_member$319$192_object(callee$given.object),
+			property: expression_member$319$192_property(callee$given.property),
 			typeArguments:
 				input.typeArguments === undefined
 					? undefined
@@ -28864,7 +28863,7 @@ const expression_member$327 = (
 const expression_member_reference$194 = (
 	input: PathInput<JavaMap, 'expression.member_reference', 'member_reference'>
 ): ReturnType<typeof b.methodReference> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'object', 'typeArguments']);
+	const unroutedSlot = unroutedIn(input, ['method', 'object', 'typeArguments']);
 	if (unroutedSlot !== undefined) return unrouted('expression.member_reference', unroutedSlot);
 	return b.methodReference({
 		content: expression_member_reference$194_object(input.object),
@@ -28872,7 +28871,7 @@ const expression_member_reference$194 = (
 			input.typeArguments === undefined
 				? undefined
 				: b.typeArguments(...(input.typeArguments ?? []).map(expression_member_reference$194_typeArguments$item)),
-		name: expression_member_reference$194_name(input.name)
+		method: expression_member_reference$194_method(input.method)
 	});
 };
 const expression_parenthesized$185 = (

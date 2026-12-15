@@ -308,7 +308,7 @@ export declare namespace Expression.Call.Macro {
 	type Parent = V.Expression.Call<RustMap, 'expression.call.macro'>;
 	interface Restated {
 		readonly arguments: Fit<Child['arguments'], Parent['arguments']>;
-		readonly function: Fit<Child['function'], Parent['function']>;
+		readonly callee: Fit<Child['callee'], Parent['callee']>;
 	}
 }
 
@@ -317,7 +317,7 @@ export declare namespace Expression.Call.Member {
 	type Parent = V.Expression.Call<RustMap, 'expression.call.member'>;
 	interface Restated {
 		readonly arguments: Fit<Child['arguments'], Parent['arguments']>;
-		readonly function: Fit<Child['function'], Parent['function']>;
+		readonly callee: Fit<Child['callee'], Parent['callee']>;
 		readonly typeArguments: Fit<Child['typeArguments'], Parent['typeArguments']>;
 	}
 }
@@ -327,7 +327,7 @@ export declare namespace Expression.Call.Qualified {
 	type Parent = V.Expression.Call<RustMap, 'expression.call.qualified'>;
 	interface Restated {
 		readonly arguments: Fit<Child['arguments'], Parent['arguments']>;
-		readonly function: Fit<Child['function'], Parent['function']>;
+		readonly callee: Fit<Child['callee'], Parent['callee']>;
 	}
 }
 

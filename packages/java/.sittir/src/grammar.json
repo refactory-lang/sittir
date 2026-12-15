@@ -2827,7 +2827,7 @@
         },
         {
           "type": "FIELD",
-          "name": "name",
+          "name": "method",
           "content": {
             "type": "CHOICE",
             "members": [
@@ -4499,7 +4499,7 @@
       "members": [
         {
           "type": "FIELD",
-          "name": "name",
+          "name": "parameter",
           "content": {
             "type": "CHOICE",
             "members": [

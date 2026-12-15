@@ -101,7 +101,7 @@ export function rebuildKeywordOpenersRustGenerated() {
 				}), rs.build.letDeclaration({
 					name: rs.build.identifier("m"),
 					value: rs.build.macroInvocation({
-						function: rs.build.identifier("vec"),
+						callee: rs.build.identifier("vec"),
 						arguments: rs.build.delimTokenTreeBracket(rs.build.nonSpecialToken(rs.build.integerLiteralDecimal({
 							content: "1",
 						})), rs.build.nonSpecialToken(rs.kinds.Comma), rs.build.nonSpecialToken(rs.build.integerLiteralDecimal({

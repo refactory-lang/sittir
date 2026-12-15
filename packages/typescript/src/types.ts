@@ -4653,16 +4653,16 @@ export interface ArrowFunction {
 
 export interface NewExpression {
 	readonly $type: TSKindId.NewExpression;
-	readonly _function: PrimaryExpression;
+	readonly _callee: PrimaryExpression;
 	readonly _type_arguments?: TypeArguments;
 	readonly _arguments?: Arguments;
 	readonly __slotNames__?: {
-		readonly _function: 'function';
+		readonly _callee: 'callee';
 		readonly _type_arguments: 'typeArguments';
 		readonly _arguments: 'arguments';
 	};
 	readonly __inputHints__?: {
-		readonly function:
+		readonly callee:
 			| KindEnum<
 					'undefined' | 'this' | 'super' | 'true' | 'false' | 'null',
 					| TSKindId.Undefined
@@ -4683,14 +4683,14 @@ export interface NewExpression {
 		readonly arguments?: readonly (Expression | SpreadElement)[];
 	};
 	readonly __slotHints__?: {
-		readonly function: SlotHint<NonNullable<T.NewExpression.Config>['function']>;
+		readonly callee: SlotHint<NonNullable<T.NewExpression.Config>['callee']>;
 		readonly typeArguments: SlotHint<NonNullable<T.NewExpression.Config>['typeArguments'], true>;
 		readonly arguments: SlotHint<T.Arguments, true>;
 		readonly $listSlots: {
 			readonly typeArguments: ListSlotHint<T.Type, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
 		};
 	};
-	readonly function: () => PrimaryExpression;
+	readonly callee: () => PrimaryExpression;
 	readonly typeArguments: () => readonly Type[] | undefined;
 	readonly arguments: () => Arguments | undefined;
 }
@@ -9388,16 +9388,16 @@ export interface ExportStatementNamespaceExport {
 
 export interface CallExpressionCall {
 	readonly $type: TSKindId.CallExpressionCall;
-	readonly _function: Expression | TSKindId.Import;
+	readonly _callee: Expression | TSKindId.Import;
 	readonly _type_arguments?: TypeArguments;
 	readonly _arguments: Arguments;
 	readonly __slotNames__?: {
-		readonly _function: 'function';
+		readonly _callee: 'callee';
 		readonly _type_arguments: 'typeArguments';
 		readonly _arguments: 'arguments';
 	};
 	readonly __inputHints__?: {
-		readonly function:
+		readonly callee:
 			| KindEnum<
 					'undefined' | 'this' | 'super' | 'true' | 'false' | 'null' | 'import',
 					| TSKindId.Undefined
@@ -9422,28 +9422,28 @@ export interface CallExpressionCall {
 		readonly arguments: readonly (Expression | SpreadElement)[];
 	};
 	readonly __slotHints__?: {
-		readonly function: SlotHint<NonNullable<T.CallExpressionCall.Config>['function']>;
+		readonly callee: SlotHint<NonNullable<T.CallExpressionCall.Config>['callee']>;
 		readonly typeArguments: SlotHint<NonNullable<T.CallExpressionCall.Config>['typeArguments'], true>;
 		readonly arguments: SlotHint<NonNullable<T.CallExpressionCall.Config>['arguments']>;
 		readonly $listSlots: {
 			readonly typeArguments: ListSlotHint<T.Type, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
 		};
 	};
-	readonly function: () => Expression | TSKindId.Import;
+	readonly callee: () => Expression | TSKindId.Import;
 	readonly typeArguments: () => readonly Type[] | undefined;
 	readonly arguments: () => readonly (Expression | SpreadElement | null)[];
 }
 
 export interface CallExpressionTemplateCall {
 	readonly $type: TSKindId.CallExpressionTemplateCall;
-	readonly _function: PrimaryExpression | NewExpression;
+	readonly _callee: PrimaryExpression | NewExpression;
 	readonly _arguments: TemplateString;
 	readonly __slotNames__?: {
-		readonly _function: 'function';
+		readonly _callee: 'callee';
 		readonly _arguments: 'arguments';
 	};
 	readonly __inputHints__?: {
-		readonly function:
+		readonly callee:
 			| KindEnum<
 					'undefined' | 'this' | 'super' | 'true' | 'false' | 'null',
 					| TSKindId.Undefined
@@ -9464,25 +9464,25 @@ export interface CallExpressionTemplateCall {
 		readonly arguments: readonly (TemplateChars | EscapeSequence | TemplateSubstitution)[];
 	};
 	readonly __slotHints__?: {
-		readonly function: SlotHint<NonNullable<T.CallExpressionTemplateCall.Config>['function']>;
+		readonly callee: SlotHint<NonNullable<T.CallExpressionTemplateCall.Config>['callee']>;
 		readonly arguments: SlotHint<NonNullable<T.CallExpressionTemplateCall.Config>['arguments']>;
 	};
-	readonly function: () => PrimaryExpression | NewExpression;
+	readonly callee: () => PrimaryExpression | NewExpression;
 	readonly arguments: () => readonly (TemplateChars | EscapeSequence | TemplateSubstitution)[];
 }
 
 export interface CallExpressionMember {
 	readonly $type: TSKindId.CallExpressionMember;
-	readonly _function: PrimaryExpression;
+	readonly _callee: PrimaryExpression;
 	readonly _type_arguments?: TypeArguments;
 	readonly _arguments: Arguments;
 	readonly __slotNames__?: {
-		readonly _function: 'function';
+		readonly _callee: 'callee';
 		readonly _type_arguments: 'typeArguments';
 		readonly _arguments: 'arguments';
 	};
 	readonly __inputHints__?: {
-		readonly function:
+		readonly callee:
 			| KindEnum<
 					'undefined' | 'this' | 'super' | 'true' | 'false' | 'null',
 					| TSKindId.Undefined
@@ -9505,14 +9505,14 @@ export interface CallExpressionMember {
 		readonly arguments: readonly (Expression | SpreadElement)[];
 	};
 	readonly __slotHints__?: {
-		readonly function: SlotHint<NonNullable<T.CallExpressionMember.Config>['function']>;
+		readonly callee: SlotHint<NonNullable<T.CallExpressionMember.Config>['callee']>;
 		readonly typeArguments: SlotHint<NonNullable<T.CallExpressionMember.Config>['typeArguments'], true>;
 		readonly arguments: SlotHint<NonNullable<T.CallExpressionMember.Config>['arguments']>;
 		readonly $listSlots: {
 			readonly typeArguments: ListSlotHint<T.Type, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
 		};
 	};
-	readonly function: () => PrimaryExpression;
+	readonly callee: () => PrimaryExpression;
 	readonly typeArguments: () => readonly Type[] | undefined;
 	readonly arguments: () => readonly (Expression | SpreadElement | null)[];
 }

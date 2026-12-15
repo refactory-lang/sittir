@@ -30,7 +30,7 @@ export namespace Pattern {
 			readonly $path: K;
 			readonly byReference?: Flag;
 			readonly mutable?: Flag;
-			readonly name: Slot<G, K, 'name', V.Identifier.Any<G>>;
+			readonly member: Slot<G, K, 'member', V.Identifier.Any<G>>;
 			readonly pattern?: Slot<G, K, 'pattern', V.Pattern.Any<G>>;
 		}
 	}

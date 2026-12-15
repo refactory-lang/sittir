@@ -29432,17 +29432,17 @@ export const build: PortableBuildTable = {
 					builder: 'callExpressionMember',
 					slots: [
 						{
-							name: 'function',
+							name: 'callee',
 							steps: [
 								{
-									key: 'function'
+									key: 'callee'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [423, 'function'],
+									at: [423, 'callee'],
 									kinds: [
 										1, 105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 232, 234, 238, 241, 244,
 										246, 248, 252, 255, 256, 269, 270, 272, 273, 274, 275, 276, 277, 278, 279, 295, 403, 416, 417, 421,
@@ -29591,7 +29591,7 @@ export const build: PortableBuildTable = {
 						},
 						{
 							absent: [],
-							required: ['arguments', 'function']
+							required: ['arguments', 'callee']
 						}
 					]
 				},
@@ -29600,17 +29600,17 @@ export const build: PortableBuildTable = {
 					builder: 'callExpressionCall',
 					slots: [
 						{
-							name: 'function',
+							name: 'callee',
 							steps: [
 								{
-									key: 'function'
+									key: 'callee'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [421, 'function'],
+									at: [421, 'callee'],
 									kinds: [
 										1, 105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 193, 230, 233, 234, 238, 241,
 										244, 246, 248, 252, 253, 254, 256, 258, 260, 264, 265, 266, 267, 269, 270, 272, 273, 274, 275, 276,
@@ -29761,7 +29761,7 @@ export const build: PortableBuildTable = {
 						},
 						{
 							absent: [],
-							required: ['arguments', 'function']
+							required: ['arguments', 'callee']
 						}
 					]
 				}
@@ -29776,17 +29776,17 @@ export const build: PortableBuildTable = {
 					builder: 'newExpression',
 					slots: [
 						{
-							name: 'function',
+							name: 'callee',
 							steps: [
 								{
-									key: 'function'
+									key: 'callee'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [253, 'function'],
+									at: [253, 'callee'],
 									kinds: [
 										1, 105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 232, 234, 238, 241, 244,
 										246, 248, 252, 255, 256, 269, 270, 272, 273, 274, 275, 276, 277, 278, 279, 295, 403, 416, 417, 421,
@@ -29932,7 +29932,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['arguments', 'function']
+							required: ['arguments', 'callee']
 						}
 					]
 				}
@@ -29947,17 +29947,17 @@ export const build: PortableBuildTable = {
 					builder: 'newExpression',
 					slots: [
 						{
-							name: 'function',
+							name: 'callee',
 							steps: [
 								{
-									key: 'function'
+									key: 'callee'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [253, 'function'],
+									at: [253, 'callee'],
 									kinds: [
 										1, 105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 232, 234, 238, 241, 244,
 										246, 248, 252, 255, 256, 269, 270, 272, 273, 274, 275, 276, 277, 278, 279, 295, 403, 416, 417, 421,
@@ -30049,7 +30049,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['function']
+							required: ['callee']
 						}
 					]
 				}
@@ -30077,17 +30077,17 @@ export const build: PortableBuildTable = {
 					builder: 'callExpressionCall',
 					slots: [
 						{
-							name: 'function',
+							name: 'callee',
 							steps: [
 								{
-									key: 'function'
+									key: 'callee'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [421, 'function'],
+									at: [421, 'callee'],
 									kinds: [231, 232, 255]
 								}
 							]
@@ -30207,7 +30207,7 @@ export const build: PortableBuildTable = {
 						{
 							steps: [
 								{
-									key: 'function'
+									key: 'callee'
 								}
 							],
 							builder: 'memberExpression'
@@ -30217,7 +30217,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['arguments', 'function']
+							required: ['arguments', 'callee']
 						}
 					]
 				}
@@ -30232,17 +30232,17 @@ export const build: PortableBuildTable = {
 					builder: 'callExpressionTemplateCall',
 					slots: [
 						{
-							name: 'function',
+							name: 'callee',
 							steps: [
 								{
-									key: 'function'
+									key: 'callee'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [422, 'function'],
+									at: [422, 'callee'],
 									kinds: [
 										1, 105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 230, 232, 234, 238, 241, 244,
 										246, 248, 252, 253, 255, 256, 269, 270, 272, 273, 274, 275, 276, 277, 278, 279, 295, 403, 416, 417,
@@ -30294,7 +30294,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['arguments', 'function']
+							required: ['arguments', 'callee']
 						}
 					]
 				}
@@ -43543,7 +43543,7 @@ export const build: PortableBuildTable = {
 		'237': ['right'],
 		'238': ['elements'],
 		'248': ['body'],
-		'253': ['function'],
+		'253': ['callee'],
 		'254': ['expression'],
 		'255': ['object', 'property'],
 		'256': ['object', 'index'],
@@ -43581,9 +43581,9 @@ export const build: PortableBuildTable = {
 		'412': ['expression'],
 		'416': ['expression'],
 		'419': ['value'],
-		'421': ['function'],
-		'422': ['function'],
-		'423': ['function'],
+		'421': ['callee'],
+		'422': ['callee'],
+		'423': ['callee'],
 		'424': ['elements'],
 		'425': ['elements'],
 		'426': ['argument'],

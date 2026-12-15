@@ -20998,27 +20998,27 @@ const element_struct_field$282_value = (value: element_struct_field$282_value$It
 			return unbuilt('element.struct.field.value', value);
 	}
 };
-type element_type_binding$248_name$Item =
+type element_type_binding$248_associatedType$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier'];
-const element_type_binding$248_name = (value: element_type_binding$248_name$Item) => {
+const element_type_binding$248_associatedType = (value: element_type_binding$248_associatedType$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('element.type_binding.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('element.type_binding.associatedType', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1])) return value;
-		return unseated('element.type_binding.name', value);
+		return unseated('element.type_binding.associatedType', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(value);
 		default:
-			return unbuilt('element.type_binding.name', value);
+			return unbuilt('element.type_binding.associatedType', value);
 	}
 };
 type element_type_binding$248_type$Item =
@@ -57347,24 +57347,24 @@ const expression_call_macro$256_arguments = (value: expression_call_macro$256_ar
 			return unbuilt('expression.call.macro.arguments', value);
 	}
 };
-type expression_call_macro$256_function$Item =
+type expression_call_macro$256_callee$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| PathInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['narrowings']['expression.call.macro']['function']['identifier.qualified'];
-const expression_call_macro$256_function = (value: expression_call_macro$256_function$Item) => {
+	| RustMap['narrowings']['expression.call.macro']['callee']['identifier.qualified'];
+const expression_call_macro$256_callee = (value: expression_call_macro$256_callee$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.call.macro.function', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('expression.call.macro.callee', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 260])) return value;
-		return unseated('expression.call.macro.function', value);
+		return unseated('expression.call.macro.callee', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
@@ -57374,7 +57374,7 @@ const expression_call_macro$256_function = (value: expression_call_macro$256_fun
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		default:
-			return unbuilt('expression.call.macro.function', value);
+			return unbuilt('expression.call.macro.callee', value);
 	}
 };
 type expression_cast_conversion$270_expression$Item =
@@ -60035,27 +60035,27 @@ const expression_collection_struct$279_fields$item = (value: expression_collecti
 			return unbuilt('expression.collection.struct.fields', value);
 	}
 };
-type expression_collection_struct$279_name$Item =
+type expression_collection_struct$279_type$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| BuildInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['narrowings']['expression.collection.struct']['name']['identifier.qualified']
+	| RustMap['narrowings']['expression.collection.struct']['type']['identifier.qualified']
 	| BuildInput<RustMap, 'type.generic.turbofish'>
 	| TailInput<RustMap, 'type.generic.turbofish', 'turbofish'>
 	| RustMap['nodes']['type.generic.turbofish'];
-const expression_collection_struct$279_name = (value: expression_collection_struct$279_name$Item) => {
+const expression_collection_struct$279_type = (value: expression_collection_struct$279_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('expression.collection.struct.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('expression.collection.struct.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 244, 261])) return value;
-		return unseated('expression.collection.struct.name', value);
+		return unseated('expression.collection.struct.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
@@ -60067,7 +60067,7 @@ const expression_collection_struct$279_name = (value: expression_collection_stru
 		case 'type.generic.turbofish':
 			return type_generic_turbofish$244(value);
 		default:
-			return unbuilt('expression.collection.struct.name', value);
+			return unbuilt('expression.collection.struct.type', value);
 	}
 };
 type expression_collection_tuple$277_elements$item$Item =
@@ -82499,7 +82499,7 @@ const pattern_expression_call_construct$316_fields$item = (
 	switch (value.$path) {
 		case 'field':
 		case 'pattern.struct.field':
-			if (value.name !== undefined && value.pattern === undefined) return pattern_struct_field$414(value);
+			if (value.member !== undefined && value.pattern === undefined) return pattern_struct_field$414(value);
 			return pattern_struct_field$415(value);
 		default:
 			return unbuilt('pattern.expression.call.construct.fields', value);
@@ -82540,24 +82540,24 @@ const pattern_expression_call_construct$316_type = (value: pattern_expression_ca
 			return unbuilt('pattern.expression.call.construct.type', value);
 	}
 };
-type pattern_generic$312_name$Item =
+type pattern_generic$312_type$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| PathInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['narrowings']['pattern.generic']['name']['identifier.qualified'];
-const pattern_generic$312_name = (value: pattern_generic$312_name$Item) => {
+	| RustMap['narrowings']['pattern.generic']['type']['identifier.qualified'];
+const pattern_generic$312_type = (value: pattern_generic$312_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('pattern.generic.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('pattern.generic.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 260])) return value;
-		return unseated('pattern.generic.name', value);
+		return unseated('pattern.generic.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
@@ -82567,7 +82567,7 @@ const pattern_generic$312_name = (value: pattern_generic$312_name$Item) => {
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		default:
-			return unbuilt('pattern.generic.name', value);
+			return unbuilt('pattern.generic.type', value);
 	}
 };
 type pattern_generic$312_typeArguments$item$Item =
@@ -82896,24 +82896,24 @@ const pattern_macro$486_arguments = (value: pattern_macro$486_arguments$Item) =>
 			return unbuilt('pattern.macro.arguments', value);
 	}
 };
-type pattern_macro$486_function$Item =
+type pattern_macro$486_callee$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| PathInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['narrowings']['pattern.macro']['function']['identifier.qualified'];
-const pattern_macro$486_function = (value: pattern_macro$486_function$Item) => {
+	| RustMap['narrowings']['pattern.macro']['callee']['identifier.qualified'];
+const pattern_macro$486_callee = (value: pattern_macro$486_callee$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('pattern.macro.function', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('pattern.macro.callee', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 260])) return value;
-		return unseated('pattern.macro.function', value);
+		return unseated('pattern.macro.callee', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
@@ -82923,7 +82923,7 @@ const pattern_macro$486_function = (value: pattern_macro$486_function$Item) => {
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		default:
-			return unbuilt('pattern.macro.function', value);
+			return unbuilt('pattern.macro.callee', value);
 	}
 };
 type pattern_mutable$319_pattern$Item =
@@ -85567,50 +85567,50 @@ const pattern_reference_value$323_pattern = (value: pattern_reference_value$323_
 			return unbuilt('pattern.reference.value.pattern', value);
 	}
 };
-type pattern_struct_field$414_name$Item =
+type pattern_struct_field$414_member$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier'];
-const pattern_struct_field$414_name = (value: pattern_struct_field$414_name$Item) => {
+const pattern_struct_field$414_member = (value: pattern_struct_field$414_member$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('pattern.struct.field.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('pattern.struct.field.member', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1])) return value;
-		return unseated('pattern.struct.field.name', value);
+		return unseated('pattern.struct.field.member', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(value);
 		default:
-			return unbuilt('pattern.struct.field.name', value);
+			return unbuilt('pattern.struct.field.member', value);
 	}
 };
-type pattern_struct_field$415_name$Item =
+type pattern_struct_field$415_member$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier'];
-const pattern_struct_field$415_name = (value: pattern_struct_field$415_name$Item) => {
+const pattern_struct_field$415_member = (value: pattern_struct_field$415_member$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('pattern.struct.field.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('pattern.struct.field.member', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1])) return value;
-		return unseated('pattern.struct.field.name', value);
+		return unseated('pattern.struct.field.member', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(value);
 		default:
-			return unbuilt('pattern.struct.field.name', value);
+			return unbuilt('pattern.struct.field.member', value);
 	}
 };
 type pattern_struct_field$415_pattern$Item =
@@ -108932,24 +108932,24 @@ const type_macro$487_arguments = (value: type_macro$487_arguments$Item) => {
 			return unbuilt('type.macro.arguments', value);
 	}
 };
-type type_macro$487_function$Item =
+type type_macro$487_callee$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| PathInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['narrowings']['type.macro']['function']['identifier.qualified'];
-const type_macro$487_function = (value: type_macro$487_function$Item) => {
+	| RustMap['narrowings']['type.macro']['callee']['identifier.qualified'];
+const type_macro$487_callee = (value: type_macro$487_callee$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.macro.function', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.macro.callee', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 260])) return value;
-		return unseated('type.macro.function', value);
+		return unseated('type.macro.callee', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
@@ -108959,7 +108959,7 @@ const type_macro$487_function = (value: type_macro$487_function$Item) => {
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		default:
-			return unbuilt('type.macro.function', value);
+			return unbuilt('type.macro.callee', value);
 	}
 };
 type type_parenthesized$361_type$Item =
@@ -111026,12 +111026,12 @@ const element_struct_field$282 = (
 const element_type_binding$248 = (
 	input: PathInput<RustMap, 'element.type_binding', 'type_binding'>
 ): ReturnType<typeof b.typeBinding> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'type', 'typeArguments']);
+	const unroutedSlot = unroutedIn(input, ['associatedType', 'type', 'typeArguments']);
 	if (unroutedSlot !== undefined) return unrouted('element.type_binding', unroutedSlot);
 	const typeArguments$first = (input.typeArguments ?? [])[0];
 	const typeArguments$rest = (input.typeArguments ?? []).slice(1);
 	return b.typeBinding({
-		name: element_type_binding$248_name(input.name),
+		associatedType: element_type_binding$248_associatedType(input.associatedType),
 		typeArguments:
 			typeArguments$first === undefined
 				? undefined
@@ -111480,11 +111480,11 @@ const expression_binary_shift_right$267 = (
 const expression_call_macro$256 = (
 	input: PathInput<RustMap, 'expression.call.macro', 'macro'>
 ): ReturnType<typeof b.macroInvocation> => {
-	const unroutedSlot = unroutedIn(input, ['arguments', 'function']);
+	const unroutedSlot = unroutedIn(input, ['arguments', 'callee']);
 	if (unroutedSlot !== undefined) return unrouted('expression.call.macro', unroutedSlot);
 	if ((input.$flags ?? []).includes('terminated')) return unflagged('expression.call.macro', 'terminated');
 	return b.macroInvocation({
-		function: expression_call_macro$256_function(input.function),
+		callee: expression_call_macro$256_callee(input.callee),
 		arguments: expression_call_macro$256_arguments(input.arguments)
 	});
 };
@@ -111527,12 +111527,12 @@ const expression_collection_list_repeat$440 = (
 const expression_collection_struct$279 = (
 	input: PathInput<RustMap, 'expression.collection.struct', 'collection.struct' | 'struct'>
 ): ReturnType<typeof b.structExpression> => {
-	const unroutedSlot = unroutedIn(input, ['fields', 'name']);
+	const unroutedSlot = unroutedIn(input, ['fields', 'type']);
 	if (unroutedSlot !== undefined) return unrouted('expression.collection.struct', unroutedSlot);
 	const fields$first = (input.fields ?? [])[0];
 	const fields$rest = (input.fields ?? []).slice(1);
 	return b.structExpression({
-		name: expression_collection_struct$279_name(input.name),
+		type: expression_collection_struct$279_type(input.type),
 		body:
 			fields$first === undefined
 				? b.fieldInitializerList()
@@ -112232,10 +112232,10 @@ const pattern_expression_call_construct$316 = (
 const pattern_generic$312 = (
 	input: PathInput<RustMap, 'pattern.generic', 'generic'>
 ): ReturnType<typeof b.genericPattern> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'typeArguments']);
+	const unroutedSlot = unroutedIn(input, ['type', 'typeArguments']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.generic', unroutedSlot);
 	return b.genericPattern({
-		name: pattern_generic$312_name(input.name),
+		type: pattern_generic$312_type(input.type),
 		typeArguments: b.typeArguments(
 			b.typeArgumentsElements(
 				...nonEmpty(
@@ -112258,10 +112258,10 @@ const pattern_list$314 = (input: PathInput<RustMap, 'pattern.list', 'list'>): Re
 	);
 };
 const pattern_macro$486 = (input: PathInput<RustMap, 'pattern.macro', 'macro'>): ReturnType<typeof b.macroPattern> => {
-	const unroutedSlot = unroutedIn(input, ['arguments', 'function']);
+	const unroutedSlot = unroutedIn(input, ['arguments', 'callee']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.macro', unroutedSlot);
 	return b.macroPattern({
-		function: pattern_macro$486_function(input.function),
+		callee: pattern_macro$486_callee(input.callee),
 		arguments: pattern_macro$486_arguments(input.arguments)
 	});
 };
@@ -112391,10 +112391,10 @@ const pattern_reference_value$323 = (
 const pattern_struct_field$414 = (
 	input: PathInput<RustMap, 'pattern.struct.field', 'field'>
 ): ReturnType<typeof b.fieldPatternShorthand> => {
-	const unroutedSlot = unroutedIn(input, ['name']);
+	const unroutedSlot = unroutedIn(input, ['member']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.struct.field', unroutedSlot);
 	return b.fieldPatternShorthand({
-		name: pattern_struct_field$414_name(input.name),
+		member: pattern_struct_field$414_member(input.member),
 		mutable: (input.$flags ?? []).includes('mutable'),
 		byReference: (input.$flags ?? []).includes('byReference')
 	});
@@ -112402,10 +112402,10 @@ const pattern_struct_field$414 = (
 const pattern_struct_field$415 = (
 	input: PathInput<RustMap, 'pattern.struct.field', 'field'>
 ): ReturnType<typeof b.fieldPatternNamed> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'pattern']);
+	const unroutedSlot = unroutedIn(input, ['member', 'pattern']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.struct.field', unroutedSlot);
 	return b.fieldPatternNamed({
-		name: pattern_struct_field$415_name(input.name),
+		member: pattern_struct_field$415_member(input.member),
 		pattern:
 			input.pattern === undefined
 				? missing('pattern.struct.field.pattern')
@@ -112720,10 +112720,10 @@ const type_generic_turbofish$244 = (
 	});
 };
 const type_macro$487 = (input: PathInput<RustMap, 'type.macro', 'macro'>): ReturnType<typeof b.macroType> => {
-	const unroutedSlot = unroutedIn(input, ['arguments', 'function']);
+	const unroutedSlot = unroutedIn(input, ['arguments', 'callee']);
 	if (unroutedSlot !== undefined) return unrouted('type.macro', unroutedSlot);
 	return b.macroType({
-		function: type_macro$487_function(input.function),
+		callee: type_macro$487_callee(input.callee),
 		arguments: type_macro$487_arguments(input.arguments)
 	});
 };
@@ -114148,7 +114148,7 @@ const pattern_reference_value = (input: PathInput<RustMap, 'pattern.reference.va
 	return pattern_reference_value$323(input);
 };
 const pattern_struct_field = (input: PathInput<RustMap, 'pattern.struct.field'>) => {
-	if (input.name !== undefined && input.pattern === undefined) return pattern_struct_field$414(input);
+	if (input.member !== undefined && input.pattern === undefined) return pattern_struct_field$414(input);
 	return pattern_struct_field$415(input);
 };
 const pattern_struct_rest = (input: PathInput<RustMap, 'pattern.struct.rest'>) => {

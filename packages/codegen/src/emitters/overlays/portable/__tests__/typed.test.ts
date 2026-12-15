@@ -73,15 +73,15 @@ describe('emitPortableTyped', () => {
 	});
 
 	it("reads an entry's node through its claim's guarantee, narrowing each wrapper it stores at the slot that holds it", () => {
-		const name = /function (ConstItemAsDeclarationConstantPublicRestricted\d+)\$scope/.exec(typed.source)?.[1];
+		const name = /function (ConstItemAsDeclarationConstantPublicRestricted\d+)\$module/.exec(typed.source)?.[1];
 		expect(typed.source).toContain(
-			`function ${name}$scope(this: Held<T.ConstItem.Parsed>) {\n\treturn read(of(stored<Present<T.VisibilityModifierPubScope.Parsed, { readonly content: [TSKindId.VisibilityModifierPubScopeInPath, {}]; }>>(of(stored<Present<T.VisibilityModifier.Parsed, { readonly content: [TSKindId.VisibilityModifierPub, {}]; }>>(this[low], "_visibility_modifier").content(), TSKindId.VisibilityModifierPub), "_visibility_modifier_pub_scope").content(), TSKindId.VisibilityModifierPubScopeInPath).path());\n}`
+			`function ${name}$module(this: Held<T.ConstItem.Parsed>) {\n\treturn read(of(stored<Present<T.VisibilityModifierPubScope.Parsed, { readonly content: [TSKindId.VisibilityModifierPubScopeInPath, {}]; }>>(of(stored<Present<T.VisibilityModifier.Parsed, { readonly content: [TSKindId.VisibilityModifierPub, {}]; }>>(this[low], "_visibility_modifier").content(), TSKindId.VisibilityModifierPub), "_visibility_modifier_pub_scope").content(), TSKindId.VisibilityModifierPubScopeInPath).path());\n}`
 		);
 	});
 
-	it('writes no route through a kind the claim rules out: a restricted scope reads through the in-path form only', () => {
+	it("writes no route through a kind the claim rules out: a restricted visibility's module reads through the in-path form only", () => {
 		expect(typed.source).toMatch(
-			/function VisibilityModifierPubAsModifierVisibilityPublicRestricted(\d+)\$scope\(this: Held<T\.VisibilityModifierPub\.Parsed>\) \{\n\treturn read\(of\(stored<Present<T\.VisibilityModifierPubScope\.Parsed, \{ readonly content: \[TSKindId\.VisibilityModifierPubScopeInPath, \{\}\]; \}>>\(this\[low\], "_visibility_modifier_pub_scope"\)\.content\(\), TSKindId\.VisibilityModifierPubScopeInPath\)\.path\(\)\);\n\}/
+			/function VisibilityModifierPubAsModifierVisibilityPublicRestricted(\d+)\$module\(this: Held<T\.VisibilityModifierPub\.Parsed>\) \{\n\treturn read\(of\(stored<Present<T\.VisibilityModifierPubScope\.Parsed, \{ readonly content: \[TSKindId\.VisibilityModifierPubScopeInPath, \{\}\]; \}>>\(this\[low\], "_visibility_modifier_pub_scope"\)\.content\(\), TSKindId\.VisibilityModifierPubScopeInPath\)\.path\(\)\);\n\}/
 		);
 	});
 
@@ -131,8 +131,8 @@ describe('emitPortableTyped, python', () => {
 	});
 
 	it("reads a base path's slot without what its refinement's selector on that slot takes: an attribute callee reads as expression.call.member", () => {
-		expect(python.source).toMatch(/type CallAsExpressionCallMember\d*\$Held = Present<T\.Call\.Parsed, \{ readonly function: \[TSKindId\.Attribute, \{\}\]; \}>;/);
-		expect(python.source).toMatch(/function CallAsExpressionCall\d*\$function\(this: Held<T\.Call\.Parsed>\) \{\n\treturn read\(without\(this\[low\]\.function\(\), TSKindId\.Attribute\)\);\n\}/);
+		expect(python.source).toMatch(/type CallAsExpressionCallMember\d*\$Held = Present<T\.Call\.Parsed, \{ readonly callee: \[TSKindId\.Attribute, \{\}\]; \}>;/);
+		expect(python.source).toMatch(/function CallAsExpressionCall\d*\$callee\(this: Held<T\.Call\.Parsed>\) \{\n\treturn read\(without\(this\[low\]\.callee\(\), TSKindId\.Attribute\)\);\n\}/);
 	});
 });
 

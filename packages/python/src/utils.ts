@@ -313,7 +313,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['value', 1, undefined, '_value']
 	],
 	194: [
-		['name', 0, undefined, '_name'],
+		['member', 0, undefined, '_member'],
 		['pattern', 1, undefined, '_pattern']
 	],
 	195: [
@@ -393,7 +393,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['step', 2, undefined, '_step']
 	],
 	228: [
-		['function', 0, undefined, '_function'],
+		['callee', 0, undefined, '_callee'],
 		['arguments', 1, undefined, '_arguments']
 	],
 	229: [
@@ -416,7 +416,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['name', 1, undefined, '_name']
 	],
 	236: [
-		['name', 0, undefined, '_name'],
+		['parameter', 0, undefined, '_parameter'],
 		['value', 1, undefined, '_value']
 	],
 	237: [['elements', 0, undefined, '_elements']],
@@ -1530,15 +1530,15 @@ export const structure: StructureTable = Object.freeze({
 	194: {
 		kind: 'keyword_pattern',
 		required: [
-			['_name', 'name'],
+			['_member', 'member'],
 			['_pattern', 'pattern']
 		],
 		single: [
-			['_name', 'KeywordPattern.name'],
+			['_member', 'KeywordPattern.member'],
 			['_pattern', 'KeywordPattern.pattern']
 		],
 		nodeOnly: [
-			['_name', 'KeywordPattern.name', 'buildIdentifier(\u2026)', [1]],
+			['_member', 'KeywordPattern.member', 'buildIdentifier(\u2026)', [1]],
 			[
 				'_pattern',
 				'KeywordPattern.pattern',
@@ -1546,7 +1546,7 @@ export const structure: StructureTable = Object.freeze({
 				[68, 69, 70, 187, 191, 192, 195, 196, 251, 252, 259, 260, 284, 285, 290, 298]
 			]
 		],
-		config: ['name', 'pattern']
+		config: ['member', 'pattern']
 	},
 	195: {
 		kind: 'class_pattern',
@@ -1900,19 +1900,19 @@ export const structure: StructureTable = Object.freeze({
 	228: {
 		kind: 'call',
 		required: [
-			['_function', 'function'],
+			['_callee', 'callee'],
 			['_arguments', 'arguments']
 		],
 		single: [
-			['_function', 'Call.function'],
+			['_callee', 'Call.callee'],
 			['_arguments', 'Call.arguments']
 		],
 		nodeOnly: [
-			['_function', 'Call.function', 'a built PrimaryExpression', [210]],
+			['_callee', 'Call.callee', 'a built PrimaryExpression', [210]],
 			['_arguments', 'Call.arguments', 'a built GeneratorExpression / ArgumentList', [182, 245]]
 		],
-		folds: [['_function', 'call.function', 205, ['list_splat_pattern']]],
-		config: ['function', 'arguments']
+		folds: [['_callee', 'call.callee', 205, ['list_splat_pattern']]],
+		config: ['callee', 'arguments']
 	},
 	229: {
 		kind: 'typed_parameter',
@@ -2028,22 +2028,22 @@ export const structure: StructureTable = Object.freeze({
 	236: {
 		kind: 'keyword_argument',
 		required: [
-			['_name', 'name'],
+			['_parameter', 'parameter'],
 			['_value', 'value']
 		],
 		single: [
-			['_name', 'KeywordArgument.name'],
+			['_parameter', 'KeywordArgument.parameter'],
 			['_value', 'KeywordArgument.value']
 		],
 		nodeOnly: [
-			['_name', 'KeywordArgument.name', 'buildIdentifier(\u2026)', [1]],
+			['_parameter', 'KeywordArgument.parameter', 'buildIdentifier(\u2026)', [1]],
 			['_value', 'KeywordArgument.value', 'a built Expression', [209]]
 		],
 		folds: [
 			['_value', 'keyword_argument.value', 218, ['lambda']],
 			['_value', 'keyword_argument.value', 205, ['list_splat_pattern']]
 		],
-		config: ['name', 'value']
+		config: ['parameter', 'value']
 	},
 	237: {
 		kind: 'list',

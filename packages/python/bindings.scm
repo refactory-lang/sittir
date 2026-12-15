@@ -160,6 +160,7 @@
 
 ; ── argument (pieces of a call that are not expressions) ───────────────────────
 (keyword_argument) @argument.keyword
+(keyword_argument name: (_) @parameter)
 
 ; ── element (pieces of a composite expression that are not expressions) ────────
 (pair) @element.pair
@@ -170,7 +171,8 @@
 
 ; ── expression ─────────────────────────────────────────────────────────────────
 (call) @expression.call
-(call function: (attribute) @function) @expression.call.attribute
+(call function: (_) @callee)
+(call function: (attribute) @callee) @expression.call.attribute
 (binary_operator) @expression.binary
 (binary_operator operator: "+") @expression.binary.arithmetic.add
 (binary_operator operator: "-") @expression.binary.arithmetic.subtract
@@ -294,6 +296,7 @@
 (class_pattern name: (_) @type) @pattern.expression.call.construct
 (class_pattern arguments: (class_pattern_arguments item: (_) @arguments item: (case_pattern (keyword_pattern)) @fields))
 (keyword_pattern value: (_) @pattern) @pattern.struct.field
+(keyword_pattern name: (_) @member)
 (wildcard_pattern) @pattern.wildcard
 (complex_pattern) @pattern.complex
 (complex_pattern negative: _ @negative)

@@ -198,7 +198,7 @@ export const records = {
 	KeywordPatternNode: {
 		words: 4,
 		builtWords: 4,
-		name: { word: 2, width: 1, forms: 1, built: 2 },
+		member: { word: 2, width: 1, forms: 1, built: 2 },
 		pattern: { word: 3, width: 1, forms: 3, built: 3 }
 	},
 	ClassPatternNode: {
@@ -295,7 +295,7 @@ export const records = {
 	CallNode: {
 		words: 4,
 		builtWords: 4,
-		function: { word: 2, width: 1, forms: 3, built: 2 },
+		callee: { word: 2, width: 1, forms: 3, built: 2 },
 		arguments: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	TypedParameterNode: {
@@ -328,7 +328,7 @@ export const records = {
 	KeywordArgumentNode: {
 		words: 4,
 		builtWords: 4,
-		name: { word: 2, width: 1, forms: 1, built: 2 },
+		parameter: { word: 2, width: 1, forms: 1, built: 2 },
 		value: { word: 3, width: 1, forms: 3, built: 3 }
 	},
 	ListNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, forms: 1, built: 2 } },

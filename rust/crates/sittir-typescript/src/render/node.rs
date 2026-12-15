@@ -19682,8 +19682,8 @@ impl ::sittir_core::render::Render for ClassBodyMemberDeclarationTerminatorNodeS
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = kind::decided_kind, view = CallExpressionTemplateCallFunctionNodeSlotRecord)]
-pub enum CallExpressionTemplateCallFunctionNodeSlot {
+#[node(choice, stamp = kind::decided_kind, view = CallExpressionTemplateCallCalleeNodeSlotRecord)]
+pub enum CallExpressionTemplateCallCalleeNodeSlot {
     #[kind(kind::SUBSCRIPT_EXPRESSION)]
     SubscriptExpression(SubscriptExpressionNode),
     #[kind(kind::MEMBER_EXPRESSION)]
@@ -19776,185 +19776,185 @@ pub enum CallExpressionTemplateCallFunctionNodeSlot {
     Verbatim(VerbatimNode),
 }
 
-impl ::sittir_core::prepare::Prepare for CallExpressionTemplateCallFunctionNodeSlot {
+impl ::sittir_core::prepare::Prepare for CallExpressionTemplateCallCalleeNodeSlot {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
-            CallExpressionTemplateCallFunctionNodeSlot::SubscriptExpression(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::MemberExpression(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::ParenthesizedExpressionTyped(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::ParenthesizedExpressionSequence(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::Identifier(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberHex(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberFloatPoint(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberFloatLeadingPoint(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberFloatScientific(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberLegacyOctal(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberDecimal(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberBinary(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberOctal(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberBigintHex(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberBigintBinary(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberBigintOctal(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberBigintDecimal(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::StringDouble(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::StringSingle(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::TemplateString(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::Regex(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::Object(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::Array(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::FunctionExpression(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::ArrowFunction(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::GeneratorFunction(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::Class(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::CallExpressionCall(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::CallExpressionTemplateCall(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::CallExpressionMember(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::NonNullExpression(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::NewExpression(t) => t.prepare(ctx),
-            CallExpressionTemplateCallFunctionNodeSlot::Undefined(_) => Ok(()),
-            CallExpressionTemplateCallFunctionNodeSlot::This(_) => Ok(()),
-            CallExpressionTemplateCallFunctionNodeSlot::Super(_) => Ok(()),
-            CallExpressionTemplateCallFunctionNodeSlot::True(_) => Ok(()),
-            CallExpressionTemplateCallFunctionNodeSlot::False(_) => Ok(()),
-            CallExpressionTemplateCallFunctionNodeSlot::Null(_) => Ok(()),
-            CallExpressionTemplateCallFunctionNodeSlot::MetaPropertyNewTarget(_) => Ok(()),
-            CallExpressionTemplateCallFunctionNodeSlot::MetaPropertyImportMeta(_) => Ok(()),
-            CallExpressionTemplateCallFunctionNodeSlot::Verbatim(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::SubscriptExpression(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::MemberExpression(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::ParenthesizedExpressionTyped(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::ParenthesizedExpressionSequence(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::Identifier(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberHex(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberFloatPoint(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberFloatLeadingPoint(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberFloatScientific(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberLegacyOctal(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberDecimal(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberBinary(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberOctal(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberBigintHex(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberBigintBinary(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberBigintOctal(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberBigintDecimal(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::StringDouble(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::StringSingle(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::TemplateString(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::Regex(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::Object(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::Array(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::FunctionExpression(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::ArrowFunction(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::GeneratorFunction(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::Class(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::CallExpressionCall(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::CallExpressionTemplateCall(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::CallExpressionMember(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::NonNullExpression(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::NewExpression(t) => t.prepare(ctx),
+            CallExpressionTemplateCallCalleeNodeSlot::Undefined(_) => Ok(()),
+            CallExpressionTemplateCallCalleeNodeSlot::This(_) => Ok(()),
+            CallExpressionTemplateCallCalleeNodeSlot::Super(_) => Ok(()),
+            CallExpressionTemplateCallCalleeNodeSlot::True(_) => Ok(()),
+            CallExpressionTemplateCallCalleeNodeSlot::False(_) => Ok(()),
+            CallExpressionTemplateCallCalleeNodeSlot::Null(_) => Ok(()),
+            CallExpressionTemplateCallCalleeNodeSlot::MetaPropertyNewTarget(_) => Ok(()),
+            CallExpressionTemplateCallCalleeNodeSlot::MetaPropertyImportMeta(_) => Ok(()),
+            CallExpressionTemplateCallCalleeNodeSlot::Verbatim(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
-            CallExpressionTemplateCallFunctionNodeSlot::SubscriptExpression(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::MemberExpression(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::ParenthesizedExpressionTyped(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::ParenthesizedExpressionSequence(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::Identifier(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberHex(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberFloatPoint(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberFloatLeadingPoint(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberFloatScientific(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberLegacyOctal(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberDecimal(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberBinary(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberOctal(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberBigintHex(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberBigintBinary(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberBigintOctal(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberBigintDecimal(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::StringDouble(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::StringSingle(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::TemplateString(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::Regex(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::Object(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::Array(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::FunctionExpression(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::ArrowFunction(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::GeneratorFunction(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::Class(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::CallExpressionCall(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::CallExpressionTemplateCall(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::CallExpressionMember(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::NonNullExpression(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::NewExpression(t) => t.gap_edges(),
-            CallExpressionTemplateCallFunctionNodeSlot::Undefined(edges) => Some(edges),
-            CallExpressionTemplateCallFunctionNodeSlot::This(edges) => Some(edges),
-            CallExpressionTemplateCallFunctionNodeSlot::Super(edges) => Some(edges),
-            CallExpressionTemplateCallFunctionNodeSlot::True(edges) => Some(edges),
-            CallExpressionTemplateCallFunctionNodeSlot::False(edges) => Some(edges),
-            CallExpressionTemplateCallFunctionNodeSlot::Null(edges) => Some(edges),
-            CallExpressionTemplateCallFunctionNodeSlot::MetaPropertyNewTarget(edges) => Some(edges),
-            CallExpressionTemplateCallFunctionNodeSlot::MetaPropertyImportMeta(edges) => Some(edges),
-            CallExpressionTemplateCallFunctionNodeSlot::Verbatim(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::SubscriptExpression(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::MemberExpression(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::ParenthesizedExpressionTyped(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::ParenthesizedExpressionSequence(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::Identifier(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberHex(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberFloatPoint(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberFloatLeadingPoint(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberFloatScientific(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberLegacyOctal(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberDecimal(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberBinary(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberOctal(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberBigintHex(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberBigintBinary(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberBigintOctal(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberBigintDecimal(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::StringDouble(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::StringSingle(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::TemplateString(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::Regex(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::Object(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::Array(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::FunctionExpression(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::ArrowFunction(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::GeneratorFunction(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::Class(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::CallExpressionCall(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::CallExpressionTemplateCall(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::CallExpressionMember(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::NonNullExpression(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::NewExpression(t) => t.gap_edges(),
+            CallExpressionTemplateCallCalleeNodeSlot::Undefined(edges) => Some(edges),
+            CallExpressionTemplateCallCalleeNodeSlot::This(edges) => Some(edges),
+            CallExpressionTemplateCallCalleeNodeSlot::Super(edges) => Some(edges),
+            CallExpressionTemplateCallCalleeNodeSlot::True(edges) => Some(edges),
+            CallExpressionTemplateCallCalleeNodeSlot::False(edges) => Some(edges),
+            CallExpressionTemplateCallCalleeNodeSlot::Null(edges) => Some(edges),
+            CallExpressionTemplateCallCalleeNodeSlot::MetaPropertyNewTarget(edges) => Some(edges),
+            CallExpressionTemplateCallCalleeNodeSlot::MetaPropertyImportMeta(edges) => Some(edges),
+            CallExpressionTemplateCallCalleeNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
-            CallExpressionTemplateCallFunctionNodeSlot::SubscriptExpression(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::MemberExpression(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::ParenthesizedExpressionTyped(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::ParenthesizedExpressionSequence(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::Identifier(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberHex(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberFloatPoint(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberFloatLeadingPoint(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberFloatScientific(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberLegacyOctal(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberDecimal(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberBinary(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberOctal(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberBigintHex(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberBigintBinary(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberBigintOctal(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberBigintDecimal(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::StringDouble(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::StringSingle(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::TemplateString(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::Regex(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::Object(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::Array(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::FunctionExpression(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::ArrowFunction(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::GeneratorFunction(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::Class(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::CallExpressionCall(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::CallExpressionTemplateCall(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::CallExpressionMember(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::NonNullExpression(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::NewExpression(t) => t.snapshot_edge(),
-            CallExpressionTemplateCallFunctionNodeSlot::Undefined(_) => None,
-            CallExpressionTemplateCallFunctionNodeSlot::This(_) => None,
-            CallExpressionTemplateCallFunctionNodeSlot::Super(_) => None,
-            CallExpressionTemplateCallFunctionNodeSlot::True(_) => None,
-            CallExpressionTemplateCallFunctionNodeSlot::False(_) => None,
-            CallExpressionTemplateCallFunctionNodeSlot::Null(_) => None,
-            CallExpressionTemplateCallFunctionNodeSlot::MetaPropertyNewTarget(_) => None,
-            CallExpressionTemplateCallFunctionNodeSlot::MetaPropertyImportMeta(_) => None,
-            CallExpressionTemplateCallFunctionNodeSlot::Verbatim(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::SubscriptExpression(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::MemberExpression(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::ParenthesizedExpressionTyped(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::ParenthesizedExpressionSequence(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::Identifier(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberHex(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberFloatPoint(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberFloatLeadingPoint(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberFloatScientific(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberLegacyOctal(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberDecimal(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberBinary(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberOctal(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberBigintHex(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberBigintBinary(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberBigintOctal(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberBigintDecimal(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::StringDouble(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::StringSingle(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::TemplateString(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::Regex(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::Object(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::Array(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::FunctionExpression(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::ArrowFunction(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::GeneratorFunction(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::Class(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::CallExpressionCall(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::CallExpressionTemplateCall(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::CallExpressionMember(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::NonNullExpression(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::NewExpression(t) => t.snapshot_edge(),
+            CallExpressionTemplateCallCalleeNodeSlot::Undefined(_) => None,
+            CallExpressionTemplateCallCalleeNodeSlot::This(_) => None,
+            CallExpressionTemplateCallCalleeNodeSlot::Super(_) => None,
+            CallExpressionTemplateCallCalleeNodeSlot::True(_) => None,
+            CallExpressionTemplateCallCalleeNodeSlot::False(_) => None,
+            CallExpressionTemplateCallCalleeNodeSlot::Null(_) => None,
+            CallExpressionTemplateCallCalleeNodeSlot::MetaPropertyNewTarget(_) => None,
+            CallExpressionTemplateCallCalleeNodeSlot::MetaPropertyImportMeta(_) => None,
+            CallExpressionTemplateCallCalleeNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
-            CallExpressionTemplateCallFunctionNodeSlot::SubscriptExpression(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::MemberExpression(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::ParenthesizedExpressionTyped(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::ParenthesizedExpressionSequence(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::Identifier(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberHex(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberFloatPoint(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberFloatLeadingPoint(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberFloatScientific(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberLegacyOctal(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberDecimal(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberBinary(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberOctal(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberBigintHex(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberBigintBinary(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberBigintOctal(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberBigintDecimal(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::StringDouble(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::StringSingle(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::TemplateString(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::Regex(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::Object(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::Array(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::FunctionExpression(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::ArrowFunction(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::GeneratorFunction(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::Class(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::CallExpressionCall(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::CallExpressionTemplateCall(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::CallExpressionMember(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::NonNullExpression(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::NewExpression(t) => t.source_coordinate(),
-            CallExpressionTemplateCallFunctionNodeSlot::Undefined(_) => None,
-            CallExpressionTemplateCallFunctionNodeSlot::This(_) => None,
-            CallExpressionTemplateCallFunctionNodeSlot::Super(_) => None,
-            CallExpressionTemplateCallFunctionNodeSlot::True(_) => None,
-            CallExpressionTemplateCallFunctionNodeSlot::False(_) => None,
-            CallExpressionTemplateCallFunctionNodeSlot::Null(_) => None,
-            CallExpressionTemplateCallFunctionNodeSlot::MetaPropertyNewTarget(_) => None,
-            CallExpressionTemplateCallFunctionNodeSlot::MetaPropertyImportMeta(_) => None,
-            CallExpressionTemplateCallFunctionNodeSlot::Verbatim(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::SubscriptExpression(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::MemberExpression(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::ParenthesizedExpressionTyped(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::ParenthesizedExpressionSequence(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::Identifier(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberHex(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberFloatPoint(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberFloatLeadingPoint(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberFloatScientific(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberLegacyOctal(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberDecimal(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberBinary(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberOctal(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberBigintHex(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberBigintBinary(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberBigintOctal(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberBigintDecimal(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::StringDouble(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::StringSingle(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::TemplateString(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::Regex(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::Object(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::Array(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::FunctionExpression(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::ArrowFunction(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::GeneratorFunction(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::Class(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::CallExpressionCall(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::CallExpressionTemplateCall(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::CallExpressionMember(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::NonNullExpression(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::NewExpression(t) => t.source_coordinate(),
+            CallExpressionTemplateCallCalleeNodeSlot::Undefined(_) => None,
+            CallExpressionTemplateCallCalleeNodeSlot::This(_) => None,
+            CallExpressionTemplateCallCalleeNodeSlot::Super(_) => None,
+            CallExpressionTemplateCallCalleeNodeSlot::True(_) => None,
+            CallExpressionTemplateCallCalleeNodeSlot::False(_) => None,
+            CallExpressionTemplateCallCalleeNodeSlot::Null(_) => None,
+            CallExpressionTemplateCallCalleeNodeSlot::MetaPropertyNewTarget(_) => None,
+            CallExpressionTemplateCallCalleeNodeSlot::MetaPropertyImportMeta(_) => None,
+            CallExpressionTemplateCallCalleeNodeSlot::Verbatim(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -19965,7 +19965,7 @@ impl ::sittir_core::prepare::Prepare for CallExpressionTemplateCallFunctionNodeS
     }
 }
 
-impl ::sittir_core::view::KindOf for CallExpressionTemplateCallFunctionNodeSlot {
+impl ::sittir_core::view::KindOf for CallExpressionTemplateCallCalleeNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::SubscriptExpression(inner) => inner.kind_in(kinds),
@@ -20013,56 +20013,56 @@ impl ::sittir_core::view::KindOf for CallExpressionTemplateCallFunctionNodeSlot 
     }
 }
 
-impl ::sittir_core::render::Render for CallExpressionTemplateCallFunctionNodeSlot {
+impl ::sittir_core::render::Render for CallExpressionTemplateCallCalleeNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            CallExpressionTemplateCallFunctionNodeSlot::SubscriptExpression(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::MemberExpression(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::ParenthesizedExpressionTyped(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::ParenthesizedExpressionSequence(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::Identifier(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberHex(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberFloatPoint(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberFloatLeadingPoint(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberFloatScientific(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberLegacyOctal(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberDecimal(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberBinary(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberOctal(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberBigintHex(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberBigintBinary(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberBigintOctal(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::NumberBigintDecimal(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::StringDouble(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::StringSingle(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::TemplateString(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::Regex(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::Object(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::Array(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::FunctionExpression(inner) => inner.as_ref().render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::ArrowFunction(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::GeneratorFunction(inner) => inner.as_ref().render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::Class(inner) => inner.as_ref().render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::CallExpressionCall(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::CallExpressionTemplateCall(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::CallExpressionMember(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::NonNullExpression(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::NewExpression(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlot::Undefined(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(105), edges, w, render_undefined),
-            CallExpressionTemplateCallFunctionNodeSlot::This(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(275), edges, w, render_this),
-            CallExpressionTemplateCallFunctionNodeSlot::Super(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(276), edges, w, render_super),
-            CallExpressionTemplateCallFunctionNodeSlot::True(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(277), edges, w, render_true),
-            CallExpressionTemplateCallFunctionNodeSlot::False(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(278), edges, w, render_false),
-            CallExpressionTemplateCallFunctionNodeSlot::Null(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(279), edges, w, render_null),
-            CallExpressionTemplateCallFunctionNodeSlot::MetaPropertyNewTarget(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(440), edges, w, render_meta_property_new_target),
-            CallExpressionTemplateCallFunctionNodeSlot::MetaPropertyImportMeta(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(441), edges, w, render_meta_property_import_meta),
-            CallExpressionTemplateCallFunctionNodeSlot::Verbatim(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::SubscriptExpression(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::MemberExpression(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::ParenthesizedExpressionTyped(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::ParenthesizedExpressionSequence(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::Identifier(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberHex(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberFloatPoint(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberFloatLeadingPoint(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberFloatScientific(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberLegacyOctal(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberDecimal(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberBinary(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberOctal(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberBigintHex(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberBigintBinary(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberBigintOctal(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::NumberBigintDecimal(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::StringDouble(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::StringSingle(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::TemplateString(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::Regex(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::Object(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::Array(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::FunctionExpression(inner) => inner.as_ref().render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::ArrowFunction(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::GeneratorFunction(inner) => inner.as_ref().render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::Class(inner) => inner.as_ref().render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::CallExpressionCall(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::CallExpressionTemplateCall(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::CallExpressionMember(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::NonNullExpression(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::NewExpression(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlot::Undefined(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(105), edges, w, render_undefined),
+            CallExpressionTemplateCallCalleeNodeSlot::This(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(275), edges, w, render_this),
+            CallExpressionTemplateCallCalleeNodeSlot::Super(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(276), edges, w, render_super),
+            CallExpressionTemplateCallCalleeNodeSlot::True(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(277), edges, w, render_true),
+            CallExpressionTemplateCallCalleeNodeSlot::False(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(278), edges, w, render_false),
+            CallExpressionTemplateCallCalleeNodeSlot::Null(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(279), edges, w, render_null),
+            CallExpressionTemplateCallCalleeNodeSlot::MetaPropertyNewTarget(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(440), edges, w, render_meta_property_new_target),
+            CallExpressionTemplateCallCalleeNodeSlot::MetaPropertyImportMeta(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(441), edges, w, render_meta_property_import_meta),
+            CallExpressionTemplateCallCalleeNodeSlot::Verbatim(inner) => inner.render(w),
         }
     }
 }
 
 ::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for CallExpressionTemplateCallFunctionNodeSlotRecord<'_> {
+impl ::sittir_core::view::KindOf for CallExpressionTemplateCallCalleeNodeSlotRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::SubscriptExpression(inner) => inner.kind_in(kinds),
@@ -20110,50 +20110,50 @@ impl ::sittir_core::view::KindOf for CallExpressionTemplateCallFunctionNodeSlotR
     }
 }
 
-impl ::sittir_core::render::Render for CallExpressionTemplateCallFunctionNodeSlotRecord<'_> {
+impl ::sittir_core::render::Render for CallExpressionTemplateCallCalleeNodeSlotRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            CallExpressionTemplateCallFunctionNodeSlotRecord::SubscriptExpression(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::MemberExpression(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::ParenthesizedExpressionTyped(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::ParenthesizedExpressionSequence(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::Identifier(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::NumberHex(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::NumberFloatPoint(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::NumberFloatLeadingPoint(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::NumberFloatScientific(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::NumberLegacyOctal(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::NumberDecimal(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::NumberBinary(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::NumberOctal(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::NumberBigintHex(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::NumberBigintBinary(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::NumberBigintOctal(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::NumberBigintDecimal(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::StringDouble(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::StringSingle(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::TemplateString(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::Regex(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::Object(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::Array(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::FunctionExpression(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::ArrowFunction(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::GeneratorFunction(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::Class(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::CallExpressionCall(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::CallExpressionTemplateCall(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::CallExpressionMember(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::NonNullExpression(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::NewExpression(inner) => inner.render(w),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::Undefined(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(105), edges, w, render_undefined),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::This(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(275), edges, w, render_this),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::Super(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(276), edges, w, render_super),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::True(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(277), edges, w, render_true),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::False(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(278), edges, w, render_false),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::Null(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(279), edges, w, render_null),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::MetaPropertyNewTarget(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(440), edges, w, render_meta_property_new_target),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::MetaPropertyImportMeta(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(441), edges, w, render_meta_property_import_meta),
-            CallExpressionTemplateCallFunctionNodeSlotRecord::Verbatim(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::SubscriptExpression(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::MemberExpression(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::ParenthesizedExpressionTyped(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::ParenthesizedExpressionSequence(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::Identifier(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::NumberHex(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::NumberFloatPoint(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::NumberFloatLeadingPoint(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::NumberFloatScientific(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::NumberLegacyOctal(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::NumberDecimal(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::NumberBinary(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::NumberOctal(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::NumberBigintHex(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::NumberBigintBinary(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::NumberBigintOctal(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::NumberBigintDecimal(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::StringDouble(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::StringSingle(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::TemplateString(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::Regex(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::Object(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::Array(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::FunctionExpression(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::ArrowFunction(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::GeneratorFunction(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::Class(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::CallExpressionCall(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::CallExpressionTemplateCall(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::CallExpressionMember(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::NonNullExpression(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::NewExpression(inner) => inner.render(w),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::Undefined(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(105), edges, w, render_undefined),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::This(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(275), edges, w, render_this),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::Super(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(276), edges, w, render_super),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::True(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(277), edges, w, render_true),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::False(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(278), edges, w, render_false),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::Null(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(279), edges, w, render_null),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::MetaPropertyNewTarget(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(440), edges, w, render_meta_property_new_target),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::MetaPropertyImportMeta(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(441), edges, w, render_meta_property_import_meta),
+            CallExpressionTemplateCallCalleeNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
     }
 }
@@ -25208,16 +25208,16 @@ impl ::sittir_core::render::Render for OptionalChainNode {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::NEW_EXPRESSION, layout = [kind::NEW_KEYWORD], words = 5, built_words = 5, order = [function, type_arguments, arguments], edges = ([token(kind::NEW_KEYWORD)], [slot(arguments), slot(type_arguments), slot(function)]), fields = NewExpressionFields, prepare = NewExpressionPrepare, view = NewExpressionNodeRecord, prepare_fn = prepare_new_expression)]
+#[node(kind = kind::NEW_EXPRESSION, layout = [kind::NEW_KEYWORD], words = 5, built_words = 5, order = [callee, type_arguments, arguments], edges = ([token(kind::NEW_KEYWORD)], [slot(arguments), slot(type_arguments), slot(callee)]), fields = NewExpressionFields, prepare = NewExpressionPrepare, view = NewExpressionNodeRecord, prepare_fn = prepare_new_expression)]
 pub struct NewExpressionNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_function")]
-    #[slot(field = field::FUNCTION, word = 2, width = 1, forms = 3, built = 2)]
-    pub function: ::sittir_core::SlotValue<Box<PrimaryExpressionNode>>,
+    #[wire(key = "_callee")]
+    #[slot(field = field::CALLEE, word = 2, width = 1, forms = 3, built = 2)]
+    pub callee: ::sittir_core::SlotValue<Box<PrimaryExpressionNode>>,
     #[wire(key = "_type_arguments")]
     #[slot(field = field::TYPE_ARGUMENTS, word = 3, width = 1, forms = 1, built = 3)]
     pub type_arguments: Option<::sittir_core::SlotValue<TypeArgumentsNode>>,
@@ -25284,7 +25284,7 @@ fn prepare_new_expression<N: NewExpressionPrepare + ?Sized>(node: &mut N, overla
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(253), (None, None), ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.function, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.callee, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.type_arguments, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.arguments, overlay, ctx)?;
     Ok(())
@@ -37212,16 +37212,16 @@ fn prepare_export_statement_namespace_export<N: ExportStatementNamespaceExportPr
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CALL_EXPRESSION_CALL, words = 5, built_words = 5, order = [function, type_arguments, arguments], edges = ([slot(function)], [slot(arguments)]), fields = CallExpressionCallFields, prepare = CallExpressionCallPrepare, view = CallExpressionCallNodeRecord, prepare_fn = prepare_call_expression_call)]
+#[node(kind = kind::CALL_EXPRESSION_CALL, words = 5, built_words = 5, order = [callee, type_arguments, arguments], edges = ([slot(callee)], [slot(arguments)]), fields = CallExpressionCallFields, prepare = CallExpressionCallPrepare, view = CallExpressionCallNodeRecord, prepare_fn = prepare_call_expression_call)]
 pub struct CallExpressionCallNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_function")]
-    #[slot(field = field::FUNCTION, word = 2, width = 1, forms = 3, built = 2)]
-    pub function: ::sittir_core::SlotValue<Box<MemberExpressionObjectNodeSlot>>,
+    #[wire(key = "_callee")]
+    #[slot(field = field::CALLEE, word = 2, width = 1, forms = 3, built = 2)]
+    pub callee: ::sittir_core::SlotValue<Box<MemberExpressionObjectNodeSlot>>,
     #[wire(key = "_type_arguments")]
     #[slot(field = field::TYPE_ARGUMENTS, word = 3, width = 1, forms = 1, built = 3)]
     pub type_arguments: Option<::sittir_core::SlotValue<TypeArgumentsNode>>,
@@ -37288,23 +37288,23 @@ fn prepare_call_expression_call<N: CallExpressionCallPrepare + ?Sized>(node: &mu
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(421), (None, None), ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.function, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.callee, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.type_arguments, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.arguments, overlay, ctx)?;
     Ok(())
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CALL_EXPRESSION_TEMPLATE_CALL, words = 4, built_words = 4, order = [function, arguments], edges = ([slot(function)], [slot(arguments)]), fields = CallExpressionTemplateCallFields, prepare = CallExpressionTemplateCallPrepare, view = CallExpressionTemplateCallNodeRecord, prepare_fn = prepare_call_expression_template_call)]
+#[node(kind = kind::CALL_EXPRESSION_TEMPLATE_CALL, words = 4, built_words = 4, order = [callee, arguments], edges = ([slot(callee)], [slot(arguments)]), fields = CallExpressionTemplateCallFields, prepare = CallExpressionTemplateCallPrepare, view = CallExpressionTemplateCallNodeRecord, prepare_fn = prepare_call_expression_template_call)]
 pub struct CallExpressionTemplateCallNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_function")]
-    #[slot(field = field::FUNCTION, word = 2, width = 1, forms = 3, built = 2)]
-    pub function: ::sittir_core::SlotValue<Box<CallExpressionTemplateCallFunctionNodeSlot>>,
+    #[wire(key = "_callee")]
+    #[slot(field = field::CALLEE, word = 2, width = 1, forms = 3, built = 2)]
+    pub callee: ::sittir_core::SlotValue<Box<CallExpressionTemplateCallCalleeNodeSlot>>,
     #[wire(key = "_arguments")]
     #[slot(field = field::ARGUMENTS, word = 3, width = 1, forms = 1, built = 3)]
     pub arguments: ::sittir_core::SlotValue<TemplateStringNode>,
@@ -37368,22 +37368,22 @@ fn prepare_call_expression_template_call<N: CallExpressionTemplateCallPrepare + 
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(422), (None, None), ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.function, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.callee, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.arguments, overlay, ctx)?;
     Ok(())
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CALL_EXPRESSION_MEMBER, layout = [kind::QMARK_DOT], words = 5, built_words = 5, order = [function, type_arguments, arguments], edges = ([slot(function)], [slot(arguments)]), fields = CallExpressionMemberFields, prepare = CallExpressionMemberPrepare, view = CallExpressionMemberNodeRecord, prepare_fn = prepare_call_expression_member)]
+#[node(kind = kind::CALL_EXPRESSION_MEMBER, layout = [kind::QMARK_DOT], words = 5, built_words = 5, order = [callee, type_arguments, arguments], edges = ([slot(callee)], [slot(arguments)]), fields = CallExpressionMemberFields, prepare = CallExpressionMemberPrepare, view = CallExpressionMemberNodeRecord, prepare_fn = prepare_call_expression_member)]
 pub struct CallExpressionMemberNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_function")]
-    #[slot(field = field::FUNCTION, word = 2, width = 1, forms = 3, built = 2)]
-    pub function: ::sittir_core::SlotValue<Box<PrimaryExpressionNode>>,
+    #[wire(key = "_callee")]
+    #[slot(field = field::CALLEE, word = 2, width = 1, forms = 3, built = 2)]
+    pub callee: ::sittir_core::SlotValue<Box<PrimaryExpressionNode>>,
     #[wire(key = "_type_arguments")]
     #[slot(field = field::TYPE_ARGUMENTS, word = 3, width = 1, forms = 1, built = 3)]
     pub type_arguments: Option<::sittir_core::SlotValue<TypeArgumentsNode>>,
@@ -37450,7 +37450,7 @@ fn prepare_call_expression_member<N: CallExpressionMemberPrepare + ?Sized>(node:
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(423), (None, None), ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.function, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.callee, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.type_arguments, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.arguments, overlay, ctx)?;
     Ok(())
@@ -49156,7 +49156,7 @@ impl ::sittir_core::prepare::SeatTarget for ClassBodyMemberDeclarationMemberNode
     }
 }
 
-impl ::sittir_core::prepare::SeatTarget for CallExpressionTemplateCallFunctionNodeSlot {
+impl ::sittir_core::prepare::SeatTarget for CallExpressionTemplateCallCalleeNodeSlot {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
             Self::SubscriptExpression(t) => t.seat_target(table, ctx),
@@ -50362,13 +50362,13 @@ fn render_arrow_function<N: ArrowFunctionFields + ?Sized>(node: &N, w: &mut dyn 
 
 fn render_new_expression<N: NewExpressionFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let arguments = View::new(node.arguments(), "{}");
-    let function = node.function();
+    let callee = node.callee();
     let type_arguments = View::new(node.type_arguments(), "{}");
     w.edge(::sittir_core::types::KindId(253), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("new")?;
     w.site_at(options::SITE_NEW_EXPRESSION_NEW_KEYWORD_AFTER);
     w.join_arm(::sittir_core::render::JoinArm::NEXT);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_function", ::sittir_core::types::ItemIndex(0), w, |w| function.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_callee", ::sittir_core::types::ItemIndex(0), w, |w| callee.render(w))?;
     if type_arguments.is_present() { w.join_arm(::sittir_core::render::JoinArm::NEXT); }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type_arguments", ::sittir_core::types::ItemIndex(0), w, |w| type_arguments.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_arguments", ::sittir_core::types::ItemIndex(0), w, |w| arguments.render(w))?;
@@ -52612,10 +52612,10 @@ fn render_export_statement_namespace_export<N: ExportStatementNamespaceExportFie
 
 fn render_call_expression_call<N: CallExpressionCallFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let arguments = node.arguments();
-    let function = node.function();
+    let callee = node.callee();
     let type_arguments = View::new(node.type_arguments(), "{}");
     w.edge(::sittir_core::types::KindId(421), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_function", ::sittir_core::types::ItemIndex(0), w, |w| function.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_callee", ::sittir_core::types::ItemIndex(0), w, |w| callee.render(w))?;
     if type_arguments.is_present() { w.join_arm(::sittir_core::render::JoinArm::NEXT); }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type_arguments", ::sittir_core::types::ItemIndex(0), w, |w| type_arguments.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_arguments", ::sittir_core::types::ItemIndex(0), w, |w| arguments.render(w))?;
@@ -52625,9 +52625,9 @@ fn render_call_expression_call<N: CallExpressionCallFields + ?Sized>(node: &N, w
 
 fn render_call_expression_template_call<N: CallExpressionTemplateCallFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let arguments = node.arguments();
-    let function = node.function();
+    let callee = node.callee();
     w.edge(::sittir_core::types::KindId(422), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_function", ::sittir_core::types::ItemIndex(0), w, |w| function.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_callee", ::sittir_core::types::ItemIndex(0), w, |w| callee.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_arguments", ::sittir_core::types::ItemIndex(0), w, |w| arguments.render(w))?;
     w.edge(::sittir_core::types::KindId(422), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -52635,10 +52635,10 @@ fn render_call_expression_template_call<N: CallExpressionTemplateCallFields + ?S
 
 fn render_call_expression_member<N: CallExpressionMemberFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let arguments = node.arguments();
-    let function = node.function();
+    let callee = node.callee();
     let type_arguments = View::new(node.type_arguments(), "{}");
     w.edge(::sittir_core::types::KindId(423), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_function", ::sittir_core::types::ItemIndex(0), w, |w| function.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_callee", ::sittir_core::types::ItemIndex(0), w, |w| callee.render(w))?;
     w.site_at(options::SITE_CALL_EXPRESSION_MEMBER_OPTIONAL_CHAIN_BEFORE);
     w.text("?.")?;
     w.site_at(options::SITE_CALL_EXPRESSION_MEMBER_OPTIONAL_CHAIN_AFTER);
@@ -57391,7 +57391,7 @@ const _: () = assert!(::core::mem::size_of::<WithStatementNode>() <= 256, "WithS
 const _: () = assert!(::core::mem::size_of::<YieldExpressionDelegateNode>() <= 256, "YieldExpressionDelegateNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<YieldExpressionNode>() <= 256, "YieldExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 
-::sittir_core::grammar_nodes!(TriviaNode; AnyNode, ExportStatementNode, DeclarationNode, ImportSpecifierNode, StatementNode, VariableDeclaratorNode, ParenthesizedExpressionNode, ExpressionNode, PrimaryExpressionNode, CallExpressionNode, BinaryExpressionNode, UpdateExpressionNode, StringNode, NumberNode, MetaPropertyNode, PatternNode, MethodSignatureNode, TypeNode, PrimaryTypeNode, UnionTypeNode, IntersectionTypeNode, ClassBodyMemberNode, EnumBodyElementNode, NumberBigintNode, ExportStatementDefaultNode, CaseClauseStatementNode, CaseClauseDeclarationNode, SingleStatementNode, IfConsequenceNode, SingleStatementDeclarationNode, StatementWithoutDeclarationNode, MethodDefinitionClassBodyMemberMethodNode, NamespaceExportModuleExportNameNodeSlot, ImportStatementModuleSpecifierNodeSlot, ImportStatementTerminatorNodeSlot, ImportClauseContentNodeSlot, ImportAttributeOperatorNodeSlot, ExpressionStatementExpressionNodeSlot, LexicalDeclarationKindNodeSlot, StatementBlockTerminatorNodeSlot, ForStatementInitializerNodeSlot, ForStatementConditionNodeSlot, ForInStatementTargetNodeSlot, ForInStatementOperatorNodeSlot, DoStatementTerminatorNodeSlot, SwitchBodyCasesNodeSlot, YieldExpressionExpressionNodeSlot, ObjectPropertiesNodeSlot, ObjectPatternPropertiesNodeSlot, ObjectAssignmentPatternLeftNodeSlot, ArrayElementsNodeSlot, ArrayPatternElementsNodeSlot, ClassHeritageContentNodeSlot, FunctionExpressionReturnTypeNodeSlot, ArrowFunctionBodyNodeSlot, ArrowFunctionContentNodeSlot, MemberExpressionObjectNodeSlot, MemberExpressionOperatorNodeSlot, MemberExpressionPropertyNodeSlot, SubscriptExpressionObjectNodeSlot, LhsExpressionContentNodeSlot, AssignmentExpressionLeftNodeSlot, AugmentedAssignmentExpressionLeftNodeSlot, AugmentedAssignmentExpressionOperatorNodeSlot, UnaryExpressionOperatorNodeSlot, TemplateStringElementsNodeSlot, DecoratorExpressionNodeSlot, DecoratorCallExpressionFunctionNodeSlot, FormalParametersElementsNodeSlot, PairKeyNodeSlot, FunctionSignatureTerminatorNodeSlot, AsExpressionTypeNodeSlot, AmbientDeclarationContentNodeSlot, ModuleNameNodeSlot, ExtendsTypeClauseTypeNodeSlot, OptionalParameterNameNodeSlot, AssertsContentNodeSlot, TupleParameterNameNodeSlot, TemplateTypeTypeNodeSlot, TemplateLiteralTypeElementsNodeSlot, GenericTypeNameNodeSlot, TypePredicateNameNodeSlot, TypeQueryMemberExpressionObjectNodeSlot, TypeQueryMemberExpressionOperatorNodeSlot, TypeQuerySubscriptExpressionIndexNodeSlot, TypeQueryInstantiationExpressionFunctionNodeSlot, TypeQueryExpressionNodeSlot, IndexTypeQueryTypeNodeSlot, LiteralTypeContentNodeSlot, ObjectTypeOpeningNodeSlot, ObjectTypeClosingNodeSlot, ConstraintOperatorNodeSlot, FunctionTypeReturnTypeNodeSlot, FormalParametersElementsItemNodeSlot, TupleTypeMembersItemNodeSlot, ImportClauseGroupContentNodeSlot, ImportTypeAttributesTrailingCommaNodeSlot, MappedTypeReadonlyTokenSignNodeSlot, ObjectTypeContentItemNodeSlot, BinaryExpressionInLeftNodeSlot, BinaryExpressionDefaultOperatorNodeSlot, ClassBodyMemberMethodSigTerminatorNodeSlot, ClassBodyMemberDeclarationMemberNodeSlot, ClassBodyMemberDeclarationTerminatorNodeSlot, CallExpressionTemplateCallFunctionNodeSlot, StringDoubleElementsNodeSlot, StringSingleElementsNodeSlot, UpdateExpressionPostfixOperatorNodeSlot, ExportStatementDefaultFromContentNodeSlot, ExportStatementDefaultDeclarationContentNodeSlot, ExportStatementDefaultDeclarationDefaultKwContentNodeSlot, SetterParameterPatternNodeSlot, PublicFieldDefinitionPlainOperatorNodeSlot, ProgramNode, HashBangLineNode, NamespaceExportNode, ExportClauseNode, ExportSpecifierNode, ImportNode, ImportStatementNode, ImportClauseNode, NamespaceImportNode, NamedImportsNode, ImportAttributeNode, ExpressionStatementNode, VariableDeclarationNode, LexicalDeclarationNode, UsingDeclarationNode, StatementBlockNode, ElseClauseNode, IfStatementNode, SwitchStatementNode, ForStatementNode, ForInStatementNode, WhileStatementNode, DoStatementNode, TryStatementNode, WithStatementNode, BreakStatementNode, ContinueStatementNode, DebuggerStatementNode, ReturnStatementNode, ThrowStatementNode, EmptyStatementNode, LabeledStatementNode, SwitchBodyNode, SwitchCaseNode, SwitchDefaultNode, CatchClauseNode, FinallyClauseNode, YieldExpressionNode, ObjectNode, ObjectPatternNode, AssignmentPatternNode, ObjectAssignmentPatternNode, ArrayNode, ArrayPatternNode, ClassNode, ClassDeclarationNode, ClassHeritageNode, FunctionExpressionNode, FunctionDeclarationNode, GeneratorFunctionNode, GeneratorFunctionDeclarationNode, ArrowFunctionNode, OptionalChainNode, NewExpressionNode, AwaitExpressionNode, MemberExpressionNode, SubscriptExpressionNode, LhsExpressionNode, AssignmentExpressionNode, AugmentedAssignmentExpressionNode, SpreadElementNode, TernaryExpressionNode, UnaryExpressionNode, SequenceExpressionNode, UnescapedDoubleStringFragmentNode, UnescapedSingleStringFragmentNode, EscapeSequenceNode, TemplateStringNode, TemplateSubstitutionNode, RegexNode, RegexPatternNode, RegexFlagsNode, IdentifierNode, PrivatePropertyIdentifierNode, ThisNode, SuperNode, TrueNode, FalseNode, NullNode, UndefinedNode, ArgumentsNode, DecoratorNode, DecoratorCallExpressionNode, ClassBodyNode, FormalParametersNode, ClassStaticBlockNode, RestPatternNode, PairNode, PairPatternNode, ComputedPropertyNameNode, NonNullExpressionNode, FunctionSignatureNode, DecoratorParenthesizedExpressionNode, TypeAssertionNode, AsExpressionNode, SatisfiesExpressionNode, InstantiationExpressionNode, ImportRequireClauseNode, ExtendsClauseNode, ExtendsClauseSingleNode, ImplementsClauseNode, AmbientDeclarationNode, AbstractClassDeclarationNode, ModuleNode, InternalModuleNode, ImportAliasNode, InterfaceDeclarationNode, ExtendsTypeClauseNode, EnumDeclarationNode, EnumBodyNode, EnumAssignmentNode, TypeAliasDeclarationNode, AccessibilityModifierEnum, OverrideModifierNode, RequiredParameterNode, OptionalParameterNode, TypeAnnotationNode, AssertsNode, AssertsAnnotationNode, TupleParameterNode, OptionalTupleParameterNode, OptionalTypeNode, RestTypeNode, ConstructorTypeNode, TemplateTypeNode, TemplateLiteralTypeNode, InferTypeNode, ConditionalTypeNode, GenericTypeNode, TypePredicateNode, TypePredicateAnnotationNode, TypeQueryMemberExpressionNode, TypeQuerySubscriptExpressionNode, TypeQueryInstantiationExpressionNode, TypeQueryNode, IndexTypeQueryNode, LookupTypeNode, LiteralTypeNode, ParenthesizedTypeNode, PredefinedTypeEnum, TypeArgumentsNode, ObjectTypeNode, CallSignatureNode, PropertySignatureNode, TypeParametersNode, TypeParameterNode, DefaultTypeNode, ConstraintNode, ConstructSignatureNode, IndexSignatureNode, ArrayTypeNode, TupleTypeNode, ReadonlyTypeNode, FunctionTypeNode, ExportSpecifiersNode, ImportSpecifiersNode, FormalParametersElementsNode, EnumBodyElementNameNode, EnumBodyElementsNode, TypesNode, TypeParametersElementsNode, TupleTypeMembersNode, ImportClauseGroupNode, CatchClauseGroupNode, IndexSignatureArmNode, GetAccessorSignatureNode, ImportAttributeElementsNode, ImportTypeAttributesNode, ImportTypeNode, MappedTypeTypeParameterNode, MappedTypeReadonlyTokenNode, MappedTypeQuestionTokenNode, MappedTypeNode, AmbientDeclarationGlobalNode, AmbientDeclarationModuleNode, ForBindingNode, ObjectTypeContentNode, CommentLineNode, CommentBlockNode, LiteralTypeNegativeNumberNode, NumberHexNode, NumberFloatPointNode, NumberFloatLeadingPointNode, NumberFloatScientificNode, NumberLegacyOctalNode, NumberDecimalNode, NumberBinaryNode, NumberOctalNode, NumberBigintHexNode, NumberBigintBinaryNode, NumberBigintOctalNode, NumberBigintDecimalNode, BinaryExpressionInNode, BinaryExpressionDefaultNode, DefaultCaseLabelNode, EmptyMemberNode, ClassBodyMemberMethodNode, ClassBodyMemberMethodSigNode, ClassBodyMemberDeclarationNode, ImportStatementClauseFromNode, YieldExpressionDelegateNode, OptionalChainMarkerNode, ImportSpecifierNameNode, ImportSpecifierAsNode, ParenthesizedExpressionTypedNode, ParenthesizedExpressionSequenceNode, ExportStatementEqualsExportNode, ExportStatementNamespaceExportNode, CallExpressionCallNode, CallExpressionTemplateCallNode, CallExpressionMemberNode, StringDoubleNode, StringSingleNode, UpdateExpressionPostfixNode, UpdateExpressionPrefixNode, ArrowFunctionParameterNode, ClassHeritageExtendsClauseNode, ImportClauseDefaultImportNode, ExportStatementDefaultFromNode, ExportStatementDefaultDeclarationNode, ExportStatementDefaultFromStarFromNode, ExportStatementDefaultFromNsFromNode, ExportStatementDefaultFromClauseFromNode, ExportStatementDefaultDeclarationDefaultKwNode, ExportStatementDefaultDeclarationDefaultKwValueNode, VariableDeclaratorPlainNode, VariableDeclaratorDefiniteNode, MetaPropertyNewTargetNode, MetaPropertyImportMetaNode, ForDeclarationVarKindNode, ForDeclarationLetConstKindNode, ForDeclarationUsingKindNode, ForInitializerLetConstKindNode, ForInitializerVarKindNode, ForInitializerUsingKindNode, UnionTypeListNode, UnionTypePrefixNode, IntersectionTypeListNode, IntersectionTypePrefixNode, FormalParametersGetAccessorSignatureNode, SetterParametersNode, SetterParameterNode, MethodDefinitionPlainNode, MethodDefinitionGetterNode, MethodDefinitionSetterNode, MethodSignaturePlainNode, MethodSignatureGetterNode, MethodSignatureSetterNode, AbstractMethodSignaturePlainNode, AbstractMethodSignatureGetterNode, AbstractMethodSignatureSetterNode, PublicFieldDefinitionPlainNode, PublicFieldDefinitionAccessorNode, HtmlCommentNode, JsxTextNode, TemplateCharsNode, AutomaticSemicolonNode, FunctionSignatureAutomaticSemicolonNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, ConstructorDeclarationNode, ReceiverParameterDeclarationNode, FormalParametersElementsReceiverNode, FormalParametersElementsReceiverGroupNode, TernaryQmarkNode, ErrorRecoveryNode, QualifiedIdentifierNode, StarNode, AsKeywordNode, DefaultKeywordNode, LbraceNode, RbraceNode, TypeKeywordNode, ImportKeywordNode, SemiNode, WithKeywordNode, AssertKeywordNode, VarKeywordNode, LetKeywordNode, ConstKeywordNode, AwaitKeywordNode, UsingKeywordNode, ElseKeywordNode, IfKeywordNode, SwitchKeywordNode, ForKeywordNode, LparenNode, RparenNode, InKeywordNode, OfKeywordNode, WhileKeywordNode, DoKeywordNode, TryKeywordNode, BreakKeywordNode, ContinueKeywordNode, DebuggerKeywordNode, ReturnKeywordNode, ThrowKeywordNode, ColonNode, CaseKeywordNode, CatchKeywordNode, FinallyKeywordNode, YieldKeywordNode, EqNode, LbrackNode, RbrackNode, DotNode, ClassKeywordNode, AsyncKeywordNode, FunctionKeywordNode, EqGtNode, QmarkDotNode, NewKeywordNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, PercentEqNode, CaretEqNode, AmpEqNode, PipeEqNode, GtGtEqNode, GtGtGtEqNode, LtLtEqNode, StarStarEqNode, AmpAmpEqNode, PipePipeEqNode, QmarkQmarkEqNode, DotDotDotNode, QmarkNode, BangNode, TildeNode, DashNode, PlusNode, TypeofKeywordNode, VoidKeywordNode, DeleteKeywordNode, BquoteNode, DollarLbraceNode, SlashNode, ThisKeywordNode, SuperKeywordNode, TrueKeywordNode, FalseKeywordNode, NullKeywordNode, AtNode, StaticKeywordNode, LtNode, GtNode, SatisfiesKeywordNode, RequireKeywordNode, ExtendsKeywordNode, ImplementsKeywordNode, DeclareKeywordNode, AbstractKeywordNode, ModuleKeywordNode, NamespaceKeywordNode, InterfaceKeywordNode, EnumKeywordNode, PublicKeywordNode, PrivateKeywordNode, ProtectedKeywordNode, OverrideKeywordNode, ReadonlyKeywordNode, AssertsKeywordNode, InferKeywordNode, IsKeywordNode, KeyofKeywordNode, AnyKeywordNode, NumberKeywordNode, BooleanKeywordNode, StringKeywordNode, SymbolKeywordNode, UniqueNode, UnknownKeywordNode, NeverKeywordNode, ObjectKeywordNode, LbracePipeNode, PipeRbraceNode, CommaNode, GlobalKeywordNode, AmpAmpNode, PipePipeNode, GtGtNode, GtGtGtNode, LtLtNode, AmpNode, CaretNode, PipeNode, PercentNode, StarStarNode, LtEqNode, EqEqNode, EqEqEqNode, BangEqNode, BangEqEqNode, GtEqNode, QmarkQmarkNode, InstanceofKeywordNode, FromKeywordNode, ExportKeywordNode, DquoteNode, SquoteNode, PlusPlusNode, DashDashNode, TargetKeywordNode, MetaKeywordNode, GetKeywordNode, SetKeywordNode, AccessorKeywordNode, ConstructorKeywordNode, TriviaNode);
+::sittir_core::grammar_nodes!(TriviaNode; AnyNode, ExportStatementNode, DeclarationNode, ImportSpecifierNode, StatementNode, VariableDeclaratorNode, ParenthesizedExpressionNode, ExpressionNode, PrimaryExpressionNode, CallExpressionNode, BinaryExpressionNode, UpdateExpressionNode, StringNode, NumberNode, MetaPropertyNode, PatternNode, MethodSignatureNode, TypeNode, PrimaryTypeNode, UnionTypeNode, IntersectionTypeNode, ClassBodyMemberNode, EnumBodyElementNode, NumberBigintNode, ExportStatementDefaultNode, CaseClauseStatementNode, CaseClauseDeclarationNode, SingleStatementNode, IfConsequenceNode, SingleStatementDeclarationNode, StatementWithoutDeclarationNode, MethodDefinitionClassBodyMemberMethodNode, NamespaceExportModuleExportNameNodeSlot, ImportStatementModuleSpecifierNodeSlot, ImportStatementTerminatorNodeSlot, ImportClauseContentNodeSlot, ImportAttributeOperatorNodeSlot, ExpressionStatementExpressionNodeSlot, LexicalDeclarationKindNodeSlot, StatementBlockTerminatorNodeSlot, ForStatementInitializerNodeSlot, ForStatementConditionNodeSlot, ForInStatementTargetNodeSlot, ForInStatementOperatorNodeSlot, DoStatementTerminatorNodeSlot, SwitchBodyCasesNodeSlot, YieldExpressionExpressionNodeSlot, ObjectPropertiesNodeSlot, ObjectPatternPropertiesNodeSlot, ObjectAssignmentPatternLeftNodeSlot, ArrayElementsNodeSlot, ArrayPatternElementsNodeSlot, ClassHeritageContentNodeSlot, FunctionExpressionReturnTypeNodeSlot, ArrowFunctionBodyNodeSlot, ArrowFunctionContentNodeSlot, MemberExpressionObjectNodeSlot, MemberExpressionOperatorNodeSlot, MemberExpressionPropertyNodeSlot, SubscriptExpressionObjectNodeSlot, LhsExpressionContentNodeSlot, AssignmentExpressionLeftNodeSlot, AugmentedAssignmentExpressionLeftNodeSlot, AugmentedAssignmentExpressionOperatorNodeSlot, UnaryExpressionOperatorNodeSlot, TemplateStringElementsNodeSlot, DecoratorExpressionNodeSlot, DecoratorCallExpressionFunctionNodeSlot, FormalParametersElementsNodeSlot, PairKeyNodeSlot, FunctionSignatureTerminatorNodeSlot, AsExpressionTypeNodeSlot, AmbientDeclarationContentNodeSlot, ModuleNameNodeSlot, ExtendsTypeClauseTypeNodeSlot, OptionalParameterNameNodeSlot, AssertsContentNodeSlot, TupleParameterNameNodeSlot, TemplateTypeTypeNodeSlot, TemplateLiteralTypeElementsNodeSlot, GenericTypeNameNodeSlot, TypePredicateNameNodeSlot, TypeQueryMemberExpressionObjectNodeSlot, TypeQueryMemberExpressionOperatorNodeSlot, TypeQuerySubscriptExpressionIndexNodeSlot, TypeQueryInstantiationExpressionFunctionNodeSlot, TypeQueryExpressionNodeSlot, IndexTypeQueryTypeNodeSlot, LiteralTypeContentNodeSlot, ObjectTypeOpeningNodeSlot, ObjectTypeClosingNodeSlot, ConstraintOperatorNodeSlot, FunctionTypeReturnTypeNodeSlot, FormalParametersElementsItemNodeSlot, TupleTypeMembersItemNodeSlot, ImportClauseGroupContentNodeSlot, ImportTypeAttributesTrailingCommaNodeSlot, MappedTypeReadonlyTokenSignNodeSlot, ObjectTypeContentItemNodeSlot, BinaryExpressionInLeftNodeSlot, BinaryExpressionDefaultOperatorNodeSlot, ClassBodyMemberMethodSigTerminatorNodeSlot, ClassBodyMemberDeclarationMemberNodeSlot, ClassBodyMemberDeclarationTerminatorNodeSlot, CallExpressionTemplateCallCalleeNodeSlot, StringDoubleElementsNodeSlot, StringSingleElementsNodeSlot, UpdateExpressionPostfixOperatorNodeSlot, ExportStatementDefaultFromContentNodeSlot, ExportStatementDefaultDeclarationContentNodeSlot, ExportStatementDefaultDeclarationDefaultKwContentNodeSlot, SetterParameterPatternNodeSlot, PublicFieldDefinitionPlainOperatorNodeSlot, ProgramNode, HashBangLineNode, NamespaceExportNode, ExportClauseNode, ExportSpecifierNode, ImportNode, ImportStatementNode, ImportClauseNode, NamespaceImportNode, NamedImportsNode, ImportAttributeNode, ExpressionStatementNode, VariableDeclarationNode, LexicalDeclarationNode, UsingDeclarationNode, StatementBlockNode, ElseClauseNode, IfStatementNode, SwitchStatementNode, ForStatementNode, ForInStatementNode, WhileStatementNode, DoStatementNode, TryStatementNode, WithStatementNode, BreakStatementNode, ContinueStatementNode, DebuggerStatementNode, ReturnStatementNode, ThrowStatementNode, EmptyStatementNode, LabeledStatementNode, SwitchBodyNode, SwitchCaseNode, SwitchDefaultNode, CatchClauseNode, FinallyClauseNode, YieldExpressionNode, ObjectNode, ObjectPatternNode, AssignmentPatternNode, ObjectAssignmentPatternNode, ArrayNode, ArrayPatternNode, ClassNode, ClassDeclarationNode, ClassHeritageNode, FunctionExpressionNode, FunctionDeclarationNode, GeneratorFunctionNode, GeneratorFunctionDeclarationNode, ArrowFunctionNode, OptionalChainNode, NewExpressionNode, AwaitExpressionNode, MemberExpressionNode, SubscriptExpressionNode, LhsExpressionNode, AssignmentExpressionNode, AugmentedAssignmentExpressionNode, SpreadElementNode, TernaryExpressionNode, UnaryExpressionNode, SequenceExpressionNode, UnescapedDoubleStringFragmentNode, UnescapedSingleStringFragmentNode, EscapeSequenceNode, TemplateStringNode, TemplateSubstitutionNode, RegexNode, RegexPatternNode, RegexFlagsNode, IdentifierNode, PrivatePropertyIdentifierNode, ThisNode, SuperNode, TrueNode, FalseNode, NullNode, UndefinedNode, ArgumentsNode, DecoratorNode, DecoratorCallExpressionNode, ClassBodyNode, FormalParametersNode, ClassStaticBlockNode, RestPatternNode, PairNode, PairPatternNode, ComputedPropertyNameNode, NonNullExpressionNode, FunctionSignatureNode, DecoratorParenthesizedExpressionNode, TypeAssertionNode, AsExpressionNode, SatisfiesExpressionNode, InstantiationExpressionNode, ImportRequireClauseNode, ExtendsClauseNode, ExtendsClauseSingleNode, ImplementsClauseNode, AmbientDeclarationNode, AbstractClassDeclarationNode, ModuleNode, InternalModuleNode, ImportAliasNode, InterfaceDeclarationNode, ExtendsTypeClauseNode, EnumDeclarationNode, EnumBodyNode, EnumAssignmentNode, TypeAliasDeclarationNode, AccessibilityModifierEnum, OverrideModifierNode, RequiredParameterNode, OptionalParameterNode, TypeAnnotationNode, AssertsNode, AssertsAnnotationNode, TupleParameterNode, OptionalTupleParameterNode, OptionalTypeNode, RestTypeNode, ConstructorTypeNode, TemplateTypeNode, TemplateLiteralTypeNode, InferTypeNode, ConditionalTypeNode, GenericTypeNode, TypePredicateNode, TypePredicateAnnotationNode, TypeQueryMemberExpressionNode, TypeQuerySubscriptExpressionNode, TypeQueryInstantiationExpressionNode, TypeQueryNode, IndexTypeQueryNode, LookupTypeNode, LiteralTypeNode, ParenthesizedTypeNode, PredefinedTypeEnum, TypeArgumentsNode, ObjectTypeNode, CallSignatureNode, PropertySignatureNode, TypeParametersNode, TypeParameterNode, DefaultTypeNode, ConstraintNode, ConstructSignatureNode, IndexSignatureNode, ArrayTypeNode, TupleTypeNode, ReadonlyTypeNode, FunctionTypeNode, ExportSpecifiersNode, ImportSpecifiersNode, FormalParametersElementsNode, EnumBodyElementNameNode, EnumBodyElementsNode, TypesNode, TypeParametersElementsNode, TupleTypeMembersNode, ImportClauseGroupNode, CatchClauseGroupNode, IndexSignatureArmNode, GetAccessorSignatureNode, ImportAttributeElementsNode, ImportTypeAttributesNode, ImportTypeNode, MappedTypeTypeParameterNode, MappedTypeReadonlyTokenNode, MappedTypeQuestionTokenNode, MappedTypeNode, AmbientDeclarationGlobalNode, AmbientDeclarationModuleNode, ForBindingNode, ObjectTypeContentNode, CommentLineNode, CommentBlockNode, LiteralTypeNegativeNumberNode, NumberHexNode, NumberFloatPointNode, NumberFloatLeadingPointNode, NumberFloatScientificNode, NumberLegacyOctalNode, NumberDecimalNode, NumberBinaryNode, NumberOctalNode, NumberBigintHexNode, NumberBigintBinaryNode, NumberBigintOctalNode, NumberBigintDecimalNode, BinaryExpressionInNode, BinaryExpressionDefaultNode, DefaultCaseLabelNode, EmptyMemberNode, ClassBodyMemberMethodNode, ClassBodyMemberMethodSigNode, ClassBodyMemberDeclarationNode, ImportStatementClauseFromNode, YieldExpressionDelegateNode, OptionalChainMarkerNode, ImportSpecifierNameNode, ImportSpecifierAsNode, ParenthesizedExpressionTypedNode, ParenthesizedExpressionSequenceNode, ExportStatementEqualsExportNode, ExportStatementNamespaceExportNode, CallExpressionCallNode, CallExpressionTemplateCallNode, CallExpressionMemberNode, StringDoubleNode, StringSingleNode, UpdateExpressionPostfixNode, UpdateExpressionPrefixNode, ArrowFunctionParameterNode, ClassHeritageExtendsClauseNode, ImportClauseDefaultImportNode, ExportStatementDefaultFromNode, ExportStatementDefaultDeclarationNode, ExportStatementDefaultFromStarFromNode, ExportStatementDefaultFromNsFromNode, ExportStatementDefaultFromClauseFromNode, ExportStatementDefaultDeclarationDefaultKwNode, ExportStatementDefaultDeclarationDefaultKwValueNode, VariableDeclaratorPlainNode, VariableDeclaratorDefiniteNode, MetaPropertyNewTargetNode, MetaPropertyImportMetaNode, ForDeclarationVarKindNode, ForDeclarationLetConstKindNode, ForDeclarationUsingKindNode, ForInitializerLetConstKindNode, ForInitializerVarKindNode, ForInitializerUsingKindNode, UnionTypeListNode, UnionTypePrefixNode, IntersectionTypeListNode, IntersectionTypePrefixNode, FormalParametersGetAccessorSignatureNode, SetterParametersNode, SetterParameterNode, MethodDefinitionPlainNode, MethodDefinitionGetterNode, MethodDefinitionSetterNode, MethodSignaturePlainNode, MethodSignatureGetterNode, MethodSignatureSetterNode, AbstractMethodSignaturePlainNode, AbstractMethodSignatureGetterNode, AbstractMethodSignatureSetterNode, PublicFieldDefinitionPlainNode, PublicFieldDefinitionAccessorNode, HtmlCommentNode, JsxTextNode, TemplateCharsNode, AutomaticSemicolonNode, FunctionSignatureAutomaticSemicolonNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, ConstructorDeclarationNode, ReceiverParameterDeclarationNode, FormalParametersElementsReceiverNode, FormalParametersElementsReceiverGroupNode, TernaryQmarkNode, ErrorRecoveryNode, QualifiedIdentifierNode, StarNode, AsKeywordNode, DefaultKeywordNode, LbraceNode, RbraceNode, TypeKeywordNode, ImportKeywordNode, SemiNode, WithKeywordNode, AssertKeywordNode, VarKeywordNode, LetKeywordNode, ConstKeywordNode, AwaitKeywordNode, UsingKeywordNode, ElseKeywordNode, IfKeywordNode, SwitchKeywordNode, ForKeywordNode, LparenNode, RparenNode, InKeywordNode, OfKeywordNode, WhileKeywordNode, DoKeywordNode, TryKeywordNode, BreakKeywordNode, ContinueKeywordNode, DebuggerKeywordNode, ReturnKeywordNode, ThrowKeywordNode, ColonNode, CaseKeywordNode, CatchKeywordNode, FinallyKeywordNode, YieldKeywordNode, EqNode, LbrackNode, RbrackNode, DotNode, ClassKeywordNode, AsyncKeywordNode, FunctionKeywordNode, EqGtNode, QmarkDotNode, NewKeywordNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, PercentEqNode, CaretEqNode, AmpEqNode, PipeEqNode, GtGtEqNode, GtGtGtEqNode, LtLtEqNode, StarStarEqNode, AmpAmpEqNode, PipePipeEqNode, QmarkQmarkEqNode, DotDotDotNode, QmarkNode, BangNode, TildeNode, DashNode, PlusNode, TypeofKeywordNode, VoidKeywordNode, DeleteKeywordNode, BquoteNode, DollarLbraceNode, SlashNode, ThisKeywordNode, SuperKeywordNode, TrueKeywordNode, FalseKeywordNode, NullKeywordNode, AtNode, StaticKeywordNode, LtNode, GtNode, SatisfiesKeywordNode, RequireKeywordNode, ExtendsKeywordNode, ImplementsKeywordNode, DeclareKeywordNode, AbstractKeywordNode, ModuleKeywordNode, NamespaceKeywordNode, InterfaceKeywordNode, EnumKeywordNode, PublicKeywordNode, PrivateKeywordNode, ProtectedKeywordNode, OverrideKeywordNode, ReadonlyKeywordNode, AssertsKeywordNode, InferKeywordNode, IsKeywordNode, KeyofKeywordNode, AnyKeywordNode, NumberKeywordNode, BooleanKeywordNode, StringKeywordNode, SymbolKeywordNode, UniqueNode, UnknownKeywordNode, NeverKeywordNode, ObjectKeywordNode, LbracePipeNode, PipeRbraceNode, CommaNode, GlobalKeywordNode, AmpAmpNode, PipePipeNode, GtGtNode, GtGtGtNode, LtLtNode, AmpNode, CaretNode, PipeNode, PercentNode, StarStarNode, LtEqNode, EqEqNode, EqEqEqNode, BangEqNode, BangEqEqNode, GtEqNode, QmarkQmarkNode, InstanceofKeywordNode, FromKeywordNode, ExportKeywordNode, DquoteNode, SquoteNode, PlusPlusNode, DashDashNode, TargetKeywordNode, MetaKeywordNode, GetKeywordNode, SetKeywordNode, AccessorKeywordNode, ConstructorKeywordNode, TriviaNode);
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AbstractClassDeclarationNode>() == 320, "AbstractClassDeclarationNode is not the 320 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -57517,7 +57517,7 @@ const _: () = assert!(::core::mem::size_of::<CallExpressionMemberNode>() == 168,
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<CallExpressionNode>() == 176, "CallExpressionNode is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<CallExpressionTemplateCallFunctionNodeSlot>() == 176, "CallExpressionTemplateCallFunctionNodeSlot is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<CallExpressionTemplateCallCalleeNodeSlot>() == 176, "CallExpressionTemplateCallCalleeNodeSlot is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<CallExpressionTemplateCallNode>() == 104, "CallExpressionTemplateCallNode is not the 104 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

@@ -41,7 +41,7 @@ describe('two routes that split one list by the kind each item seats', () => {
 		expect(patternOf(read(engine.parse(SOURCE)))).toMatchObject({
 			$path: PATH,
 			arguments: [integer(1)],
-			fields: [{ $path: 'pattern.struct.field', name: 'x', pattern: integer(2) }]
+			fields: [{ $path: 'pattern.struct.field', member: 'x', pattern: integer(2) }]
 		});
 	});
 

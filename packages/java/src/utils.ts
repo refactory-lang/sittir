@@ -169,7 +169,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	194: [
 		['content', 0, undefined, '_content'],
 		['typeArguments', 1, undefined, '_type_arguments'],
-		['name', 2, undefined, '_name']
+		['method', 2, undefined, '_method']
 	],
 	195: [['elements', 0, undefined, '_element']],
 	196: [
@@ -275,7 +275,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	237: [['contents', 0, undefined, '_content']],
 	238: [
-		['name', 0, undefined, '_name'],
+		['parameter', 0, undefined, '_parameter'],
 		['value', 1, undefined, '_value']
 	],
 	240: [['elementValues', 0, undefined, '_element_values']],
@@ -1040,12 +1040,12 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'method_reference',
 		required: [
 			['_content', 'content'],
-			['_name', 'name']
+			['_method', 'method']
 		],
 		single: [
 			['_content', 'MethodReference.content'],
 			['_type_arguments', 'MethodReference.typeArguments'],
-			['_name', 'MethodReference.name']
+			['_method', 'MethodReference.method']
 		],
 		nodeOnly: [
 			[
@@ -1055,9 +1055,9 @@ export const structure: StructureTable = Object.freeze({
 				[116, 182, 288, 326]
 			],
 			['_type_arguments', 'MethodReference.typeArguments', 'a built TypeArguments', [195]],
-			['_name', 'MethodReference.name', 'buildIdentifier(\u2026)', [1]]
+			['_method', 'MethodReference.method', 'buildIdentifier(\u2026)', [1]]
 		],
-		config: ['content', 'typeArguments', 'name']
+		config: ['content', 'typeArguments', 'method']
 	},
 	195: {
 		kind: 'type_arguments',
@@ -1541,15 +1541,15 @@ export const structure: StructureTable = Object.freeze({
 	238: {
 		kind: 'element_value_pair',
 		required: [
-			['_name', 'name'],
+			['_parameter', 'parameter'],
 			['_value', 'value']
 		],
 		single: [
-			['_name', 'ElementValuePair.name'],
+			['_parameter', 'ElementValuePair.parameter'],
 			['_value', 'ElementValuePair.value']
 		],
 		nodeOnly: [
-			['_name', 'ElementValuePair.name', 'buildIdentifier(\u2026)', [1]],
+			['_parameter', 'ElementValuePair.parameter', 'buildIdentifier(\u2026)', [1]],
 			[
 				'_value',
 				'ElementValuePair.value',
@@ -1557,7 +1557,7 @@ export const structure: StructureTable = Object.freeze({
 				[172, 235, 236, 240]
 			]
 		],
-		config: ['name', 'value']
+		config: ['parameter', 'value']
 	},
 	240: {
 		kind: 'element_value_array_initializer',

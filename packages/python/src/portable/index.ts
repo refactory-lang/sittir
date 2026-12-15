@@ -5253,7 +5253,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	225: { object: { privateName: { types: [], kinds: [225] } } },
 	226: { object: { privateName: { types: [], kinds: [225] } }, index: { trailingComma: { types: [], kinds: [271] } } },
 	227: { start: { privateName: { types: [], kinds: [225] } }, stop: { privateName: { types: [], kinds: [225] } } },
-	228: { function: { privateName: { types: [], kinds: [225] } } },
+	228: { callee: { privateName: { types: [], kinds: [225] } } },
 	230: { content: { privateName: { types: [], kinds: [225] } } },
 	236: { value: { privateName: { types: [], kinds: [225] } } },
 	241: { key: { privateName: { types: [], kinds: [225] } }, value: { privateName: { types: [], kinds: [225] } } },
@@ -5511,7 +5511,7 @@ declare module '../types.js' {
 		readonly __slotFlags__?: { readonly start: 'privateName'; readonly stop: 'privateName' };
 	}
 	interface Call {
-		readonly __slotFlags__?: { readonly function: 'privateName' };
+		readonly __slotFlags__?: { readonly callee: 'privateName' };
 	}
 	interface Type {
 		readonly __slotFlags__?: { readonly content: 'privateName' };

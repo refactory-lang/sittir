@@ -103,7 +103,11 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['C7', 'class C {\n  constructor(@a x) {}\n}\n', 'declaration.parameter', { attributes: [{ $path: 'attribute', path: 'a' }] }, ['decorators']],
 	['C7', 'class C {\n  constructor(@a @b() x) {}\n}\n', 'declaration.parameter', { attributes: [{ path: 'a' }, { path: 'b' }] }, ['decorators']],
 	['C7', 'x = @a\nclass {};\n', 'expression.class', { attributes: [{ $path: 'attribute', path: 'a' }] }, ['decorators']],
-	['C7', '@a\nexport class C {}\n', 'statement.export', { attributes: [{ $path: 'attribute', path: 'a' }] }, ['decorators']]
+	['C7', '@a\nexport class C {}\n', 'statement.export', { attributes: [{ $path: 'attribute', path: 'a' }] }, ['decorators']],
+	['D1', 'f(x);\n', 'expression.call', { callee: 'f', arguments: ['x'] }, ['function']],
+	['D1', 'o.m(x);\n', 'expression.call.member', { callee: { $path: 'expression.member', object: 'o', property: 'm' } }, ['function']],
+	['D1', 'new A(x);\n', 'expression.call.construct', { callee: 'A' }, ['function']],
+	['D1', 'f`a`;\n', 'expression.call.template', { callee: 'f' }, ['function']]
 ];
 
 const refused: ReadonlyArray<readonly [row: string, source: string]> = [

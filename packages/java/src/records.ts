@@ -142,7 +142,7 @@ export const records = {
 		builtWords: 5,
 		content: { word: 2, width: 1, forms: 3, built: 2 },
 		type_arguments: { word: 3, width: 1, forms: 1, built: 3 },
-		name: { word: 4, width: 1, forms: 3, built: 4 }
+		method: { word: 4, width: 1, forms: 3, built: 4 }
 	},
 	TypeArgumentsNode: { words: 3, builtWords: 3, element: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	WildcardNode: {
@@ -284,7 +284,7 @@ export const records = {
 	ElementValuePairNode: {
 		words: 4,
 		builtWords: 4,
-		name: { word: 2, width: 1, forms: 1, built: 2 },
+		parameter: { word: 2, width: 1, forms: 1, built: 2 },
 		value: { word: 3, width: 1, forms: 3, built: 3 }
 	},
 	ElementValueArrayInitializerNode: {

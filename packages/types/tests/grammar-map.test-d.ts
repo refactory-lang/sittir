@@ -7,7 +7,7 @@ type Expect<T extends true> = T;
 interface Fixture extends V.GrammarMap {
 	readonly features: V.PythonFeatures;
 	readonly overrides: {
-		readonly 'expression.call': { readonly function: V.Expression.Member<Fixture> };
+		readonly 'expression.call': { readonly callee: V.Expression.Member<Fixture> };
 	};
 	readonly inputs: {};
 }
@@ -15,7 +15,7 @@ interface Fixture extends V.GrammarMap {
 export type FixtureFits = V.Assert<V.Fits<Fixture>>;
 
 export type OverrideIsTheMember = Expect<
-	Equal<V.Expression.Call<Fixture>['function'], V.Expression.Member<Fixture> | undefined>
+	Equal<V.Expression.Call<Fixture>['callee'], V.Expression.Member<Fixture> | undefined>
 >;
 
 export type UnoverriddenSlotIsItsDefault = Expect<
@@ -28,7 +28,7 @@ export type UnoverriddenSlotIsItsDefault = Expect<
 interface Wider extends V.GrammarMap {
 	readonly features: V.PythonFeatures;
 	readonly overrides: {
-		readonly 'expression.call': { readonly function: V.Expression.Member<Wider> | V.Clause.Catch<Wider> };
+		readonly 'expression.call': { readonly callee: V.Expression.Member<Wider> | V.Clause.Catch<Wider> };
 	};
 	readonly inputs: {};
 }
@@ -36,12 +36,12 @@ interface Wider extends V.GrammarMap {
 // @ts-expect-error an override admitting a kind outside its default does not fit
 export type WiderFits = V.Assert<V.Fits<Wider>>;
 
-export type WiderNamesTheSlot = Expect<Equal<V.Fits<Wider>, { readonly fitsNoDefault: 'expression.call.function' }>>;
+export type WiderNamesTheSlot = Expect<Equal<V.Fits<Wider>, { readonly fitsNoDefault: 'expression.call.callee' }>>;
 
 interface Undeclared extends V.GrammarMap {
 	readonly features: V.PythonFeatures;
 	readonly overrides: {
-		readonly 'expression.call': { readonly callee: V.Expression.Member<Undeclared> };
+		readonly 'expression.call': { readonly function: V.Expression.Member<Undeclared> };
 	};
 	readonly inputs: {};
 }

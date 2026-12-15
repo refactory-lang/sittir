@@ -2402,14 +2402,14 @@ export interface RustMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
 		readonly 'declaration.constant.public.restricted': {
-			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
-			readonly scope:
+			readonly module:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| 'crate'
 				| 'self'
 				| 'super';
+			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -2588,7 +2588,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.UnaryExpression.Parsed
 				| T.WhileExpression.Parsed
 				| T.YieldExpression.Parsed;
-			readonly $forms: V.Form<'name' | 'scope' | 'type'>;
+			readonly $forms: V.Form<'module' | 'name' | 'type'>;
 		};
 		readonly 'declaration.extension': {
 			readonly implements:
@@ -5103,6 +5103,13 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.function.public.restricted': {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
+			readonly module:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Read<RustMap, 'identifier.qualified'>
+				| 'crate'
+				| 'self'
+				| 'super';
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
@@ -5207,13 +5214,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'u8'
 				| 'usize'
 				| T.ArrayType.Parsed;
-			readonly scope:
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
-				| 'crate'
-				| 'self'
-				| 'super';
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -5576,7 +5576,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type_parameter.value'>
 				| T.ConstParameter.Parsed;
 			readonly whereClause: V.Read<RustMap, 'clause.where'>;
-			readonly $forms: V.Form<'name' | 'scope'>;
+			readonly $forms: V.Form<'module' | 'name'>;
 		};
 		readonly 'declaration.function.signature': {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
@@ -6160,6 +6160,13 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.function.signature.public.restricted': {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
+			readonly module:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Read<RustMap, 'identifier.qualified'>
+				| 'crate'
+				| 'self'
+				| 'super';
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
@@ -6264,13 +6271,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'u8'
 				| 'usize'
 				| T.ArrayType.Parsed;
-			readonly scope:
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
-				| 'crate'
-				| 'self'
-				| 'super';
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -6279,7 +6279,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type_parameter.value'>
 				| T.ConstParameter.Parsed;
 			readonly whereClause: V.Read<RustMap, 'clause.where'>;
-			readonly $forms: V.Form<'name' | 'scope'>;
+			readonly $forms: V.Form<'module' | 'name'>;
 		};
 		readonly 'declaration.macro': {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
@@ -7020,14 +7020,14 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.member.field.public.internal'>
 				| V.Read<RustMap, 'declaration.member.field.public.parent'>
 				| V.Read<RustMap, 'declaration.member.field.public.restricted'>;
-			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
-			readonly scope:
+			readonly module:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| 'crate'
 				| 'self'
 				| 'super';
+			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -7158,7 +7158,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.UnaryExpression.Parsed
 				| T.WhileExpression.Parsed
 				| T.YieldExpression.Parsed;
-			readonly $forms: V.Form<'name' | 'scope'>;
+			readonly $forms: V.Form<'module' | 'name'>;
 		};
 		readonly 'declaration.member.enum_member.struct': {
 			readonly attributes: V.Read<RustMap, 'attribute'>;
@@ -7879,14 +7879,14 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.member.field.public.internal'>
 				| V.Read<RustMap, 'declaration.member.field.public.parent'>
 				| V.Read<RustMap, 'declaration.member.field.public.restricted'>;
-			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
-			readonly scope:
+			readonly module:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| 'crate'
 				| 'self'
 				| 'super';
+			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -8017,7 +8017,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.UnaryExpression.Parsed
 				| T.WhileExpression.Parsed
 				| T.YieldExpression.Parsed;
-			readonly $forms: V.Form<'name' | 'scope'>;
+			readonly $forms: V.Form<'module' | 'name'>;
 		};
 		readonly 'declaration.member.enum_member.tuple': {
 			readonly attributes: V.Read<RustMap, 'attribute'>;
@@ -8738,14 +8738,14 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.member.field.public.internal'>
 				| V.Read<RustMap, 'declaration.member.field.public.parent'>
 				| V.Read<RustMap, 'declaration.member.field.public.restricted'>;
-			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
-			readonly scope:
+			readonly module:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| 'crate'
 				| 'self'
 				| 'super';
+			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -8876,7 +8876,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.UnaryExpression.Parsed
 				| T.WhileExpression.Parsed
 				| T.YieldExpression.Parsed;
-			readonly $forms: V.Form<'name' | 'scope'>;
+			readonly $forms: V.Form<'module' | 'name'>;
 		};
 		readonly 'declaration.member.field': {
 			readonly attributes: V.Read<RustMap, 'attribute'>;
@@ -9145,14 +9145,14 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.field.public.restricted': {
 			readonly attributes: V.Read<RustMap, 'attribute'>;
-			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
-			readonly scope:
+			readonly module:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| 'crate'
 				| 'self'
 				| 'super';
+			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -9201,7 +9201,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'u8'
 				| 'usize'
 				| T.ArrayType.Parsed;
-			readonly $forms: V.Form<'name' | 'scope' | 'type', 'attributes'> | V.Form<'scope' | 'type', 'name'>;
+			readonly $forms: V.Form<'module' | 'name' | 'type', 'attributes'> | V.Form<'module' | 'type', 'name'>;
 		};
 		readonly 'declaration.member.method': {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
@@ -11555,6 +11555,13 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.public.restricted': {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
+			readonly module:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Read<RustMap, 'identifier.qualified'>
+				| 'crate'
+				| 'self'
+				| 'super';
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
@@ -11659,13 +11666,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'u8'
 				| 'usize'
 				| T.ArrayType.Parsed;
-			readonly scope:
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
-				| 'crate'
-				| 'self'
-				| 'super';
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -12028,7 +12028,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type_parameter.value'>
 				| T.ConstParameter.Parsed;
 			readonly whereClause: V.Read<RustMap, 'clause.where'>;
-			readonly $forms: V.Form<'name' | 'scope'>;
+			readonly $forms: V.Form<'module' | 'name'>;
 		};
 		readonly 'declaration.member.method.signature': {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
@@ -12612,6 +12612,13 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.signature.public.restricted': {
 			readonly extern: V.Read<RustMap, 'modifier.extern'>;
+			readonly module:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Read<RustMap, 'identifier.qualified'>
+				| 'crate'
+				| 'self'
+				| 'super';
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<RustMap, 'declaration.parameter'>
@@ -12716,13 +12723,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'u8'
 				| 'usize'
 				| T.ArrayType.Parsed;
-			readonly scope:
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
-				| 'crate'
-				| 'self'
-				| 'super';
 			readonly statements: never;
 			readonly trailingExpression: never;
 			readonly typeParameters:
@@ -12731,7 +12731,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type_parameter.value'>
 				| T.ConstParameter.Parsed;
 			readonly whereClause: V.Read<RustMap, 'clause.where'>;
-			readonly $forms: V.Form<'name' | 'scope'>;
+			readonly $forms: V.Form<'module' | 'name'>;
 		};
 		readonly 'declaration.module': {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
@@ -13347,14 +13347,14 @@ export interface RustMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name', 'statements'> | V.Form<'name' | 'statements'>;
 		};
 		readonly 'declaration.module.public.restricted': {
-			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
-			readonly scope:
+			readonly module:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| 'crate'
 				| 'self'
 				| 'super';
+			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -13453,7 +13453,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.ConstItem.Parsed
 				| T.LetDeclaration.Parsed
 				| T.StaticItem.Parsed;
-			readonly $forms: V.Form<'name' | 'scope', 'statements'> | V.Form<'name' | 'scope' | 'statements'>;
+			readonly $forms: V.Form<'module' | 'name', 'statements'> | V.Form<'module' | 'name' | 'statements'>;
 		};
 		readonly 'declaration.parameter': {
 			readonly attributes: V.Read<RustMap, 'attribute'>;
@@ -13856,21 +13856,21 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.member.enum_member.tuple.public.parent'>
 				| V.Read<RustMap, 'declaration.member.enum_member.tuple.public.restricted'>
 				| T.EnumVariant.Parsed;
-			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
-			readonly scope:
+			readonly module:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| 'crate'
 				| 'self'
 				| 'super';
+			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
 				| V.Read<RustMap, 'declaration.type_parameter.value'>
 				| T.ConstParameter.Parsed;
 			readonly whereClause: V.Read<RustMap, 'clause.where'>;
-			readonly $forms: V.Form<'members' | 'name' | 'scope'>;
+			readonly $forms: V.Form<'members' | 'module' | 'name'>;
 		};
 		readonly 'declaration.type.interface.trait': {
 			readonly extends:
@@ -14823,21 +14823,21 @@ export interface RustMap extends V.GrammarMap {
 				| T.MethodDeclaration.Parsed
 				| T.SignatureMethodDeclaration.Parsed
 				| T.StaticItem.Parsed;
-			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
-			readonly scope:
+			readonly module:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| 'crate'
 				| 'self'
 				| 'super';
+			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
 				| V.Read<RustMap, 'declaration.type_parameter.value'>
 				| T.ConstParameter.Parsed;
 			readonly whereClause: V.Read<RustMap, 'clause.where'>;
-			readonly $forms: V.Form<'members' | 'name' | 'scope'>;
+			readonly $forms: V.Form<'members' | 'module' | 'name'>;
 		};
 		readonly 'declaration.type.struct': {
 			readonly fields:
@@ -14947,21 +14947,21 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.member.field.public.internal'>
 				| V.Read<RustMap, 'declaration.member.field.public.parent'>
 				| V.Read<RustMap, 'declaration.member.field.public.restricted'>;
-			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
-			readonly scope:
+			readonly module:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| 'crate'
 				| 'self'
 				| 'super';
+			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
 				| V.Read<RustMap, 'declaration.type_parameter.value'>
 				| T.ConstParameter.Parsed;
 			readonly whereClause: V.Read<RustMap, 'clause.where'>;
-			readonly $forms: V.Form<'fields' | 'name' | 'scope'>;
+			readonly $forms: V.Form<'fields' | 'module' | 'name'>;
 		};
 		readonly 'declaration.type.struct.tuple': {
 			readonly fields:
@@ -15056,21 +15056,21 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.member.field.public.internal'>
 				| V.Read<RustMap, 'declaration.member.field.public.parent'>
 				| V.Read<RustMap, 'declaration.member.field.public.restricted'>;
-			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
-			readonly scope:
+			readonly module:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| 'crate'
 				| 'self'
 				| 'super';
+			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
 				| V.Read<RustMap, 'declaration.type_parameter.value'>
 				| T.ConstParameter.Parsed;
 			readonly whereClause: V.Read<RustMap, 'clause.where'>;
-			readonly $forms: V.Form<'fields' | 'name' | 'scope'>;
+			readonly $forms: V.Form<'fields' | 'module' | 'name'>;
 		};
 		readonly 'declaration.type.struct.unit': {
 			readonly fields: never;
@@ -15129,21 +15129,21 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.struct.unit.public.restricted': {
 			readonly fields: never;
-			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
-			readonly scope:
+			readonly module:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| 'crate'
 				| 'self'
 				| 'super';
+			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
 				| V.Read<RustMap, 'declaration.type_parameter.value'>
 				| T.ConstParameter.Parsed;
 			readonly whereClause: never;
-			readonly $forms: V.Form<'name' | 'scope'>;
+			readonly $forms: V.Form<'module' | 'name'>;
 		};
 		readonly 'declaration.type.type_alias': {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
@@ -15503,14 +15503,14 @@ export interface RustMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name' | 'value'>;
 		};
 		readonly 'declaration.type.type_alias.public.restricted': {
-			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
-			readonly scope:
+			readonly module:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| 'crate'
 				| 'self'
 				| 'super';
+			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly trailingWhereClause: V.Read<RustMap, 'clause.where'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
@@ -15566,7 +15566,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed;
 			readonly whereClause: V.Read<RustMap, 'clause.where'>;
-			readonly $forms: V.Form<'name' | 'scope' | 'value'>;
+			readonly $forms: V.Form<'module' | 'name' | 'value'>;
 		};
 		readonly 'declaration.type.union': {
 			readonly fields:
@@ -15661,21 +15661,21 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.member.field.public.internal'>
 				| V.Read<RustMap, 'declaration.member.field.public.parent'>
 				| V.Read<RustMap, 'declaration.member.field.public.restricted'>;
-			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
-			readonly scope:
+			readonly module:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| 'crate'
 				| 'self'
 				| 'super';
+			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly typeParameters:
 				| V.Read<RustMap, 'declaration.type_parameter'>
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
 				| V.Read<RustMap, 'declaration.type_parameter.value'>
 				| T.ConstParameter.Parsed;
 			readonly whereClause: V.Read<RustMap, 'clause.where'>;
-			readonly $forms: V.Form<'fields' | 'name' | 'scope'>;
+			readonly $forms: V.Form<'fields' | 'module' | 'name'>;
 		};
 		readonly 'declaration.type_parameter': {
 			readonly attributes: V.Read<RustMap, 'attribute'>;
@@ -16896,14 +16896,14 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.variable.public.restricted': {
 			readonly alternative: never;
-			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
-			readonly scope:
+			readonly module:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| 'crate'
 				| 'self'
 				| 'super';
+			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -17082,7 +17082,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.UnaryExpression.Parsed
 				| T.WhileExpression.Parsed
 				| T.YieldExpression.Parsed;
-			readonly $forms: V.Form<'name' | 'scope' | 'type'>;
+			readonly $forms: V.Form<'module' | 'name' | 'type'>;
 		};
 		readonly 'element.attributed': {
 			readonly attributes: V.Read<RustMap, 'attribute'>;
@@ -19707,7 +19707,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly $forms: V.Form<'argument'>;
 		};
 		readonly 'element.type_binding': {
-			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
+			readonly associatedType: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -19757,7 +19757,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize'
 				| T.ArrayType.Parsed;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'> | T.TypeArgument.Parsed;
-			readonly $forms: V.Form<'name' | 'type'>;
+			readonly $forms: V.Form<'associatedType' | 'type'>;
 		};
 		readonly 'expression.assignment': {
 			readonly left:
@@ -28176,7 +28176,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.UnaryExpression.Parsed
 				| T.WhileExpression.Parsed
 				| T.YieldExpression.Parsed;
-			readonly function:
+			readonly callee:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
 				| V.Read<RustMap, 'expression.assignment.compound.bitwise_and'>
@@ -28300,19 +28300,19 @@ export interface RustMap extends V.GrammarMap {
 				| T.WhileExpression.Parsed
 				| T.YieldExpression.Parsed;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'> | T.TypeArgument.Parsed;
-			readonly $forms: V.Form<'arguments' | 'function'>;
+			readonly $forms: V.Form<'arguments' | 'callee'>;
 		};
 		readonly 'expression.call.macro': {
 			readonly arguments:
 				| V.Read<RustMap, 'element.macro.token_tree.delimited.brace'>
 				| V.Read<RustMap, 'element.macro.token_tree.delimited.bracket'>
 				| V.Read<RustMap, 'element.macro.token_tree.delimited.paren'>;
-			readonly function:
+			readonly callee:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>;
 			readonly typeArguments: never;
-			readonly $forms: V.Form<'arguments' | 'function'>;
+			readonly $forms: V.Form<'arguments' | 'callee'>;
 		};
 		readonly 'expression.call.member': {
 			readonly arguments:
@@ -28447,14 +28447,14 @@ export interface RustMap extends V.GrammarMap {
 				| T.UnaryExpression.Parsed
 				| T.WhileExpression.Parsed
 				| T.YieldExpression.Parsed;
-			readonly function:
+			readonly callee:
 				| V.Read<RustMap, 'expression.member'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| T.FieldExpression.Parsed;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'> | T.TypeArgument.Parsed;
-			readonly $forms: V.Form<'arguments' | 'function'>;
+			readonly $forms: V.Form<'arguments' | 'callee'>;
 		};
 		readonly 'expression.call.qualified': {
 			readonly arguments:
@@ -28589,14 +28589,14 @@ export interface RustMap extends V.GrammarMap {
 				| T.UnaryExpression.Parsed
 				| T.WhileExpression.Parsed
 				| T.YieldExpression.Parsed;
-			readonly function:
+			readonly callee:
 				| V.Read<RustMap, 'expression.member'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| T.FieldExpression.Parsed;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'> | T.TypeArgument.Parsed;
-			readonly $forms: V.Form<'arguments' | 'function'>;
+			readonly $forms: V.Form<'arguments' | 'callee'>;
 		};
 		readonly 'expression.cast.conversion': {
 			readonly expression:
@@ -29183,12 +29183,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'element.struct.field'>
 				| T.BaseFieldInitializer.Parsed
 				| T.FieldInitializer.Parsed;
-			readonly name:
+			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| V.Read<RustMap, 'type.generic.turbofish'>;
-			readonly $forms: V.Form<'fields' | 'name'>;
+			readonly $forms: V.Form<'fields' | 'type'>;
 		};
 		readonly 'expression.collection.tuple': {
 			readonly elements:
@@ -32836,14 +32836,14 @@ export interface RustMap extends V.GrammarMap {
 			readonly $text: PortableTexts['modifier.visibility.public.internal'];
 		};
 		readonly 'modifier.visibility.public.restricted': {
-			readonly scope:
+			readonly module:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| 'crate'
 				| 'self'
 				| 'super';
-			readonly $forms: V.Form<'scope'>;
+			readonly $forms: V.Form<'module'>;
 		};
 		readonly 'pattern.as': {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
@@ -33336,12 +33336,12 @@ export interface RustMap extends V.GrammarMap {
 			readonly $forms: V.Form<'fields' | 'type', 'arguments'> | V.Form<'arguments' | 'type', 'fields'>;
 		};
 		readonly 'pattern.generic': {
-			readonly name:
+			readonly type:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>;
 			readonly typeArguments: V.Read<RustMap, 'element.type_argument'> | T.TypeArgument.Parsed;
-			readonly $forms: V.Form<'name', never, {}, 'typeArguments'>;
+			readonly $forms: V.Form<'type', never, {}, 'typeArguments'>;
 		};
 		readonly 'pattern.list': {
 			readonly elements:
@@ -33408,11 +33408,11 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'element.macro.token_tree.delimited.brace'>
 				| V.Read<RustMap, 'element.macro.token_tree.delimited.bracket'>
 				| V.Read<RustMap, 'element.macro.token_tree.delimited.paren'>;
-			readonly function:
+			readonly callee:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>;
-			readonly $forms: V.Form<'arguments' | 'function'>;
+			readonly $forms: V.Form<'arguments' | 'callee'>;
 		};
 		readonly 'pattern.mutable': {
 			readonly pattern:
@@ -33907,7 +33907,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly $forms: V.Form<'pattern'>;
 		};
 		readonly 'pattern.struct.field': {
-			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
+			readonly member: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly pattern:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -33966,7 +33966,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.RawStringLiteral.Parsed
 				| T.ReferencePattern.Parsed
 				| T.StringLiteral.Parsed;
-			readonly $forms: V.Form<'name', 'pattern'> | V.Form<'name' | 'pattern'>;
+			readonly $forms: V.Form<'member', 'pattern'> | V.Form<'member' | 'pattern'>;
 		};
 		readonly 'pattern.struct.rest': {
 			readonly $text: PortableTexts['pattern.struct.rest'];
@@ -36892,19 +36892,19 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'statement.import.package.public.restricted': {
 			readonly alias: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly argument: never;
-			readonly name:
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
-				| 'self';
-			readonly scope:
+			readonly module:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| 'crate'
 				| 'self'
 				| 'super';
-			readonly $forms: V.Form<'name' | 'scope'>;
+			readonly name:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier.receiver'>
+				| 'self';
+			readonly $forms: V.Form<'module' | 'name'>;
 		};
 		readonly 'statement.import.private': {
 			readonly argument:
@@ -36974,14 +36974,14 @@ export interface RustMap extends V.GrammarMap {
 				| 'crate'
 				| 'self'
 				| 'super';
-			readonly scope:
+			readonly module:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
 				| 'crate'
 				| 'self'
 				| 'super';
-			readonly $forms: V.Form<'argument' | 'scope'>;
+			readonly $forms: V.Form<'argument' | 'module'>;
 		};
 		readonly 'statement.loop': {
 			readonly label: V.Read<RustMap, 'identifier.label'>;
@@ -39009,11 +39009,11 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'element.macro.token_tree.delimited.brace'>
 				| V.Read<RustMap, 'element.macro.token_tree.delimited.bracket'>
 				| V.Read<RustMap, 'element.macro.token_tree.delimited.paren'>;
-			readonly function:
+			readonly callee:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>;
-			readonly $forms: V.Form<'arguments' | 'function'>;
+			readonly $forms: V.Form<'arguments' | 'callee'>;
 		};
 		readonly 'type.parenthesized': {
 			readonly type:
@@ -40153,7 +40153,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'clause.import.wildcard': { readonly path: 'identifier.qualified' };
 		readonly 'clause.where': { readonly wherePredicates: 'clause.where.predicate' };
-		readonly 'declaration.constant.public.restricted': { readonly scope: 'identifier.qualified' };
+		readonly 'declaration.constant.public.restricted': { readonly module: 'identifier.qualified' };
 		readonly 'declaration.extension': { readonly whereClause: 'clause.where' };
 		readonly 'declaration.function': {
 			readonly extern: 'modifier.extern';
@@ -40182,8 +40182,8 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.function.public.restricted': {
 			readonly extern: 'modifier.extern';
+			readonly module: 'identifier.qualified';
 			readonly receiver: 'declaration.parameter.receiver';
-			readonly scope: 'identifier.qualified';
 			readonly whereClause: 'clause.where';
 		};
 		readonly 'declaration.function.signature': {
@@ -40213,8 +40213,8 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.function.signature.public.restricted': {
 			readonly extern: 'modifier.extern';
+			readonly module: 'identifier.qualified';
 			readonly receiver: 'declaration.parameter.receiver';
-			readonly scope: 'identifier.qualified';
 			readonly whereClause: 'clause.where';
 		};
 		readonly 'declaration.macro': { readonly rules: 'clause.macro.rule' };
@@ -40228,7 +40228,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.member.enum_member.public.parent': { readonly attributes: 'attribute' };
 		readonly 'declaration.member.enum_member.public.restricted': {
 			readonly attributes: 'attribute';
-			readonly scope: 'identifier.qualified';
+			readonly module: 'identifier.qualified';
 		};
 		readonly 'declaration.member.enum_member.struct': { readonly attributes: 'attribute' };
 		readonly 'declaration.member.enum_member.struct.private': { readonly attributes: 'attribute' };
@@ -40237,7 +40237,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.member.enum_member.struct.public.parent': { readonly attributes: 'attribute' };
 		readonly 'declaration.member.enum_member.struct.public.restricted': {
 			readonly attributes: 'attribute';
-			readonly scope: 'identifier.qualified';
+			readonly module: 'identifier.qualified';
 		};
 		readonly 'declaration.member.enum_member.tuple': { readonly attributes: 'attribute' };
 		readonly 'declaration.member.enum_member.tuple.private': { readonly attributes: 'attribute' };
@@ -40246,7 +40246,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.member.enum_member.tuple.public.parent': { readonly attributes: 'attribute' };
 		readonly 'declaration.member.enum_member.tuple.public.restricted': {
 			readonly attributes: 'attribute';
-			readonly scope: 'identifier.qualified';
+			readonly module: 'identifier.qualified';
 		};
 		readonly 'declaration.member.field': { readonly attributes: 'attribute' };
 		readonly 'declaration.member.field.private': { readonly attributes: 'attribute' };
@@ -40255,7 +40255,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.member.field.public.parent': { readonly attributes: 'attribute' };
 		readonly 'declaration.member.field.public.restricted': {
 			readonly attributes: 'attribute';
-			readonly scope: 'identifier.qualified';
+			readonly module: 'identifier.qualified';
 		};
 		readonly 'declaration.member.method': {
 			readonly extern: 'modifier.extern';
@@ -40284,8 +40284,8 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.public.restricted': {
 			readonly extern: 'modifier.extern';
+			readonly module: 'identifier.qualified';
 			readonly receiver: 'declaration.parameter.receiver';
-			readonly scope: 'identifier.qualified';
 			readonly whereClause: 'clause.where';
 		};
 		readonly 'declaration.member.method.signature': {
@@ -40315,12 +40315,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.signature.public.restricted': {
 			readonly extern: 'modifier.extern';
+			readonly module: 'identifier.qualified';
 			readonly receiver: 'declaration.parameter.receiver';
-			readonly scope: 'identifier.qualified';
 			readonly whereClause: 'clause.where';
 		};
 		readonly 'declaration.module.foreign': { readonly extern: 'modifier.extern' };
-		readonly 'declaration.module.public.restricted': { readonly scope: 'identifier.qualified' };
+		readonly 'declaration.module.public.restricted': { readonly module: 'identifier.qualified' };
 		readonly 'declaration.parameter': { readonly attributes: 'attribute' };
 		readonly 'declaration.parameter.receiver': {
 			readonly attributes: 'attribute';
@@ -40333,7 +40333,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.type.enum.public.internal': { readonly whereClause: 'clause.where' };
 		readonly 'declaration.type.enum.public.parent': { readonly whereClause: 'clause.where' };
 		readonly 'declaration.type.enum.public.restricted': {
-			readonly scope: 'identifier.qualified';
+			readonly module: 'identifier.qualified';
 			readonly whereClause: 'clause.where';
 		};
 		readonly 'declaration.type.interface.trait': { readonly whereClause: 'clause.where' };
@@ -40342,7 +40342,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.type.interface.trait.public.internal': { readonly whereClause: 'clause.where' };
 		readonly 'declaration.type.interface.trait.public.parent': { readonly whereClause: 'clause.where' };
 		readonly 'declaration.type.interface.trait.public.restricted': {
-			readonly scope: 'identifier.qualified';
+			readonly module: 'identifier.qualified';
 			readonly whereClause: 'clause.where';
 		};
 		readonly 'declaration.type.struct': { readonly whereClause: 'clause.where' };
@@ -40351,7 +40351,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.type.struct.public.internal': { readonly whereClause: 'clause.where' };
 		readonly 'declaration.type.struct.public.parent': { readonly whereClause: 'clause.where' };
 		readonly 'declaration.type.struct.public.restricted': {
-			readonly scope: 'identifier.qualified';
+			readonly module: 'identifier.qualified';
 			readonly whereClause: 'clause.where';
 		};
 		readonly 'declaration.type.struct.tuple': { readonly whereClause: 'clause.where' };
@@ -40360,10 +40360,10 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.type.struct.tuple.public.internal': { readonly whereClause: 'clause.where' };
 		readonly 'declaration.type.struct.tuple.public.parent': { readonly whereClause: 'clause.where' };
 		readonly 'declaration.type.struct.tuple.public.restricted': {
-			readonly scope: 'identifier.qualified';
+			readonly module: 'identifier.qualified';
 			readonly whereClause: 'clause.where';
 		};
-		readonly 'declaration.type.struct.unit.public.restricted': { readonly scope: 'identifier.qualified' };
+		readonly 'declaration.type.struct.unit.public.restricted': { readonly module: 'identifier.qualified' };
 		readonly 'declaration.type.type_alias': {
 			readonly trailingWhereClause: 'clause.where';
 			readonly whereClause: 'clause.where';
@@ -40386,7 +40386,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly whereClause: 'clause.where';
 		};
 		readonly 'declaration.type.type_alias.public.restricted': {
-			readonly scope: 'identifier.qualified';
+			readonly module: 'identifier.qualified';
 			readonly trailingWhereClause: 'clause.where';
 			readonly whereClause: 'clause.where';
 		};
@@ -40396,7 +40396,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.type.union.public.internal': { readonly whereClause: 'clause.where' };
 		readonly 'declaration.type.union.public.parent': { readonly whereClause: 'clause.where' };
 		readonly 'declaration.type.union.public.restricted': {
-			readonly scope: 'identifier.qualified';
+			readonly module: 'identifier.qualified';
 			readonly whereClause: 'clause.where';
 		};
 		readonly 'declaration.type_parameter': { readonly attributes: 'attribute' };
@@ -40406,27 +40406,27 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type_parameter.value': { readonly attributes: 'attribute' };
 		readonly 'declaration.variable': { readonly alternative: 'statement.block' };
-		readonly 'declaration.variable.public.restricted': { readonly scope: 'identifier.qualified' };
+		readonly 'declaration.variable.public.restricted': { readonly module: 'identifier.qualified' };
 		readonly 'element.attributed': { readonly attributes: 'attribute' };
 		readonly 'element.struct.field': { readonly attributes: 'attribute' };
 		readonly 'element.type_binding': { readonly typeArguments: 'element.type_argument' };
 		readonly 'expression.call': { readonly typeArguments: 'element.type_argument' };
-		readonly 'expression.call.macro': { readonly function: 'identifier.qualified' };
+		readonly 'expression.call.macro': { readonly callee: 'identifier.qualified' };
 		readonly 'expression.call.member': { readonly typeArguments: 'element.type_argument' };
 		readonly 'expression.call.qualified': { readonly typeArguments: 'element.type_argument' };
 		readonly 'expression.instantiation': { readonly typeArguments: 'element.type_argument' };
-		readonly 'modifier.visibility.public.restricted': { readonly scope: 'identifier.qualified' };
+		readonly 'modifier.visibility.public.restricted': { readonly module: 'identifier.qualified' };
 		readonly 'pattern.generic': {
-			readonly name: 'identifier.qualified';
+			readonly type: 'identifier.qualified';
 			readonly typeArguments: 'element.type_argument';
 		};
-		readonly 'pattern.macro': { readonly function: 'identifier.qualified' };
+		readonly 'pattern.macro': { readonly callee: 'identifier.qualified' };
 		readonly 'pattern.mutable': { readonly pattern: 'pattern.as' };
 		readonly 'statement.block': { readonly label: 'identifier.label' };
 		readonly 'statement.break': { readonly label: 'identifier.label' };
 		readonly 'statement.continue': { readonly label: 'identifier.label' };
-		readonly 'statement.import.package.public.restricted': { readonly scope: 'identifier.qualified' };
-		readonly 'statement.import.public.restricted': { readonly scope: 'identifier.qualified' };
+		readonly 'statement.import.package.public.restricted': { readonly module: 'identifier.qualified' };
+		readonly 'statement.import.public.restricted': { readonly module: 'identifier.qualified' };
 		readonly 'statement.loop': { readonly label: 'identifier.label' };
 		readonly 'statement.loop.for_each': { readonly label: 'identifier.label' };
 		readonly 'statement.loop.while': { readonly label: 'identifier.label' };
@@ -40437,7 +40437,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: 'identifier.qualified';
 			readonly typeArguments: 'element.type_argument';
 		};
-		readonly 'type.macro': { readonly function: 'identifier.qualified' };
+		readonly 'type.macro': { readonly callee: 'identifier.qualified' };
 		readonly 'type.reference': { readonly lifetime: 'identifier.lifetime' };
 	};
 	readonly narrowings: {
@@ -40644,7 +40644,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.constant.public.restricted': {
-			readonly scope: {
+			readonly module: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
@@ -40808,6 +40808,12 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.function.public.restricted': {
+			readonly module: {
+				readonly 'identifier.qualified':
+					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
+					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
+					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
+			};
 			readonly parameters: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
@@ -40819,12 +40825,6 @@ export interface RustMap extends V.GrammarMap {
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
 					| SupertypeSurface<ScopedTypeIdentifier, T.BoundByKindId>
 					| SupertypeSurface<ScopedTypeIdentifier, T.ParsedByKindId>;
-			};
-			readonly scope: {
-				readonly 'identifier.qualified':
-					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
-					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
-					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
 			};
 			readonly statements: {
 				readonly 'identifier.qualified':
@@ -40910,6 +40910,12 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.function.signature.public.restricted': {
+			readonly module: {
+				readonly 'identifier.qualified':
+					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
+					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
+					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
+			};
 			readonly parameters: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
@@ -40921,12 +40927,6 @@ export interface RustMap extends V.GrammarMap {
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
 					| SupertypeSurface<ScopedTypeIdentifier, T.BoundByKindId>
 					| SupertypeSurface<ScopedTypeIdentifier, T.ParsedByKindId>;
-			};
-			readonly scope: {
-				readonly 'identifier.qualified':
-					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
-					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
-					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.member.enum_member': {
@@ -40970,7 +40970,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.enum_member.public.restricted': {
-			readonly scope: {
+			readonly module: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
@@ -41024,7 +41024,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.enum_member.struct.public.restricted': {
-			readonly scope: {
+			readonly module: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
@@ -41078,7 +41078,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.enum_member.tuple.public.restricted': {
-			readonly scope: {
+			readonly module: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
@@ -41132,7 +41132,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.field.public.restricted': {
-			readonly scope: {
+			readonly module: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
@@ -41276,6 +41276,12 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.method.public.restricted': {
+			readonly module: {
+				readonly 'identifier.qualified':
+					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
+					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
+					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
+			};
 			readonly parameters: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
@@ -41287,12 +41293,6 @@ export interface RustMap extends V.GrammarMap {
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
 					| SupertypeSurface<ScopedTypeIdentifier, T.BoundByKindId>
 					| SupertypeSurface<ScopedTypeIdentifier, T.ParsedByKindId>;
-			};
-			readonly scope: {
-				readonly 'identifier.qualified':
-					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
-					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
-					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
 			};
 			readonly statements: {
 				readonly 'identifier.qualified':
@@ -41378,6 +41378,12 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.method.signature.public.restricted': {
+			readonly module: {
+				readonly 'identifier.qualified':
+					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
+					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
+					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
+			};
 			readonly parameters: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
@@ -41390,15 +41396,9 @@ export interface RustMap extends V.GrammarMap {
 					| SupertypeSurface<ScopedTypeIdentifier, T.BoundByKindId>
 					| SupertypeSurface<ScopedTypeIdentifier, T.ParsedByKindId>;
 			};
-			readonly scope: {
-				readonly 'identifier.qualified':
-					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
-					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
-					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
-			};
 		};
 		readonly 'declaration.module.public.restricted': {
-			readonly scope: {
+			readonly module: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
@@ -41436,7 +41436,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.type.enum.public.restricted': {
-			readonly scope: {
+			readonly module: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
@@ -41490,7 +41490,7 @@ export interface RustMap extends V.GrammarMap {
 					| SupertypeSurface<ScopedTypeIdentifier, T.BoundByKindId>
 					| SupertypeSurface<ScopedTypeIdentifier, T.ParsedByKindId>;
 			};
-			readonly scope: {
+			readonly module: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
@@ -41498,7 +41498,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.type.struct.public.restricted': {
-			readonly scope: {
+			readonly module: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
@@ -41506,7 +41506,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.type.struct.tuple.public.restricted': {
-			readonly scope: {
+			readonly module: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
@@ -41514,7 +41514,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.type.struct.unit.public.restricted': {
-			readonly scope: {
+			readonly module: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
@@ -41570,7 +41570,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.type.type_alias.public.restricted': {
-			readonly scope: {
+			readonly module: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
@@ -41584,7 +41584,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.type.union.public.restricted': {
-			readonly scope: {
+			readonly module: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
@@ -41698,7 +41698,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.variable.public.restricted': {
-			readonly scope: {
+			readonly module: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
@@ -42212,7 +42212,7 @@ export interface RustMap extends V.GrammarMap {
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
 					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
 			};
-			readonly function: {
+			readonly callee: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
@@ -42220,7 +42220,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'expression.call.macro': {
-			readonly function: {
+			readonly callee: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
@@ -42234,7 +42234,7 @@ export interface RustMap extends V.GrammarMap {
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
 					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
 			};
-			readonly function: {
+			readonly callee: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
@@ -42248,7 +42248,7 @@ export interface RustMap extends V.GrammarMap {
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
 					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
 			};
-			readonly function: {
+			readonly callee: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
@@ -42292,7 +42292,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'expression.collection.struct': {
-			readonly name: {
+			readonly type: {
 				readonly 'identifier.qualified':
 					| Exclude<
 							RustMap['nodes']['identifier.qualified'],
@@ -42503,7 +42503,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'modifier.visibility.public.restricted': {
-			readonly scope: {
+			readonly module: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
@@ -42573,7 +42573,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'pattern.generic': {
-			readonly name: {
+			readonly type: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
@@ -42589,7 +42589,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'pattern.macro': {
-			readonly function: {
+			readonly callee: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
@@ -42813,7 +42813,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'statement.import.package.public.restricted': {
-			readonly scope: {
+			readonly module: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
@@ -42859,7 +42859,7 @@ export interface RustMap extends V.GrammarMap {
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
 					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
 			};
-			readonly scope: {
+			readonly module: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
@@ -43017,7 +43017,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'type.macro': {
-			readonly function: {
+			readonly callee: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
@@ -44439,7 +44439,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.constant.public.restricted': {
-			readonly scope: { readonly 'identifier.qualified': 'qualified' };
+			readonly module: { readonly 'identifier.qualified': 'qualified' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -46292,6 +46292,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.function.public.restricted': {
+			readonly module: { readonly 'identifier.qualified': 'qualified' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.receiver': 'receiver';
@@ -46349,7 +46350,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.tuple': 'tuple';
 				readonly 'type.unit': 'unit';
 			};
-			readonly scope: { readonly 'identifier.qualified': 'qualified' };
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.constant.private': 'constant.private';
@@ -46935,6 +46935,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.function.signature.public.restricted': {
+			readonly module: { readonly 'identifier.qualified': 'qualified' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.receiver': 'receiver';
@@ -46992,7 +46993,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.tuple': 'tuple';
 				readonly 'type.unit': 'unit';
 			};
-			readonly scope: { readonly 'identifier.qualified': 'qualified' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -47478,7 +47478,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.parent': 'parent';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
-			readonly scope: { readonly 'identifier.qualified': 'qualified' };
+			readonly module: { readonly 'identifier.qualified': 'qualified' };
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -48043,7 +48043,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.parent': 'parent';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
-			readonly scope: { readonly 'identifier.qualified': 'qualified' };
+			readonly module: { readonly 'identifier.qualified': 'qualified' };
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -48608,7 +48608,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.parent': 'parent';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
-			readonly scope: { readonly 'identifier.qualified': 'qualified' };
+			readonly module: { readonly 'identifier.qualified': 'qualified' };
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -48840,7 +48840,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.field.public.restricted': {
-			readonly scope: { readonly 'identifier.qualified': 'qualified' };
+			readonly module: { readonly 'identifier.qualified': 'qualified' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -50480,6 +50480,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.method.public.restricted': {
+			readonly module: { readonly 'identifier.qualified': 'qualified' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.receiver': 'receiver';
@@ -50537,7 +50538,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.tuple': 'tuple';
 				readonly 'type.unit': 'unit';
 			};
-			readonly scope: { readonly 'identifier.qualified': 'qualified' };
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.constant.private': 'constant.private';
@@ -51123,6 +51123,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.method.signature.public.restricted': {
+			readonly module: { readonly 'identifier.qualified': 'qualified' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.receiver': 'receiver';
@@ -51180,7 +51181,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.tuple': 'tuple';
 				readonly 'type.unit': 'unit';
 			};
-			readonly scope: { readonly 'identifier.qualified': 'qualified' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -51764,7 +51764,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.module.public.restricted': {
-			readonly scope: { readonly 'identifier.qualified': 'qualified' };
+			readonly module: { readonly 'identifier.qualified': 'qualified' };
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.constant.private': 'constant.private';
@@ -52146,7 +52146,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.enum_member.tuple.public.parent': 'tuple.public.parent';
 				readonly 'declaration.member.enum_member.tuple.public.restricted': 'tuple.public.restricted';
 			};
-			readonly scope: { readonly 'identifier.qualified': 'qualified' };
+			readonly module: { readonly 'identifier.qualified': 'qualified' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -52927,7 +52927,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.import.public.parent': 'import.public.parent';
 				readonly 'statement.import.public.restricted': 'import.public.restricted';
 			};
-			readonly scope: { readonly 'identifier.qualified': 'qualified' };
+			readonly module: { readonly 'identifier.qualified': 'qualified' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -53018,7 +53018,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.parent': 'parent';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
-			readonly scope: { readonly 'identifier.qualified': 'qualified' };
+			readonly module: { readonly 'identifier.qualified': 'qualified' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -53109,7 +53109,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.parent': 'parent';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
-			readonly scope: { readonly 'identifier.qualified': 'qualified' };
+			readonly module: { readonly 'identifier.qualified': 'qualified' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -53152,7 +53152,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.type.struct.unit.public.restricted': {
-			readonly scope: { readonly 'identifier.qualified': 'qualified' };
+			readonly module: { readonly 'identifier.qualified': 'qualified' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -53366,7 +53366,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.type.type_alias.public.restricted': {
-			readonly scope: { readonly 'identifier.qualified': 'qualified' };
+			readonly module: { readonly 'identifier.qualified': 'qualified' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -53484,7 +53484,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.parent': 'parent';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
-			readonly scope: { readonly 'identifier.qualified': 'qualified' };
+			readonly module: { readonly 'identifier.qualified': 'qualified' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -54228,7 +54228,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.variable.public.restricted': {
-			readonly scope: { readonly 'identifier.qualified': 'qualified' };
+			readonly module: { readonly 'identifier.qualified': 'qualified' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -60607,7 +60607,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.match': 'match';
 				readonly 'statement.return': 'return';
 			};
-			readonly function: {
+			readonly callee: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
 				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
@@ -60694,7 +60694,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'element.macro.token_tree.delimited.bracket': 'bracket';
 				readonly 'element.macro.token_tree.delimited.paren': 'paren';
 			};
-			readonly function: { readonly 'identifier.qualified': 'qualified' };
+			readonly callee: { readonly 'identifier.qualified': 'qualified' };
 		};
 		readonly 'expression.call.member': {
 			readonly arguments: {
@@ -60781,7 +60781,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.match': 'match';
 				readonly 'statement.return': 'return';
 			};
-			readonly function: { readonly 'expression.member': 'member'; readonly 'identifier.qualified': 'qualified' };
+			readonly callee: { readonly 'expression.member': 'member'; readonly 'identifier.qualified': 'qualified' };
 		};
 		readonly 'expression.call.qualified': {
 			readonly arguments: {
@@ -60868,7 +60868,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.match': 'match';
 				readonly 'statement.return': 'return';
 			};
-			readonly function: { readonly 'expression.member': 'member'; readonly 'identifier.qualified': 'qualified' };
+			readonly callee: { readonly 'expression.member': 'member'; readonly 'identifier.qualified': 'qualified' };
 		};
 		readonly 'expression.cast.conversion': {
 			readonly expression: {
@@ -61242,7 +61242,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'expression.collection.struct': {
 			readonly fields: { readonly 'element.struct.base': 'base'; readonly 'element.struct.field': 'field' };
-			readonly name: { readonly 'identifier.qualified': 'qualified'; readonly 'type.generic.turbofish': 'turbofish' };
+			readonly type: { readonly 'identifier.qualified': 'qualified'; readonly 'type.generic.turbofish': 'turbofish' };
 		};
 		readonly 'expression.collection.tuple': {
 			readonly elements: {
@@ -63543,7 +63543,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'modifier.visibility.public.restricted': {
-			readonly scope: { readonly 'identifier.qualified': 'qualified' };
+			readonly module: { readonly 'identifier.qualified': 'qualified' };
 		};
 		readonly 'pattern.as': {
 			readonly pattern: {
@@ -63880,7 +63880,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly fields: { readonly 'pattern.struct.field': 'field'; readonly 'pattern.struct.rest': 'rest' };
 			readonly type: { readonly 'identifier.qualified': 'qualified'; readonly 'type.generic.turbofish': 'turbofish' };
 		};
-		readonly 'pattern.generic': { readonly name: { readonly 'identifier.qualified': 'qualified' } };
+		readonly 'pattern.generic': { readonly type: { readonly 'identifier.qualified': 'qualified' } };
 		readonly 'pattern.list': {
 			readonly elements: {
 				readonly 'identifier.qualified': 'qualified';
@@ -63924,7 +63924,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'element.macro.token_tree.delimited.bracket': 'bracket';
 				readonly 'element.macro.token_tree.delimited.paren': 'paren';
 			};
-			readonly function: { readonly 'identifier.qualified': 'qualified' };
+			readonly callee: { readonly 'identifier.qualified': 'qualified' };
 		};
 		readonly 'pattern.mutable': { readonly pattern: { readonly 'pattern.as': 'as' } };
 		readonly 'pattern.or': {
@@ -66274,8 +66274,8 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: { readonly 'identifier.receiver': 'receiver' };
 		};
 		readonly 'statement.import.package.public.restricted': {
+			readonly module: { readonly 'identifier.qualified': 'qualified' };
 			readonly name: { readonly 'identifier.receiver': 'receiver' };
-			readonly scope: { readonly 'identifier.qualified': 'qualified' };
 		};
 		readonly 'statement.import.private': {
 			readonly argument: {
@@ -66321,7 +66321,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'clause.import.wildcard': 'wildcard';
 				readonly 'identifier.qualified': 'qualified';
 			};
-			readonly scope: { readonly 'identifier.qualified': 'qualified' };
+			readonly module: { readonly 'identifier.qualified': 'qualified' };
 		};
 		readonly 'statement.loop': {
 			readonly statements: {
@@ -67702,7 +67702,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'element.macro.token_tree.delimited.bracket': 'bracket';
 				readonly 'element.macro.token_tree.delimited.paren': 'paren';
 			};
-			readonly function: { readonly 'identifier.qualified': 'qualified' };
+			readonly callee: { readonly 'identifier.qualified': 'qualified' };
 		};
 		readonly 'type.parenthesized': {
 			readonly type: {

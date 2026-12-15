@@ -1045,6 +1045,31 @@
           ]
         },
         {
+          "name": "callee",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "call_expression_arm2",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "call_expression_arm2",
+          "slot": "function",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "call_expression",
+              "slot": "content"
+            },
+            {
+              "owner": "call_expression_arm2",
+              "slot": "function"
+            }
+          ]
+        },
+        {
           "name": "typeArguments",
           "route": "nested",
           "via": [
@@ -1309,17 +1334,6 @@
         }
       ],
       "slots": [
-        {
-          "name": "type",
-          "route": "slot",
-          "slot": "type",
-          "path": [
-            {
-              "owner": "composite_literal",
-              "slot": "type"
-            }
-          ]
-        },
         {
           "name": "type",
           "route": "slot",

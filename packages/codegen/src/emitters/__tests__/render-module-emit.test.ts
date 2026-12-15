@@ -236,10 +236,10 @@ describe('Phase 1 — single-concrete-kind field slots (rust grammar)', () => {
 		expect(structBody).toMatch(/pub body: ::sittir_core::SlotValue<BlockNode>,/);
 	});
 
-	it('macro_invocation.function is MacroInvocationFunctionNodeSlot (proper subset of _path stays heterogeneous, not collapsed)', async () => {
+	it('macro_invocation.callee is MacroInvocationCalleeNodeSlot (proper subset of _path stays heterogeneous, not collapsed)', async () => {
 		const src = await getRustTemplatesRs();
 		const structBody = extractStructBody(src, 'MacroInvocationNode');
-		// function field has kinds: ["scoped_identifier", "identifier"] — both are
+		// callee field has kinds: ["scoped_identifier", "identifier"] — both are
 		// subtypes of rust's _path supertype, whose full resolved subtype set is
 		// wider (self, super, crate, _reserved_identifier). classifySlot only
 		// collapses a slot onto the supertype type when the slot's kind set
@@ -249,9 +249,9 @@ describe('Phase 1 — single-concrete-kind field slots (rust grammar)', () => {
 		// overflowing the native stack. A proper-subset slot like this one
 		// falls to `heterogeneous` instead, emitting a per-slot enum of
 		// exactly its own kinds.
-		const functionLine = structBody.split('\n').find((l) => l.trim().startsWith('pub function:'));
-		expect(functionLine).toContain('MacroInvocationFunctionNodeSlot');
-		const slotEnum = /pub enum MacroInvocationFunctionNodeSlot \{([^}]*)\}/.exec(src)?.[1];
+		const calleeLine = structBody.split('\n').find((l) => l.trim().startsWith('pub callee:'));
+		expect(calleeLine).toContain('MacroInvocationCalleeNodeSlot');
+		const slotEnum = /pub enum MacroInvocationCalleeNodeSlot \{([^}]*)\}/.exec(src)?.[1];
 		expect(slotEnum).toContain('QualifiedIdentifier(QualifiedIdentifierNode),');
 		expect(slotEnum).toContain('Identifier(IdentifierNode),');
 	});
@@ -567,7 +567,7 @@ describe('the typed sink replaces the mark-based Display path', () => {
 		const nodeRs = await getRustTemplatesRs();
 		expect(nodeRs).toContain('use ::sittir_core::VerbatimNode;');
 		// MacroInvocation.function admits identifier, a pattern-modeled kind.
-		expect(nodeRs).toMatch(/pub enum MacroInvocationFunctionNodeSlot \{[^}]*Verbatim\(VerbatimNode\),/s);
+		expect(nodeRs).toMatch(/pub enum MacroInvocationCalleeNodeSlot \{[^}]*Verbatim\(VerbatimNode\),/s);
 		// EnumVariant.body admits two field lists and no pattern kind.
 		expect(nodeRs).toMatch(/pub enum EnumVariantBodyNodeSlot \{(?:(?!Verbatim)[^}])*\}/s);
 	});

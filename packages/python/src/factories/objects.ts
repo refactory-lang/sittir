@@ -4966,33 +4966,33 @@ export function objectKeyValuePattern$with$value(this: WithMembers, ...args: unk
 }
 
 export function buildKeywordPattern<
-	NameSlot extends T.KeywordPattern.Config['name'],
+	MemberSlot extends T.KeywordPattern.Config['member'],
 	PatternSlot extends T.KeywordPattern.Config['pattern']
 >(
 	config: RefusingConfig<
 		WidenSlots<T.KeywordPattern.Config, { pattern: Admit<T.SimplePattern> }>,
-		{ name: NameSlot; pattern: PatternSlot }
+		{ member: MemberSlot; pattern: PatternSlot }
 	>
 ): T.KeywordPattern.Bound;
 export function buildKeywordPattern(
 	config: WidenSlots<T.KeywordPattern.Config, { pattern: Admit<T.SimplePattern> }>
 ): T.KeywordPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.KeywordPattern, [config]);
-	const _name = config.name;
+	const _member = config.member;
 	const _pattern = admitSplicedEnvelope<NonNullable<T.KeywordPattern['_pattern']>>(
 		kindIdStorage<NonNullable<T.KeywordPattern['_pattern']>>(config.pattern),
 		[TSKindId.SimplePattern, 'content', 'simple_pattern'],
 		'KeywordPattern.pattern'
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'keyword_pattern', { name: _name, pattern: _pattern });
+	if (handle !== undefined) admitChildren(handle, 'keyword_pattern', { member: _member, pattern: _pattern });
 	const node = {
 		$type: TSKindId.KeywordPattern as const,
-		_name,
+		_member,
 		_pattern,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		name: objectKeywordPattern$name,
+		member: objectKeywordPattern$member,
 		pattern: objectKeywordPattern$pattern,
 		$render: objectRender,
 		toString: handleToString,
@@ -5006,7 +5006,11 @@ export function buildKeywordPattern(
 		[WITH]: buildKeywordPattern$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { name: objectKeywordPattern$with$name, pattern: objectKeywordPattern$with$pattern, [RECEIVER]: node };
+	node.$with = {
+		member: objectKeywordPattern$with$member,
+		pattern: objectKeywordPattern$with$pattern,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.KeywordPattern.Bound;
 }
@@ -5015,9 +5019,9 @@ function buildKeywordPattern$with(node: Held, setter: string, args: readonly unk
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.KeywordPattern.Config;
 	switch (setter) {
-		case 'name':
+		case 'member':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildKeywordPattern({ ...config, name: value }))
+				rebuilt(node, handle, () => buildKeywordPattern({ ...config, member: value }))
 			);
 		case 'pattern':
 			return applySetter(args, (value: Admit<NonNullable<T.KeywordPattern.Config>['pattern']>) =>
@@ -5026,14 +5030,14 @@ function buildKeywordPattern$with(node: Held, setter: string, args: readonly unk
 	}
 	throw new Error(`keyword_pattern has no $with.${setter}`);
 }
-export function objectKeywordPattern$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
+export function objectKeywordPattern$member(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_member');
 }
 export function objectKeywordPattern$pattern(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_pattern');
 }
-export function objectKeywordPattern$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
+export function objectKeywordPattern$with$member(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'member', args);
 }
 export function objectKeywordPattern$with$pattern(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'pattern', args);
@@ -6734,23 +6738,22 @@ export function objectSlice$with$expression(this: WithMembers, ...args: unknown[
 
 export const buildEllipsis: TSKindId.Ellipsis = TSKindId.Ellipsis;
 
-export function buildCall<
-	FunctionSlot extends T.Call.Config['function'],
-	ArgumentsSlot extends T.Call.Config['arguments']
->(config: RefusingConfig<T.Call.Config, { function: FunctionSlot; arguments: ArgumentsSlot }>): T.Call.Bound;
+export function buildCall<CalleeSlot extends T.Call.Config['callee'], ArgumentsSlot extends T.Call.Config['arguments']>(
+	config: RefusingConfig<T.Call.Config, { callee: CalleeSlot; arguments: ArgumentsSlot }>
+): T.Call.Bound;
 export function buildCall(config: T.Call.Config): T.Call.Bound {
 	currentHandle()?.admit?.(TSKindId.Call, [config]);
-	const _function = kindIdStorage<NonNullable<T.Call['_function']>>(config.function);
+	const _callee = kindIdStorage<NonNullable<T.Call['_callee']>>(config.callee);
 	const _arguments = config.arguments;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'call', { function: _function, arguments: _arguments });
+	if (handle !== undefined) admitChildren(handle, 'call', { callee: _callee, arguments: _arguments });
 	const node = {
 		$type: TSKindId.Call as const,
-		_function,
+		_callee,
 		_arguments,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		function: objectCall$function,
+		callee: objectCall$callee,
 		arguments: objectCall$arguments,
 		$render: objectRender,
 		toString: handleToString,
@@ -6764,7 +6767,7 @@ export function buildCall(config: T.Call.Config): T.Call.Bound {
 		[WITH]: buildCall$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { function: objectCall$with$function, arguments: objectCall$with$arguments, [RECEIVER]: node };
+	node.$with = { callee: objectCall$with$callee, arguments: objectCall$with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Call.Bound;
 }
@@ -6773,9 +6776,9 @@ function buildCall$with(node: Held, setter: string, args: readonly unknown[]): u
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.Call.Config;
 	switch (setter) {
-		case 'function':
-			return applySetter(args, (value: Admit<NonNullable<T.Call.Config>['function']>) =>
-				rebuilt(node, handle, () => buildCall({ ...config, function: value }))
+		case 'callee':
+			return applySetter(args, (value: Admit<NonNullable<T.Call.Config>['callee']>) =>
+				rebuilt(node, handle, () => buildCall({ ...config, callee: value }))
 			);
 		case 'arguments':
 			return applySetter(args, (value: Admit<T.GeneratorExpression | T.ArgumentList>) =>
@@ -6784,14 +6787,14 @@ function buildCall$with(node: Held, setter: string, args: readonly unknown[]): u
 	}
 	throw new Error(`call has no $with.${setter}`);
 }
-export function objectCall$function(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_function');
+export function objectCall$callee(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_callee');
 }
 export function objectCall$arguments(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_arguments');
 }
-export function objectCall$with$function(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'function', args);
+export function objectCall$with$callee(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'callee', args);
 }
 export function objectCall$with$arguments(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'arguments', args);
@@ -7319,22 +7322,24 @@ export function objectMemberType$with$name(this: WithMembers, ...args: unknown[]
 }
 
 export function buildKeywordArgument<
-	NameSlot extends T.KeywordArgument.Config['name'],
+	ParameterSlot extends T.KeywordArgument.Config['parameter'],
 	ValueSlot extends T.KeywordArgument.Config['value']
->(config: RefusingConfig<T.KeywordArgument.Config, { name: NameSlot; value: ValueSlot }>): T.KeywordArgument.Bound;
+>(
+	config: RefusingConfig<T.KeywordArgument.Config, { parameter: ParameterSlot; value: ValueSlot }>
+): T.KeywordArgument.Bound;
 export function buildKeywordArgument(config: T.KeywordArgument.Config): T.KeywordArgument.Bound {
 	currentHandle()?.admit?.(TSKindId.KeywordArgument, [config]);
-	const _name = config.name;
+	const _parameter = config.parameter;
 	const _value = kindIdStorage<NonNullable<T.KeywordArgument['_value']>>(config.value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'keyword_argument', { name: _name, value: _value });
+	if (handle !== undefined) admitChildren(handle, 'keyword_argument', { parameter: _parameter, value: _value });
 	const node = {
 		$type: TSKindId.KeywordArgument as const,
-		_name,
+		_parameter,
 		_value,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		name: objectKeywordArgument$name,
+		parameter: objectKeywordArgument$parameter,
 		value: objectKeywordArgument$value,
 		$render: objectRender,
 		toString: handleToString,
@@ -7348,7 +7353,11 @@ export function buildKeywordArgument(config: T.KeywordArgument.Config): T.Keywor
 		[WITH]: buildKeywordArgument$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { name: objectKeywordArgument$with$name, value: objectKeywordArgument$with$value, [RECEIVER]: node };
+	node.$with = {
+		parameter: objectKeywordArgument$with$parameter,
+		value: objectKeywordArgument$with$value,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.KeywordArgument.Bound;
 }
@@ -7357,9 +7366,9 @@ function buildKeywordArgument$with(node: Held, setter: string, args: readonly un
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.KeywordArgument.Config;
 	switch (setter) {
-		case 'name':
+		case 'parameter':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildKeywordArgument({ ...config, name: value }))
+				rebuilt(node, handle, () => buildKeywordArgument({ ...config, parameter: value }))
 			);
 		case 'value':
 			return applySetter(args, (value: Admit<NonNullable<T.KeywordArgument.Config>['value']>) =>
@@ -7368,14 +7377,14 @@ function buildKeywordArgument$with(node: Held, setter: string, args: readonly un
 	}
 	throw new Error(`keyword_argument has no $with.${setter}`);
 }
-export function objectKeywordArgument$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
+export function objectKeywordArgument$parameter(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_parameter');
 }
 export function objectKeywordArgument$value(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_value');
 }
-export function objectKeywordArgument$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
+export function objectKeywordArgument$with$parameter(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'parameter', args);
 }
 export function objectKeywordArgument$with$value(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'value', args);

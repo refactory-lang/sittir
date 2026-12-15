@@ -1733,7 +1733,7 @@ export function wrapMethodReference(data: T.MethodReference, tree: TreeHandle): 
 		$with: undefined as unknown as object,
 		content: O.objectMethodReference$content,
 		typeArguments: O.objectMethodReference$typeArguments,
-		name: O.objectMethodReference$name,
+		method: O.objectMethodReference$method,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -1753,7 +1753,7 @@ export function wrapMethodReference(data: T.MethodReference, tree: TreeHandle): 
 	node.$with = {
 		content: O.objectMethodReference$with$content,
 		typeArguments: O.objectMethodReference$with$typeArguments,
-		name: O.objectMethodReference$with$name,
+		method: O.objectMethodReference$with$method,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1782,10 +1782,13 @@ function wrapMethodReference$with(node: Held, setter: string, args: readonly unk
 					)
 				)
 			);
-		case 'name':
-			return applySetter(args, (v: NonNullable<T.MethodReference['_name']>) =>
+		case 'method':
+			return applySetter(args, (v: NonNullable<T.MethodReference['_method']>) =>
 				rebuilt(node, handle, () =>
-					wrapMethodReference({ ...$edited(data), _name: admitSlot(handle, TSKindId.MethodReference, 'name', v) }, tree)
+					wrapMethodReference(
+						{ ...$edited(data), _method: admitSlot(handle, TSKindId.MethodReference, 'method', v) },
+						tree
+					)
 				)
 			);
 	}
@@ -4427,7 +4430,7 @@ export function wrapElementValuePair(data: T.ElementValuePair, tree: TreeHandle)
 		...data,
 		$type: TSKindId.ElementValuePair as const,
 		$with: undefined as unknown as object,
-		name: O.objectElementValuePair$name,
+		parameter: O.objectElementValuePair$parameter,
 		value: O.objectElementValuePair$value,
 		$render: objectRender,
 		toString: handleToString,
@@ -4446,7 +4449,7 @@ export function wrapElementValuePair(data: T.ElementValuePair, tree: TreeHandle)
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		name: O.objectElementValuePair$with$name,
+		parameter: O.objectElementValuePair$with$parameter,
 		value: O.objectElementValuePair$with$value,
 		[RECEIVER]: node
 	};
@@ -4458,11 +4461,11 @@ function wrapElementValuePair$with(node: Held, setter: string, args: readonly un
 	const data = node[INPUT] as T.ElementValuePair;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'name':
-			return applySetter(args, (v: NonNullable<T.ElementValuePair['_name']>) =>
+		case 'parameter':
+			return applySetter(args, (v: NonNullable<T.ElementValuePair['_parameter']>) =>
 				rebuilt(node, handle, () =>
 					wrapElementValuePair(
-						{ ...$edited(data), _name: admitSlot(handle, TSKindId.ElementValuePair, 'name', v) },
+						{ ...$edited(data), _parameter: admitSlot(handle, TSKindId.ElementValuePair, 'parameter', v) },
 						tree
 					)
 				)
@@ -12214,7 +12217,7 @@ function viewMethodReference$content(this: RecordHandle) {
 function viewMethodReference$typeArguments(this: RecordHandle) {
 	return viewSlot<T.TypeArguments | undefined>(this, 3, 1, 1, 3);
 }
-function viewMethodReference$name(this: RecordHandle) {
+function viewMethodReference$method(this: RecordHandle) {
 	return viewSlot<TSKindId.NewKeyword | T.Identifier>(this, 4, 1, 3, 4);
 }
 function viewMethodReference(data: RecordPosition, tree: TreeHandle): T.MethodReference.Parsed {
@@ -12227,7 +12230,7 @@ function viewMethodReference(data: RecordPosition, tree: TreeHandle): T.MethodRe
 		$_layout: data.$_layout,
 		content: viewMethodReference$content,
 		typeArguments: viewMethodReference$typeArguments,
-		name: viewMethodReference$name,
+		method: viewMethodReference$method,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -12239,7 +12242,7 @@ function viewMethodReference(data: RecordPosition, tree: TreeHandle): T.MethodRe
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { content: $with$content, typeArguments: $with$typeArguments, name: $with$name, [RECEIVER]: node };
+	node.$with = { content: $with$content, typeArguments: $with$typeArguments, method: $with$method, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.MethodReference.Parsed;
 }
@@ -13739,7 +13742,7 @@ function viewAnnotationArgumentList(data: RecordPosition, tree: TreeHandle): T.A
 	return node as unknown as T.AnnotationArgumentList.Parsed;
 }
 
-function viewElementValuePair$name(this: RecordHandle) {
+function viewElementValuePair$parameter(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 2, 1, 1, 2);
 }
 function viewElementValuePair$value(this: RecordHandle) {
@@ -13753,7 +13756,7 @@ function viewElementValuePair(data: RecordPosition, tree: TreeHandle): T.Element
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		name: viewElementValuePair$name,
+		parameter: viewElementValuePair$parameter,
 		value: viewElementValuePair$value,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -13766,7 +13769,7 @@ function viewElementValuePair(data: RecordPosition, tree: TreeHandle): T.Element
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: $with$name, value: $with$value, [RECEIVER]: node };
+	node.$with = { parameter: $with$parameter, value: $with$value, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ElementValuePair.Parsed;
 }
@@ -17766,6 +17769,9 @@ function $with$left(this: Received<RecordPosition>, ...args: unknown[]): unknown
 function $with$message(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.message'), _wrap, 'message', args);
 }
+function $with$method(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.method'), _wrap, 'method', args);
+}
 function $with$modifiers(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.modifiers'), _wrap, 'modifiers', args);
 }
@@ -17792,6 +17798,9 @@ function $with$operator(this: Received<RecordPosition>, ...args: unknown[]): unk
 }
 function $with$package(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.package'), _wrap, 'package', args);
+}
+function $with$parameter(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.parameter'), _wrap, 'parameter', args);
 }
 function $with$parameters(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.parameters'), _wrap, 'parameters', args);

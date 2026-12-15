@@ -80,6 +80,7 @@
 
 ; ── expression ─────────────────────────────────────────────────────────────────
 (call_expression) @expression.call
+(call_expression (call_expression_arm2 function: (_) @callee))
 (call_expression (call_expression_arm2 function: (selector_expression))) @expression.call.member
 (call_expression (call_expression_arm2 type_arguments: (_) @typeArguments))
 (selector_expression) @expression.member

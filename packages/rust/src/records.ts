@@ -308,7 +308,7 @@ export const records = {
 	TypeBindingNode: {
 		words: 5,
 		builtWords: 5,
-		name: { word: 2, width: 1, forms: 1, built: 2 },
+		associated_type: { word: 2, width: 1, forms: 1, built: 2 },
 		type_arguments: { word: 3, width: 1, forms: 1, built: 3 },
 		type_: { word: 4, width: 1, forms: 3, built: 4 }
 	},
@@ -324,7 +324,7 @@ export const records = {
 	MacroInvocationNode: {
 		words: 4,
 		builtWords: 4,
-		function: { word: 2, width: 1, forms: 1, built: 2 },
+		callee: { word: 2, width: 1, forms: 1, built: 2 },
 		arguments: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	UnaryExpressionNode: {
@@ -374,7 +374,7 @@ export const records = {
 	StructExpressionNode: {
 		words: 4,
 		builtWords: 4,
-		name: { word: 2, width: 1, forms: 1, built: 2 },
+		type_: { word: 2, width: 1, forms: 1, built: 2 },
 		body: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	FieldInitializerListNode: { words: 3, builtWords: 3, initializers: { word: 2, width: 1, forms: 1, built: 2 } },
@@ -501,7 +501,7 @@ export const records = {
 	GenericPatternNode: {
 		words: 4,
 		builtWords: 4,
-		name: { word: 2, width: 1, forms: 1, built: 2 },
+		type_: { word: 2, width: 1, forms: 1, built: 2 },
 		type_arguments: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	TuplePatternNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, forms: 1, built: 2 } },
@@ -835,14 +835,14 @@ export const records = {
 		builtWords: 4,
 		by_reference: { word: 2, bit: 0 },
 		mutable: { word: 2, bit: 1 },
-		name: { word: 3, width: 1, forms: 1, built: 3 }
+		member: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	FieldPatternNamedNode: {
 		words: 5,
 		builtWords: 5,
 		by_reference: { word: 2, bit: 0 },
 		mutable: { word: 2, bit: 1 },
-		name: { word: 3, width: 1, forms: 1, built: 3 },
+		member: { word: 3, width: 1, forms: 1, built: 3 },
 		pattern: { word: 4, width: 1, forms: 3, built: 4 }
 	},
 	MacroDefinitionParenNode: {

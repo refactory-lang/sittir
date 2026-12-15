@@ -1314,7 +1314,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('type_binding', () => {
 		it('factory produces correct type', () => {
 			const node = ir.typeBinding({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				associatedType: { $type: TSKindId.Identifier, text: 'test' } as never,
 				type: TSKindId.UnitType as never
 			});
 			expect(node.$type).toBe(TSKindId.TypeBinding);
@@ -1322,7 +1322,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.typeBinding({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				associatedType: { $type: TSKindId.Identifier, text: 'test' } as never,
 				type: TSKindId.UnitType as never
 			});
 			const rendered = node.$render!();
@@ -1398,7 +1398,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('macro_invocation', () => {
 		it('factory produces correct type', () => {
 			const node = ir.macroInvocation({
-				function: { $type: TSKindId.Identifier, text: 'test' } as never,
+				callee: { $type: TSKindId.Identifier, text: 'test' } as never,
 				arguments: { $type: TSKindId.DelimTokenTreeParen, delimTokens: [] } as never
 			});
 			expect(node.$type).toBe(TSKindId.MacroInvocation);
@@ -1406,7 +1406,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.macroInvocation({
-				function: { $type: TSKindId.Identifier, text: 'test' } as never,
+				callee: { $type: TSKindId.Identifier, text: 'test' } as never,
 				arguments: { $type: TSKindId.DelimTokenTreeParen, delimTokens: [] } as never
 			});
 			const rendered = node.$render!();
@@ -1635,7 +1635,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('struct_expression', () => {
 		it('factory produces correct type', () => {
 			const node = ir.structExpression({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				type: { $type: TSKindId.Identifier, text: 'test' } as never,
 				body: [
 					{
 						$type: TSKindId.ShorthandFieldInitializer,
@@ -1649,7 +1649,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.structExpression({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				type: { $type: TSKindId.Identifier, text: 'test' } as never,
 				body: [
 					{
 						$type: TSKindId.ShorthandFieldInitializer,
@@ -2140,7 +2140,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('generic_pattern', () => {
 		it('factory produces correct type', () => {
 			const node = ir.genericPattern({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				type: { $type: TSKindId.Identifier, text: 'test' } as never,
 				typeArguments: [{ $type: TSKindId.TypeArgument, content: TSKindId.UnitType as never } as never]
 			});
 			expect(node.$type).toBe(TSKindId.GenericPattern);
@@ -2148,7 +2148,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.genericPattern({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				type: { $type: TSKindId.Identifier, text: 'test' } as never,
 				typeArguments: [{ $type: TSKindId.TypeArgument, content: TSKindId.UnitType as never } as never]
 			});
 			const rendered = node.$render!();
@@ -3582,12 +3582,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('field_pattern_shorthand', () => {
 		it('factory produces correct type', () => {
-			const node = ir.fieldPatternShorthand({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
+			const node = ir.fieldPatternShorthand({ member: { $type: TSKindId.Identifier, text: 'test' } as never });
 			expect(node.$type).toBe(TSKindId.FieldPatternShorthand);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.fieldPatternShorthand({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
+			const node = ir.fieldPatternShorthand({ member: { $type: TSKindId.Identifier, text: 'test' } as never });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -3596,7 +3596,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('field_pattern_named', () => {
 		it('factory produces correct type', () => {
 			const node = ir.fieldPatternNamed({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				member: { $type: TSKindId.Identifier, text: 'test' } as never,
 				pattern: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			expect(node.$type).toBe(TSKindId.FieldPatternNamed);
@@ -3604,7 +3604,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.fieldPatternNamed({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				member: { $type: TSKindId.Identifier, text: 'test' } as never,
 				pattern: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			const rendered = node.$render!();
@@ -4071,7 +4071,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('macro_type', () => {
 		it('factory produces correct type', () => {
 			const node = ir.macroType({
-				function: { $type: TSKindId.Identifier, text: 'test' } as never,
+				callee: { $type: TSKindId.Identifier, text: 'test' } as never,
 				arguments: { $type: TSKindId.DelimTokenTreeParen, delimTokens: [] } as never
 			});
 			expect(node.$type).toBe(TSKindId.MacroType);
@@ -4079,7 +4079,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.macroType({
-				function: { $type: TSKindId.Identifier, text: 'test' } as never,
+				callee: { $type: TSKindId.Identifier, text: 'test' } as never,
 				arguments: { $type: TSKindId.DelimTokenTreeParen, delimTokens: [] } as never
 			});
 			const rendered = node.$render!();
@@ -4114,7 +4114,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('macro_pattern', () => {
 		it('factory produces correct type', () => {
 			const node = ir.macroPattern({
-				function: { $type: TSKindId.Identifier, text: 'test' } as never,
+				callee: { $type: TSKindId.Identifier, text: 'test' } as never,
 				arguments: { $type: TSKindId.DelimTokenTreeParen, delimTokens: [] } as never
 			});
 			expect(node.$type).toBe(TSKindId.MacroPattern);
@@ -4122,7 +4122,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.macroPattern({
-				function: { $type: TSKindId.Identifier, text: 'test' } as never,
+				callee: { $type: TSKindId.Identifier, text: 'test' } as never,
 				arguments: { $type: TSKindId.DelimTokenTreeParen, delimTokens: [] } as never
 			});
 			const rendered = node.$render!();

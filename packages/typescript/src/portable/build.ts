@@ -568,11 +568,7 @@ const clause_case_switch$226_labels = (value: clause_case_switch$226_labels$Item
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -1404,11 +1400,7 @@ const clause_case_switch$226_statements = (value: clause_case_switch$226_stateme
 			return b.expressionStatement(expression_binary_shift_right_unsigned$405(value));
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return b.expressionStatement(expression_call$423(value));
 			return b.expressionStatement(expression_call$421(value));
 		case 'construct':
@@ -2331,11 +2323,7 @@ const clause_case_switch$227_statements = (value: clause_case_switch$227_stateme
 			return b.expressionStatement(expression_binary_shift_right_unsigned$405(value));
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return b.expressionStatement(expression_call$423(value));
 			return b.expressionStatement(expression_call$421(value));
 		case 'construct':
@@ -4024,11 +4012,7 @@ const declaration_member_constructor$482_statements$item = (
 			return b.expressionStatement(expression_binary_shift_right_unsigned$405(value));
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return b.expressionStatement(expression_call$423(value));
 			return b.expressionStatement(expression_call$421(value));
 		case 'construct':
@@ -5093,11 +5077,7 @@ const declaration_member_constructor_private$482_statements$item = (
 			return b.expressionStatement(expression_binary_shift_right_unsigned$405(value));
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return b.expressionStatement(expression_call$423(value));
 			return b.expressionStatement(expression_call$421(value));
 		case 'construct':
@@ -6162,11 +6142,7 @@ const declaration_member_constructor_protected$482_statements$item = (
 			return b.expressionStatement(expression_binary_shift_right_unsigned$405(value));
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return b.expressionStatement(expression_call$423(value));
 			return b.expressionStatement(expression_call$421(value));
 		case 'construct':
@@ -7231,11 +7207,7 @@ const declaration_member_constructor_public$482_statements$item = (
 			return b.expressionStatement(expression_binary_shift_right_unsigned$405(value));
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return b.expressionStatement(expression_call$423(value));
 			return b.expressionStatement(expression_call$421(value));
 		case 'construct':
@@ -8030,11 +8002,7 @@ const declaration_member_enum_member$319_name = (value: declaration_member_enum_
 			return b.computedPropertyName(expression_binary_shift_right_unsigned$405(value));
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return b.computedPropertyName(expression_call$423(value));
 			return b.computedPropertyName(expression_call$421(value));
 		case 'construct':
@@ -8673,11 +8641,7 @@ const declaration_member_enum_member$319_value = (value: declaration_member_enum
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -9326,11 +9290,7 @@ const declaration_member_enum_member$374_name = (value: declaration_member_enum_
 			return b.computedPropertyName(expression_binary_shift_right_unsigned$405(value));
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return b.computedPropertyName(expression_call$423(value));
 			return b.computedPropertyName(expression_call$421(value));
 		case 'construct':
@@ -10573,11 +10533,7 @@ const declaration_member_static_block$285_statements$item = (
 			return b.expressionStatement(expression_binary_shift_right_unsigned$405(value));
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return b.expressionStatement(expression_call$423(value));
 			return b.expressionStatement(expression_call$421(value));
 		case 'construct':
@@ -11606,11 +11562,7 @@ const declaration_module$311_statements$item = (value: declaration_module$311_st
 			return b.expressionStatement(expression_binary_shift_right_unsigned$405(value));
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return b.expressionStatement(expression_call$423(value));
 			return b.expressionStatement(expression_call$421(value));
 		case 'construct':
@@ -12641,11 +12593,7 @@ const declaration_module_external$310_statements$item = (
 			return b.expressionStatement(expression_binary_shift_right_unsigned$405(value));
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return b.expressionStatement(expression_call$423(value));
 			return b.expressionStatement(expression_call$421(value));
 		case 'construct':
@@ -13632,11 +13580,7 @@ const declaration_module_global$397_statements$item = (value: declaration_module
 			return b.expressionStatement(expression_binary_shift_right_unsigned$405(value));
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return b.expressionStatement(expression_call$423(value));
 			return b.expressionStatement(expression_call$421(value));
 		case 'construct':
@@ -14766,11 +14710,7 @@ const declaration_parameter$323_default = (value: declaration_parameter$323_defa
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -15799,11 +15739,7 @@ const declaration_parameter$324_default = (value: declaration_parameter$324_defa
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -16837,11 +16773,7 @@ const declaration_parameter_private$323_default = (value: declaration_parameter_
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -17870,11 +17802,7 @@ const declaration_parameter_private$324_default = (value: declaration_parameter_
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -18908,11 +18836,7 @@ const declaration_parameter_protected$323_default = (value: declaration_paramete
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -19941,11 +19865,7 @@ const declaration_parameter_protected$324_default = (value: declaration_paramete
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -20979,11 +20899,7 @@ const declaration_parameter_public$323_default = (value: declaration_parameter_p
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -22012,11 +21928,7 @@ const declaration_parameter_public$324_default = (value: declaration_parameter_p
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -23050,11 +22962,7 @@ const declaration_parameter_receiver$486_default = (value: declaration_parameter
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -25418,11 +25326,7 @@ const declaration_variable$438_value = (value: declaration_variable$438_value$It
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -26934,11 +26838,7 @@ const declaration_variable_pattern$438_value = (value: declaration_variable_patt
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -27829,11 +27729,7 @@ const element_spread$263_expression = (value: element_spread$263_expression$Item
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -29498,11 +29394,7 @@ const expression_assignment$258_right = (value: expression_assignment$258_right$
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -30200,11 +30092,7 @@ const expression_assignment_compound_add$260_right = (value: expression_assignme
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -30902,11 +30790,7 @@ const expression_assignment_compound_and$260_right = (value: expression_assignme
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -31611,11 +31495,7 @@ const expression_assignment_compound_bitwise_and$260_right = (
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -32320,11 +32200,7 @@ const expression_assignment_compound_bitwise_or$260_right = (
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -33029,11 +32905,7 @@ const expression_assignment_compound_bitwise_xor$260_right = (
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -33738,11 +33610,7 @@ const expression_assignment_compound_coalesce$260_right = (
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -34442,11 +34310,7 @@ const expression_assignment_compound_divide$260_right = (
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -35151,11 +35015,7 @@ const expression_assignment_compound_exponent$260_right = (
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -35855,11 +35715,7 @@ const expression_assignment_compound_modulo$260_right = (
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -36564,11 +36420,7 @@ const expression_assignment_compound_multiply$260_right = (
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -37266,11 +37118,7 @@ const expression_assignment_compound_or$260_right = (value: expression_assignmen
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -37975,11 +37823,7 @@ const expression_assignment_compound_shift_left$260_right = (
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -38684,11 +38528,7 @@ const expression_assignment_compound_shift_right$260_right = (
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -39393,11 +39233,7 @@ const expression_assignment_compound_shift_right_unsigned$260_right = (
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -40102,11 +39938,7 @@ const expression_assignment_compound_subtract$260_right = (
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -40745,11 +40577,7 @@ const expression_await$254_expression = (value: expression_await$254_expression$
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -41388,11 +41216,7 @@ const expression_binary_arithmetic_add$405_left = (value: expression_binary_arit
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -42031,11 +41855,7 @@ const expression_binary_arithmetic_add$405_right = (value: expression_binary_ari
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -42674,11 +42494,7 @@ const expression_binary_arithmetic_divide$405_left = (value: expression_binary_a
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -43317,11 +43133,7 @@ const expression_binary_arithmetic_divide$405_right = (value: expression_binary_
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -43960,11 +43772,7 @@ const expression_binary_arithmetic_exponent$405_left = (value: expression_binary
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -44605,11 +44413,7 @@ const expression_binary_arithmetic_exponent$405_right = (
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -45248,11 +45052,7 @@ const expression_binary_arithmetic_modulo$405_left = (value: expression_binary_a
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -45891,11 +45691,7 @@ const expression_binary_arithmetic_modulo$405_right = (value: expression_binary_
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -46534,11 +46330,7 @@ const expression_binary_arithmetic_multiply$405_left = (value: expression_binary
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -47179,11 +46971,7 @@ const expression_binary_arithmetic_multiply$405_right = (
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -47822,11 +47610,7 @@ const expression_binary_arithmetic_subtract$405_left = (value: expression_binary
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -48467,11 +48251,7 @@ const expression_binary_arithmetic_subtract$405_right = (
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -49110,11 +48890,7 @@ const expression_binary_bitwise_and$405_left = (value: expression_binary_bitwise
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -49753,11 +49529,7 @@ const expression_binary_bitwise_and$405_right = (value: expression_binary_bitwis
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -50396,11 +50168,7 @@ const expression_binary_bitwise_or$405_left = (value: expression_binary_bitwise_
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -51039,11 +50807,7 @@ const expression_binary_bitwise_or$405_right = (value: expression_binary_bitwise
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -51682,11 +51446,7 @@ const expression_binary_bitwise_xor$405_left = (value: expression_binary_bitwise
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -52325,11 +52085,7 @@ const expression_binary_bitwise_xor$405_right = (value: expression_binary_bitwis
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -52968,11 +52724,7 @@ const expression_binary_coalesce$405_left = (value: expression_binary_coalesce$4
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -53611,11 +53363,7 @@ const expression_binary_coalesce$405_right = (value: expression_binary_coalesce$
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -54254,11 +54002,7 @@ const expression_binary_comparison_equal$405_left = (value: expression_binary_co
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -54897,11 +54641,7 @@ const expression_binary_comparison_equal$405_right = (value: expression_binary_c
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -55540,11 +55280,7 @@ const expression_binary_comparison_greater$405_left = (value: expression_binary_
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -56183,11 +55919,7 @@ const expression_binary_comparison_greater$405_right = (value: expression_binary
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -56828,11 +56560,7 @@ const expression_binary_comparison_greater_equal$405_left = (
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -57473,11 +57201,7 @@ const expression_binary_comparison_greater_equal$405_right = (
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -58116,11 +57840,7 @@ const expression_binary_comparison_less$405_left = (value: expression_binary_com
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -58759,11 +58479,7 @@ const expression_binary_comparison_less$405_right = (value: expression_binary_co
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -59404,11 +59120,7 @@ const expression_binary_comparison_less_equal$405_left = (
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -60049,11 +59761,7 @@ const expression_binary_comparison_less_equal$405_right = (
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -60694,11 +60402,7 @@ const expression_binary_comparison_loose_equal$405_left = (
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -61339,11 +61043,7 @@ const expression_binary_comparison_loose_equal$405_right = (
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -61984,11 +61684,7 @@ const expression_binary_comparison_loose_not_equal$405_left = (
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -62629,11 +62325,7 @@ const expression_binary_comparison_loose_not_equal$405_right = (
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -63274,11 +62966,7 @@ const expression_binary_comparison_not_equal$405_left = (
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -63919,11 +63607,7 @@ const expression_binary_comparison_not_equal$405_right = (
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -64562,11 +64246,7 @@ const expression_binary_logical_and$405_left = (value: expression_binary_logical
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -65205,11 +64885,7 @@ const expression_binary_logical_and$405_right = (value: expression_binary_logica
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -65848,11 +65524,7 @@ const expression_binary_logical_or$405_left = (value: expression_binary_logical_
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -66491,11 +66163,7 @@ const expression_binary_logical_or$405_right = (value: expression_binary_logical
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -67134,11 +66802,7 @@ const expression_binary_membership_in$404_left = (value: expression_binary_membe
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -67777,11 +67441,7 @@ const expression_binary_membership_in$404_right = (value: expression_binary_memb
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -68422,11 +68082,7 @@ const expression_binary_membership_instanceof$405_left = (
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -69067,11 +68723,7 @@ const expression_binary_membership_instanceof$405_right = (
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -69710,11 +69362,7 @@ const expression_binary_shift_left$405_count = (value: expression_binary_shift_l
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -70353,11 +70001,7 @@ const expression_binary_shift_left$405_operand = (value: expression_binary_shift
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -70996,11 +70640,7 @@ const expression_binary_shift_right$405_count = (value: expression_binary_shift_
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -71639,11 +71279,7 @@ const expression_binary_shift_right$405_operand = (value: expression_binary_shif
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -72284,11 +71920,7 @@ const expression_binary_shift_right_unsigned$405_count = (
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -72929,11 +72561,7 @@ const expression_binary_shift_right_unsigned$405_operand = (
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -73579,11 +73207,7 @@ const expression_call$421_arguments = (value: expression_call$421_arguments$Item
 			return b.arguments(expression_binary_shift_right_unsigned$405(value));
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return b.arguments(expression_call$423(value));
 			return b.arguments(expression_call$421(value));
 		case 'construct':
@@ -74229,11 +73853,7 @@ const expression_call$421_arguments$item = (value: expression_call$421_arguments
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -74406,7 +74026,7 @@ const expression_call$421_arguments$item = (value: expression_call$421_arguments
 			return unbuilt('expression.call.arguments', value);
 	}
 };
-type expression_call$421_function$Item =
+type expression_call$421_callee$Item =
 	| 'import'
 	| 'import.meta'
 	| 'new.target'
@@ -74697,7 +74317,7 @@ type expression_call$421_function$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const expression_call$421_function = (value: expression_call$421_function$Item) => {
+const expression_call$421_callee = (value: expression_call$421_callee$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import':
@@ -74745,7 +74365,7 @@ const expression_call$421_function = (value: expression_call$421_function$Item) 
 			)
 		)
 			return value;
-		return unseated('expression.call.function', value);
+		return unseated('expression.call.callee', value);
 	}
 	switch (value.$path) {
 		case 'assignment':
@@ -74876,11 +74496,7 @@ const expression_call$421_function = (value: expression_call$421_function$Item) 
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -74891,7 +74507,7 @@ const expression_call$421_function = (value: expression_call$421_function$Item) 
 			return expression_call_construct_bare$253(value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'template':
 		case 'expression.call.template':
 			return expression_call_template$422(value);
@@ -74909,7 +74525,7 @@ const expression_call$421_function = (value: expression_call$421_function$Item) 
 			return expression_cast_satisfies$302(value);
 		case 'class':
 		case 'expression.class':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'list':
 		case 'expression.collection.list':
 			return expression_collection_list$238(value);
@@ -74921,15 +74537,15 @@ const expression_call$421_function = (value: expression_call$421_function$Item) 
 			return expression_conditional$264(value);
 		case 'function':
 		case 'expression.function':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'instantiation':
 		case 'expression.instantiation':
 			return expression_instantiation$303(value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'expression.member':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -74979,7 +74595,7 @@ const expression_call$421_function = (value: expression_call$421_function$Item) 
 			return expression_yield$233(value);
 		case 'delegate':
 		case 'expression.yield.delegate':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'identifier':
 			return identifier$1(value);
 		case 'false':
@@ -75048,9 +74664,9 @@ const expression_call$421_function = (value: expression_call$421_function$Item) 
 				}
 				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		default:
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 	}
 };
 type expression_call$421_typeArguments$item$Item =
@@ -75827,11 +75443,7 @@ const expression_call$423_arguments = (value: expression_call$423_arguments$Item
 			return b.arguments(expression_binary_shift_right_unsigned$405(value));
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return b.arguments(expression_call$423(value));
 			return b.arguments(expression_call$421(value));
 		case 'construct':
@@ -76477,11 +76089,7 @@ const expression_call$423_arguments$item = (value: expression_call$423_arguments
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -76654,7 +76262,7 @@ const expression_call$423_arguments$item = (value: expression_call$423_arguments
 			return unbuilt('expression.call.arguments', value);
 	}
 };
-type expression_call$423_function$Item =
+type expression_call$423_callee$Item =
 	| 'import'
 	| 'import.meta'
 	| 'new.target'
@@ -76945,7 +76553,7 @@ type expression_call$423_function$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const expression_call$423_function = (value: expression_call$423_function$Item) => {
+const expression_call$423_callee = (value: expression_call$423_callee$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':
@@ -76991,171 +76599,167 @@ const expression_call$423_function = (value: expression_call$423_function$Item) 
 			)
 		)
 			return value;
-		return unseated('expression.call.function', value);
+		return unseated('expression.call.callee', value);
 	}
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'compound.add':
 		case 'expression.assignment.compound.add':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'compound.and':
 		case 'expression.assignment.compound.and':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'bitwise_and':
 		case 'expression.assignment.compound.bitwise_and':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'bitwise_or':
 		case 'expression.assignment.compound.bitwise_or':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'bitwise_xor':
 		case 'expression.assignment.compound.bitwise_xor':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'compound.coalesce':
 		case 'expression.assignment.compound.coalesce':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'compound.divide':
 		case 'expression.assignment.compound.divide':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'compound.exponent':
 		case 'expression.assignment.compound.exponent':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'compound.modulo':
 		case 'expression.assignment.compound.modulo':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'compound.multiply':
 		case 'expression.assignment.compound.multiply':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'compound.or':
 		case 'expression.assignment.compound.or':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'shift_left':
 		case 'expression.assignment.compound.shift_left':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'shift_right':
 		case 'expression.assignment.compound.shift_right':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'shift_right_unsigned':
 		case 'expression.assignment.compound.shift_right_unsigned':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'compound.subtract':
 		case 'expression.assignment.compound.subtract':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'await':
 		case 'expression.await':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'arithmetic.add':
 		case 'expression.binary.arithmetic.add':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'arithmetic.divide':
 		case 'expression.binary.arithmetic.divide':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'arithmetic.exponent':
 		case 'expression.binary.arithmetic.exponent':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'arithmetic.modulo':
 		case 'expression.binary.arithmetic.modulo':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'arithmetic.multiply':
 		case 'expression.binary.arithmetic.multiply':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'arithmetic.subtract':
 		case 'expression.binary.arithmetic.subtract':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'bitwise.and':
 		case 'expression.binary.bitwise.and':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'bitwise.or':
 		case 'expression.binary.bitwise.or':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'xor':
 		case 'expression.binary.bitwise.xor':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'binary.coalesce':
 		case 'expression.binary.coalesce':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'equal':
 		case 'expression.binary.comparison.equal':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'greater':
 		case 'expression.binary.comparison.greater':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'greater_equal':
 		case 'expression.binary.comparison.greater_equal':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'less':
 		case 'expression.binary.comparison.less':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'less_equal':
 		case 'expression.binary.comparison.less_equal':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'loose_equal':
 		case 'expression.binary.comparison.loose_equal':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'loose_not_equal':
 		case 'expression.binary.comparison.loose_not_equal':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'not_equal':
 		case 'expression.binary.comparison.not_equal':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'logical.and':
 		case 'expression.binary.logical.and':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'logical.or':
 		case 'expression.binary.logical.or':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'in':
 		case 'expression.binary.membership.in':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'left':
 		case 'expression.binary.shift.left':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'right':
 		case 'expression.binary.shift.right':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'right_unsigned':
 		case 'expression.binary.shift.right_unsigned':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
 		case 'expression.call.construct':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'bare':
 		case 'expression.call.construct.bare':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'template':
 		case 'expression.call.template':
 			return expression_call_template$422(value);
 		case 'assertion':
 		case 'expression.cast.assertion':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'angle_bracket':
 		case 'expression.cast.assertion.angle_bracket':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'non_null':
 		case 'expression.cast.non_null':
 			return expression_cast_non_null$295(value);
 		case 'satisfies':
 		case 'expression.cast.satisfies':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'class':
 		case 'expression.class':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'list':
 		case 'expression.collection.list':
 			return expression_collection_list$238(value);
@@ -77164,18 +76768,18 @@ const expression_call$423_function = (value: expression_call$423_function$Item) 
 			return expression_collection_object$234(value);
 		case 'conditional':
 		case 'expression.conditional':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'function':
 		case 'expression.function':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'instantiation':
 		case 'expression.instantiation':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'expression.member':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -77191,37 +76795,37 @@ const expression_call$423_function = (value: expression_call$423_function$Item) 
 			return expression_subscript$256(value);
 		case 'bitwise_not':
 		case 'expression.unary.bitwise_not':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'delete':
 		case 'expression.unary.delete':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'negation':
 		case 'expression.unary.negation':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'not':
 		case 'expression.unary.not':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'plus':
 		case 'expression.unary.plus':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'typeof':
 		case 'expression.unary.typeof':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'void':
 		case 'expression.unary.void':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'decrement':
 		case 'expression.update.decrement':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'increment':
 		case 'expression.update.increment':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'yield':
 		case 'expression.yield':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'delegate':
 		case 'expression.yield.delegate':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'identifier':
 			return identifier$1(value);
 		case 'false':
@@ -77290,9 +76894,9 @@ const expression_call$423_function = (value: expression_call$423_function$Item) 
 				}
 				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		default:
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 	}
 };
 type expression_call$423_typeArguments$item$Item =
@@ -78069,11 +77673,7 @@ const expression_call_construct$253_arguments$item = (value: expression_call_con
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -78246,7 +77846,7 @@ const expression_call_construct$253_arguments$item = (value: expression_call_con
 			return unbuilt('expression.call.construct.arguments', value);
 	}
 };
-type expression_call_construct$253_function$Item =
+type expression_call_construct$253_callee$Item =
 	| 'import.meta'
 	| 'new.target'
 	| 'super'
@@ -78355,7 +77955,7 @@ type expression_call_construct$253_function$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const expression_call_construct$253_function = (value: expression_call_construct$253_function$Item) => {
+const expression_call_construct$253_callee = (value: expression_call_construct$253_callee$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':
@@ -78401,21 +78001,17 @@ const expression_call_construct$253_function = (value: expression_call_construct
 			)
 		)
 			return value;
-		return unseated('expression.call.construct.function', value);
+		return unseated('expression.call.construct.callee', value);
 	}
 	switch (value.$path) {
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.call.construct.function', value);
+			return unbuilt('expression.call.construct.callee', value);
 		case 'template':
 		case 'expression.call.template':
 			return expression_call_template$422(value);
@@ -78424,7 +78020,7 @@ const expression_call_construct$253_function = (value: expression_call_construct
 			return expression_cast_non_null$295(value);
 		case 'class':
 		case 'expression.class':
-			return unbuilt('expression.call.construct.function', value);
+			return unbuilt('expression.call.construct.callee', value);
 		case 'list':
 		case 'expression.collection.list':
 			return expression_collection_list$238(value);
@@ -78433,12 +78029,12 @@ const expression_call_construct$253_function = (value: expression_call_construct
 			return expression_collection_object$234(value);
 		case 'function':
 		case 'expression.function':
-			return unbuilt('expression.call.construct.function', value);
+			return unbuilt('expression.call.construct.callee', value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.call.construct.function', value);
+			return unbuilt('expression.call.construct.callee', value);
 		case 'expression.member':
-			return unbuilt('expression.call.construct.function', value);
+			return unbuilt('expression.call.construct.callee', value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -78520,9 +78116,9 @@ const expression_call_construct$253_function = (value: expression_call_construct
 				}
 				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
-			return unbuilt('expression.call.construct.function', value);
+			return unbuilt('expression.call.construct.callee', value);
 		default:
-			return unbuilt('expression.call.construct.function', value);
+			return unbuilt('expression.call.construct.callee', value);
 	}
 };
 type expression_call_construct$253_typeArguments$item$Item =
@@ -78828,7 +78424,7 @@ const expression_call_construct$253_typeArguments$item = (
 			return unbuilt('expression.call.construct.typeArguments', value);
 	}
 };
-type expression_call_construct_bare$253_function$Item =
+type expression_call_construct_bare$253_callee$Item =
 	| 'import.meta'
 	| 'new.target'
 	| 'super'
@@ -78937,7 +78533,7 @@ type expression_call_construct_bare$253_function$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const expression_call_construct_bare$253_function = (value: expression_call_construct_bare$253_function$Item) => {
+const expression_call_construct_bare$253_callee = (value: expression_call_construct_bare$253_callee$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':
@@ -78983,21 +78579,17 @@ const expression_call_construct_bare$253_function = (value: expression_call_cons
 			)
 		)
 			return value;
-		return unseated('expression.call.construct.bare.function', value);
+		return unseated('expression.call.construct.bare.callee', value);
 	}
 	switch (value.$path) {
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.call.construct.bare.function', value);
+			return unbuilt('expression.call.construct.bare.callee', value);
 		case 'template':
 		case 'expression.call.template':
 			return expression_call_template$422(value);
@@ -79006,7 +78598,7 @@ const expression_call_construct_bare$253_function = (value: expression_call_cons
 			return expression_cast_non_null$295(value);
 		case 'class':
 		case 'expression.class':
-			return unbuilt('expression.call.construct.bare.function', value);
+			return unbuilt('expression.call.construct.bare.callee', value);
 		case 'list':
 		case 'expression.collection.list':
 			return expression_collection_list$238(value);
@@ -79015,12 +78607,12 @@ const expression_call_construct_bare$253_function = (value: expression_call_cons
 			return expression_collection_object$234(value);
 		case 'function':
 		case 'expression.function':
-			return unbuilt('expression.call.construct.bare.function', value);
+			return unbuilt('expression.call.construct.bare.callee', value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.call.construct.bare.function', value);
+			return unbuilt('expression.call.construct.bare.callee', value);
 		case 'expression.member':
-			return unbuilt('expression.call.construct.bare.function', value);
+			return unbuilt('expression.call.construct.bare.callee', value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -79102,9 +78694,9 @@ const expression_call_construct_bare$253_function = (value: expression_call_cons
 				}
 				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
-			return unbuilt('expression.call.construct.bare.function', value);
+			return unbuilt('expression.call.construct.bare.callee', value);
 		default:
-			return unbuilt('expression.call.construct.bare.function', value);
+			return unbuilt('expression.call.construct.bare.callee', value);
 	}
 };
 type expression_call_construct_bare$253_typeArguments$item$Item =
@@ -79429,7 +79021,7 @@ const expression_call_template$422_arguments = (value: expression_call_template$
 	}
 	return literal_string_interpolated$270(value);
 };
-type expression_call_template$422_function$Item =
+type expression_call_template$422_callee$Item =
 	| 'import.meta'
 	| 'new.target'
 	| 'super'
@@ -79544,7 +79136,7 @@ type expression_call_template$422_function$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const expression_call_template$422_function = (value: expression_call_template$422_function$Item) => {
+const expression_call_template$422_callee = (value: expression_call_template$422_callee$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':
@@ -79590,16 +79182,12 @@ const expression_call_template$422_function = (value: expression_call_template$4
 			)
 		)
 			return value;
-		return unseated('expression.call.template.function', value);
+		return unseated('expression.call.template.callee', value);
 	}
 	switch (value.$path) {
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -79610,7 +79198,7 @@ const expression_call_template$422_function = (value: expression_call_template$4
 			return expression_call_construct_bare$253(value);
 		case 'call.member':
 		case 'expression.call.member':
-			return unbuilt('expression.call.template.function', value);
+			return unbuilt('expression.call.template.callee', value);
 		case 'template':
 		case 'expression.call.template':
 			return expression_call_template$422(value);
@@ -79619,7 +79207,7 @@ const expression_call_template$422_function = (value: expression_call_template$4
 			return expression_cast_non_null$295(value);
 		case 'class':
 		case 'expression.class':
-			return unbuilt('expression.call.template.function', value);
+			return unbuilt('expression.call.template.callee', value);
 		case 'list':
 		case 'expression.collection.list':
 			return expression_collection_list$238(value);
@@ -79628,12 +79216,12 @@ const expression_call_template$422_function = (value: expression_call_template$4
 			return expression_collection_object$234(value);
 		case 'function':
 		case 'expression.function':
-			return unbuilt('expression.call.template.function', value);
+			return unbuilt('expression.call.template.callee', value);
 		case 'lambda':
 		case 'expression.lambda':
-			return unbuilt('expression.call.template.function', value);
+			return unbuilt('expression.call.template.callee', value);
 		case 'expression.member':
-			return unbuilt('expression.call.template.function', value);
+			return unbuilt('expression.call.template.callee', value);
 		case 'parenthesized':
 		case 'expression.parenthesized':
 			if (
@@ -79715,9 +79303,9 @@ const expression_call_template$422_function = (value: expression_call_template$4
 				}
 				return literal_number$133({ $path: 'literal.number', $value: value.$value });
 			}
-			return unbuilt('expression.call.template.function', value);
+			return unbuilt('expression.call.template.callee', value);
 		default:
-			return unbuilt('expression.call.template.function', value);
+			return unbuilt('expression.call.template.callee', value);
 	}
 };
 type expression_cast_assertion$301_expression$Item =
@@ -80186,11 +79774,7 @@ const expression_cast_assertion$301_expression = (value: expression_cast_asserti
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -81132,11 +80716,7 @@ const expression_cast_assertion_angle_bracket$300_expression = (
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -82081,11 +81661,7 @@ const expression_cast_non_null$295_expression = (value: expression_cast_non_null
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -82724,11 +82300,7 @@ const expression_cast_satisfies$302_expression = (value: expression_cast_satisfi
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -83675,11 +83247,7 @@ const expression_collection_list$238_elements = (value: expression_collection_li
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -84431,11 +83999,7 @@ const expression_conditional$264_alternative = (value: expression_conditional$26
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -85074,11 +84638,7 @@ const expression_conditional$264_condition = (value: expression_conditional$264_
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -85717,11 +85277,7 @@ const expression_conditional$264_consequence = (value: expression_conditional$26
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -86364,11 +85920,7 @@ const expression_instantiation$303_function = (value: expression_instantiation$3
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -88214,11 +87766,7 @@ const expression_interpolation$271_expression = (value: expression_interpolation
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -88863,11 +88411,7 @@ const expression_parenthesized$416_expression = (value: expression_parenthesized
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -90714,11 +90258,7 @@ const expression_sequence$268_expressions = (value: expression_sequence$268_expr
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -91360,11 +90900,7 @@ const expression_subscript$256_index = (value: expression_subscript$256_index$It
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -92006,11 +91542,7 @@ const expression_subscript$256_object = (value: expression_subscript$256_object$
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -92649,11 +92181,7 @@ const expression_unary_bitwise_not$266_argument = (value: expression_unary_bitwi
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -93292,11 +92820,7 @@ const expression_unary_delete$266_argument = (value: expression_unary_delete$266
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -93935,11 +93459,7 @@ const expression_unary_negation$266_argument = (value: expression_unary_negation
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -94578,11 +94098,7 @@ const expression_unary_not$266_argument = (value: expression_unary_not$266_argum
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -95221,11 +94737,7 @@ const expression_unary_plus$266_argument = (value: expression_unary_plus$266_arg
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -95864,11 +95376,7 @@ const expression_unary_typeof$266_argument = (value: expression_unary_typeof$266
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -96507,11 +96015,7 @@ const expression_unary_void$266_argument = (value: expression_unary_void$266_arg
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -97150,11 +96654,7 @@ const expression_update_decrement$426_argument = (value: expression_update_decre
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -97793,11 +97293,7 @@ const expression_update_decrement$427_argument = (value: expression_update_decre
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -98436,11 +97932,7 @@ const expression_update_increment$426_argument = (value: expression_update_incre
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -99079,11 +98571,7 @@ const expression_update_increment$427_argument = (value: expression_update_incre
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -99722,11 +99210,7 @@ const expression_yield$233_expression = (value: expression_yield$233_expression$
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -100822,11 +100306,7 @@ const pattern_assignment$236_default = (value: pattern_assignment$236_default$It
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -101955,11 +101435,7 @@ const statement_block$207_statements = (value: statement_block$207_statements$It
 			return b.expressionStatement(expression_binary_shift_right_unsigned$405(value));
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return b.expressionStatement(expression_call$423(value));
 			return b.expressionStatement(expression_call$421(value));
 		case 'construct':
@@ -102800,11 +102276,7 @@ const statement_export$419_value = (value: statement_export$419_value$Item) => {
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -103832,11 +103304,7 @@ const statement_if$209_alternative$item = (value: statement_if$209_alternative$i
 			return b.expressionStatement(expression_binary_shift_right_unsigned$405(value));
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return b.expressionStatement(expression_call$423(value));
 			return b.expressionStatement(expression_call$421(value));
 		case 'construct':
@@ -104862,11 +104330,7 @@ const statement_if$209_statements$item = (value: statement_if$209_statements$ite
 			return b.expressionStatement(expression_binary_shift_right_unsigned$405(value));
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return b.expressionStatement(expression_call$423(value));
 			return b.expressionStatement(expression_call$421(value));
 		case 'construct':
@@ -105772,11 +105236,7 @@ const statement_labeled$224_body = (value: statement_labeled$224_body$Item) => {
 			return b.expressionStatement(expression_binary_shift_right_unsigned$405(value));
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return b.expressionStatement(expression_call$423(value));
 			return b.expressionStatement(expression_call$421(value));
 		case 'construct':
@@ -106546,11 +106006,7 @@ const statement_loop_counted$211_condition = (value: statement_loop_counted$211_
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -107195,11 +106651,7 @@ const statement_loop_counted$211_increment = (value: statement_loop_counted$211_
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -107873,11 +107325,7 @@ const statement_loop_counted$211_initializer = (value: statement_loop_counted$21
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -108749,11 +108197,7 @@ const statement_loop_counted$211_statements$item = (value: statement_loop_counte
 			return b.expressionStatement(expression_binary_shift_right_unsigned$405(value));
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return b.expressionStatement(expression_call$423(value));
 			return b.expressionStatement(expression_call$421(value));
 		case 'construct':
@@ -109791,11 +109235,7 @@ const statement_loop_do_while$215_statements$item = (value: statement_loop_do_wh
 			return b.expressionStatement(expression_binary_shift_right_unsigned$405(value));
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return b.expressionStatement(expression_call$423(value));
 			return b.expressionStatement(expression_call$421(value));
 		case 'construct':
@@ -110583,11 +110023,7 @@ const statement_loop_for_each$212_iterable = (value: statement_loop_for_each$212
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -111459,11 +110895,7 @@ const statement_loop_for_each$212_statements$item = (value: statement_loop_for_e
 			return b.expressionStatement(expression_binary_shift_right_unsigned$405(value));
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return b.expressionStatement(expression_call$423(value));
 			return b.expressionStatement(expression_call$421(value));
 		case 'construct':
@@ -112353,11 +111785,7 @@ const statement_loop_for_each_enumerate$212_iterable = (value: statement_loop_fo
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -113231,11 +112659,7 @@ const statement_loop_for_each_enumerate$212_statements$item = (
 			return b.expressionStatement(expression_binary_shift_right_unsigned$405(value));
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return b.expressionStatement(expression_call$423(value));
 			return b.expressionStatement(expression_call$421(value));
 		case 'construct':
@@ -114375,11 +113799,7 @@ const statement_loop_while$214_statements$item = (value: statement_loop_while$21
 			return b.expressionStatement(expression_binary_shift_right_unsigned$405(value));
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return b.expressionStatement(expression_call$423(value));
 			return b.expressionStatement(expression_call$421(value));
 		case 'construct':
@@ -115167,11 +114587,7 @@ const statement_return$221_expression = (value: statement_return$221_expression$
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -115906,11 +115322,7 @@ const statement_scope$217_body = (value: statement_scope$217_body$Item) => {
 			return b.expressionStatement(expression_binary_shift_right_unsigned$405(value));
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return b.expressionStatement(expression_call$423(value));
 			return b.expressionStatement(expression_call$421(value));
 		case 'construct':
@@ -116709,11 +116121,7 @@ const statement_throw$222_expression = (value: statement_throw$222_expression$It
 			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return expression_call$423(value);
 			return expression_call$421(value);
 		case 'construct':
@@ -117557,11 +116965,7 @@ const statement_try$216_finalizer$item = (value: statement_try$216_finalizer$ite
 			return b.expressionStatement(expression_binary_shift_right_unsigned$405(value));
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return b.expressionStatement(expression_call$423(value));
 			return b.expressionStatement(expression_call$421(value));
 		case 'construct':
@@ -118570,11 +117974,7 @@ const statement_try$216_statements$item = (value: statement_try$216_statements$i
 			return b.expressionStatement(expression_binary_shift_right_unsigned$405(value));
 		case 'call':
 		case 'expression.call':
-			if (
-				(value.$flags ?? []).includes('optionalChain') &&
-				value.arguments !== undefined &&
-				value.function !== undefined
-			)
+			if ((value.$flags ?? []).includes('optionalChain') && value.arguments !== undefined && value.callee !== undefined)
 				return b.expressionStatement(expression_call$423(value));
 			return b.expressionStatement(expression_call$421(value));
 		case 'construct':
@@ -129767,7 +129167,7 @@ const expression_binary_shift_right_unsigned$405 = (
 const expression_call$421 = (
 	input: PathInput<TypeScriptMap, 'expression.call', 'call'>
 ): ReturnType<typeof b.callExpressionCall> => {
-	const unroutedSlot = unroutedIn(input, ['arguments', 'function', 'typeArguments']);
+	const unroutedSlot = unroutedIn(input, ['arguments', 'callee', 'typeArguments']);
 	if (unroutedSlot !== undefined) return unrouted('expression.call', unroutedSlot);
 	if ((input.$flags ?? []).includes('optionalChain')) return unflagged('expression.call', 'optionalChain');
 	const typeArguments$first = (input.typeArguments ?? [])[0];
@@ -129775,8 +129175,7 @@ const expression_call$421 = (
 	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
 	const arguments$rest = (listed(input.arguments) ? input.arguments : []).slice(1);
 	return b.callExpressionCall({
-		function:
-			input.function === undefined ? missing('expression.call.function') : expression_call$421_function(input.function),
+		callee: input.callee === undefined ? missing('expression.call.callee') : expression_call$421_callee(input.callee),
 		typeArguments:
 			typeArguments$first === undefined
 				? undefined
@@ -129801,15 +129200,14 @@ const expression_call$421 = (
 const expression_call$423 = (
 	input: PathInput<TypeScriptMap, 'expression.call', 'call'>
 ): ReturnType<typeof b.callExpressionMember> => {
-	const unroutedSlot = unroutedIn(input, ['arguments', 'function', 'typeArguments']);
+	const unroutedSlot = unroutedIn(input, ['arguments', 'callee', 'typeArguments']);
 	if (unroutedSlot !== undefined) return unrouted('expression.call', unroutedSlot);
 	const typeArguments$first = (input.typeArguments ?? [])[0];
 	const typeArguments$rest = (input.typeArguments ?? []).slice(1);
 	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
 	const arguments$rest = (listed(input.arguments) ? input.arguments : []).slice(1);
 	return b.callExpressionMember({
-		function:
-			input.function === undefined ? missing('expression.call.function') : expression_call$423_function(input.function),
+		callee: input.callee === undefined ? missing('expression.call.callee') : expression_call$423_callee(input.callee),
 		typeArguments:
 			typeArguments$first === undefined
 				? undefined
@@ -129834,12 +129232,12 @@ const expression_call$423 = (
 const expression_call_construct$253 = (
 	input: PathInput<TypeScriptMap, 'expression.call.construct', 'construct'>
 ): ReturnType<typeof b.newExpression> => {
-	const unroutedSlot = unroutedIn(input, ['arguments', 'function', 'typeArguments']);
+	const unroutedSlot = unroutedIn(input, ['arguments', 'callee', 'typeArguments']);
 	if (unroutedSlot !== undefined) return unrouted('expression.call.construct', unroutedSlot);
 	const typeArguments$first = (input.typeArguments ?? [])[0];
 	const typeArguments$rest = (input.typeArguments ?? []).slice(1);
 	return b.newExpression({
-		function: expression_call_construct$253_function(input.function),
+		callee: expression_call_construct$253_callee(input.callee),
 		typeArguments:
 			typeArguments$first === undefined
 				? undefined
@@ -129858,12 +129256,12 @@ const expression_call_construct$253 = (
 const expression_call_construct_bare$253 = (
 	input: PathInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>
 ): ReturnType<typeof b.newExpression> => {
-	const unroutedSlot = unroutedIn(input, ['function', 'typeArguments']);
+	const unroutedSlot = unroutedIn(input, ['callee', 'typeArguments']);
 	if (unroutedSlot !== undefined) return unrouted('expression.call.construct.bare', unroutedSlot);
 	const typeArguments$first = (input.typeArguments ?? [])[0];
 	const typeArguments$rest = (input.typeArguments ?? []).slice(1);
 	return b.newExpression({
-		function: expression_call_construct_bare$253_function(input.function),
+		callee: expression_call_construct_bare$253_callee(input.callee),
 		typeArguments:
 			typeArguments$first === undefined
 				? undefined
@@ -129883,10 +129281,10 @@ const expression_call_import$193 = (input: PathInput<TypeScriptMap, 'expression.
 const expression_call_template$422 = (
 	input: PathInput<TypeScriptMap, 'expression.call.template', 'template'>
 ): ReturnType<typeof b.callExpressionTemplateCall> => {
-	const unroutedSlot = unroutedIn(input, ['arguments', 'function']);
+	const unroutedSlot = unroutedIn(input, ['arguments', 'callee']);
 	if (unroutedSlot !== undefined) return unrouted('expression.call.template', unroutedSlot);
 	return b.callExpressionTemplateCall({
-		function: expression_call_template$422_function(input.function),
+		callee: expression_call_template$422_callee(input.callee),
 		arguments: expression_call_template$422_arguments(input.arguments)
 	});
 };
@@ -131480,7 +130878,7 @@ const expression_binary_shift_right_unsigned = (
 	return expression_binary_shift_right_unsigned$405(input);
 };
 const expression_call = (input: PathInput<TypeScriptMap, 'expression.call'>) => {
-	if ((input.$flags ?? []).includes('optionalChain') && input.arguments !== undefined && input.function !== undefined)
+	if ((input.$flags ?? []).includes('optionalChain') && input.arguments !== undefined && input.callee !== undefined)
 		return expression_call$423(input);
 	return expression_call$421(input);
 };

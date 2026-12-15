@@ -2748,7 +2748,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "member"
 		},
 		{
 			"kind": "seam",
@@ -2818,7 +2818,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "member"
 		},
 		{
 			"kind": "seam",
@@ -3680,7 +3680,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "type"
 		},
 		{
 			"kind": "seam",
@@ -4796,7 +4796,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "function"
+			"name": "callee"
 		},
 		{
 			"kind": "seam",
@@ -4826,7 +4826,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "function"
+			"name": "callee"
 		},
 		{
 			"kind": "seam",
@@ -4900,7 +4900,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "function"
+			"name": "callee"
 		},
 		{
 			"kind": "seam",
@@ -7324,7 +7324,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "type"
 		},
 		{
 			"kind": "slot",
@@ -8476,7 +8476,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "associated_type"
 		},
 		{
 			"kind": "if",

@@ -7787,7 +7787,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 		}
 	},
 	253: {
-		function: {
+		callee: {
 			async: { types: [], kinds: [244, 246, 248] },
 			generator: { types: [246], kinds: [] },
 			optionalChain: { types: [423], kinds: [255, 256] },
@@ -8186,7 +8186,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 		}
 	},
 	421: {
-		function: {
+		callee: {
 			async: { types: [], kinds: [244, 246, 248] },
 			generator: { types: [246], kinds: [] },
 			optionalChain: { types: [423], kinds: [255, 256] },
@@ -8195,7 +8195,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 		}
 	},
 	422: {
-		function: {
+		callee: {
 			async: { types: [], kinds: [244, 246, 248] },
 			generator: { types: [246], kinds: [] },
 			optionalChain: { types: [423], kinds: [255, 256] },
@@ -8203,7 +8203,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 		}
 	},
 	423: {
-		function: {
+		callee: {
 			async: { types: [], kinds: [244, 246, 248] },
 			generator: { types: [246], kinds: [] },
 			optionalChain: { types: [423], kinds: [255, 256] },
@@ -8562,7 +8562,7 @@ declare module '../types.js' {
 		readonly __slotFlags__?: { readonly body: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
 	}
 	interface NewExpression {
-		readonly __slotFlags__?: { readonly function: 'async' | 'generator' | 'optionalChain' | 'privateName' };
+		readonly __slotFlags__?: { readonly callee: 'async' | 'generator' | 'optionalChain' | 'privateName' };
 	}
 	interface AwaitExpression {
 		readonly __slotFlags__?: {
@@ -8843,13 +8843,13 @@ declare module '../types.js' {
 		readonly __slotFlags__?: { readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
 	}
 	interface CallExpressionCall {
-		readonly __slotFlags__?: { readonly function: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
+		readonly __slotFlags__?: { readonly callee: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
 	}
 	interface CallExpressionTemplateCall {
-		readonly __slotFlags__?: { readonly function: 'async' | 'generator' | 'optionalChain' | 'privateName' };
+		readonly __slotFlags__?: { readonly callee: 'async' | 'generator' | 'optionalChain' | 'privateName' };
 	}
 	interface CallExpressionMember {
-		readonly __slotFlags__?: { readonly function: 'async' | 'generator' | 'optionalChain' | 'privateName' };
+		readonly __slotFlags__?: { readonly callee: 'async' | 'generator' | 'optionalChain' | 'privateName' };
 	}
 	interface UpdateExpressionPostfix {
 		readonly __slotFlags__?: { readonly argument: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };

@@ -4116,7 +4116,7 @@ export function wrapNewExpression(data: T.NewExpression, tree: TreeHandle): T.Ne
 		...data,
 		$type: TSKindId.NewExpression as const,
 		$with: undefined as unknown as object,
-		function: O.objectNewExpression$function,
+		callee: O.objectNewExpression$callee,
 		typeArguments: O.objectNewExpression$typeArguments,
 		arguments: O.objectNewExpression$arguments,
 		$render: objectRender,
@@ -4136,7 +4136,7 @@ export function wrapNewExpression(data: T.NewExpression, tree: TreeHandle): T.Ne
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		function: O.objectNewExpression$with$function,
+		callee: O.objectNewExpression$with$callee,
 		typeArguments: O.objectNewExpression$with$typeArguments,
 		arguments: O.objectNewExpression$with$arguments,
 		[RECEIVER]: node
@@ -4149,13 +4149,10 @@ function wrapNewExpression$with(node: Held, setter: string, args: readonly unkno
 	const data = node[INPUT] as T.NewExpression;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'function':
-			return applySetter(args, (v: NonNullable<T.NewExpression['_function']>) =>
+		case 'callee':
+			return applySetter(args, (v: NonNullable<T.NewExpression['_callee']>) =>
 				rebuilt(node, handle, () =>
-					wrapNewExpression(
-						{ ...$edited(data), _function: admitSlot(handle, TSKindId.NewExpression, 'function', v) },
-						tree
-					)
+					wrapNewExpression({ ...$edited(data), _callee: admitSlot(handle, TSKindId.NewExpression, 'callee', v) }, tree)
 				)
 			);
 		case 'typeArguments':
@@ -14190,7 +14187,7 @@ export function wrapCallExpressionCall(data: T.CallExpressionCall, tree: TreeHan
 		...data,
 		$type: TSKindId.CallExpressionCall as const,
 		$with: undefined as unknown as object,
-		function: O.objectCallExpressionCall$function,
+		callee: O.objectCallExpressionCall$callee,
 		typeArguments: O.objectCallExpressionCall$typeArguments,
 		arguments: O.objectCallExpressionCall$arguments,
 		$render: objectRender,
@@ -14210,7 +14207,7 @@ export function wrapCallExpressionCall(data: T.CallExpressionCall, tree: TreeHan
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		function: O.objectCallExpressionCall$with$function,
+		callee: O.objectCallExpressionCall$with$callee,
 		typeArguments: O.objectCallExpressionCall$with$typeArguments,
 		arguments: O.objectCallExpressionCall$with$arguments,
 		[RECEIVER]: node
@@ -14223,11 +14220,11 @@ function wrapCallExpressionCall$with(node: Held, setter: string, args: readonly 
 	const data = node[INPUT] as T.CallExpressionCall;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'function':
-			return applySetter(args, (v: NonNullable<T.CallExpressionCall['_function']>) =>
+		case 'callee':
+			return applySetter(args, (v: NonNullable<T.CallExpressionCall['_callee']>) =>
 				rebuilt(node, handle, () =>
 					wrapCallExpressionCall(
-						{ ...$edited(data), _function: admitSlot(handle, TSKindId.CallExpressionCall, 'function', v) },
+						{ ...$edited(data), _callee: admitSlot(handle, TSKindId.CallExpressionCall, 'callee', v) },
 						tree
 					)
 				)
@@ -14321,7 +14318,7 @@ export function wrapCallExpressionTemplateCall(
 		...data,
 		$type: TSKindId.CallExpressionTemplateCall as const,
 		$with: undefined as unknown as object,
-		function: O.objectCallExpressionTemplateCall$function,
+		callee: O.objectCallExpressionTemplateCall$callee,
 		arguments: O.objectCallExpressionTemplateCall$arguments,
 		$render: objectRender,
 		toString: handleToString,
@@ -14340,7 +14337,7 @@ export function wrapCallExpressionTemplateCall(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		function: O.objectCallExpressionTemplateCall$with$function,
+		callee: O.objectCallExpressionTemplateCall$with$callee,
 		arguments: O.objectCallExpressionTemplateCall$with$arguments,
 		[RECEIVER]: node
 	};
@@ -14352,11 +14349,11 @@ function wrapCallExpressionTemplateCall$with(node: Held, setter: string, args: r
 	const data = node[INPUT] as T.CallExpressionTemplateCall;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'function':
-			return applySetter(args, (v: NonNullable<T.CallExpressionTemplateCall['_function']>) =>
+		case 'callee':
+			return applySetter(args, (v: NonNullable<T.CallExpressionTemplateCall['_callee']>) =>
 				rebuilt(node, handle, () =>
 					wrapCallExpressionTemplateCall(
-						{ ...$edited(data), _function: admitSlot(handle, TSKindId.CallExpressionTemplateCall, 'function', v) },
+						{ ...$edited(data), _callee: admitSlot(handle, TSKindId.CallExpressionTemplateCall, 'callee', v) },
 						tree
 					)
 				)
@@ -14410,7 +14407,7 @@ export function wrapCallExpressionMember(
 		...data,
 		$type: TSKindId.CallExpressionMember as const,
 		$with: undefined as unknown as object,
-		function: O.objectCallExpressionMember$function,
+		callee: O.objectCallExpressionMember$callee,
 		typeArguments: O.objectCallExpressionMember$typeArguments,
 		arguments: O.objectCallExpressionMember$arguments,
 		$render: objectRender,
@@ -14430,7 +14427,7 @@ export function wrapCallExpressionMember(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		function: O.objectCallExpressionMember$with$function,
+		callee: O.objectCallExpressionMember$with$callee,
 		typeArguments: O.objectCallExpressionMember$with$typeArguments,
 		arguments: O.objectCallExpressionMember$with$arguments,
 		[RECEIVER]: node
@@ -14443,11 +14440,11 @@ function wrapCallExpressionMember$with(node: Held, setter: string, args: readonl
 	const data = node[INPUT] as T.CallExpressionMember;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'function':
-			return applySetter(args, (v: NonNullable<T.CallExpressionMember['_function']>) =>
+		case 'callee':
+			return applySetter(args, (v: NonNullable<T.CallExpressionMember['_callee']>) =>
 				rebuilt(node, handle, () =>
 					wrapCallExpressionMember(
-						{ ...$edited(data), _function: admitSlot(handle, TSKindId.CallExpressionMember, 'function', v) },
+						{ ...$edited(data), _callee: admitSlot(handle, TSKindId.CallExpressionMember, 'callee', v) },
 						tree
 					)
 				)
@@ -21246,7 +21243,7 @@ function viewArrowFunction(data: RecordPosition, tree: TreeHandle): T.ArrowFunct
 	return node as unknown as T.ArrowFunction.Parsed;
 }
 
-function viewNewExpression$function(this: RecordHandle) {
+function viewNewExpression$callee(this: RecordHandle) {
 	return viewSlot<T.PrimaryExpression>(this, 2, 1, 3, 2);
 }
 function viewNewExpression$typeArguments(this: RecordHandle) {
@@ -21266,7 +21263,7 @@ function viewNewExpression(data: RecordPosition, tree: TreeHandle): T.NewExpress
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		function: viewNewExpression$function,
+		callee: viewNewExpression$callee,
 		typeArguments: viewNewExpression$typeArguments,
 		arguments: viewNewExpression$arguments,
 		$with: undefined as unknown as object,
@@ -21281,7 +21278,7 @@ function viewNewExpression(data: RecordPosition, tree: TreeHandle): T.NewExpress
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		function: $with$function,
+		callee: $with$callee,
 		typeArguments: $with$typeArguments,
 		arguments: $with$arguments,
 		[RECEIVER]: node
@@ -26936,7 +26933,7 @@ function viewExportStatementNamespaceExport(
 	return node as unknown as T.ExportStatementNamespaceExport.Parsed;
 }
 
-function viewCallExpressionCall$function(this: RecordHandle) {
+function viewCallExpressionCall$callee(this: RecordHandle) {
 	return viewSlot<T.Expression | TSKindId.Import>(this, 2, 1, 3, 2);
 }
 function viewCallExpressionCall$typeArguments(this: RecordHandle) {
@@ -26967,7 +26964,7 @@ function viewCallExpressionCall(data: RecordPosition, tree: TreeHandle): T.CallE
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		function: viewCallExpressionCall$function,
+		callee: viewCallExpressionCall$callee,
 		typeArguments: viewCallExpressionCall$typeArguments,
 		arguments: viewCallExpressionCall$arguments,
 		$with: undefined as unknown as object,
@@ -26982,7 +26979,7 @@ function viewCallExpressionCall(data: RecordPosition, tree: TreeHandle): T.CallE
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		function: $with$function,
+		callee: $with$callee,
 		typeArguments: $with$typeArguments,
 		arguments: $with$arguments,
 		[RECEIVER]: node
@@ -26991,7 +26988,7 @@ function viewCallExpressionCall(data: RecordPosition, tree: TreeHandle): T.CallE
 	return node as unknown as T.CallExpressionCall.Parsed;
 }
 
-function viewCallExpressionTemplateCall$function(this: RecordHandle) {
+function viewCallExpressionTemplateCall$callee(this: RecordHandle) {
 	return viewSlot<T.PrimaryExpression | T.NewExpression>(this, 2, 1, 3, 2);
 }
 function viewCallExpressionTemplateCall$arguments(this: RecordHandle) {
@@ -27016,7 +27013,7 @@ function viewCallExpressionTemplateCall(data: RecordPosition, tree: TreeHandle):
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		function: viewCallExpressionTemplateCall$function,
+		callee: viewCallExpressionTemplateCall$callee,
 		arguments: viewCallExpressionTemplateCall$arguments,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -27029,12 +27026,12 @@ function viewCallExpressionTemplateCall(data: RecordPosition, tree: TreeHandle):
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { function: $with$function, arguments: $with$arguments, [RECEIVER]: node };
+	node.$with = { callee: $with$callee, arguments: $with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.CallExpressionTemplateCall.Parsed;
 }
 
-function viewCallExpressionMember$function(this: RecordHandle) {
+function viewCallExpressionMember$callee(this: RecordHandle) {
 	return viewSlot<T.PrimaryExpression>(this, 2, 1, 3, 2);
 }
 function viewCallExpressionMember$typeArguments(this: RecordHandle) {
@@ -27065,7 +27062,7 @@ function viewCallExpressionMember(data: RecordPosition, tree: TreeHandle): T.Cal
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		function: viewCallExpressionMember$function,
+		callee: viewCallExpressionMember$callee,
 		typeArguments: viewCallExpressionMember$typeArguments,
 		arguments: viewCallExpressionMember$arguments,
 		$with: undefined as unknown as object,
@@ -27080,7 +27077,7 @@ function viewCallExpressionMember(data: RecordPosition, tree: TreeHandle): T.Cal
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		function: $with$function,
+		callee: $with$callee,
 		typeArguments: $with$typeArguments,
 		arguments: $with$arguments,
 		[RECEIVER]: node
@@ -29423,6 +29420,9 @@ function $with$body(this: Received<RecordPosition>, ...args: unknown[]): unknown
 }
 function $with$bounds(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.bounds'), _wrap, 'bounds', args);
+}
+function $with$callee(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.callee'), _wrap, 'callee', args);
 }
 function $with$cases(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.cases'), _wrap, 'cases', args);

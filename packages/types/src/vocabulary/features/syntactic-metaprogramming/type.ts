@@ -6,6 +6,6 @@ export namespace Type {
 		// claimed by r
 		readonly $path: K;
 		readonly arguments: Slot<G, K, 'arguments', V.Element.Macro.TokenTree.Delimited.Brace<G> | V.Element.Macro.TokenTree.Delimited.Bracket<G> | V.Element.Macro.TokenTree.Delimited.Paren<G>>;
-		readonly function: Slot<G, K, 'function', V.Identifier.Any<G>>;
+		readonly callee: Slot<G, K, 'callee', V.Identifier.Any<G>>;
 	}
 }

@@ -2902,13 +2902,13 @@
       ],
       "slots": [
         {
-          "name": "function",
+          "name": "callee",
           "route": "slot",
-          "slot": "function",
+          "slot": "callee",
           "path": [
             {
               "owner": "call_expression_call",
-              "slot": "function"
+              "slot": "callee"
             }
           ]
         },
@@ -2949,13 +2949,13 @@
       ],
       "slots": [
         {
-          "name": "function",
+          "name": "callee",
           "route": "slot",
-          "slot": "function",
+          "slot": "callee",
           "path": [
             {
               "owner": "call_expression_member",
-              "slot": "function"
+              "slot": "callee"
             }
           ]
         },
@@ -3005,13 +3005,13 @@
       ],
       "slots": [
         {
-          "name": "function",
+          "name": "callee",
           "route": "slot",
-          "slot": "function",
+          "slot": "callee",
           "path": [
             {
               "owner": "call_expression_template_call",
-              "slot": "function"
+              "slot": "callee"
             }
           ]
         },
@@ -11320,13 +11320,13 @@
       ],
       "slots": [
         {
-          "name": "function",
+          "name": "callee",
           "route": "slot",
-          "slot": "function",
+          "slot": "callee",
           "path": [
             {
               "owner": "new_expression",
-              "slot": "function"
+              "slot": "callee"
             }
           ]
         },

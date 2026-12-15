@@ -297,7 +297,7 @@ export declare namespace Expression.Call.Member {
 	type Parent = V.Expression.Call<PythonMap, 'expression.call.member'>;
 	interface Restated {
 		readonly arguments: Fit<Child['arguments'], Parent['arguments']>;
-		readonly function: Fit<Child['function'], Parent['function']>;
+		readonly callee: Fit<Child['callee'], Parent['callee']>;
 	}
 }
 

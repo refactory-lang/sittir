@@ -1469,13 +1469,13 @@
       ],
       "slots": [
         {
-          "name": "function",
+          "name": "callee",
           "route": "slot",
-          "slot": "function",
+          "slot": "callee",
           "path": [
             {
               "owner": "call",
-              "slot": "function"
+              "slot": "callee"
             }
           ]
         },
@@ -5694,13 +5694,13 @@
       ],
       "slots": [
         {
-          "name": "name",
+          "name": "parameter",
           "route": "slot",
-          "slot": "name",
+          "slot": "parameter",
           "path": [
             {
               "owner": "keyword_argument",
-              "slot": "name"
+              "slot": "parameter"
             }
           ]
         },
@@ -5730,13 +5730,13 @@
       ],
       "slots": [
         {
-          "name": "name",
+          "name": "member",
           "route": "slot",
-          "slot": "name",
+          "slot": "member",
           "path": [
             {
               "owner": "keyword_pattern",
-              "slot": "name"
+              "slot": "member"
             }
           ]
         },

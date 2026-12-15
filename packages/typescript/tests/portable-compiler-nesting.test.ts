@@ -7,7 +7,7 @@ import language from '../src/index.ts';
 type Read = { readonly $path: string; readonly [slot: string]: unknown };
 
 const withoutSpace = (text: string): string => text.replace(/\s+/g, '');
-const call = (name: string, ...args: unknown[]) => ({ $path: 'expression.call', function: name, arguments: args });
+const call = (name: string, ...args: unknown[]) => ({ $path: 'expression.call', callee: name, arguments: args });
 
 const engines = {
 	arena: await sharedEngine(() => createEngine(language, { api: 'strict', nodeStorage: 'arena' })),

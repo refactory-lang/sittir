@@ -6302,11 +6302,11 @@ export interface TypeArguments {
 
 export interface TypeBinding {
 	readonly $type: TSKindId.TypeBinding;
-	readonly _name: Identifier;
+	readonly _associated_type: Identifier;
 	readonly _type_arguments?: TypeArguments;
 	readonly _type: Type;
 	readonly __slotNames__?: {
-		readonly _name: 'name';
+		readonly _associated_type: 'associatedType';
 		readonly _type_arguments: 'typeArguments';
 		readonly _type: 'type';
 	};
@@ -6360,7 +6360,7 @@ export interface TypeBinding {
 		readonly type_arguments?: NonEmptyArray<TypeArgument> | TypeArgumentsElements;
 	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<T.Identifier>;
+		readonly associatedType: SlotHint<T.Identifier>;
 		readonly typeArguments: SlotHint<NonNullable<T.TypeBinding.Config>['typeArguments'], true>;
 		readonly type: SlotHint<NonNullable<T.TypeBinding.Config>['type']>;
 		readonly $listSlots: {
@@ -6371,7 +6371,7 @@ export interface TypeBinding {
 			>;
 		};
 	};
-	readonly name: () => Identifier;
+	readonly associatedType: () => Identifier;
 	readonly typeArguments: () => readonly TypeArgument[] | undefined;
 	readonly type: () => Type;
 }
@@ -6546,17 +6546,17 @@ export interface DynamicType {
 
 export interface MacroInvocation {
 	readonly $type: TSKindId.MacroInvocation;
-	readonly _function: ScopedIdentifier | Identifier;
+	readonly _callee: ScopedIdentifier | Identifier;
 	readonly _arguments: DelimTokenTree;
 	readonly __slotNames__?: {
-		readonly _function: 'function';
+		readonly _callee: 'callee';
 		readonly _arguments: 'arguments';
 	};
 	readonly __slotHints__?: {
-		readonly function: SlotHint<T.ScopedIdentifier | T.Identifier>;
+		readonly callee: SlotHint<T.ScopedIdentifier | T.Identifier>;
 		readonly arguments: SlotHint<T.DelimTokenTree>;
 	};
-	readonly function: () => ScopedIdentifier | Identifier;
+	readonly callee: () => ScopedIdentifier | Identifier;
 	readonly arguments: () => DelimTokenTree;
 }
 
@@ -7092,10 +7092,10 @@ export interface TupleExpression {
 
 export interface StructExpression {
 	readonly $type: TSKindId.StructExpression;
-	readonly _name: Identifier | ScopedTypeIdentifierInExpressionPosition | GenericTypeWithTurbofish;
+	readonly _type: Identifier | ScopedTypeIdentifierInExpressionPosition | GenericTypeWithTurbofish;
 	readonly _body: FieldInitializerList;
 	readonly __slotNames__?: {
-		readonly _name: 'name';
+		readonly _type: 'type';
 		readonly _body: 'body';
 	};
 	readonly __inputHints__?: {
@@ -7110,7 +7110,7 @@ export interface StructExpression {
 			| FieldInitializerListElements;
 	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<T.Identifier | T.ScopedTypeIdentifierInExpressionPosition | T.GenericTypeWithTurbofish>;
+		readonly type: SlotHint<T.Identifier | T.ScopedTypeIdentifierInExpressionPosition | T.GenericTypeWithTurbofish>;
 		readonly body: SlotHint<NonNullable<T.StructExpression.Config>['body']>;
 		readonly $listSlots: {
 			readonly body: ListSlotHint<
@@ -7119,7 +7119,7 @@ export interface StructExpression {
 			>;
 		};
 	};
-	readonly name: () => Identifier | ScopedTypeIdentifierInExpressionPosition | GenericTypeWithTurbofish;
+	readonly type: () => Identifier | ScopedTypeIdentifierInExpressionPosition | GenericTypeWithTurbofish;
 	readonly body: () => readonly (ShorthandFieldInitializer | FieldInitializer | BaseFieldInitializer)[];
 }
 
@@ -7752,10 +7752,10 @@ export interface Block {
 
 export interface GenericPattern {
 	readonly $type: TSKindId.GenericPattern;
-	readonly _name: Identifier | ScopedIdentifier;
+	readonly _type: Identifier | ScopedIdentifier;
 	readonly _type_arguments: TypeArguments;
 	readonly __slotNames__?: {
-		readonly _name: 'name';
+		readonly _type: 'type';
 		readonly _type_arguments: 'typeArguments';
 	};
 	readonly __inputHints__?: {
@@ -7768,7 +7768,7 @@ export interface GenericPattern {
 		readonly type_arguments: NonEmptyArray<TypeArgument> | TypeArgumentsElements;
 	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<T.Identifier | T.ScopedIdentifier>;
+		readonly type: SlotHint<T.Identifier | T.ScopedIdentifier>;
 		readonly typeArguments: SlotHint<NonNullable<T.GenericPattern.Config>['typeArguments']>;
 		readonly $listSlots: {
 			readonly typeArguments: ListSlotHint<
@@ -7778,7 +7778,7 @@ export interface GenericPattern {
 			>;
 		};
 	};
-	readonly name: () => Identifier | ScopedIdentifier;
+	readonly type: () => Identifier | ScopedIdentifier;
 	readonly typeArguments: () => NonEmptyArray<TypeArgument>;
 }
 
@@ -10169,11 +10169,11 @@ export interface FieldPatternShorthand {
 	readonly $type: TSKindId.FieldPatternShorthand;
 	readonly _by_reference: boolean;
 	readonly _mutable: boolean;
-	readonly _name: Identifier;
+	readonly _member: Identifier;
 	readonly __slotNames__?: {
 		readonly _by_reference: 'byReference';
 		readonly _mutable: 'mutable';
-		readonly _name: 'name';
+		readonly _member: 'member';
 	};
 	readonly __inputHints__?: {
 		readonly by_reference?: BaseBooleanKeyword<'ref'>;
@@ -10185,23 +10185,23 @@ export interface FieldPatternShorthand {
 	readonly __slotHints__?: {
 		readonly byReference: SlotHint<NonNullable<T.FieldPatternShorthand.Config>['byReference'], true>;
 		readonly mutable: SlotHint<NonNullable<T.FieldPatternShorthand.Config>['mutable'], true>;
-		readonly name: SlotHint<T.Identifier>;
+		readonly member: SlotHint<T.Identifier>;
 	};
 	readonly byReference: () => boolean;
 	readonly mutable: () => boolean;
-	readonly name: () => Identifier;
+	readonly member: () => Identifier;
 }
 
 export interface FieldPatternNamed {
 	readonly $type: TSKindId.FieldPatternNamed;
 	readonly _by_reference: boolean;
 	readonly _mutable: boolean;
-	readonly _name: Identifier;
+	readonly _member: Identifier;
 	readonly _pattern: Pattern;
 	readonly __slotNames__?: {
 		readonly _by_reference: 'byReference';
 		readonly _mutable: 'mutable';
-		readonly _name: 'name';
+		readonly _member: 'member';
 		readonly _pattern: 'pattern';
 	};
 	readonly __inputHints__?: {
@@ -10220,12 +10220,12 @@ export interface FieldPatternNamed {
 	readonly __slotHints__?: {
 		readonly byReference: SlotHint<NonNullable<T.FieldPatternNamed.Config>['byReference'], true>;
 		readonly mutable: SlotHint<NonNullable<T.FieldPatternNamed.Config>['mutable'], true>;
-		readonly name: SlotHint<T.Identifier>;
+		readonly member: SlotHint<T.Identifier>;
 		readonly pattern: SlotHint<NonNullable<T.FieldPatternNamed.Config>['pattern']>;
 	};
 	readonly byReference: () => boolean;
 	readonly mutable: () => boolean;
-	readonly name: () => Identifier;
+	readonly member: () => Identifier;
 	readonly pattern: () => Pattern;
 }
 
@@ -11409,17 +11409,17 @@ export interface QualifiedIdentifier {
 
 export interface MacroType {
 	readonly $type: TSKindId.MacroType;
-	readonly _function: ScopedIdentifier | Identifier;
+	readonly _callee: ScopedIdentifier | Identifier;
 	readonly _arguments: DelimTokenTree;
 	readonly __slotNames__?: {
-		readonly _function: 'function';
+		readonly _callee: 'callee';
 		readonly _arguments: 'arguments';
 	};
 	readonly __slotHints__?: {
-		readonly function: SlotHint<T.ScopedIdentifier | T.Identifier>;
+		readonly callee: SlotHint<T.ScopedIdentifier | T.Identifier>;
 		readonly arguments: SlotHint<T.DelimTokenTree>;
 	};
-	readonly function: () => ScopedIdentifier | Identifier;
+	readonly callee: () => ScopedIdentifier | Identifier;
 	readonly arguments: () => DelimTokenTree;
 }
 
@@ -11458,17 +11458,17 @@ export interface ConstPattern {
 
 export interface MacroPattern {
 	readonly $type: TSKindId.MacroPattern;
-	readonly _function: ScopedIdentifier | Identifier;
+	readonly _callee: ScopedIdentifier | Identifier;
 	readonly _arguments: DelimTokenTree;
 	readonly __slotNames__?: {
-		readonly _function: 'function';
+		readonly _callee: 'callee';
 		readonly _arguments: 'arguments';
 	};
 	readonly __slotHints__?: {
-		readonly function: SlotHint<T.ScopedIdentifier | T.Identifier>;
+		readonly callee: SlotHint<T.ScopedIdentifier | T.Identifier>;
 		readonly arguments: SlotHint<T.DelimTokenTree>;
 	};
-	readonly function: () => ScopedIdentifier | Identifier;
+	readonly callee: () => ScopedIdentifier | Identifier;
 	readonly arguments: () => DelimTokenTree;
 }
 

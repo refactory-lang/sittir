@@ -68,7 +68,7 @@ describe('a slot that splices a hidden rule admits that rule\'s envelope and sto
 			expect(py.is.simplePatternNegative(pair.key())).toBe(true);
 		}
 		const k = () => py.build.identifier('k');
-		for (const keyword of [pyStrict.build.keywordPattern({ name: k(), pattern: negativeOne() }), py.build.keywordPattern({ name: k(), pattern: negativeOne() })]) {
+		for (const keyword of [pyStrict.build.keywordPattern({ member: k(), pattern: negativeOne() }), py.build.keywordPattern({ member: k(), pattern: negativeOne() })]) {
 			expect(py.is.simplePatternNegative(keyword.pattern())).toBe(true);
 		}
 	});

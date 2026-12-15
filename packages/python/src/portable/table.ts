@@ -212,17 +212,17 @@ export const build: PortableBuildTable = {
 					builder: 'keywordArgument',
 					slots: [
 						{
-							name: 'name',
+							name: 'parameter',
 							steps: [
 								{
-									key: 'name'
+									key: 'parameter'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [236, 'name'],
+									at: [236, 'parameter'],
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
@@ -272,7 +272,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['name', 'value']
+							required: ['parameter', 'value']
 						}
 					]
 				}
@@ -10874,17 +10874,17 @@ export const build: PortableBuildTable = {
 					builder: 'call',
 					slots: [
 						{
-							name: 'function',
+							name: 'callee',
 							steps: [
 								{
-									key: 'function'
+									key: 'callee'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [228, 'function'],
+									at: [228, 'callee'],
 									kinds: [
 										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 205, 213, 214, 226,
 										228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 293, 294, 295, 296, 297
@@ -10959,7 +10959,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['arguments', 'function']
+							required: ['arguments', 'callee']
 						}
 					]
 				}
@@ -10973,17 +10973,17 @@ export const build: PortableBuildTable = {
 					builder: 'call',
 					slots: [
 						{
-							name: 'function',
+							name: 'callee',
 							steps: [
 								{
-									key: 'function'
+									key: 'callee'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [228, 'function'],
+									at: [228, 'callee'],
 									kinds: [210, 225]
 								}
 							]
@@ -11041,7 +11041,7 @@ export const build: PortableBuildTable = {
 						{
 							steps: [
 								{
-									key: 'function'
+									key: 'callee'
 								}
 							],
 							builder: 'attribute'
@@ -11051,7 +11051,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['arguments', 'function']
+							required: ['arguments', 'callee']
 						}
 					]
 				}
@@ -16440,7 +16440,7 @@ export const build: PortableBuildTable = {
 						[226, 'object'],
 						[227, 'start'],
 						[227, 'stop'],
-						[228, 'function'],
+						[228, 'callee'],
 						[229, 'name'],
 						[230, 'content'],
 						[236, 'value'],
@@ -16614,17 +16614,17 @@ export const build: PortableBuildTable = {
 					builder: 'keywordPattern',
 					slots: [
 						{
-							name: 'name',
+							name: 'member',
 							steps: [
 								{
-									key: 'name'
+									key: 'member'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [194, 'name'],
+									at: [194, 'member'],
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
@@ -16670,7 +16670,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['name', 'pattern']
+							required: ['member', 'pattern']
 						}
 					]
 				}
@@ -22384,7 +22384,7 @@ export const build: PortableBuildTable = {
 		'225': ['object'],
 		'226': ['object'],
 		'227': ['start', 'stop'],
-		'228': ['function'],
+		'228': ['callee'],
 		'230': ['content'],
 		'236': ['value'],
 		'241': ['key', 'value'],

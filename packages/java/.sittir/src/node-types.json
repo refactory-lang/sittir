@@ -1838,7 +1838,7 @@
     "type": "element_value_pair",
     "named": true,
     "fields": {
-      "name": {
+      "parameter": {
         "multiple": false,
         "required": true,
         "types": [
@@ -3173,7 +3173,7 @@
     "type": "method_reference",
     "named": true,
     "fields": {
-      "name": {
+      "method": {
         "multiple": false,
         "required": true,
         "types": [

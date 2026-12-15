@@ -9,7 +9,7 @@ export interface JavaMap extends V.GrammarMap {
 	readonly features: V.JavaFeatures;
 	readonly overrides: {
 		readonly 'argument.named': {
-			readonly name: V.Read<JavaMap, 'identifier'>;
+			readonly parameter: V.Read<JavaMap, 'identifier'>;
 			readonly value:
 				| V.Read<JavaMap, 'attribute'>
 				| V.Read<JavaMap, 'expression.assignment'>
@@ -101,7 +101,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.UnaryExpression.Parsed
 				| T.UpdateExpressionPostfix.Parsed
 				| T.UpdateExpressionPrefix.Parsed;
-			readonly $forms: V.Form<'name' | 'value'>;
+			readonly $forms: V.Form<'parameter' | 'value'>;
 		};
 		readonly attribute: {
 			readonly arguments:
@@ -5503,7 +5503,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.UnaryExpression.Parsed
 				| T.UpdateExpressionPostfix.Parsed
 				| T.UpdateExpressionPrefix.Parsed;
-			readonly function: V.Read<JavaMap, 'identifier'>;
+			readonly callee: V.Read<JavaMap, 'identifier'>;
 			readonly typeArguments:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
@@ -5527,7 +5527,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| V.Unmapped<'java:annotated_type'>
 				| V.Unmapped<'java:wildcard'>;
-			readonly $forms: V.Form<'arguments' | 'function'>;
+			readonly $forms: V.Form<'arguments' | 'callee'>;
 		};
 		readonly 'expression.call.construct': {
 			readonly arguments:
@@ -5620,7 +5620,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.UnaryExpression.Parsed
 				| T.UpdateExpressionPostfix.Parsed
 				| T.UpdateExpressionPrefix.Parsed;
-			readonly function: never;
+			readonly callee: never;
 			readonly typeArguments:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
@@ -5739,7 +5739,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.UnaryExpression.Parsed
 				| T.UpdateExpressionPostfix.Parsed
 				| T.UpdateExpressionPrefix.Parsed;
-			readonly function: V.Read<JavaMap, 'expression.member'> | T.MethodInvocationArm.Parsed;
+			readonly callee: V.Read<JavaMap, 'expression.member'> | T.MethodInvocationArm.Parsed;
 			readonly typeArguments:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
@@ -5763,11 +5763,11 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| V.Unmapped<'java:annotated_type'>
 				| V.Unmapped<'java:wildcard'>;
-			readonly $forms: V.Form<'arguments' | 'function'>;
+			readonly $forms: V.Form<'arguments' | 'callee'>;
 		};
 		readonly 'expression.call.template': {
 			readonly arguments: never;
-			readonly function: never;
+			readonly callee: never;
 			readonly typeArguments: never;
 			readonly $forms: V.Form<'templateArgument' | 'templateProcessor'>;
 		};
@@ -6407,7 +6407,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Form<'object' | 'property'>;
 		};
 		readonly 'expression.member_reference': {
-			readonly name: V.Read<JavaMap, 'identifier'> | 'new';
+			readonly method: V.Read<JavaMap, 'identifier'> | 'new';
 			readonly object:
 				| V.Read<JavaMap, 'expression.call'>
 				| V.Read<JavaMap, 'expression.call.construct'>
@@ -6492,7 +6492,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| V.Unmapped<'java:annotated_type'>
 				| V.Unmapped<'java:wildcard'>;
-			readonly $forms: V.Form<'name' | 'object'>;
+			readonly $forms: V.Form<'method' | 'object'>;
 		};
 		readonly 'expression.parenthesized': {
 			readonly expression:
@@ -7842,7 +7842,7 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.interface': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.type_parameter': { readonly bounds: 'clause.bounds' };
-		readonly 'expression.call.member': { readonly function: 'expression.member' };
+		readonly 'expression.call.member': { readonly callee: 'expression.member' };
 		readonly 'expression.lambda': { readonly parameters: 'declaration.parameter.receiver' };
 		readonly 'literal.string': { readonly elements: 'expression.interpolation' };
 		readonly 'literal.string.multiline': { readonly elements: 'expression.interpolation' };

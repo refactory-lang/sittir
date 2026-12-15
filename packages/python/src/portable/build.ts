@@ -118,27 +118,27 @@ const nonEmpty = <T>(owner: string, items: ReadonlyArray<T>): readonly [T, ...T[
 const noSpelling = (owner: string, spelling: string | undefined): never => {
 	throw new Error(owner + ' has no spelling ' + JSON.stringify(spelling));
 };
-type argument_named$236_name$Item =
+type argument_named$236_parameter$Item =
 	| Text<PythonMap, 'identifier'>
 	| BuildInput<PythonMap, 'identifier'>
 	| PythonMap['nodes']['identifier'];
-const argument_named$236_name = (value: argument_named$236_name$Item) => {
+const argument_named$236_parameter = (value: argument_named$236_parameter$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('argument.named.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('argument.named.parameter', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1])) return value;
-		return unseated('argument.named.name', value);
+		return unseated('argument.named.parameter', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(value);
 		default:
-			return unbuilt('argument.named.name', value);
+			return unbuilt('argument.named.parameter', value);
 	}
 };
 type argument_named$236_value$Item =
@@ -48216,7 +48216,7 @@ const expression_call$228_arguments$item = (value: expression_call$228_arguments
 			return unbuilt('expression.call.arguments', value);
 	}
 };
-type expression_call$228_function$Item =
+type expression_call$228_callee$Item =
 	| Text<PythonMap, 'identifier'>
 	| Text<PythonMap, 'literal.number.integer'>
 	| Text<PythonMap, 'literal.number.integer.imaginary'>
@@ -48417,8 +48417,8 @@ type expression_call$228_function$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['narrowings']['expression.call']['function']['pattern.rest'];
-const expression_call$228_function = (value: expression_call$228_function$Item) => {
+	| PythonMap['narrowings']['expression.call']['callee']['pattern.rest'];
+const expression_call$228_callee = (value: expression_call$228_callee$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
@@ -48447,7 +48447,7 @@ const expression_call$228_function = (value: expression_call$228_function$Item) 
 			)
 		)
 			return value;
-		return unseated('expression.call.function', value);
+		return unseated('expression.call.callee', value);
 	}
 	switch (value.$path) {
 		case 'await':
@@ -48497,7 +48497,7 @@ const expression_call$228_function = (value: expression_call$228_function$Item) 
 			return expression_call$228(value);
 		case 'member':
 		case 'expression.call.member':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'collection.list':
 		case 'expression.collection.list':
 			return expression_collection_list$237(value);
@@ -48583,7 +48583,7 @@ const expression_call$228_function = (value: expression_call$228_function$Item) 
 			return literal_number_integer_hex$91(value);
 		case 'imaginary':
 		case 'literal.number.integer.imaginary':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
 			return literal_number_integer_octal$93(value);
@@ -48595,13 +48595,13 @@ const expression_call$228_function = (value: expression_call$228_function$Item) 
 			return literal_string_bytes$252(value);
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'bytes.raw':
 		case 'literal.string.bytes.raw':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'bytes.raw.multiline':
 		case 'literal.string.bytes.raw.multiline':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'concatenated':
 		case 'literal.string.concatenated':
 			return literal_string_concatenated$251(value);
@@ -48613,31 +48613,31 @@ const expression_call$228_function = (value: expression_call$228_function$Item) 
 			return literal_string_interpolated_deferred$252(value);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
 			return literal_string_interpolated_deferred_raw$252(value);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'interpolated.multiline':
 		case 'literal.string.interpolated.multiline':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
 			return literal_string_interpolated_raw$252(value);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'string.multiline':
 		case 'literal.string.multiline':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'string.raw':
 		case 'literal.string.raw':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'string.raw.multiline':
 		case 'literal.string.raw.multiline':
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 		case 'unicode':
 		case 'literal.string.unicode':
 			return literal_string_unicode$252(value);
@@ -48645,7 +48645,7 @@ const expression_call$228_function = (value: expression_call$228_function$Item) 
 		case 'pattern.rest':
 			return pattern_rest$205(value);
 		default:
-			return unbuilt('expression.call.function', value);
+			return unbuilt('expression.call.callee', value);
 	}
 };
 type expression_collection_list$237_elements$item$Item =
@@ -66822,27 +66822,27 @@ const pattern_rest_map$303_pattern = (value: pattern_rest_map$303_pattern$Item) 
 			return unbuilt('pattern.rest.map.pattern', value);
 	}
 };
-type pattern_struct_field$194_name$Item =
+type pattern_struct_field$194_member$Item =
 	| Text<PythonMap, 'identifier'>
 	| BuildInput<PythonMap, 'identifier'>
 	| PythonMap['nodes']['identifier'];
-const pattern_struct_field$194_name = (value: pattern_struct_field$194_name$Item) => {
+const pattern_struct_field$194_member = (value: pattern_struct_field$194_member$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('pattern.struct.field.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('pattern.struct.field.member', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1])) return value;
-		return unseated('pattern.struct.field.name', value);
+		return unseated('pattern.struct.field.member', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(value);
 		default:
-			return unbuilt('pattern.struct.field.name', value);
+			return unbuilt('pattern.struct.field.member', value);
 	}
 };
 type pattern_struct_field$194_pattern$Item =
@@ -89623,9 +89623,12 @@ const type_union$233_types = (value: type_union$233_types$Item) => {
 const argument_named$236 = (
 	input: PathInput<PythonMap, 'argument.named', 'named'>
 ): ReturnType<typeof b.keywordArgument> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'value']);
+	const unroutedSlot = unroutedIn(input, ['parameter', 'value']);
 	if (unroutedSlot !== undefined) return unrouted('argument.named', unroutedSlot);
-	return b.keywordArgument({ name: argument_named$236_name(input.name), value: argument_named$236_value(input.value) });
+	return b.keywordArgument({
+		parameter: argument_named$236_parameter(input.parameter),
+		value: argument_named$236_value(input.value)
+	});
 };
 const clause_case_match$161 = (input: PathInput<PythonMap, 'clause.case.match'>): ReturnType<typeof b.caseClause> => {
 	const unroutedSlot = unroutedIn(input, ['guard', 'pattern', 'statements']);
@@ -90684,13 +90687,12 @@ const expression_binary_shift_right$213 = (
 	});
 };
 const expression_call$228 = (input: PathInput<PythonMap, 'expression.call', 'call'>): ReturnType<typeof b.call> => {
-	const unroutedSlot = unroutedIn(input, ['arguments', 'function']);
+	const unroutedSlot = unroutedIn(input, ['arguments', 'callee']);
 	if (unroutedSlot !== undefined) return unrouted('expression.call', unroutedSlot);
 	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
 	const arguments$rest = (listed(input.arguments) ? input.arguments : []).slice(1);
 	return b.call({
-		function:
-			input.function === undefined ? missing('expression.call.function') : expression_call$228_function(input.function),
+		callee: input.callee === undefined ? missing('expression.call.callee') : expression_call$228_callee(input.callee),
 		arguments: listed(input.arguments)
 			? arguments$first === undefined
 				? b.argumentList()
@@ -91447,10 +91449,10 @@ const pattern_rest_map$303 = (
 const pattern_struct_field$194 = (
 	input: PathInput<PythonMap, 'pattern.struct.field', 'field'>
 ): ReturnType<typeof b.keywordPattern> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'pattern']);
+	const unroutedSlot = unroutedIn(input, ['member', 'pattern']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.struct.field', unroutedSlot);
 	return b.keywordPattern({
-		name: pattern_struct_field$194_name(input.name),
+		member: pattern_struct_field$194_member(input.member),
 		pattern:
 			input.pattern === undefined
 				? missing('pattern.struct.field.pattern')

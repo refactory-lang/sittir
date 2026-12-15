@@ -1444,7 +1444,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.constant.public.restricted: scope's step at content is mounted, not a plain slot"
+    "message": "declaration.constant.public.restricted: module's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1588,7 +1588,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.enum_member.public.restricted: scope's step at content is mounted, not a plain slot"
+    "message": "declaration.member.enum_member.public.restricted: module's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1636,7 +1636,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.enum_member.struct.public.restricted: scope's step at content is mounted, not a plain slot"
+    "message": "declaration.member.enum_member.struct.public.restricted: module's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1684,7 +1684,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.enum_member.tuple.public.restricted: scope's step at content is mounted, not a plain slot"
+    "message": "declaration.member.enum_member.tuple.public.restricted: module's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1820,7 +1820,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.module.public.restricted: scope's step at content is mounted, not a plain slot"
+    "message": "declaration.module.public.restricted: module's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -2204,7 +2204,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.variable.public.restricted: scope's step at content is mounted, not a plain slot"
+    "message": "declaration.variable.public.restricted: module's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -2220,7 +2220,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call: arm 273 builds function through more than one form"
+    "message": "expression.call: arm 273 builds callee through more than one form"
   },
   {
     "scope": "grammar",
@@ -2228,7 +2228,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.member: arm 273 builds function through more than one form"
+    "message": "expression.call.member: arm 273 builds callee through more than one form"
   },
   {
     "scope": "grammar",
@@ -2236,7 +2236,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.qualified: arm 273 builds function through more than one form"
+    "message": "expression.call.qualified: arm 273 builds callee through more than one form"
   },
   {
     "scope": "grammar",
@@ -2284,7 +2284,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "modifier.visibility.public.restricted: scope's step at visibilityModifierPubScope is mounted, not a plain slot"
+    "message": "modifier.visibility.public.restricted: module's step at visibilityModifierPubScope is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -2324,7 +2324,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.import.package.public.restricted: scope's step at content is mounted, not a plain slot"
+    "message": "statement.import.package.public.restricted: module's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -2364,7 +2364,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.import.public.restricted: scope's step at content is mounted, not a plain slot"
+    "message": "statement.import.public.restricted: module's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",

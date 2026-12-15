@@ -18,7 +18,7 @@ export interface PythonMap extends V.GrammarMap {
 	readonly features: V.PythonFeatures;
 	readonly overrides: {
 		readonly 'argument.named': {
-			readonly name: V.Read<PythonMap, 'identifier'>;
+			readonly parameter: V.Read<PythonMap, 'identifier'>;
 			readonly value:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -124,7 +124,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed
 				| T.Subscript.Parsed
 				| T.UnaryOperator.Parsed;
-			readonly $forms: V.Form<'name' | 'value'>;
+			readonly $forms: V.Form<'parameter' | 'value'>;
 		};
 		readonly 'clause.case.match': {
 			readonly guard:
@@ -13245,7 +13245,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed
 				| T.Subscript.Parsed
 				| T.UnaryOperator.Parsed;
-			readonly function:
+			readonly callee:
 				| V.Read<PythonMap, 'expression.await'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.divide'>
@@ -13324,7 +13324,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed
 				| T.Subscript.Parsed
 				| T.UnaryOperator.Parsed;
-			readonly $forms: V.Form<'arguments' | 'function'>;
+			readonly $forms: V.Form<'arguments' | 'callee'>;
 		};
 		readonly 'expression.call.member': {
 			readonly arguments:
@@ -13439,8 +13439,8 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed
 				| T.Subscript.Parsed
 				| T.UnaryOperator.Parsed;
-			readonly function: V.Read<PythonMap, 'expression.member'> | T.Attribute.Parsed;
-			readonly $forms: V.Form<'arguments' | 'function'>;
+			readonly callee: V.Read<PythonMap, 'expression.member'> | T.Attribute.Parsed;
+			readonly $forms: V.Form<'arguments' | 'callee'>;
 		};
 		readonly 'expression.collection.list': {
 			readonly elements:
@@ -17802,7 +17802,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly $forms: V.Form<'pattern'>;
 		};
 		readonly 'pattern.struct.field': {
-			readonly name: V.Read<PythonMap, 'identifier'>;
+			readonly member: V.Read<PythonMap, 'identifier'>;
 			readonly pattern:
 				| V.Read<PythonMap, 'identifier.qualified'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
@@ -17855,7 +17855,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.SimplePatternNegative.Parsed
 				| T.String.Parsed
 				| T.UnionPattern.Parsed;
-			readonly $forms: V.Form<'name' | 'pattern'>;
+			readonly $forms: V.Form<'member' | 'pattern'>;
 		};
 		readonly 'pattern.tuple': {
 			readonly elements:
@@ -22536,7 +22536,7 @@ export interface PythonMap extends V.GrammarMap {
 	readonly decided: {
 		readonly 'clause.import.alias': { readonly name: 'identifier.qualified' };
 		readonly 'clause.import.relative': { readonly name: 'identifier.qualified' };
-		readonly 'expression.call.member': { readonly function: 'expression.member' };
+		readonly 'expression.call.member': { readonly callee: 'expression.member' };
 		readonly 'expression.comprehension.map': { readonly body: 'element.pair' };
 		readonly 'expression.interpolation': { readonly formatSpec: 'expression.interpolation.format' };
 		readonly 'expression.interpolation.format': { readonly elements: 'expression.interpolation' };
@@ -23987,7 +23987,7 @@ export interface PythonMap extends V.GrammarMap {
 					| SupertypeSurface<ListSplatPattern, T.BoundByKindId>
 					| SupertypeSurface<ListSplatPattern, T.ParsedByKindId>;
 			};
-			readonly function: {
+			readonly callee: {
 				readonly 'pattern.rest':
 					| Exclude<PythonMap['nodes']['pattern.rest'], { readonly $type: ListSplatPattern['$type'] }>
 					| SupertypeSurface<ListSplatPattern, T.BoundByKindId>
@@ -35299,7 +35299,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'pattern.rest': 'rest';
 			};
-			readonly function: {
+			readonly callee: {
 				readonly 'expression.await': 'await';
 				readonly 'expression.binary.arithmetic.add': 'add';
 				readonly 'expression.binary.arithmetic.divide': 'divide';

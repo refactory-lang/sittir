@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "0d70c04ddb69bfcb7bf1cc79e6a6d2930e7837a6ee80e0149a7a1982822effa0";
+export const hash = "7604b4dfe9d48b76a30ce689d736971f52a8c91a36248347ba86b798bbccda97";
 
 export const renames = {
 	source_file: "file",
@@ -126,14 +126,15 @@ export default grammar(
 			const_parameter: { "4/0/1": field("default") },
 			field_expression: { "0": field("object"), "2": field("property") },
 			field_initializer: { "0": field("attributes"), "1": field("name") },
-			field_pattern_named: { "0/0": field("by_reference") },
-			field_pattern_shorthand: { "0/0": field("by_reference") },
+			field_pattern_named: { "0/0": field("by_reference"), "2/0": field("member") },
+			field_pattern_shorthand: { "0/0": field("by_reference"), "2": field("member") },
 			for_expression: { "2": field("target"), "4": field("iterable") },
+			generic_pattern: { "0": field("type") },
 			generic_type: { "0": field("name") },
 			generic_type_with_turbofish: { "0": field("name") },
 			last_match_arm: { "3": field("body") },
 			let_declaration: { "2": field("name") },
-			macro_invocation: { "0": field("function") },
+			macro_invocation: { "0": field("callee") },
 			match_arm_block_ending: { "3": field("body") },
 			match_arm_with_comma: { "3/0": field("body") },
 			match_expression: { "1": field("subject") },
@@ -149,10 +150,12 @@ export default grammar(
 			scoped_type_identifier_in_expression_position: { "0": field("qualifier") },
 			slice_pattern: { "1/0": field("elements") },
 			static_item: { "1": field("static"), "2/0": field("by_reference") },
+			struct_expression: { "0": field("type") },
 			struct_item_brace: { "4/0/0": field("where_clause") },
 			struct_item_tuple: { "4/1/0": field("where_clause") },
 			try_expression: { "0": field("argument") },
 			tuple_struct_pattern: { "2/0": field("arguments") },
+			type_binding: { "0": field("associated_type") },
 			type_cast_expression: { "0": field("expression") },
 			type_item: { "6": field("value") },
 			type_parameter: { "2/0/1": field("default") },

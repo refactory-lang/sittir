@@ -2927,11 +2927,11 @@ export interface MethodReference {
 	readonly $type: TSKindId.MethodReference;
 	readonly _content: Type | PrimaryExpression | TSKindId.Super | QualifiedSuper;
 	readonly _type_arguments?: TypeArguments;
-	readonly _name: TSKindId.NewKeyword | Identifier;
+	readonly _method: TSKindId.NewKeyword | Identifier;
 	readonly __slotNames__?: {
 		readonly _content: 'content';
 		readonly _type_arguments: 'typeArguments';
-		readonly _name: 'name';
+		readonly _method: 'method';
 	};
 	readonly __inputHints__?: {
 		readonly content:
@@ -2966,7 +2966,7 @@ export interface MethodReference {
 			| Type
 			| PrimaryExpression
 			| QualifiedSuper;
-		readonly name: KindEnum<'new', TSKindId.NewKeyword> | Identifier;
+		readonly method: KindEnum<'new', TSKindId.NewKeyword> | Identifier;
 	};
 	readonly __looseHints__?: {
 		readonly type_arguments?: readonly (Type | Wildcard)[];
@@ -2974,11 +2974,11 @@ export interface MethodReference {
 	readonly __slotHints__?: {
 		readonly content: SlotHint<NonNullable<T.MethodReference.Config>['content']>;
 		readonly typeArguments: SlotHint<T.TypeArguments, true>;
-		readonly name: SlotHint<NonNullable<T.MethodReference.Config>['name']>;
+		readonly method: SlotHint<NonNullable<T.MethodReference.Config>['method']>;
 	};
 	readonly content: () => Type | PrimaryExpression | TSKindId.Super | QualifiedSuper;
 	readonly typeArguments: () => TypeArguments | undefined;
-	readonly name: () => TSKindId.NewKeyword | Identifier;
+	readonly method: () => TSKindId.NewKeyword | Identifier;
 }
 
 export interface TypeArguments {
@@ -3978,10 +3978,10 @@ export interface AnnotationArgumentList {
 
 export interface ElementValuePair {
 	readonly $type: TSKindId.ElementValuePair;
-	readonly _name: Identifier;
+	readonly _parameter: Identifier;
 	readonly _value: Expression | ElementValueArrayInitializer | MarkerAnnotation | Annotation;
 	readonly __slotNames__?: {
-		readonly _name: 'name';
+		readonly _parameter: 'parameter';
 		readonly _value: 'value';
 	};
 	readonly __inputHints__?: {
@@ -3996,10 +3996,10 @@ export interface ElementValuePair {
 			| Annotation;
 	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<T.Identifier>;
+		readonly parameter: SlotHint<T.Identifier>;
 		readonly value: SlotHint<NonNullable<T.ElementValuePair.Config>['value']>;
 	};
-	readonly name: () => Identifier;
+	readonly parameter: () => Identifier;
 	readonly value: () => Expression | ElementValueArrayInitializer | MarkerAnnotation | Annotation;
 }
 

@@ -7082,20 +7082,20 @@ function withArrowFunction(node: object, setter: string, args: readonly unknown[
 export const buildOptionalChain: TSKindId.OptionalChain = TSKindId.OptionalChain;
 
 export function buildNewExpression<
-	FunctionSlot extends T.NewExpression.Config['function'],
+	CalleeSlot extends T.NewExpression.Config['callee'],
 	TypeArgumentsSlot extends T.NewExpression.Config['typeArguments'],
 	ArgumentsSlot extends T.NewExpression.Config['arguments']
 >(
 	config: RefusingConfig<
 		T.NewExpression.Config,
-		{ function: FunctionSlot; typeArguments: TypeArgumentsSlot; arguments: ArgumentsSlot }
+		{ callee: CalleeSlot; typeArguments: TypeArgumentsSlot; arguments: ArgumentsSlot }
 	>
 ): T.NewExpression.Bound;
 export function buildNewExpression(config: T.NewExpression.Config): T.NewExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.NewExpression, [config]);
-	const _function = rejectReservedText(
-		kindIdStorage<NonNullable<T.NewExpression['_function']>>(config.function),
-		'NewExpression.function',
+	const _callee = rejectReservedText(
+		kindIdStorage<NonNullable<T.NewExpression['_callee']>>(config.callee),
+		'NewExpression.callee',
 		TSKindId.Identifier,
 		_reservedWordset_global_without_export_new
 	);
@@ -7110,16 +7110,12 @@ export function buildNewExpression(config: T.NewExpression.Config): T.NewExpress
 	const _arguments = config.arguments;
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'new_expression', {
-			function: _function,
-			typeArguments: _type_arguments,
-			arguments: _arguments
-		});
+		admitChildren(handle, 'new_expression', { callee: _callee, typeArguments: _type_arguments, arguments: _arguments });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.NewExpression as const, { _function, _type_arguments, _arguments });
+	handle?.verifyStored?.(TSKindId.NewExpression as const, { _callee, _type_arguments, _arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.NewExpression as const);
-		storeCell(arena, record, 2, _function);
+		storeCell(arena, record, 2, _callee);
 		storeCell(arena, record, 3, _type_arguments);
 		storeCell(arena, record, 4, _arguments);
 		const node = arena.view(record);
@@ -7129,9 +7125,9 @@ export function buildNewExpression(config: T.NewExpression.Config): T.NewExpress
 
 function buildNewExpression$patch(source: object, config: T.NewExpression.Config): T.NewExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.NewExpression, [config]);
-	const _function = rejectReservedText(
-		kindIdStorage<NonNullable<T.NewExpression['_function']>>(config.function),
-		'NewExpression.function',
+	const _callee = rejectReservedText(
+		kindIdStorage<NonNullable<T.NewExpression['_callee']>>(config.callee),
+		'NewExpression.callee',
 		TSKindId.Identifier,
 		_reservedWordset_global_without_export_new
 	);
@@ -7146,16 +7142,12 @@ function buildNewExpression$patch(source: object, config: T.NewExpression.Config
 	const _arguments = config.arguments;
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'new_expression', {
-			function: _function,
-			typeArguments: _type_arguments,
-			arguments: _arguments
-		});
+		admitChildren(handle, 'new_expression', { callee: _callee, typeArguments: _type_arguments, arguments: _arguments });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.NewExpression as const, { _function, _type_arguments, _arguments });
+	handle?.verifyStored?.(TSKindId.NewExpression as const, { _callee, _type_arguments, _arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NewExpression as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'function', _function));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'callee', _callee));
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeArguments', _type_arguments));
 		patchCell(arena, record, 4, 4, carriedSlot(source, 'arguments', _arguments));
 		const node = arena.view(record);
@@ -7165,25 +7157,25 @@ function buildNewExpression$patch(source: object, config: T.NewExpression.Config
 function buildNewExpression$set(
 	source: object,
 	...[slot, input]:
-		| ['function', Partial<T.NewExpression.Config>]
+		| ['callee', Partial<T.NewExpression.Config>]
 		| ['typeArguments', Partial<T.NewExpression.Config>]
 		| ['arguments', Partial<T.NewExpression.Config>]
 ): T.NewExpression.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'function':
+			case 'callee':
 			case 'typeArguments':
 			case 'arguments':
 				return buildNewExpression$patch(source, { ...(inputs.config as T.NewExpression.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'function': {
+		case 'callee': {
 			const config = input;
-			const _function = rejectReservedText(
-				kindIdStorage<NonNullable<T.NewExpression['_function']>>(config.function),
-				'NewExpression.function',
+			const _callee = rejectReservedText(
+				kindIdStorage<NonNullable<T.NewExpression['_callee']>>(config.callee),
+				'NewExpression.callee',
 				TSKindId.Identifier,
 				_reservedWordset_global_without_export_new
 			);
@@ -7192,8 +7184,8 @@ function buildNewExpression$set(
 				TSKindId.NewExpression as const,
 				'new_expression',
 				0,
-				'function',
-				_function
+				'callee',
+				_callee
 			) as unknown as T.NewExpression.Bound;
 		}
 		case 'typeArguments': {
@@ -7232,9 +7224,9 @@ function buildNewExpression$set(
 function withNewExpression(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'function':
-			return applySetter(args, (value: Admit<NonNullable<T.NewExpression.Config>['function']>) =>
-				rebuilt(node, handle, () => buildNewExpression$set(node, 'function', { function: value }))
+		case 'callee':
+			return applySetter(args, (value: Admit<NonNullable<T.NewExpression.Config>['callee']>) =>
+				rebuilt(node, handle, () => buildNewExpression$set(node, 'callee', { callee: value }))
 			);
 		case 'typeArguments':
 			return hoistedWith(
@@ -24561,20 +24553,20 @@ function withExportStatementNamespaceExport(node: object, setter: string, args: 
 }
 
 export function buildCallExpressionCall<
-	FunctionSlot extends T.CallExpressionCall.Config['function'],
+	CalleeSlot extends T.CallExpressionCall.Config['callee'],
 	TypeArgumentsSlot extends T.CallExpressionCall.Config['typeArguments'],
 	ArgumentsSlot extends T.CallExpressionCall.Config['arguments']
 >(
 	config: RefusingConfig<
 		T.CallExpressionCall.Config,
-		{ function: FunctionSlot; typeArguments: TypeArgumentsSlot; arguments: ArgumentsSlot }
+		{ callee: CalleeSlot; typeArguments: TypeArgumentsSlot; arguments: ArgumentsSlot }
 	>
 ): T.CallExpressionCall.Bound;
 export function buildCallExpressionCall(config: T.CallExpressionCall.Config): T.CallExpressionCall.Bound {
 	currentHandle()?.admit?.(TSKindId.CallExpressionCall, [config]);
-	const _function = rejectReservedText(
-		kindIdStorage<NonNullable<T.CallExpressionCall['_function']>>(config.function),
-		'CallExpressionCall.function',
+	const _callee = rejectReservedText(
+		kindIdStorage<NonNullable<T.CallExpressionCall['_callee']>>(config.callee),
+		'CallExpressionCall.callee',
 		TSKindId.Identifier,
 		_reservedWordset_global_without_export_new
 	);
@@ -24600,15 +24592,15 @@ export function buildCallExpressionCall(config: T.CallExpressionCall.Config): T.
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'call_expression_call', {
-			function: _function,
+			callee: _callee,
 			typeArguments: _type_arguments,
 			arguments: _arguments
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.CallExpressionCall as const, { _function, _type_arguments, _arguments });
+	handle?.verifyStored?.(TSKindId.CallExpressionCall as const, { _callee, _type_arguments, _arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CallExpressionCall as const);
-		storeCell(arena, record, 2, _function);
+		storeCell(arena, record, 2, _callee);
 		storeCell(arena, record, 3, _type_arguments);
 		storeCell(arena, record, 4, _arguments);
 		const node = arena.view(record);
@@ -24621,9 +24613,9 @@ function buildCallExpressionCall$patch(
 	config: T.CallExpressionCall.Config
 ): T.CallExpressionCall.Bound {
 	currentHandle()?.admit?.(TSKindId.CallExpressionCall, [config]);
-	const _function = rejectReservedText(
-		kindIdStorage<NonNullable<T.CallExpressionCall['_function']>>(config.function),
-		'CallExpressionCall.function',
+	const _callee = rejectReservedText(
+		kindIdStorage<NonNullable<T.CallExpressionCall['_callee']>>(config.callee),
+		'CallExpressionCall.callee',
 		TSKindId.Identifier,
 		_reservedWordset_global_without_export_new
 	);
@@ -24649,15 +24641,15 @@ function buildCallExpressionCall$patch(
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'call_expression_call', {
-			function: _function,
+			callee: _callee,
 			typeArguments: _type_arguments,
 			arguments: _arguments
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.CallExpressionCall as const, { _function, _type_arguments, _arguments });
+	handle?.verifyStored?.(TSKindId.CallExpressionCall as const, { _callee, _type_arguments, _arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CallExpressionCall as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'function', _function));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'callee', _callee));
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeArguments', _type_arguments));
 		patchCell(arena, record, 4, 4, carriedSlot(source, 'arguments', _arguments));
 		const node = arena.view(record);
@@ -24667,25 +24659,25 @@ function buildCallExpressionCall$patch(
 function buildCallExpressionCall$set(
 	source: object,
 	...[slot, input]:
-		| ['function', Partial<T.CallExpressionCall.Config>]
+		| ['callee', Partial<T.CallExpressionCall.Config>]
 		| ['typeArguments', Partial<T.CallExpressionCall.Config>]
 		| ['arguments', Partial<T.CallExpressionCall.Config>]
 ): T.CallExpressionCall.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'function':
+			case 'callee':
 			case 'typeArguments':
 			case 'arguments':
 				return buildCallExpressionCall$patch(source, { ...(inputs.config as T.CallExpressionCall.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'function': {
+		case 'callee': {
 			const config = input;
-			const _function = rejectReservedText(
-				kindIdStorage<NonNullable<T.CallExpressionCall['_function']>>(config.function),
-				'CallExpressionCall.function',
+			const _callee = rejectReservedText(
+				kindIdStorage<NonNullable<T.CallExpressionCall['_callee']>>(config.callee),
+				'CallExpressionCall.callee',
 				TSKindId.Identifier,
 				_reservedWordset_global_without_export_new
 			);
@@ -24694,8 +24686,8 @@ function buildCallExpressionCall$set(
 				TSKindId.CallExpressionCall as const,
 				'call_expression_call',
 				0,
-				'function',
-				_function
+				'callee',
+				_callee
 			) as unknown as T.CallExpressionCall.Bound;
 		}
 		case 'typeArguments': {
@@ -24744,9 +24736,9 @@ function buildCallExpressionCall$set(
 function withCallExpressionCall(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'function':
-			return applySetter(args, (value: Admit<NonNullable<T.CallExpressionCall.Config>['function']>) =>
-				rebuilt(node, handle, () => buildCallExpressionCall$set(node, 'function', { function: value }))
+		case 'callee':
+			return applySetter(args, (value: Admit<NonNullable<T.CallExpressionCall.Config>['callee']>) =>
+				rebuilt(node, handle, () => buildCallExpressionCall$set(node, 'callee', { callee: value }))
 			);
 		case 'typeArguments':
 			return hoistedWith(
@@ -24806,18 +24798,18 @@ function withCallExpressionCall(node: object, setter: string, args: readonly unk
 }
 
 export function buildCallExpressionTemplateCall<
-	FunctionSlot extends T.CallExpressionTemplateCall.Config['function'],
+	CalleeSlot extends T.CallExpressionTemplateCall.Config['callee'],
 	ArgumentsSlot extends T.CallExpressionTemplateCall.Config['arguments']
 >(
-	config: RefusingConfig<T.CallExpressionTemplateCall.Config, { function: FunctionSlot; arguments: ArgumentsSlot }>
+	config: RefusingConfig<T.CallExpressionTemplateCall.Config, { callee: CalleeSlot; arguments: ArgumentsSlot }>
 ): T.CallExpressionTemplateCall.Bound;
 export function buildCallExpressionTemplateCall(
 	config: T.CallExpressionTemplateCall.Config
 ): T.CallExpressionTemplateCall.Bound {
 	currentHandle()?.admit?.(TSKindId.CallExpressionTemplateCall, [config]);
-	const _function = rejectReservedText(
-		kindIdStorage<NonNullable<T.CallExpressionTemplateCall['_function']>>(config.function),
-		'CallExpressionTemplateCall.function',
+	const _callee = rejectReservedText(
+		kindIdStorage<NonNullable<T.CallExpressionTemplateCall['_callee']>>(config.callee),
+		'CallExpressionTemplateCall.callee',
 		TSKindId.Identifier,
 		_reservedWordset_global_without_export_new
 	);
@@ -24834,12 +24826,12 @@ export function buildCallExpressionTemplateCall(
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'call_expression_template_call', { function: _function, arguments: _arguments });
+		admitChildren(handle, 'call_expression_template_call', { callee: _callee, arguments: _arguments });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.CallExpressionTemplateCall as const, { _function, _arguments });
+	handle?.verifyStored?.(TSKindId.CallExpressionTemplateCall as const, { _callee, _arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CallExpressionTemplateCall as const);
-		storeCell(arena, record, 2, _function);
+		storeCell(arena, record, 2, _callee);
 		storeCell(arena, record, 3, _arguments);
 		const node = arena.view(record);
 		return node as unknown as T.CallExpressionTemplateCall.Bound;
@@ -24851,9 +24843,9 @@ function buildCallExpressionTemplateCall$patch(
 	config: T.CallExpressionTemplateCall.Config
 ): T.CallExpressionTemplateCall.Bound {
 	currentHandle()?.admit?.(TSKindId.CallExpressionTemplateCall, [config]);
-	const _function = rejectReservedText(
-		kindIdStorage<NonNullable<T.CallExpressionTemplateCall['_function']>>(config.function),
-		'CallExpressionTemplateCall.function',
+	const _callee = rejectReservedText(
+		kindIdStorage<NonNullable<T.CallExpressionTemplateCall['_callee']>>(config.callee),
+		'CallExpressionTemplateCall.callee',
 		TSKindId.Identifier,
 		_reservedWordset_global_without_export_new
 	);
@@ -24870,12 +24862,12 @@ function buildCallExpressionTemplateCall$patch(
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'call_expression_template_call', { function: _function, arguments: _arguments });
+		admitChildren(handle, 'call_expression_template_call', { callee: _callee, arguments: _arguments });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.CallExpressionTemplateCall as const, { _function, _arguments });
+	handle?.verifyStored?.(TSKindId.CallExpressionTemplateCall as const, { _callee, _arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CallExpressionTemplateCall as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'function', _function));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'callee', _callee));
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'arguments', _arguments));
 		const node = arena.view(record);
 		return node as unknown as T.CallExpressionTemplateCall.Bound;
@@ -24884,13 +24876,13 @@ function buildCallExpressionTemplateCall$patch(
 function buildCallExpressionTemplateCall$set(
 	source: object,
 	...[slot, input]:
-		| ['function', Partial<T.CallExpressionTemplateCall.Config>]
+		| ['callee', Partial<T.CallExpressionTemplateCall.Config>]
 		| ['arguments', Partial<T.CallExpressionTemplateCall.Config>]
 ): T.CallExpressionTemplateCall.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'function':
+			case 'callee':
 			case 'arguments':
 				return buildCallExpressionTemplateCall$patch(source, {
 					...(inputs.config as T.CallExpressionTemplateCall.Config),
@@ -24899,11 +24891,11 @@ function buildCallExpressionTemplateCall$set(
 		}
 	}
 	switch (slot) {
-		case 'function': {
+		case 'callee': {
 			const config = input;
-			const _function = rejectReservedText(
-				kindIdStorage<NonNullable<T.CallExpressionTemplateCall['_function']>>(config.function),
-				'CallExpressionTemplateCall.function',
+			const _callee = rejectReservedText(
+				kindIdStorage<NonNullable<T.CallExpressionTemplateCall['_callee']>>(config.callee),
+				'CallExpressionTemplateCall.callee',
 				TSKindId.Identifier,
 				_reservedWordset_global_without_export_new
 			);
@@ -24912,8 +24904,8 @@ function buildCallExpressionTemplateCall$set(
 				TSKindId.CallExpressionTemplateCall as const,
 				'call_expression_template_call',
 				0,
-				'function',
-				_function
+				'callee',
+				_callee
 			) as unknown as T.CallExpressionTemplateCall.Bound;
 		}
 		case 'arguments': {
@@ -24943,9 +24935,9 @@ function buildCallExpressionTemplateCall$set(
 function withCallExpressionTemplateCall(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'function':
-			return applySetter(args, (value: Admit<NonNullable<T.CallExpressionTemplateCall.Config>['function']>) =>
-				rebuilt(node, handle, () => buildCallExpressionTemplateCall$set(node, 'function', { function: value }))
+		case 'callee':
+			return applySetter(args, (value: Admit<NonNullable<T.CallExpressionTemplateCall.Config>['callee']>) =>
+				rebuilt(node, handle, () => buildCallExpressionTemplateCall$set(node, 'callee', { callee: value }))
 			);
 		case 'arguments':
 			return hoistedWith(
@@ -24975,20 +24967,20 @@ function withCallExpressionTemplateCall(node: object, setter: string, args: read
 }
 
 export function buildCallExpressionMember<
-	FunctionSlot extends T.CallExpressionMember.Config['function'],
+	CalleeSlot extends T.CallExpressionMember.Config['callee'],
 	TypeArgumentsSlot extends T.CallExpressionMember.Config['typeArguments'],
 	ArgumentsSlot extends T.CallExpressionMember.Config['arguments']
 >(
 	config: RefusingConfig<
 		T.CallExpressionMember.Config,
-		{ function: FunctionSlot; typeArguments: TypeArgumentsSlot; arguments: ArgumentsSlot }
+		{ callee: CalleeSlot; typeArguments: TypeArgumentsSlot; arguments: ArgumentsSlot }
 	>
 ): T.CallExpressionMember.Bound;
 export function buildCallExpressionMember(config: T.CallExpressionMember.Config): T.CallExpressionMember.Bound {
 	currentHandle()?.admit?.(TSKindId.CallExpressionMember, [config]);
-	const _function = rejectReservedText(
-		kindIdStorage<NonNullable<T.CallExpressionMember['_function']>>(config.function),
-		'CallExpressionMember.function',
+	const _callee = rejectReservedText(
+		kindIdStorage<NonNullable<T.CallExpressionMember['_callee']>>(config.callee),
+		'CallExpressionMember.callee',
 		TSKindId.Identifier,
 		_reservedWordset_global_without_export_new
 	);
@@ -25014,15 +25006,15 @@ export function buildCallExpressionMember(config: T.CallExpressionMember.Config)
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'call_expression_member', {
-			function: _function,
+			callee: _callee,
 			typeArguments: _type_arguments,
 			arguments: _arguments
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.CallExpressionMember as const, { _function, _type_arguments, _arguments });
+	handle?.verifyStored?.(TSKindId.CallExpressionMember as const, { _callee, _type_arguments, _arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CallExpressionMember as const);
-		storeCell(arena, record, 2, _function);
+		storeCell(arena, record, 2, _callee);
 		storeCell(arena, record, 3, _type_arguments);
 		storeCell(arena, record, 4, _arguments);
 		const node = arena.view(record);
@@ -25035,9 +25027,9 @@ function buildCallExpressionMember$patch(
 	config: T.CallExpressionMember.Config
 ): T.CallExpressionMember.Bound {
 	currentHandle()?.admit?.(TSKindId.CallExpressionMember, [config]);
-	const _function = rejectReservedText(
-		kindIdStorage<NonNullable<T.CallExpressionMember['_function']>>(config.function),
-		'CallExpressionMember.function',
+	const _callee = rejectReservedText(
+		kindIdStorage<NonNullable<T.CallExpressionMember['_callee']>>(config.callee),
+		'CallExpressionMember.callee',
 		TSKindId.Identifier,
 		_reservedWordset_global_without_export_new
 	);
@@ -25063,15 +25055,15 @@ function buildCallExpressionMember$patch(
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'call_expression_member', {
-			function: _function,
+			callee: _callee,
 			typeArguments: _type_arguments,
 			arguments: _arguments
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.CallExpressionMember as const, { _function, _type_arguments, _arguments });
+	handle?.verifyStored?.(TSKindId.CallExpressionMember as const, { _callee, _type_arguments, _arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CallExpressionMember as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'function', _function));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'callee', _callee));
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeArguments', _type_arguments));
 		patchCell(arena, record, 4, 4, carriedSlot(source, 'arguments', _arguments));
 		const node = arena.view(record);
@@ -25081,14 +25073,14 @@ function buildCallExpressionMember$patch(
 function buildCallExpressionMember$set(
 	source: object,
 	...[slot, input]:
-		| ['function', Partial<T.CallExpressionMember.Config>]
+		| ['callee', Partial<T.CallExpressionMember.Config>]
 		| ['typeArguments', Partial<T.CallExpressionMember.Config>]
 		| ['arguments', Partial<T.CallExpressionMember.Config>]
 ): T.CallExpressionMember.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'function':
+			case 'callee':
 			case 'typeArguments':
 			case 'arguments':
 				return buildCallExpressionMember$patch(source, {
@@ -25098,11 +25090,11 @@ function buildCallExpressionMember$set(
 		}
 	}
 	switch (slot) {
-		case 'function': {
+		case 'callee': {
 			const config = input;
-			const _function = rejectReservedText(
-				kindIdStorage<NonNullable<T.CallExpressionMember['_function']>>(config.function),
-				'CallExpressionMember.function',
+			const _callee = rejectReservedText(
+				kindIdStorage<NonNullable<T.CallExpressionMember['_callee']>>(config.callee),
+				'CallExpressionMember.callee',
 				TSKindId.Identifier,
 				_reservedWordset_global_without_export_new
 			);
@@ -25111,8 +25103,8 @@ function buildCallExpressionMember$set(
 				TSKindId.CallExpressionMember as const,
 				'call_expression_member',
 				0,
-				'function',
-				_function
+				'callee',
+				_callee
 			) as unknown as T.CallExpressionMember.Bound;
 		}
 		case 'typeArguments': {
@@ -25161,9 +25153,9 @@ function buildCallExpressionMember$set(
 function withCallExpressionMember(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'function':
-			return applySetter(args, (value: Admit<NonNullable<T.CallExpressionMember.Config>['function']>) =>
-				rebuilt(node, handle, () => buildCallExpressionMember$set(node, 'function', { function: value }))
+		case 'callee':
+			return applySetter(args, (value: Admit<NonNullable<T.CallExpressionMember.Config>['callee']>) =>
+				rebuilt(node, handle, () => buildCallExpressionMember$set(node, 'callee', { callee: value }))
 			);
 		case 'typeArguments':
 			return hoistedWith(
@@ -34713,7 +34705,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[4, 4, 1, 3, 0, '_body']
 		],
 		253: [
-			[2, 2, 1, 3, 0, '_function'],
+			[2, 2, 1, 3, 0, '_callee'],
 			[3, 3, 1, 1, 0, '_type_arguments'],
 			[4, 4, 1, 1, 0, '_arguments']
 		],
@@ -35119,16 +35111,16 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, 3, 1, 2, 0, '_terminator']
 		],
 		421: [
-			[2, 2, 1, 3, 0, '_function'],
+			[2, 2, 1, 3, 0, '_callee'],
 			[3, 3, 1, 1, 0, '_type_arguments'],
 			[4, 4, 1, 1, 0, '_arguments']
 		],
 		422: [
-			[2, 2, 1, 3, 0, '_function'],
+			[2, 2, 1, 3, 0, '_callee'],
 			[3, 3, 1, 1, 0, '_arguments']
 		],
 		423: [
-			[2, 2, 1, 3, 0, '_function'],
+			[2, 2, 1, 3, 0, '_callee'],
 			[3, 3, 1, 1, 0, '_type_arguments'],
 			[4, 4, 1, 1, 0, '_arguments']
 		],

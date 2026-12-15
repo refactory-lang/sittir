@@ -81,8 +81,8 @@ describe('the portable read', () => {
 	});
 
 	it('reads a construct call without parentheses as the bare refinement with no arguments, and one with empty parentheses as the call with none, and builds each back', () => {
-		expect(firstOf('new X;')).toEqual({ $path: 'expression.call.construct.bare', function: 'X', typeArguments: [] });
-		expect(firstOf('new X();')).toEqual({ $path: 'expression.call.construct', function: 'X', arguments: [], typeArguments: [] });
+		expect(firstOf('new X;')).toEqual({ $path: 'expression.call.construct.bare', callee: 'X', typeArguments: [] });
+		expect(firstOf('new X();')).toEqual({ $path: 'expression.call.construct', callee: 'X', arguments: [], typeArguments: [] });
 		for (const source of ['new X;', 'new X();', 'new X(a);', 'new X<T>;', 'new X<T>();', 'new new X()();']) expect(roundTrip(source)).toBe(`${source}\n`);
 	});
 

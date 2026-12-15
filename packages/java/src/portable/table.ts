@@ -146,17 +146,17 @@ export const build: PortableBuildTable = {
 					builder: 'elementValuePair',
 					slots: [
 						{
-							name: 'name',
+							name: 'parameter',
 							steps: [
 								{
-									key: 'name'
+									key: 'parameter'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [238, 'name'],
+									at: [238, 'parameter'],
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
@@ -205,7 +205,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['name', 'value']
+							required: ['parameter', 'value']
 						}
 					]
 				}
@@ -8876,7 +8876,7 @@ export const build: PortableBuildTable = {
 					builder: 'methodInvocation',
 					slots: [
 						{
-							name: 'function',
+							name: 'callee',
 							steps: [
 								{
 									key: 'content'
@@ -8947,7 +8947,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['arguments', 'function']
+							required: ['arguments', 'callee']
 						}
 					]
 				}
@@ -9227,7 +9227,7 @@ export const build: PortableBuildTable = {
 					builder: 'methodInvocation',
 					slots: [
 						{
-							name: 'function',
+							name: 'callee',
 							steps: [
 								{
 									key: 'content'
@@ -9340,7 +9340,7 @@ export const build: PortableBuildTable = {
 									many: true
 								}
 							],
-							requires: [['function']]
+							requires: [['callee']]
 						}
 					],
 					presets: [],
@@ -9348,7 +9348,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['arguments', 'function']
+							required: ['arguments', 'callee']
 						}
 					]
 				}
@@ -10405,17 +10405,17 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'name',
+							name: 'method',
 							steps: [
 								{
-									key: 'name'
+									key: 'method'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [194, 'name'],
+									at: [194, 'method'],
 									kinds: [1, 57],
 									leaf: 'identifier',
 									texts: [1],
@@ -10435,7 +10435,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['name', 'object']
+							required: ['method', 'object']
 						}
 					]
 				}
