@@ -53,9 +53,20 @@ impl<G: RecordGrammar> Engine<G> {
         self.unit_parse(source, |tree| {
             let work = crate::layout::LayoutWorkCounter::default();
             let mut nodes = crate::nodes::TreeNodes::new(tree, source, &work);
+            let mut cursor = tree.walk();
             let mut at = nodes.kid(NodeIndex::ROOT);
             while (at.span(), at.grammar, at.display) != (holder.span(), holder.grammar, holder.display) {
-                at = nodes.kids(at.index).iter().copied().find(|kid| kid.start <= holder.start && holder.end <= kid.end && kid.end > kid.start).ok_or(malformed("unit holder"))?;
+                cursor.goto_first_child_for_byte(holder.start as usize).ok_or(malformed("unit holder"))?;
+                loop {
+                    let node = cursor.node();
+                    if node.start_byte() <= holder.start as usize && holder.end as usize <= node.end_byte() && node.end_byte() > node.start_byte() {
+                        break;
+                    }
+                    if !cursor.goto_next_sibling() {
+                        return Err(malformed("unit holder"));
+                    }
+                }
+                at = nodes.kid(NodeIndex(u32::try_from(cursor.descendant_index()).map_err(|_| malformed("unit holder"))?));
             }
             let routed = routes(&mut nodes, &at).ok_or(malformed("unit holder routes"))?;
             routed
