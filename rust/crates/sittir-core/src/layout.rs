@@ -527,6 +527,9 @@ impl<T: Render + TriviaSeam> NodeLayout<T> {
         w: &mut dyn RenderSink,
         body: impl FnOnce(&mut dyn RenderSink) -> RenderResult,
     ) -> RenderResult {
+        if layout.is_none() && kind.is_some_and(|kind| w.standalone_depth(kind)) {
+            return Ok(());
+        }
         let trivia = layout.and_then(|layout| layout.trivia.as_ref());
         let edges = layout.and_then(|layout| layout.edges).unwrap_or_default();
         let origin = layout.and_then(|layout| layout.at.as_ref().or(layout.sides.as_ref())).map(crate::slot::NodeIdOrCoordinate::from);
@@ -904,6 +907,49 @@ mod tests {
 
     fn render(t: &MockNode) -> String {
         render_with(|w| t.render(w))
+    }
+
+    #[test]
+    fn depth_tokens_have_no_text_alone_and_indent_inside_an_owner() {
+        use crate::layout_kinds::LayoutKinds;
+        use crate::spacing::{SpacingWriter, WordMatcher};
+        const TABLE: crate::render::WhitespaceTable = crate::render::WhitespaceTable {
+            text_of: |_| "\n",
+            indent: KindId(5),
+            dedent: KindId(6),
+            leaf_edges: &[],
+            gaps: &[(LayoutKinds::NEWLINE.0, KindId(3))],
+        };
+        fn token(w: &mut dyn RenderSink, kind: KindId) -> RenderResult {
+            NodeLayout::<MockTrivia>::render(None, Some(kind), TriviaRole::Owner, w, |w| {
+                if kind == TABLE.indent {
+                    w.indent();
+                    w.seam(LayoutKinds::BREAKING);
+                } else {
+                    w.dedent(LayoutKinds::NEWLINE);
+                }
+                Ok(())
+            })
+        }
+        let write = |kind| {
+            let mut bytes = Vec::new();
+            let mut w = SpacingWriter::new(&mut bytes, WordMatcher::default_ident()).with_table(&TABLE).with_indent("  ");
+            match kind {
+                Some(arm) => token(&mut w, arm),
+                None => NodeLayout::<MockTrivia>::render(None, Some(KindId(9)), TriviaRole::Owner, &mut w, |w| {
+                    w.text("{")?;
+                    token(w, TABLE.indent)?;
+                    w.text("x")?;
+                    token(w, TABLE.dedent)?;
+                    w.text("}")
+                }),
+            }.unwrap();
+            w.finish().unwrap();
+            String::from_utf8(bytes).unwrap()
+        };
+        assert_eq!(write(Some(TABLE.indent)), "");
+        assert_eq!(write(Some(TABLE.dedent)), "");
+        assert_eq!(write(None), "{\n  x\n}");
     }
 
     #[test]
