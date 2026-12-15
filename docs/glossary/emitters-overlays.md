@@ -573,6 +573,14 @@ The kinds the wrapped element may have.
 
 The arms to write a read function for.
 
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionArm::tested`
+
+The slots the path's entry tests and the kind's flag tests read, as accessors: those tested whatever the flags (`base`), those a flag's test adds (`byFlag`), and those only other paths of the kind test (`others`). A slot an arm neither reads nor tests is unread when it holds meaning.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEmitInput::meaning`
+
+By delimiter token kind id, the facets whose text is the token's meaning; a token with none means its own text.
+
 ### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEmitInput::folds`
 
 By a fold's kind id, the ids of the kinds it folds. A node of the fold's kind reads through the arm of the member its holder's seat admits.

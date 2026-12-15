@@ -12,13 +12,15 @@ import type { PortableBuildTable, PortableRows } from '@sittir/types';
 import type { NodeModelRecord } from '@sittir/model/node-model';
 import { resolvedModelNodes } from '../../codegen/src/bindings/input.ts';
 import { bootstrapDir, isBootstrapped } from '../../codegen/src/bootstrap/bootstrap.ts';
-import type { ProjectionEmitInput } from '../../codegen/src/emitters/inputs/portable-project.ts';
+import type { ProjectionArm, ProjectionEmitInput } from '../../codegen/src/emitters/inputs/portable-project.ts';
 import { emitThroughPin } from '../../codegen/src/emitters/pinned/__tests__/support.ts';
-import { decidesKindId } from '../../common/src/portable/classify.ts';
+import { decidesKindId, otherTested, readSlots } from '../../common/src/portable/classify.ts';
 import { readableEntries, readableFlags, textBuilt } from '../../common/src/portable/facts.ts';
 import { languageByName } from '../src/languages.ts';
 
 const GRAMMARS = ['python', 'typescript'] as const;
+const KNOWN_GAPS: Readonly<Record<string, number>> = { python: 0, typescript: 0, go: 0, java: 4, rust: 3 };
+const READ_GRAMMARS = (process.env.READ_GRAMMARS ?? 'python,typescript,rust,java,go').split(',');
 
 mkdirSync(join(REPO_ROOT, 'packages/tools/node_modules/.cache'), { recursive: true });
 const dir = mkdtempSync(join(REPO_ROOT, 'packages/tools/node_modules/.cache/portable-projection-'));
@@ -29,6 +31,16 @@ const rowsOf = async (grammar: string): Promise<PortableRows> => ((await import(
 const tableOf = async (grammar: string): Promise<PortableBuildTable> =>
 	((await import(join(REPO_ROOT, 'packages', grammar, 'src/portable/table.ts'))) as { build: PortableBuildTable }).build;
 
+const testedOf = (rows: PortableRows, path: string, kind: number): ProjectionArm['tested'] => {
+	const at = { $type: kind } as never;
+	const base = [...readSlots(rows, at, path, [])];
+	return {
+		base,
+		byFlag: Object.fromEntries(Object.keys(rows.flags[kind] ?? {}).map((flag) => [flag, [...readSlots(rows, at, path, [flag])].filter((slot) => !base.includes(slot))])),
+		others: [...otherTested(rows, at, path)]
+	};
+};
+
 const armsOf = (rows: PortableRows, table: PortableBuildTable): ProjectionEmitInput['arms'] =>
 	Object.entries(table.paths).flatMap(([path, { arms }]) =>
 		arms.map((arm) => ({
@@ -38,7 +50,8 @@ const armsOf = (rows: PortableRows, table: PortableBuildTable): ProjectionEmitIn
 			readable: readableFlags(arm),
 			flags: Object.fromEntries(Object.entries(rows.flags[arm.kind] ?? {}).flatMap(([flag, plan]) => (plan === null ? [] : [[flag, plan]]))),
 			facts: rows.table.facts?.[arm.kind] ?? [],
-			textBuilt: textBuilt(table, arm)
+			textBuilt: textBuilt(table, arm),
+			tested: testedOf(rows, path, arm.kind)
 		}))
 	);
 
@@ -49,7 +62,15 @@ const containersOf = (table: PortableBuildTable): ProjectionEmitInput['container
 			for (const slot of arm.slots)
 				for (const seat of slot.seats)
 					for (const within of seat.within ?? [])
-						if (within.slots !== undefined && !found.has(seat.at[0])) found.set(seat.at[0], { kind: seat.at[0], key: within.key, kinds: seat.kinds, held: within.slots });
+						if (within.slots !== undefined) {
+							const known = found.get(seat.at[0]);
+							found.set(seat.at[0], {
+								kind: seat.at[0],
+								key: within.key,
+								kinds: [...new Set([...(known?.kinds ?? []), ...seat.kinds])].sort((x, y) => x - y),
+								held: [...new Map([...(known?.held ?? []), ...within.slots].map((held) => [held.name, held])).values()]
+							});
+						}
 	return [...found.values()];
 };
 
@@ -75,6 +96,7 @@ const inputOf = async (grammar: string, rows: PortableRows, table?: PortableBuil
 	querySlots: rows.querySlots,
 	fixedText: rows.table.fixedText,
 	folds: table?.folds ?? {},
+	meaning: Object.fromEntries(Object.entries(table?.delimiters ?? {}).flatMap(([kind, held]) => (held.meaning === undefined ? [] : [[Number(kind), held.meaning]]))),
 	tokens: table?.tokens ?? {},
 	readOnly: Object.fromEntries(Object.entries(table?.delimiters ?? {}).flatMap(([kind, held]) => (held.readOnly === undefined ? [] : [[Number(kind), Object.entries(held.readOnly).map(([facet, slots]) => ({ facet, slots, ...(held.spellings?.[facet] === undefined ? {} : { spellings: held.spellings[facet] }) }))]]))),
 	contentTokens: Object.fromEntries(Object.entries(table?.delimiters ?? {}).flatMap(([kind, held]) => (held.content === undefined ? [] : [[Number(kind), held.content]]))),
@@ -173,19 +195,19 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 			}
 		}, 300_000);
 
-	it('reads every python corpus file as today does, in both storages', async () => {
-		const rows = await rowsOf('python');
-		const table = await tableOf('python');
-		const input = await inputOf('python', rows, table);
+	it.each(READ_GRAMMARS)('reads every %s corpus file as today does, in both storages', async (grammar) => {
+		const rows = await rowsOf(grammar);
+		const table = await tableOf(grammar);
+		const input = await inputOf(grammar, rows, table);
 		const { text, diagnostics } = emitThroughPin('src/portable/project.ts', input);
 		if (text === undefined) throw new Error(JSON.stringify(diagnostics.slice(0, 3)));
-		writeFileSync(join(dir, 'python-reader.ts'), text);
-		if (process.env.KEEP_EMITTED !== undefined) writeFileSync(join(process.env.KEEP_EMITTED, 'python-project.ts'), text);
-		const { project } = (await import(join(dir, 'python-reader.ts'))) as { project: (value: unknown, carried?: (node: { $type: number }, carry: unknown) => void) => unknown };
-		const sources = [...GETTER_CASES, ...loadCorpusEntries('python').map((entry) => entry.source)];
+		writeFileSync(join(dir, `${grammar}-reader.ts`), text);
+		if (process.env.KEEP_EMITTED !== undefined) writeFileSync(join(process.env.KEEP_EMITTED, `${grammar}-project.ts`), text);
+		const { project } = (await import(join(dir, `${grammar}-reader.ts`))) as { project: (value: unknown, carried?: (node: { $type: number }, carry: unknown) => void) => unknown };
+		const sources = [...(grammar === 'python' ? GETTER_CASES : []), ...loadCorpusEntries(grammar).map((entry) => entry.source)];
 		const report = { files: 0, same: 0, kinds: new Map<string, number>() };
 		for (const nodeStorage of ['object', 'arena'] as const) {
-			using engine = await createEngine(await languageByName('python'), { api: 'strict', nodeStorage });
+			using engine = await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
 			const today = (await portableRuntime(engine)).read;
 			for (const source of sources) {
 				const root = engine.parse(source);
@@ -202,7 +224,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 			}
 		}
 		const top = [...report.kinds].sort(([, a], [, b]) => b - a).slice(0, 12).map(([signature, count]) => `${count}  ${signature}`);
-		console.log(`PROJECTION python: ${report.same}/${report.files} files equal; ${diagnostics.length} arms not generated${diagnostics.map((d) => `\n  ! ${d.message}`).join("")}\n${top.join('\n')}`);
-		expect(report.same).toBeGreaterThan(0);
+		console.log(`PROJECTION ${grammar}: ${report.same}/${report.files} files equal; ${diagnostics.length} arms not generated${diagnostics.map((d) => `\n  ! ${d.message}`).join("")}\n${top.join('\n')}`);
+		expect(report.files - report.same).toBeLessThanOrEqual(KNOWN_GAPS[grammar] ?? Number.POSITIVE_INFINITY);
 	}, 600_000);
 });

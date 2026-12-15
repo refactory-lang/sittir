@@ -16,6 +16,7 @@ export interface ProjectionArm {
 	readonly flags: Readonly<Record<string, QueryPlan<QuerySubject>>>;
 	readonly facts: readonly PortableFact[];
 	readonly textBuilt: boolean;
+	readonly tested: { readonly base: readonly string[]; readonly byFlag: Readonly<Record<string, readonly string[]>>; readonly others: readonly string[] };
 }
 
 export interface ProjectionContainer {
@@ -36,6 +37,7 @@ export interface ProjectionEmitInput {
 	readonly fixedText: Readonly<Record<number, string>>;
 	readonly tokens: Readonly<Record<number, readonly string[]>>;
 	readonly readOnly: Readonly<Record<number, readonly { readonly facet: string; readonly slots: readonly string[]; readonly spellings?: Readonly<Record<string, string>> }[]>>;
+	readonly meaning: Readonly<Record<number, readonly string[]>>;
 	readonly folds: Readonly<Record<number, readonly number[]>>;
 	readonly contentTokens: Readonly<Record<number, { readonly facet: string; readonly reads: number }>>;
 	readonly entries: Readonly<Record<number, readonly ProjectionEntry[]>>;

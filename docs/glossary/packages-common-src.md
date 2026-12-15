@@ -2294,3 +2294,19 @@ Records that a read touched an erred node, and returns the value it was given. T
 ### `packages/common/src/portable/project-values.ts::takeErred`
 
 Whether a node was marked erred since the last take; the flag is cleared.
+
+### `packages/common/src/portable/project-values.ts::lostIn`
+
+Whether the items of a slot an arm did not read hold meaning the read would drop: a node whose meaningful text (the text of its kind's meaning facets, else its own text) is not empty, or a kind id where the path's other claims test the slot.
+
+### `packages/common/src/portable/project-values.ts::Carrying`
+
+An element that a container sets flags on, with those flags. A read of it reads the element and adds the flags.
+
+### `packages/common/src/portable/project-values.ts::carry`
+
+The nodes among `found` wrapped as `Carrying` with the flags `setsOf` gives for the container `item` and the element; anything else is left as it is.
+
+### `packages/common/src/portable/project-values.ts::contentText`
+
+A node of a lexed kind that only a flag builds, read as the text of its content slot; any other value is left as it is.

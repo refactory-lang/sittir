@@ -90,6 +90,11 @@ export const templated = (structure: Readonly<Record<string, unknown>>, slot: st
 	return { ...structure, ...Object.fromEntries(holes.map((hole) => [hole, groups[hole]])) };
 };
 
+export const contentText = (item: unknown, contents: Readonly<Record<number, string>>): unknown => {
+	const accessor = hasKind(item) ? contents[item.$type] : undefined;
+	return accessor === undefined || !hasKind(item) ? item : (valueText(accessedValues(item, accessor)[0], () => undefined) ?? item);
+};
+
 export const leafText = (item: unknown, kinds: readonly number[]): unknown => (hasKind(item) && kinds.includes(item.$type) ? (nodeText(item) ?? item) : item);
 
 export const textsOf = (items: readonly unknown[], fixedText: (kind: number) => string | undefined): readonly string[] => items.flatMap((item) => valueText(item, fixedText) ?? []);
@@ -202,7 +207,7 @@ export const slotValue = (value: unknown, seat: (item: unknown) => unknown, list
 		return { found, many: seatMany || Array.isArray(found) };
 	};
 	const parts = Array.isArray(value) ? value.map(one) : [one(value)];
-	const found = Array.isArray(value) ? parts.flatMap((part) => asList(part.found)) : parts[0]!.found;
+	const found = Array.isArray(value) ? parts.flatMap((part) => [part.found].flat()) : parts[0]!.found;
 	const many = parts.some((part) => part.many);
 	if (found === undefined) return undefined;
 	if (!flat && Array.isArray(found)) return found.length === 0 ? undefined : found[0];
@@ -233,6 +238,36 @@ export const blockedBy = (node: object, held: readonly unknown[], readOnly: Read
 	)
 		? 'readOnly'
 		: undefined;
+};
+
+const meaningfulText = (item: object & { readonly $type: number }, meaning: Readonly<Record<number, readonly string[]>>): string => {
+	const facets = meaning[item.$type];
+	if (facets === undefined) return valueText(item, () => undefined) ?? '';
+	return facets
+		.map((facet) => {
+			const held = accessedValues(item, facet)[0];
+			return typeof held === 'string' ? held : (valueText(held, () => undefined) ?? '');
+		})
+		.join('');
+};
+
+export const lostIn = (items: unknown, numbered: boolean, meaning: Readonly<Record<number, readonly string[]>>): boolean =>
+	asList(items).some((item) => (hasKind(item) ? meaningfulText(item, meaning) !== '' : typeof item === 'number' && numbered));
+
+export class Carrying {
+	constructor(
+		readonly element: { readonly $type: number },
+		readonly flags: readonly string[]
+	) {}
+}
+
+export const carry = (found: unknown, item: unknown, setsOf: (item: unknown, element: { readonly $type: number }) => readonly string[] | undefined): unknown => {
+	const one = (element: unknown): unknown => {
+		if (!hasKind(element)) return element;
+		const flags = setsOf(item, element);
+		return flags === undefined || flags.length === 0 ? element : new Carrying(element, flags);
+	};
+	return Array.isArray(found) ? found.map(one) : found === undefined ? undefined : one(found);
 };
 
 export const closerTexts = (items: readonly unknown[], closers: Readonly<Record<number, string>>): readonly (string | undefined)[] =>
