@@ -8,6 +8,7 @@
 
 - Codegen writes each grammar's portable layer as code: one typed function per vocabulary path that calls the grammar's strict builders, and one generated projection from a node's kind to its portable structure.
 - Nothing interprets a table at run time. The build table and the read table are the emitter's input inside codegen. They aren't shipped, and no run-time code walks them.
+- The generated modules may be large, as long as they tree-shake (the user, 2026-12-15: "I don't mind as long as we can tree shake"). Each is side-effect-free ESM: importing it registers, patches and builds nothing. So a bundle that never projects a node carries none of the projection, and a bundle test pins that. A bundle that projects keeps every arm, since any kind can arrive.
 - The portable engine is `createEngine(language, { api: 'portable' })`. It carries the generated `build` namespace, `parse(source)` (which returns the source's projection), `project(node)`, `render`, `kinds` and `is`.
 - The emitter is the compiler's first dogfooded consumer. It writes every node of the generated modules through the `@sittir/typescript` builders of the pinned build (`bootstrap.json`), never through strings.
 
