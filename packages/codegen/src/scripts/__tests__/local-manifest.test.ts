@@ -130,6 +130,15 @@ afterEach(() => {
 	vi.unstubAllEnvs();
 });
 
+describe("a grammar's tracked copy of an upstream scanner", () => {
+	it.each(['scanner.c', 'scanner.cc', 'common/scanner.h'])('changes the source when %s changes', (file) => {
+		write(`packages/python/${file}`, 'one');
+		const before = computeSourceHash(GRAMMAR, checkoutSource(repo));
+		write(`packages/python/${file}`, 'two');
+		expect(computeSourceHash(GRAMMAR, checkoutSource(repo))).not.toBe(before);
+	});
+});
+
 describe('the wasm toolchain the parsers are built with', () => {
 	it('changes the source, and not the upstream digest, when a toolchain is replaced by another version', () => {
 		const src = checkoutSource(repo);

@@ -28,7 +28,7 @@ describe('a built raw string whose content needs more hashes than Rust allows', 
 });
 
 describe('a read raw string keeps the hashes it was read with while its content fits them', () => {
-	it.each(['fn f() { let x = r##"a"##; }\n', 'fn f() { let x = br#"a"b"#; }\n'])('round-trips %j', (source) => {
+	it.each(['fn f() { let x = r##"a"##; }\n', 'fn f() { let x = br#"a"b"#; }\n', 'fn f() { let x = r#"  "#; }\n'])('round-trips %j', (source) => {
 		expect(rs.render(rs.parse(source)).toString()).toBe(source);
 	});
 });
@@ -45,7 +45,7 @@ describe('a hash run carried from a read', () => {
 });
 
 describe("a raw string's prefix reads as its member and builds back", () => {
-	it.each(['r"a"', 'br#"a"b"#', 'cr##"a"#b"##'])('%s', (source) => {
+	it.each(['r"a"', 'br#"a"b"#', 'cr##"a"#b"##', 'br"  lead"', 'r"\n\tlead"', 'r"  "'])('%j', (source) => {
 		const read = (rs.parse(`const X: &str = ${source};\n`) as unknown as {
 			statements(): readonly { value(): { prefix(): 'r' | 'br' | 'cr'; stringContent(): { $text(): string } } }[];
 		}).statements()[0]!.value();

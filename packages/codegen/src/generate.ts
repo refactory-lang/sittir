@@ -7,9 +7,9 @@ import { assertPackageBindingsFresh } from './bindings/module.ts';
 
 import { emitKindIdRust } from './emitters/kind-id-rust.ts';
 import { emitFieldIdRust } from './emitters/field-id-rust.ts';
-import { emitConfig } from './emitters/config.ts';
+import { configEmitInput } from './emitters/config.ts';
 import { grammarPackage, isStableGrammar, REPO_ROOT, type GrammarPackage } from './grammars.ts';
-import { emitDescriptor, emitIndex } from './emitters/index-file.ts';
+import { descriptorEmitInput, indexEmitInput } from './emitters/index-file.ts';
 import { buildNodeModel, printNodeModel } from './emitters/node-model.ts';
 import { accessorClassDiagnostics } from './compiler/model/accessor-classes.ts';
 import { leadEffectsOf } from './dsl/verbs/effects.ts';
@@ -18,11 +18,12 @@ import { readVocabulary } from './bindings/vocabulary.ts';
 import { grammarInput } from './bindings/input.ts';
 import { vocabularyDiagnostics } from './bindings/derive.ts';
 import { emitPortable } from './emitters/overlays/portable/index.ts';
-import { runPinned } from './bindings/read.ts';
+import { emitModule } from './bindings/read.ts';
+import type { EmitDiagnostic, EmitInputs, EmitModule, EmitRequest } from './emitters/inputs/index.ts';
 import type { PortableTypedOutput } from './emitters/overlays/portable/typed.ts';
-import { emitApi, emitRenderEngine, spelledTriviaBuilders } from './emitters/engine.ts';
+import { apiEmitInput, renderEngineEmitInput, spelledTriviaBuilders } from './emitters/engine.ts';
 import { rootKindIds } from './emitters/wrap.ts';
-import { emitBackend } from './emitters/grammar-runtime.ts';
+import { backendEmitInput } from './emitters/grammar-runtime.ts';
 import { emitAll } from './emitters/emit.ts';
 import type { RenderModuleBundle } from './emitters/render-module.ts';
 import { loadPackageIdTables } from './compiler/generated-metadata.ts';
@@ -91,6 +92,24 @@ export interface GenerateConfig {
 	compilation?: Compilation;
 	allowDiagnostics?: ReadonlySet<string>;
 	rederiveJoinSeams?: boolean;
+}
+
+export interface Emitted {
+	readonly text: string;
+	readonly diagnostics: readonly EmitDiagnostic[];
+}
+
+const emitMessage = ({ module, path, slot, message }: EmitDiagnostic): string => `${path === undefined ? module : `${path}${slot === undefined ? '' : `.${slot}`}`}: ${message}`;
+
+export async function emitGenerated<M extends EmitModule>(grammar: string, request: EmitRequest<M>): Promise<Emitted> {
+	const { text, diagnostics } = await emitModule(request);
+	const gaps = diagnostics.filter(({ code }) => code === 'emit-pinned-gap');
+	if (gaps.length > 0) {
+		const blocked = gaps.map((gap): GrammarDiagnostic => ({ scope: 'grammar', grammar, code: gap.code, severity: 'error', canProceed: false, message: emitMessage(gap) }));
+		throw new GrammarDiagnosticError(blocked, blocked);
+	}
+	if (text === undefined) throw new Error(`the emitter of ${request.module} returned no text and reported no pinned gap`);
+	return { text, diagnostics };
 }
 
 export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
@@ -184,9 +203,20 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 		const vocabularyRecords = routesInput === undefined ? [] : vocabularyDiagnostics(routesInput);
 		assertGatePasses(vocabularyRecords, undefined, cfg.allowDiagnostics);
 		const portable = routesInput === undefined ? undefined : emitPortable(routesInput, nodeMap, emitted.kindEntries, emitted.templates.bodies);
-		const portableModule = portable === undefined ? undefined : await runPinned('portableBuild', portable.emit);
+		const portableModule =
+			portable === undefined
+				? undefined
+				: await emitGenerated(cfg.grammar, { module: 'src/portable/build.ts', file: relative(REPO_ROOT, join(cfg.outputDir, 'portable', 'build.ts')), input: portable.emit });
+		const moduleText = async <M extends EmitModule>(module: M, path: string, input: EmitInputs[M]): Promise<string> =>
+			(await emitGenerated(cfg.grammar, { module, file: relative(REPO_ROOT, join(cfg.outputDir, path)), input })).text;
+		const [descriptor, index, config, reparseHosts] = await Promise.all([
+			moduleText('src/descriptor.ts', 'descriptor.ts', descriptorEmitInput({ grammar: cfg.grammar, nodeMap, portable: portable !== undefined })),
+			moduleText('src/index.ts', 'index.ts', indexEmitInput()),
+			moduleText('vitest.config.ts', join('..', 'vitest.config.ts'), configEmitInput({ grammar: cfg.grammar, stable: isStableGrammar(cfg.grammar) })),
+			emitted.reparseHosts === undefined ? undefined : moduleText('src/reparse-hosts.ts', 'reparse-hosts.ts', emitted.reparseHosts)
+		]);
 		const emitDiagnostics = (portableModule?.diagnostics ?? []).map(
-			({ code, path, slot, message }): GrammarDiagnostic => ({ scope: 'grammar', grammar: cfg.grammar, code, severity: 'warning', canProceed: true, message: `${path}${slot === undefined ? '' : `.${slot}`}: ${message}` })
+			(diagnostic): GrammarDiagnostic => ({ scope: 'grammar', grammar: cfg.grammar, code: diagnostic.code, severity: 'warning', canProceed: true, message: emitMessage(diagnostic) })
 		);
 		const portableDiagnostics = (portable?.pickDiagnostics ?? []).map(
 			({ code, path, kinds, holder, slot, arms, slots, text }): GrammarDiagnostic => ({
@@ -241,22 +271,32 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			);
 		}
 
+		const [renderEngine, api, backend] = await Promise.all([
+			moduleText('src/render-engine.ts', 'render-engine.ts', renderEngineEmitInput({ grammar: cfg.grammar, rootTypeName, rootTreeTypeName })),
+			moduleText(
+				'src/api.ts',
+				'api.ts',
+				apiEmitInput({
+					grammar: cfg.grammar,
+					rootTypeName,
+					rootTreeTypeName,
+					rootKinds: rootKindIds(nodeMap),
+					commentCoercer: defaultTriviaForm(nodeMap)?.coercer,
+					spelledTrivia: spelledTriviaBuilders(nodeMap),
+					portable: portable !== undefined
+				})
+			),
+			moduleText('src/backend.ts', 'backend.ts', backendEmitInput({ grammar: cfg.grammar }))
+		]);
+
 		const result: GeneratedFiles = {
-			renderEngine: emitRenderEngine({ grammar: cfg.grammar, rootTypeName, rootTreeTypeName }),
-			api: emitApi({
-				grammar: cfg.grammar,
-				rootTypeName,
-				rootTreeTypeName,
-				rootKinds: rootKindIds(nodeMap),
-				commentCoercer: defaultTriviaForm(nodeMap)?.coercer,
-				spelledTrivia: spelledTriviaBuilders(nodeMap),
-				portable: portable !== undefined
-			}),
-			backend: emitBackend({ grammar: cfg.grammar }),
+			renderEngine,
+			api,
+			backend,
 			types: emitted.types,
 			typesInternal: emitted.typesInternal,
 			kinds: emitted.kinds,
-			descriptor: emitDescriptor({ grammar: cfg.grammar, nodeMap, portable: portable !== undefined }),
+			descriptor,
 			templates: emitted.templates,
 			factories: emitted.factories,
 			factoriesRecords: emitted.factoriesRecords,
@@ -264,13 +304,13 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			builderNamespaceFiles: emitted.builderNamespaceFiles,
 			wrap: emitted.wrap,
 			utils: emitted.utils,
-			reparseHosts: emitted.reparseHosts,
+			reparseHosts,
 			from: emitted.from,
 			consts: emitted.consts,
 			options: emitted.options,
-			index: emitIndex(),
+			index,
 			tests: emitted.tests,
-			config: emitConfig({ grammar: cfg.grammar, stable: isStableGrammar(cfg.grammar) }),
+			config,
 			nodeModel,
 			portableNodeModel: portable?.nodeModel,
 			portable: portable?.surface,

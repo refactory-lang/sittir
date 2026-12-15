@@ -36,6 +36,7 @@ function makeMinimalFixture(): {
 			conflicts: [],
 			precedences: [],
 			word: null,
+			wordMatcher: undefined,
 			references: []
 		},
 		generatedIdTables: { fieldIds: new Map(), folds: new Map(),
@@ -164,6 +165,7 @@ describe('emitKindIdRust', () => {
 			conflicts: [],
 			precedences: [],
 			word: null,
+			wordMatcher: undefined,
 			references: []
 		};
 

@@ -8544,11 +8544,16 @@ Promotes a reference to a hidden separated-list rule and records the rewrite as 
 
 ### `packages/codegen/src/dsl/enrich.ts::getEnrichWordMatcher`
 
-Reads the word matcher an evaluated grammar carries under `ENRICH_WORD_MATCHER_KEY`. It is `undefined` when the value is not an object, or when the grammar carries no matcher.
+Reads the word matcher `enrich`'s result carries under `ENRICH_WORD_MATCHER_KEY`. It is `undefined` when the value is
+not an object, or carries no matcher, as every evaluated grammar does.
 
 ### `packages/codegen/src/dsl/enrich.ts::ENRICH_WORD_MATCHER_KEY`
 
-The key under which an evaluated grammar carries its word matcher: `'__enrichedWordMatcher__'`.
+The key under which `enrich`'s result carries the word matcher enrich compiled from the base it receives:
+`'__enrichedWordMatcher__'`. It is not enumerable, so a spread of the grammar drops it, and no evaluated grammar or
+stage carries it. The grammar's own matcher is `compiler/types.ts::RawGrammar::wordMatcher`, which `canonicalGrammar`
+compiles from the authored rules. The two are separate facts, the base's word rule and the authored grammar's, which
+the config may reauthor; the word-matcher pin test reads this key to hold them equal.
 
 ### `packages/codegen/src/dsl/enrich.ts::isEligibleFieldReferent`
 

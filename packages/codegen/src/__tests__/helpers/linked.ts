@@ -72,6 +72,7 @@ export function predictedRawGrammarOf(rules: Record<string, unknown>, supertypes
 		conflicts: [],
 		precedences: [],
 		word: null,
+		wordMatcher: undefined,
 		references: []
 	});
 }

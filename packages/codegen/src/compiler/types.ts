@@ -144,6 +144,7 @@ export interface RawGrammar {
 	readonly conflicts: string[][];
 	readonly precedences: PrecedenceEntry[][];
 	readonly word: string | null;
+	readonly wordMatcher: RegExp | undefined;
 	readonly reserved?: ReservedWordsets;
 	readonly fixedNameLiterals?: Readonly<Record<string, readonly string[]>>;
 	readonly fileTypes: readonly string[];
@@ -198,7 +199,7 @@ export interface EvaluationStages<G = RawGrammar> {
 	readonly enriched: StageEvaluation<G>;
 }
 
-export interface EvaluatedGrammar extends Omit<RawGrammar, 'ruleCatalog' | 'references' | 'stages' | 'fileTypes'> {
+export interface EvaluatedGrammar extends Omit<RawGrammar, 'ruleCatalog' | 'references' | 'stages' | 'fileTypes' | 'wordMatcher'> {
 	readonly protectedRuleNames?: readonly string[];
 	readonly stages?: EvaluationStages<EvaluatedGrammar>;
 }

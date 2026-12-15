@@ -13,7 +13,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-09-emitters-on-pinned-builders-design.md` (approved by the user, 2026-12-09).
 
-**Status:** Task 1 done (2026-12-10): its census is in Task 1 notes, and it added Task 22b. Task 22 is out: the vocabulary generator isn't migrated (the user, 2026-12-10, "Leave it out"). Tasks 2–24 open. Executor: sittir-implement, one task per PR unless a task says otherwise. They start once the model package plan's Part 2 merges (the user, 2026-12-11: "After model Part 2"), with that plan's Part 3 fitted in between them. Each PR ticks its task and this line.
+**Status:** Task 1 done (2026-12-10): its census is in Task 1 notes, and it added Task 22b. Task 22 is out: the vocabulary generator isn't migrated (the user, 2026-12-10, "Leave it out"). Task 5 done: the `emit` mode, with the portable build as its first module. Task 6 done: the four small modules. Task 7 done: the three engine modules. The other tasks from 2 on keep their own checkboxes. Executor: sittir-implement, one task per PR unless a task says otherwise. They start once the model package plan's Part 2 merges (the user, 2026-12-11: "After model Part 2"), with that plan's Part 3 fitted in between them. Each PR ticks its task and this line.
 
 ## Global Constraints
 
@@ -332,7 +332,7 @@ Scoped by Task 3's report: sittir-brainstorm adds one step per gap class here wh
 - [x] **Step 6: `_template_chars` takes a `$` that no `{` follows** (1,766 items in 18 files): the builder refuses the text of a template string such as `the $type tag`. The source was `renderAs`'s declaration of the external token in `packages/typescript/grammar.sittir.ts`, which excluded every `$`; it now excludes only a `$` that opens a substitution. The census reads the pinned build, so these items stay refused until the pin bumps; `packages/typescript/tests/template-chars-dollar.test.ts` is the red and the green.
 - [x] **Step 7: A `UseWildcard`'s arm group** (16 items): the parent's builder takes the arm as its argument, not under a key named for the group; the walker does that for a node whose only slot holds an arm. Eight of the sixteen items then render; the other eight reach `raw_string_literal_start.prefix: text must be a string: undefined`, a Rust raw string whose `prefix` is empty.
 - [x] **Step 8: Withdrawn** (the user, 2026-12-14: "Drop the step"). The walker can't take the wrapped-tree dispatch's place: it reads the pinned build in two grammars and returns text, and the dispatch's callers check the workspace's factories, whose factory-storage rows are baselined validator rows.
-- [ ] **Step 9: A raw string keeps its leading whitespace.** tree-sitter-rust's scanner skips whitespace before it scans `RAW_STRING_LITERAL_CONTENT`, so the content read from `br"  lead"` is `lead` and the rebuild writes `br"lead"`, another value. The fix scans a raw string's content before that skip, as a patch the rust grammar package carries. The patch path follows typescript's `common/scanner.h`. The package keeps a tracked copy of upstream's scanner, `packages/rust/scanner.c`, whose header names the upstream package and version it was copied from and lists each change, with its cause word and witness. `copyExternalScannerSources` takes the package's copy in place of upstream's when one exists. Gen refuses, naming both versions, when a tracked copy's header names a version other than the installed upstream's; that covers typescript's copy too. Upstream's package stays unpatched, because it is the judge every witness is read against. Red: a rust test that reads `br"  lead"` and rebuilds it equal. Owner: sittir-implement, after the model package's Part 4.
+- [x] **Step 9: A raw string keeps its leading whitespace.** tree-sitter-rust's scanner skips whitespace before it scans `RAW_STRING_LITERAL_CONTENT`, so the content read from `br"  lead"` is `lead` and the rebuild writes `br"lead"`, another value. The fix scans a raw string's content before that skip, as a patch the rust grammar package carries. The patch path follows typescript's `common/scanner.h`. The package keeps a tracked copy of upstream's scanner, `packages/rust/scanner.c`, whose header names the upstream package and version it was copied from and lists each change, with its cause word and witness. `copyExternalScannerSources` takes the package's copy in place of upstream's when one exists. Gen refuses, naming both versions, when a tracked copy's header names a version other than the installed upstream's; that covers typescript's copy too. Upstream's package stays unpatched, because it is the judge every witness is read against. Red: a rust test that reads `br"  lead"` and rebuilds it equal. Owner: sittir-implement, after the model package's Part 4.
 - [ ] **Step 10: A one-element tuple keeps its comma.** `(u8,)` rebuilds as `(u8)` and `let (y,)` as `let (y)`, which changes the type and the pattern. Types close with the vocabulary plan's Y18 row, part (3) (the user, 2026-12-13: "(a) (T) is type.parenthesized"; a one-element tuple keeps its comma). Patterns need the same row, `(p)` read as a parenthesized pattern (rustc's `PatKind::Paren`), an API row sittir-design brings to the user. Both reach the census at the pin bump that takes the vocabulary PR.
 
 
@@ -407,23 +407,25 @@ The portable build emitter moves in as its first module. `portable/build.ts` sta
   - It throws `GrammarDiagnosticError` with `emit-pinned-gap` (`severity: 'error'`, `canProceed: false`) when `text` is absent or any diagnostic has that code.
   - It returns the other diagnostics, which `generate()` reports as it reports the portable module's today.
 - Produces, in `packages/codegen/src/emitters/pinned/__tests__/support.ts`:
-  - `emitThroughPin<M extends EmitModule>(module: M, input: EmitInputs[M]): Promise<EmitOutput>`. It runs `emitInProcess` in a child process under `tsconfig.pinned.json`, as `ascii-text.test.ts` runs its probe.
+  - `emitThroughPin<M extends EmitModule>(module: M, input: EmitInputs[M]): EmitOutput`. It runs `emitInProcess` in a child process under `tsconfig.pinned.json` and waits for it (`spawnSync`), as `ascii-text.test.ts` runs its probe.
 
-- [ ] **Step 1: Write the failing memo tests.**
+- [x] **Step 1: Write the failing memo tests.**
   - Two reads with inputs `a` then `b` under one slot leave exactly one file in `<dir>/emit/`, and the second runs its `run`.
   - A third read with `b` returns the stored value without running. This covers Review Focus 4.
   - A read whose stored `reader` differs re-runs.
-- [ ] **Step 2: Write the failing emit-mode tests.**
+- [x] **Step 2: Write the failing emit-mode tests.**
   - `emitThroughPin('src/portable/build.ts', <a small PortableEmitInput>)` returns the text today's `portableBuild` mode returns for it.
   - An emitter that throws `PinnedGap` yields `{ diagnostics: [{ code: 'emit-pinned-gap', … }] }` with no `text`.
   - `generate()` for a grammar whose emit reports a gap rejects before `run-codegen.ts` writes any file (Review Focus 3).
-- [ ] **Step 2b: Keep the typescript red case.** `emitters/pinned/__tests__/builders.test-d.ts` moves with the directory. It still fails `pnpm run type-check:pinned-types` if its `@ts-expect-error` is removed: the misspelled slot is a type error under the pin.
-- [ ] **Step 3: Run them.** `pnpm exec vitest run packages/codegen/src/bindings packages/codegen/src/emitters/pinned`. Expected: FAIL.
-- [ ] **Step 4: Implement the Interfaces above.** Do the moves with `git mv` so history follows. The `readerDigest` entries are `pinned-reader.child.ts` and `emitters/pinned/index.ts`.
-- [ ] **Step 5: Gate.** As the recipe's step 8. Also, after two regenerations with an emitter edit between them, `scratchpad/bootstrap/<sha>/reads/emit/` holds one file per emitted output file.
-- [ ] **Step 6: Commit and PR.** `refactor(codegen): the emit mode, with the portable build as its first module`.
+- [x] **Step 2b: Keep the typescript red case.** `emitters/pinned/__tests__/builders.test-d.ts` moves with the directory. It still fails `pnpm run type-check:pinned-types` if its `@ts-expect-error` is removed: the misspelled slot is a type error under the pin.
+- [x] **Step 3: Run them.** `pnpm exec vitest run packages/codegen/src/bindings packages/codegen/src/emitters/pinned`. Expected: FAIL.
+- [x] **Step 4: Implement the Interfaces above.** Do the moves with `git mv` so history follows. The `readerDigest` entries are `pinned-reader.child.ts` and `emitters/pinned/index.ts`.
+- [x] **Step 5: Gate.** As the recipe's step 8. Also, after two regenerations with an emitter edit between them, `scratchpad/bootstrap/<sha>/reads/emit/` holds one file per emitted output file.
+- [x] **Step 6: Commit and PR.** `refactor(codegen): the emit mode, with the portable build as its first module`.
 
 ### Task 6: Small modules
+
+Done. The four modules' text changes in layout only, the renderer's defaults.
 
 The recipe, for:
 
@@ -438,6 +440,8 @@ Review Focus 1: a grammar without reparse hosts still writes no `reparse-hosts.t
 ### Task 7: The engine modules
 
 The recipe, for `src/render-engine.ts`, `src/api.ts` and `src/backend.ts` (`emitters/engine.ts::emitRenderEngine`, `emitApi`, `emitBackend`).
+
+Done. The pinned builders express all three; the generated text changes in layout only.
 
 ### Task 8: Consts and options
 

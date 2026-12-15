@@ -32,6 +32,7 @@ function bracesRaw(forms: RefineForm[], defaultName?: string): RawGrammar {
 		conflicts: [],
 		precedences: [],
 		word: null,
+		wordMatcher: undefined,
 		references: [],
 		refineForms: new Map([['braces', forms]]),
 		...(defaultName === undefined ? {} : { refineDefaults: new Map([['braces', defaultName]]) })

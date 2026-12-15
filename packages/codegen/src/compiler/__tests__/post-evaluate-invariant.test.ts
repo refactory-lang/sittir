@@ -134,6 +134,7 @@ describe('post-evaluate invariant', () => {
 				'conflicts',
 				'precedences',
 				'word',
+				'wordMatcher',
 				'reserved',
 				// The grammar package's file types, passed to evaluate and stamped on the raw grammar.
 				'fileTypes',

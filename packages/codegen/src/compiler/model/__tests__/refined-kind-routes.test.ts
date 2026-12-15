@@ -23,6 +23,7 @@ function rawWith(rules: Record<string, Rule<'evaluate'>>, refined: string, forms
 		conflicts: [],
 		precedences: [],
 		word: null,
+		wordMatcher: undefined,
 		references: [],
 		refineForms: new Map([[refined, forms]])
 	};
