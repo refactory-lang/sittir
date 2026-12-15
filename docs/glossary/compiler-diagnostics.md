@@ -601,13 +601,13 @@ body no longer derives the excluded form.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::WordGrammar`
 
-What a derivation reads from a grammar: its rules, its word rule and its reserved sets. The upstream side is the raw
+What a derivation reads from a grammar: its rules, its word rule, its word matcher (`RawGrammar::wordMatcher`) and its reserved sets. The upstream side is the raw
 stage, with upstream's own sets; the authored side is the evaluated grammar, whose sets are the ones its config
 declares, or its base's when it declares none.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::derivationOf`
 
-One side's `Derivation`: the grammar's rules, which symbols expand, the word, and each reserved set's words. A set's
+One side's `Derivation`: the grammar's rules, which symbols expand, the word and its matcher, and each reserved set's words. A set's
 words are its string members and the members naming a rule whose body is a string (`dsl/symbol-table.ts::reservedWordset`);
 a member with no literal text refuses nothing here, and `reserved-member-not-literal` reports it.
 

@@ -5309,8 +5309,8 @@ catalog and the reference list over the canonical rules. The predicted kind
 catalog (`predictKinds`) is taken from the evaluated rules before any of
 this, since canonicalization peels wrappers the parser's symbol table
 depends on. So are the empty choices (`emptyChoicesOf`, stamped as
-`emptyChoices`, with the ones the layer passes' rewrites annotate where they erased them), since the fold writes a blank in the same shape. Every
-stage goes through here too, so each carries its own stamp.
+`emptyChoices`, with the ones the layer passes' rewrites annotate where they erased them), since the fold writes a blank in the same shape. The grammar's word matcher is compiled here, once, from the canonical rules (`RawGrammar::wordMatcher`). Every
+stage goes through here too, so each carries its own stamp and its own matcher.
 
 The orphan pass removes the rules wire pre-registered for a placeholder that
 never deposited, and any other rule nothing reaches (`util/reachable-rules.ts::pruneOrphanedRules`).
