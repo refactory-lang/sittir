@@ -558,13 +558,14 @@ Line numbers are at 7023fd1a8. The rows edit `bindings.scm` only.
 
 **Files:**
 - Modify: `packages/codegen/src/bindings/module.ts` (`printBindingsModule`, `editEntries`; delete `renamesData` and the `renames` export)
+- Modify: `packages/codegen/src/dsl/verbs/rename.ts` (`applyRename`: the rename carries down to the kind's variants)
 - Modify: `packages/codegen/src/bindings/grammar-bindings.ts` (`deriveGrammarBindings`: report refused renames; `sameShapeAs`: a member's count tells two kinds apart)
 - Modify: `packages/tools/src/inventory/index.ts` (`bindingsModule`: check captures against the derivation's result)
 - Modify: `docs/glossary/bindings.md`, `docs/glossary/packages-tools-src-inventory.md` (the entries for every symbol changed)
 - Test: `packages/codegen/src/bindings/__tests__/grammar-bindings.test.ts`, `packages/codegen/src/bindings/__tests__/round-trip.test.ts`
 
 **Interfaces:**
-- Produces: the generated layer's `edits` carry `{ [baseKind]: { '.': rename(boundName) } }` for every accepted rename. `GrammarBindings.renames` stays the derivation's output. `GrammarBindings.refusedRenames: readonly { kind: string; to: string; reason: 'merge' | 'start-rule' | 'factory-inline' | 'hiddenness' }[]`, printed by the inventory report.
+- Produces: the generated layer's `edits` carry `{ [baseKind]: { '.': rename(boundName) } }` for every accepted rename, and each rename carries down to the kind's variants the layer doesn't rename itself (Step 3b). `GrammarBindings.renames` stays the derivation's output. `GrammarBindings.refusedRenames: readonly { kind: string; to: string; reason: 'merge' | 'start-rule' | 'factory-inline' | 'hiddenness' }[]`, printed by the inventory report.
 
 **Ruled: a list member and a single member of one name don't merge** (the user, 2026-12-07, taking design's proposal). Until Step 3, `sameShapeAs` compares only the member names a kind supplies, not whether a member holds a list.
 - **The case** (engine-api, 2026-12-05). Typescript's statement `lexical_declaration` and the `for…in` head's `for_declaration_let_const_kind` both supply `kind`, `declarators` and the `terminator` option, so they merge under one name. But `declarators` is a list on the statement and one `for_binding` on the head.
@@ -578,6 +579,9 @@ Line numbers are at 7023fd1a8. The rows edit `bindings.scm` only.
 - [ ] **Step 1: Failing tests.** In `grammar-bindings.test.ts`: `it('a derived kind rename is a rename entry in the generated layer')`, asserting the printed module holds `rename('variable_declaration')` under `lexical_declaration` and no `export const renames`; `it('a rename onto a kind another rename already gives is refused as a merge')`, on two naming claims of one path, asserting the second appears in `refusedRenames` with `reason: 'merge'` and keeps its base name. typescript's header kinds are placed claims, pinned by the `for` header branch's test, which keeps passing.
 - [ ] **Step 2:** Run them; they fail.
 - [ ] **Step 3:** Implement. `printBindingsModule` writes each accepted rename as a `rename` entry beside the patch sets; `deriveGrammarBindings` checks each rename against `applyRename`'s refusals before printing it and records the refused ones.
+- [ ] **Step 3b: A rename carries down to the kind's variants** (the user, 2026-12-15: "Cascade; a claim wins"). In `verbs/rename.ts::applyRename`, each variant of the renamed kind takes the new name followed by its own label, at every level, unless the layer renames that variant itself; a claimed variant's rename entry is that case. A carried name the grammar already has is refused as a merge, as the kind's own rename is.
+  - Failing tests first, in the rename verb's suite: `it('a rename carries down to the kind\'s unclaimed variants at every level')`, on a kind with a variant that has a variant of its own, asserting both nested names and that the old names are blank rules; `it('a variant the layer renames itself keeps that name')`; `it('a carried variant name the grammar already has is refused as a merge')`.
+  - Not checked: where a variant's parent and label are recorded for the verb to read, and whether every variant's name is its parent's followed by its label. If either fails, send brainstorm the cases before choosing a mechanism.
 - [ ] **Step 4: The start rule.** If every grammar's start rule lands in `refusedRenames` (`reason: 'start-rule'`), stop and send brainstorm the three cases and what keeping or renaming the start rule needs; the maintainer rules before Task 3. Don't work around the refusal.
 - [ ] **Step 5: Inventory in one pass.** Failing test: a capture that renames a field passes `bindings-inventory --check` without a prior regen. Make the inventory check captures against `deriveGrammarBindings`'s result, not the last generated grammar's fields. Run; it passes.
 - [ ] **Step 6:** Tests pass; `missing_docs` and `stale_docs` clean for the changed symbols; commit (pathspec).
