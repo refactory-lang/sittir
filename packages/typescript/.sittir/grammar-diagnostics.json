@@ -17,6 +17,69 @@
   {
     "scope": "grammar",
     "grammar": "typescript",
+    "code": "rule-cause-witness-derived",
+    "severity": "error",
+    "ownerKind": "primary_expression",
+    "message": "rules: 'primary_expression' is declared reauthored('rejects-valid-syntax') but for witness 0 ('x = using / b;\n'), upstream 'primary_expression' already derives the witness form. The witness must be a form the upstream rule does not derive",
+    "canProceed": false,
+    "details": {
+      "cause": "rejects-valid-syntax",
+      "witness": {
+        "text": "x = using / b;\n",
+        "form": [
+          "using"
+        ],
+        "kind": "primary_expression"
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "rule-cause-witness-derived",
+    "severity": "error",
+    "ownerKind": "_lhs_expression",
+    "message": "rules: '_lhs_expression' is declared reauthored('rejects-valid-syntax') but for witness 0 ('x = using / b;\n'), upstream 'primary_expression' already derives the witness form. The witness must be a form the upstream rule does not derive",
+    "canProceed": false,
+    "details": {
+      "cause": "rejects-valid-syntax",
+      "witness": {
+        "text": "x = using / b;\n",
+        "form": [
+          "using"
+        ],
+        "kind": "primary_expression"
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "rule-cause-witness-derived",
+    "severity": "error",
+    "ownerKind": "member_expression",
+    "message": "rules: 'member_expression' is declared reauthored('rejects-valid-syntax') but for witness 0 ('a?.for;'), upstream 'member_expression' already derives the witness form. The witness must be a form the upstream rule does not derive",
+    "canProceed": false,
+    "details": {
+      "cause": "rejects-valid-syntax",
+      "witness": {
+        "text": "a?.for;",
+        "form": [
+          {
+            "symbol": "expression"
+          },
+          {
+            "symbol": "optional_chain"
+          },
+          "for"
+        ],
+        "kind": "member_expression"
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
     "code": "rule-reauthored-without-cause",
     "severity": "error",
     "ownerKind": "object_type",

@@ -29,6 +29,7 @@ function buildRawGrammar(rules: Record<string, unknown>, inline: string[] = [], 
 		conflicts: [],
 		precedences: [],
 		word: null,
+		wordMatcher: undefined,
 		references: []
 	};
 }

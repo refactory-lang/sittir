@@ -21,6 +21,7 @@ function raw(rules: Record<string, Rule<'evaluate'>>, extra: Partial<RawGrammar>
 		conflicts: [],
 		precedences: [],
 		word: null,
+		wordMatcher: undefined,
 		references: [],
 		...extra
 	};

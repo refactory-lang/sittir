@@ -35,6 +35,7 @@ import {
 } from '@sittir/model/rule-types';
 import { assertNever } from '../../polymorph-variant.ts';
 import { patternAccepts } from '../../types/runtime-shapes.ts';
+import { matchesWordShape } from '../../util/word-matcher.ts';
 import type { RawGrammar, ReservedWordsets } from '../types.ts';
 import { reservedWordset } from '../../dsl/symbol-table.ts';
 import { GLOBAL_WORDSET } from '../model/reserved-wordsets.ts';
@@ -66,6 +67,7 @@ type GrammarRules = Readonly<Record<string, Rule<'evaluate'>>>;
 interface WordGrammar {
 	readonly rules: GrammarRules;
 	readonly word?: string | null;
+	readonly wordMatcher: RegExp | undefined;
 	readonly reserved?: ReservedWordsets;
 }
 
@@ -78,6 +80,7 @@ interface Derivation {
 	readonly rules: GrammarRules;
 	readonly expands: (name: string) => boolean;
 	readonly word: string | undefined;
+	readonly wordMatcher: RegExp | undefined;
 	readonly reserved: ReadonlyMap<string, ReadonlySet<string>>;
 }
 
@@ -232,9 +235,9 @@ export function diagnoseRuleCauses(input: RuleCausesInput): GrammarDiagnostic[] 
 	const { grammar, raw, enriched } = input;
 	const upstreamRules = input.upstream?.rules ?? {};
 	const nodeless = nodelessNamesOf(input.upstream ?? {});
-	const upstream = derivationOf(input.upstream ?? { rules: upstreamRules }, nodeless);
+	const upstream = derivationOf(input.upstream ?? { rules: upstreamRules, wordMatcher: undefined }, nodeless);
 	const authoredUnder = (reserved: ReservedWordsets | undefined): Derivation =>
-		derivationOf({ ...(input.authored ?? { rules: {} }), reserved }, (rule) => nodeless(rule) || !Object.hasOwn(upstreamRules, rule));
+		derivationOf({ ...(input.authored ?? { rules: {}, wordMatcher: undefined }), reserved }, (rule) => nodeless(rule) || !Object.hasOwn(upstreamRules, rule));
 	const authored = authoredUnder(input.authored?.reserved);
 	const collisions = (raw.whitespaceCollisions ?? []).map(({ name, site }) =>
 		blocking(grammar, 'whitespace-mint-collision', name, WHITESPACE_COLLISION_MESSAGES[site](name))
@@ -294,15 +297,17 @@ export function diagnoseRuleCauses(input: RuleCausesInput): GrammarDiagnostic[] 
 					: declaration.causes.map((declared) => judgeReauthored(grammar, enriched, name, declared, upstream, authored));
 		for (const diagnostic of diagnostics) if (diagnostic !== undefined) out.push(diagnostic);
 	}
-	for (const name of raw.undeclaredReserved ?? [])
+	for (const name of raw.undeclaredReserved ?? []) {
+		if (restatesUpstreamSet(authored.reserved.get(name), upstream.reserved.get(name))) continue;
 		out.push(
 			blocking(
 				grammar,
 				'rule-cause-missing',
 				name,
-				`reserved: '${name}' has a bare list. A reserved set narrows what the word reads: declare it with reauthored('accepts-invalid-syntax', witnesses, list)`
+				`reserved: '${name}' has a bare list that differs from upstream's. A reserved set that narrows what the word reads is declared with reauthored('accepts-invalid-syntax', witnesses, list)`
 			)
 		);
+	}
 	for (const [name, declaration] of Object.entries(raw.reservedCauses ?? {})) {
 		const others = input.upstream?.reserved ?? {};
 		const set = input.authored?.reserved?.[name];
@@ -334,6 +339,12 @@ export function diagnoseRuleCauses(input: RuleCausesInput): GrammarDiagnostic[] 
 	return out;
 }
 
+function restatesUpstreamSet(authored: ReadonlySet<string> | undefined, upstream: ReadonlySet<string> | undefined): boolean {
+	const words = authored ?? new Set<string>();
+	if (upstream === undefined) return words.size === 0;
+	return words.size === upstream.size && [...words].every((word) => upstream.has(word));
+}
+
 function judgeVocabulary(grammar: string, name: string, enriched: StageDiagnosis): GrammarDiagnostic | undefined {
 	if (!enriched.ruleNames.has(name)) return undefined;
 	return blocking(
@@ -350,38 +361,40 @@ function derivationOf(grammar: WordGrammar, expands: (name: string) => boolean):
 		rules: grammar.rules,
 		expands,
 		word: grammar.word ?? undefined,
+		wordMatcher: grammar.wordMatcher,
 		reserved: new Map(Object.keys(grammar.reserved ?? {}).map((wordset) => [wordset, new Set(reservedWordset(grammar.reserved, wordset, literals).words)]))
 	};
 }
 
-function derivesForm({ rules, expands, word, reserved }: Derivation, kind: string, form: readonly WitnessFormItem[]): boolean {
+function derivesForm({ rules, expands, word, wordMatcher, reserved }: Derivation, kind: string, form: readonly WitnessFormItem[]): boolean {
 	const reached = new Map<string, Set<number>>();
 	let visited = new Set<string>();
 	let grew = false;
-	const refuses = (name: string, item: WitnessFormItem | undefined, wordset: string): boolean =>
-		name === word && typeof item === 'string' && reserved.get(wordset)?.has(item) === true;
-	const ends = (node: Rule<'evaluate'>, at: number, wordset: string): number[] => {
+	const symbolEnds = (name: string, at: number, wordset: string, expanded: boolean): number[] => {
 		const item = form[at];
+		if (name === word && typeof item === 'string') return reserved.get(wordset)?.has(item) !== true && matchesWordShape(item, wordMatcher) ? [at + 1] : [];
+		const body = expanded ? rules[name] : undefined;
+		if (body === undefined) return [];
+		const key = `${name}@${at}`;
+		const known = reached.get(key) ?? new Set<number>();
+		reached.set(key, known);
+		if (visited.has(key)) return [...known];
+		visited.add(key);
+		for (const end of ends(body, at, GLOBAL_WORDSET)) {
+			if (known.has(end)) continue;
+			known.add(end);
+			grew = true;
+		}
+		return [...known];
+	};
+	const ends = (node: Rule<'evaluate'>, at: number, inherited: string): number[] => {
+		const item = form[at];
+		const wordset = node.reservedWordsets?.[0] ?? inherited;
 		switch (node.type) {
 			case STRING:
 				return item === node.value ? [at + 1] : [];
-			case SYMBOL: {
-				if (typeof item === 'object' && item.symbol === node.name) return [at + 1];
-				if (refuses(node.name, item, wordset)) return [];
-				const body = expands(node.name) || (node.name === word && typeof item === 'string') ? rules[node.name] : undefined;
-				if (body === undefined) return [];
-				const key = `${node.name}@${at}`;
-				const known = reached.get(key) ?? new Set<number>();
-				reached.set(key, known);
-				if (visited.has(key)) return [...known];
-				visited.add(key);
-				for (const end of ends(body, at, GLOBAL_WORDSET)) {
-					if (known.has(end)) continue;
-					known.add(end);
-					grew = true;
-				}
-				return [...known];
-			}
+			case SYMBOL:
+				return typeof item === 'object' && item.symbol === node.name ? [at + 1] : symbolEnds(node.name, at, wordset, expands(node.name));
 			case SEQ:
 				return node.members.reduce<number[]>(
 					(starts, member) => [...new Set(starts.flatMap((start) => ends(member, start, wordset)))],
@@ -432,9 +445,14 @@ function derivesForm({ rules, expands, word, reserved }: Derivation, kind: strin
 	do {
 		grew = false;
 		visited = new Set();
-		result = refuses(kind, form[0], GLOBAL_WORDSET) ? [] : ends(rules[kind]!, 0, GLOBAL_WORDSET);
+		result = symbolEnds(kind, 0, GLOBAL_WORDSET, true);
 	} while (grew);
 	return result.includes(form.length);
+}
+
+interface WitnessVerdict {
+	readonly code: string;
+	readonly reason: string;
 }
 
 function judgeWitnesses<W extends OtherKindWitness>(
@@ -444,20 +462,22 @@ function judgeWitnesses<W extends OtherKindWitness>(
 	cause: RuleCause,
 	witnesses: Witnesses<W> | undefined,
 	requirement: string,
-	judge: (witness: W) => string | undefined
+	judge: (witness: W) => string | WitnessVerdict | undefined
 ): GrammarDiagnostic | undefined {
-	const mismatch = (reason: string, witness?: W): GrammarDiagnostic =>
+	const mismatch = (reason: string, witness?: W, code = 'rule-cause-mismatch'): GrammarDiagnostic =>
 		blocking(
 			grammar,
-			'rule-cause-mismatch',
+			code,
 			name,
 			`${section}: '${name}' is declared reauthored('${cause}') but ${reason}. ${requirement}`,
 			{ cause, ...(witness === undefined ? {} : { witness }) }
 		);
 	if (witnesses === undefined || witnesses.length === 0) return mismatch('declares no witness');
 	for (const [index, witness] of witnesses.entries()) {
-		const reason = judge(witness);
-		if (reason !== undefined) return mismatch(`for witness ${index} ('${witness.text}'), ${reason}`, witness);
+		const verdict = judge(witness);
+		if (verdict === undefined) continue;
+		const { code, reason } = typeof verdict === 'string' ? { code: undefined, reason: verdict } : verdict;
+		return mismatch(`for witness ${index} ('${witness.text}'), ${reason}`, witness, code);
 	}
 	return undefined;
 }
@@ -509,7 +529,8 @@ function judgeValidSyntaxWitnesses(
 			: 'The witness must name the rule it is read as by upstream, another rule upstream declares',
 		(witness) => {
 			if (upstream.rules[witness.kind] === undefined) return `upstream declares no rule '${witness.kind}'`;
-			if (cause === 'rejects-valid-syntax') return derivesForm(upstream, witness.kind, witness.form) ? `upstream '${witness.kind}' already derives the witness form` : undefined;
+			if (cause === 'rejects-valid-syntax')
+				return derivesForm(upstream, witness.kind, witness.form) ? { code: 'rule-cause-witness-derived', reason: `upstream '${witness.kind}' already derives the witness form` } : undefined;
 			const { read } = witness as Partial<MisreadWitness>;
 			if (typeof read !== 'string' || read.length === 0) return 'it names no kind upstream reads it as';
 			if (read === witness.kind) return `it names '${read}', the witness kind, as what upstream reads it as`;
