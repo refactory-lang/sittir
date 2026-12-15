@@ -1,4 +1,4 @@
-import type { QueryPlan, QuerySlotEntry, QuerySubject } from '@sittir/types';
+import type { PortableBuildArm, PortableFact, PortableSlotRoute, QueryPlan, QuerySlotEntry, QuerySubject } from '@sittir/types';
 import type { PortableStep } from '@sittir/types';
 
 export interface ProjectionEntry {
@@ -7,7 +7,18 @@ export interface ProjectionEntry {
 	readonly refinedBy: readonly number[];
 }
 
+export interface ProjectionArm {
+	readonly path: string;
+	readonly kind: number;
+	readonly arm: PortableBuildArm;
+	readonly readable: readonly string[];
+	readonly flags: Readonly<Record<string, QueryPlan<QuerySubject>>>;
+	readonly facts: readonly PortableFact[];
+	readonly held: readonly PortableSlotRoute[];
+}
+
 export interface ProjectionEmitInput {
+	readonly arms: readonly ProjectionArm[];
 	readonly grammar: string;
 	readonly imports: { readonly values: string };
 	readonly querySlots: Readonly<Record<number, readonly QuerySlotEntry[]>>;

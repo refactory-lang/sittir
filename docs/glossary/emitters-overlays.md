@@ -520,3 +520,39 @@ The kinds a read entry's refinements take at a path: the entries of the same kin
 ### `packages/codegen/src/emitters/overlays/portable/exact.ts::exactSlotsOf`
 
 The exact set of each declared, non-flag slot of every vocabulary path the grammar reads or claims: the paths, texts, scalars and unmapped kinds the slot holds, and the raw arms with the reasons their kinds don't build back. A slot's kinds are those its read entries' routes reach at that path, narrowed by each entry's own tests (`guaranteedBy`). A base path's slot leaves out the kinds its entry's refinements take there (`refinedBy`), since the base never reads them. So typescript's `declaration.variable.name` holds only `identifier`, and `pattern.list` and `pattern.object` are `declaration.variable.pattern`'s. The grammar map types each slot from these sets.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionArm`
+
+One build arm the reader reads back: what a node of the arm's kind, inside one container kind, projects to.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionArm::path`
+
+The vocabulary path the arm reads as.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionArm::kind`
+
+The kind of the node read.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionArm::arm`
+
+The build table's arm: its slot routes, presets and flags.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionArm::readable`
+
+The flags the arm can build. A node setting any other flag is not read as this arm.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionArm::flags`
+
+The kind's flag plans, by flag.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionArm::facts`
+
+The facts the container spells for the node, in the order the bindings declare them.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionArm::held`
+
+The container's own slots beside the node it wraps, read into the node's structure.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEmitInput::arms`
+
+The arms to write a read function for.

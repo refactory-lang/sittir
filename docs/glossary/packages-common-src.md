@@ -2163,3 +2163,42 @@ The words a TextRef takes, from its head: 2 for a whole string, 4 for an extende
 
 The TextRef at word `at` of `words`, by the head split and reserved lengths the addon exports (`TextRefFormat`). It reads what the Rust codec (`arena::text_ref::TextRef::write`) writes; the two read the same shared fixture, `text-ref-forms.json`.
 
+### `packages/common/src/portable/project-values.ts::stepped`
+
+One step of a slot route: the node's slot by accessor, or by its storage key the way a stored-slot read hydrates it. `undefined` when the value stepped from is not a node.
+
+### `packages/common/src/portable/project-values.ts::asList`
+
+A slot value as a list: the list itself, one item, or nothing.
+
+### `packages/common/src/portable/project-values.ts::oneOf`
+
+The one value of a slot that holds one: a list's first item, else the value.
+
+### `packages/common/src/portable/project-values.ts::presentValue`
+
+A slot value, or `undefined` for a null or an empty list, which a read leaves out.
+
+### `packages/common/src/portable/project-values.ts::through`
+
+The values a container holds, reached along the first key path whose head the node reads. A list on the way is walked item by item, and an item without the next key is kept as it is. It asks by reading the key, not by testing for a property: a list node's slots are registered readers, so `in` answers false for a slot that reads.
+
+### `packages/common/src/portable/project-values.ts::leafText`
+
+A node of one of the leaf kinds as its text, where the text matches the leaf's pattern; anything else unchanged.
+
+### `packages/common/src/portable/project-values.ts::spelledToken`
+
+A token of the given kind, as a kind id or a node, as its text; anything else unchanged.
+
+### `packages/common/src/portable/project-values.ts::textsOf`
+
+The texts of the values that have one.
+
+### `packages/common/src/portable/project-values.ts::sameText`
+
+Whether two text lists each hold one text and it is the same.
+
+### `packages/common/src/portable/project-values.ts::factAt`
+
+A held fact as the structure records it: the index of the container item that spells it, with its spelling when exactly one text spells it. `undefined` when no item does.
