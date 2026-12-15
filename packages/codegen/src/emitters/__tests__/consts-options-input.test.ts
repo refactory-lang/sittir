@@ -6,7 +6,9 @@ import { grammarPackage } from '../../grammars.ts';
 import { loadPackageIdTables } from '../../compiler/generated-metadata.ts';
 import { formatSource } from '../../run-codegen.ts';
 import type { AssembledNonterminal } from '../../compiler/model/node-map.ts';
-import { bitflagEnumsOf, constsEmitInput, constsText } from '../consts.ts';
+import { bitflagEnumsOf, constsEmitInput } from '../consts.ts';
+import { bootstrapDir, isBootstrapped } from '../../bootstrap/bootstrap.ts';
+import { emitThroughPin } from '../pinned/__tests__/support.ts';
 
 const binding = (constName: string, values: readonly string[], extra: { kind?: string; nonEmptyRepeat?: boolean } = {}) => ({
 	kind: extra.kind ?? 'modifiers',
@@ -45,6 +47,6 @@ describe('constsEmitInput', () => {
 		expect(input.interiors.map(({ kind }) => kind)).toEqual(['comment', 'escape_sequence']);
 		expect(input.bitflags).toEqual([]);
 		const committed = readFileSync(join(pkg.dir, 'src', 'consts.ts'), 'utf8');
-		expect(await formatSource('src/consts.ts', constsText(input))).toBe(committed);
+		if (isBootstrapped(bootstrapDir())) expect(await formatSource('src/consts.ts', emitThroughPin('src/consts.ts', input).text!)).toBe(committed);
 	}, 120_000);
 });

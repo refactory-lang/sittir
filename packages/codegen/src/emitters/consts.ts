@@ -1,4 +1,3 @@
-import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { storageNodeOf, type AssembledNonterminal } from '../compiler/model/node-map.ts';
 
@@ -22,37 +21,6 @@ export function constsEmitInput(config: EmitConstsConfig): ConstsEmitInput {
 		innerKinds: [...innerKinds(config)].sort(compareOrdinal),
 		bitflags: bitflagEnumsOf(collectBitflagBindings(nodeMap))
 	};
-}
-
-export function constsText(input: ConstsEmitInput): string {
-	const lines: string[] = [GENERATED_HEADER, ''];
-
-	if (input.interiors.length > 0) {
-		lines.push("import type { TokenInterior } from '@sittir/common/utils';");
-		lines.push('');
-		lines.push('/** Slot structure of every token whose lexed text carries literal affixes, flags or enums around its content. */');
-		lines.push('export const TOKEN_INTERIORS = {');
-		for (const interior of input.interiors) {
-			lines.push(`  ${asciiJson(interior.kind)}: ${asciiJson({ regex: interior.regex, slots: interior.slots })},`);
-		}
-		lines.push("} as const satisfies { readonly [kind: string]: TokenInterior };");
-		lines.push('');
-	}
-	lines.push('/** The kinds whose template renders an inner side, where an empty node of the kind holds its trivia. */');
-	lines.push(`export const INNER_SITES: ReadonlySet<string> = new Set<string>(${asciiJson(input.innerKinds)});`);
-	lines.push('');
-	if (input.bitflags.length > 0) {
-		lines.push('// Bitflag enums: ordered-unique literal sets per bitflag field');
-		for (const flags of input.bitflags) {
-			lines.push(`/** Bitflag set for \`${flags.kind}.${flags.field}\`. */`);
-			lines.push(`export enum ${flags.name} {`);
-			if (flags.none) lines.push('  None = 0,');
-			for (const member of flags.members) lines.push(`  ${member.name} = 1 << ${member.shift},`);
-			lines.push('}');
-			lines.push('');
-		}
-	}
-	return lines.join('\n');
 }
 
 export interface BitflagBinding {

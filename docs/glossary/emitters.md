@@ -102,11 +102,9 @@ read the third pass's rules.
 What `src/consts.ts` depends on: each lexed kind's interior (`TOKEN_INTERIORS`, sorted by kind), the kinds with an inner side (`INNER_SITES`, sorted: `$trivia.inner` writes only to a node of one of them), and one enum per bitflag field (`bitflagEnumsOf`), read by the generated `wrap.ts`, `factories/coerce.ts`, `utils.ts` and, through the imports `types.ts` builds with `resolveBitflagConstName`, the types. Kind names and ids are not repeated: `KIND_NAMES` and `TSKindId` in `types.ts` are their one source.
 
 
-### `packages/codegen/src/emitters/consts.ts::constsText`
+### `packages/codegen/src/emitters/pinned/consts.ts::emitConsts`
 
-`consts.ts` written from its emit input: `TOKEN_INTERIORS` typed by `TokenInterior`, `INNER_SITES`, and the bitflag enums, each with a `None` member only when the field's repeat may be empty (a non-empty repeat holding none would lie to the type system).
-
-
+Writes the generated `consts.ts` from the consts input through the pinned builders: the `TOKEN_INTERIORS` table (`as const satisfies` an index signature of `TokenInterior`, with the `TokenInterior` type import only when a token has an interior), the `INNER_SITES` set of kinds whose template renders an inner side, and one `export enum` per bitflag field (`None = 0` first when the set may be empty, then each member as `1 << shift`). A regular expression and every string go through `stringOf`, so a character past ASCII stays a `\u` escape in the written text.
 ### `packages/codegen/src/emitters/consts.ts::BitflagBinding`
 
 A bitflag field of a kind, with the const name it takes (the bare name, or the kind-prefixed one when two fields share it) and its keyword values, in order.
