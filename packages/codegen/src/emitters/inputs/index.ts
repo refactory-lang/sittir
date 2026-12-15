@@ -1,8 +1,13 @@
 import type { PortableBuildTable } from '@sittir/types';
 import type { PortableEmitCode, PortableEmitInput } from './portable-build.ts';
+import type { ConfigEmitInput, DescriptorEmitInput, IndexEmitInput, ReparseHostsEmitInput } from './small-modules.ts';
 
 export interface EmitInputs {
 	'src/portable/build.ts': PortableEmitInput<PortableBuildTable>;
+	'vitest.config.ts': ConfigEmitInput;
+	'src/index.ts': IndexEmitInput;
+	'src/descriptor.ts': DescriptorEmitInput;
+	'src/reparse-hosts.ts': ReparseHostsEmitInput;
 }
 
 export type EmitModule = keyof EmitInputs;

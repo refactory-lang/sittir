@@ -6542,10 +6542,6 @@ The keyword an alias envelope displays, as its content reference and text: the a
 
 What `vitest.config.ts` depends on: whether the grammar is stable.
 
-### `packages/codegen/src/emitters/config.ts::configText`
-
-Per-package `vitest.config.ts`: test include/env plus `resolve.alias` from `sourceAliases()`, which maps every workspace package's `exports` entry to its `src/` file — package-scoped test runs resolve to source, never to a stale `dist/` build. `passWithNoTests` is emitted only for a grammar that is not stable (`isStableGrammar`), so a freshly bootstrapped grammar with no tests yet runs clean while a stable package fails if its tests go missing.
-
 ### `packages/codegen/src/emitters/is.ts::kindPredicate`
 
 The signature of a guard that narrows to one kind: it takes a node or a bare kind id, and narrows the node arms to the kind. Per-kind guards and node variant guards share it.
@@ -8274,17 +8270,9 @@ Each kind that takes a bare input on the loose surface also carries `bareAccepts
 
 Nothing: every grammar writes the same `index.ts`.
 
-### `packages/codegen/src/emitters/index-file.ts::indexText`
-
-The grammar's `index.ts`: the descriptor module (`descriptorText`) as the default export (`export * as default`), so `import rust from '@sittir/rust'` is that module's namespace, with its values and its types under one name, and the descriptor's types again by name. It depends on nothing but the file layout.
-
 ### `packages/codegen/src/emitters/index-file.ts::descriptorEmitInput`
 
 What `descriptor.ts` depends on: the grammar's name, its language API type's name, the model's file types, and, for a bound grammar, the specifier of its portable surface.
-
-### `packages/codegen/src/emitters/index-file.ts::descriptorText`
-
-The grammar's `descriptor.ts`, the language descriptor. A namespace cannot merge with a `const`, so the descriptor is a module: its values are `name`, `fileTypes` (the model's file types, an empty list for a grammar with none), `kinds` (the grammar's `TSKindId`; a bound grammar's adds `portable`, the shared portable kinds typed by its `PortableKinds`), `is` (the grammar's guards, built by its `guardsWith` with the language's kind test against the module itself, `languageGuards`; a bound grammar's adds `portable`, the language's view of the portable guards, typed by its `PortableIs` and built by `languageGuards`' `shared` builder (`portableGuardsOf`), which reads a node of the language or a bare kind id of it and checks the language itself), `load`, which imports `./api.js` on demand, and `createEngine`, which imports `@sittir/common` on the first call and delegates to the one `createEngine` there. Its types are the grammar's types, its options, `IsGuards`, the language API type and `Engine`, the engine type for a surface. At import it loads only the kind-id module, the guards, `@sittir/common/language` and, for a bound grammar, `@sittir/common/portable` (the grammar's `portable.ts` is imported for its types only), so naming the language loads no factories, no wrap, no 824 KB types module and no native binding; `rust.is` and `rust.kinds` work before any engine exists, and every engine's `is` and `kinds` are these objects. The module checks itself against `Language` (`satisfies`).
 
 ### `packages/codegen/src/emitters/node-projection.ts::NodeLiteral::immediate`
 
@@ -12795,10 +12783,6 @@ What `minimalSlots` reads: the node map.
 
 The `reparseHosts` block with its defaults resolved (`REPARSE_HOST_PRIORITY`, no gated kinds), or nothing for a grammar without one, which writes no `reparse-hosts.ts`.
 
-### `packages/codegen/src/emitters/reparse-hosts.ts::reparseHostsText`
-
-Writes the grammar's `reparseHosts` block as the generated `reparse-hosts.ts`: the host templates, the priority list and the gated kinds. A python expression host is written `_ = (…)`, because python allows a line break inside an expression only within brackets: a fragment read inside brackets, such as a `concatenated_string` whose strings sit on separate lines, is valid only in a bracketed context, and the parentheses supply it while the reparsed node at the fragment's offset is still the fragment.
-
 ### `packages/codegen/src/emitters/node-model.ts::printNodeModel`
 
 The text of `node-model.json5`, one node per line (`printRecordLines`). `generate` builds the record once (`buildNodeModel`), prints it, and hands the same record to the bindings' routes input.
@@ -14469,3 +14453,19 @@ The emit input of `src/descriptor.ts`. `portableSurface` is present where the gr
 ### `packages/codegen/src/emitters/inputs/small-modules.ts::ReparseHostsEmitInput`
 
 The emit input of `src/reparse-hosts.ts`, defaults resolved.
+
+### `packages/codegen/src/emitters/pinned/small-modules.ts::emitConfig`
+
+Per-package `vitest.config.ts`: test include/env plus `resolve.alias` from `sourceAliases()`, which maps every workspace package's `exports` entry to its `src/` file — package-scoped test runs resolve to source, never to a stale `dist/` build. `passWithNoTests` is emitted only for a grammar that is not stable (`isStableGrammar`), so a freshly bootstrapped grammar with no tests yet runs clean while a stable package fails if its tests go missing.
+
+### `packages/codegen/src/emitters/pinned/small-modules.ts::emitIndex`
+
+The grammar's `index.ts`: the descriptor module (`emitDescriptor`) as the default export (`export * as default`), so `import rust from '@sittir/rust'` is that module's namespace, with its values and its types under one name, and the descriptor's types again by name. It depends on nothing but the file layout.
+
+### `packages/codegen/src/emitters/pinned/small-modules.ts::emitDescriptor`
+
+The grammar's `descriptor.ts`, the language descriptor. A namespace cannot merge with a `const`, so the descriptor is a module: its values are `name`, `fileTypes` (the model's file types, an empty list for a grammar with none), `kinds` (the grammar's `TSKindId`; a bound grammar's adds `portable`, the shared portable kinds typed by its `PortableKinds`), `is` (the grammar's guards, built by its `guardsWith` with the language's kind test against the module itself, `languageGuards`; a bound grammar's adds `portable`, the language's view of the portable guards, typed by its `PortableIs` and built by `languageGuards`' `shared` builder (`portableGuardsOf`), which reads a node of the language or a bare kind id of it and checks the language itself), `load`, which imports `./api.js` on demand, and `createEngine`, which imports `@sittir/common` on the first call and delegates to the one `createEngine` there. Its types are the grammar's types, its options, `IsGuards`, the language API type and `Engine`, the engine type for a surface. At import it loads only the kind-id module, the guards, `@sittir/common/language` and, for a bound grammar, `@sittir/common/portable` (the grammar's `portable.ts` is imported for its types only), so naming the language loads no factories, no wrap, no 824 KB types module and no native binding; `rust.is` and `rust.kinds` work before any engine exists, and every engine's `is` and `kinds` are these objects. The module checks itself against `Language` (`satisfies`).
+
+### `packages/codegen/src/emitters/pinned/small-modules.ts::emitReparseHosts`
+
+Writes the grammar's `reparseHosts` block as the generated `reparse-hosts.ts`: the host templates, the priority list and the gated kinds. A python expression host is written `_ = (…)`, because python allows a line break inside an expression only within brackets: a fragment read inside brackets, such as a `concatenated_string` whose strings sit on separate lines, is valid only in a bracketed context, and the parentheses supply it while the reparsed node at the fragment's offset is still the fragment.
