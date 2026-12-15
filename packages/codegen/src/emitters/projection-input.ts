@@ -72,7 +72,7 @@ const containersOf = (table: PortableBuildTable): ProjectionEmitInput['container
 	return [...found.values()];
 };
 
-const slotFactsOf = async (grammar: string, outDir: string, sittirDir: string, rows: PortableRows): Promise<Pick<ProjectionEmitInput, 'hoisted' | 'single' | 'root'>> => {
+const slotFactsOf = async (grammar: string, outDir: string, sittirDir: string, rows: PortableRows): Promise<Pick<ProjectionEmitInput, 'hoisted' | 'single' | 'root' | 'kindNames'>> => {
 	const { nativeSlots } = (await importFresh(join(outDir, 'wrap.ts'))) as { nativeSlots: Readonly<Record<number, object>> };
 	const record = JSON.parse(readFileSync(join(sittirDir, NODE_MODEL_FILE), 'utf8')) as NodeModelRecord;
 	const nodes = new Map(resolvedModelNodes(record.nodes).map((node) => [node.kindId, node]));
@@ -83,18 +83,18 @@ const slotFactsOf = async (grammar: string, outDir: string, sittirDir: string, r
 		const slots = node !== undefined && 'slots' in node ? node.slots : [];
 		return [Number(kind), slots.flatMap((slot) => (slot.multiple ? [] : [slot.propertyName]))] as const;
 	});
-	return { hoisted: Object.fromEntries(Object.entries(nativeSlots).map(([kind, reads]) => [Number(kind), Object.keys(reads)])), single: Object.fromEntries(single), root };
+	return { hoisted: Object.fromEntries(Object.entries(nativeSlots).map(([kind, reads]) => [Number(kind), Object.keys(reads)])), single: Object.fromEntries(single), root, kindNames: Object.fromEntries(resolvedModelNodes(record.nodes).flatMap((node) => (node.kindId === undefined ? [] : [[node.kindId, node.kind] as const]))) };
 };
 
 const importFresh = (file: string): Promise<unknown> => import(`${pathToFileURL(file).href}?t=${Date.now()}`);
 
-export const projectionInputOf = async (grammar: string, outDir: string, sittirDir: string, natives: string): Promise<ProjectionEmitInput> => {
+export const projectionInputOf = async (grammar: string, outDir: string, sittirDir: string, natives: string, tableOf: (table: PortableBuildTable) => PortableBuildTable = (table) => table): Promise<ProjectionEmitInput> => {
 	const rows = ((await importFresh(join(outDir, PORTABLE_SURFACE_FILE))) as { rows: PortableRows }).rows;
-	const table = ((await importFresh(join(outDir, PORTABLE_TABLE_FILE))) as { build: PortableBuildTable }).build;
+	const table = tableOf(((await importFresh(join(outDir, PORTABLE_TABLE_FILE))) as { build: PortableBuildTable }).build);
 	return inputFrom(grammar, rows, table, await slotFactsOf(grammar, outDir, sittirDir, rows), natives);
 };
 
-const inputFrom = (grammar: string, rows: PortableRows, table: PortableBuildTable, facts: Pick<ProjectionEmitInput, 'hoisted' | 'single' | 'root'>, natives: string): ProjectionEmitInput => ({
+const inputFrom = (grammar: string, rows: PortableRows, table: PortableBuildTable, facts: Pick<ProjectionEmitInput, 'hoisted' | 'single' | 'root' | 'kindNames'>, natives: string): ProjectionEmitInput => ({
 	...facts,
 	arms: armsOf(rows, table),
 	containers: containersOf(table),
