@@ -559,7 +559,7 @@
           }
         ]
       },
-      "name": {
+      "path": {
         "multiple": false,
         "required": true,
         "types": [
@@ -1838,7 +1838,7 @@
     "type": "element_value_pair",
     "named": true,
     "fields": {
-      "key": {
+      "name": {
         "multiple": false,
         "required": true,
         "types": [
@@ -2969,7 +2969,7 @@
     "type": "marker_annotation",
     "named": true,
     "fields": {
-      "name": {
+      "path": {
         "multiple": false,
         "required": true,
         "types": [

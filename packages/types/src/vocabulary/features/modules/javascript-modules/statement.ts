@@ -5,8 +5,8 @@ export namespace Statement {
 	export interface Export<G extends GrammarMap, K extends Under<'statement.export'> = 'statement.export'> extends SubKindOf<V.Statement<G, K>> {
 		// claimed by t
 		readonly $path: K;
+		readonly attributes?: Slot<G, K, 'attributes', V.Attribute.Any<G>>[];
 		readonly declaration?: Slot<G, K, 'declaration', V.Declaration.Any<G> | V.Statement.Import.Alias<G>>;
-		readonly decorators?: Slot<G, K, 'decorators', V.Attribute.AnyWithExpression<G>>[];
 		readonly exportClause?: Slot<G, K, 'exportClause', V.Clause.Export<G> | V.Clause.Export.Namespace<G>>;
 		readonly name?: Slot<G, K, 'name', V.Identifier.Any<G>>;
 		readonly source?: Slot<G, K, 'source', V.Literal.String<G>>;

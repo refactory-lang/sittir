@@ -1010,7 +1010,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.functionExpression({
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never,
 				body: { $type: TSKindId.StatementBlock, statements: [] } as never
@@ -1022,7 +1022,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.functionExpression({
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never,
 				body: { $type: TSKindId.StatementBlock, statements: [] } as never
@@ -1038,7 +1038,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never,
 				body: { $type: TSKindId.StatementBlock, statements: [] } as never
@@ -1051,7 +1051,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never,
 				body: { $type: TSKindId.StatementBlock, statements: [] } as never
@@ -1066,7 +1066,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.generatorFunction({
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never,
 				body: { $type: TSKindId.StatementBlock, statements: [] } as never
@@ -1078,7 +1078,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.generatorFunction({
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never,
 				body: { $type: TSKindId.StatementBlock, statements: [] } as never
@@ -1094,7 +1094,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never,
 				body: { $type: TSKindId.StatementBlock, statements: [] } as never
@@ -1107,7 +1107,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never,
 				body: { $type: TSKindId.StatementBlock, statements: [] } as never
@@ -1157,7 +1157,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				body: TSKindId.Undefined as never,
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never
 			});
@@ -1508,25 +1508,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('decorator_member_expression', () => {
-		it('factory produces correct type', () => {
-			const node = ir.decoratorMemberExpression({
-				object: { $type: TSKindId.Identifier, text: 'test' } as never,
-				property: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			expect(node.$type).toBe(TSKindId.DecoratorMemberExpression);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.decoratorMemberExpression({
-				object: { $type: TSKindId.Identifier, text: 'test' } as never,
-				property: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
 	describe('decorator_call_expression', () => {
 		it('factory produces correct type', () => {
 			const node = ir.decoratorCallExpression({
@@ -1727,7 +1708,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 					name: { $type: TSKindId.Identifier, text: 'test' } as never,
 					parameters: ir.formalParametersElements({
 						$type: TSKindId.RequiredParameter,
-						decorators: [],
+						attributes: [],
 						name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 					} as never) as never
 				},
@@ -1742,7 +1723,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 					name: { $type: TSKindId.Identifier, text: 'test' } as never,
 					parameters: ir.formalParametersElements({
 						$type: TSKindId.RequiredParameter,
-						decorators: [],
+						attributes: [],
 						name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 					} as never) as never
 				},
@@ -1755,15 +1736,15 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('decorator_parenthesized_expression', () => {
 		it('factory produces correct type', () => {
-			const node = ir.decoratorParenthesizedExpression({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const node = ir.decoratorParenthesizedExpression(TSKindId.Undefined as never);
 			expect(node.$type).toBe(TSKindId.DecoratorParenthesizedExpression);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.decoratorParenthesizedExpression({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const node = ir.decoratorParenthesizedExpression(TSKindId.Undefined as never);
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
-			expect(rendered).toContain('test');
+			expect(rendered).toContain('undefined');
 		});
 	});
 
@@ -1937,7 +1918,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never,
 				body: { $type: TSKindId.StatementBlock, statements: [] } as never
@@ -1951,7 +1932,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never,
 				body: { $type: TSKindId.StatementBlock, statements: [] } as never
@@ -2001,7 +1982,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 					name: { $type: TSKindId.Identifier, text: 'test' } as never,
 					parameters: ir.formalParametersElements({
 						$type: TSKindId.RequiredParameter,
-						decorators: [],
+						attributes: [],
 						name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 					} as never) as never
 				},
@@ -2450,7 +2431,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.constructorType({
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never,
 				type: { $type: TSKindId.Identifier, text: 'test' } as never
@@ -2462,7 +2443,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.constructorType({
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never,
 				type: { $type: TSKindId.Identifier, text: 'test' } as never
@@ -2880,7 +2861,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.callSignature({
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never
 			});
@@ -2891,7 +2872,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.callSignature({
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never
 			});
@@ -3004,7 +2985,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.constructSignature({
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never
 			});
@@ -3015,7 +2996,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.constructSignature({
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never
 			});
@@ -3109,7 +3090,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.functionType({
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never,
 				returnType: { $type: TSKindId.Identifier, text: 'test' } as never
@@ -3121,7 +3102,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.functionType({
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never,
 				returnType: { $type: TSKindId.Identifier, text: 'test' } as never
@@ -3173,7 +3154,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				...[
 					{
 						$type: TSKindId.RequiredParameter,
-						decorators: [],
+						attributes: [],
 						name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 					} as never
 				]
@@ -3186,7 +3167,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				...[
 					{
 						$type: TSKindId.RequiredParameter,
-						decorators: [],
+						attributes: [],
 						name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 					} as never
 				]
@@ -3689,7 +3670,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 					name: { $type: TSKindId.Identifier, text: 'test' } as never,
 					parameters: ir.formalParametersElements({
 						$type: TSKindId.RequiredParameter,
-						decorators: [],
+						attributes: [],
 						name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 					} as never) as never,
 					body: { $type: TSKindId.StatementBlock, statements: [] } as never
@@ -3705,7 +3686,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 					name: { $type: TSKindId.Identifier, text: 'test' } as never,
 					parameters: ir.formalParametersElements({
 						$type: TSKindId.RequiredParameter,
-						decorators: [],
+						attributes: [],
 						name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 					} as never) as never,
 					body: { $type: TSKindId.StatementBlock, statements: [] } as never
@@ -3722,7 +3703,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never,
 				body: { $type: TSKindId.StatementBlock, statements: [] } as never
@@ -3770,7 +3751,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 					],
 					parameters: ir.formalParametersElements({
 						$type: TSKindId.RequiredParameter,
-						decorators: [],
+						attributes: [],
 						name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 					} as never) as never,
 					returnType: {
@@ -3800,7 +3781,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 					],
 					parameters: ir.formalParametersElements({
 						$type: TSKindId.RequiredParameter,
-						decorators: [],
+						attributes: [],
 						name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 					} as never) as never,
 					returnType: {
@@ -3824,7 +3805,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 					name: { $type: TSKindId.Identifier, text: 'test' } as never,
 					parameters: ir.formalParametersElements({
 						$type: TSKindId.RequiredParameter,
-						decorators: [],
+						attributes: [],
 						name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 					} as never) as never
 				})
@@ -4228,7 +4209,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never,
 				body: { $type: TSKindId.StatementBlock, statements: [] } as never
@@ -4242,7 +4223,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never,
 				body: { $type: TSKindId.StatementBlock, statements: [] } as never
@@ -4291,7 +4272,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never
 			});
@@ -4391,7 +4372,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 						name: { $type: TSKindId.Identifier, text: 'test' } as never,
 						parameters: ir.formalParametersElements({
 							$type: TSKindId.RequiredParameter,
-							decorators: [],
+							attributes: [],
 							name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 						} as never) as never,
 						body: { $type: TSKindId.StatementBlock, statements: [] } as never
@@ -4409,7 +4390,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 						name: { $type: TSKindId.Identifier, text: 'test' } as never,
 						parameters: ir.formalParametersElements({
 							$type: TSKindId.RequiredParameter,
-							decorators: [],
+							attributes: [],
 							name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 						} as never) as never,
 						body: { $type: TSKindId.StatementBlock, statements: [] } as never
@@ -4469,7 +4450,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 						name: { $type: TSKindId.Identifier, text: 'test' } as never,
 						parameters: ir.formalParametersElements({
 							$type: TSKindId.RequiredParameter,
-							decorators: [],
+							attributes: [],
 							name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 						} as never) as never
 					},
@@ -4572,7 +4553,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 						name: { $type: TSKindId.Identifier, text: 'test' } as never,
 						parameters: ir.formalParametersElements({
 							$type: TSKindId.RequiredParameter,
-							decorators: [],
+							attributes: [],
 							name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 						} as never) as never,
 						body: { $type: TSKindId.StatementBlock, statements: [] } as never
@@ -4590,7 +4571,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 						name: { $type: TSKindId.Identifier, text: 'test' } as never,
 						parameters: ir.formalParametersElements({
 							$type: TSKindId.RequiredParameter,
-							decorators: [],
+							attributes: [],
 							name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 						} as never) as never,
 						body: { $type: TSKindId.StatementBlock, statements: [] } as never
@@ -4618,7 +4599,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 						name: { $type: TSKindId.Identifier, text: 'test' } as never,
 						parameters: ir.formalParametersElements({
 							$type: TSKindId.RequiredParameter,
-							decorators: [],
+							attributes: [],
 							name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 						} as never) as never
 					},
@@ -4951,7 +4932,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never,
 				body: { $type: TSKindId.StatementBlock, statements: [] } as never
@@ -4964,7 +4945,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never,
 				body: { $type: TSKindId.StatementBlock, statements: [] } as never
@@ -5020,7 +5001,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never
 			});
@@ -5032,7 +5013,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never
 			});
@@ -5079,7 +5060,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never
 			});
@@ -5091,7 +5072,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never
 			});
@@ -5219,7 +5200,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.constructorDeclaration({
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never,
 				body: { $type: TSKindId.StatementBlock, statements: [] } as never
@@ -5231,7 +5212,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.constructorDeclaration({
 				parameters: ir.formalParametersElements({
 					$type: TSKindId.RequiredParameter,
-					decorators: [],
+					attributes: [],
 					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
 				} as never) as never,
 				body: { $type: TSKindId.StatementBlock, statements: [] } as never
@@ -5256,14 +5237,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('formal_parameters_elements_receiver', () => {
 		it('factory produces correct type', () => {
 			const node = ir.formalParametersElementsReceiver({
-				receiver: { $type: TSKindId.ReceiverParameterDeclaration, decorators: [] } as never
+				receiver: { $type: TSKindId.ReceiverParameterDeclaration, attributes: [] } as never
 			});
 			expect(node.$type).toBe(TSKindId.FormalParametersElementsReceiver);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.formalParametersElementsReceiver({
-				receiver: { $type: TSKindId.ReceiverParameterDeclaration, decorators: [] } as never
+				receiver: { $type: TSKindId.ReceiverParameterDeclaration, attributes: [] } as never
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);

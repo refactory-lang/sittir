@@ -72,7 +72,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly regex: Builders['buildRegex'];
 	readonly arguments: Builders['buildArguments'];
 	readonly decorator: Builders['buildDecorator'];
-	readonly decoratorMemberExpression: Builders['buildDecoratorMemberExpression'];
 	readonly decoratorCallExpression: Builders['buildDecoratorCallExpression'];
 	readonly classBody: Builders['buildClassBody'];
 	readonly formalParameters: Builders['buildFormalParameters'];
@@ -1397,7 +1396,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		regex: $at('buildRegex'),
 		arguments: $at('buildArguments'),
 		decorator: $at('buildDecorator'),
-		decoratorMemberExpression: $at('buildDecoratorMemberExpression'),
 		decoratorCallExpression: $at('buildDecoratorCallExpression'),
 		classBody: $at('buildClassBody'),
 		formalParameters: $at('buildFormalParameters'),

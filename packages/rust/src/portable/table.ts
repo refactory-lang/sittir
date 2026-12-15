@@ -373,7 +373,7 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'input',
+							name: 'value',
 							steps: [
 								{
 									key: 'input',
@@ -420,7 +420,7 @@ export const build: PortableBuildTable = {
 							}
 						},
 						{
-							name: 'input',
+							name: 'tokens',
 							steps: [
 								{
 									key: 'input',
@@ -57460,9 +57460,11 @@ export const build: PortableBuildTable = {
 		'Coroutines',
 		'Destructuring',
 		'DocComments',
+		'EnumMemberAttributes',
 		'Enumerations',
 		'ErrorPropagation',
 		'ExplicitReceivers',
+		'FieldAttributes',
 		'FieldsAndModifiers',
 		'ForEachTargets',
 		'ForeignFunctionInterface',

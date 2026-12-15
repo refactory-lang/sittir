@@ -21,13 +21,13 @@ export namespace Clause {
 		}
 	}
 	export namespace Import {
-		export interface Attribute<G extends GrammarMap, K extends Under<'clause.import.attribute'> = 'clause.import.attribute'> extends SubKindOf<V.Clause.Import<G, K>> {
+		export interface Attributes<G extends GrammarMap, K extends Under<'clause.import.attributes'> = 'clause.import.attributes'> extends SubKindOf<V.Clause.Import<G, K>> {
 			// claimed by t
 			readonly $path: K;
 			readonly elements?: Slot<G, K, 'elements', V.Element.Any<G>>[];
 		}
-		export namespace Attribute {
-			export interface Legacy<G extends GrammarMap, K extends Under<'clause.import.attribute.legacy'> = 'clause.import.attribute.legacy'> extends SubKindOf<V.Clause.Import.Attribute<G, K>> {
+		export namespace Attributes {
+			export interface Legacy<G extends GrammarMap, K extends Under<'clause.import.attributes.legacy'> = 'clause.import.attributes.legacy'> extends SubKindOf<V.Clause.Import.Attributes<G, K>> {
 				// claimed by t
 				readonly $path: K;
 			}

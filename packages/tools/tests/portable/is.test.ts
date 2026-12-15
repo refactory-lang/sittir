@@ -531,7 +531,6 @@ describe('portable is: typescript', async () => {
 		for (const [path, owned] of [
 			['expression.call', Function.prototype.call],
 			['declaration.member.signature.call', Function.prototype.call],
-			['attribute.call', Function.prototype.call],
 			['declaration.member.constructor', Function.prototype.constructor],
 			['type.function.constructor', Function.prototype.constructor]
 		] as const) {

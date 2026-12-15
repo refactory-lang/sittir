@@ -69,7 +69,9 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['Y23', 'fn f() {\n    let (..) = t;\n}\n', 'pattern.tuple', { elements: ['..'] }, []],
 	['Y23', 'fn f() {\n    let () = t;\n}\n', 'pattern.tuple', { elements: [] }, []],
 	['Y23', 'fn f(x: &u8) {\n    match x {\n        &(1 | 2) => {}\n        _ => {}\n    }\n}\n', 'pattern.reference.value', { pattern: { $path: 'pattern.parenthesized', pattern: { $path: 'pattern.or' } } }, []],
-	['Y19', 'impl Send for X {}\n', 'declaration.extension', { implements: 'Send', type: 'X', members: [] }, ['trait']]
+	['Y19', 'impl Send for X {}\n', 'declaration.extension', { implements: 'Send', type: 'X', members: [] }, ['trait']],
+	['Y7', '#[derive(Debug)]\nstruct S;\n', 'attribute', { path: 'derive', tokens: { tokens: ['Debug'] } }, ['input', 'value']],
+	['Y7', '#![inner]\n', 'attribute', { $flags: ['inner'], path: 'inner' }, ['input', 'tokens', 'value']]
 ];
 
 const refused: ReadonlyArray<readonly [row: string, source: string]> = [
@@ -123,6 +125,17 @@ describe.each(Object.entries(engines))('rust reads take the compiler names, and 
 
 	it.each(refused)('%s: %j is refused at parse, as rustc refuses it', (_row, source) => {
 		expect((engine.parse(source) as { $errors: readonly unknown[] }).$errors.length).toBeGreaterThan(0);
+	});
+
+	it("Y7: an attribute's value reads as an expression, and its build reads the same", async () => {
+		const { read: readOf, build } = await runtime;
+		const source = '#[a = "x"]\nfn f() {}\n';
+		const read = readOf(engine.parse(source) as never);
+		const [found] = readsAt(read, 'attribute');
+		expect(found).toMatchObject({ path: 'a', value: { $path: 'literal.string', elements: ['x'] } });
+		for (const member of ['input', 'tokens']) expect(found).not.toHaveProperty(member);
+		const built = String(engine.render(build(readOf(engine.parse(source) as never) as never) as never));
+		expect(readOf(engine.parse(built) as never)).toEqual(read);
 	});
 
 	it('Y14: a built or-pattern writes its cases without a leading bar', async () => {

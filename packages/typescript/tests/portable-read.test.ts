@@ -54,7 +54,7 @@ describe('the portable read', () => {
 
 	it('reads a static readonly field as a value with both flags, each set through the slot that holds its token, and builds it back', () => {
 		const field = (firstOf('class C { static readonly x = 1; }') as { readonly members: readonly unknown[] }).members[0];
-		expect(field).toEqual({ $path: 'declaration.member.field', $flags: ['static', 'readonly'], decorators: [], name: 'x', value: { $path: 'literal.number.integer', $value: 1 } });
+		expect(field).toEqual({ $path: 'declaration.member.field', $flags: ['static', 'readonly'], attributes: [], name: 'x', value: { $path: 'literal.number.integer', $value: 1 } });
 		expect(roundTrip('class C { static readonly x = 1; }')).toBe('class C {\n  static readonly x = 1;\n}\n');
 	});
 
@@ -114,7 +114,7 @@ describe('the portable read', () => {
 
 	it('reads a method decorator onto the method, and builds it back', () => {
 		const source = 'class C {\n  @d\n  m() {}\n}\n';
-		expect(firstOf(source)).toMatchObject({ members: [{ $path: 'declaration.member.method', name: 'm', decorators: ['d'] }] });
+		expect(firstOf(source)).toMatchObject({ members: [{ $path: 'declaration.member.method', name: 'm', attributes: [{ $path: 'attribute', path: 'd' }] }] });
 		expect(roundTrip(source)).toBe(source);
 	});
 
@@ -195,7 +195,7 @@ describe('the portable read', () => {
 		expect(typeOf('let b: import("./m").T;')).toEqual({ ...imported, qualifier: 'T' });
 		expect(typeOf('let c: import("./m").A.B;')).toEqual({ ...imported, qualifier: { $path: 'identifier.qualified', qualifier: 'A', name: 'B' } });
 		expect(typeOf('let d: typeof import("./m");')).toEqual({ $path: 'type.query', expression: imported });
-		expect(typeOf('let e: typeof import("./m", { with: {} });')).toEqual({ $path: 'type.query', expression: { ...imported, attributes: { $path: 'clause.import.attribute', elements: [] } } });
+		expect(typeOf('let e: typeof import("./m", { with: {} });')).toEqual({ $path: 'type.query', expression: { ...imported, attributes: { $path: 'clause.import.attributes', elements: [] } } });
 		for (const source of ['let a: import("./m");', 'let b: import("./m").T;', 'let c: import("./m").A.B;', 'let d: typeof import("./m");', 'let e: typeof import("./m", { with: {} });']) expect(roundTrip(source)).toBe(`${source}\n`);
 	});
 

@@ -16,7 +16,7 @@ export namespace Statement {
 			| string
 		>;
 		// r only
-		readonly attributes?: Slot<G, K, 'attributes', V.Clause.Import.Attribute.Any<G>>;
+		readonly attributes?: Slot<G, K, 'attributes', V.Clause.Import.Attributes.Any<G>>;
 		// t only
 		readonly importClause?: Slot<G, K, 'importClause', V.Clause.Import.Names<G>>;
 		// t only

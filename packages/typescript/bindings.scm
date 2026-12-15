@@ -116,7 +116,7 @@
 (public_field_definition_accessor (accessibility_modifier "public")) @declaration.member.property.public
 (public_field_definition_accessor abstract: "abstract") @declaration.member.property.signature.abstract
 (class_body_member_declaration (_) @element)
-(class_body_member_method (decorator)* @decorators (_) @element)
+(class_body_member_method (decorator)* @attributes (_) @element)
 (class_body_member_method_sig (_) @element)
 (lexical_declaration) @declaration.variable
 (lexical_declaration kind: "const") @declaration.variable.constant
@@ -311,8 +311,8 @@
 (import_specifier) @clause.import.specifier
 (import_specifier_name type_keyword: "type" @typeOnly)
 (import_specifier_as type_keyword: "type" @typeOnly)
-(import_attribute) @clause.import.attribute
-(import_attribute "assert") @clause.import.attribute.legacy
+(import_attribute) @clause.import.attributes
+(import_attribute "assert") @clause.import.attributes.legacy
 (import_attribute (import_attribute_elements item: (_) @elements))
 (import_alias) @statement.import.alias
 (namespace_export) @clause.export.namespace
@@ -437,9 +437,6 @@
 (class (class_heritage (class_heritage_extends_clause extends_clause: (_) @extends)))
 (class (class_heritage (class_heritage_extends_clause (implements_clause type: (_) @implements))))
 (class (class_heritage (implements_clause type: (_) @implements)))
-(decorator_member_expression) @attribute.member
-(decorator_call_expression) @attribute.call
-(decorator_parenthesized_expression) @attribute.parenthesized
 
 ; ── pattern ────────────────────────────────────────────────────────────────────
 (object_pattern) @pattern.object
@@ -506,7 +503,7 @@
 (infer_type) @type.infer
 (type_query) @type.query
 (import_type) @type.import
-(import_type_attributes) @clause.import.attribute
+(import_type_attributes) @clause.import.attributes
 (import_type_attributes (import_attribute_elements item: (_) @elements))
 ((import_type_attributes trailing_comma: _ @dropped) (#set! reason "a comma after the attributes is layout: tsc holds the same attributes without it"))
 (type_query_member_expression ".") @identifier.qualified
@@ -571,7 +568,22 @@
 (accessibility_modifier "public") @modifier.visibility.public
 
 ; ── attribute ──────────────────────────────────────────────────────────────────
-(decorator (_) @element)
+(decorator) @attribute
+(decorator expression: (identifier) @path)
+(decorator expression: (nested_identifier) @path)
+(decorator expression: (decorator_call_expression function: (_) @path))
+(decorator expression: (decorator_call_expression type_arguments: (_) @typeArguments))
+(decorator expression: (decorator_call_expression arguments: (arguments (_) @arguments)))
+(decorator expression: (decorator_parenthesized_expression expression: (_) @expression))
+(abstract_class_declaration decorator: (_) @attributes)
+(class decorator: (_) @attributes)
+(class_declaration decorator: (_) @attributes)
+(export_statement_default_declaration decorator: (_) @attributes)
+(optional_parameter decorator: (_) @attributes)
+(public_field_definition_accessor decorator: (_) @attributes)
+(public_field_definition_plain decorator: (_) @attributes)
+(required_parameter decorator: (_) @attributes)
+(setter_parameter decorator: (_) @attributes)
 
 ; ── comment ────────────────────────────────────────────────────────────────────
 (comment_block) @comment.block

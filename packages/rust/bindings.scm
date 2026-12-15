@@ -543,8 +543,8 @@
 (attribute_item (attribute) @element)
 (inner_attribute_item "!" @inner (attribute) @element)
 (attribute) @attribute
-(attribute input: (attribute_input value: (_) @input))
-(attribute input: (attribute_input arguments: (_) @input))
+(attribute input: (attribute_input value: (_) @value))
+(attribute input: (attribute_input arguments: (_) @tokens))
 
 ; ── comment ────────────────────────────────────────────────────────────────────
 (line_comment) @comment.line

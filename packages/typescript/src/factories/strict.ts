@@ -87,7 +87,6 @@ export {
 	buildUndefined,
 	buildArguments,
 	buildDecorator,
-	buildDecoratorMemberExpression,
 	buildDecoratorCallExpression,
 	buildClassBody,
 	buildFormalParameters,

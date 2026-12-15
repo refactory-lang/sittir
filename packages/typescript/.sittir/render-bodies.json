@@ -12,7 +12,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "decorator"
+			"name": "attributes"
 		},
 		{
 			"kind": "seam",
@@ -1306,7 +1306,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "decorator"
+			"name": "attributes"
 		},
 		{
 			"kind": "seam",
@@ -1480,7 +1480,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "decorator"
+			"name": "attributes"
 		},
 		{
 			"kind": "seam",
@@ -2099,36 +2099,6 @@
 			"field": "decorator_call_expression_after"
 		}
 	],
-	"decorator_member_expression": [
-		{
-			"kind": "seam",
-			"field": "decorator_member_expression_before"
-		},
-		{
-			"kind": "slot",
-			"name": "object"
-		},
-		{
-			"kind": "seam",
-			"field": "dot_before"
-		},
-		{
-			"kind": "text",
-			"text": "."
-		},
-		{
-			"kind": "seam",
-			"field": "dot_after"
-		},
-		{
-			"kind": "slot",
-			"name": "property"
-		},
-		{
-			"kind": "seam",
-			"field": "decorator_member_expression_after"
-		}
-	],
 	"decorator_parenthesized_expression": [
 		{
 			"kind": "seam",
@@ -2144,7 +2114,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "expression"
+			"name": "expression",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",
@@ -2551,7 +2525,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "decorator"
+			"name": "attributes"
 		},
 		{
 			"kind": "seam",
@@ -7146,7 +7120,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "decorator"
+			"name": "attributes"
 		},
 		{
 			"kind": "if",
@@ -7723,7 +7697,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "decorator"
+			"name": "attributes"
 		},
 		{
 			"kind": "if",
@@ -7895,7 +7869,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "decorator"
+			"name": "attributes"
 		},
 		{
 			"kind": "if",
@@ -8161,7 +8135,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "decorator"
+			"name": "attributes"
 		},
 		{
 			"kind": "if",
@@ -8342,7 +8316,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "decorator"
+			"name": "attributes"
 		},
 		{
 			"kind": "if",

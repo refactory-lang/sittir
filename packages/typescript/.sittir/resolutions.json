@@ -1,5 +1,5 @@
 {
-	"grammarHash": "345c0942c150e3a8c788b591a81faaf9023c7fc79c41e5f90aec24fe257411de",
+	"grammarHash": "179dded35c7a3ca7d761a61fa0be63284d79ae8f12bfabe05c1edb9a916d7731",
 	"resolutions": [
 		{"resolution":{"kind":"AddConflict","symbols":["_call_signature","constructor_type"]},"step":"upstream-declared","sourceChains":[["_call_signature"],["constructor_type"]],"conflict":{"symbolSequence":["'<'","'('","'new'","formal_parameters"],"lookahead":"'=>'","interpretations":["_call_signature","constructor_type"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["_call_signature","function_type"]},"step":"upstream-declared","sourceChains":[["_call_signature"],["function_type"]],"conflict":{"symbolSequence":["'<'","'('","formal_parameters"],"lookahead":"'=>'","interpretations":["_call_signature","function_type","function_type","function_type"]}},
@@ -67,9 +67,11 @@
 		{"resolution":{"kind":"AddConflict","symbols":["using_declaration","primary_expression"]},"step":"default","sourceChains":[["using_declaration"],["primary_expression"]],"conflict":{"symbolSequence":["'using'"],"lookahead":"'['","interpretations":["using_declaration","using_declaration","primary_expression"]}}
 	],
 	"bound": {
-		"grammarHash": "eca5604bf4ff26047906f072e9af296e8638fcb0c6e6d5a492451e59e0a05d2e",
+		"grammarHash": "77d1409b40cab6c9be18faa6af707d55d92212ea0afbddb815c2bdac825ac12e",
 		"resolutions": [
 			{"resolution":{"kind":"AddConflict","symbols":["_property_name","_method_definition_plain_class_body_member_method"]},"step":"default","sourceChains":[["_property_name"],["_method_definition_plain_class_body_member_method","method_definition_plain","method_definition"]],"conflict":{"symbolSequence":["'class'","'{'","'constructor'"],"lookahead":"'('","interpretations":["_property_name","_method_definition_plain_class_body_member_method"]}},
+			{"resolution":{"kind":"AddConflict","symbols":["class","_parameter_name_set_accessor_signature"]},"step":"default","sourceChains":[["class"],["_parameter_name_set_accessor_signature","_parameter_name"]],"conflict":{"symbolSequence":["'{'","'set'","_property_name","'('","decorator"],"lookahead":"'class'","interpretations":["class_repeat1","class_body_member_method_repeat1"]}},
+			{"resolution":{"kind":"AddConflict","symbols":["class_body_member_method","public_field_definition_plain","public_field_definition_accessor"]},"step":"default","sourceChains":[["class_body_member_method","_class_body_member"],["public_field_definition_plain","public_field_definition"],["public_field_definition_accessor","public_field_definition"]],"conflict":{"symbolSequence":["'class'","'{'","decorator"],"lookahead":"'declare'","interpretations":["class_repeat1","class_body_member_method_repeat1"]}},
 			{"resolution":{"kind":"AddConflict","symbols":["primary_expression","_parameter_name","_parameter_name_formal_parameter"]},"step":"default","sourceChains":[["primary_expression"],["_parameter_name"],["_parameter_name_formal_parameter"]],"conflict":{"symbolSequence":["'('","'readonly'"],"lookahead":"'('","interpretations":["primary_expression","_parameter_name","_parameter_name_formal_parameter"]}},
 			{"resolution":{"kind":"AddConflict","symbols":["primary_expression","_parameter_name_receiver"]},"step":"default","sourceChains":[["primary_expression"],["_parameter_name_receiver"]],"conflict":{"symbolSequence":["'('","this"],"lookahead":"','","interpretations":["primary_expression","_parameter_name_receiver"]}},
 			{"resolution":{"kind":"AddConflict","symbols":["primary_expression","primary_type","_parameter_name_receiver"]},"step":"default","sourceChains":[["primary_expression"],["primary_type"],["_parameter_name_receiver"]],"conflict":{"symbolSequence":["'<'","'('","'('","this"],"lookahead":"')'","interpretations":["primary_expression","primary_type","_parameter_name_receiver"]}},

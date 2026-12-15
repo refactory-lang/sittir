@@ -682,14 +682,6 @@ The async-await declaration of the vocabulary.
 
 The constructor of the async-await declaration.
 
-### `packages/types/src/vocabulary/features/decorators/declaration.ts::Declaration`
-
-The decorators declaration of the vocabulary.
-
-### `packages/types/src/vocabulary/features/decorators/declaration.ts::Declaration::Member::Constructor`
-
-The constructor of the decorators declaration.
-
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/declaration.ts::Declaration::Member::Constructor`
 
 The constructor of the parametric-polymorphism declaration.
@@ -878,9 +870,9 @@ The shape of a value that holds trivia side entries.
 
 Widens the slot input types of a factory signature, keyed by slot name.
 
-### `packages/types/src/vocabulary/features/attributes/clause.ts::Clause::Case`
+### `packages/types/src/vocabulary/features/rust-declarations/clause.ts::Clause::Case`
 
-The `Case` clause kind of the attributes feature.
+The match-arm clause of rust's declarations: an arm's `attributes`.
 
 ### `packages/types/src/vocabulary/features/complex-numbers/pattern.ts::Pattern::Complex`
 
@@ -1644,9 +1636,9 @@ The lambda member of the generic-lambda expression namespace.
 
 The `generic-lambdas` feature key of the generic-lambdas vocabulary.
 
-### `packages/types/src/vocabulary/features/attributes/declaration.ts::Declaration::Parameter`
+### `packages/types/src/vocabulary/features/attributes/field-attributes/declaration.ts::Declaration::Parameter`
 
-A parameter of a declaration in the vocabulary.
+A parameter's `attributes`, which typescript, rust and java hold.
 
 ### `packages/types/src/vocabulary/features/unicode-strings/index.ts::UnicodeStrings`
 
@@ -1776,13 +1768,93 @@ Asynchronous functions: a function suspends at `await` until the value it awaits
 
 Asynchronous programming: asynchronous functions and coroutines.
 
-### `packages/types/src/vocabulary/features/attributes/argument.ts::Argument`
+### `packages/types/src/vocabulary/features/rust-declarations/argument.ts::Argument`
 
-Argument variants of attributes: an argument with an `attributes` slot.
+Rust's argument holds `attributes`: an attribute on a closure's or function's argument.
 
 ### `packages/types/src/vocabulary/features/attributes/index.ts::Attributes`
 
 Attributes: annotations on a declaration that are not evaluated.
+
+### `packages/types/src/vocabulary/features/attributes/attribute.ts::Attribute`
+
+An attribute's `path`, its name. `@(g)` has none, so it is optional.
+
+### `packages/types/src/vocabulary/features/attributes/attribute-arguments/index.ts::AttributeArguments`
+
+The feature of an attribute's parsed argument list, `arguments`. Python, typescript and java hold it; rust's input is a token tree, which isn't parsed.
+
+### `packages/types/src/vocabulary/features/attributes/attribute-arguments/attribute.ts::Attribute`
+
+An attribute's `arguments`. An item may be an attribute itself, since a java element value may be an annotation (`@A(@B)`).
+
+### `packages/types/src/vocabulary/features/attributes/class-attributes/index.ts::ClassAttributes`
+
+The feature of `attributes` on a class, and on the constructor, methods and properties a class holds.
+
+### `packages/types/src/vocabulary/features/attributes/class-attributes/declaration.ts::Declaration`
+
+The declarations that hold `attributes` under the class attributes feature.
+
+### `packages/types/src/vocabulary/features/attributes/class-attributes/declaration.ts::Declaration::Type`
+
+The class declaration's `attributes`.
+
+### `packages/types/src/vocabulary/features/attributes/class-attributes/declaration.ts::Declaration::Member`
+
+The constructor's, method's and property's `attributes`.
+
+### `packages/types/src/vocabulary/features/attributes/field-attributes/index.ts::FieldAttributes`
+
+The feature of `attributes` on a field and on a parameter.
+
+### `packages/types/src/vocabulary/features/attributes/field-attributes/declaration.ts::Declaration`
+
+The declarations that hold `attributes` under the field attributes feature.
+
+### `packages/types/src/vocabulary/features/attributes/field-attributes/declaration.ts::Declaration::Member`
+
+The field's `attributes`.
+
+### `packages/types/src/vocabulary/features/attributes/enum-member-attributes/index.ts::EnumMemberAttributes`
+
+The feature of `attributes` on an enum's member and on a type parameter, which rust, java and C# hold and typescript doesn't.
+
+### `packages/types/src/vocabulary/features/attributes/enum-member-attributes/declaration.ts::Declaration`
+
+The declarations that hold `attributes` under the enum member attributes feature.
+
+### `packages/types/src/vocabulary/features/attributes/enum-member-attributes/declaration.ts::Declaration::Member`
+
+The enum member's `attributes`.
+
+### `packages/types/src/vocabulary/features/attributes/enum-member-attributes/declaration.ts::Declaration::TypeParameter`
+
+The type parameter's `attributes`.
+
+### `packages/types/src/vocabulary/features/decorators/index.ts::Decorators`
+
+The feature of an attribute whose content is an expression that is no name, which python and typescript hold: `@(a[0])`, `@buttons[0].clicked`.
+
+### `packages/types/src/vocabulary/features/decorators/attribute.ts::Attribute`
+
+An attribute's `expression`, held where the content is no name. A build writes typescript's parenthesized form.
+
+### `packages/types/src/vocabulary/features/typescript-types/index.ts::TypeScriptTypes`
+
+The area feature of typescript's types beside the shared ones: a decorator's call's type arguments.
+
+### `packages/types/src/vocabulary/features/typescript-types/attribute.ts::Attribute`
+
+An attribute's `typeArguments`, as `@f<T>(x)` holds them. C# spells a generic attribute's type arguments in its name instead.
+
+### `packages/types/src/vocabulary/features/python-declarations/declaration.ts::Declaration::Function`
+
+Python's function declaration: its `decorators` until its attributes take the shared shape, and its `doc`.
+
+### `packages/types/src/vocabulary/features/python-declarations/declaration.ts::Declaration::Type`
+
+Python's class declaration: its `decorators` until its attributes take the shared shape.
 
 ### `packages/types/src/vocabulary/features/block-comments/index.ts::BlockComments`
 
@@ -1956,11 +2028,11 @@ The async-blocks statement of the vocabulary.
 
 The block async-blocks adds beneath `statement.block`.
 
-### `packages/types/src/vocabulary/features/attributes/statement.ts::Statement`
+### `packages/types/src/vocabulary/features/rust-declarations/statement.ts::Statement`
 
-The attributes statement of the vocabulary.
+The statement aliases of rust's declarations.
 
-### `packages/types/src/vocabulary/features/attributes/statement.ts::Statement::Attribute`
+### `packages/types/src/vocabulary/features/rust-declarations/statement.ts::Statement::Attribute`
 
 The alias `statement.attribute`, of `attribute`: rust's inner attribute stands as a statement.
 
@@ -3120,9 +3192,9 @@ The `pattern.parenthesized` node: a pattern in parentheses, which binds as the p
 
 The `pattern.object.pair` node: one entry of a pattern that matches by key, binding what it finds under `key` to the pattern in `value`. Typescript's `{ a: x }` in a destructuring pattern reads it, and so does python's `"a": x` in a mapping pattern, `case {"a": x}:`, which holds its pairs as a dict expression holds its own. It belongs to the key-value-pairs feature, which python composes, rather than to destructuring. Its key takes `V.Pattern.AnyWithExpression | string`, as its value does, so python's number keys, negative or complex, fit without a slot whose type spells kinds of two sub-grammars.
 
-### `packages/types/src/vocabulary/features/modules/javascript-modules/clause.ts::Clause::Import::Attribute::Legacy`
+### `packages/types/src/vocabulary/features/modules/javascript-modules/clause.ts::Clause::Import::Attributes::Legacy`
 
-The `clause.import.attribute.legacy` node: an import attribute clause written with `assert` where the current form writes `with`, as in `import j from './a.json' assert { type: 'json' };`. It holds the same `elements` as `clause.import.attribute`. tsc still parses the older keyword, keeps which one was written, and reports that `with` replaced it (TS2880), so a reread source keeps its keyword.
+The `clause.import.attributes.legacy` node: an import attribute clause written with `assert` where the current form writes `with`, as in `import j from './a.json' assert { type: 'json' };`. It holds the same `elements` as `clause.import.attributes`. tsc still parses the older keyword, keeps which one was written, and reports that `with` replaced it (TS2880), so a reread source keeps its keyword.
 
 ### `packages/types/src/vocabulary/features/type-annotations/ambient-declarations/declaration.ts::Declaration::Module`
 

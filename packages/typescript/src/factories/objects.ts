@@ -3662,7 +3662,7 @@ export function objectArrayPattern$with$elements(this: WithMembers, ...args: unk
 }
 
 export function buildClass<
-	DecoratorsSlot extends T.Class.Config['decorators'],
+	AttributesSlot extends T.Class.Config['attributes'],
 	NameSlot extends T.Class.Config['name'],
 	TypeParametersSlot extends T.Class.Config['typeParameters'],
 	HeritageSlot extends T.Class.Config['heritage'],
@@ -3671,7 +3671,7 @@ export function buildClass<
 	config?: RefusingConfig<
 		Partial<T.Class.Config>,
 		{
-			decorators: DecoratorsSlot;
+			attributes: AttributesSlot;
 			name: NameSlot;
 			typeParameters: TypeParametersSlot;
 			heritage: HeritageSlot;
@@ -3681,8 +3681,8 @@ export function buildClass<
 ): T.Class.Bound;
 export function buildClass(config: Partial<T.Class.Config> = {}): T.Class.Bound {
 	currentHandle()?.admit?.(TSKindId.Class, [config]);
-	const _decorator = listStorage<NonNullable<T.Class['_decorator']>>(
-		wrapHoistedEach(config.decorators, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	const _attributes = listStorage<NonNullable<T.Class['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
 	);
 	const _name = rejectReservedText(config.name, 'Class.name', TSKindId.Identifier, _reservedWordset_global);
 	const _type_parameters = wrapHoisted(
@@ -3710,7 +3710,7 @@ export function buildClass(config: Partial<T.Class.Config> = {}): T.Class.Bound 
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'class', {
-			decorators: _decorator,
+			attributes: _attributes,
 			name: _name,
 			typeParameters: _type_parameters,
 			heritage: _heritage,
@@ -3718,14 +3718,14 @@ export function buildClass(config: Partial<T.Class.Config> = {}): T.Class.Bound 
 		});
 	const node = {
 		$type: TSKindId.Class as const,
-		_decorator,
+		_attributes,
 		_name,
 		_type_parameters,
 		_heritage,
 		_body,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		decorators: objectClass$decorators,
+		attributes: objectClass$attributes,
 		name: objectClass$name,
 		typeParameters: objectClass$typeParameters,
 		heritage: objectClass$heritage,
@@ -3743,7 +3743,7 @@ export function buildClass(config: Partial<T.Class.Config> = {}): T.Class.Bound 
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		decorators: objectClass$with$decorators,
+		attributes: objectClass$with$attributes,
 		name: objectClass$with$name,
 		typeParameters: objectClass$with$typeParameters,
 		heritage: objectClass$with$heritage,
@@ -3758,11 +3758,11 @@ function buildClass$with(node: Held, setter: string, args: readonly unknown[]): 
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.Class.Config;
 	switch (setter) {
-		case 'decorators':
+		case 'attributes':
 			return hoistedWith(
 				node,
-				'decorators',
-				'_decorator',
+				'attributes',
+				'_attributes',
 				'expression',
 				true,
 				undefined,
@@ -3773,9 +3773,9 @@ function buildClass$with(node: Held, setter: string, args: readonly unknown[]): 
 						args,
 						(
 							...values: Admit<
-								Extract<NonNullable<NonNullable<T.Class.Config>['decorators']>, readonly unknown[]>[number][]
+								Extract<NonNullable<NonNullable<T.Class.Config>['attributes']>, readonly unknown[]>[number][]
 							>
-						) => rebuilt(node, handle, () => buildClass({ ...config, decorators: restItems('decorators', values) }))
+						) => rebuilt(node, handle, () => buildClass({ ...config, attributes: restItems('attributes', values) }))
 					),
 				undefined,
 				(args: readonly never[]) =>
@@ -3868,9 +3868,9 @@ function buildClass$with(node: Held, setter: string, args: readonly unknown[]): 
 	}
 	throw new Error(`class has no $with.${setter}`);
 }
-const objectClass$decorators$hops: readonly HoistHop[] = [objectHop('expression', '_expression', false)];
-export function objectClass$decorators(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlots(this, '_decorator'), objectClass$decorators$hops, true);
+const objectClass$attributes$hops: readonly HoistHop[] = [objectHop('expression', '_expression', false)];
+export function objectClass$attributes(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlots(this, '_attributes'), objectClass$attributes$hops, true);
 }
 export function objectClass$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
@@ -3887,8 +3887,8 @@ const objectClass$body$hops: readonly HoistHop[] = [objectHop('members', '_membe
 export function objectClass$body(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return hoistRead(objectSlot(this, '_body'), objectClass$body$hops, true);
 }
-export function objectClass$with$decorators(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'decorators', args);
+export function objectClass$with$attributes(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'attributes', args);
 }
 export function objectClass$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
@@ -3904,7 +3904,7 @@ export function objectClass$with$body(this: WithMembers, ...args: unknown[]): un
 }
 
 export function buildClassDeclaration<
-	DecoratorsSlot extends T.ClassDeclaration.Config['decorators'],
+	AttributesSlot extends T.ClassDeclaration.Config['attributes'],
 	NameSlot extends T.ClassDeclaration.Config['name'],
 	TypeParametersSlot extends T.ClassDeclaration.Config['typeParameters'],
 	HeritageSlot extends T.ClassDeclaration.Config['heritage'],
@@ -3913,7 +3913,7 @@ export function buildClassDeclaration<
 	config: RefusingConfig<
 		T.ClassDeclaration.Config,
 		{
-			decorators: DecoratorsSlot;
+			attributes: AttributesSlot;
 			name: NameSlot;
 			typeParameters: TypeParametersSlot;
 			heritage: HeritageSlot;
@@ -3927,8 +3927,8 @@ export function buildClassDeclaration(
 	options?: T.ClassDeclaration.Options
 ): T.ClassDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.ClassDeclaration, [config]);
-	const _decorator = listStorage<NonNullable<T.ClassDeclaration['_decorator']>>(
-		wrapHoistedEach(config.decorators, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	const _attributes = listStorage<NonNullable<T.ClassDeclaration['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
 	);
 	const _name = rejectReservedText(config.name, 'ClassDeclaration.name', TSKindId.Identifier, _reservedWordset_global);
 	const _type_parameters = wrapHoisted(
@@ -3960,7 +3960,7 @@ export function buildClassDeclaration(
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'class_declaration', {
-			decorators: _decorator,
+			attributes: _attributes,
 			name: _name,
 			typeParameters: _type_parameters,
 			heritage: _heritage,
@@ -3969,7 +3969,7 @@ export function buildClassDeclaration(
 		});
 	const node = {
 		$type: TSKindId.ClassDeclaration as const,
-		_decorator,
+		_attributes,
 		_name,
 		_type_parameters,
 		_heritage,
@@ -3977,7 +3977,7 @@ export function buildClassDeclaration(
 		_terminator,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		decorators: objectClassDeclaration$decorators,
+		attributes: objectClassDeclaration$attributes,
 		name: objectClassDeclaration$name,
 		typeParameters: objectClassDeclaration$typeParameters,
 		heritage: objectClassDeclaration$heritage,
@@ -3997,7 +3997,7 @@ export function buildClassDeclaration(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		decorators: objectClassDeclaration$with$decorators,
+		attributes: objectClassDeclaration$with$attributes,
 		name: objectClassDeclaration$with$name,
 		typeParameters: objectClassDeclaration$with$typeParameters,
 		heritage: objectClassDeclaration$with$heritage,
@@ -4014,11 +4014,11 @@ function buildClassDeclaration$with(node: Held, setter: string, args: readonly u
 	const config = node[INPUT] as T.ClassDeclaration.Config;
 	const options = node[OPTIONS] as T.ClassDeclaration.Options;
 	switch (setter) {
-		case 'decorators':
+		case 'attributes':
 			return hoistedWith(
 				node,
-				'decorators',
-				'_decorator',
+				'attributes',
+				'_attributes',
 				'expression',
 				true,
 				undefined,
@@ -4029,11 +4029,11 @@ function buildClassDeclaration$with(node: Held, setter: string, args: readonly u
 						args,
 						(
 							...values: Admit<
-								Extract<NonNullable<NonNullable<T.ClassDeclaration.Config>['decorators']>, readonly unknown[]>[number][]
+								Extract<NonNullable<NonNullable<T.ClassDeclaration.Config>['attributes']>, readonly unknown[]>[number][]
 							>
 						) =>
 							rebuilt(node, handle, () =>
-								buildClassDeclaration({ ...config, decorators: restItems('decorators', values) }, options)
+								buildClassDeclaration({ ...config, attributes: restItems('attributes', values) }, options)
 							)
 					),
 				undefined,
@@ -4131,9 +4131,9 @@ function buildClassDeclaration$with(node: Held, setter: string, args: readonly u
 	}
 	throw new Error(`class_declaration has no $with.${setter}`);
 }
-const objectClassDeclaration$decorators$hops: readonly HoistHop[] = [objectHop('expression', '_expression', false)];
-export function objectClassDeclaration$decorators(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlots(this, '_decorator'), objectClassDeclaration$decorators$hops, true);
+const objectClassDeclaration$attributes$hops: readonly HoistHop[] = [objectHop('expression', '_expression', false)];
+export function objectClassDeclaration$attributes(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlots(this, '_attributes'), objectClassDeclaration$attributes$hops, true);
 }
 export function objectClassDeclaration$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
@@ -4153,8 +4153,8 @@ export function objectClassDeclaration$body(this: Held & Readonly<Record<string,
 export function objectClassDeclaration$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return blankArmRead(this._terminator);
 }
-export function objectClassDeclaration$with$decorators(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'decorators', args);
+export function objectClassDeclaration$with$attributes(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'attributes', args);
 }
 export function objectClassDeclaration$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
@@ -6838,14 +6838,10 @@ export function objectArguments$with$elements(this: WithMembers, ...args: unknow
 }
 
 export function buildDecorator<
-	V extends Admit<
-		T.Identifier | T.DecoratorMemberExpression | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
-	>
+	V extends Admit<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression>
 >(value: V & RefuseUndeclared<V>): T.Decorator.Bound;
 export function buildDecorator(
-	value: Admit<
-		T.Identifier | T.DecoratorMemberExpression | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
-	>
+	value: Admit<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression>
 ): T.Decorator.Bound {
 	const _expression = rejectReservedText(value, 'Decorator.expression', TSKindId.Identifier, _reservedWordset_global);
 	const handle = currentHandle();
@@ -6880,7 +6876,7 @@ function buildDecorator$with(node: Held, setter: string, args: readonly unknown[
 				args,
 				(
 					value: Admit<
-						T.Identifier | T.DecoratorMemberExpression | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
+						T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
 					>
 				) => rebuilt(node, handle, () => buildDecorator(value))
 			);
@@ -6892,93 +6888,6 @@ export function objectDecorator$expression(this: Held & Readonly<Record<string, 
 }
 export function objectDecorator$with$expression(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'expression', args);
-}
-
-export function buildDecoratorMemberExpression<
-	ObjectSlot extends T.DecoratorMemberExpression.Config['object'],
-	PropertySlot extends T.DecoratorMemberExpression.Config['property']
->(
-	config: RefusingConfig<T.DecoratorMemberExpression.Config, { object: ObjectSlot; property: PropertySlot }>
-): T.DecoratorMemberExpression.Bound;
-export function buildDecoratorMemberExpression(
-	config: T.DecoratorMemberExpression.Config
-): T.DecoratorMemberExpression.Bound {
-	currentHandle()?.admit?.(TSKindId.DecoratorMemberExpression, [config]);
-	const _object = rejectReservedText(
-		rejectKeywordText(
-			kindIdStorage<NonNullable<T.DecoratorMemberExpression['_object']>>(config.object),
-			'DecoratorMemberExpression.object',
-			TSKindId.Identifier,
-			['super']
-		),
-		'DecoratorMemberExpression.object',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const _property = rejectReservedText(
-		config.property,
-		'DecoratorMemberExpression.property',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'decorator_member_expression', { object: _object, property: _property });
-	const node = {
-		$type: TSKindId.DecoratorMemberExpression as const,
-		_object,
-		_property,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		object: objectDecoratorMemberExpression$object,
-		property: objectDecoratorMemberExpression$property,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildDecoratorMemberExpression$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		object: objectDecoratorMemberExpression$with$object,
-		property: objectDecoratorMemberExpression$with$property,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.DecoratorMemberExpression.Bound;
-}
-
-function buildDecoratorMemberExpression$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.DecoratorMemberExpression.Config;
-	switch (setter) {
-		case 'object':
-			return applySetter(args, (value: Admit<NonNullable<T.DecoratorMemberExpression.Config>['object']>) =>
-				rebuilt(node, handle, () => buildDecoratorMemberExpression({ ...config, object: value }))
-			);
-		case 'property':
-			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildDecoratorMemberExpression({ ...config, property: value }))
-			);
-	}
-	throw new Error(`decorator_member_expression has no $with.${setter}`);
-}
-export function objectDecoratorMemberExpression$object(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_object');
-}
-export function objectDecoratorMemberExpression$property(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_property');
-}
-export function objectDecoratorMemberExpression$with$object(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'object', args);
-}
-export function objectDecoratorMemberExpression$with$property(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'property', args);
 }
 
 export function buildDecoratorCallExpression<
@@ -7064,7 +6973,7 @@ function buildDecoratorCallExpression$with(node: Held, setter: string, args: rea
 	const config = node[INPUT] as T.DecoratorCallExpression.Config;
 	switch (setter) {
 		case 'function':
-			return applySetter(args, (value: Admit<T.Identifier | T.DecoratorMemberExpression>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier>) =>
 				rebuilt(node, handle, () => buildDecoratorCallExpression({ ...config, function: value }))
 			);
 		case 'typeArguments':
@@ -7907,17 +7816,17 @@ export function objectFunctionSignature$with$terminator(this: WithMembers, ...ar
 	return callSetter(this, 'terminator', args);
 }
 
-export function buildDecoratorParenthesizedExpression<
-	V extends Admit<T.Identifier | T.DecoratorMemberExpression | T.DecoratorCallExpression>
->(value: V & RefuseUndeclared<V>): T.DecoratorParenthesizedExpression.Bound;
+export function buildDecoratorParenthesizedExpression<V extends Admit<T.Expression | T.SequenceExpression>>(
+	value: V & RefuseUndeclared<V>
+): T.DecoratorParenthesizedExpression.Bound;
 export function buildDecoratorParenthesizedExpression(
-	value: Admit<T.Identifier | T.DecoratorMemberExpression | T.DecoratorCallExpression>
+	value: Admit<T.Expression | T.SequenceExpression>
 ): T.DecoratorParenthesizedExpression.Bound {
 	const _expression = rejectReservedText(
-		value,
+		kindIdStorage<NonNullable<T.DecoratorParenthesizedExpression['_expression']>>(value),
 		'DecoratorParenthesizedExpression.expression',
 		TSKindId.Identifier,
-		_reservedWordset_global
+		_reservedWordset_global_without_export_new
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'decorator_parenthesized_expression', { expression: _expression });
@@ -7947,7 +7856,7 @@ function buildDecoratorParenthesizedExpression$with(node: Held, setter: string, 
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'expression':
-			return applySetter(args, (value: Admit<T.Identifier | T.DecoratorMemberExpression | T.DecoratorCallExpression>) =>
+			return applySetter(args, (value: Admit<NonNullable<T.Expression | T.SequenceExpression>>) =>
 				rebuilt(node, handle, () => buildDecoratorParenthesizedExpression(value))
 			);
 	}
@@ -8641,7 +8550,7 @@ export function objectAmbientDeclaration$with$content(this: WithMembers, ...args
 }
 
 export function buildAbstractClassDeclaration<
-	DecoratorsSlot extends T.AbstractClassDeclaration.Config['decorators'],
+	AttributesSlot extends T.AbstractClassDeclaration.Config['attributes'],
 	NameSlot extends T.AbstractClassDeclaration.Config['name'],
 	TypeParametersSlot extends T.AbstractClassDeclaration.Config['typeParameters'],
 	HeritageSlot extends T.AbstractClassDeclaration.Config['heritage'],
@@ -8650,7 +8559,7 @@ export function buildAbstractClassDeclaration<
 	config: RefusingConfig<
 		T.AbstractClassDeclaration.Config,
 		{
-			decorators: DecoratorsSlot;
+			attributes: AttributesSlot;
 			name: NameSlot;
 			typeParameters: TypeParametersSlot;
 			heritage: HeritageSlot;
@@ -8662,8 +8571,8 @@ export function buildAbstractClassDeclaration(
 	config: T.AbstractClassDeclaration.Config
 ): T.AbstractClassDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.AbstractClassDeclaration, [config]);
-	const _decorator = listStorage<NonNullable<T.AbstractClassDeclaration['_decorator']>>(
-		wrapHoistedEach(config.decorators, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	const _attributes = listStorage<NonNullable<T.AbstractClassDeclaration['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
 	);
 	const _name = rejectReservedText(
 		config.name,
@@ -8696,7 +8605,7 @@ export function buildAbstractClassDeclaration(
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'abstract_class_declaration', {
-			decorators: _decorator,
+			attributes: _attributes,
 			name: _name,
 			typeParameters: _type_parameters,
 			heritage: _heritage,
@@ -8704,14 +8613,14 @@ export function buildAbstractClassDeclaration(
 		});
 	const node = {
 		$type: TSKindId.AbstractClassDeclaration as const,
-		_decorator,
+		_attributes,
 		_name,
 		_type_parameters,
 		_heritage,
 		_body,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		decorators: objectAbstractClassDeclaration$decorators,
+		attributes: objectAbstractClassDeclaration$attributes,
 		name: objectAbstractClassDeclaration$name,
 		typeParameters: objectAbstractClassDeclaration$typeParameters,
 		heritage: objectAbstractClassDeclaration$heritage,
@@ -8729,7 +8638,7 @@ export function buildAbstractClassDeclaration(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		decorators: objectAbstractClassDeclaration$with$decorators,
+		attributes: objectAbstractClassDeclaration$with$attributes,
 		name: objectAbstractClassDeclaration$with$name,
 		typeParameters: objectAbstractClassDeclaration$with$typeParameters,
 		heritage: objectAbstractClassDeclaration$with$heritage,
@@ -8744,11 +8653,11 @@ function buildAbstractClassDeclaration$with(node: Held, setter: string, args: re
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.AbstractClassDeclaration.Config;
 	switch (setter) {
-		case 'decorators':
+		case 'attributes':
 			return hoistedWith(
 				node,
-				'decorators',
-				'_decorator',
+				'attributes',
+				'_attributes',
 				'expression',
 				true,
 				undefined,
@@ -8760,13 +8669,13 @@ function buildAbstractClassDeclaration$with(node: Held, setter: string, args: re
 						(
 							...values: Admit<
 								Extract<
-									NonNullable<NonNullable<T.AbstractClassDeclaration.Config>['decorators']>,
+									NonNullable<NonNullable<T.AbstractClassDeclaration.Config>['attributes']>,
 									readonly unknown[]
 								>[number][]
 							>
 						) =>
 							rebuilt(node, handle, () =>
-								buildAbstractClassDeclaration({ ...config, decorators: restItems('decorators', values) })
+								buildAbstractClassDeclaration({ ...config, attributes: restItems('attributes', values) })
 							)
 					),
 				undefined,
@@ -8860,11 +8769,11 @@ function buildAbstractClassDeclaration$with(node: Held, setter: string, args: re
 	}
 	throw new Error(`abstract_class_declaration has no $with.${setter}`);
 }
-const objectAbstractClassDeclaration$decorators$hops: readonly HoistHop[] = [
+const objectAbstractClassDeclaration$attributes$hops: readonly HoistHop[] = [
 	objectHop('expression', '_expression', false)
 ];
-export function objectAbstractClassDeclaration$decorators(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlots(this, '_decorator'), objectAbstractClassDeclaration$decorators$hops, true);
+export function objectAbstractClassDeclaration$attributes(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlots(this, '_attributes'), objectAbstractClassDeclaration$attributes$hops, true);
 }
 export function objectAbstractClassDeclaration$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
@@ -8881,8 +8790,8 @@ const objectAbstractClassDeclaration$body$hops: readonly HoistHop[] = [objectHop
 export function objectAbstractClassDeclaration$body(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return hoistRead(objectSlot(this, '_body'), objectAbstractClassDeclaration$body$hops, true);
 }
-export function objectAbstractClassDeclaration$with$decorators(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'decorators', args);
+export function objectAbstractClassDeclaration$with$attributes(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'attributes', args);
 }
 export function objectAbstractClassDeclaration$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
@@ -9847,20 +9756,20 @@ export function objectTypeAliasDeclaration$with$terminator(this: WithMembers, ..
 export const buildOverrideModifier: TSKindId.OverrideModifier = TSKindId.OverrideModifier;
 
 export function buildRequiredParameter<
-	DecoratorsSlot extends T.RequiredParameter.Config['decorators'],
+	AttributesSlot extends T.RequiredParameter.Config['attributes'],
 	NameSlot extends T.RequiredParameter.Config['name'],
 	TypeSlot extends T.RequiredParameter.Config['type'],
 	ValueSlot extends T.RequiredParameter.Config['value']
 >(
 	config: RefusingConfig<
 		T.RequiredParameter.Config,
-		{ decorators: DecoratorsSlot; name: NameSlot; type: TypeSlot; value: ValueSlot }
+		{ attributes: AttributesSlot; name: NameSlot; type: TypeSlot; value: ValueSlot }
 	>
 ): T.RequiredParameter.Bound;
 export function buildRequiredParameter(config: T.RequiredParameter.Config): T.RequiredParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.RequiredParameter, [config]);
-	const _decorator = listStorage<NonNullable<T.RequiredParameter['_decorator']>>(
-		wrapHoistedEach(config.decorators, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	const _attributes = listStorage<NonNullable<T.RequiredParameter['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
 	);
 	const _accessibility_modifier = kindIdStorage<NonNullable<T.RequiredParameter['_accessibility_modifier']>>(
 		config.accessibilityModifier
@@ -9878,7 +9787,7 @@ export function buildRequiredParameter(config: T.RequiredParameter.Config): T.Re
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'required_parameter', {
-			decorators: _decorator,
+			attributes: _attributes,
 			accessibilityModifier: _accessibility_modifier,
 			override: _override,
 			readonly: _readonly,
@@ -9888,7 +9797,7 @@ export function buildRequiredParameter(config: T.RequiredParameter.Config): T.Re
 		});
 	const node = {
 		$type: TSKindId.RequiredParameter as const,
-		_decorator,
+		_attributes,
 		_accessibility_modifier,
 		_override,
 		_readonly,
@@ -9897,7 +9806,7 @@ export function buildRequiredParameter(config: T.RequiredParameter.Config): T.Re
 		_value,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		decorators: objectRequiredParameter$decorators,
+		attributes: objectRequiredParameter$attributes,
 		accessibilityModifier: objectRequiredParameter$accessibilityModifier,
 		override: objectRequiredParameter$override,
 		readonly: objectRequiredParameter$readonly,
@@ -9917,7 +9826,7 @@ export function buildRequiredParameter(config: T.RequiredParameter.Config): T.Re
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		decorators: objectRequiredParameter$with$decorators,
+		attributes: objectRequiredParameter$with$attributes,
 		accessibilityModifier: objectRequiredParameter$with$accessibilityModifier,
 		override: objectRequiredParameter$with$override,
 		readonly: objectRequiredParameter$with$readonly,
@@ -9934,11 +9843,11 @@ function buildRequiredParameter$with(node: Held, setter: string, args: readonly 
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.RequiredParameter.Config;
 	switch (setter) {
-		case 'decorators':
+		case 'attributes':
 			return hoistedWith(
 				node,
-				'decorators',
-				'_decorator',
+				'attributes',
+				'_attributes',
 				'expression',
 				true,
 				undefined,
@@ -9950,13 +9859,13 @@ function buildRequiredParameter$with(node: Held, setter: string, args: readonly 
 						(
 							...values: Admit<
 								Extract<
-									NonNullable<NonNullable<T.RequiredParameter.Config>['decorators']>,
+									NonNullable<NonNullable<T.RequiredParameter.Config>['attributes']>,
 									readonly unknown[]
 								>[number][]
 							>
 						) =>
 							rebuilt(node, handle, () =>
-								buildRequiredParameter({ ...config, decorators: restItems('decorators', values) })
+								buildRequiredParameter({ ...config, attributes: restItems('attributes', values) })
 							)
 					),
 				undefined,
@@ -10006,9 +9915,9 @@ function buildRequiredParameter$with(node: Held, setter: string, args: readonly 
 	}
 	throw new Error(`required_parameter has no $with.${setter}`);
 }
-const objectRequiredParameter$decorators$hops: readonly HoistHop[] = [objectHop('expression', '_expression', false)];
-export function objectRequiredParameter$decorators(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlots(this, '_decorator'), objectRequiredParameter$decorators$hops, true);
+const objectRequiredParameter$attributes$hops: readonly HoistHop[] = [objectHop('expression', '_expression', false)];
+export function objectRequiredParameter$attributes(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlots(this, '_attributes'), objectRequiredParameter$attributes$hops, true);
 }
 export function objectRequiredParameter$accessibilityModifier(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._accessibility_modifier;
@@ -10029,8 +9938,8 @@ export function objectRequiredParameter$type(this: Held & Readonly<Record<string
 export function objectRequiredParameter$value(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_value');
 }
-export function objectRequiredParameter$with$decorators(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'decorators', args);
+export function objectRequiredParameter$with$attributes(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'attributes', args);
 }
 export function objectRequiredParameter$with$accessibilityModifier(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'accessibilityModifier', args);
@@ -10052,20 +9961,20 @@ export function objectRequiredParameter$with$value(this: WithMembers, ...args: u
 }
 
 export function buildOptionalParameter<
-	DecoratorsSlot extends T.OptionalParameter.Config['decorators'],
+	AttributesSlot extends T.OptionalParameter.Config['attributes'],
 	NameSlot extends T.OptionalParameter.Config['name'],
 	TypeSlot extends T.OptionalParameter.Config['type'],
 	ValueSlot extends T.OptionalParameter.Config['value']
 >(
 	config: RefusingConfig<
 		T.OptionalParameter.Config,
-		{ decorators: DecoratorsSlot; name: NameSlot; type: TypeSlot; value: ValueSlot }
+		{ attributes: AttributesSlot; name: NameSlot; type: TypeSlot; value: ValueSlot }
 	>
 ): T.OptionalParameter.Bound;
 export function buildOptionalParameter(config: T.OptionalParameter.Config): T.OptionalParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.OptionalParameter, [config]);
-	const _decorator = listStorage<NonNullable<T.OptionalParameter['_decorator']>>(
-		wrapHoistedEach(config.decorators, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	const _attributes = listStorage<NonNullable<T.OptionalParameter['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
 	);
 	const _accessibility_modifier = kindIdStorage<NonNullable<T.OptionalParameter['_accessibility_modifier']>>(
 		config.accessibilityModifier
@@ -10083,7 +9992,7 @@ export function buildOptionalParameter(config: T.OptionalParameter.Config): T.Op
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'optional_parameter', {
-			decorators: _decorator,
+			attributes: _attributes,
 			accessibilityModifier: _accessibility_modifier,
 			override: _override,
 			readonly: _readonly,
@@ -10093,7 +10002,7 @@ export function buildOptionalParameter(config: T.OptionalParameter.Config): T.Op
 		});
 	const node = {
 		$type: TSKindId.OptionalParameter as const,
-		_decorator,
+		_attributes,
 		_accessibility_modifier,
 		_override,
 		_readonly,
@@ -10102,7 +10011,7 @@ export function buildOptionalParameter(config: T.OptionalParameter.Config): T.Op
 		_value,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		decorators: objectOptionalParameter$decorators,
+		attributes: objectOptionalParameter$attributes,
 		accessibilityModifier: objectOptionalParameter$accessibilityModifier,
 		override: objectOptionalParameter$override,
 		readonly: objectOptionalParameter$readonly,
@@ -10122,7 +10031,7 @@ export function buildOptionalParameter(config: T.OptionalParameter.Config): T.Op
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		decorators: objectOptionalParameter$with$decorators,
+		attributes: objectOptionalParameter$with$attributes,
 		accessibilityModifier: objectOptionalParameter$with$accessibilityModifier,
 		override: objectOptionalParameter$with$override,
 		readonly: objectOptionalParameter$with$readonly,
@@ -10139,11 +10048,11 @@ function buildOptionalParameter$with(node: Held, setter: string, args: readonly 
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.OptionalParameter.Config;
 	switch (setter) {
-		case 'decorators':
+		case 'attributes':
 			return hoistedWith(
 				node,
-				'decorators',
-				'_decorator',
+				'attributes',
+				'_attributes',
 				'expression',
 				true,
 				undefined,
@@ -10155,13 +10064,13 @@ function buildOptionalParameter$with(node: Held, setter: string, args: readonly 
 						(
 							...values: Admit<
 								Extract<
-									NonNullable<NonNullable<T.OptionalParameter.Config>['decorators']>,
+									NonNullable<NonNullable<T.OptionalParameter.Config>['attributes']>,
 									readonly unknown[]
 								>[number][]
 							>
 						) =>
 							rebuilt(node, handle, () =>
-								buildOptionalParameter({ ...config, decorators: restItems('decorators', values) })
+								buildOptionalParameter({ ...config, attributes: restItems('attributes', values) })
 							)
 					),
 				undefined,
@@ -10211,9 +10120,9 @@ function buildOptionalParameter$with(node: Held, setter: string, args: readonly 
 	}
 	throw new Error(`optional_parameter has no $with.${setter}`);
 }
-const objectOptionalParameter$decorators$hops: readonly HoistHop[] = [objectHop('expression', '_expression', false)];
-export function objectOptionalParameter$decorators(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlots(this, '_decorator'), objectOptionalParameter$decorators$hops, true);
+const objectOptionalParameter$attributes$hops: readonly HoistHop[] = [objectHop('expression', '_expression', false)];
+export function objectOptionalParameter$attributes(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlots(this, '_attributes'), objectOptionalParameter$attributes$hops, true);
 }
 export function objectOptionalParameter$accessibilityModifier(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._accessibility_modifier;
@@ -10234,8 +10143,8 @@ export function objectOptionalParameter$type(this: Held & Readonly<Record<string
 export function objectOptionalParameter$value(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_value');
 }
-export function objectOptionalParameter$with$decorators(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'decorators', args);
+export function objectOptionalParameter$with$attributes(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'attributes', args);
 }
 export function objectOptionalParameter$with$accessibilityModifier(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'accessibilityModifier', args);
@@ -19912,32 +19821,32 @@ export function objectExportStatementDefaultFrom$with$terminator(this: WithMembe
 }
 
 export function buildExportStatementDefaultDeclaration<
-	DecoratorsSlot extends T.ExportStatementDefaultDeclaration.Config['decorators'],
+	AttributesSlot extends T.ExportStatementDefaultDeclaration.Config['attributes'],
 	ContentSlot extends T.ExportStatementDefaultDeclaration.Config['content']
 >(
 	config: RefusingConfig<
 		T.ExportStatementDefaultDeclaration.Config,
-		{ decorators: DecoratorsSlot; content: ContentSlot }
+		{ attributes: AttributesSlot; content: ContentSlot }
 	>
 ): T.ExportStatementDefaultDeclaration.Bound;
 export function buildExportStatementDefaultDeclaration(
 	config: T.ExportStatementDefaultDeclaration.Config
 ): T.ExportStatementDefaultDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.ExportStatementDefaultDeclaration, [config]);
-	const _decorator = listStorage<NonNullable<T.ExportStatementDefaultDeclaration['_decorator']>>(
-		wrapHoistedEach(config.decorators, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	const _attributes = listStorage<NonNullable<T.ExportStatementDefaultDeclaration['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
 	);
 	const _content = config.content;
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'export_statement_default_declaration', { decorators: _decorator, content: _content });
+		admitChildren(handle, 'export_statement_default_declaration', { attributes: _attributes, content: _content });
 	const node = {
 		$type: TSKindId.ExportStatementDefaultDeclaration as const,
-		_decorator,
+		_attributes,
 		_content,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		decorators: objectExportStatementDefaultDeclaration$decorators,
+		attributes: objectExportStatementDefaultDeclaration$attributes,
 		content: objectExportStatementDefaultDeclaration$content,
 		$render: objectRender,
 		toString: handleToString,
@@ -19952,7 +19861,7 @@ export function buildExportStatementDefaultDeclaration(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		decorators: objectExportStatementDefaultDeclaration$with$decorators,
+		attributes: objectExportStatementDefaultDeclaration$with$attributes,
 		content: objectExportStatementDefaultDeclaration$with$content,
 		[RECEIVER]: node
 	};
@@ -19964,11 +19873,11 @@ function buildExportStatementDefaultDeclaration$with(node: Held, setter: string,
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.ExportStatementDefaultDeclaration.Config;
 	switch (setter) {
-		case 'decorators':
+		case 'attributes':
 			return hoistedWith(
 				node,
-				'decorators',
-				'_decorator',
+				'attributes',
+				'_attributes',
 				'expression',
 				true,
 				undefined,
@@ -19980,13 +19889,13 @@ function buildExportStatementDefaultDeclaration$with(node: Held, setter: string,
 						(
 							...values: Admit<
 								Extract<
-									NonNullable<NonNullable<T.ExportStatementDefaultDeclaration.Config>['decorators']>,
+									NonNullable<NonNullable<T.ExportStatementDefaultDeclaration.Config>['attributes']>,
 									readonly unknown[]
 								>[number][]
 							>
 						) =>
 							rebuilt(node, handle, () =>
-								buildExportStatementDefaultDeclaration({ ...config, decorators: restItems('decorators', values) })
+								buildExportStatementDefaultDeclaration({ ...config, attributes: restItems('attributes', values) })
 							)
 					),
 				undefined,
@@ -20003,24 +19912,24 @@ function buildExportStatementDefaultDeclaration$with(node: Held, setter: string,
 	}
 	throw new Error(`export_statement_default_declaration has no $with.${setter}`);
 }
-const objectExportStatementDefaultDeclaration$decorators$hops: readonly HoistHop[] = [
+const objectExportStatementDefaultDeclaration$attributes$hops: readonly HoistHop[] = [
 	objectHop('expression', '_expression', false)
 ];
-export function objectExportStatementDefaultDeclaration$decorators(
+export function objectExportStatementDefaultDeclaration$attributes(
 	this: Held & Readonly<Record<string, unknown>>
 ): unknown {
-	return hoistRead(objectSlots(this, '_decorator'), objectExportStatementDefaultDeclaration$decorators$hops, true);
+	return hoistRead(objectSlots(this, '_attributes'), objectExportStatementDefaultDeclaration$attributes$hops, true);
 }
 export function objectExportStatementDefaultDeclaration$content(
 	this: Held & Readonly<Record<string, unknown>>
 ): unknown {
 	return objectSlot(this, '_content');
 }
-export function objectExportStatementDefaultDeclaration$with$decorators(
+export function objectExportStatementDefaultDeclaration$with$attributes(
 	this: WithMembers,
 	...args: unknown[]
 ): unknown {
-	return callSetter(this, 'decorators', args);
+	return callSetter(this, 'attributes', args);
 }
 export function objectExportStatementDefaultDeclaration$with$content(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'content', args);
@@ -23402,22 +23311,22 @@ export function objectAbstractMethodSignatureSetter$with$parameter(this: WithMem
 }
 
 export function buildPublicFieldDefinitionPlain<
-	DecoratorsSlot extends T.PublicFieldDefinitionPlain.Config['decorators'],
+	AttributesSlot extends T.PublicFieldDefinitionPlain.Config['attributes'],
 	NameSlot extends T.PublicFieldDefinitionPlain.Config['name'],
 	TypeSlot extends T.PublicFieldDefinitionPlain.Config['type'],
 	ValueSlot extends T.PublicFieldDefinitionPlain.Config['value']
 >(
 	config: RefusingConfig<
 		T.PublicFieldDefinitionPlain.Config,
-		{ decorators: DecoratorsSlot; name: NameSlot; type: TypeSlot; value: ValueSlot }
+		{ attributes: AttributesSlot; name: NameSlot; type: TypeSlot; value: ValueSlot }
 	>
 ): T.PublicFieldDefinitionPlain.Bound;
 export function buildPublicFieldDefinitionPlain(
 	config: T.PublicFieldDefinitionPlain.Config
 ): T.PublicFieldDefinitionPlain.Bound {
 	currentHandle()?.admit?.(TSKindId.PublicFieldDefinitionPlain, [config]);
-	const _decorator = listStorage<NonNullable<T.PublicFieldDefinitionPlain['_decorator']>>(
-		wrapHoistedEach(config.decorators, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	const _attributes = listStorage<NonNullable<T.PublicFieldDefinitionPlain['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
 	);
 	const _ambient = strictBooleanStorage(config.ambient);
 	const _accessibility_modifier = kindIdStorage<NonNullable<T.PublicFieldDefinitionPlain['_accessibility_modifier']>>(
@@ -23439,7 +23348,7 @@ export function buildPublicFieldDefinitionPlain(
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'public_field_definition_plain', {
-			decorators: _decorator,
+			attributes: _attributes,
 			ambient: _ambient,
 			accessibilityModifier: _accessibility_modifier,
 			static: _static,
@@ -23453,7 +23362,7 @@ export function buildPublicFieldDefinitionPlain(
 		});
 	const node = {
 		$type: TSKindId.PublicFieldDefinitionPlain as const,
-		_decorator,
+		_attributes,
 		_ambient,
 		_accessibility_modifier,
 		_static,
@@ -23466,7 +23375,7 @@ export function buildPublicFieldDefinitionPlain(
 		_value,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		decorators: objectPublicFieldDefinitionPlain$decorators,
+		attributes: objectPublicFieldDefinitionPlain$attributes,
 		ambient: objectPublicFieldDefinitionPlain$ambient,
 		accessibilityModifier: objectPublicFieldDefinitionPlain$accessibilityModifier,
 		static: objectPublicFieldDefinitionPlain$static,
@@ -23490,7 +23399,7 @@ export function buildPublicFieldDefinitionPlain(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		decorators: objectPublicFieldDefinitionPlain$with$decorators,
+		attributes: objectPublicFieldDefinitionPlain$with$attributes,
 		ambient: objectPublicFieldDefinitionPlain$with$ambient,
 		accessibilityModifier: objectPublicFieldDefinitionPlain$with$accessibilityModifier,
 		static: objectPublicFieldDefinitionPlain$with$static,
@@ -23511,11 +23420,11 @@ function buildPublicFieldDefinitionPlain$with(node: Held, setter: string, args: 
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.PublicFieldDefinitionPlain.Config;
 	switch (setter) {
-		case 'decorators':
+		case 'attributes':
 			return hoistedWith(
 				node,
-				'decorators',
-				'_decorator',
+				'attributes',
+				'_attributes',
 				'expression',
 				true,
 				undefined,
@@ -23527,13 +23436,13 @@ function buildPublicFieldDefinitionPlain$with(node: Held, setter: string, args: 
 						(
 							...values: Admit<
 								Extract<
-									NonNullable<NonNullable<T.PublicFieldDefinitionPlain.Config>['decorators']>,
+									NonNullable<NonNullable<T.PublicFieldDefinitionPlain.Config>['attributes']>,
 									readonly unknown[]
 								>[number][]
 							>
 						) =>
 							rebuilt(node, handle, () =>
-								buildPublicFieldDefinitionPlain({ ...config, decorators: restItems('decorators', values) })
+								buildPublicFieldDefinitionPlain({ ...config, attributes: restItems('attributes', values) })
 							)
 					),
 				undefined,
@@ -23603,11 +23512,11 @@ function buildPublicFieldDefinitionPlain$with(node: Held, setter: string, args: 
 	}
 	throw new Error(`public_field_definition_plain has no $with.${setter}`);
 }
-const objectPublicFieldDefinitionPlain$decorators$hops: readonly HoistHop[] = [
+const objectPublicFieldDefinitionPlain$attributes$hops: readonly HoistHop[] = [
 	objectHop('expression', '_expression', false)
 ];
-export function objectPublicFieldDefinitionPlain$decorators(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlots(this, '_decorator'), objectPublicFieldDefinitionPlain$decorators$hops, true);
+export function objectPublicFieldDefinitionPlain$attributes(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlots(this, '_attributes'), objectPublicFieldDefinitionPlain$attributes$hops, true);
 }
 export function objectPublicFieldDefinitionPlain$ambient(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._ambient;
@@ -23642,8 +23551,8 @@ export function objectPublicFieldDefinitionPlain$type(this: Held & Readonly<Reco
 export function objectPublicFieldDefinitionPlain$value(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_value');
 }
-export function objectPublicFieldDefinitionPlain$with$decorators(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'decorators', args);
+export function objectPublicFieldDefinitionPlain$with$attributes(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'attributes', args);
 }
 export function objectPublicFieldDefinitionPlain$with$ambient(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'ambient', args);
@@ -23680,22 +23589,22 @@ export function objectPublicFieldDefinitionPlain$with$value(this: WithMembers, .
 }
 
 export function buildPublicFieldDefinitionAccessor<
-	DecoratorsSlot extends T.PublicFieldDefinitionAccessor.Config['decorators'],
+	AttributesSlot extends T.PublicFieldDefinitionAccessor.Config['attributes'],
 	NameSlot extends T.PublicFieldDefinitionAccessor.Config['name'],
 	TypeSlot extends T.PublicFieldDefinitionAccessor.Config['type'],
 	ValueSlot extends T.PublicFieldDefinitionAccessor.Config['value']
 >(
 	config: RefusingConfig<
 		T.PublicFieldDefinitionAccessor.Config,
-		{ decorators: DecoratorsSlot; name: NameSlot; type: TypeSlot; value: ValueSlot }
+		{ attributes: AttributesSlot; name: NameSlot; type: TypeSlot; value: ValueSlot }
 	>
 ): T.PublicFieldDefinitionAccessor.Bound;
 export function buildPublicFieldDefinitionAccessor(
 	config: T.PublicFieldDefinitionAccessor.Config
 ): T.PublicFieldDefinitionAccessor.Bound {
 	currentHandle()?.admit?.(TSKindId.PublicFieldDefinitionAccessor, [config]);
-	const _decorator = listStorage<NonNullable<T.PublicFieldDefinitionAccessor['_decorator']>>(
-		wrapHoistedEach(config.decorators, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	const _attributes = listStorage<NonNullable<T.PublicFieldDefinitionAccessor['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
 	);
 	const _accessibility_modifier = kindIdStorage<
 		NonNullable<T.PublicFieldDefinitionAccessor['_accessibility_modifier']>
@@ -23714,7 +23623,7 @@ export function buildPublicFieldDefinitionAccessor(
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'public_field_definition_accessor', {
-			decorators: _decorator,
+			attributes: _attributes,
 			accessibilityModifier: _accessibility_modifier,
 			static: _static,
 			abstract: _abstract,
@@ -23725,7 +23634,7 @@ export function buildPublicFieldDefinitionAccessor(
 		});
 	const node = {
 		$type: TSKindId.PublicFieldDefinitionAccessor as const,
-		_decorator,
+		_attributes,
 		_accessibility_modifier,
 		_static,
 		_abstract,
@@ -23735,7 +23644,7 @@ export function buildPublicFieldDefinitionAccessor(
 		_value,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		decorators: objectPublicFieldDefinitionAccessor$decorators,
+		attributes: objectPublicFieldDefinitionAccessor$attributes,
 		accessibilityModifier: objectPublicFieldDefinitionAccessor$accessibilityModifier,
 		static: objectPublicFieldDefinitionAccessor$static,
 		abstract: objectPublicFieldDefinitionAccessor$abstract,
@@ -23756,7 +23665,7 @@ export function buildPublicFieldDefinitionAccessor(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		decorators: objectPublicFieldDefinitionAccessor$with$decorators,
+		attributes: objectPublicFieldDefinitionAccessor$with$attributes,
 		accessibilityModifier: objectPublicFieldDefinitionAccessor$with$accessibilityModifier,
 		static: objectPublicFieldDefinitionAccessor$with$static,
 		abstract: objectPublicFieldDefinitionAccessor$with$abstract,
@@ -23774,11 +23683,11 @@ function buildPublicFieldDefinitionAccessor$with(node: Held, setter: string, arg
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.PublicFieldDefinitionAccessor.Config;
 	switch (setter) {
-		case 'decorators':
+		case 'attributes':
 			return hoistedWith(
 				node,
-				'decorators',
-				'_decorator',
+				'attributes',
+				'_attributes',
 				'expression',
 				true,
 				undefined,
@@ -23790,13 +23699,13 @@ function buildPublicFieldDefinitionAccessor$with(node: Held, setter: string, arg
 						(
 							...values: Admit<
 								Extract<
-									NonNullable<NonNullable<T.PublicFieldDefinitionAccessor.Config>['decorators']>,
+									NonNullable<NonNullable<T.PublicFieldDefinitionAccessor.Config>['attributes']>,
 									readonly unknown[]
 								>[number][]
 							>
 						) =>
 							rebuilt(node, handle, () =>
-								buildPublicFieldDefinitionAccessor({ ...config, decorators: restItems('decorators', values) })
+								buildPublicFieldDefinitionAccessor({ ...config, attributes: restItems('attributes', values) })
 							)
 					),
 				undefined,
@@ -23854,13 +23763,13 @@ function buildPublicFieldDefinitionAccessor$with(node: Held, setter: string, arg
 	}
 	throw new Error(`public_field_definition_accessor has no $with.${setter}`);
 }
-const objectPublicFieldDefinitionAccessor$decorators$hops: readonly HoistHop[] = [
+const objectPublicFieldDefinitionAccessor$attributes$hops: readonly HoistHop[] = [
 	objectHop('expression', '_expression', false)
 ];
-export function objectPublicFieldDefinitionAccessor$decorators(
+export function objectPublicFieldDefinitionAccessor$attributes(
 	this: Held & Readonly<Record<string, unknown>>
 ): unknown {
-	return hoistRead(objectSlots(this, '_decorator'), objectPublicFieldDefinitionAccessor$decorators$hops, true);
+	return hoistRead(objectSlots(this, '_attributes'), objectPublicFieldDefinitionAccessor$attributes$hops, true);
 }
 export function objectPublicFieldDefinitionAccessor$accessibilityModifier(
 	this: Held & Readonly<Record<string, unknown>>
@@ -23886,8 +23795,8 @@ export function objectPublicFieldDefinitionAccessor$type(this: Held & Readonly<R
 export function objectPublicFieldDefinitionAccessor$value(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_value');
 }
-export function objectPublicFieldDefinitionAccessor$with$decorators(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'decorators', args);
+export function objectPublicFieldDefinitionAccessor$with$attributes(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'attributes', args);
 }
 export function objectPublicFieldDefinitionAccessor$with$accessibilityModifier(
 	this: WithMembers,
@@ -24162,21 +24071,21 @@ export function objectConstructorDeclaration$with$body(this: WithMembers, ...arg
 }
 
 export function buildReceiverParameterDeclaration<
-	DecoratorsSlot extends T.ReceiverParameterDeclaration.Config['decorators'],
+	AttributesSlot extends T.ReceiverParameterDeclaration.Config['attributes'],
 	TypeSlot extends T.ReceiverParameterDeclaration.Config['type'],
 	ValueSlot extends T.ReceiverParameterDeclaration.Config['value']
 >(
 	config?: RefusingConfig<
 		Partial<T.ReceiverParameterDeclaration.Config>,
-		{ decorators: DecoratorsSlot; type: TypeSlot; value: ValueSlot }
+		{ attributes: AttributesSlot; type: TypeSlot; value: ValueSlot }
 	>
 ): T.ReceiverParameterDeclaration.Bound;
 export function buildReceiverParameterDeclaration(
 	config: Partial<T.ReceiverParameterDeclaration.Config> = {}
 ): T.ReceiverParameterDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.ReceiverParameterDeclaration, [config]);
-	const _decorator = listStorage<NonNullable<T.ReceiverParameterDeclaration['_decorator']>>(
-		wrapHoistedEach(config.decorators, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	const _attributes = listStorage<NonNullable<T.ReceiverParameterDeclaration['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
 	);
 	const _accessibility_modifier = kindIdStorage<NonNullable<T.ReceiverParameterDeclaration['_accessibility_modifier']>>(
 		config.accessibilityModifier
@@ -24193,7 +24102,7 @@ export function buildReceiverParameterDeclaration(
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'receiver_parameter_declaration', {
-			decorators: _decorator,
+			attributes: _attributes,
 			accessibilityModifier: _accessibility_modifier,
 			override: _override,
 			readonly: _readonly,
@@ -24202,7 +24111,7 @@ export function buildReceiverParameterDeclaration(
 		});
 	const node = {
 		$type: TSKindId.ReceiverParameterDeclaration as const,
-		_decorator,
+		_attributes,
 		_accessibility_modifier,
 		_override,
 		_readonly,
@@ -24210,7 +24119,7 @@ export function buildReceiverParameterDeclaration(
 		_value,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		decorators: objectReceiverParameterDeclaration$decorators,
+		attributes: objectReceiverParameterDeclaration$attributes,
 		accessibilityModifier: objectReceiverParameterDeclaration$accessibilityModifier,
 		override: objectReceiverParameterDeclaration$override,
 		readonly: objectReceiverParameterDeclaration$readonly,
@@ -24229,7 +24138,7 @@ export function buildReceiverParameterDeclaration(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		decorators: objectReceiverParameterDeclaration$with$decorators,
+		attributes: objectReceiverParameterDeclaration$with$attributes,
 		accessibilityModifier: objectReceiverParameterDeclaration$with$accessibilityModifier,
 		override: objectReceiverParameterDeclaration$with$override,
 		readonly: objectReceiverParameterDeclaration$with$readonly,
@@ -24245,11 +24154,11 @@ function buildReceiverParameterDeclaration$with(node: Held, setter: string, args
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.ReceiverParameterDeclaration.Config;
 	switch (setter) {
-		case 'decorators':
+		case 'attributes':
 			return hoistedWith(
 				node,
-				'decorators',
-				'_decorator',
+				'attributes',
+				'_attributes',
 				'expression',
 				true,
 				undefined,
@@ -24261,13 +24170,13 @@ function buildReceiverParameterDeclaration$with(node: Held, setter: string, args
 						(
 							...values: Admit<
 								Extract<
-									NonNullable<NonNullable<T.ReceiverParameterDeclaration.Config>['decorators']>,
+									NonNullable<NonNullable<T.ReceiverParameterDeclaration.Config>['attributes']>,
 									readonly unknown[]
 								>[number][]
 							>
 						) =>
 							rebuilt(node, handle, () =>
-								buildReceiverParameterDeclaration({ ...config, decorators: restItems('decorators', values) })
+								buildReceiverParameterDeclaration({ ...config, attributes: restItems('attributes', values) })
 							)
 					),
 				undefined,
@@ -24315,11 +24224,11 @@ function buildReceiverParameterDeclaration$with(node: Held, setter: string, args
 	}
 	throw new Error(`receiver_parameter_declaration has no $with.${setter}`);
 }
-const objectReceiverParameterDeclaration$decorators$hops: readonly HoistHop[] = [
+const objectReceiverParameterDeclaration$attributes$hops: readonly HoistHop[] = [
 	objectHop('expression', '_expression', false)
 ];
-export function objectReceiverParameterDeclaration$decorators(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlots(this, '_decorator'), objectReceiverParameterDeclaration$decorators$hops, true);
+export function objectReceiverParameterDeclaration$attributes(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlots(this, '_attributes'), objectReceiverParameterDeclaration$attributes$hops, true);
 }
 export function objectReceiverParameterDeclaration$accessibilityModifier(
 	this: Held & Readonly<Record<string, unknown>>
@@ -24339,8 +24248,8 @@ export function objectReceiverParameterDeclaration$type(this: Held & Readonly<Re
 export function objectReceiverParameterDeclaration$value(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_value');
 }
-export function objectReceiverParameterDeclaration$with$decorators(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'decorators', args);
+export function objectReceiverParameterDeclaration$with$attributes(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'attributes', args);
 }
 export function objectReceiverParameterDeclaration$with$accessibilityModifier(
 	this: WithMembers,
@@ -25132,7 +25041,6 @@ export type FluentKindMap = {
 	undefined: T.Undefined;
 	arguments: T.Arguments.Bound;
 	decorator: T.Decorator.Bound;
-	decorator_member_expression: T.DecoratorMemberExpression.Bound;
 	decorator_call_expression: T.DecoratorCallExpression.Bound;
 	class_body: T.ClassBody.Bound;
 	formal_parameters: T.FormalParameters.Bound;
@@ -25408,7 +25316,6 @@ export const _factoryMap = {
 	undefined: buildUndefined,
 	arguments: buildArguments,
 	decorator: buildDecorator,
-	decorator_member_expression: buildDecoratorMemberExpression,
 	decorator_call_expression: buildDecoratorCallExpression,
 	class_body: buildClassBody,
 	formal_parameters: buildFormalParameters,

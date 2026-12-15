@@ -4,9 +4,6 @@ export const vocabularyPaths = Object.freeze([
 	'argument',
 	'argument.named',
 	'attribute',
-	'attribute.call',
-	'attribute.member',
-	'attribute.parenthesized',
 	'clause',
 	'clause.bounds',
 	'clause.bounds.higher_ranked',
@@ -30,8 +27,8 @@ export const vocabularyPaths = Object.freeze([
 	'clause.implements',
 	'clause.import',
 	'clause.import.alias',
-	'clause.import.attribute',
-	'clause.import.attribute.legacy',
+	'clause.import.attributes',
+	'clause.import.attributes.legacy',
 	'clause.import.list',
 	'clause.import.list.scoped',
 	'clause.import.names',
@@ -680,7 +677,7 @@ export const vocabularyNamespaces = Object.freeze([
 ] as const);
 
 export const vocabularyAliases = Object.freeze([
-	['declaration.member.attribute', 'attribute', 'Attributes'],
+	['declaration.member.attribute', 'attribute', 'RustDeclarations'],
 	['declaration.member.constant', 'declaration.constant', 'Constants'],
 	['declaration.member.macro', 'expression.call.macro', 'SyntacticMetaprogramming'],
 	['declaration.member.type', 'declaration.type', 'NestedTypes'],
@@ -700,7 +697,7 @@ export const vocabularyAliases = Object.freeze([
 	['expression.switch', 'statement.switch', 'SwitchExpressions'],
 	['pattern.identifier', 'identifier', null],
 	['pattern.literal', 'literal', null],
-	['statement.attribute', 'attribute', 'Attributes'],
+	['statement.attribute', 'attribute', 'RustDeclarations'],
 	['statement.declaration', 'declaration', null],
 	['statement.expression', 'expression', null],
 	['type.identifier', 'identifier', null]
@@ -710,9 +707,6 @@ export const vocabularyAliasPaths = Object.freeze(vocabularyAliases.map(([path])
 
 export const vocabularyPathFeatures: Readonly<Record<string, string>> = Object.freeze({
 	'argument.named': 'NamedArguments',
-	'attribute.call': 'MemberDecorators',
-	'attribute.member': 'MemberDecorators',
-	'attribute.parenthesized': 'MemberDecorators',
 	'clause.bounds': 'BoundClauses',
 	'clause.bounds.higher_ranked': 'HigherRankPolymorphism',
 	'clause.bounds.removed': 'WhereClauses',
@@ -734,8 +728,8 @@ export const vocabularyPathFeatures: Readonly<Record<string, string>> = Object.f
 	'clause.implements': 'InterfaceConformance',
 	'clause.import': 'Modules',
 	'clause.import.alias': 'ImportAliases',
-	'clause.import.attribute': 'JavaScriptModules',
-	'clause.import.attribute.legacy': 'JavaScriptModules',
+	'clause.import.attributes': 'JavaScriptModules',
+	'clause.import.attributes.legacy': 'JavaScriptModules',
 	'clause.import.list': 'ImportTrees',
 	'clause.import.list.scoped': 'ImportTrees',
 	'clause.import.names': 'JavaScriptModules',
@@ -952,7 +946,7 @@ export const vocabularyPathFeatures: Readonly<Record<string, string>> = Object.f
 	'declaration.variable.public.restricted': 'ModuleVisibility',
 	'declaration.variable.reassignable': 'JavaScriptBindings',
 	'declaration.variable.reassignable.function_scoped': 'JavaScriptBindings',
-	'element.attributed': 'Attributes',
+	'element.attributed': 'RustDeclarations',
 	'element.comparator': 'PythonOperators',
 	'element.comparator.comparison.equal': 'PythonOperators',
 	'element.comparator.comparison.greater': 'PythonOperators',
@@ -1281,10 +1275,7 @@ export const vocabularyPathFeatures: Readonly<Record<string, string>> = Object.f
 });
 
 export const vocabularyFlags = Object.freeze([
-	['attribute.call', 'inner', 'inner'],
 	['attribute', 'inner', 'inner'],
-	['attribute.member', 'inner', 'inner'],
-	['attribute.parenthesized', 'inner', 'inner'],
 	['clause.catch', 'group', 'group'],
 	['clause.comprehension.for', 'async', 'async'],
 	['clause.comprehension.for', 'trailing_comma', 'trailingComma'],

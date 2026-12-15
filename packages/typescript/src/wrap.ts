@@ -2824,7 +2824,7 @@ export function wrapClass(data: T.Class, tree: TreeHandle): T.Class.Parsed {
 		...data,
 		$type: TSKindId.Class as const,
 		$with: undefined as unknown as object,
-		decorators: O.objectClass$decorators,
+		attributes: O.objectClass$attributes,
 		name: O.objectClass$name,
 		typeParameters: O.objectClass$typeParameters,
 		heritage: O.objectClass$heritage,
@@ -2846,7 +2846,7 @@ export function wrapClass(data: T.Class, tree: TreeHandle): T.Class.Parsed {
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		decorators: O.objectClass$with$decorators,
+		attributes: O.objectClass$with$attributes,
 		name: O.objectClass$with$name,
 		typeParameters: O.objectClass$with$typeParameters,
 		heritage: O.objectClass$with$heritage,
@@ -2861,23 +2861,23 @@ function wrapClass$with(node: Held, setter: string, args: readonly unknown[]): u
 	const data = node[INPUT] as T.Class;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'decorators':
+		case 'attributes':
 			return hoistedWith(
 				node,
-				'decorators',
-				'_decorator',
+				'attributes',
+				'_attributes',
 				'expression',
 				true,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (...v: NonNullable<T.Class['_decorator']>[number][]) =>
+					applySetter(args, (...v: NonNullable<T.Class['_attributes']>[number][]) =>
 						rebuilt(node, handle, () =>
 							wrapClass(
 								{
 									...$edited(data),
-									_decorator: admitSlot(handle, TSKindId.Class, 'decorators', restItems('decorators', v))
+									_attributes: admitSlot(handle, TSKindId.Class, 'attributes', restItems('attributes', v))
 								},
 								tree
 							)
@@ -2984,9 +2984,9 @@ function wrapClass$with(node: Held, setter: string, args: readonly unknown[]): u
 	throw new Error(`class has no $with.${setter}`);
 }
 
-function wrapClass$decorators$native(this: object) {
+function wrapClass$attributes$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlots<T.Decorator>(this, '_decorator', tree);
+	return hydrateSlots<T.Decorator>(this, '_attributes', tree);
 }
 
 function wrapClass$typeParameters$native(this: object) {
@@ -3010,7 +3010,7 @@ export function wrapClassDeclaration(data: T.ClassDeclaration, tree: TreeHandle)
 		...data,
 		$type: TSKindId.ClassDeclaration as const,
 		$with: undefined as unknown as object,
-		decorators: O.objectClassDeclaration$decorators,
+		attributes: O.objectClassDeclaration$attributes,
 		name: O.objectClassDeclaration$name,
 		typeParameters: O.objectClassDeclaration$typeParameters,
 		heritage: O.objectClassDeclaration$heritage,
@@ -3033,7 +3033,7 @@ export function wrapClassDeclaration(data: T.ClassDeclaration, tree: TreeHandle)
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		decorators: O.objectClassDeclaration$with$decorators,
+		attributes: O.objectClassDeclaration$with$attributes,
 		name: O.objectClassDeclaration$with$name,
 		typeParameters: O.objectClassDeclaration$with$typeParameters,
 		heritage: O.objectClassDeclaration$with$heritage,
@@ -3049,23 +3049,23 @@ function wrapClassDeclaration$with(node: Held, setter: string, args: readonly un
 	const data = node[INPUT] as T.ClassDeclaration;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'decorators':
+		case 'attributes':
 			return hoistedWith(
 				node,
-				'decorators',
-				'_decorator',
+				'attributes',
+				'_attributes',
 				'expression',
 				true,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (...v: NonNullable<T.ClassDeclaration['_decorator']>[number][]) =>
+					applySetter(args, (...v: NonNullable<T.ClassDeclaration['_attributes']>[number][]) =>
 						rebuilt(node, handle, () =>
 							wrapClassDeclaration(
 								{
 									...$edited(data),
-									_decorator: admitSlot(handle, TSKindId.ClassDeclaration, 'decorators', restItems('decorators', v))
+									_attributes: admitSlot(handle, TSKindId.ClassDeclaration, 'attributes', restItems('attributes', v))
 								},
 								tree
 							)
@@ -3196,9 +3196,9 @@ function wrapClassDeclaration$with(node: Held, setter: string, args: readonly un
 	throw new Error(`class_declaration has no $with.${setter}`);
 }
 
-function wrapClassDeclaration$decorators$native(this: object) {
+function wrapClassDeclaration$attributes$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlots<T.Decorator>(this, '_decorator', tree);
+	return hydrateSlots<T.Decorator>(this, '_attributes', tree);
 }
 
 function wrapClassDeclaration$typeParameters$native(this: object) {
@@ -5119,68 +5119,6 @@ function wrapDecorator$with(node: Held, setter: string, args: readonly unknown[]
 	throw new Error(`decorator has no $with.${setter}`);
 }
 
-export function wrapDecoratorMemberExpression(
-	data: T.DecoratorMemberExpression,
-	tree: TreeHandle
-): T.DecoratorMemberExpression.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.DecoratorMemberExpression as const,
-		$with: undefined as unknown as object,
-		object: O.objectDecoratorMemberExpression$object,
-		property: O.objectDecoratorMemberExpression$property,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapDecoratorMemberExpression$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		object: O.objectDecoratorMemberExpression$with$object,
-		property: O.objectDecoratorMemberExpression$with$property,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.DecoratorMemberExpression.Parsed;
-}
-function wrapDecoratorMemberExpression$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.DecoratorMemberExpression;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'object':
-			return applySetter(args, (v: NonNullable<T.DecoratorMemberExpression['_object']>) =>
-				rebuilt(node, handle, () =>
-					wrapDecoratorMemberExpression(
-						{ ...$edited(data), _object: admitSlot(handle, TSKindId.DecoratorMemberExpression, 'object', v) },
-						tree
-					)
-				)
-			);
-		case 'property':
-			return applySetter(args, (v: NonNullable<T.DecoratorMemberExpression['_property']>) =>
-				rebuilt(node, handle, () =>
-					wrapDecoratorMemberExpression(
-						{ ...$edited(data), _property: admitSlot(handle, TSKindId.DecoratorMemberExpression, 'property', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`decorator_member_expression has no $with.${setter}`);
-}
-
 export function wrapDecoratorCallExpression(
 	data: T.DecoratorCallExpression,
 	tree: TreeHandle
@@ -6508,7 +6446,7 @@ export function wrapAbstractClassDeclaration(
 		...data,
 		$type: TSKindId.AbstractClassDeclaration as const,
 		$with: undefined as unknown as object,
-		decorators: O.objectAbstractClassDeclaration$decorators,
+		attributes: O.objectAbstractClassDeclaration$attributes,
 		name: O.objectAbstractClassDeclaration$name,
 		typeParameters: O.objectAbstractClassDeclaration$typeParameters,
 		heritage: O.objectAbstractClassDeclaration$heritage,
@@ -6530,7 +6468,7 @@ export function wrapAbstractClassDeclaration(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		decorators: O.objectAbstractClassDeclaration$with$decorators,
+		attributes: O.objectAbstractClassDeclaration$with$attributes,
 		name: O.objectAbstractClassDeclaration$with$name,
 		typeParameters: O.objectAbstractClassDeclaration$with$typeParameters,
 		heritage: O.objectAbstractClassDeclaration$with$heritage,
@@ -6545,27 +6483,27 @@ function wrapAbstractClassDeclaration$with(node: Held, setter: string, args: rea
 	const data = node[INPUT] as T.AbstractClassDeclaration;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'decorators':
+		case 'attributes':
 			return hoistedWith(
 				node,
-				'decorators',
-				'_decorator',
+				'attributes',
+				'_attributes',
 				'expression',
 				true,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (...v: NonNullable<T.AbstractClassDeclaration['_decorator']>[number][]) =>
+					applySetter(args, (...v: NonNullable<T.AbstractClassDeclaration['_attributes']>[number][]) =>
 						rebuilt(node, handle, () =>
 							wrapAbstractClassDeclaration(
 								{
 									...$edited(data),
-									_decorator: admitSlot(
+									_attributes: admitSlot(
 										handle,
 										TSKindId.AbstractClassDeclaration,
-										'decorators',
-										restItems('decorators', v)
+										'attributes',
+										restItems('attributes', v)
 									)
 								},
 								tree
@@ -6685,9 +6623,9 @@ function wrapAbstractClassDeclaration$with(node: Held, setter: string, args: rea
 	throw new Error(`abstract_class_declaration has no $with.${setter}`);
 }
 
-function wrapAbstractClassDeclaration$decorators$native(this: object) {
+function wrapAbstractClassDeclaration$attributes$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlots<T.Decorator>(this, '_decorator', tree);
+	return hydrateSlots<T.Decorator>(this, '_attributes', tree);
 }
 
 function wrapAbstractClassDeclaration$typeParameters$native(this: object) {
@@ -7454,7 +7392,7 @@ export function wrapRequiredParameter(data: T.RequiredParameter, tree: TreeHandl
 		...data,
 		$type: TSKindId.RequiredParameter as const,
 		$with: undefined as unknown as object,
-		decorators: O.objectRequiredParameter$decorators,
+		attributes: O.objectRequiredParameter$attributes,
 		accessibilityModifier: O.objectRequiredParameter$accessibilityModifier,
 		override: O.objectRequiredParameter$override,
 		readonly: O.objectRequiredParameter$readonly,
@@ -7478,7 +7416,7 @@ export function wrapRequiredParameter(data: T.RequiredParameter, tree: TreeHandl
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		decorators: O.objectRequiredParameter$with$decorators,
+		attributes: O.objectRequiredParameter$with$attributes,
 		accessibilityModifier: O.objectRequiredParameter$with$accessibilityModifier,
 		override: O.objectRequiredParameter$with$override,
 		readonly: O.objectRequiredParameter$with$readonly,
@@ -7495,23 +7433,23 @@ function wrapRequiredParameter$with(node: Held, setter: string, args: readonly u
 	const data = node[INPUT] as T.RequiredParameter;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'decorators':
+		case 'attributes':
 			return hoistedWith(
 				node,
-				'decorators',
-				'_decorator',
+				'attributes',
+				'_attributes',
 				'expression',
 				true,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (...v: NonNullable<T.RequiredParameter['_decorator']>[number][]) =>
+					applySetter(args, (...v: NonNullable<T.RequiredParameter['_attributes']>[number][]) =>
 						rebuilt(node, handle, () =>
 							wrapRequiredParameter(
 								{
 									...$edited(data),
-									_decorator: admitSlot(handle, TSKindId.RequiredParameter, 'decorators', restItems('decorators', v))
+									_attributes: admitSlot(handle, TSKindId.RequiredParameter, 'attributes', restItems('attributes', v))
 								},
 								tree
 							)
@@ -7598,9 +7536,9 @@ function wrapRequiredParameter$with(node: Held, setter: string, args: readonly u
 	throw new Error(`required_parameter has no $with.${setter}`);
 }
 
-function wrapRequiredParameter$decorators$native(this: object) {
+function wrapRequiredParameter$attributes$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlots<T.Decorator>(this, '_decorator', tree);
+	return hydrateSlots<T.Decorator>(this, '_attributes', tree);
 }
 
 function wrapRequiredParameter$type$native(this: object) {
@@ -7614,7 +7552,7 @@ export function wrapOptionalParameter(data: T.OptionalParameter, tree: TreeHandl
 		...data,
 		$type: TSKindId.OptionalParameter as const,
 		$with: undefined as unknown as object,
-		decorators: O.objectOptionalParameter$decorators,
+		attributes: O.objectOptionalParameter$attributes,
 		accessibilityModifier: O.objectOptionalParameter$accessibilityModifier,
 		override: O.objectOptionalParameter$override,
 		readonly: O.objectOptionalParameter$readonly,
@@ -7638,7 +7576,7 @@ export function wrapOptionalParameter(data: T.OptionalParameter, tree: TreeHandl
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		decorators: O.objectOptionalParameter$with$decorators,
+		attributes: O.objectOptionalParameter$with$attributes,
 		accessibilityModifier: O.objectOptionalParameter$with$accessibilityModifier,
 		override: O.objectOptionalParameter$with$override,
 		readonly: O.objectOptionalParameter$with$readonly,
@@ -7655,23 +7593,23 @@ function wrapOptionalParameter$with(node: Held, setter: string, args: readonly u
 	const data = node[INPUT] as T.OptionalParameter;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'decorators':
+		case 'attributes':
 			return hoistedWith(
 				node,
-				'decorators',
-				'_decorator',
+				'attributes',
+				'_attributes',
 				'expression',
 				true,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (...v: NonNullable<T.OptionalParameter['_decorator']>[number][]) =>
+					applySetter(args, (...v: NonNullable<T.OptionalParameter['_attributes']>[number][]) =>
 						rebuilt(node, handle, () =>
 							wrapOptionalParameter(
 								{
 									...$edited(data),
-									_decorator: admitSlot(handle, TSKindId.OptionalParameter, 'decorators', restItems('decorators', v))
+									_attributes: admitSlot(handle, TSKindId.OptionalParameter, 'attributes', restItems('attributes', v))
 								},
 								tree
 							)
@@ -7758,9 +7696,9 @@ function wrapOptionalParameter$with(node: Held, setter: string, args: readonly u
 	throw new Error(`optional_parameter has no $with.${setter}`);
 }
 
-function wrapOptionalParameter$decorators$native(this: object) {
+function wrapOptionalParameter$attributes$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlots<T.Decorator>(this, '_decorator', tree);
+	return hydrateSlots<T.Decorator>(this, '_attributes', tree);
 }
 
 function wrapOptionalParameter$type$native(this: object) {
@@ -15181,7 +15119,7 @@ export function wrapExportStatementDefaultDeclaration(
 		...data,
 		$type: TSKindId.ExportStatementDefaultDeclaration as const,
 		$with: undefined as unknown as object,
-		decorators: O.objectExportStatementDefaultDeclaration$decorators,
+		attributes: O.objectExportStatementDefaultDeclaration$attributes,
 		content: O.objectExportStatementDefaultDeclaration$content,
 		$render: objectRender,
 		toString: handleToString,
@@ -15200,7 +15138,7 @@ export function wrapExportStatementDefaultDeclaration(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		decorators: O.objectExportStatementDefaultDeclaration$with$decorators,
+		attributes: O.objectExportStatementDefaultDeclaration$with$attributes,
 		content: O.objectExportStatementDefaultDeclaration$with$content,
 		[RECEIVER]: node
 	};
@@ -15212,27 +15150,27 @@ function wrapExportStatementDefaultDeclaration$with(node: Held, setter: string, 
 	const data = node[INPUT] as T.ExportStatementDefaultDeclaration;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'decorators':
+		case 'attributes':
 			return hoistedWith(
 				node,
-				'decorators',
-				'_decorator',
+				'attributes',
+				'_attributes',
 				'expression',
 				true,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (...v: NonNullable<T.ExportStatementDefaultDeclaration['_decorator']>[number][]) =>
+					applySetter(args, (...v: NonNullable<T.ExportStatementDefaultDeclaration['_attributes']>[number][]) =>
 						rebuilt(node, handle, () =>
 							wrapExportStatementDefaultDeclaration(
 								{
 									...$edited(data),
-									_decorator: admitSlot(
+									_attributes: admitSlot(
 										handle,
 										TSKindId.ExportStatementDefaultDeclaration,
-										'decorators',
-										restItems('decorators', v)
+										'attributes',
+										restItems('attributes', v)
 									)
 								},
 								tree
@@ -15257,9 +15195,9 @@ function wrapExportStatementDefaultDeclaration$with(node: Held, setter: string, 
 	throw new Error(`export_statement_default_declaration has no $with.${setter}`);
 }
 
-function wrapExportStatementDefaultDeclaration$decorators$native(this: object) {
+function wrapExportStatementDefaultDeclaration$attributes$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlots<T.Decorator>(this, '_decorator', tree);
+	return hydrateSlots<T.Decorator>(this, '_attributes', tree);
 }
 
 export function wrapExportStatementDefaultFromStarFrom(
@@ -18075,7 +18013,7 @@ export function wrapPublicFieldDefinitionPlain(
 		...data,
 		$type: TSKindId.PublicFieldDefinitionPlain as const,
 		$with: undefined as unknown as object,
-		decorators: O.objectPublicFieldDefinitionPlain$decorators,
+		attributes: O.objectPublicFieldDefinitionPlain$attributes,
 		ambient: O.objectPublicFieldDefinitionPlain$ambient,
 		accessibilityModifier: O.objectPublicFieldDefinitionPlain$accessibilityModifier,
 		static: O.objectPublicFieldDefinitionPlain$static,
@@ -18103,7 +18041,7 @@ export function wrapPublicFieldDefinitionPlain(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		decorators: O.objectPublicFieldDefinitionPlain$with$decorators,
+		attributes: O.objectPublicFieldDefinitionPlain$with$attributes,
 		ambient: O.objectPublicFieldDefinitionPlain$with$ambient,
 		accessibilityModifier: O.objectPublicFieldDefinitionPlain$with$accessibilityModifier,
 		static: O.objectPublicFieldDefinitionPlain$with$static,
@@ -18124,27 +18062,27 @@ function wrapPublicFieldDefinitionPlain$with(node: Held, setter: string, args: r
 	const data = node[INPUT] as T.PublicFieldDefinitionPlain;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'decorators':
+		case 'attributes':
 			return hoistedWith(
 				node,
-				'decorators',
-				'_decorator',
+				'attributes',
+				'_attributes',
 				'expression',
 				true,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (...v: NonNullable<T.PublicFieldDefinitionPlain['_decorator']>[number][]) =>
+					applySetter(args, (...v: NonNullable<T.PublicFieldDefinitionPlain['_attributes']>[number][]) =>
 						rebuilt(node, handle, () =>
 							wrapPublicFieldDefinitionPlain(
 								{
 									...$edited(data),
-									_decorator: admitSlot(
+									_attributes: admitSlot(
 										handle,
 										TSKindId.PublicFieldDefinitionPlain,
-										'decorators',
-										restItems('decorators', v)
+										'attributes',
+										restItems('attributes', v)
 									)
 								},
 								tree
@@ -18273,9 +18211,9 @@ function wrapPublicFieldDefinitionPlain$with(node: Held, setter: string, args: r
 	throw new Error(`public_field_definition_plain has no $with.${setter}`);
 }
 
-function wrapPublicFieldDefinitionPlain$decorators$native(this: object) {
+function wrapPublicFieldDefinitionPlain$attributes$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlots<T.Decorator>(this, '_decorator', tree);
+	return hydrateSlots<T.Decorator>(this, '_attributes', tree);
 }
 
 function wrapPublicFieldDefinitionPlain$type$native(this: object) {
@@ -18292,7 +18230,7 @@ export function wrapPublicFieldDefinitionAccessor(
 		...data,
 		$type: TSKindId.PublicFieldDefinitionAccessor as const,
 		$with: undefined as unknown as object,
-		decorators: O.objectPublicFieldDefinitionAccessor$decorators,
+		attributes: O.objectPublicFieldDefinitionAccessor$attributes,
 		accessibilityModifier: O.objectPublicFieldDefinitionAccessor$accessibilityModifier,
 		static: O.objectPublicFieldDefinitionAccessor$static,
 		abstract: O.objectPublicFieldDefinitionAccessor$abstract,
@@ -18317,7 +18255,7 @@ export function wrapPublicFieldDefinitionAccessor(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		decorators: O.objectPublicFieldDefinitionAccessor$with$decorators,
+		attributes: O.objectPublicFieldDefinitionAccessor$with$attributes,
 		accessibilityModifier: O.objectPublicFieldDefinitionAccessor$with$accessibilityModifier,
 		static: O.objectPublicFieldDefinitionAccessor$with$static,
 		abstract: O.objectPublicFieldDefinitionAccessor$with$abstract,
@@ -18335,27 +18273,27 @@ function wrapPublicFieldDefinitionAccessor$with(node: Held, setter: string, args
 	const data = node[INPUT] as T.PublicFieldDefinitionAccessor;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'decorators':
+		case 'attributes':
 			return hoistedWith(
 				node,
-				'decorators',
-				'_decorator',
+				'attributes',
+				'_attributes',
 				'expression',
 				true,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (...v: NonNullable<T.PublicFieldDefinitionAccessor['_decorator']>[number][]) =>
+					applySetter(args, (...v: NonNullable<T.PublicFieldDefinitionAccessor['_attributes']>[number][]) =>
 						rebuilt(node, handle, () =>
 							wrapPublicFieldDefinitionAccessor(
 								{
 									...$edited(data),
-									_decorator: admitSlot(
+									_attributes: admitSlot(
 										handle,
 										TSKindId.PublicFieldDefinitionAccessor,
-										'decorators',
-										restItems('decorators', v)
+										'attributes',
+										restItems('attributes', v)
 									)
 								},
 								tree
@@ -18457,9 +18395,9 @@ function wrapPublicFieldDefinitionAccessor$with(node: Held, setter: string, args
 	throw new Error(`public_field_definition_accessor has no $with.${setter}`);
 }
 
-function wrapPublicFieldDefinitionAccessor$decorators$native(this: object) {
+function wrapPublicFieldDefinitionAccessor$attributes$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlots<T.Decorator>(this, '_decorator', tree);
+	return hydrateSlots<T.Decorator>(this, '_attributes', tree);
 }
 
 function wrapPublicFieldDefinitionAccessor$type$native(this: object) {
@@ -18600,7 +18538,7 @@ export function wrapReceiverParameterDeclaration(
 		...data,
 		$type: TSKindId.ReceiverParameterDeclaration as const,
 		$with: undefined as unknown as object,
-		decorators: O.objectReceiverParameterDeclaration$decorators,
+		attributes: O.objectReceiverParameterDeclaration$attributes,
 		accessibilityModifier: O.objectReceiverParameterDeclaration$accessibilityModifier,
 		override: O.objectReceiverParameterDeclaration$override,
 		readonly: O.objectReceiverParameterDeclaration$readonly,
@@ -18623,7 +18561,7 @@ export function wrapReceiverParameterDeclaration(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		decorators: O.objectReceiverParameterDeclaration$with$decorators,
+		attributes: O.objectReceiverParameterDeclaration$with$attributes,
 		accessibilityModifier: O.objectReceiverParameterDeclaration$with$accessibilityModifier,
 		override: O.objectReceiverParameterDeclaration$with$override,
 		readonly: O.objectReceiverParameterDeclaration$with$readonly,
@@ -18639,27 +18577,27 @@ function wrapReceiverParameterDeclaration$with(node: Held, setter: string, args:
 	const data = node[INPUT] as T.ReceiverParameterDeclaration;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'decorators':
+		case 'attributes':
 			return hoistedWith(
 				node,
-				'decorators',
-				'_decorator',
+				'attributes',
+				'_attributes',
 				'expression',
 				true,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (...v: NonNullable<T.ReceiverParameterDeclaration['_decorator']>[number][]) =>
+					applySetter(args, (...v: NonNullable<T.ReceiverParameterDeclaration['_attributes']>[number][]) =>
 						rebuilt(node, handle, () =>
 							wrapReceiverParameterDeclaration(
 								{
 									...$edited(data),
-									_decorator: admitSlot(
+									_attributes: admitSlot(
 										handle,
 										TSKindId.ReceiverParameterDeclaration,
-										'decorators',
-										restItems('decorators', v)
+										'attributes',
+										restItems('attributes', v)
 									)
 								},
 								tree
@@ -18743,9 +18681,9 @@ function wrapReceiverParameterDeclaration$with(node: Held, setter: string, args:
 	throw new Error(`receiver_parameter_declaration has no $with.${setter}`);
 }
 
-function wrapReceiverParameterDeclaration$decorators$native(this: object) {
+function wrapReceiverParameterDeclaration$attributes$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlots<T.Decorator>(this, '_decorator', tree);
+	return hydrateSlots<T.Decorator>(this, '_attributes', tree);
 }
 
 function wrapReceiverParameterDeclaration$type$native(this: object) {
@@ -20744,13 +20682,13 @@ function viewArrayPattern(data: RecordPosition, tree: TreeHandle): T.ArrayPatter
 	return node as unknown as T.ArrayPattern.Parsed;
 }
 
-function viewClass$decorators(this: RecordHandle) {
+function viewClass$attributes(this: RecordHandle) {
 	return hoistRead(
 		viewSlots<T.Decorator>(this, 2, 1, 1, 1, 2),
 		[
 			function (this: RecordHandle) {
 				return viewSlot<
-					T.Identifier | T.DecoratorMemberExpression | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
+					T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
 				>(this, 2, 1, 1, 2);
 			}
 		],
@@ -20789,7 +20727,7 @@ function viewClass$body(this: RecordHandle) {
 		true
 	);
 }
-function viewClass$decorators$native(this: RecordHandle) {
+function viewClass$attributes$native(this: RecordHandle) {
 	return viewSlots<T.Decorator>(this, 2, 1, 1, 1, 2);
 }
 function viewClass$typeParameters$native(this: RecordHandle) {
@@ -20809,7 +20747,7 @@ function viewClass(data: RecordPosition, tree: TreeHandle): T.Class.Parsed {
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		decorators: viewClass$decorators,
+		attributes: viewClass$attributes,
 		name: viewClass$name,
 		typeParameters: viewClass$typeParameters,
 		heritage: viewClass$heritage,
@@ -20826,7 +20764,7 @@ function viewClass(data: RecordPosition, tree: TreeHandle): T.Class.Parsed {
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		decorators: $with$decorators,
+		attributes: $with$attributes,
 		name: $with$name,
 		typeParameters: $with$typeParameters,
 		heritage: $with$heritage,
@@ -20837,13 +20775,13 @@ function viewClass(data: RecordPosition, tree: TreeHandle): T.Class.Parsed {
 	return node as unknown as T.Class.Parsed;
 }
 
-function viewClassDeclaration$decorators(this: RecordHandle) {
+function viewClassDeclaration$attributes(this: RecordHandle) {
 	return hoistRead(
 		viewSlots<T.Decorator>(this, 2, 1, 1, 1, 2),
 		[
 			function (this: RecordHandle) {
 				return viewSlot<
-					T.Identifier | T.DecoratorMemberExpression | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
+					T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
 				>(this, 2, 1, 1, 2);
 			}
 		],
@@ -20885,7 +20823,7 @@ function viewClassDeclaration$body(this: RecordHandle) {
 function viewClassDeclaration$terminator(this: RecordHandle) {
 	return blankArmRead(childSlot(this, 7, 1, 18, 7));
 }
-function viewClassDeclaration$decorators$native(this: RecordHandle) {
+function viewClassDeclaration$attributes$native(this: RecordHandle) {
 	return viewSlots<T.Decorator>(this, 2, 1, 1, 1, 2);
 }
 function viewClassDeclaration$typeParameters$native(this: RecordHandle) {
@@ -20905,7 +20843,7 @@ function viewClassDeclaration(data: RecordPosition, tree: TreeHandle): T.ClassDe
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		decorators: viewClassDeclaration$decorators,
+		attributes: viewClassDeclaration$attributes,
 		name: viewClassDeclaration$name,
 		typeParameters: viewClassDeclaration$typeParameters,
 		heritage: viewClassDeclaration$heritage,
@@ -20923,7 +20861,7 @@ function viewClassDeclaration(data: RecordPosition, tree: TreeHandle): T.ClassDe
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		decorators: $with$decorators,
+		attributes: $with$attributes,
 		name: $with$name,
 		typeParameters: $with$typeParameters,
 		heritage: $with$heritage,
@@ -21868,7 +21806,7 @@ function viewArguments(data: RecordPosition, tree: TreeHandle): T.Arguments.Pars
 
 function viewDecorator$expression(this: RecordHandle) {
 	return viewSlot<
-		T.Identifier | T.DecoratorMemberExpression | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
+		T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
 	>(this, 2, 1, 1, 2);
 }
 function viewDecorator(data: RecordPosition, tree: TreeHandle): T.Decorator.Parsed {
@@ -21896,40 +21834,8 @@ function viewDecorator(data: RecordPosition, tree: TreeHandle): T.Decorator.Pars
 	return node as unknown as T.Decorator.Parsed;
 }
 
-function viewDecoratorMemberExpression$object(this: RecordHandle) {
-	return viewSlot<T.Identifier | TSKindId.Super | T.DecoratorMemberExpression>(this, 2, 1, 3, 2);
-}
-function viewDecoratorMemberExpression$property(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 3, 1, 1, 3);
-}
-function viewDecoratorMemberExpression(data: RecordPosition, tree: TreeHandle): T.DecoratorMemberExpression.Parsed {
-	const node = {
-		$type: TSKindId.DecoratorMemberExpression as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		object: viewDecoratorMemberExpression$object,
-		property: viewDecoratorMemberExpression$property,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { object: $with$object, property: $with$property, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.DecoratorMemberExpression.Parsed;
-}
-
 function viewDecoratorCallExpression$function(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.DecoratorMemberExpression>(this, 2, 1, 1, 2);
+	return viewSlot<T.Identifier | T.QualifiedIdentifier>(this, 2, 1, 1, 2);
 }
 function viewDecoratorCallExpression$typeArguments(this: RecordHandle) {
 	return hoistRead(viewSlot<T.TypeArguments | undefined>(this, 3, 1, 1, 3), [listElementsHop('types', 'items')], true);
@@ -22314,7 +22220,7 @@ function viewFunctionSignature(data: RecordPosition, tree: TreeHandle): T.Functi
 }
 
 function viewDecoratorParenthesizedExpression$expression(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.DecoratorMemberExpression | T.DecoratorCallExpression>(this, 2, 1, 1, 2);
+	return viewSlot<T.Expression | T.SequenceExpression>(this, 2, 1, 3, 2);
 }
 function viewDecoratorParenthesizedExpression(
 	data: RecordPosition,
@@ -22630,13 +22536,13 @@ function viewAmbientDeclaration(data: RecordPosition, tree: TreeHandle): T.Ambie
 	return node as unknown as T.AmbientDeclaration.Parsed;
 }
 
-function viewAbstractClassDeclaration$decorators(this: RecordHandle) {
+function viewAbstractClassDeclaration$attributes(this: RecordHandle) {
 	return hoistRead(
 		viewSlots<T.Decorator>(this, 2, 1, 1, 1, 2),
 		[
 			function (this: RecordHandle) {
 				return viewSlot<
-					T.Identifier | T.DecoratorMemberExpression | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
+					T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
 				>(this, 2, 1, 1, 2);
 			}
 		],
@@ -22675,7 +22581,7 @@ function viewAbstractClassDeclaration$body(this: RecordHandle) {
 		true
 	);
 }
-function viewAbstractClassDeclaration$decorators$native(this: RecordHandle) {
+function viewAbstractClassDeclaration$attributes$native(this: RecordHandle) {
 	return viewSlots<T.Decorator>(this, 2, 1, 1, 1, 2);
 }
 function viewAbstractClassDeclaration$typeParameters$native(this: RecordHandle) {
@@ -22695,7 +22601,7 @@ function viewAbstractClassDeclaration(data: RecordPosition, tree: TreeHandle): T
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		decorators: viewAbstractClassDeclaration$decorators,
+		attributes: viewAbstractClassDeclaration$attributes,
 		name: viewAbstractClassDeclaration$name,
 		typeParameters: viewAbstractClassDeclaration$typeParameters,
 		heritage: viewAbstractClassDeclaration$heritage,
@@ -22712,7 +22618,7 @@ function viewAbstractClassDeclaration(data: RecordPosition, tree: TreeHandle): T
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		decorators: $with$decorators,
+		attributes: $with$attributes,
 		name: $with$name,
 		typeParameters: $with$typeParameters,
 		heritage: $with$heritage,
@@ -23119,13 +23025,13 @@ function viewTypeAliasDeclaration(data: RecordPosition, tree: TreeHandle): T.Typ
 	return node as unknown as T.TypeAliasDeclaration.Parsed;
 }
 
-function viewRequiredParameter$decorators(this: RecordHandle) {
+function viewRequiredParameter$attributes(this: RecordHandle) {
 	return hoistRead(
 		viewSlots<T.Decorator>(this, 3, 1, 1, 1, 3),
 		[
 			function (this: RecordHandle) {
 				return viewSlot<
-					T.Identifier | T.DecoratorMemberExpression | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
+					T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
 				>(this, 2, 1, 1, 2);
 			}
 		],
@@ -23158,7 +23064,7 @@ function viewRequiredParameter$type(this: RecordHandle) {
 function viewRequiredParameter$value(this: RecordHandle) {
 	return viewSlot<T.Expression | undefined>(this, 7, 1, 3, 7);
 }
-function viewRequiredParameter$decorators$native(this: RecordHandle) {
+function viewRequiredParameter$attributes$native(this: RecordHandle) {
 	return viewSlots<T.Decorator>(this, 3, 1, 1, 1, 3);
 }
 function viewRequiredParameter$type$native(this: RecordHandle) {
@@ -23172,7 +23078,7 @@ function viewRequiredParameter(data: RecordPosition, tree: TreeHandle): T.Requir
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		decorators: viewRequiredParameter$decorators,
+		attributes: viewRequiredParameter$attributes,
 		accessibilityModifier: viewRequiredParameter$accessibilityModifier,
 		override: viewRequiredParameter$override,
 		readonly: viewRequiredParameter$readonly,
@@ -23191,7 +23097,7 @@ function viewRequiredParameter(data: RecordPosition, tree: TreeHandle): T.Requir
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		decorators: $with$decorators,
+		attributes: $with$attributes,
 		accessibilityModifier: $with$accessibilityModifier,
 		override: $with$override,
 		readonly: $with$readonly,
@@ -23204,13 +23110,13 @@ function viewRequiredParameter(data: RecordPosition, tree: TreeHandle): T.Requir
 	return node as unknown as T.RequiredParameter.Parsed;
 }
 
-function viewOptionalParameter$decorators(this: RecordHandle) {
+function viewOptionalParameter$attributes(this: RecordHandle) {
 	return hoistRead(
 		viewSlots<T.Decorator>(this, 3, 1, 1, 1, 3),
 		[
 			function (this: RecordHandle) {
 				return viewSlot<
-					T.Identifier | T.DecoratorMemberExpression | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
+					T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
 				>(this, 2, 1, 1, 2);
 			}
 		],
@@ -23243,7 +23149,7 @@ function viewOptionalParameter$type(this: RecordHandle) {
 function viewOptionalParameter$value(this: RecordHandle) {
 	return viewSlot<T.Expression | undefined>(this, 7, 1, 3, 7);
 }
-function viewOptionalParameter$decorators$native(this: RecordHandle) {
+function viewOptionalParameter$attributes$native(this: RecordHandle) {
 	return viewSlots<T.Decorator>(this, 3, 1, 1, 1, 3);
 }
 function viewOptionalParameter$type$native(this: RecordHandle) {
@@ -23257,7 +23163,7 @@ function viewOptionalParameter(data: RecordPosition, tree: TreeHandle): T.Option
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		decorators: viewOptionalParameter$decorators,
+		attributes: viewOptionalParameter$attributes,
 		accessibilityModifier: viewOptionalParameter$accessibilityModifier,
 		override: viewOptionalParameter$override,
 		readonly: viewOptionalParameter$readonly,
@@ -23276,7 +23182,7 @@ function viewOptionalParameter(data: RecordPosition, tree: TreeHandle): T.Option
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		decorators: $with$decorators,
+		attributes: $with$attributes,
 		accessibilityModifier: $with$accessibilityModifier,
 		override: $with$override,
 		readonly: $with$readonly,
@@ -26618,7 +26524,7 @@ function viewClassBodyMemberMethod$decorators(this: RecordHandle) {
 		[
 			function (this: RecordHandle) {
 				return viewSlot<
-					T.Identifier | T.DecoratorMemberExpression | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
+					T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
 				>(this, 2, 1, 1, 2);
 			}
 		],
@@ -27466,13 +27372,13 @@ function viewExportStatementDefaultFrom(data: RecordPosition, tree: TreeHandle):
 	return node as unknown as T.ExportStatementDefaultFrom.Parsed;
 }
 
-function viewExportStatementDefaultDeclaration$decorators(this: RecordHandle) {
+function viewExportStatementDefaultDeclaration$attributes(this: RecordHandle) {
 	return hoistRead(
 		viewSlots<T.Decorator>(this, 2, 1, 1, 1, 2),
 		[
 			function (this: RecordHandle) {
 				return viewSlot<
-					T.Identifier | T.DecoratorMemberExpression | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
+					T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
 				>(this, 2, 1, 1, 2);
 			}
 		],
@@ -27488,7 +27394,7 @@ function viewExportStatementDefaultDeclaration$content(this: RecordHandle) {
 		3
 	);
 }
-function viewExportStatementDefaultDeclaration$decorators$native(this: RecordHandle) {
+function viewExportStatementDefaultDeclaration$attributes$native(this: RecordHandle) {
 	return viewSlots<T.Decorator>(this, 2, 1, 1, 1, 2);
 }
 function viewExportStatementDefaultDeclaration(
@@ -27502,7 +27408,7 @@ function viewExportStatementDefaultDeclaration(
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		decorators: viewExportStatementDefaultDeclaration$decorators,
+		attributes: viewExportStatementDefaultDeclaration$attributes,
 		content: viewExportStatementDefaultDeclaration$content,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -27515,7 +27421,7 @@ function viewExportStatementDefaultDeclaration(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { decorators: $with$decorators, content: $with$content, [RECEIVER]: node };
+	node.$with = { attributes: $with$attributes, content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ExportStatementDefaultDeclaration.Parsed;
 }
@@ -28169,7 +28075,7 @@ function viewSetterParameter$decorators(this: RecordHandle) {
 		[
 			function (this: RecordHandle) {
 				return viewSlot<
-					T.Identifier | T.DecoratorMemberExpression | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
+					T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
 				>(this, 2, 1, 1, 2);
 			}
 		],
@@ -28932,13 +28838,13 @@ function viewAbstractMethodSignatureSetter(
 	return node as unknown as T.AbstractMethodSignatureSetter.Parsed;
 }
 
-function viewPublicFieldDefinitionPlain$decorators(this: RecordHandle) {
+function viewPublicFieldDefinitionPlain$attributes(this: RecordHandle) {
 	return hoistRead(
 		viewSlots<T.Decorator>(this, 3, 1, 1, 1, 3),
 		[
 			function (this: RecordHandle) {
 				return viewSlot<
-					T.Identifier | T.DecoratorMemberExpression | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
+					T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
 				>(this, 2, 1, 1, 2);
 			}
 		],
@@ -28989,7 +28895,7 @@ function viewPublicFieldDefinitionPlain$type(this: RecordHandle) {
 function viewPublicFieldDefinitionPlain$value(this: RecordHandle) {
 	return viewSlot<T.Expression | undefined>(this, 8, 1, 3, 8);
 }
-function viewPublicFieldDefinitionPlain$decorators$native(this: RecordHandle) {
+function viewPublicFieldDefinitionPlain$attributes$native(this: RecordHandle) {
 	return viewSlots<T.Decorator>(this, 3, 1, 1, 1, 3);
 }
 function viewPublicFieldDefinitionPlain$type$native(this: RecordHandle) {
@@ -29003,7 +28909,7 @@ function viewPublicFieldDefinitionPlain(data: RecordPosition, tree: TreeHandle):
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		decorators: viewPublicFieldDefinitionPlain$decorators,
+		attributes: viewPublicFieldDefinitionPlain$attributes,
 		ambient: viewPublicFieldDefinitionPlain$ambient,
 		accessibilityModifier: viewPublicFieldDefinitionPlain$accessibilityModifier,
 		static: viewPublicFieldDefinitionPlain$static,
@@ -29026,7 +28932,7 @@ function viewPublicFieldDefinitionPlain(data: RecordPosition, tree: TreeHandle):
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		decorators: $with$decorators,
+		attributes: $with$attributes,
 		ambient: $with$ambient,
 		accessibilityModifier: $with$accessibilityModifier,
 		static: $with$static,
@@ -29043,13 +28949,13 @@ function viewPublicFieldDefinitionPlain(data: RecordPosition, tree: TreeHandle):
 	return node as unknown as T.PublicFieldDefinitionPlain.Parsed;
 }
 
-function viewPublicFieldDefinitionAccessor$decorators(this: RecordHandle) {
+function viewPublicFieldDefinitionAccessor$attributes(this: RecordHandle) {
 	return hoistRead(
 		viewSlots<T.Decorator>(this, 3, 1, 1, 1, 3),
 		[
 			function (this: RecordHandle) {
 				return viewSlot<
-					T.Identifier | T.DecoratorMemberExpression | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
+					T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
 				>(this, 2, 1, 1, 2);
 			}
 		],
@@ -29091,7 +28997,7 @@ function viewPublicFieldDefinitionAccessor$type(this: RecordHandle) {
 function viewPublicFieldDefinitionAccessor$value(this: RecordHandle) {
 	return viewSlot<T.Expression | undefined>(this, 7, 1, 3, 7);
 }
-function viewPublicFieldDefinitionAccessor$decorators$native(this: RecordHandle) {
+function viewPublicFieldDefinitionAccessor$attributes$native(this: RecordHandle) {
 	return viewSlots<T.Decorator>(this, 3, 1, 1, 1, 3);
 }
 function viewPublicFieldDefinitionAccessor$type$native(this: RecordHandle) {
@@ -29108,7 +29014,7 @@ function viewPublicFieldDefinitionAccessor(
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		decorators: viewPublicFieldDefinitionAccessor$decorators,
+		attributes: viewPublicFieldDefinitionAccessor$attributes,
 		accessibilityModifier: viewPublicFieldDefinitionAccessor$accessibilityModifier,
 		static: viewPublicFieldDefinitionAccessor$static,
 		abstract: viewPublicFieldDefinitionAccessor$abstract,
@@ -29128,7 +29034,7 @@ function viewPublicFieldDefinitionAccessor(
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		decorators: $with$decorators,
+		attributes: $with$attributes,
 		accessibilityModifier: $with$accessibilityModifier,
 		static: $with$static,
 		abstract: $with$abstract,
@@ -29194,13 +29100,13 @@ function viewConstructorDeclaration(data: RecordPosition, tree: TreeHandle): T.C
 	return node as unknown as T.ConstructorDeclaration.Parsed;
 }
 
-function viewReceiverParameterDeclaration$decorators(this: RecordHandle) {
+function viewReceiverParameterDeclaration$attributes(this: RecordHandle) {
 	return hoistRead(
 		viewSlots<T.Decorator>(this, 3, 1, 1, 1, 3),
 		[
 			function (this: RecordHandle) {
 				return viewSlot<
-					T.Identifier | T.DecoratorMemberExpression | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
+					T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
 				>(this, 2, 1, 1, 2);
 			}
 		],
@@ -29230,7 +29136,7 @@ function viewReceiverParameterDeclaration$type(this: RecordHandle) {
 function viewReceiverParameterDeclaration$value(this: RecordHandle) {
 	return viewSlot<T.Expression | undefined>(this, 6, 1, 3, 6);
 }
-function viewReceiverParameterDeclaration$decorators$native(this: RecordHandle) {
+function viewReceiverParameterDeclaration$attributes$native(this: RecordHandle) {
 	return viewSlots<T.Decorator>(this, 3, 1, 1, 1, 3);
 }
 function viewReceiverParameterDeclaration$type$native(this: RecordHandle) {
@@ -29247,7 +29153,7 @@ function viewReceiverParameterDeclaration(
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		decorators: viewReceiverParameterDeclaration$decorators,
+		attributes: viewReceiverParameterDeclaration$attributes,
 		accessibilityModifier: viewReceiverParameterDeclaration$accessibilityModifier,
 		override: viewReceiverParameterDeclaration$override,
 		readonly: viewReceiverParameterDeclaration$readonly,
@@ -29265,7 +29171,7 @@ function viewReceiverParameterDeclaration(
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		decorators: $with$decorators,
+		attributes: $with$attributes,
 		accessibilityModifier: $with$accessibilityModifier,
 		override: $with$override,
 		readonly: $with$readonly,
@@ -29957,8 +29863,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 		wrapPrivatePropertyIdentifier(d as unknown as T.PrivatePropertyIdentifier, t),
 	[TSKindId.Arguments]: (d, t) => wrapArguments(d as unknown as T.Arguments, t),
 	[TSKindId.Decorator]: (d, t) => wrapDecorator(d as unknown as T.Decorator, t),
-	[TSKindId.DecoratorMemberExpression]: (d, t) =>
-		wrapDecoratorMemberExpression(d as unknown as T.DecoratorMemberExpression, t),
 	[TSKindId.DecoratorCallExpression]: (d, t) =>
 		wrapDecoratorCallExpression(d as unknown as T.DecoratorCallExpression, t),
 	[TSKindId.ClassBody]: (d, t) => wrapClassBody(d as unknown as T.ClassBody, t),
@@ -30262,7 +30166,6 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.PrivatePropertyIdentifier]: viewPrivatePropertyIdentifier,
 	[TSKindId.Arguments]: viewArguments,
 	[TSKindId.Decorator]: viewDecorator,
-	[TSKindId.DecoratorMemberExpression]: viewDecoratorMemberExpression,
 	[TSKindId.DecoratorCallExpression]: viewDecoratorCallExpression,
 	[TSKindId.ClassBody]: viewClassBody,
 	[TSKindId.FormalParameters]: viewFormalParameters,
@@ -30477,10 +30380,10 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.Class]: Object.freeze({
-		decorators(this: object) {
+		attributes(this: object) {
 			return isRecordPosition(this)
-				? viewClass$decorators$native.call(this as unknown as RecordHandle)
-				: wrapClass$decorators$native.call(this);
+				? viewClass$attributes$native.call(this as unknown as RecordHandle)
+				: wrapClass$attributes$native.call(this);
 		},
 		typeParameters(this: object) {
 			return isRecordPosition(this)
@@ -30499,10 +30402,10 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.ClassDeclaration]: Object.freeze({
-		decorators(this: object) {
+		attributes(this: object) {
 			return isRecordPosition(this)
-				? viewClassDeclaration$decorators$native.call(this as unknown as RecordHandle)
-				: wrapClassDeclaration$decorators$native.call(this);
+				? viewClassDeclaration$attributes$native.call(this as unknown as RecordHandle)
+				: wrapClassDeclaration$attributes$native.call(this);
 		},
 		typeParameters(this: object) {
 			return isRecordPosition(this)
@@ -30614,10 +30517,10 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.AbstractClassDeclaration]: Object.freeze({
-		decorators(this: object) {
+		attributes(this: object) {
 			return isRecordPosition(this)
-				? viewAbstractClassDeclaration$decorators$native.call(this as unknown as RecordHandle)
-				: wrapAbstractClassDeclaration$decorators$native.call(this);
+				? viewAbstractClassDeclaration$attributes$native.call(this as unknown as RecordHandle)
+				: wrapAbstractClassDeclaration$attributes$native.call(this);
 		},
 		typeParameters(this: object) {
 			return isRecordPosition(this)
@@ -30669,10 +30572,10 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.RequiredParameter]: Object.freeze({
-		decorators(this: object) {
+		attributes(this: object) {
 			return isRecordPosition(this)
-				? viewRequiredParameter$decorators$native.call(this as unknown as RecordHandle)
-				: wrapRequiredParameter$decorators$native.call(this);
+				? viewRequiredParameter$attributes$native.call(this as unknown as RecordHandle)
+				: wrapRequiredParameter$attributes$native.call(this);
 		},
 		type(this: object) {
 			return isRecordPosition(this)
@@ -30681,10 +30584,10 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.OptionalParameter]: Object.freeze({
-		decorators(this: object) {
+		attributes(this: object) {
 			return isRecordPosition(this)
-				? viewOptionalParameter$decorators$native.call(this as unknown as RecordHandle)
-				: wrapOptionalParameter$decorators$native.call(this);
+				? viewOptionalParameter$attributes$native.call(this as unknown as RecordHandle)
+				: wrapOptionalParameter$attributes$native.call(this);
 		},
 		type(this: object) {
 			return isRecordPosition(this)
@@ -30934,10 +30837,10 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.ExportStatementDefaultDeclaration]: Object.freeze({
-		decorators(this: object) {
+		attributes(this: object) {
 			return isRecordPosition(this)
-				? viewExportStatementDefaultDeclaration$decorators$native.call(this as unknown as RecordHandle)
-				: wrapExportStatementDefaultDeclaration$decorators$native.call(this);
+				? viewExportStatementDefaultDeclaration$attributes$native.call(this as unknown as RecordHandle)
+				: wrapExportStatementDefaultDeclaration$attributes$native.call(this);
 		}
 	}),
 	[TSKindId.ExportStatementDefaultFromClauseFrom]: Object.freeze({
@@ -31052,10 +30955,10 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.PublicFieldDefinitionPlain]: Object.freeze({
-		decorators(this: object) {
+		attributes(this: object) {
 			return isRecordPosition(this)
-				? viewPublicFieldDefinitionPlain$decorators$native.call(this as unknown as RecordHandle)
-				: wrapPublicFieldDefinitionPlain$decorators$native.call(this);
+				? viewPublicFieldDefinitionPlain$attributes$native.call(this as unknown as RecordHandle)
+				: wrapPublicFieldDefinitionPlain$attributes$native.call(this);
 		},
 		type(this: object) {
 			return isRecordPosition(this)
@@ -31064,10 +30967,10 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.PublicFieldDefinitionAccessor]: Object.freeze({
-		decorators(this: object) {
+		attributes(this: object) {
 			return isRecordPosition(this)
-				? viewPublicFieldDefinitionAccessor$decorators$native.call(this as unknown as RecordHandle)
-				: wrapPublicFieldDefinitionAccessor$decorators$native.call(this);
+				? viewPublicFieldDefinitionAccessor$attributes$native.call(this as unknown as RecordHandle)
+				: wrapPublicFieldDefinitionAccessor$attributes$native.call(this);
 		},
 		type(this: object) {
 			return isRecordPosition(this)
@@ -31083,10 +30986,10 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.ReceiverParameterDeclaration]: Object.freeze({
-		decorators(this: object) {
+		attributes(this: object) {
 			return isRecordPosition(this)
-				? viewReceiverParameterDeclaration$decorators$native.call(this as unknown as RecordHandle)
-				: wrapReceiverParameterDeclaration$decorators$native.call(this);
+				? viewReceiverParameterDeclaration$attributes$native.call(this as unknown as RecordHandle)
+				: wrapReceiverParameterDeclaration$attributes$native.call(this);
 		},
 		type(this: object) {
 			return isRecordPosition(this)

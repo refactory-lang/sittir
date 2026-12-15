@@ -141,7 +141,7 @@ describe('deriveVocabulary', () => {
 	it('lands a container pattern capture only on the kinds its element slot names directly', () => {
 		expect(levelSlots(d, 'declaration.type.class').get('decorators')?.grammars.has('python')).toBe(true);
 		expect(levelSlots(d, 'declaration.function').get('decorators')?.grammars.has('python')).toBe(true);
-		expect(levelSlots(d, 'declaration.member.method').get('decorators')?.grammars.has('typescript')).toBe(true);
+		expect(levelSlots(d, 'declaration.member.method').get('attributes')?.grammars.has('typescript')).toBe(true);
 		for (const v of [
 			'declaration.member.enum_member',
 			'declaration.member.field',

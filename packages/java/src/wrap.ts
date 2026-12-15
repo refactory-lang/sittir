@@ -4255,7 +4255,7 @@ export function wrapMarkerAnnotation(data: T.MarkerAnnotation, tree: TreeHandle)
 		...data,
 		$type: TSKindId.MarkerAnnotation as const,
 		$with: undefined as unknown as object,
-		name: O.objectMarkerAnnotation$name,
+		path: O.objectMarkerAnnotation$path,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -4272,7 +4272,7 @@ export function wrapMarkerAnnotation(data: T.MarkerAnnotation, tree: TreeHandle)
 		[WITH]: wrapMarkerAnnotation$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { name: O.objectMarkerAnnotation$with$name, [RECEIVER]: node };
+	node.$with = { path: O.objectMarkerAnnotation$with$path, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.MarkerAnnotation.Parsed;
 }
@@ -4281,11 +4281,11 @@ function wrapMarkerAnnotation$with(node: Held, setter: string, args: readonly un
 	const data = node[INPUT] as T.MarkerAnnotation;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'name':
-			return applySetter(args, (v: NonNullable<T.MarkerAnnotation['_name']>) =>
+		case 'path':
+			return applySetter(args, (v: NonNullable<T.MarkerAnnotation['_path']>) =>
 				rebuilt(node, handle, () =>
 					wrapMarkerAnnotation(
-						{ ...$edited(data), _name: admitSlot(handle, TSKindId.MarkerAnnotation, 'name', v) },
+						{ ...$edited(data), _path: admitSlot(handle, TSKindId.MarkerAnnotation, 'path', v) },
 						tree
 					)
 				)
@@ -4300,7 +4300,7 @@ export function wrapAnnotation(data: T.Annotation, tree: TreeHandle): T.Annotati
 		...data,
 		$type: TSKindId.Annotation as const,
 		$with: undefined as unknown as object,
-		name: O.objectAnnotation$name,
+		path: O.objectAnnotation$path,
 		arguments: O.objectAnnotation$arguments,
 		$render: objectRender,
 		toString: handleToString,
@@ -4318,7 +4318,7 @@ export function wrapAnnotation(data: T.Annotation, tree: TreeHandle): T.Annotati
 		[WITH]: wrapAnnotation$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { name: O.objectAnnotation$with$name, arguments: O.objectAnnotation$with$arguments, [RECEIVER]: node };
+	node.$with = { path: O.objectAnnotation$with$path, arguments: O.objectAnnotation$with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Annotation.Parsed;
 }
@@ -4327,10 +4327,10 @@ function wrapAnnotation$with(node: Held, setter: string, args: readonly unknown[
 	const data = node[INPUT] as T.Annotation;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'name':
-			return applySetter(args, (v: NonNullable<T.Annotation['_name']>) =>
+		case 'path':
+			return applySetter(args, (v: NonNullable<T.Annotation['_path']>) =>
 				rebuilt(node, handle, () =>
-					wrapAnnotation({ ...$edited(data), _name: admitSlot(handle, TSKindId.Annotation, 'name', v) }, tree)
+					wrapAnnotation({ ...$edited(data), _path: admitSlot(handle, TSKindId.Annotation, 'path', v) }, tree)
 				)
 			);
 		case 'arguments':
@@ -4427,7 +4427,7 @@ export function wrapElementValuePair(data: T.ElementValuePair, tree: TreeHandle)
 		...data,
 		$type: TSKindId.ElementValuePair as const,
 		$with: undefined as unknown as object,
-		key: O.objectElementValuePair$key,
+		name: O.objectElementValuePair$name,
 		value: O.objectElementValuePair$value,
 		$render: objectRender,
 		toString: handleToString,
@@ -4445,7 +4445,11 @@ export function wrapElementValuePair(data: T.ElementValuePair, tree: TreeHandle)
 		[WITH]: wrapElementValuePair$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { key: O.objectElementValuePair$with$key, value: O.objectElementValuePair$with$value, [RECEIVER]: node };
+	node.$with = {
+		name: O.objectElementValuePair$with$name,
+		value: O.objectElementValuePair$with$value,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ElementValuePair.Parsed;
 }
@@ -4454,10 +4458,13 @@ function wrapElementValuePair$with(node: Held, setter: string, args: readonly un
 	const data = node[INPUT] as T.ElementValuePair;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'key':
-			return applySetter(args, (v: NonNullable<T.ElementValuePair['_key']>) =>
+		case 'name':
+			return applySetter(args, (v: NonNullable<T.ElementValuePair['_name']>) =>
 				rebuilt(node, handle, () =>
-					wrapElementValuePair({ ...$edited(data), _key: admitSlot(handle, TSKindId.ElementValuePair, 'key', v) }, tree)
+					wrapElementValuePair(
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.ElementValuePair, 'name', v) },
+						tree
+					)
 				)
 			);
 		case 'value':
@@ -13629,7 +13636,7 @@ function viewEnhancedForStatement(data: RecordPosition, tree: TreeHandle): T.Enh
 	return node as unknown as T.EnhancedForStatement.Parsed;
 }
 
-function viewMarkerAnnotation$name(this: RecordHandle) {
+function viewMarkerAnnotation$path(this: RecordHandle) {
 	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 2, 1, 1, 2);
 }
 function viewMarkerAnnotation(data: RecordPosition, tree: TreeHandle): T.MarkerAnnotation.Parsed {
@@ -13640,7 +13647,7 @@ function viewMarkerAnnotation(data: RecordPosition, tree: TreeHandle): T.MarkerA
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		name: viewMarkerAnnotation$name,
+		path: viewMarkerAnnotation$path,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -13652,12 +13659,12 @@ function viewMarkerAnnotation(data: RecordPosition, tree: TreeHandle): T.MarkerA
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: $with$name, [RECEIVER]: node };
+	node.$with = { path: $with$path, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.MarkerAnnotation.Parsed;
 }
 
-function viewAnnotation$name(this: RecordHandle) {
+function viewAnnotation$path(this: RecordHandle) {
 	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 2, 1, 1, 2);
 }
 function viewAnnotation$arguments(this: RecordHandle) {
@@ -13684,7 +13691,7 @@ function viewAnnotation(data: RecordPosition, tree: TreeHandle): T.Annotation.Pa
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		name: viewAnnotation$name,
+		path: viewAnnotation$path,
 		arguments: viewAnnotation$arguments,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -13697,7 +13704,7 @@ function viewAnnotation(data: RecordPosition, tree: TreeHandle): T.Annotation.Pa
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: $with$name, arguments: $with$arguments, [RECEIVER]: node };
+	node.$with = { path: $with$path, arguments: $with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.Annotation.Parsed;
 }
@@ -13732,7 +13739,7 @@ function viewAnnotationArgumentList(data: RecordPosition, tree: TreeHandle): T.A
 	return node as unknown as T.AnnotationArgumentList.Parsed;
 }
 
-function viewElementValuePair$key(this: RecordHandle) {
+function viewElementValuePair$name(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 2, 1, 1, 2);
 }
 function viewElementValuePair$value(this: RecordHandle) {
@@ -13746,7 +13753,7 @@ function viewElementValuePair(data: RecordPosition, tree: TreeHandle): T.Element
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		key: viewElementValuePair$key,
+		name: viewElementValuePair$name,
 		value: viewElementValuePair$value,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -13759,7 +13766,7 @@ function viewElementValuePair(data: RecordPosition, tree: TreeHandle): T.Element
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { key: $with$key, value: $with$value, [RECEIVER]: node };
+	node.$with = { name: $with$name, value: $with$value, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ElementValuePair.Parsed;
 }
@@ -17749,9 +17756,6 @@ function $with$interfaces(this: Received<RecordPosition>, ...args: unknown[]): u
 }
 function $with$items(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.items'), _wrap, 'items', args);
-}
-function $with$key(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.key'), _wrap, 'key', args);
 }
 function $with$label(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.label'), _wrap, 'label', args);

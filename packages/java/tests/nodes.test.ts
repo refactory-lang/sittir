@@ -603,7 +603,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.methodReference.annotated({
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				annotations: [
-					{ $type: TSKindId.MarkerAnnotation, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+					{ $type: TSKindId.MarkerAnnotation, path: { $type: TSKindId.Identifier, text: 'test' } as never } as never
 				],
 				unannotatedType: TSKindId.BooleanType as never
 			});
@@ -869,7 +869,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('annotated builds the parent', () => {
 			const node = ir.wildcardBounds.annotated({
 				annotations: [
-					{ $type: TSKindId.MarkerAnnotation, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+					{ $type: TSKindId.MarkerAnnotation, path: { $type: TSKindId.Identifier, text: 'test' } as never } as never
 				],
 				unannotatedType: TSKindId.BooleanType as never
 			});
@@ -886,7 +886,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('arm.annotated builds the parent', () => {
 			const node = ir.wildcardBounds.arm.annotated({
 				annotations: [
-					{ $type: TSKindId.MarkerAnnotation, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+					{ $type: TSKindId.MarkerAnnotation, path: { $type: TSKindId.Identifier, text: 'test' } as never } as never
 				],
 				unannotatedType: TSKindId.BooleanType as never
 			});
@@ -1874,7 +1874,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('annotation', () => {
 		it('factory produces correct type', () => {
 			const node = ir.annotation({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				path: { $type: TSKindId.Identifier, text: 'test' } as never,
 				arguments: [TSKindId.This as never]
 			});
 			expect(node.$type).toBe(TSKindId.Annotation);
@@ -1882,7 +1882,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.annotation({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				path: { $type: TSKindId.Identifier, text: 'test' } as never,
 				arguments: [TSKindId.This as never]
 			});
 			const rendered = node.$render!();
@@ -1905,7 +1905,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('element_value_pair', () => {
 		it('factory produces correct type', () => {
 			const node = ir.elementValuePair({
-				key: { $type: TSKindId.Identifier, text: 'test' } as never,
+				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				value: TSKindId.This as never
 			});
 			expect(node.$type).toBe(TSKindId.ElementValuePair);
@@ -1913,7 +1913,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.elementValuePair({
-				key: { $type: TSKindId.Identifier, text: 'test' } as never,
+				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				value: TSKindId.This as never
 			});
 			const rendered = node.$render!();
@@ -2640,7 +2640,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.annotatedType({
 				annotations: [
-					{ $type: TSKindId.MarkerAnnotation, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+					{ $type: TSKindId.MarkerAnnotation, path: { $type: TSKindId.Identifier, text: 'test' } as never } as never
 				],
 				unannotatedType: TSKindId.BooleanType as never
 			});
@@ -2650,7 +2650,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.annotatedType({
 				annotations: [
-					{ $type: TSKindId.MarkerAnnotation, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+					{ $type: TSKindId.MarkerAnnotation, path: { $type: TSKindId.Identifier, text: 'test' } as never } as never
 				],
 				unannotatedType: TSKindId.BooleanType as never
 			});

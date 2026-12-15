@@ -247,8 +247,8 @@ describe('the portable build table', () => {
 	it.each(Object.keys(languages) as (keyof typeof languages)[])('%s: every seat states the kinds a value there has, so a slot with several routes takes one that seats it', (grammar) => {
 		for (const { arms } of Object.values(tables[grammar].table.paths))
 			for (const arm of arms) for (const slot of arm.slots) for (const seat of slot.seats) expect(Array.isArray(seat.kinds), `${slot.name} at ${seat.at.join('.')}`).toBe(true);
-		const input = armsOf('rust', 'attribute')[0]!.slots.filter((slot) => slot.name === 'input');
-		expect(input.find((route) => route.steps.at(-1)!.key === 'arguments')!.seats[0]!.kinds).toEqual([
+		const tokens = armsOf('rust', 'attribute')[0]!.slots.filter((slot) => slot.name === 'tokens');
+		expect(tokens.find((route) => route.steps.at(-1)!.key === 'arguments')!.seats[0]!.kinds).toEqual([
 			rust.kinds.DelimTokenTree,
 			rust.kinds.DelimTokenTreeParen,
 			rust.kinds.DelimTokenTreeBracket,

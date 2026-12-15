@@ -87,7 +87,6 @@ export {
 	coerceToUndefined as buildUndefined,
 	coerceToArguments as buildArguments,
 	coerceToDecorator as buildDecorator,
-	coerceToDecoratorMemberExpression as buildDecoratorMemberExpression,
 	coerceToDecoratorCallExpression as buildDecoratorCallExpression,
 	coerceToClassBody as buildClassBody,
 	coerceToFormalParameters as buildFormalParameters,

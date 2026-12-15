@@ -1,10 +1,6 @@
-export type * from './argument.ts';
-export type * from './clause.ts';
-export type * from './declaration.ts';
-export type * from './element.ts';
-export type * from './statement.ts';
+export type * from './attribute.ts';
 
-/** Attributes: annotations on a declaration that are not evaluated. */
+/** Attributes: a name written beside a declaration, whatever the language calls it: an attribute, an annotation or a decorator. */
 export interface Attributes {
 	readonly attributes: true;
 }

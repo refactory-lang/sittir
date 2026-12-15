@@ -91,7 +91,6 @@ export const buildNull = O.buildNull;
 export const buildUndefined = O.buildUndefined;
 export const buildArguments = dispatched(() => backend().buildArguments);
 export const buildDecorator = dispatched(() => backend().buildDecorator);
-export const buildDecoratorMemberExpression = dispatched(() => backend().buildDecoratorMemberExpression);
 export const buildDecoratorCallExpression = dispatched(() => backend().buildDecoratorCallExpression);
 export const buildClassBody = dispatched(() => backend().buildClassBody);
 export const buildFormalParameters = dispatched(() => backend().buildFormalParameters);
@@ -382,7 +381,6 @@ export const _factoryMap = {
 	undefined: buildUndefined,
 	arguments: buildArguments,
 	decorator: buildDecorator,
-	decorator_member_expression: buildDecoratorMemberExpression,
 	decorator_call_expression: buildDecoratorCallExpression,
 	class_body: buildClassBody,
 	formal_parameters: buildFormalParameters,

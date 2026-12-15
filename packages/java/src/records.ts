@@ -273,18 +273,18 @@ export const records = {
 		value: { word: 6, width: 1, forms: 3, built: 6 },
 		body: { word: 7, width: 1, forms: 3, built: 7 }
 	},
-	MarkerAnnotationNode: { words: 3, builtWords: 3, name: { word: 2, width: 1, forms: 1, built: 2 } },
+	MarkerAnnotationNode: { words: 3, builtWords: 3, path: { word: 2, width: 1, forms: 1, built: 2 } },
 	AnnotationNode: {
 		words: 4,
 		builtWords: 4,
-		name: { word: 2, width: 1, forms: 1, built: 2 },
+		path: { word: 2, width: 1, forms: 1, built: 2 },
 		arguments: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	AnnotationArgumentListNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	ElementValuePairNode: {
 		words: 4,
 		builtWords: 4,
-		key: { word: 2, width: 1, forms: 1, built: 2 },
+		name: { word: 2, width: 1, forms: 1, built: 2 },
 		value: { word: 3, width: 1, forms: 3, built: 3 }
 	},
 	ElementValueArrayInitializerNode: {

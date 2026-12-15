@@ -9211,8 +9211,8 @@ impl ::sittir_core::render::Render for ForStatementContentNodeSlotRecord<'_> {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = kind::decided_kind, view = MarkerAnnotationNameNodeSlotRecord)]
-pub enum MarkerAnnotationNameNodeSlot {
+#[node(choice, stamp = kind::decided_kind, view = MarkerAnnotationPathNodeSlotRecord)]
+pub enum MarkerAnnotationPathNodeSlot {
     #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_IDENTIFIER)]
@@ -9221,33 +9221,33 @@ pub enum MarkerAnnotationNameNodeSlot {
     Verbatim(VerbatimNode),
 }
 
-impl ::sittir_core::prepare::Prepare for MarkerAnnotationNameNodeSlot {
+impl ::sittir_core::prepare::Prepare for MarkerAnnotationPathNodeSlot {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
-            MarkerAnnotationNameNodeSlot::Identifier(t) => t.prepare(ctx),
-            MarkerAnnotationNameNodeSlot::ScopedIdentifier(t) => t.prepare(ctx),
-            MarkerAnnotationNameNodeSlot::Verbatim(t) => t.prepare(ctx),
+            MarkerAnnotationPathNodeSlot::Identifier(t) => t.prepare(ctx),
+            MarkerAnnotationPathNodeSlot::ScopedIdentifier(t) => t.prepare(ctx),
+            MarkerAnnotationPathNodeSlot::Verbatim(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
-            MarkerAnnotationNameNodeSlot::Identifier(t) => t.gap_edges(),
-            MarkerAnnotationNameNodeSlot::ScopedIdentifier(t) => t.gap_edges(),
-            MarkerAnnotationNameNodeSlot::Verbatim(t) => t.gap_edges(),
+            MarkerAnnotationPathNodeSlot::Identifier(t) => t.gap_edges(),
+            MarkerAnnotationPathNodeSlot::ScopedIdentifier(t) => t.gap_edges(),
+            MarkerAnnotationPathNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
-            MarkerAnnotationNameNodeSlot::Identifier(t) => t.snapshot_edge(),
-            MarkerAnnotationNameNodeSlot::ScopedIdentifier(t) => t.snapshot_edge(),
-            MarkerAnnotationNameNodeSlot::Verbatim(t) => t.snapshot_edge(),
+            MarkerAnnotationPathNodeSlot::Identifier(t) => t.snapshot_edge(),
+            MarkerAnnotationPathNodeSlot::ScopedIdentifier(t) => t.snapshot_edge(),
+            MarkerAnnotationPathNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
-            MarkerAnnotationNameNodeSlot::Identifier(t) => t.source_coordinate(),
-            MarkerAnnotationNameNodeSlot::ScopedIdentifier(t) => t.source_coordinate(),
-            MarkerAnnotationNameNodeSlot::Verbatim(t) => t.source_coordinate(),
+            MarkerAnnotationPathNodeSlot::Identifier(t) => t.source_coordinate(),
+            MarkerAnnotationPathNodeSlot::ScopedIdentifier(t) => t.source_coordinate(),
+            MarkerAnnotationPathNodeSlot::Verbatim(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -9258,7 +9258,7 @@ impl ::sittir_core::prepare::Prepare for MarkerAnnotationNameNodeSlot {
     }
 }
 
-impl ::sittir_core::view::KindOf for MarkerAnnotationNameNodeSlot {
+impl ::sittir_core::view::KindOf for MarkerAnnotationPathNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::Identifier(inner) => inner.kind_in(kinds),
@@ -9268,18 +9268,18 @@ impl ::sittir_core::view::KindOf for MarkerAnnotationNameNodeSlot {
     }
 }
 
-impl ::sittir_core::render::Render for MarkerAnnotationNameNodeSlot {
+impl ::sittir_core::render::Render for MarkerAnnotationPathNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            MarkerAnnotationNameNodeSlot::Identifier(inner) => inner.render(w),
-            MarkerAnnotationNameNodeSlot::ScopedIdentifier(inner) => inner.render(w),
-            MarkerAnnotationNameNodeSlot::Verbatim(inner) => inner.render(w),
+            MarkerAnnotationPathNodeSlot::Identifier(inner) => inner.render(w),
+            MarkerAnnotationPathNodeSlot::ScopedIdentifier(inner) => inner.render(w),
+            MarkerAnnotationPathNodeSlot::Verbatim(inner) => inner.render(w),
         }
     }
 }
 
 ::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for MarkerAnnotationNameNodeSlotRecord<'_> {
+impl ::sittir_core::view::KindOf for MarkerAnnotationPathNodeSlotRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::Identifier(inner) => inner.kind_in(kinds),
@@ -9289,12 +9289,12 @@ impl ::sittir_core::view::KindOf for MarkerAnnotationNameNodeSlotRecord<'_> {
     }
 }
 
-impl ::sittir_core::render::Render for MarkerAnnotationNameNodeSlotRecord<'_> {
+impl ::sittir_core::render::Render for MarkerAnnotationPathNodeSlotRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            MarkerAnnotationNameNodeSlotRecord::Identifier(inner) => inner.render(w),
-            MarkerAnnotationNameNodeSlotRecord::ScopedIdentifier(inner) => inner.render(w),
-            MarkerAnnotationNameNodeSlotRecord::Verbatim(inner) => inner.render(w),
+            MarkerAnnotationPathNodeSlotRecord::Identifier(inner) => inner.render(w),
+            MarkerAnnotationPathNodeSlotRecord::ScopedIdentifier(inner) => inner.render(w),
+            MarkerAnnotationPathNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
     }
 }
@@ -18608,16 +18608,16 @@ fn prepare_enhanced_for_statement<N: EnhancedForStatementPrepare + ?Sized>(node:
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::MARKER_ANNOTATION, layout = [kind::AT], words = 3, built_words = 3, order = [name], edges = ([token(kind::AT)], [slot(name)]), fields = MarkerAnnotationFields, prepare = MarkerAnnotationPrepare, view = MarkerAnnotationNodeRecord, prepare_fn = prepare_marker_annotation)]
+#[node(kind = kind::MARKER_ANNOTATION, layout = [kind::AT], words = 3, built_words = 3, order = [path], edges = ([token(kind::AT)], [slot(path)]), fields = MarkerAnnotationFields, prepare = MarkerAnnotationPrepare, view = MarkerAnnotationNodeRecord, prepare_fn = prepare_marker_annotation)]
 pub struct MarkerAnnotationNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2, width = 1, forms = 1, built = 2)]
-    pub name: ::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>,
+    #[wire(key = "_path")]
+    #[slot(field = field::PATH, word = 2, width = 1, forms = 1, built = 2)]
+    pub path: ::sittir_core::SlotValue<MarkerAnnotationPathNodeSlot>,
 }
 
 impl ::sittir_core::view::KindOf for MarkerAnnotationNode {
@@ -18678,21 +18678,21 @@ fn prepare_marker_annotation<N: MarkerAnnotationPrepare + ?Sized>(node: &mut N, 
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(235), (None, None), ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.path, overlay, ctx)?;
     Ok(())
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ANNOTATION, layout = [kind::AT], words = 4, built_words = 4, order = [name, arguments], edges = ([token(kind::AT)], [slot(arguments)]), fields = AnnotationFields, prepare = AnnotationPrepare, view = AnnotationNodeRecord, prepare_fn = prepare_annotation)]
+#[node(kind = kind::ANNOTATION, layout = [kind::AT], words = 4, built_words = 4, order = [path, arguments], edges = ([token(kind::AT)], [slot(arguments)]), fields = AnnotationFields, prepare = AnnotationPrepare, view = AnnotationNodeRecord, prepare_fn = prepare_annotation)]
 pub struct AnnotationNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2, width = 1, forms = 1, built = 2)]
-    pub name: ::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>,
+    #[wire(key = "_path")]
+    #[slot(field = field::PATH, word = 2, width = 1, forms = 1, built = 2)]
+    pub path: ::sittir_core::SlotValue<MarkerAnnotationPathNodeSlot>,
     #[wire(key = "_arguments")]
     #[slot(field = field::ARGUMENTS, word = 3, width = 1, forms = 1, built = 3)]
     pub arguments: ::sittir_core::SlotValue<AnnotationArgumentListNode>,
@@ -18756,7 +18756,7 @@ fn prepare_annotation<N: AnnotationPrepare + ?Sized>(node: &mut N, overlay: &mut
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(236), (None, None), ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.path, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.arguments, overlay, ctx)?;
     Ok(())
 }
@@ -18847,16 +18847,16 @@ fn prepare_annotation_argument_list<N: AnnotationArgumentListPrepare + ?Sized>(n
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ELEMENT_VALUE_PAIR, layout = [kind::EQ], words = 4, built_words = 4, order = [key, value], edges = ([slot(key)], [slot(value)]), fields = ElementValuePairFields, prepare = ElementValuePairPrepare, view = ElementValuePairNodeRecord, prepare_fn = prepare_element_value_pair)]
+#[node(kind = kind::ELEMENT_VALUE_PAIR, layout = [kind::EQ], words = 4, built_words = 4, order = [name, value], edges = ([slot(name)], [slot(value)]), fields = ElementValuePairFields, prepare = ElementValuePairPrepare, view = ElementValuePairNodeRecord, prepare_fn = prepare_element_value_pair)]
 pub struct ElementValuePairNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_key")]
-    #[slot(field = field::KEY, word = 2, width = 1, forms = 1, built = 2)]
-    pub key: ::sittir_core::SlotValue<IdentifierNode>,
+    #[wire(key = "_name")]
+    #[slot(field = field::NAME, word = 2, width = 1, forms = 1, built = 2)]
+    pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_value")]
     #[slot(field = field::VALUE, word = 3, width = 1, forms = 3, built = 3)]
     pub value: ::sittir_core::SlotValue<ElementValuePairValueNodeSlot>,
@@ -18920,7 +18920,7 @@ fn prepare_element_value_pair<N: ElementValuePairPrepare + ?Sized>(node: &mut N,
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(238), (None, None), ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.key, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.value, overlay, ctx)?;
     Ok(())
 }
@@ -19016,7 +19016,7 @@ pub struct ModuleDeclarationNode {
     pub reflective: bool,
     #[wire(key = "_name")]
     #[slot(field = field::NAME, word = 4, width = 1, forms = 1, built = 4)]
-    pub name: ::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>,
+    pub name: ::sittir_core::SlotValue<MarkerAnnotationPathNodeSlot>,
     #[wire(key = "_body")]
     #[slot(field = field::BODY, word = 5, width = 1, forms = 1, built = 5)]
     pub body: ::sittir_core::SlotValue<ModuleBodyNode>,
@@ -19186,7 +19186,7 @@ pub struct RequiresModuleDirectiveNode {
     pub modifiers: Vec<::sittir_core::SlotValue<RequiresModifierEnum>>,
     #[wire(key = "_module")]
     #[slot(field = field::MODULE, word = 3, width = 1, forms = 1, built = 3)]
-    pub module: ::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>,
+    pub module: ::sittir_core::SlotValue<MarkerAnnotationPathNodeSlot>,
     #[wire(key = "_modifiers_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_REQUIRES_MODULE_DIRECTIVE_MODIFIERS_SEPARATOR_SPACE)]
     pub modifiers_separator_space: Option<KindId>,
@@ -19306,10 +19306,10 @@ pub struct ExportsModuleDirectiveNode {
     height: u16,
     #[wire(key = "_package")]
     #[slot(field = field::PACKAGE, word = 2, width = 1, forms = 1, built = 2)]
-    pub package: ::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>,
+    pub package: ::sittir_core::SlotValue<MarkerAnnotationPathNodeSlot>,
     #[wire(key = "_modules")]
     #[slot(field = field::MODULES, separator = kind::COMMA, word = 3, width = 1, run = 1, forms = 1, built = 3, seated)]
-    pub modules: Vec<::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>>,
+    pub modules: Vec<::sittir_core::SlotValue<MarkerAnnotationPathNodeSlot>>,
     #[wire(key = "_modules_separator_space_before")]
     #[space(slot = 3, side = before, site = options::SITE_EXPORTS_MODULE_DIRECTIVE_MODULES_SEPARATOR_SPACE_BEFORE)]
     pub modules_separator_space_before: Option<KindId>,
@@ -19395,10 +19395,10 @@ pub struct OpensModuleDirectiveNode {
     height: u16,
     #[wire(key = "_package")]
     #[slot(field = field::PACKAGE, word = 2, width = 1, forms = 1, built = 2)]
-    pub package: ::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>,
+    pub package: ::sittir_core::SlotValue<MarkerAnnotationPathNodeSlot>,
     #[wire(key = "_modules")]
     #[slot(field = field::MODULES, separator = kind::COMMA, word = 3, width = 1, run = 1, forms = 1, built = 3, seated)]
-    pub modules: Vec<::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>>,
+    pub modules: Vec<::sittir_core::SlotValue<MarkerAnnotationPathNodeSlot>>,
     #[wire(key = "_modules_separator_space_before")]
     #[space(slot = 3, side = before, site = options::SITE_OPENS_MODULE_DIRECTIVE_MODULES_SEPARATOR_SPACE_BEFORE)]
     pub modules_separator_space_before: Option<KindId>,
@@ -19484,7 +19484,7 @@ pub struct UsesModuleDirectiveNode {
     height: u16,
     #[wire(key = "_type")]
     #[slot(field = field::TYPE, word = 2, width = 1, forms = 1, built = 2)]
-    pub type_: ::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>,
+    pub type_: ::sittir_core::SlotValue<MarkerAnnotationPathNodeSlot>,
 }
 
 impl ::sittir_core::view::KindOf for UsesModuleDirectiveNode {
@@ -19559,10 +19559,10 @@ pub struct ProvidesModuleDirectiveNode {
     height: u16,
     #[wire(key = "_provided")]
     #[slot(field = field::PROVIDED, word = 2, width = 1, forms = 1, built = 2)]
-    pub provided: ::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>,
+    pub provided: ::sittir_core::SlotValue<MarkerAnnotationPathNodeSlot>,
     #[wire(key = "_provider")]
     #[slot(field = field::PROVIDER, separator = kind::COMMA, word = 3, width = 1, run = 1, forms = 1, built = 3, seated)]
-    pub provider: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>>,
+    pub provider: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<MarkerAnnotationPathNodeSlot>>,
     #[wire(key = "_provider_separator_space_before")]
     #[space(slot = 3, side = before, site = options::SITE_PROVIDES_MODULE_DIRECTIVE_PROVIDER_SEPARATOR_SPACE_BEFORE)]
     pub provider_separator_space_before: Option<KindId>,
@@ -19651,7 +19651,7 @@ pub struct PackageDeclarationNode {
     pub annotations: Vec<::sittir_core::SlotValue<ArrayCreationExpressionAnnotationsNodeSlot>>,
     #[wire(key = "_name")]
     #[slot(word = 3, width = 1, forms = 1, built = 3)]
-    pub name: ::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>,
+    pub name: ::sittir_core::SlotValue<MarkerAnnotationPathNodeSlot>,
     #[wire(key = "_annotations_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_PACKAGE_DECLARATION_ANNOTATIONS_SEPARATOR_SPACE)]
     pub annotations_separator_space: Option<KindId>,
@@ -19811,7 +19811,7 @@ pub struct AsteriskNode {
     height: u16,
     #[wire(key = "_path")]
     #[slot(field = field::PATH, word = 2, width = 1, forms = 1, built = 2)]
-    pub path: ::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>,
+    pub path: ::sittir_core::SlotValue<MarkerAnnotationPathNodeSlot>,
 }
 
 impl ::sittir_core::view::KindOf for AsteriskNode {
@@ -21384,7 +21384,7 @@ pub struct ScopedIdentifierNode {
     height: u16,
     #[wire(key = "_scope")]
     #[slot(field = field::SCOPE, word = 2, width = 1, forms = 1, built = 2)]
-    pub scope: ::sittir_core::SlotValue<Box<MarkerAnnotationNameNodeSlot>>,
+    pub scope: ::sittir_core::SlotValue<Box<MarkerAnnotationPathNodeSlot>>,
     #[wire(key = "_name")]
     #[slot(field = field::NAME, word = 3, width = 1, forms = 1, built = 3)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
@@ -26420,7 +26420,7 @@ pub struct QualifiedSuperNode {
     height: u16,
     #[wire(key = "_object")]
     #[slot(field = field::OBJECT, word = 2, width = 1, forms = 1, built = 2)]
-    pub object: ::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>,
+    pub object: ::sittir_core::SlotValue<MarkerAnnotationPathNodeSlot>,
 }
 
 impl ::sittir_core::view::KindOf for QualifiedSuperNode {
@@ -26495,7 +26495,7 @@ pub struct QualifiedThisNode {
     height: u16,
     #[wire(key = "_object")]
     #[slot(field = field::OBJECT, word = 2, width = 1, forms = 1, built = 2)]
-    pub object: ::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>,
+    pub object: ::sittir_core::SlotValue<MarkerAnnotationPathNodeSlot>,
 }
 
 impl ::sittir_core::view::KindOf for QualifiedThisNode {
@@ -32506,7 +32506,7 @@ impl ::sittir_core::prepare::SeatTarget for ForStatementContentNodeSlot {
     }
 }
 
-impl ::sittir_core::prepare::SeatTarget for MarkerAnnotationNameNodeSlot {
+impl ::sittir_core::prepare::SeatTarget for MarkerAnnotationPathNodeSlot {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
             Self::ScopedIdentifier(t) => t.seat_target(table, ctx),
@@ -33979,22 +33979,22 @@ fn render_enhanced_for_statement<N: EnhancedForStatementFields + ?Sized>(node: &
 }
 
 fn render_marker_annotation<N: MarkerAnnotationFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let name = node.name();
+    let path = node.path();
     w.edge(::sittir_core::types::KindId(235), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("@")?;
     w.site_at(options::SITE_MARKER_ANNOTATION_AT_AFTER);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_path", ::sittir_core::types::ItemIndex(0), w, |w| path.render(w))?;
     w.edge(::sittir_core::types::KindId(235), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_annotation<N: AnnotationFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let arguments = node.arguments();
-    let name = node.name();
+    let path = node.path();
     w.edge(::sittir_core::types::KindId(236), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("@")?;
     w.site_at(options::SITE_ANNOTATION_AT_AFTER);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_path", ::sittir_core::types::ItemIndex(0), w, |w| path.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_arguments", ::sittir_core::types::ItemIndex(0), w, |w| arguments.render(w))?;
     w.edge(::sittir_core::types::KindId(236), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -34026,10 +34026,10 @@ fn render_annotation_argument_list<N: AnnotationArgumentListFields + ?Sized>(nod
 }
 
 fn render_element_value_pair<N: ElementValuePairFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let key = node.key();
+    let name = node.name();
     let value = node.value();
     w.edge(::sittir_core::types::KindId(238), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_key", ::sittir_core::types::ItemIndex(0), w, |w| key.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
     w.site_at(options::SITE_ELEMENT_VALUE_PAIR_EQ_BEFORE);
     w.text("=")?;
     w.site_at(options::SITE_ELEMENT_VALUE_PAIR_EQ_AFTER);
@@ -38287,7 +38287,7 @@ const _: () = assert!(::core::mem::size_of::<WildcardBoundsNode>() <= 256, "Wild
 const _: () = assert!(::core::mem::size_of::<WildcardNode>() <= 256, "WildcardNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<YieldStatementNode>() <= 256, "YieldStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 
-::sittir_core::grammar_nodes!(TriviaNode; AnyNode, DecimalIntegerLiteralNode, DecimalFloatingPointLiteralNode, HexFloatingPointLiteralNode, StringLiteralNode, ExpressionNode, UpdateExpressionNode, PrimaryExpressionNode, StatementNode, TryStatementNode, DeclarationNode, ModuleDirectiveNode, TypeNode, UnannotatedTypeNode, SimpleTypeNode, FormalParametersNode, DecimalFloatingPointLiteralArm3Node, DecimalFloatingPointLiteralArm4Node, ProgramToplevelStatementsNodeSlot, MultilineStringLiteralArm1ContentNodeSlot, CastExpressionValueNodeSlot, AssignmentExpressionLeftNodeSlot, AssignmentExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, InstanceofExpressionRightNodeSlot, LambdaExpressionParametersNodeSlot, LambdaExpressionBodyNodeSlot, UnaryExpressionOperatorNodeSlot, ArrayCreationExpressionAnnotationsNodeSlot, ArrayCreationExpressionContentNodeSlot, ClassLiteralContentNodeSlot, ObjectCreationExpressionContentNodeSlot, FieldAccessObjectNodeSlot, MethodInvocationContentNodeSlot, MethodReferenceNameNodeSlot, MethodReferenceContentNodeSlot, TypeArgumentsElementNodeSlot, WildcardBoundsContentNodeSlot, SwitchBlockContentNodeSlot, SwitchRuleContentNodeSlot, SwitchLabelSwitchLabelArmNodeSlot, PatternContentNodeSlot, RecordPatternContentNodeSlot, RecordPatternBodyElementNodeSlot, RecordPatternComponentContentNodeSlot, AssertStatementContentNodeSlot, CatchFormalParameterNameNodeSlot, ResourceContentNodeSlot, ForStatementContentNodeSlot, MarkerAnnotationNameNodeSlot, AnnotationArgumentListContentNodeSlot, ElementValuePairValueNodeSlot, ImportDeclarationArgumentNodeSlot, EnumBodyDeclarationsClassBodyDeclarationsNodeSlot, ModifiersElementsNodeSlot, ClassBodyClassBodyDeclarationsNodeSlot, ExplicitConstructorInvocationContentNodeSlot, AnnotationTypeBodyElementsNodeSlot, InterfaceBodyElementsNodeSlot, VariableDeclaratorValueNodeSlot, ScopedTypeIdentifierQualifierNodeSlot, GenericTypeContentNodeSlot, ArrayCreationExpressionArm1DimensionsNodeSlot, ExplicitConstructorInvocationArm1ConstructorNodeSlot, SwitchLabelArmContentNodeSlot, FormalParametersListElementNodeSlot, StringLiteralLineElementsNodeSlot, StringLiteralTextBlockElementsNodeSlot, UpdateExpressionPostfixOperatorNodeSlot, ProgramNode, HexIntegerLiteralNode, OctalIntegerLiteralNode, BinaryIntegerLiteralNode, TrueNode, FalseNode, CharacterLiteralNode, StringFragmentNode, MultilineStringFragmentNode, StringInterpolationNode, MultilineStringLiteralArm1Node, EscapeSequenceTextNode, NullLiteralNode, CastExpressionNode, AssignmentExpressionNode, BinaryExpressionNode, InstanceofExpressionNode, LambdaExpressionNode, InferredParametersNode, TernaryExpressionNode, UnaryExpressionNode, ArrayCreationExpressionNode, DimensionsExprNode, ParenthesizedExpressionNode, ClassLiteralNode, ObjectCreationExpressionNode, UnqualifiedObjectCreationExpressionNode, FieldAccessNode, TemplateExpressionNode, ArrayAccessNode, MethodInvocationNode, ArgumentListNode, MethodReferenceNode, TypeArgumentsNode, WildcardNode, WildcardBoundsNode, DimensionsNode, SwitchExpressionNode, SwitchBlockNode, SwitchBlockStatementGroupNode, SwitchRuleNode, SwitchLabelNode, PatternNode, TypePatternNode, RecordPatternNode, RecordPatternBodyNode, RecordPatternComponentNode, UnderscorePatternNode, GuardNode, BlockNode, ExpressionStatementNode, LabeledStatementNode, AssertStatementNode, DoStatementNode, BreakStatementNode, ContinueStatementNode, ReturnStatementNode, YieldStatementNode, SynchronizedStatementNode, ThrowStatementNode, CatchClauseNode, CatchFormalParameterNode, CatchTypeNode, FinallyClauseNode, TryWithResourcesStatementNode, ResourceSpecificationNode, ResourceNode, IfStatementNode, WhileStatementNode, ForStatementNode, EnhancedForStatementNode, MarkerAnnotationNode, AnnotationNode, AnnotationArgumentListNode, ElementValuePairNode, ElementValueArrayInitializerNode, ModuleDeclarationNode, ModuleBodyNode, RequiresModuleDirectiveNode, RequiresModifierEnum, ExportsModuleDirectiveNode, OpensModuleDirectiveNode, UsesModuleDirectiveNode, ProvidesModuleDirectiveNode, PackageDeclarationNode, ImportDeclarationNode, AsteriskNode, EnumDeclarationNode, EnumBodyNode, EnumBodyDeclarationsNode, EnumConstantNode, ClassDeclarationNode, ModifiersNode, TypeParametersNode, TypeParameterNode, TypeBoundNode, SuperclassNode, SuperInterfacesNode, TypeListNode, PermitsNode, ClassBodyNode, StaticInitializerNode, ConstructorDeclarationNode, ConstructorBodyNode, ExplicitConstructorInvocationNode, ScopedIdentifierNode, FieldDeclarationNode, RecordDeclarationNode, AnnotationTypeDeclarationNode, AnnotationTypeBodyNode, AnnotationTypeElementDeclarationNode, InterfaceDeclarationNode, ExtendsInterfacesNode, InterfaceBodyNode, ConstantDeclarationNode, VariableDeclaratorNode, ArrayInitializerNode, AnnotatedTypeNode, ScopedTypeIdentifierNode, GenericTypeNode, ArrayTypeNode, IntegralTypeEnum, FloatingPointTypeEnum, BooleanTypeNode, VoidTypeNode, FormalParameterNode, ReceiverParameterNode, SpreadParameterNode, ThrowsNode, LocalVariableDeclarationNode, MethodDeclarationNode, CompactConstructorDeclarationNode, ThisNode, SuperNode, IdentifierNode, LineCommentNode, BlockCommentNode, DecimalIntegerLiteralArm1Node, DecimalIntegerLiteralArm2Node, DecimalFloatingPointLiteralArm1Node, DecimalFloatingPointLiteralArm2Node, DecimalFloatingPointLiteralArm3Arm1Node, DecimalFloatingPointLiteralArm3Arm2Node, DecimalFloatingPointLiteralArm4Arm1Node, DecimalFloatingPointLiteralArm4Arm2Node, HexFloatingPointLiteralArm1Node, HexFloatingPointLiteralArm2Node, EscapeSequenceArm1Node, EscapeSequenceArm2Node, EscapeSequenceArm3Node, EscapeSequenceArm4Node, EscapeSequenceArm5Node, ArrayCreationExpressionArm1Node, ArrayCreationExpressionArm2Node, ResourcesNode, ElementValuesNode, EnumConstantsNode, ExplicitConstructorInvocationArm1Node, ExplicitConstructorInvocationArm2Node, VariableInitializersNode, CastExpressionArmNode, ObjectCreationExpressionArmNode, MethodInvocationArmNode, WildcardBoundsArmNode, SwitchLabelArmNode, RecordPatternComponentArmNode, AssertStatementArmNode, ResourceArmNode, ForStatementArmNode, QualifiedSuperNode, QualifiedThisNode, TextBlockWhiteSpaceNode, FormalParametersReceiverNode, FormalParametersListNode, StringLiteralLineNode, StringLiteralTextBlockNode, TryStatementCatchesNode, TryStatementFinallyNode, UpdateExpressionPostfixNode, UpdateExpressionPrefixNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, BslashLbraceNode, RbraceNode, LparenNode, RparenNode, EqNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, AmpEqNode, PipeEqNode, CaretEqNode, PercentEqNode, LtLtEqNode, GtGtEqNode, GtGtGtEqNode, GtNode, LtNode, GtEqNode, LtEqNode, EqEqNode, BangEqNode, AmpAmpNode, PipePipeNode, PlusNode, DashNode, StarNode, SlashNode, AmpNode, PipeNode, CaretNode, PercentNode, LtLtNode, GtGtNode, GtGtGtNode, InstanceofKeywordNode, DashGtNode, QmarkNode, ColonNode, BangNode, TildeNode, NewKeywordNode, LbrackNode, RbrackNode, DotNode, ClassKeywordNode, ColonColonNode, ExtendsKeywordNode, SwitchKeywordNode, LbraceNode, DefaultKeywordNode, FinalKeywordNode, WhenKeywordNode, SemiNode, AssertKeywordNode, DoKeywordNode, WhileKeywordNode, BreakKeywordNode, ContinueKeywordNode, ReturnKeywordNode, YieldKeywordNode, SynchronizedKeywordNode, ThrowKeywordNode, CatchKeywordNode, FinallyKeywordNode, TryKeywordNode, IfKeywordNode, ElseKeywordNode, ForKeywordNode, AtNode, OpenKeywordNode, ModuleKeywordNode, RequiresKeywordNode, TransitiveKeywordNode, StaticKeywordNode, ExportsKeywordNode, ToKeywordNode, OpensKeywordNode, UsesKeywordNode, ProvidesKeywordNode, WithKeywordNode, PackageKeywordNode, ImportKeywordNode, EnumKeywordNode, PublicKeywordNode, ProtectedKeywordNode, PrivateKeywordNode, AbstractKeywordNode, StrictfpKeywordNode, NativeKeywordNode, TransientKeywordNode, VolatileKeywordNode, SealedKeywordNode, NonDashsealedNode, ImplementsKeywordNode, PermitsKeywordNode, RecordKeywordNode, AtinterfaceNode, InterfaceKeywordNode, ByteKeywordNode, ShortKeywordNode, IntKeywordNode, LongKeywordNode, CharKeywordNode, FloatKeywordNode, DoubleKeywordNode, DotDotDotNode, ThrowsKeywordNode, CaseKeywordNode, CommaNode, DquoteNode, DquoteDquoteDquoteNode, PlusPlusNode, DashDashNode, TriviaNode);
+::sittir_core::grammar_nodes!(TriviaNode; AnyNode, DecimalIntegerLiteralNode, DecimalFloatingPointLiteralNode, HexFloatingPointLiteralNode, StringLiteralNode, ExpressionNode, UpdateExpressionNode, PrimaryExpressionNode, StatementNode, TryStatementNode, DeclarationNode, ModuleDirectiveNode, TypeNode, UnannotatedTypeNode, SimpleTypeNode, FormalParametersNode, DecimalFloatingPointLiteralArm3Node, DecimalFloatingPointLiteralArm4Node, ProgramToplevelStatementsNodeSlot, MultilineStringLiteralArm1ContentNodeSlot, CastExpressionValueNodeSlot, AssignmentExpressionLeftNodeSlot, AssignmentExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, InstanceofExpressionRightNodeSlot, LambdaExpressionParametersNodeSlot, LambdaExpressionBodyNodeSlot, UnaryExpressionOperatorNodeSlot, ArrayCreationExpressionAnnotationsNodeSlot, ArrayCreationExpressionContentNodeSlot, ClassLiteralContentNodeSlot, ObjectCreationExpressionContentNodeSlot, FieldAccessObjectNodeSlot, MethodInvocationContentNodeSlot, MethodReferenceNameNodeSlot, MethodReferenceContentNodeSlot, TypeArgumentsElementNodeSlot, WildcardBoundsContentNodeSlot, SwitchBlockContentNodeSlot, SwitchRuleContentNodeSlot, SwitchLabelSwitchLabelArmNodeSlot, PatternContentNodeSlot, RecordPatternContentNodeSlot, RecordPatternBodyElementNodeSlot, RecordPatternComponentContentNodeSlot, AssertStatementContentNodeSlot, CatchFormalParameterNameNodeSlot, ResourceContentNodeSlot, ForStatementContentNodeSlot, MarkerAnnotationPathNodeSlot, AnnotationArgumentListContentNodeSlot, ElementValuePairValueNodeSlot, ImportDeclarationArgumentNodeSlot, EnumBodyDeclarationsClassBodyDeclarationsNodeSlot, ModifiersElementsNodeSlot, ClassBodyClassBodyDeclarationsNodeSlot, ExplicitConstructorInvocationContentNodeSlot, AnnotationTypeBodyElementsNodeSlot, InterfaceBodyElementsNodeSlot, VariableDeclaratorValueNodeSlot, ScopedTypeIdentifierQualifierNodeSlot, GenericTypeContentNodeSlot, ArrayCreationExpressionArm1DimensionsNodeSlot, ExplicitConstructorInvocationArm1ConstructorNodeSlot, SwitchLabelArmContentNodeSlot, FormalParametersListElementNodeSlot, StringLiteralLineElementsNodeSlot, StringLiteralTextBlockElementsNodeSlot, UpdateExpressionPostfixOperatorNodeSlot, ProgramNode, HexIntegerLiteralNode, OctalIntegerLiteralNode, BinaryIntegerLiteralNode, TrueNode, FalseNode, CharacterLiteralNode, StringFragmentNode, MultilineStringFragmentNode, StringInterpolationNode, MultilineStringLiteralArm1Node, EscapeSequenceTextNode, NullLiteralNode, CastExpressionNode, AssignmentExpressionNode, BinaryExpressionNode, InstanceofExpressionNode, LambdaExpressionNode, InferredParametersNode, TernaryExpressionNode, UnaryExpressionNode, ArrayCreationExpressionNode, DimensionsExprNode, ParenthesizedExpressionNode, ClassLiteralNode, ObjectCreationExpressionNode, UnqualifiedObjectCreationExpressionNode, FieldAccessNode, TemplateExpressionNode, ArrayAccessNode, MethodInvocationNode, ArgumentListNode, MethodReferenceNode, TypeArgumentsNode, WildcardNode, WildcardBoundsNode, DimensionsNode, SwitchExpressionNode, SwitchBlockNode, SwitchBlockStatementGroupNode, SwitchRuleNode, SwitchLabelNode, PatternNode, TypePatternNode, RecordPatternNode, RecordPatternBodyNode, RecordPatternComponentNode, UnderscorePatternNode, GuardNode, BlockNode, ExpressionStatementNode, LabeledStatementNode, AssertStatementNode, DoStatementNode, BreakStatementNode, ContinueStatementNode, ReturnStatementNode, YieldStatementNode, SynchronizedStatementNode, ThrowStatementNode, CatchClauseNode, CatchFormalParameterNode, CatchTypeNode, FinallyClauseNode, TryWithResourcesStatementNode, ResourceSpecificationNode, ResourceNode, IfStatementNode, WhileStatementNode, ForStatementNode, EnhancedForStatementNode, MarkerAnnotationNode, AnnotationNode, AnnotationArgumentListNode, ElementValuePairNode, ElementValueArrayInitializerNode, ModuleDeclarationNode, ModuleBodyNode, RequiresModuleDirectiveNode, RequiresModifierEnum, ExportsModuleDirectiveNode, OpensModuleDirectiveNode, UsesModuleDirectiveNode, ProvidesModuleDirectiveNode, PackageDeclarationNode, ImportDeclarationNode, AsteriskNode, EnumDeclarationNode, EnumBodyNode, EnumBodyDeclarationsNode, EnumConstantNode, ClassDeclarationNode, ModifiersNode, TypeParametersNode, TypeParameterNode, TypeBoundNode, SuperclassNode, SuperInterfacesNode, TypeListNode, PermitsNode, ClassBodyNode, StaticInitializerNode, ConstructorDeclarationNode, ConstructorBodyNode, ExplicitConstructorInvocationNode, ScopedIdentifierNode, FieldDeclarationNode, RecordDeclarationNode, AnnotationTypeDeclarationNode, AnnotationTypeBodyNode, AnnotationTypeElementDeclarationNode, InterfaceDeclarationNode, ExtendsInterfacesNode, InterfaceBodyNode, ConstantDeclarationNode, VariableDeclaratorNode, ArrayInitializerNode, AnnotatedTypeNode, ScopedTypeIdentifierNode, GenericTypeNode, ArrayTypeNode, IntegralTypeEnum, FloatingPointTypeEnum, BooleanTypeNode, VoidTypeNode, FormalParameterNode, ReceiverParameterNode, SpreadParameterNode, ThrowsNode, LocalVariableDeclarationNode, MethodDeclarationNode, CompactConstructorDeclarationNode, ThisNode, SuperNode, IdentifierNode, LineCommentNode, BlockCommentNode, DecimalIntegerLiteralArm1Node, DecimalIntegerLiteralArm2Node, DecimalFloatingPointLiteralArm1Node, DecimalFloatingPointLiteralArm2Node, DecimalFloatingPointLiteralArm3Arm1Node, DecimalFloatingPointLiteralArm3Arm2Node, DecimalFloatingPointLiteralArm4Arm1Node, DecimalFloatingPointLiteralArm4Arm2Node, HexFloatingPointLiteralArm1Node, HexFloatingPointLiteralArm2Node, EscapeSequenceArm1Node, EscapeSequenceArm2Node, EscapeSequenceArm3Node, EscapeSequenceArm4Node, EscapeSequenceArm5Node, ArrayCreationExpressionArm1Node, ArrayCreationExpressionArm2Node, ResourcesNode, ElementValuesNode, EnumConstantsNode, ExplicitConstructorInvocationArm1Node, ExplicitConstructorInvocationArm2Node, VariableInitializersNode, CastExpressionArmNode, ObjectCreationExpressionArmNode, MethodInvocationArmNode, WildcardBoundsArmNode, SwitchLabelArmNode, RecordPatternComponentArmNode, AssertStatementArmNode, ResourceArmNode, ForStatementArmNode, QualifiedSuperNode, QualifiedThisNode, TextBlockWhiteSpaceNode, FormalParametersReceiverNode, FormalParametersListNode, StringLiteralLineNode, StringLiteralTextBlockNode, TryStatementCatchesNode, TryStatementFinallyNode, UpdateExpressionPostfixNode, UpdateExpressionPrefixNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, BslashLbraceNode, RbraceNode, LparenNode, RparenNode, EqNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, AmpEqNode, PipeEqNode, CaretEqNode, PercentEqNode, LtLtEqNode, GtGtEqNode, GtGtGtEqNode, GtNode, LtNode, GtEqNode, LtEqNode, EqEqNode, BangEqNode, AmpAmpNode, PipePipeNode, PlusNode, DashNode, StarNode, SlashNode, AmpNode, PipeNode, CaretNode, PercentNode, LtLtNode, GtGtNode, GtGtGtNode, InstanceofKeywordNode, DashGtNode, QmarkNode, ColonNode, BangNode, TildeNode, NewKeywordNode, LbrackNode, RbrackNode, DotNode, ClassKeywordNode, ColonColonNode, ExtendsKeywordNode, SwitchKeywordNode, LbraceNode, DefaultKeywordNode, FinalKeywordNode, WhenKeywordNode, SemiNode, AssertKeywordNode, DoKeywordNode, WhileKeywordNode, BreakKeywordNode, ContinueKeywordNode, ReturnKeywordNode, YieldKeywordNode, SynchronizedKeywordNode, ThrowKeywordNode, CatchKeywordNode, FinallyKeywordNode, TryKeywordNode, IfKeywordNode, ElseKeywordNode, ForKeywordNode, AtNode, OpenKeywordNode, ModuleKeywordNode, RequiresKeywordNode, TransitiveKeywordNode, StaticKeywordNode, ExportsKeywordNode, ToKeywordNode, OpensKeywordNode, UsesKeywordNode, ProvidesKeywordNode, WithKeywordNode, PackageKeywordNode, ImportKeywordNode, EnumKeywordNode, PublicKeywordNode, ProtectedKeywordNode, PrivateKeywordNode, AbstractKeywordNode, StrictfpKeywordNode, NativeKeywordNode, TransientKeywordNode, VolatileKeywordNode, SealedKeywordNode, NonDashsealedNode, ImplementsKeywordNode, PermitsKeywordNode, RecordKeywordNode, AtinterfaceNode, InterfaceKeywordNode, ByteKeywordNode, ShortKeywordNode, IntKeywordNode, LongKeywordNode, CharKeywordNode, FloatKeywordNode, DoubleKeywordNode, DotDotDotNode, ThrowsKeywordNode, CaseKeywordNode, CommaNode, DquoteNode, DquoteDquoteDquoteNode, PlusPlusNode, DashDashNode, TriviaNode);
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AbstractKeywordNode>() == 0, "AbstractKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -38685,9 +38685,9 @@ const _: () = assert!(::core::mem::size_of::<LtLtNode>() == 0, "LtLtNode is not 
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<LtNode>() == 0, "LtNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<MarkerAnnotationNameNodeSlot>() == 96, "MarkerAnnotationNameNodeSlot is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<MarkerAnnotationNode>() == 112, "MarkerAnnotationNode is not the 112 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<MarkerAnnotationPathNodeSlot>() == 96, "MarkerAnnotationPathNodeSlot is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<MethodDeclarationNode>() == 688, "MethodDeclarationNode is not the 688 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

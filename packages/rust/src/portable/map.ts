@@ -149,10 +149,18 @@ export interface RustMap extends V.GrammarMap {
 			readonly $forms: V.Form<'attributes' | 'value'>;
 		};
 		readonly attribute: {
-			readonly input:
+			readonly path:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Read<RustMap, 'identifier.qualified'>
+				| 'crate'
+				| 'self'
+				| 'super';
+			readonly tokens:
 				| V.Read<RustMap, 'element.macro.token_tree.delimited.brace'>
 				| V.Read<RustMap, 'element.macro.token_tree.delimited.bracket'>
-				| V.Read<RustMap, 'element.macro.token_tree.delimited.paren'>
+				| V.Read<RustMap, 'element.macro.token_tree.delimited.paren'>;
+			readonly value:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
 				| V.Read<RustMap, 'expression.assignment.compound.bitwise_and'>
@@ -282,13 +290,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.UnaryExpression.Parsed
 				| T.WhileExpression.Parsed
 				| T.YieldExpression.Parsed;
-			readonly path:
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
-				| 'crate'
-				| 'self'
-				| 'super';
 			readonly $forms: V.Form<'path'>;
 		};
 		readonly 'clause.bounds.higher_ranked': {
@@ -40449,13 +40450,13 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly attribute: {
-			readonly input: {
+			readonly path: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
 					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
 			};
-			readonly path: {
+			readonly value: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
@@ -43158,10 +43159,13 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly attribute: {
-			readonly input: {
+			readonly path: { readonly 'identifier.qualified': 'qualified' };
+			readonly tokens: {
 				readonly 'element.macro.token_tree.delimited.brace': 'brace';
 				readonly 'element.macro.token_tree.delimited.bracket': 'bracket';
 				readonly 'element.macro.token_tree.delimited.paren': 'paren';
+			};
+			readonly value: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
 				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
@@ -43245,7 +43249,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.match': 'match';
 				readonly 'statement.return': 'return';
 			};
-			readonly path: { readonly 'identifier.qualified': 'qualified' };
 		};
 		readonly 'clause.bounds.higher_ranked': {
 			readonly type: {

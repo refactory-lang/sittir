@@ -11,7 +11,7 @@ const attribute = (path: string) => ({ $path: 'attribute', path });
 describe("a parameter's attributes are a list, read and built through its attributed parameter", () => {
 	it("reads a parameter's attribute as a one-element list", () => {
 		expect(JSON.stringify(readOf('fn g(#[cfg(x)] y: u8) {}\n'))).toBe(
-			'{"$path":"file","statements":[{"$path":"declaration.function","name":"g","parameters":[{"$path":"declaration.parameter","name":"y","type":"u8","attributes":[{"$path":"attribute","path":"cfg","input":{"$path":"element.macro.token_tree.delimited.paren","tokens":["x"]}}]}],"statements":[]}]}'
+			'{"$path":"file","statements":[{"$path":"declaration.function","name":"g","parameters":[{"$path":"declaration.parameter","name":"y","type":"u8","attributes":[{"$path":"attribute","path":"cfg","tokens":{"$path":"element.macro.token_tree.delimited.paren","tokens":["x"]}}]}],"statements":[]}]}'
 		);
 	});
 

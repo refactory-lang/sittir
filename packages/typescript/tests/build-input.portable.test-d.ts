@@ -17,8 +17,8 @@ type Getter = V.BuildInput<TypeScriptMap, 'declaration.member.property.getter'>;
 type Expect<X extends true> = X;
 export type GetterTakesNoParameters = Expect<'parameters' extends keyof Getter ? false : true>;
 
-export const classDecorators: V.BuildInput<TypeScriptMap, 'declaration.type.class'>['decorators'] = ['x'];
-// @ts-expect-error a decorator reads as its expression, so no path names the decorator
+export const classAttributes: V.BuildInput<TypeScriptMap, 'declaration.type.class'>['attributes'] = [{ $path: 'attribute', path: 'x' }];
+// @ts-expect-error a decorator reads as an attribute, so no path names the decorator
 export const decoratorPath: V.Read<TypeScriptMap, 'attribute.decorator'> = { $path: 'attribute.decorator' };
 // @ts-expect-error an import clause holds its specifiers as its names, never as content
 export const clauseContent: V.BuildInput<TypeScriptMap, 'clause.import.names'>['content'] = [];

@@ -214,7 +214,14 @@
 
 ; ── attribute ──────────────────────────────────────────────────────────────────
 (annotation) @attribute
+(annotation name: (_) @path)
+(annotation arguments: (annotation_argument_list (_) @arguments))
 (marker_annotation) @attribute
+(marker_annotation name: (_) @path)
+(element_value_pair) @argument.named
+(element_value_pair key: (_) @name value: (_) @value)
+(element_value_array_initializer) @expression.collection.list
+(element_value_array_initializer (element_values item: (_) @elements))
 
 ; ── comment ────────────────────────────────────────────────────────────────────
 (line_comment) @comment.line

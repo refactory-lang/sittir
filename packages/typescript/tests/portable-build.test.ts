@@ -77,7 +77,7 @@ describe('the portable build through the strict table', () => {
 	});
 
 	it('builds an exported declaration in the plain form at statement.export and through the default keyword at statement.export.default, each reading back as its path', () => {
-		const declaration = { $path: 'declaration.type.class', name: 'C', members: [], decorators: [] };
+		const declaration = { $path: 'declaration.type.class', name: 'C', members: [], attributes: [] };
 		for (const [path, text] of [['statement.export', 'export class C {}'], ['statement.export.default', 'export default class C {}']] as const) {
 			const built = runtime.build({ $path: path, declaration });
 			expect(render(built)).toBe(text);

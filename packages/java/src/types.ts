@@ -3882,22 +3882,22 @@ export interface EnhancedForStatement {
 
 export interface MarkerAnnotation {
 	readonly $type: TSKindId.MarkerAnnotation;
-	readonly _name: Identifier | ScopedIdentifier;
+	readonly _path: Identifier | ScopedIdentifier;
 	readonly __slotNames__?: {
-		readonly _name: 'name';
+		readonly _path: 'path';
 	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<T.Identifier | T.ScopedIdentifier>;
+		readonly path: SlotHint<T.Identifier | T.ScopedIdentifier>;
 	};
-	readonly name: () => Identifier | ScopedIdentifier;
+	readonly path: () => Identifier | ScopedIdentifier;
 }
 
 export interface Annotation {
 	readonly $type: TSKindId.Annotation;
-	readonly _name: Identifier | ScopedIdentifier;
+	readonly _path: Identifier | ScopedIdentifier;
 	readonly _arguments: AnnotationArgumentList;
 	readonly __slotNames__?: {
-		readonly _name: 'name';
+		readonly _path: 'path';
 		readonly _arguments: 'arguments';
 	};
 	readonly __inputHints__?: {
@@ -3922,10 +3922,10 @@ export interface Annotation {
 		)[];
 	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<T.Identifier | T.ScopedIdentifier>;
+		readonly path: SlotHint<T.Identifier | T.ScopedIdentifier>;
 		readonly arguments: SlotHint<NonNullable<T.Annotation.Config>['arguments']>;
 	};
-	readonly name: () => Identifier | ScopedIdentifier;
+	readonly path: () => Identifier | ScopedIdentifier;
 	readonly arguments: () => readonly (
 		| Expression
 		| ElementValueArrayInitializer
@@ -3978,10 +3978,10 @@ export interface AnnotationArgumentList {
 
 export interface ElementValuePair {
 	readonly $type: TSKindId.ElementValuePair;
-	readonly _key: Identifier;
+	readonly _name: Identifier;
 	readonly _value: Expression | ElementValueArrayInitializer | MarkerAnnotation | Annotation;
 	readonly __slotNames__?: {
-		readonly _key: 'key';
+		readonly _name: 'name';
 		readonly _value: 'value';
 	};
 	readonly __inputHints__?: {
@@ -3996,10 +3996,10 @@ export interface ElementValuePair {
 			| Annotation;
 	};
 	readonly __slotHints__?: {
-		readonly key: SlotHint<T.Identifier>;
+		readonly name: SlotHint<T.Identifier>;
 		readonly value: SlotHint<NonNullable<T.ElementValuePair.Config>['value']>;
 	};
-	readonly key: () => Identifier;
+	readonly name: () => Identifier;
 	readonly value: () => Expression | ElementValueArrayInitializer | MarkerAnnotation | Annotation;
 }
 
@@ -10555,7 +10555,7 @@ export interface MarkerAnnotationNs extends NodeNs<
 	LeafStringMap,
 	NamespaceMap,
 	MarkerAnnotation.Bound,
-	'name',
+	'path',
 	TSKindId.MarkerAnnotation,
 	MarkerAnnotation.Parsed,
 	never

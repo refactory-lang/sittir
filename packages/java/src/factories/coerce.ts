@@ -3757,9 +3757,9 @@ export function coerceToEnhancedForStatement(
 	});
 }
 
-export function resolveMarkerAnnotation_name(
-	value: T.MarkerAnnotation.LooseConfig['name']
-): Admit<T.MarkerAnnotation['_name']> {
+export function resolveMarkerAnnotation_path(
+	value: T.MarkerAnnotation.LooseConfig['path']
+): Admit<T.MarkerAnnotation['_path']> {
 	return _resolveOne<T.Identifier | T.ScopedIdentifier>(value, _K8, _K38);
 }
 
@@ -3769,18 +3769,18 @@ export function coerceToMarkerAnnotation<const I extends T.MarkerAnnotation.Loos
 export function coerceToMarkerAnnotation(input: T.MarkerAnnotation.Loose): ReturnType<typeof F.buildMarkerAnnotation> {
 	if (isNodeOfKind(input, TSKindId.MarkerAnnotation))
 		return input as unknown as ReturnType<typeof F.buildMarkerAnnotation>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'name', TSKindId.MarkerAnnotation))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'path', TSKindId.MarkerAnnotation))
 		currentHandle()?.admit?.(TSKindId.MarkerAnnotation, [input], undefined, true);
 	return F.buildMarkerAnnotation(
 		_resolveOne<T.Identifier | T.ScopedIdentifier>(
-			configFieldOr(input, 'name', () => input, TSKindId.MarkerAnnotation),
+			configFieldOr(input, 'path', () => input, TSKindId.MarkerAnnotation),
 			_K8,
 			_K38
 		)
 	);
 }
 
-export function resolveAnnotation_name(value: T.Annotation.LooseConfig['name']): Admit<T.Annotation['_name']> {
+export function resolveAnnotation_path(value: T.Annotation.LooseConfig['path']): Admit<T.Annotation['_path']> {
 	return _resolveOne<T.Identifier | T.ScopedIdentifier>(value, _K8, _K38);
 }
 
@@ -3800,7 +3800,7 @@ export function coerceToAnnotation(input: T.Annotation.Loose): ReturnType<typeof
 	if (!_isLooseConfig<T.Annotation.LooseConfig>(input)) return input as unknown as ReturnType<typeof F.buildAnnotation>;
 	currentHandle()?.admit?.(TSKindId.Annotation, [input]);
 	return F.buildAnnotation({
-		name: resolveAnnotation_name(input.name),
+		path: resolveAnnotation_path(input.path),
 		arguments: resolveAnnotation_arguments(input.arguments)
 	});
 }
@@ -3834,9 +3834,9 @@ export function coerceToAnnotationArgumentList(
 	);
 }
 
-export function resolveElementValuePair_key(
-	value: T.ElementValuePair.LooseConfig['key']
-): Admit<T.ElementValuePair['_key']> {
+export function resolveElementValuePair_name(
+	value: T.ElementValuePair.LooseConfig['name']
+): Admit<T.ElementValuePair['_name']> {
 	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
 }
 
@@ -3859,7 +3859,7 @@ export function coerceToElementValuePair(input: T.ElementValuePair.Loose): Retur
 		return input as unknown as ReturnType<typeof F.buildElementValuePair>;
 	currentHandle()?.admit?.(TSKindId.ElementValuePair, [input]);
 	return F.buildElementValuePair({
-		key: resolveElementValuePair_key(input.key),
+		name: resolveElementValuePair_name(input.name),
 		value: resolveElementValuePair_value(input.value)
 	});
 }
@@ -7800,10 +7800,10 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		while_statement: ['condition', 'body'],
 		for_statement: ['content', 'condition', 'updates', 'body'],
 		enhanced_for_statement: ['modifiers', 'type', 'name', 'dimensions', 'value', 'body'],
-		marker_annotation: ['name'],
-		annotation: ['name', 'arguments'],
+		marker_annotation: ['path'],
+		annotation: ['path', 'arguments'],
 		annotation_argument_list: ['contents'],
-		element_value_pair: ['key', 'value'],
+		element_value_pair: ['name', 'value'],
 		element_value_array_initializer: ['elementValues'],
 		module_declaration: ['annotations', 'reflective', 'name', 'body'],
 		module_body: ['moduleDirectives'],

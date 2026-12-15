@@ -195,7 +195,12 @@ export namespace Expression {
 		export interface List<G extends GrammarMap, K extends Under<'expression.collection.list'> = 'expression.collection.list'> extends SubKindOf<V.Expression<G, K>> {
 			// claimed by prt
 			readonly $path: K;
-			readonly elements?: Slot<G, K, 'elements', V.Expression.AnyWithSpread<G> | gate.In<G, features.Elisions, null>>[];
+			readonly elements?: Slot<
+				G,
+				K,
+				'elements',
+				V.Expression.AnyWithSpread<G> | gate.In<G, features.Elisions, null> | gate.In<G, features.JavaExpressions, V.Attribute.Any<G>>
+			>[];
 		}
 	}
 	export interface Lambda<G extends GrammarMap, K extends Under<'expression.lambda'> = 'expression.lambda'> extends SubKindOf<V.Expression<G, K>> {

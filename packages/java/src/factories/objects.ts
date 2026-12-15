@@ -5146,15 +5146,15 @@ export function buildMarkerAnnotation<V extends Admit<T.Identifier | T.ScopedIde
 	value: V & RefuseUndeclared<V>
 ): T.MarkerAnnotation.Bound;
 export function buildMarkerAnnotation(value: Admit<T.Identifier | T.ScopedIdentifier>): T.MarkerAnnotation.Bound {
-	const _name = value;
+	const _path = value;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'marker_annotation', { name: _name });
+	if (handle !== undefined) admitChildren(handle, 'marker_annotation', { path: _path });
 	const node = {
 		$type: TSKindId.MarkerAnnotation as const,
-		_name,
+		_path,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		name: objectMarkerAnnotation$name,
+		path: objectMarkerAnnotation$path,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -5166,7 +5166,7 @@ export function buildMarkerAnnotation(value: Admit<T.Identifier | T.ScopedIdenti
 		[WITH]: buildMarkerAnnotation$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { name: objectMarkerAnnotation$with$name, [RECEIVER]: node };
+	node.$with = { path: objectMarkerAnnotation$with$path, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.MarkerAnnotation.Bound;
 }
@@ -5174,27 +5174,27 @@ export function buildMarkerAnnotation(value: Admit<T.Identifier | T.ScopedIdenti
 function buildMarkerAnnotation$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
 	switch (setter) {
-		case 'name':
+		case 'path':
 			return applySetter(args, (value: Admit<T.Identifier | T.ScopedIdentifier>) =>
 				rebuilt(node, handle, () => buildMarkerAnnotation(value))
 			);
 	}
 	throw new Error(`marker_annotation has no $with.${setter}`);
 }
-export function objectMarkerAnnotation$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
+export function objectMarkerAnnotation$path(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_path');
 }
-export function objectMarkerAnnotation$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
+export function objectMarkerAnnotation$with$path(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'path', args);
 }
 
 export function buildAnnotation<
-	NameSlot extends T.Annotation.Config['name'],
+	PathSlot extends T.Annotation.Config['path'],
 	ArgumentsSlot extends T.Annotation.Config['arguments']
->(config: RefusingConfig<T.Annotation.Config, { name: NameSlot; arguments: ArgumentsSlot }>): T.Annotation.Bound;
+>(config: RefusingConfig<T.Annotation.Config, { path: PathSlot; arguments: ArgumentsSlot }>): T.Annotation.Bound;
 export function buildAnnotation(config: T.Annotation.Config): T.Annotation.Bound {
 	currentHandle()?.admit?.(TSKindId.Annotation, [config]);
-	const _name = config.name;
+	const _path = config.path;
 	const _arguments = orDefault(
 		wrapHoisted(
 			config.arguments,
@@ -5207,14 +5207,14 @@ export function buildAnnotation(config: T.Annotation.Config): T.Annotation.Bound
 		() => buildAnnotationArgumentList()
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'annotation', { name: _name, arguments: _arguments });
+	if (handle !== undefined) admitChildren(handle, 'annotation', { path: _path, arguments: _arguments });
 	const node = {
 		$type: TSKindId.Annotation as const,
-		_name,
+		_path,
 		_arguments,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		name: objectAnnotation$name,
+		path: objectAnnotation$path,
 		arguments: objectAnnotation$arguments,
 		$render: objectRender,
 		toString: handleToString,
@@ -5228,7 +5228,7 @@ export function buildAnnotation(config: T.Annotation.Config): T.Annotation.Bound
 		[WITH]: buildAnnotation$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { name: objectAnnotation$with$name, arguments: objectAnnotation$with$arguments, [RECEIVER]: node };
+	node.$with = { path: objectAnnotation$with$path, arguments: objectAnnotation$with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Annotation.Bound;
 }
@@ -5237,9 +5237,9 @@ function buildAnnotation$with(node: Held, setter: string, args: readonly unknown
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.Annotation.Config;
 	switch (setter) {
-		case 'name':
+		case 'path':
 			return applySetter(args, (value: Admit<T.Identifier | T.ScopedIdentifier>) =>
-				rebuilt(node, handle, () => buildAnnotation({ ...config, name: value }))
+				rebuilt(node, handle, () => buildAnnotation({ ...config, path: value }))
 			);
 		case 'arguments':
 			return hoistedWith(
@@ -5267,15 +5267,15 @@ function buildAnnotation$with(node: Held, setter: string, args: readonly unknown
 	}
 	throw new Error(`annotation has no $with.${setter}`);
 }
-export function objectAnnotation$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
+export function objectAnnotation$path(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_path');
 }
 const objectAnnotation$arguments$hops: readonly HoistHop[] = [objectHop('contents', '_content', true)];
 export function objectAnnotation$arguments(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return hoistRead(objectSlot(this, '_arguments'), objectAnnotation$arguments$hops, true);
 }
-export function objectAnnotation$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
+export function objectAnnotation$with$path(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'path', args);
 }
 export function objectAnnotation$with$arguments(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'arguments', args);
@@ -5340,22 +5340,22 @@ export function objectAnnotationArgumentList$with$contents(this: WithMembers, ..
 }
 
 export function buildElementValuePair<
-	KeySlot extends T.ElementValuePair.Config['key'],
+	NameSlot extends T.ElementValuePair.Config['name'],
 	ValueSlot extends T.ElementValuePair.Config['value']
->(config: RefusingConfig<T.ElementValuePair.Config, { key: KeySlot; value: ValueSlot }>): T.ElementValuePair.Bound;
+>(config: RefusingConfig<T.ElementValuePair.Config, { name: NameSlot; value: ValueSlot }>): T.ElementValuePair.Bound;
 export function buildElementValuePair(config: T.ElementValuePair.Config): T.ElementValuePair.Bound {
 	currentHandle()?.admit?.(TSKindId.ElementValuePair, [config]);
-	const _key = config.key;
+	const _name = config.name;
 	const _value = kindIdStorage<NonNullable<T.ElementValuePair['_value']>>(config.value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'element_value_pair', { key: _key, value: _value });
+	if (handle !== undefined) admitChildren(handle, 'element_value_pair', { name: _name, value: _value });
 	const node = {
 		$type: TSKindId.ElementValuePair as const,
-		_key,
+		_name,
 		_value,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		key: objectElementValuePair$key,
+		name: objectElementValuePair$name,
 		value: objectElementValuePair$value,
 		$render: objectRender,
 		toString: handleToString,
@@ -5369,7 +5369,7 @@ export function buildElementValuePair(config: T.ElementValuePair.Config): T.Elem
 		[WITH]: buildElementValuePair$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { key: objectElementValuePair$with$key, value: objectElementValuePair$with$value, [RECEIVER]: node };
+	node.$with = { name: objectElementValuePair$with$name, value: objectElementValuePair$with$value, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ElementValuePair.Bound;
 }
@@ -5378,9 +5378,9 @@ function buildElementValuePair$with(node: Held, setter: string, args: readonly u
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.ElementValuePair.Config;
 	switch (setter) {
-		case 'key':
+		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildElementValuePair({ ...config, key: value }))
+				rebuilt(node, handle, () => buildElementValuePair({ ...config, name: value }))
 			);
 		case 'value':
 			return applySetter(args, (value: Admit<NonNullable<T.ElementValuePair.Config>['value']>) =>
@@ -5389,14 +5389,14 @@ function buildElementValuePair$with(node: Held, setter: string, args: readonly u
 	}
 	throw new Error(`element_value_pair has no $with.${setter}`);
 }
-export function objectElementValuePair$key(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_key');
+export function objectElementValuePair$name(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_name');
 }
 export function objectElementValuePair$value(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_value');
 }
-export function objectElementValuePair$with$key(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'key', args);
+export function objectElementValuePair$with$name(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'name', args);
 }
 export function objectElementValuePair$with$value(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'value', args);

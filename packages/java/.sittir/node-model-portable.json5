@@ -83,13 +83,13 @@
       ],
       "slots": [
         {
-          "name": "name",
+          "name": "path",
           "route": "slot",
-          "slot": "name",
+          "slot": "path",
           "path": [
             {
               "owner": "annotation",
-              "slot": "name"
+              "slot": "path"
             }
           ]
         },
@@ -2261,6 +2261,43 @@
       "slots": []
     },
     "element_value_array_initializer": {
+      "vocab": "expression.collection.list",
+      "read": [
+        {
+          "vocab": "expression.collection.list",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "elements",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "element_values",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "element_values",
+          "slot": "item",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "element_value_array_initializer",
+              "slot": "element_values"
+            },
+            {
+              "owner": "element_values",
+              "slot": "item"
+            }
+          ]
+        }
+      ],
       "container": {
         "slot": "element_values",
         "kinds": [
@@ -2269,6 +2306,42 @@
         "terminals": [],
         "list": false
       }
+    },
+    "element_value_pair": {
+      "vocab": "argument.named",
+      "read": [
+        {
+          "vocab": "argument.named",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "name",
+          "route": "slot",
+          "slot": "name",
+          "path": [
+            {
+              "owner": "element_value_pair",
+              "slot": "name"
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "route": "slot",
+          "slot": "value",
+          "path": [
+            {
+              "owner": "element_value_pair",
+              "slot": "value"
+            }
+          ]
+        }
+      ]
     },
     "element_values": {
       "container": {
@@ -3658,13 +3731,13 @@
       ],
       "slots": [
         {
-          "name": "name",
+          "name": "path",
           "route": "slot",
-          "slot": "name",
+          "slot": "path",
           "path": [
             {
               "owner": "marker_annotation",
-              "slot": "name"
+              "slot": "path"
             }
           ]
         }
@@ -6140,20 +6213,20 @@
     "levels": [
       {
         "depth": 1,
-        "paths": 12,
+        "paths": 13,
         "kinds": 6,
         "refinements": 0
       },
       {
         "depth": 2,
-        "paths": 56,
-        "kinds": 53,
+        "paths": 57,
+        "kinds": 54,
         "refinements": 6
       },
       {
         "depth": 3,
         "paths": 53,
-        "kinds": 63,
+        "kinds": 64,
         "refinements": 26
       },
       {

@@ -6,6 +6,8 @@ import type { JavaNode } from '../types.js';
 import { querySlots } from '../utils.js';
 
 export interface PortableIds {
+	argument: TSKindId.ElementValuePair;
+	'argument.named': TSKindId.ElementValuePair;
 	attribute: TSKindId.Annotation | TSKindId.MarkerAnnotation;
 	clause:
 		| TSKindId.Asterisk
@@ -111,6 +113,7 @@ export interface PortableIds {
 		| TSKindId.DecimalFloatingPointLiteralArm4Arm2
 		| TSKindId.DecimalIntegerLiteralArm1
 		| TSKindId.DecimalIntegerLiteralArm2
+		| TSKindId.ElementValueArrayInitializer
 		| TSKindId.EscapeSequenceArm1
 		| TSKindId.EscapeSequenceArm2
 		| TSKindId.EscapeSequenceArm3
@@ -198,8 +201,14 @@ export interface PortableIds {
 	'expression.call.member': TSKindId.MethodInvocation;
 	'expression.call.template': TSKindId.TemplateExpression;
 	'expression.cast': TSKindId.CastExpression;
-	'expression.collection': TSKindId.ArrayCreationExpression | TSKindId.ArrayInitializer;
-	'expression.collection.list': TSKindId.ArrayCreationExpression | TSKindId.ArrayInitializer;
+	'expression.collection':
+		| TSKindId.ArrayCreationExpression
+		| TSKindId.ArrayInitializer
+		| TSKindId.ElementValueArrayInitializer;
+	'expression.collection.list':
+		| TSKindId.ArrayCreationExpression
+		| TSKindId.ArrayInitializer
+		| TSKindId.ElementValueArrayInitializer;
 	'expression.conditional': TSKindId.TernaryExpression;
 	'expression.identifier':
 		| TSKindId.Identifier
@@ -454,6 +463,7 @@ export interface PortableIds {
 		| TSKindId.DecimalIntegerLiteralArm1
 		| TSKindId.DecimalIntegerLiteralArm2
 		| TSKindId.DoStatement
+		| TSKindId.ElementValueArrayInitializer
 		| TSKindId.EnhancedForStatement
 		| TSKindId.EnumConstant
 		| TSKindId.EnumDeclaration
@@ -559,6 +569,7 @@ export interface PortableIds {
 		| TSKindId.DecimalFloatingPointLiteralArm4Arm2
 		| TSKindId.DecimalIntegerLiteralArm1
 		| TSKindId.DecimalIntegerLiteralArm2
+		| TSKindId.ElementValueArrayInitializer
 		| TSKindId.EscapeSequenceArm1
 		| TSKindId.EscapeSequenceArm2
 		| TSKindId.EscapeSequenceArm3
@@ -668,6 +679,8 @@ export interface PortableIds {
 }
 
 export interface PortableTexts {
+	argument: never;
+	'argument.named': never;
 	attribute: never;
 	clause: never;
 	'clause.bounds': never;
@@ -855,6 +868,8 @@ export interface PortableTexts {
 }
 
 export interface PortableKindsAt {
+	argument: { readonly $path: 'argument'; readonly named: PortableKindsAt['argument.named'] };
+	'argument.named': { readonly $path: 'argument.named' };
 	attribute: { readonly $path: 'attribute' };
 	clause: {
 		readonly $path: 'clause';
@@ -1298,6 +1313,15 @@ export interface PortableKindsAt {
 }
 
 export interface PortableIsAt {
+	argument: PortableGuard<PortableIds['argument'], JavaNode, TSKindId, PortableTexts['argument']> & {
+		readonly named: PortableIsAt['argument.named'];
+	};
+	'argument.named': PortableGuard<
+		PortableIds['argument.named'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['argument.named']
+	> & {};
 	attribute: PortableGuard<PortableIds['attribute'], JavaNode, TSKindId, PortableTexts['attribute']> & {};
 	clause: PortableGuard<PortableIds['clause'], JavaNode, TSKindId, PortableTexts['clause']> & {
 		readonly bounds: PortableIsAt['clause.bounds'];
@@ -2483,6 +2507,7 @@ export interface PortableIsAt {
 }
 
 export interface PortableKinds {
+	readonly argument: PortableKindsAt['argument'];
 	readonly attribute: PortableKindsAt['attribute'];
 	readonly clause: PortableKindsAt['clause'];
 	readonly comment: PortableKindsAt['comment'];
@@ -2498,6 +2523,7 @@ export interface PortableKinds {
 }
 
 export interface PortableIs {
+	readonly argument: PortableIsAt['argument'];
 	readonly attribute: PortableIsAt['attribute'];
 	readonly clause: PortableIsAt['clause'];
 	readonly comment: PortableIsAt['comment'];
@@ -2514,6 +2540,8 @@ export interface PortableIs {
 
 const table: PortableTable = {
 	paths: {
+		argument: { ids: [TSKindId.ElementValuePair], exact: true },
+		'argument.named': { ids: [TSKindId.ElementValuePair], exact: true },
 		attribute: { ids: [TSKindId.Annotation, TSKindId.MarkerAnnotation], exact: true },
 		clause: {
 			ids: [
@@ -2648,6 +2676,7 @@ const table: PortableTable = {
 				TSKindId.DecimalFloatingPointLiteralArm4Arm2,
 				TSKindId.DecimalIntegerLiteralArm1,
 				TSKindId.DecimalIntegerLiteralArm2,
+				TSKindId.ElementValueArrayInitializer,
 				TSKindId.EscapeSequenceArm1,
 				TSKindId.EscapeSequenceArm2,
 				TSKindId.EscapeSequenceArm3,
@@ -2746,8 +2775,14 @@ const table: PortableTable = {
 		'expression.call.member': { ids: [TSKindId.MethodInvocation], exact: false },
 		'expression.call.template': { ids: [TSKindId.TemplateExpression], exact: true },
 		'expression.cast': { ids: [TSKindId.CastExpression], exact: true },
-		'expression.collection': { ids: [TSKindId.ArrayCreationExpression, TSKindId.ArrayInitializer], exact: true },
-		'expression.collection.list': { ids: [TSKindId.ArrayCreationExpression, TSKindId.ArrayInitializer], exact: true },
+		'expression.collection': {
+			ids: [TSKindId.ArrayCreationExpression, TSKindId.ArrayInitializer, TSKindId.ElementValueArrayInitializer],
+			exact: true
+		},
+		'expression.collection.list': {
+			ids: [TSKindId.ArrayCreationExpression, TSKindId.ArrayInitializer, TSKindId.ElementValueArrayInitializer],
+			exact: true
+		},
 		'expression.conditional': { ids: [TSKindId.TernaryExpression], exact: true },
 		'expression.identifier': {
 			ids: [
@@ -3061,6 +3096,7 @@ const table: PortableTable = {
 				TSKindId.DecimalIntegerLiteralArm1,
 				TSKindId.DecimalIntegerLiteralArm2,
 				TSKindId.DoStatement,
+				TSKindId.ElementValueArrayInitializer,
 				TSKindId.EnhancedForStatement,
 				TSKindId.EnumConstant,
 				TSKindId.EnumDeclaration,
@@ -3176,6 +3212,7 @@ const table: PortableTable = {
 				TSKindId.DecimalFloatingPointLiteralArm4Arm2,
 				TSKindId.DecimalIntegerLiteralArm1,
 				TSKindId.DecimalIntegerLiteralArm2,
+				TSKindId.ElementValueArrayInitializer,
 				TSKindId.EscapeSequenceArm1,
 				TSKindId.EscapeSequenceArm2,
 				TSKindId.EscapeSequenceArm3,
@@ -3555,6 +3592,8 @@ const table: PortableTable = {
 			{ path: 'type.primitive.floating.float64', within: [], test: [] },
 			{ path: 'type.primitive.floating', within: [], test: [] }
 		],
+		[TSKindId.ElementValueArrayInitializer]: [{ path: 'expression.collection.list', within: [], test: [] }],
+		[TSKindId.ElementValuePair]: [{ path: 'argument.named', within: [], test: [] }],
 		[TSKindId.EnhancedForStatement]: [{ path: 'statement.loop.for_each', within: [], test: [] }],
 		[TSKindId.EnumConstant]: [{ path: 'declaration.member.enum_member', within: [], test: [] }],
 		[TSKindId.EnumDeclaration]: [

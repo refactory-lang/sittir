@@ -18,7 +18,7 @@
 		{"resolution":{"kind":"AddConflict","symbols":["yield_statement","_reserved_identifier"]},"step":"upstream-declared","sourceChains":[["yield_statement"],["_reserved_identifier"]],"conflict":{"symbolSequence":["'yield'"],"lookahead":"'('","interpretations":["yield_statement","_reserved_identifier"]}}
 	],
 	"bound": {
-		"grammarHash": "459c871ee9379c25d0512d0a82b003d281f92dff012d72db97242f445e371c05",
+		"grammarHash": "7c6fdd8f1babebe7ea75c83e2ef6cb1e79266b34a8d41d42e8b772178e4ea809",
 		"resolutions": []
 	}
 }

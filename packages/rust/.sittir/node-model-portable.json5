@@ -510,7 +510,7 @@
           ]
         },
         {
-          "name": "input",
+          "name": "value",
           "route": "nested",
           "via": [
             {
@@ -535,7 +535,7 @@
           ]
         },
         {
-          "name": "input",
+          "name": "tokens",
           "route": "nested",
           "via": [
             {

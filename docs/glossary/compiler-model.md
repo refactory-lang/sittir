@@ -5475,7 +5475,7 @@ The value class a slot's low-level accessor belongs to: `boolean` for a boolean 
 
 ### `packages/codegen/src/compiler/model/accessor-classes.ts::accessorClassClashes`
 
-The accessor names that hold more than one value class across the user-facing nodes, each with its classes and the kinds that hold each class. A single slot and a list under one name are the one sanctioned pair, so `isNodePair` leaves that name out.
+The accessor names that hold more than one value class across the user-facing nodes, each with its classes and the kinds that hold each class. A list, and a single slot that only wraps a list, under one name are the one sanctioned pair, so `isNodePair` leaves that name out. A wrapper may hold a keyword or a setting beside its list: typescript's `attributes` is a list on a class and one `import_attribute` on an import, whose `with` or `assert` is a choice beside its list. A wrapper that holds another node beside its list still clashes.
 
 ### `packages/codegen/src/compiler/model/accessor-classes.ts::accessorClassDiagnostics`
 
@@ -5499,7 +5499,11 @@ The value classes the name holds, each with the kinds that hold it.
 
 ### `packages/codegen/src/compiler/model/accessor-classes.ts::listItemsOf`
 
-The item kinds a list kind holds, read through its lead: a kind led to another list reads that list's items, and a cycle stops at the kinds already seen. A list's items come from its multiple slots' parse kinds; any other compound has none, and the result is undefined.
+The item kinds a list kind holds, read through its lead: a kind led to another list reads that list's items, and a cycle stops at the kinds already seen. A list's items come from its multiple slots' parse kinds. A compound whose one slot that holds nodes is a list, or a single node that is itself a list kind, holds that list's items; its slots that hold only a keyword or a setting (`holdsNodes`) don't count. Any other compound has none, and the result is undefined.
+
+### `packages/codegen/src/compiler/model/accessor-classes.ts::holdsNodes`
+
+True when a slot's value class is `single` or `list`: it holds nodes. A `boolean`, `count`, `flags` or `choice` slot holds only a keyword or a setting.
 
 ### `packages/codegen/src/compiler/model/accessor-classes.ts::holdsAContainer`
 

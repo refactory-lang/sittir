@@ -100,7 +100,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "path"
 		},
 		{
 			"kind": "slot",
@@ -1763,7 +1763,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "key"
+			"name": "name"
 		},
 		{
 			"kind": "seam",
@@ -3262,7 +3262,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "path"
 		},
 		{
 			"kind": "seam",

@@ -138,6 +138,14 @@ const SWITCH_DEFAULT_WITNESSES = [
 	{ text: "switch (x) { default: import y from 'z'; }\n", form: ['default', ':', { symbol: 'import_statement' }], kind: 'switch_default', production: MODULE_ITEM_IN_CASE },
 	{ text: 'switch (x) { default: import y = N.x; }\n', form: ['default', ':', { symbol: 'import_alias' }], kind: 'switch_default', production: IMPORT_ALIAS_IN_CASE }
 ] as const;
+const decoratorSpacing = (separator: 'tight' | 'space', after: 'newline' | 'space') => ({
+	'decorator:/separator': preference(separator),
+	'decorator:/(_)/after': preference(after),
+	'decorator:/end': preference(after)
+});
+const decoratorsOnLines = () => decoratorSpacing('tight', 'newline');
+const decoratorsInLine = () => decoratorSpacing('space', 'space');
+
 const moduleItems = () => [match('export_statement'), match('import_statement')];
 const SINGLE_STATEMENT_BODY = 'ECMAScript IfStatement and IterationStatement: the body is a Statement, never a lexical or `using` declaration, an import or an export; TypeScript also allows no type alias, interface, namespace, ambient or import-alias declaration there (tsc TS1156, TS1235, TS1184, TS1232)';
 const WITH_BODY = 'ECMAScript WithStatement: the body is a Statement, as an if or loop body is; tsc refuses every `with` (TS1101 in strict code, TS2410)';
@@ -297,6 +305,17 @@ const TYPE_QUERY_IMPORT_SUBSCRIPT_WITNESSES = [
 const TYPE_QUERY_IMPORT_INSTANTIATION_WITNESSES = [
 	{ text: 'export let a: typeof import<string>;\n', form: ['typeof', { symbol: 'import' }, { symbol: 'type_arguments' }], kind: 'type_query', production: IMPORT_TYPE }
 ] as const;
+const DECORATOR_NAME_WITNESSES = [
+	{ text: '@a.b class C {}\n', form: ['@', { symbol: 'nested_identifier' }], kind: 'nested_identifier', read: 'member_expression' }
+] as const;
+const DECORATOR_CALL_NAME_WITNESSES = [
+	{ text: '@a.b(x) class C {}\n', form: [{ symbol: 'nested_identifier' }, { symbol: 'arguments' }], kind: 'nested_identifier', read: 'member_expression' }
+] as const;
+const DECORATOR_PARENTHESIZED_WITNESSES = [
+	{ text: '@(a[0]) class C {}\n', form: ['(', { symbol: 'subscript_expression' }, ')'], kind: 'decorator_parenthesized_expression' },
+	{ text: '@(a ?? b) class C {}\n', form: ['(', { symbol: 'binary_expression' }, ')'], kind: 'decorator_parenthesized_expression' },
+	{ text: 'class C extends B {\n  @(super.decorate) m() {}\n}\n', form: ['(', { symbol: 'member_expression' }, ')'], kind: 'decorator_parenthesized_expression' }
+] as const;
 const KEYOF_OPERAND_WITNESSES = [
 	{ text: 'type A = keyof readonly B[];\n', form: ['keyof', { symbol: 'readonly_type' }], kind: 'index_type_query' },
 	{ text: 'type A<T> = T extends keyof infer U ? U : never;\n', form: ['keyof', { symbol: 'infer_type' }], kind: 'index_type_query' }
@@ -421,7 +440,7 @@ export default grammar(enrich(base), wire({
 		method_signature_plain: { 'optional:/before': preference('tight') },
 		abstract_method_signature_plain: { 'optional:/before': preference('tight') },
 		method_definition_plain: { 'optional:/before': preference('tight') },
-		public_field_definition_plain: { '"?"/before': preference('tight'), '"!"/before': preference('tight') },
+		public_field_definition_plain: { ...decoratorsOnLines(), '"?"/before': preference('tight'), '"!"/before': preference('tight') },
 		setter_parameters: { 'trailing_comma:': preference('blank') },
 		import_type_attributes: {
 			'trailing_comma:': preference('blank'),
@@ -433,9 +452,6 @@ export default grammar(enrich(base), wire({
 		optional_type: { '"?"/before': preference('tight') },
 
 		_: {
-			'decorator:/separator': preference('tight'),
-			'decorator:/(_)/after': preference('newline'),
-			'decorator:/end': preference('newline'),
 			'"("/before': preference('tight'),
 			'"`"/before': preference('tight'),
 			'"("/after': preference('tight'),
@@ -485,12 +501,16 @@ export default grammar(enrich(base), wire({
 
 		statement_block: { before: preference('space'), 'terminator:': preference('blank') },
 		class_static_block: { 'terminator:': preference('blank') },
-		class_declaration: { 'terminator:': preference('blank') },
+		abstract_class_declaration: decoratorsOnLines(),
+		class: decoratorsOnLines(),
+		class_declaration: { ...decoratorsOnLines(), 'terminator:': preference('blank') },
+		export_statement_default_declaration: decoratorsOnLines(),
+		public_field_definition_accessor: decoratorsOnLines(),
 		function_declaration: { 'terminator:': preference('blank') },
 		generator_function_declaration: { 'terminator:': preference('blank'), '"*"/before': preference('tight') },
 		for_declaration_let_const_kind: { 'terminator:': preference('blank') },
 		for_declaration_using_kind: { 'terminator:': preference('blank') },
-		class_body_member_method: { 'terminator:': preference('blank') },
+		class_body_member_method: { ...decoratorsOnLines(), 'terminator:': preference('blank') },
 		class_body_member_method_sig: { 'terminator:': preference('function_signature_automatic_semicolon') },
 		constraint: { 'operator:': preference('extends') },
 		class_body:{ before: preference('space') },
@@ -518,10 +538,10 @@ export default grammar(enrich(base), wire({
 		generator_function: { '"*"/before': preference('tight') },
 		lexical_declaration: { after: preference('space') },
 		variable_declaration: { after: preference('space') },
-		required_parameter: { 'decorator:/(_)/after': preference('space'), 'decorator:/end': preference('space') },
+		required_parameter: decoratorsInLine(),
+		setter_parameter: decoratorsInLine(),
 		optional_parameter: {
-			'decorator:/(_)/after': preference('space'),
-			'decorator:/end': preference('space'),
+			...decoratorsInLine(),
 			'"?"/before': preference('tight')
 		},
 
@@ -555,7 +575,6 @@ export default grammar(enrich(base), wire({
 
 	edits: {
 		decorator: { 1: field('expression') },
-		decorator_parenthesized_expression: { 1: field('expression') },
 		type_query: { 1: field('expression') },
 		comment: {
 			'1/0/1': regex(/([^*]|\*+[^*\/])*\**/),
@@ -1136,25 +1155,11 @@ export default grammar(enrich(base), wire({
 			($, original) => edit(original, { 'property:': choice($.private_property_identifier, $._identifier_name) })
 		),
 
-		decorator_member_expression: reauthored(
-			'rejects-valid-syntax',
-			[
-				{
-					text: '@(super.decorate) method() {}',
-					form: ['super', '.', { symbol: 'identifier' }],
-					kind: 'decorator_member_expression'
-				}
-			],
-			($) =>
-				prec(
-					'member',
-					seq(
-						field('object', choice($.identifier, $.super, $.decorator_member_expression)),
-						'.',
-						field('property', $.identifier)
-					)
-				)
+		decorator: reauthored('misreads-valid-syntax', DECORATOR_NAME_WITNESSES, ($) =>
+			seq('@', choice($.identifier, $.nested_identifier, $.decorator_call_expression, $.decorator_parenthesized_expression))
 		),
+		decorator_call_expression: reauthored('misreads-valid-syntax', DECORATOR_CALL_NAME_WITNESSES, ($, original) => edit(original, { 'function:': choice($.identifier, $.nested_identifier) })),
+		decorator_parenthesized_expression: reauthored('rejects-valid-syntax', DECORATOR_PARENTHESIZED_WITNESSES, ($) => seq('(', field('expression', $._expressions), ')')),
 
 		object: reauthored('accepts-invalid-syntax', OBJECT_SHORTHAND_WITNESSES, (_$, original) => withoutExportAndNewArms(original)),
 		object_pattern: reauthored('accepts-invalid-syntax', OBJECT_PATTERN_SHORTHAND_WITNESSES, (_$, original) => withoutExportAndNewArms(original)),
@@ -1283,7 +1288,6 @@ export default grammar(enrich(base), wire({
 			property_signature: 'interface _I { $r }',
 			index_signature: 'type _T = { $r }',
 			interface_body: 'interface _I $r',
-			decorator_member_expression: '@$r\nclass _W {}',
 			decorator_call_expression: '@$r\nclass _W {}',
 			decorator_parenthesized_expression: '@$r\nclass _W {}',
 			rest_pattern: 'const [$r] = [];',

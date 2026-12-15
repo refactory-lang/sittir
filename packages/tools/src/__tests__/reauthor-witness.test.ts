@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { evaluateGrammar, invoke } from '../codegen-surface.ts';
+import { evaluateGrammar, invoke, type RawGrammar } from '../codegen-surface.ts';
 import { languageAt, loadLanguageForGrammar, treeParser, upstreamWasmPath, type ParserLanguage, type TSNode } from '../validate/common.ts';
 import type { MisreadWitness, RuleCause } from '../../../codegen/src/dsl/primitives/rule-cause.ts';
 
@@ -14,8 +14,11 @@ interface WitnessCase {
 }
 
 const cases: WitnessCase[] = [];
+const evaluated = new Map<string, RawGrammar>();
 for (const grammar of await invoke('grammars', 'allGrammars')) {
-	const { ruleCauses = {} } = await evaluateGrammar(grammar);
+	const raw = await evaluateGrammar(grammar);
+	evaluated.set(grammar, raw);
+	const { ruleCauses = {} } = raw;
 	for (const [rule, declaration] of Object.entries(ruleCauses)) {
 		if (declaration.kind !== 'reauthored') continue;
 		for (const { cause, witnesses = [] } of declaration.causes)
@@ -84,13 +87,30 @@ function readingOf(language: ParserLanguage, text: string, isKind: (type: string
 	return { hasError: tree.root.hasError, ...(first === undefined ? {} : { first: { is: isKind(first.type) ? 'kind' : 'read', start: first.startIndex, end: first.endIndex } }) };
 }
 
+async function shownNamesOf(grammar: string, kind: string): Promise<ReadonlySet<string>> {
+	const raw = evaluated.get(grammar) ?? (await evaluateGrammar(grammar));
+	const names = new Set([kind]);
+	const pending: unknown[] = Object.values(raw.rules);
+	for (let next = pending.pop(); next !== undefined; next = pending.pop()) {
+		if (Array.isArray(next)) pending.push(...next);
+		else if (next !== null && typeof next === 'object') {
+			const rule = next as { readonly type?: unknown; readonly named?: unknown; readonly value?: unknown; readonly content?: { readonly type?: unknown; readonly name?: unknown } };
+			if (rule.type === 'ALIAS' && rule.named === true && rule.content?.type === 'SYMBOL' && rule.content.name === kind && typeof rule.value === 'string') names.add(rule.value);
+			pending.push(...Object.values(next));
+		}
+	}
+	return names;
+}
+
 const MISREAD_HOLDS = { hasError: false, branchHasError: false, upstream: 'read', branch: 'kind', overlap: true } as const;
 
 async function misreadFacts(grammar: string, text: string, kind: string, read: string, symbols: readonly string[]) {
 	const [upstreamParser, branchParser] = [await upstreamLanguage(grammar), await loadLanguageForGrammar(grammar)];
-	const [upstreamSubtypes, branchSubtypes] = [subtypesOf(upstreamParser, kind), subtypesOf(branchParser, kind)];
+	const shown = await shownNamesOf(grammar, kind);
+	const upstreamSubtypes = subtypesOf(upstreamParser, kind);
+	const branchSubtypes = new Set([...shown].flatMap((name) => [...subtypesOf(branchParser, name)]));
 	const upstream = readingOf(upstreamParser, text, (type) => type === kind || (symbols.includes(type) && upstreamSubtypes.has(type)), read);
-	const { hasError: branchHasError, first: branch } = readingOf(branchParser, text, (type) => type === kind || branchSubtypes.has(type), read);
+	const { hasError: branchHasError, first: branch } = readingOf(branchParser, text, (type) => shown.has(type) || branchSubtypes.has(type), read);
 	const overlap = upstream.first !== undefined && branch !== undefined && upstream.first.start < branch.end && branch.start < upstream.first.end;
 	return { hasError: upstream.hasError, branchHasError, upstream: upstream.first?.is, branch: branch?.is, overlap };
 }
@@ -129,6 +149,14 @@ describe('reauthoring grammar witnesses', () => {
 
 	it('fails a misread witness whose text upstream already reads as the witness kind', async () => {
 		expect(await misreadFacts('rust', 'fn f() { return |x| x; }\n', 'closure_expression', 'binary_expression', [])).not.toEqual(MISREAD_HOLDS);
+	});
+
+	it('reads a witness kind as the grammar\'s own parser shows it, under each name an alias gives it', async () => {
+		expect(await misreadFacts('typescript', '@a.b class C {}\n', 'nested_identifier', 'member_expression', [])).toEqual(MISREAD_HOLDS);
+	});
+
+	it('fails a misread witness whose kind the grammar\'s own parser doesn\'t read at that span', async () => {
+		expect(await misreadFacts('typescript', 'let x = a.b;\n', 'nested_identifier', 'member_expression', [])).not.toEqual(MISREAD_HOLDS);
 	});
 
 	it('fails a misread witness the grammar\'s own parser reads with an error', async () => {

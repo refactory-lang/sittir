@@ -40,6 +40,7 @@ export const build: PortableBuildTable = {
 		dimensions: 'spread',
 		doStatement: 'config',
 		elementValueArrayInitializer: 'forwarded',
+		elementValuePair: 'config',
 		elementValues: 'elements',
 		enhancedForStatement: 'config',
 		enumConstant: 'config',
@@ -137,12 +138,12 @@ export const build: PortableBuildTable = {
 		yieldStatement: 'direct'
 	},
 	paths: {
-		attribute: {
+		'argument.named': {
 			root: true,
 			arms: [
 				{
-					kind: 235,
-					builder: 'markerAnnotation',
+					kind: 238,
+					builder: 'elementValuePair',
 					slots: [
 						{
 							name: 'name',
@@ -152,9 +153,83 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
-									at: [235, 'name'],
+									at: [238, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'value',
+							steps: [
+								{
+									key: 'value'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [238, 'value'],
+									kinds: [
+										1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164,
+										165, 172, 173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194,
+										199, 235, 236, 240, 307, 308, 327, 330, 331, 334, 335
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										this: 115
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
+						}
+					],
+					presets: [],
+					flags: {},
+					when: [
+						{
+							absent: [],
+							required: ['name', 'value']
+						}
+					]
+				}
+			]
+		},
+		attribute: {
+			root: true,
+			arms: [
+				{
+					kind: 235,
+					builder: 'markerAnnotation',
+					slots: [
+						{
+							name: 'path',
+							steps: [
+								{
+									key: 'path'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [235, 'path'],
 									kinds: [1, 273],
 									leaf: 'identifier',
 									texts: [1],
@@ -171,7 +246,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: ['arguments'],
-							required: ['name']
+							required: ['path']
 						}
 					]
 				},
@@ -180,16 +255,17 @@ export const build: PortableBuildTable = {
 					builder: 'annotation',
 					slots: [
 						{
-							name: 'name',
+							name: 'path',
 							steps: [
 								{
-									key: 'name'
+									key: 'path'
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
-									at: [236, 'name'],
+									at: [236, 'path'],
 									kinds: [1, 273],
 									leaf: 'identifier',
 									texts: [1],
@@ -209,6 +285,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
+							list: true,
 							seats: [
 								{
 									at: [236, 'arguments'],
@@ -219,7 +296,7 @@ export const build: PortableBuildTable = {
 									kinds: [
 										1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164,
 										165, 172, 173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194,
-										199, 235, 236, 238, 307, 308, 327, 330, 331, 334, 335
+										199, 235, 236, 238, 240, 307, 308, 327, 330, 331, 334, 335
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -235,40 +312,6 @@ export const build: PortableBuildTable = {
 											builder: 'annotationArgumentList',
 											key: 'contents',
 											optional: true
-										}
-									],
-									many: true
-								},
-								{
-									at: [312, 'items'],
-									kinds: [
-										1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164,
-										165, 172, 173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194,
-										199, 235, 236, 240, 307, 308, 327, 330, 331, 334, 335
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										this: 115
-									},
-									pattern: {
-										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'annotationArgumentList',
-											key: 'contents',
-											optional: true
-										},
-										{
-											builder: 'elementValueArrayInitializer',
-											key: 'elementValues',
-											optional: true
-										},
-										{
-											builder: 'elementValues',
-											key: 'items'
 										}
 									],
 									many: true
@@ -284,7 +327,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['arguments', 'name']
+							required: ['arguments', 'path']
 						}
 					]
 				}
@@ -9525,7 +9568,7 @@ export const build: PortableBuildTable = {
 					flags: {},
 					when: [
 						{
-							absent: ['annotations', 'content', 'type'],
+							absent: ['annotations', 'content', 'elements', 'type'],
 							required: []
 						}
 					],
@@ -9533,6 +9576,65 @@ export const build: PortableBuildTable = {
 						[285, 'value'],
 						[310, 'value'],
 						[316, 'items']
+					]
+				},
+				{
+					kind: 240,
+					builder: 'elementValueArrayInitializer',
+					slots: [
+						{
+							name: 'elements',
+							steps: [
+								{
+									key: 'elementValues',
+									stored: '_element_values',
+									builder: 'elementValues',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [312, 'items'],
+									kinds: [
+										1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164,
+										165, 172, 173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194,
+										199, 235, 236, 240, 307, 308, 327, 330, 331, 334, 335
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										this: 115
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									},
+									many: true
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
+						}
+					],
+					presets: [],
+					flags: {},
+					when: [
+						{
+							absent: ['annotations', 'content', 'type', 'variableInitializers'],
+							required: []
+						}
+					],
+					holders: [
+						[237, 'contents'],
+						[238, 'value'],
+						[278, 'value'],
+						[312, 'items']
 					]
 				},
 				{
@@ -9608,7 +9710,7 @@ export const build: PortableBuildTable = {
 					flags: {},
 					when: [
 						{
-							absent: ['variableInitializers'],
+							absent: ['elements', 'variableInitializers'],
 							required: ['content', 'type']
 						}
 					],
@@ -11124,8 +11226,8 @@ export const build: PortableBuildTable = {
 						}
 					],
 					holders: [
-						[235, 'name'],
-						[236, 'name'],
+						[235, 'path'],
+						[236, 'path'],
 						[242, 'name'],
 						[245, 'module'],
 						[247, 'package'],
@@ -14344,7 +14446,9 @@ export const build: PortableBuildTable = {
 		'AnnotatedConstants',
 		'ArrayCreationExpressions',
 		'Assertions',
+		'AttributeArguments',
 		'AttributedTypes',
+		'Attributes',
 		'BlockComments',
 		'BoundClauses',
 		'BoundedQuantification',
@@ -14407,6 +14511,7 @@ export const build: PortableBuildTable = {
 		'Modules',
 		'MultilineStrings',
 		'MultiwayBranch',
+		'NamedArguments',
 		'OpenModules',
 		'PackageClauses',
 		'ParametricPolymorphism',

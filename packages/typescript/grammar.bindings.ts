@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "057c7e133300317a65227ad2181cfc0392d97e4ce2260d5c241602cc1348a256";
+export const hash = "75c79cb10da848d3908808a1755639e327fa44a2e3831b31dd79f1869ddcb6fe";
 
 export const renames = {
 	program: "file",
@@ -43,7 +43,7 @@ export const renames = {
 	import_clause: "names_import_clause",
 	namespace_import: "namespace_import_clause",
 	import_specifier: "specifier_import_clause",
-	import_attribute: "attribute_import_clause",
+	import_attribute: "attributes_import_clause",
 	import_alias: "alias_import_statement",
 	namespace_export: "namespace_export_clause",
 	export_specifier: "specifier_export_clause",
@@ -67,9 +67,6 @@ export const renames = {
 	import: "import_call_expression",
 	meta_property: "meta_expression",
 	class: "class_expression",
-	decorator_member_expression: "member_attribute",
-	decorator_call_expression: "call_attribute",
-	decorator_parenthesized_expression: "parenthesized_attribute",
 	object_assignment_pattern: "assignment_object_pattern",
 	pair_pattern: "pair_object_pattern",
 	array_pattern: "list_pattern",
@@ -108,6 +105,7 @@ export const renames = {
 	this: "receiver_identifier",
 	super: "super_identifier",
 	accessibility_modifier: "visibility_modifier",
+	decorator: "attribute",
 	comment_block: "block_comment",
 	comment_line: "line_comment"
 };
@@ -123,15 +121,18 @@ export default grammar(
 			_for_header_arm2_for_declaration: { "1": field("declarators") },
 			_for_header_arm3_for_declaration: { "0/0/0": field("async"), "0/1": field("disposable"), "1": field("declarators") },
 			_number: { "1": field("value") },
-			_parameter_name: { "4": field("name") },
-			abstract_class_declaration: { "1": field("abstract") },
+			_parameter_name: { "0/0": field("attributes"), "4": field("name") },
+			abstract_class_declaration: { "0/0": field("attributes"), "1": field("abstract") },
 			abstract_method_signature_plain: { "3/0": field("generator") },
 			as_expression: { "2": field("type") },
 			asserts: { "0": field("asserts") },
 			assignment_pattern: { "0": field("name"), "2": field("default") },
 			call_expression_member: { "1": field("optional_chain") },
+			class: { "0/0": field("attributes") },
+			class_declaration: { "0/0": field("attributes") },
 			conditional_type: { "0": field("check_type"), "2": field("extends_type") },
 			export_specifier: { "0/0": field("type_only") },
+			export_statement_default_declaration: { "0/0": field("attributes") },
 			export_statement_default_from: { "1": field("type_only") },
 			export_statement_equals_export: { "2": field("value") },
 			for_in_statement: { "1/0": field("async") },
@@ -153,7 +154,8 @@ export default grammar(
 			optional_parameter: { "1": field("optional") },
 			parenthesized_expression_typed: { "1/0": field("expression") },
 			program: { "0/0": field("shebang") },
-			public_field_definition_plain: { "1/0/0/0": field("ambient"), "1/0/1/1/0": field("ambient") },
+			public_field_definition_accessor: { "0/0": field("attributes") },
+			public_field_definition_plain: { "0/0": field("attributes"), "1/0/0/0": field("ambient"), "1/0/1/1/0": field("ambient") },
 			satisfies_expression: { "2": field("type") },
 			switch_case: { "1": field("labels"), "3": field("statements") },
 			switch_default: { "2": field("statements") },

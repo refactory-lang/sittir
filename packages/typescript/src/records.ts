@@ -199,7 +199,7 @@ export const records = {
 	ClassNode: {
 		words: 7,
 		builtWords: 7,
-		decorator: { word: 2, width: 1, run: 1, forms: 1, built: 2 },
+		attributes: { word: 2, width: 1, run: 1, forms: 1, built: 2 },
 		name: { word: 3, width: 1, forms: 1, built: 3 },
 		type_parameters: { word: 4, width: 1, forms: 1, built: 4 },
 		heritage: { word: 5, width: 1, forms: 1, built: 5 },
@@ -208,7 +208,7 @@ export const records = {
 	ClassDeclarationNode: {
 		words: 8,
 		builtWords: 8,
-		decorator: { word: 2, width: 1, run: 1, forms: 1, built: 2 },
+		attributes: { word: 2, width: 1, run: 1, forms: 1, built: 2 },
 		name: { word: 3, width: 1, forms: 1, built: 3 },
 		type_parameters: { word: 4, width: 1, forms: 1, built: 4 },
 		heritage: { word: 5, width: 1, forms: 1, built: 5 },
@@ -343,12 +343,6 @@ export const records = {
 	},
 	ArgumentsNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	DecoratorNode: { words: 3, builtWords: 3, expression: { word: 2, width: 1, forms: 1, built: 2 } },
-	DecoratorMemberExpressionNode: {
-		words: 4,
-		builtWords: 4,
-		object: { word: 2, width: 1, forms: 3, built: 2 },
-		property: { word: 3, width: 1, forms: 1, built: 3 }
-	},
 	DecoratorCallExpressionNode: {
 		words: 5,
 		builtWords: 5,
@@ -392,7 +386,7 @@ export const records = {
 	DecoratorParenthesizedExpressionNode: {
 		words: 3,
 		builtWords: 3,
-		expression: { word: 2, width: 1, forms: 1, built: 2 }
+		expression: { word: 2, width: 1, forms: 3, built: 2 }
 	},
 	TypeAssertionNode: {
 		words: 4,
@@ -436,7 +430,7 @@ export const records = {
 	AbstractClassDeclarationNode: {
 		words: 7,
 		builtWords: 7,
-		decorator: { word: 2, width: 1, run: 1, forms: 1, built: 2 },
+		attributes: { word: 2, width: 1, run: 1, forms: 1, built: 2 },
 		name: { word: 3, width: 1, forms: 1, built: 3 },
 		type_parameters: { word: 4, width: 1, forms: 1, built: 4 },
 		heritage: { word: 5, width: 1, forms: 1, built: 5 },
@@ -495,7 +489,7 @@ export const records = {
 	RequiredParameterNode: {
 		words: 8,
 		builtWords: 8,
-		decorator: { word: 3, width: 1, run: 1, forms: 1, built: 3 },
+		attributes: { word: 3, width: 1, run: 1, forms: 1, built: 3 },
 		accessibility_modifier: { word: 4, width: 1, forms: 2, built: 4 },
 		override_: { word: 2, bit: 0 },
 		readonly: { word: 2, bit: 1 },
@@ -506,7 +500,7 @@ export const records = {
 	OptionalParameterNode: {
 		words: 8,
 		builtWords: 8,
-		decorator: { word: 3, width: 1, run: 1, forms: 1, built: 3 },
+		attributes: { word: 3, width: 1, run: 1, forms: 1, built: 3 },
 		accessibility_modifier: { word: 4, width: 1, forms: 2, built: 4 },
 		override_: { word: 2, bit: 0 },
 		readonly: { word: 2, bit: 1 },
@@ -956,7 +950,7 @@ export const records = {
 	ExportStatementDefaultDeclarationNode: {
 		words: 4,
 		builtWords: 4,
-		decorator: { word: 2, width: 1, run: 1, forms: 1, built: 2 },
+		attributes: { word: 2, width: 1, run: 1, forms: 1, built: 2 },
 		content: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	ExportStatementDefaultFromStarFromNode: {
@@ -1152,7 +1146,7 @@ export const records = {
 	PublicFieldDefinitionPlainNode: {
 		words: 9,
 		builtWords: 9,
-		decorator: { word: 3, width: 1, run: 1, forms: 1, built: 3 },
+		attributes: { word: 3, width: 1, run: 1, forms: 1, built: 3 },
 		ambient: { word: 2, bit: 0 },
 		accessibility_modifier: { word: 4, width: 1, forms: 2, built: 4 },
 		static_: { word: 2, bit: 1 },
@@ -1167,7 +1161,7 @@ export const records = {
 	PublicFieldDefinitionAccessorNode: {
 		words: 8,
 		builtWords: 8,
-		decorator: { word: 3, width: 1, run: 1, forms: 1, built: 3 },
+		attributes: { word: 3, width: 1, run: 1, forms: 1, built: 3 },
 		accessibility_modifier: { word: 4, width: 1, forms: 2, built: 4 },
 		static_: { word: 2, bit: 0 },
 		abstract_: { word: 2, bit: 1 },
@@ -1189,7 +1183,7 @@ export const records = {
 	ReceiverParameterDeclarationNode: {
 		words: 7,
 		builtWords: 7,
-		decorator: { word: 3, width: 1, run: 1, forms: 1, built: 3 },
+		attributes: { word: 3, width: 1, run: 1, forms: 1, built: 3 },
 		accessibility_modifier: { word: 4, width: 1, forms: 2, built: 4 },
 		override_: { word: 2, bit: 0 },
 		readonly: { word: 2, bit: 1 },

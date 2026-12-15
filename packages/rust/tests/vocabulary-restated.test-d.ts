@@ -120,7 +120,6 @@ export declare namespace Declaration.TypeParameter.Lifetime {
 	type Child = V.Declaration.TypeParameter.Lifetime<RustMap>;
 	type Parent = V.Declaration.TypeParameter<RustMap, 'declaration.type_parameter.lifetime'>;
 	interface Restated {
-		readonly attributes: Fit<Child['attributes'], Parent['attributes']>;
 		readonly const: Fit<Child['const'], Parent['const']>;
 		readonly default: Fit<Child['default'], Parent['default']>;
 		readonly name: Fit<Child['name'], Parent['name']>;
@@ -131,7 +130,6 @@ export declare namespace Declaration.TypeParameter.Value {
 	type Child = V.Declaration.TypeParameter.Value<RustMap>;
 	type Parent = V.Declaration.TypeParameter<RustMap, 'declaration.type_parameter.value'>;
 	interface Restated {
-		readonly attributes: Fit<Child['attributes'], Parent['attributes']>;
 		readonly bounds: Fit<Child['bounds'], Parent['bounds']>;
 		readonly const: Fit<Child['const'], Parent['const']>;
 		readonly default: Fit<Child['default'], Parent['default']>;

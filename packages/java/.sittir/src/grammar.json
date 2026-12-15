@@ -4409,10 +4409,13 @@
         },
         {
           "type": "FIELD",
-          "name": "name",
+          "name": "path",
           "content": {
             "type": "SYMBOL",
             "name": "_name"
+          },
+          "annotations": {
+            "fieldSource": "override"
           }
         }
       ]
@@ -4426,10 +4429,13 @@
         },
         {
           "type": "FIELD",
-          "name": "name",
+          "name": "path",
           "content": {
             "type": "SYMBOL",
             "name": "_name"
+          },
+          "annotations": {
+            "fieldSource": "override"
           }
         },
         {
@@ -4493,7 +4499,7 @@
       "members": [
         {
           "type": "FIELD",
-          "name": "key",
+          "name": "name",
           "content": {
             "type": "CHOICE",
             "members": [
@@ -4506,6 +4512,9 @@
                 "name": "_reserved_identifier"
               }
             ]
+          },
+          "annotations": {
+            "fieldSource": "override"
           }
         },
         {

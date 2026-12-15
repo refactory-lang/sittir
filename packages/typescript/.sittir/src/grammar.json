@@ -4860,10 +4860,13 @@
             "type": "REPEAT",
             "content": {
               "type": "FIELD",
-              "name": "decorator",
+              "name": "attributes",
               "content": {
                 "type": "SYMBOL",
                 "name": "decorator"
+              },
+              "annotations": {
+                "fieldSource": "override"
               }
             }
           },
@@ -4943,10 +4946,13 @@
             "type": "REPEAT",
             "content": {
               "type": "FIELD",
-              "name": "decorator",
+              "name": "attributes",
               "content": {
                 "type": "SYMBOL",
                 "name": "decorator"
+              },
+              "annotations": {
+                "fieldSource": "override"
               }
             }
           },
@@ -7347,8 +7353,13 @@
                 "name": "identifier"
               },
               {
-                "type": "SYMBOL",
-                "name": "decorator_member_expression"
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "nested_identifier"
+                },
+                "named": true,
+                "value": "qualified_identifier"
               },
               {
                 "type": "SYMBOL",
@@ -7384,16 +7395,9 @@
                 },
                 {
                   "type": "SYMBOL",
-                  "name": "super"
-                },
-                {
-                  "type": "SYMBOL",
                   "name": "decorator_member_expression"
                 }
               ]
-            },
-            "annotations": {
-              "fieldSource": "override"
             }
           },
           {
@@ -7406,9 +7410,6 @@
             "content": {
               "type": "SYMBOL",
               "name": "identifier"
-            },
-            "annotations": {
-              "fieldSource": "override"
             }
           }
         ]
@@ -7431,8 +7432,13 @@
                   "name": "identifier"
                 },
                 {
-                  "type": "SYMBOL",
-                  "name": "decorator_member_expression"
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "nested_identifier"
+                  },
+                  "named": true,
+                  "value": "qualified_identifier"
                 }
               ]
             }
@@ -8359,21 +8365,8 @@
           "type": "FIELD",
           "name": "expression",
           "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "identifier"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "decorator_member_expression"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "decorator_call_expression"
-              }
-            ]
+            "type": "SYMBOL",
+            "name": "_expressions"
           },
           "annotations": {
             "fieldSource": "override"
@@ -8765,10 +8758,13 @@
             "type": "REPEAT",
             "content": {
               "type": "FIELD",
-              "name": "decorator",
+              "name": "attributes",
               "content": {
                 "type": "SYMBOL",
                 "name": "decorator"
+              },
+              "annotations": {
+                "fieldSource": "override"
               }
             }
           },
@@ -9444,10 +9440,13 @@
           "type": "REPEAT",
           "content": {
             "type": "FIELD",
-            "name": "decorator",
+            "name": "attributes",
             "content": {
               "type": "SYMBOL",
               "name": "decorator"
+            },
+            "annotations": {
+              "fieldSource": "override"
             }
           }
         },
@@ -16863,7 +16862,7 @@
           "type": "REPEAT",
           "content": {
             "type": "FIELD",
-            "name": "decorator",
+            "name": "attributes",
             "content": {
               "type": "SYMBOL",
               "name": "decorator"
@@ -20003,10 +20002,13 @@
           "type": "REPEAT",
           "content": {
             "type": "FIELD",
-            "name": "decorator",
+            "name": "attributes",
             "content": {
               "type": "SYMBOL",
               "name": "decorator"
+            },
+            "annotations": {
+              "fieldSource": "override"
             }
           }
         },
@@ -20312,10 +20314,13 @@
           "type": "REPEAT",
           "content": {
             "type": "FIELD",
-            "name": "decorator",
+            "name": "attributes",
             "content": {
               "type": "SYMBOL",
               "name": "decorator"
+            },
+            "annotations": {
+              "fieldSource": "override"
             }
           }
         },
@@ -20943,10 +20948,13 @@
           "type": "REPEAT",
           "content": {
             "type": "FIELD",
-            "name": "decorator",
+            "name": "attributes",
             "content": {
               "type": "SYMBOL",
               "name": "decorator"
+            },
+            "annotations": {
+              "fieldSource": "override"
             }
           }
         },
@@ -21057,10 +21065,13 @@
           "type": "REPEAT",
           "content": {
             "type": "FIELD",
-            "name": "decorator",
+            "name": "attributes",
             "content": {
               "type": "SYMBOL",
               "name": "decorator"
+            },
+            "annotations": {
+              "fieldSource": "override"
             }
           }
         },
@@ -21484,6 +21495,15 @@
     [
       "_property_name",
       "_method_definition_plain_class_body_member_method"
+    ],
+    [
+      "class",
+      "_parameter_name_set_accessor_signature"
+    ],
+    [
+      "class_body_member_method",
+      "public_field_definition_plain",
+      "public_field_definition_accessor"
     ],
     [
       "primary_expression",

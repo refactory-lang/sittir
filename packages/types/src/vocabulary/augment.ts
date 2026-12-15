@@ -22,6 +22,7 @@ import type * as asyncFunctionExpressions from './features/async-await/async-fun
 import type * as asyncFunctionSignatures from './features/async-await/async-function-signatures/index.ts';
 import type * as asyncIteration from './features/async-await/async-iteration/index.ts';
 import type * as asyncLambdas from './features/async-await/async-lambdas/index.ts';
+import type * as attributeArguments from './features/attributes/attribute-arguments/index.ts';
 import type * as attributedTypes from './features/attributed-types/index.ts';
 import type * as attributes from './features/attributes/index.ts';
 import type * as bareTraitObjects from './features/type-annotations/systems-types/bare-trait-objects/index.ts';
@@ -34,6 +35,7 @@ import type * as byteStrings from './features/byte-strings/index.ts';
 import type * as cFamilyUnaryOperators from './features/c-family-unary-operators/index.ts';
 import type * as cStrings from './features/c-strings/index.ts';
 import type * as characters from './features/characters/index.ts';
+import type * as classAttributes from './features/attributes/class-attributes/index.ts';
 import type * as classLiterals from './features/methods/classes/class-literals/index.ts';
 import type * as classVisibility from './features/visibility/class-visibility/index.ts';
 import type * as classes from './features/methods/classes/index.ts';
@@ -66,6 +68,7 @@ import type * as dynamicScope from './features/dynamic-scope/index.ts';
 import type * as ellipsisLiteral from './features/ellipsis-literal/index.ts';
 import type * as encapsulation from './features/encapsulation/index.ts';
 import type * as enumConformance from './features/enum-conformance/index.ts';
+import type * as enumMemberAttributes from './features/attributes/enum-member-attributes/index.ts';
 import type * as enumerations from './features/enumerations/index.ts';
 import type * as errorPropagation from './features/error-propagation/index.ts';
 import type * as exceptionSpecifications from './features/exception-specifications/index.ts';
@@ -77,6 +80,7 @@ import type * as explicitOverrides from './features/methods/classes/explicit-ove
 import type * as explicitReceivers from './features/explicit-receivers/index.ts';
 import type * as exponentiationAndMembership from './features/exponentiation-and-membership/index.ts';
 import type * as externalModules from './features/modules/module-declarations/external-modules/index.ts';
+import type * as fieldAttributes from './features/attributes/field-attributes/index.ts';
 import type * as fieldDeclaratorLists from './features/declarator-lists/field-declarator-lists/index.ts';
 import type * as fieldEncapsulation from './features/encapsulation/field-encapsulation/index.ts';
 import type * as fieldSignatures from './features/interfaces/field-signatures/index.ts';
@@ -86,7 +90,6 @@ import type * as forEachTargets from './features/for-each-targets/index.ts';
 import type * as foreignFunctionInterface from './features/foreign-function-interface/index.ts';
 import type * as formatStrings from './features/string-interpolation/format-strings/index.ts';
 import type * as fromImports from './features/modules/from-imports/index.ts';
-import type * as functionDecorators from './features/decorators/function-decorators/index.ts';
 import type * as functionSignatures from './features/function-signatures/index.ts';
 import type * as generatorBlocks from './features/coroutines/generator-blocks/index.ts';
 import type * as generatorFunctions from './features/coroutines/generators/generator-functions/index.ts';
@@ -138,7 +141,6 @@ import type * as mapLiterals from './features/map-literals/index.ts';
 import type * as mapTypes from './features/map-types/index.ts';
 import type * as mappingPatterns from './features/match-expressions/mapping-patterns/index.ts';
 import type * as matchExpressions from './features/match-expressions/index.ts';
-import type * as memberDecorators from './features/decorators/member-decorators/index.ts';
 import type * as memberOverrides from './features/methods/classes/explicit-overrides/member-overrides/index.ts';
 import type * as memberReferences from './features/methods/member-references/index.ts';
 import type * as methodSignatures from './features/methods/method-signatures/index.ts';
@@ -210,6 +212,7 @@ import type * as typeAnnotations from './features/type-annotations/index.ts';
 import type * as typeOnlyImports from './features/modules/type-only-imports/index.ts';
 import type * as typeclasses from './features/open-type-extension/typeclasses/index.ts';
 import type * as typedReceivers from './features/explicit-receivers/typed-receivers/index.ts';
+import type * as typescriptTypes from './features/typescript-types/index.ts';
 import type * as undefinedValue from './features/undefined-value/index.ts';
 import type * as unicodeStrings from './features/unicode-strings/index.ts';
 import type * as unionTypes from './features/type-annotations/union-types/index.ts';
@@ -227,7 +230,7 @@ import type * as wildcardPatterns from './features/destructuring/wildcard-patter
 
 declare module './argument.ts' {
 	interface Argument<G extends GrammarMap, K extends gate.Under<'argument'> = 'argument'> {
-		readonly attributes?: gate.In<G, features.Attributes, attributes.Argument<G, K>['attributes']>;
+		readonly attributes?: gate.In<G, features.RustDeclarations, rustDeclarations.Argument<G, K>['attributes']>;
 	}
 	namespace Argument {
 		interface Named<
@@ -240,28 +243,16 @@ declare module './argument.ts' {
 
 declare module './attribute.ts' {
 	interface Attribute<G extends GrammarMap, K extends gate.Under<'attribute'> = 'attribute'> {
+		readonly arguments?: gate.In<G, features.AttributeArguments, attributeArguments.Attribute<G, K>['arguments']>;
+		readonly expression?: gate.In<G, features.Decorators, decorators.Attribute<G, K>['expression']>;
 		readonly inner?: gate.In<G, features.RustDeclarations, rustDeclarations.Attribute<G, K>['inner']>;
-		readonly input?: gate.In<G, features.RustDeclarations, rustDeclarations.Attribute<G, K>['input']>;
-		readonly path?: gate.In<G, features.RustDeclarations, rustDeclarations.Attribute<G, K>['path']>;
+		readonly path?: gate.In<G, features.Attributes, attributes.Attribute<G, K>['path']>;
+		readonly tokens?: gate.In<G, features.RustDeclarations, rustDeclarations.Attribute<G, K>['tokens']>;
+		readonly typeArguments?: gate.In<G, features.TypeScriptTypes, typescriptTypes.Attribute<G, K>['typeArguments']>;
+		readonly value?: gate.In<G, features.RustDeclarations, rustDeclarations.Attribute<G, K>['value']>;
 	}
 	namespace Attribute {
-		interface Call<
-			G extends GrammarMap,
-			K extends gate.Under<'attribute.call'> = 'attribute.call'
-		> extends memberDecorators.Attribute.Call<G, K> {}
-		interface Member<
-			G extends GrammarMap,
-			K extends gate.Under<'attribute.member'> = 'attribute.member'
-		> extends memberDecorators.Attribute.Member<G, K> {}
-		interface Parenthesized<
-			G extends GrammarMap,
-			K extends gate.Under<'attribute.parenthesized'> = 'attribute.parenthesized'
-		> extends memberDecorators.Attribute.Parenthesized<G, K> {}
-		type Any<G extends GrammarMap> =
-			| V.Attribute<G>
-			| V.Attribute.Call<G>
-			| V.Attribute.Member<G>
-			| V.Attribute.Parenthesized<G>;
+		type Any<G extends GrammarMap> = V.Attribute<G>;
 	}
 }
 
@@ -300,7 +291,11 @@ declare module './clause.ts' {
 				G extends GrammarMap,
 				K extends gate.Under<'clause.case.match'> = 'clause.case.match'
 			> extends matchExpressions.Clause.Case.Match<G, K> {
-				readonly attributes?: gate.In<G, features.Attributes, attributes.Clause.Case.Match<G, K>['attributes']>;
+				readonly attributes?: gate.In<
+					G,
+					features.RustDeclarations,
+					rustDeclarations.Clause.Case.Match<G, K>['attributes']
+				>;
 				readonly body?: gate.In<G, features.RustExpressions, rustExpressions.Clause.Case.Match<G, K>['body']>;
 				readonly statements?: gate.In<
 					G,
@@ -399,16 +394,16 @@ declare module './clause.ts' {
 				G extends GrammarMap,
 				K extends gate.Under<'clause.import.alias'> = 'clause.import.alias'
 			> extends importAliases.Clause.Import.Alias<G, K> {}
-			interface Attribute<
+			interface Attributes<
 				G extends GrammarMap,
-				K extends gate.Under<'clause.import.attribute'> = 'clause.import.attribute'
-			> extends javascriptModules.Clause.Import.Attribute<G, K> {}
-			namespace Attribute {
+				K extends gate.Under<'clause.import.attributes'> = 'clause.import.attributes'
+			> extends javascriptModules.Clause.Import.Attributes<G, K> {}
+			namespace Attributes {
 				interface Legacy<
 					G extends GrammarMap,
-					K extends gate.Under<'clause.import.attribute.legacy'> = 'clause.import.attribute.legacy'
-				> extends javascriptModules.Clause.Import.Attribute.Legacy<G, K> {}
-				type Any<G extends GrammarMap> = V.Clause.Import.Attribute<G> | V.Clause.Import.Attribute.Legacy<G>;
+					K extends gate.Under<'clause.import.attributes.legacy'> = 'clause.import.attributes.legacy'
+				> extends javascriptModules.Clause.Import.Attributes.Legacy<G, K> {}
+				type Any<G extends GrammarMap> = V.Clause.Import.Attributes<G> | V.Clause.Import.Attributes.Legacy<G>;
 			}
 			interface List<
 				G extends GrammarMap,
@@ -450,8 +445,8 @@ declare module './clause.ts' {
 			type Any<G extends GrammarMap> =
 				| V.Clause.Import<G>
 				| V.Clause.Import.Alias<G>
-				| V.Clause.Import.Attribute<G>
-				| V.Clause.Import.Attribute.Legacy<G>
+				| V.Clause.Import.Attributes<G>
+				| V.Clause.Import.Attributes.Legacy<G>
 				| V.Clause.Import.List<G>
 				| V.Clause.Import.List.Scoped<G>
 				| V.Clause.Import.Names<G>
@@ -542,8 +537,8 @@ declare module './clause.ts' {
 			| V.Clause.Implements<G>
 			| V.Clause.Import<G>
 			| V.Clause.Import.Alias<G>
-			| V.Clause.Import.Attribute<G>
-			| V.Clause.Import.Attribute.Legacy<G>
+			| V.Clause.Import.Attributes<G>
+			| V.Clause.Import.Attributes.Legacy<G>
 			| V.Clause.Import.List<G>
 			| V.Clause.Import.List.Scoped<G>
 			| V.Clause.Import.Names<G>
@@ -694,8 +689,8 @@ declare module './declaration.ts' {
 			>;
 			readonly decorators?: gate.In<
 				G,
-				features.FunctionDecorators,
-				functionDecorators.Declaration.Function<G, K>['decorators']
+				features.PythonDeclarations,
+				pythonDeclarations.Declaration.Function<G, K>['decorators']
 			>;
 			readonly default?: gate.In<G, features.Specialization, specialization.Declaration.Function<G, K>['default']>;
 			readonly doc?: gate.In<G, features.PythonDeclarations, pythonDeclarations.Declaration.Function<G, K>['doc']>;
@@ -869,7 +864,7 @@ declare module './declaration.ts' {
 		}
 		namespace Member {
 			type AnyWithStatement<G extends GrammarMap> = executableClassBodies.Declaration.Member.AnyWithStatement<G>;
-			type Attribute<G extends GrammarMap> = gate.In<G, features.Attributes, V.Attribute.Any<G>>;
+			type Attribute<G extends GrammarMap> = gate.In<G, features.RustDeclarations, V.Attribute<G>>;
 			type Constant<G extends GrammarMap> = gate.In<G, features.Constants, V.Declaration.Constant.Any<G>>;
 			interface Constructor<
 				G extends GrammarMap,
@@ -880,10 +875,15 @@ declare module './declaration.ts' {
 					features.AsyncContexts,
 					asyncContexts.Declaration.Member.Constructor<G, K>['async']
 				>;
+				readonly attributes?: gate.In<
+					G,
+					features.ClassAttributes,
+					classAttributes.Declaration.Member.Constructor<G, K>['attributes']
+				>;
 				readonly decorators?: gate.In<
 					G,
-					features.Decorators,
-					decorators.Declaration.Member.Constructor<G, K>['decorators']
+					features.PythonDeclarations,
+					pythonDeclarations.Declaration.Member.Constructor<G, K>['decorators']
 				>;
 				readonly doc?: gate.In<
 					G,
@@ -946,8 +946,8 @@ declare module './declaration.ts' {
 				>;
 				readonly attributes?: gate.In<
 					G,
-					features.Attributes,
-					attributes.Declaration.Member.EnumMember<G, K>['attributes']
+					features.EnumMemberAttributes,
+					enumMemberAttributes.Declaration.Member.EnumMember<G, K>['attributes']
 				>;
 				readonly members?: gate.In<
 					G,
@@ -1110,17 +1110,16 @@ declare module './declaration.ts' {
 					features.AmbientDeclarations,
 					ambientDeclarations.Declaration.Member.Field<G, K>['ambient']
 				>;
-				readonly attributes?: gate.In<G, features.Attributes, attributes.Declaration.Member.Field<G, K>['attributes']>;
+				readonly attributes?: gate.In<
+					G,
+					features.FieldAttributes,
+					fieldAttributes.Declaration.Member.Field<G, K>['attributes']
+				>;
 				readonly computed?: gate.In<G, features.ComputedKeys, computedKeys.Declaration.Member.Field<G, K>['computed']>;
 				readonly declarators?: gate.In<
 					G,
 					features.FieldDeclaratorLists,
 					fieldDeclaratorLists.Declaration.Member.Field<G, K>['declarators']
-				>;
-				readonly decorators?: gate.In<
-					G,
-					features.MemberDecorators,
-					memberDecorators.Declaration.Member.Field<G, K>['decorators']
 				>;
 				readonly names?: gate.In<G, features.GoDeclarations, goDeclarations.Declaration.Member.Field<G, K>['names']>;
 				readonly override?: gate.In<
@@ -1276,13 +1275,22 @@ declare module './declaration.ts' {
 				K extends gate.Under<'declaration.member.method'> = 'declaration.member.method'
 			> extends methods.Declaration.Member.Method<G, K> {
 				readonly async?: gate.In<G, features.AsyncAwait, asyncAwait.Declaration.Member.Method<G, K>['async']>;
+				readonly attributes?: gate.In<
+					G,
+					features.ClassAttributes,
+					classAttributes.Declaration.Member.Method<G, K>['attributes']
+				>;
 				readonly computed?: gate.In<G, features.ComputedKeys, computedKeys.Declaration.Member.Method<G, K>['computed']>;
 				readonly const?: gate.In<
 					G,
 					features.CompileTimeEvaluation,
 					compileTimeEvaluation.Declaration.Member.Method<G, K>['const']
 				>;
-				readonly decorators?: gate.In<G, features.Decorators, decorators.Declaration.Member.Method<G, K>['decorators']>;
+				readonly decorators?: gate.In<
+					G,
+					features.PythonDeclarations,
+					pythonDeclarations.Declaration.Member.Method<G, K>['decorators']
+				>;
 				readonly dimensions?: gate.In<
 					G,
 					features.JavaDeclarations,
@@ -1573,6 +1581,11 @@ declare module './declaration.ts' {
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.member.property'> = 'declaration.member.property'
 			> extends accessors.Declaration.Member.Property<G, K> {
+				readonly attributes?: gate.In<
+					G,
+					features.ClassAttributes,
+					classAttributes.Declaration.Member.Property<G, K>['attributes']
+				>;
 				readonly computed?: gate.In<
 					G,
 					features.ComputedKeys,
@@ -1580,8 +1593,8 @@ declare module './declaration.ts' {
 				>;
 				readonly decorators?: gate.In<
 					G,
-					features.Decorators,
-					decorators.Declaration.Member.Property<G, K>['decorators']
+					features.PythonDeclarations,
+					pythonDeclarations.Declaration.Member.Property<G, K>['decorators']
 				>;
 				readonly override?: gate.In<
 					G,
@@ -2068,11 +2081,10 @@ declare module './declaration.ts' {
 			K extends gate.Under<'declaration.module_property'> = 'declaration.module_property'
 		> extends ambientDeclarations.Declaration.ModuleProperty<G, K> {}
 		interface Parameter<G extends GrammarMap, K extends gate.Under<'declaration.parameter'> = 'declaration.parameter'> {
-			readonly attributes?: gate.In<G, features.Attributes, attributes.Declaration.Parameter<G, K>['attributes']>;
-			readonly decorators?: gate.In<
+			readonly attributes?: gate.In<
 				G,
-				features.MemberDecorators,
-				memberDecorators.Declaration.Parameter<G, K>['decorators']
+				features.FieldAttributes,
+				fieldAttributes.Declaration.Parameter<G, K>['attributes']
 			>;
 			readonly default?: gate.In<G, features.DefaultArguments, defaultArguments.Declaration.Parameter<G, K>['default']>;
 			readonly dimensions?: gate.In<
@@ -2164,12 +2176,21 @@ declare module './declaration.ts' {
 					features.AmbientDeclarations,
 					ambientDeclarations.Declaration.Type.Class<G, K>['ambient']
 				>;
+				readonly attributes?: gate.In<
+					G,
+					features.ClassAttributes,
+					classAttributes.Declaration.Type.Class<G, K>['attributes']
+				>;
 				readonly bases?: gate.In<
 					G,
 					features.MultipleInheritance,
 					multipleInheritance.Declaration.Type.Class<G, K>['bases']
 				>;
-				readonly decorators?: gate.In<G, features.Decorators, decorators.Declaration.Type.Class<G, K>['decorators']>;
+				readonly decorators?: gate.In<
+					G,
+					features.PythonDeclarations,
+					pythonDeclarations.Declaration.Type.Class<G, K>['decorators']
+				>;
 				readonly extends?: gate.In<
 					G,
 					features.SingleInheritance,
@@ -2719,7 +2740,11 @@ declare module './declaration.ts' {
 			G extends GrammarMap,
 			K extends gate.Under<'declaration.type_parameter'> = 'declaration.type_parameter'
 		> extends parametricPolymorphism.Declaration.TypeParameter<G, K> {
-			readonly attributes?: gate.In<G, features.Attributes, attributes.Declaration.TypeParameter<G, K>['attributes']>;
+			readonly attributes?: gate.In<
+				G,
+				features.EnumMemberAttributes,
+				enumMemberAttributes.Declaration.TypeParameter<G, K>['attributes']
+			>;
 			readonly bounds?: gate.In<
 				G,
 				features.BoundedQuantification,
@@ -2731,13 +2756,7 @@ declare module './declaration.ts' {
 			interface Lifetime<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.type_parameter.lifetime'> = 'declaration.type_parameter.lifetime'
-			> extends lifetimes.Declaration.TypeParameter.Lifetime<G, K> {
-				readonly attributes?: gate.In<
-					G,
-					features.Attributes,
-					attributes.Declaration.TypeParameter.Lifetime<G, K>['attributes']
-				>;
-			}
+			> extends lifetimes.Declaration.TypeParameter.Lifetime<G, K> {}
 			interface Parameters<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.type_parameter.parameters'> = 'declaration.type_parameter.parameters'
@@ -2752,11 +2771,6 @@ declare module './declaration.ts' {
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.type_parameter.value'> = 'declaration.type_parameter.value'
 			> extends constGenerics.Declaration.TypeParameter.Value<G, K> {
-				readonly attributes?: gate.In<
-					G,
-					features.Attributes,
-					attributes.Declaration.TypeParameter.Value<G, K>['attributes']
-				>;
 				readonly bounds?: gate.In<
 					G,
 					features.BoundedQuantification,
@@ -3098,7 +3112,7 @@ declare module './element.ts' {
 		interface Attributed<
 			G extends GrammarMap,
 			K extends gate.Under<'element.attributed'> = 'element.attributed'
-		> extends attributes.Element.Attributed<G, K> {}
+		> extends rustDeclarations.Element.Attributed<G, K> {}
 		interface Comparator<
 			G extends GrammarMap,
 			K extends gate.Under<'element.comparator'> = 'element.comparator'
@@ -3347,7 +3361,11 @@ declare module './element.ts' {
 				G extends GrammarMap,
 				K extends gate.Under<'element.struct.field'> = 'element.struct.field'
 			> extends structLiterals.Element.Struct.Field<G, K> {
-				readonly attributes?: gate.In<G, features.Attributes, attributes.Element.Struct.Field<G, K>['attributes']>;
+				readonly attributes?: gate.In<
+					G,
+					features.RustDeclarations,
+					rustDeclarations.Element.Struct.Field<G, K>['attributes']
+				>;
 			}
 			type Any<G extends GrammarMap> = V.Element.Struct<G> | V.Element.Struct.Base<G> | V.Element.Struct.Field<G>;
 		}
@@ -3821,11 +3839,6 @@ declare module './expression.ts' {
 			G extends GrammarMap,
 			K extends gate.Under<'expression.class'> = 'expression.class'
 		> extends javascriptClasses.Expression.Class<G, K> {
-			readonly decorators?: gate.In<
-				G,
-				features.MemberDecorators,
-				memberDecorators.Expression.Class<G, K>['decorators']
-			>;
 			readonly extends?: gate.In<G, features.SingleInheritance, singleInheritance.Expression.Class<G, K>['extends']>;
 			readonly implements?: gate.In<
 				G,
@@ -4984,7 +4997,7 @@ declare module './statement.ts' {
 			G extends GrammarMap,
 			K extends gate.Under<'statement.assert'> = 'statement.assert'
 		> extends assertions.Statement.Assert<G, K> {}
-		type Attribute<G extends GrammarMap> = gate.In<G, features.Attributes, V.Attribute.Any<G>>;
+		type Attribute<G extends GrammarMap> = gate.In<G, features.RustDeclarations, V.Attribute<G>>;
 		interface Block<G extends GrammarMap, K extends gate.Under<'statement.block'> = 'statement.block'> {
 			readonly label?: gate.In<G, features.LoopLabels, loopLabels.Statement.Block<G, K>['label']>;
 			readonly trailingExpression?: gate.In<
@@ -5820,9 +5833,6 @@ declare module './map.ts' {
 		readonly argument: V.Argument<G>;
 		readonly 'argument.named': gate.In<G, features.NamedArguments, V.Argument.Named<G>>;
 		readonly attribute: V.Attribute<G>;
-		readonly 'attribute.call': gate.In<G, features.MemberDecorators, V.Attribute.Call<G>>;
-		readonly 'attribute.member': gate.In<G, features.MemberDecorators, V.Attribute.Member<G>>;
-		readonly 'attribute.parenthesized': gate.In<G, features.MemberDecorators, V.Attribute.Parenthesized<G>>;
 		readonly clause: V.Clause<G>;
 		readonly 'clause.bounds': gate.In<G, features.BoundClauses, V.Clause.Bounds<G>>;
 		readonly 'clause.bounds.higher_ranked': gate.In<
@@ -5850,11 +5860,11 @@ declare module './map.ts' {
 		readonly 'clause.implements': gate.In<G, features.InterfaceConformance, V.Clause.Implements<G>>;
 		readonly 'clause.import': gate.In<G, features.Modules, V.Clause.Import<G>>;
 		readonly 'clause.import.alias': gate.In<G, features.ImportAliases, V.Clause.Import.Alias<G>>;
-		readonly 'clause.import.attribute': gate.In<G, features.JavaScriptModules, V.Clause.Import.Attribute<G>>;
-		readonly 'clause.import.attribute.legacy': gate.In<
+		readonly 'clause.import.attributes': gate.In<G, features.JavaScriptModules, V.Clause.Import.Attributes<G>>;
+		readonly 'clause.import.attributes.legacy': gate.In<
 			G,
 			features.JavaScriptModules,
-			V.Clause.Import.Attribute.Legacy<G>
+			V.Clause.Import.Attributes.Legacy<G>
 		>;
 		readonly 'clause.import.list': gate.In<G, features.ImportTrees, V.Clause.Import.List<G>>;
 		readonly 'clause.import.list.scoped': gate.In<G, features.ImportTrees, V.Clause.Import.List.Scoped<G>>;
@@ -6663,7 +6673,7 @@ declare module './map.ts' {
 			V.Declaration.Variable.Reassignable.FunctionScoped<G>
 		>;
 		readonly element: V.Element<G>;
-		readonly 'element.attributed': gate.In<G, features.Attributes, V.Element.Attributed<G>>;
+		readonly 'element.attributed': gate.In<G, features.RustDeclarations, V.Element.Attributed<G>>;
 		readonly 'element.comparator': gate.In<G, features.PythonOperators, V.Element.Comparator<G>>;
 		readonly 'element.comparator.comparison.equal': gate.In<
 			G,
@@ -7428,9 +7438,6 @@ declare module './map.ts' {
 declare module './utils.ts' {
 	interface FlagFeatures {
 		readonly attribute: { readonly inner: features.RustDeclarations };
-		readonly 'attribute.call': { readonly inner: features.RustDeclarations };
-		readonly 'attribute.member': { readonly inner: features.RustDeclarations };
-		readonly 'attribute.parenthesized': { readonly inner: features.RustDeclarations };
 		readonly 'clause.catch': { readonly group: object };
 		readonly 'clause.comprehension.for': { readonly async: features.AsyncContexts; readonly trailingComma: object };
 		readonly 'clause.export.specifier': { readonly typeOnly: features.TypeOnlyImports };
