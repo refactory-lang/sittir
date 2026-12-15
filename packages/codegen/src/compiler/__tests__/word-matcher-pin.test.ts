@@ -11,7 +11,7 @@ const shapeOf = (matcher: RegExp | undefined) => (matcher === undefined ? undefi
 
 describe('the grammar word matcher is one fact', () => {
 	for (const grammar of allGrammars()) {
-		it(`${grammar}: enrich's compiled matcher is link's pin`, { timeout: 600_000 }, async () => {
+		it(`${grammar}: the matcher enrich compiles for the base is the authored grammar's`, { timeout: 600_000 }, async () => {
 			const enriched = await withDslGlobals(async () => {
 				const base = (await import(pathToFileURL(join(grammarPackageDir(grammar), BASE_ENTRY)).href)).default;
 				return enrich(base);

@@ -36,6 +36,7 @@ function chainRaw(forms: RefineForm[], armRule: Rule<'evaluate'> = { type: STRIN
 		conflicts: [],
 		precedences: [],
 		word: null,
+		wordMatcher: undefined,
 		references: [],
 		refineForms: new Map([['chain', forms]])
 	};

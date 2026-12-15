@@ -3,12 +3,18 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { PortableBuildArm, PortableBuildTable, PortableContainer, PortableSeat, PortableSlotRoute, PortableSlotStep, PortableSpelledFact } from '@sittir/types';
 import { describe, expect, it } from 'vitest';
-import { runPinned, type PinnedInput } from '../read.ts';
+import { runPinned } from '../read.ts';
+import type { EmitInputs } from '../../emitters/inputs/index.ts';
 import { GENERATED_HEADER } from '../../util/generated-source.ts';
+
+const emitBuild = async (input: EmitInputs['src/portable/build.ts']) => {
+	const { text, diagnostics } = await runPinned('emit', { module: 'src/portable/build.ts', file: 'packages/probe/src/portable/build.ts', input });
+	return { text: text!, diagnostics: diagnostics.map(({ module: _module, ...diagnostic }) => diagnostic) };
+};
 
 describe('the pinned child emits a portable build module', () => {
 	it('writes the module through the pinned builders and returns its text and diagnostics', async () => {
-		const { text, diagnostics } = await runPinned('portableBuild', {
+		const { text, diagnostics } = await emitBuild({
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
@@ -41,7 +47,7 @@ describe('the pinned child emits a portable build module', () => {
 	}, 60_000);
 
 	it('writes only the functions a generated path reaches', async () => {
-		const { text, diagnostics } = await runPinned('portableBuild', {
+		const { text, diagnostics } = await emitBuild({
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
@@ -77,7 +83,7 @@ describe('the pinned child emits a portable build module', () => {
 	}, 60_000);
 
 	it('reports a slot no arm fits only from a function the module keeps', async () => {
-		const { text, diagnostics } = await runPinned('portableBuild', {
+		const { text, diagnostics } = await emitBuild({
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
@@ -131,7 +137,7 @@ describe('the pinned child emits a portable build module', () => {
 	}, 60_000);
 
 	it('spells a text holding a backslash or a quote as escapes in the string it writes', async () => {
-		const { text, diagnostics } = await runPinned('portableBuild', {
+		const { text, diagnostics } = await emitBuild({
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
@@ -157,7 +163,7 @@ describe('the pinned child emits a portable build module', () => {
 	}, 60_000);
 
 	it('sets a preset through a flattened step on the holder that takes the next key in its own input', async () => {
-		const { text, diagnostics } = await runPinned('portableBuild', {
+		const { text, diagnostics } = await emitBuild({
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
@@ -188,7 +194,7 @@ describe('the pinned child emits a portable build module', () => {
 	}, 60_000);
 
 	it('refuses a preset whose steps pass through a step that is not a plain slot', async () => {
-		const { diagnostics } = await runPinned('portableBuild', {
+		const { diagnostics } = await emitBuild({
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
@@ -227,7 +233,7 @@ describe('the pinned child emits a portable build module', () => {
 	}, 60_000);
 
 	it('refuses a preset whose steps pass through one item of a list', async () => {
-		const { diagnostics } = await runPinned('portableBuild', {
+		const { diagnostics } = await emitBuild({
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
@@ -269,7 +275,7 @@ describe('the pinned child emits a portable build module', () => {
 		[[], false],
 		[[[1, 'elements']], true]
 	] as const)('places a passed node by its seat kinds, and returns a hole only where the seat takes holes: %j', async (holes, holed) => {
-		const { text, diagnostics } = await runPinned('portableBuild', {
+		const { text, diagnostics } = await emitBuild({
 			grammar: 'typescript',
 			node: 'TypeScriptNode',
 			map: 'TypeScriptMap',
@@ -305,7 +311,7 @@ describe('the pinned child emits a portable build module', () => {
 	}, 60_000);
 
 	it('spells a guarded list as its first item and the rest, guards an optional slot, and types a token slot by its texts', async () => {
-		const { text, diagnostics } = await runPinned('portableBuild', {
+		const { text, diagnostics } = await emitBuild({
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
@@ -360,7 +366,7 @@ describe('the pinned child emits a portable build module', () => {
 	}, 60_000);
 
 	it('writes the first item an anchored route takes ahead of its list when the slot is given, and the list alone when it is not', async () => {
-		const { text, diagnostics } = await runPinned('portableBuild', {
+		const { text, diagnostics } = await emitBuild({
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
@@ -417,7 +423,7 @@ describe('the pinned child emits a portable build module', () => {
 	}, 60_000);
 
 	it('places a token in its seat\'s containers, and refuses a text no token, leaf or text seat takes, whatever the slot\'s type admits', async () => {
-		const { text, diagnostics } = await runPinned('portableBuild', {
+		const { text, diagnostics } = await emitBuild({
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
@@ -478,7 +484,7 @@ describe('the pinned child emits a portable build module', () => {
 	}, 60_000);
 
 	it('types a slot\'s text by its tokens and its text paths\' own text types, never a bare string, in the slot function\'s named item type', async () => {
-		const { text, diagnostics } = await runPinned('portableBuild', {
+		const { text, diagnostics } = await emitBuild({
 			grammar: 'rust',
 			map: 'RustMap',
 			node: 'RustNode',
@@ -520,7 +526,7 @@ describe('the pinned child emits a portable build module', () => {
 	}, 60_000);
 
 	it('picks a value-built path\'s arm by its scalar, and passes the scalar to the arm\'s builder', async () => {
-		const { text, diagnostics } = await runPinned('portableBuild', {
+		const { text, diagnostics } = await emitBuild({
 			grammar: 'typescript',
 			node: 'TypeScriptNode',
 			map: 'TypeScriptMap',
@@ -560,7 +566,7 @@ describe('the pinned child emits a portable build module', () => {
 	}, 60_000);
 
 	const emittedNumber = (table: unknown) =>
-		runPinned('portableBuild', {
+		emitBuild({
 			grammar: 'typescript',
 			node: 'TypeScriptNode',
 			map: 'TypeScriptMap',
@@ -600,7 +606,7 @@ describe('the pinned child emits a portable build module', () => {
 		const route = { name: 'content', steps: [{ key: 'content' }], multiple: false, seats: [{ at: [4, 'content'], kinds: [], text: true }] };
 		const table = { builders: { escape: 'direct' }, paths: { 'literal.character': { root: true, arms: [{ kind: 4, builder: 'escape', when: [], slots: [route], presets: [], flags: {} }] } } };
 		const slots = { 'literal.character': { content: { paths: [], texts: [], unmapped: [], string: true, scalars: [], optional: false, narrowed: [] } } };
-		const { text } = await runPinned('portableBuild', {
+		const { text } = await emitBuild({
 			grammar: 'typescript',
 			node: 'TypeScriptNode',
 			map: 'TypeScriptMap',
@@ -625,7 +631,7 @@ describe('the pinned child emits a portable build module', () => {
 	}, 60_000);
 
 	it('builds a bare number through its slot\'s takers, a safe integer by the integer arm and any other number by the float arm, and refuses a number type it takes no taker for', async () => {
-		const { text, diagnostics } = await runPinned('portableBuild', {
+		const { text, diagnostics } = await emitBuild({
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
@@ -686,7 +692,7 @@ describe('the pinned child emits a portable build module', () => {
 	}, 60_000);
 
 	it('places a number as a kind id in a slot with no takers, and refuses a bigint its type admits there', async () => {
-		const { text, diagnostics } = await runPinned('portableBuild', {
+		const { text, diagnostics } = await emitBuild({
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
@@ -728,7 +734,7 @@ describe('the pinned child emits a portable build module', () => {
 	}, 60_000);
 
 	it('spells a float in its decimal parts through decimalSpelling, passes a part its builder takes as an option in the options, and throws where it spells none', async () => {
-		const { text, diagnostics } = await runPinned('portableBuild', {
+		const { text, diagnostics } = await emitBuild({
 			grammar: 'typescript',
 			node: 'TypeScriptNode',
 			map: 'TypeScriptMap',
@@ -785,7 +791,7 @@ describe('the pinned child emits a portable build module', () => {
 
 	it('imports the key a narrowed surface carries beside the surface, so a declaration of an inferred type that holds it can name it', async () => {
 		const emitted = (narrowings: Readonly<Record<number, string>>) =>
-			runPinned('portableBuild', {
+			emitBuild({
 				grammar: 'python',
 				node: 'PythonNode',
 				map: 'PythonMap',
@@ -810,7 +816,7 @@ describe('the pinned child emits a portable build module', () => {
 	}, 60_000);
 
 	it("splits a float's builder call on the key its optional branch needs, and names the branch's keys undefined where the branch is absent", async () => {
-		const { text, diagnostics } = await runPinned('portableBuild', {
+		const { text, diagnostics } = await emitBuild({
 			grammar: 'typescript',
 			node: 'TypeScriptNode',
 			map: 'TypeScriptMap',
@@ -859,7 +865,7 @@ describe('the pinned child emits a portable build module', () => {
 
 	it('builds a slot that takes one value or a list by whether it holds a list, and wraps a single value in an elements container', async () => {
 		const run = (seats: readonly PortableSeat[], paths: readonly string[] = []) =>
-			runPinned('portableBuild', {
+			emitBuild({
 				grammar: 'python',
 				node: 'PythonNode',
 				map: 'PythonMap',
@@ -902,7 +908,7 @@ describe('the pinned child emits a portable build module', () => {
 		[['literal.string.text'], true],
 		[[], false]
 	] as const)('builds a text-built arm from its text only where the path reads its $value as text: %j', async (textValues, built) => {
-		const { text, diagnostics } = await runPinned('portableBuild', {
+		const { text, diagnostics } = await emitBuild({
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
@@ -928,7 +934,7 @@ describe('the pinned child emits a portable build module', () => {
 		[['statement.block'], false],
 		[['identifier.qualified', 'statement.block'], true]
 	] as const)('reads a structure without $path as the slot\'s decided path, switching only among others: %j', async (viewed, switched) => {
-		const { text, diagnostics } = await runPinned('portableBuild', {
+		const { text, diagnostics } = await emitBuild({
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
@@ -962,7 +968,7 @@ describe('the pinned child emits a portable build module', () => {
 	}, 60_000);
 
 	const exact = (optional: boolean) => ({ paths: ['statement.block'], texts: [], unmapped: [], string: false, scalars: [], optional, narrowed: [] });
-	const functionWithBody: PinnedInput<'portableBuild'> = {
+	const functionWithBody: EmitInputs['src/portable/build.ts'] = {
 		grammar: 'python',
 		node: 'PythonNode',
 		map: 'PythonMap',
@@ -991,7 +997,7 @@ describe('the pinned child emits a portable build module', () => {
 	};
 
 	it('refuses a key the arm has no route for, whether or not the path admits it, as the interpreter does', async () => {
-		const { text, diagnostics } = await runPinned('portableBuild', functionWithBody);
+		const { text, diagnostics } = await emitBuild(functionWithBody);
 		expect(diagnostics).toEqual([]);
 		const built = ((await imported(text)) as { readonly declaration: { readonly function: (input: object) => unknown } }).declaration.function;
 		const stated = { $path: 'declaration.function', body: { $path: 'statement.block' } };
@@ -1002,7 +1008,7 @@ describe('the pinned child emits a portable build module', () => {
 	}, 60_000);
 
 	it('refuses a list for a slot the vocabulary takes as one value or a list where the grammar holds one, as the interpreter does', async () => {
-		const { text, diagnostics } = await runPinned('portableBuild', functionWithBody);
+		const { text, diagnostics } = await emitBuild(functionWithBody);
 		expect(diagnostics).toEqual([]);
 		const built = ((await imported(text)) as { readonly declaration: { readonly function: (input: object) => unknown } }).declaration.function;
 		const body = { $path: 'statement.block' };
@@ -1011,7 +1017,7 @@ describe('the pinned child emits a portable build module', () => {
 	}, 60_000);
 
 	const formsOf = (slots: readonly PortableSlotRoute[], owners: readonly (readonly number[])[]) =>
-		runPinned('portableBuild', {
+		emitBuild({
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
@@ -1118,7 +1124,7 @@ describe('the pinned child emits a portable build module', () => {
 			multiple: false,
 			seats: [{ at: [1, name], kinds: [2], leaf: 'identifier' }]
 		});
-		const { text, diagnostics } = await runPinned('portableBuild', {
+		const { text, diagnostics } = await emitBuild({
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
@@ -1154,7 +1160,7 @@ describe('the pinned child emits a portable build module', () => {
 	it("picks an arm by the render options' variant as the interpreter does: by whether the texts its slots hold are ones the arm's seats spell", async () => {
 		const statements = (seats: readonly PortableSeat[]): PortableSlotRoute => ({ name: 'statements', steps: [{ key: 'statements' }], multiple: true, list: true, seats });
 		const set = (paths: readonly string[], string: boolean) => ({ paths, texts: [], unmapped: [], string, scalars: [], optional: false, narrowed: [] });
-		const { text, diagnostics } = await runPinned('portableBuild', {
+		const { text, diagnostics } = await emitBuild({
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
@@ -1214,7 +1220,7 @@ describe('the pinned child emits a portable build module', () => {
 				{ at: [394, 'expression'], kinds: [259], refined: [259], within: [{ builder: 'expressionStatement', key: 'expression', through: ['content'], sets: { kind: 394, flags: ['terminated'], elements: [259] } }] }
 			]
 		};
-		const { text, diagnostics } = await runPinned('portableBuild', {
+		const { text, diagnostics } = await emitBuild({
 			grammar: 'rust',
 			node: 'RustNode',
 			map: 'RustMap',
@@ -1257,7 +1263,7 @@ describe('the pinned child emits a portable build module', () => {
 		const set = (paths: readonly string[]) => ({ paths, texts: [], unmapped: [], string: false, scalars: [], optional: false, narrowed: [] });
 		const expression = (kind: number, kinds: readonly number[]): PortableSlotRoute => ({ name: 'expression', steps: [{ key: 'expression' }], multiple: false, list: false, seats: [{ at: [kind, 'expression'], kinds }] });
 		const nullary = (kind: number, builder: string) => ({ root: true, arms: [{ kind, builder, when: [], slots: [], presets: [], flags: {} }] });
-		const { text, diagnostics } = await runPinned('portableBuild', {
+		const { text, diagnostics } = await emitBuild({
 			grammar: 'typescript',
 			node: 'TypescriptNode',
 			map: 'TypeScriptMap',
@@ -1298,7 +1304,7 @@ describe('the pinned child emits a portable build module', () => {
 
 	it("places a number path in a slot by its value's scalar, as the root build does, and a float arm refuses a bigint", async () => {
 		const valued = { absent: [], required: ['$value'] };
-		const { text, diagnostics } = await runPinned('portableBuild', {
+		const { text, diagnostics } = await emitBuild({
 			grammar: 'typescript',
 			node: 'TypescriptNode',
 			map: 'TypeScriptMap',
@@ -1346,7 +1352,7 @@ describe('the pinned child emits a portable build module', () => {
 	}, 60_000);
 
 	it('gives a path the vocabulary declares a text kind no structure case, and types it as its text', async () => {
-		const { text, diagnostics } = await runPinned('portableBuild', {
+		const { text, diagnostics } = await emitBuild({
 			grammar: 'typescript',
 			node: 'TypescriptNode',
 			map: 'TypeScriptMap',
@@ -1405,7 +1411,7 @@ describe('the pinned child emits a portable build module', () => {
 		};
 		const method = (facts: readonly PortableSpelledFact[], slots: readonly PortableSlotRoute[] = []) => [{ kind: 361, builder: 'functionDefinition', when: [], slots, presets: [], flags: {}, facts }];
 		const set = (paths: readonly string[], optional = true, string = false) => ({ paths, texts: [], unmapped: [], string, scalars: [], optional, narrowed: [] });
-		const { text: module, diagnostics } = await runPinned('portableBuild', {
+		const { text: module, diagnostics } = await emitBuild({
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
@@ -1515,7 +1521,7 @@ describe('the generated build of an arm whose slot a merge mount fills', () => {
 			}
 		}
 	};
-	const input: PinnedInput<'portableBuild'> = {
+	const input: EmitInputs['src/portable/build.ts'] = {
 		grammar: 'g',
 		map: 'GMap',
 		node: 'GNode',
@@ -1538,7 +1544,7 @@ describe('the generated build of an arm whose slot a merge mount fills', () => {
 	};
 
 	it('builds a structure in the whole route through the mount, with the routes that reach through it, and a built node in the slot itself', async () => {
-		const { text, diagnostics } = await runPinned('portableBuild', input);
+		const { text, diagnostics } = await emitBuild(input);
 		expect(diagnostics.filter((diagnostic) => diagnostic.path === 'expression.call.member')).toEqual([]);
 		const builder = text.slice(text.indexOf('const expression_call_member$10 ='), text.indexOf('\nconst ', text.indexOf('const expression_call_member$10 =') + 1));
 		expect(builder).toContain("if (!(input.typeArguments === undefined)) throw new Error('expression.call.member: no form of arm 10 takes the slots it states together');");

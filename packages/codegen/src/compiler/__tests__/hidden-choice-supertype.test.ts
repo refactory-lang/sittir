@@ -24,6 +24,7 @@ function buildNodeMap(rules: Record<string, Rule<'evaluate'>>) {
 		conflicts: [],
 		precedences: [],
 		word: null,
+		wordMatcher: undefined,
 		references: []
 	};
 	const nodeMap = assemble(AssembleCtx.from(normalizeGrammar(linkPredicted(raw))));
