@@ -36,7 +36,14 @@ describe.each(['arena', 'object'] as const)('a predefined type name at a type sl
 describe.each(['arena', 'object'] as const)('a type annotation takes a type node, %s storage', (nodeStorage) => {
 	it('takes a union, a function type, a generic type and a keyword kind id, and refuses the text of a union or a function type', async () => {
 		using e = await createEngine(typescript, { nodeStorage });
-		const b = e.build as never as Record<string, (config?: unknown) => never> & { typeAnnotation(type: unknown): never };
+		const b = e.build as never as {
+			typeAnnotation(type: unknown): never;
+			unionType(config: unknown): never;
+			functionType(config: unknown): never;
+			genericType(config: unknown): never;
+			formalParameters(): never;
+			typeArguments(...types: unknown[]): never;
+		};
 		const rendered = (type: unknown): string => String(e.render(b.typeAnnotation(type))).trim();
 		expect(rendered(b.unionType({ left: 'a', right: 'b' }))).toBe(': a | b');
 		expect(rendered(b.functionType({ parameters: b.formalParameters(), returnType: 'a' }))).toBe(': () => a');
