@@ -7,7 +7,7 @@ import { findEntryForKindName, modelKindOfEntry } from '@sittir/model/symbol-tab
 import { Delimiter } from '@sittir/model/delimiter';
 import { AssembledLeaf, admittedIdsOf, separatorTextOfArm, storageNodeOf } from '../compiler/model/node-map.ts';
 import { isOwnText } from '../compiler/model/interior.ts';
-import { LAYOUT_KIND_BITS, leafEdgesOf, terminatorOnlyKinds } from '../compiler/model/layout-kinds.ts';
+import { depthMembersOf, LAYOUT_KIND_BITS, leafEdgesOf, terminatorOnlyKinds } from '../compiler/model/layout-kinds.ts';
 import {
 	type SitePreference
 } from '../compiler/model/site-preferences.ts';
@@ -290,8 +290,9 @@ export function planRenderOptions(
 	delimiters.sort((a, b) => byTuple([a.display, a.slot], [b.display, b.slot]));
 	const depthSites = new Map<string, number[]>();
 	for (const s of depthCapable) depthSites.set(s.display, [...(depthSites.get(s.display) ?? []), spacing.indexOf(s)]);
-	const idOfText = (text: string): number => {
-		const kind = [...whitespaceText].find(([, t]) => t === text)?.[0];
+	const depth = depthMembersOf(nodeMap);
+	const depthId = (text: string, member: string | undefined): number => {
+		const kind = [...whitespaceText].find(([, t]) => t === text)?.[0] ?? member;
 		return kind === undefined ? 0 : idOf(kindEntries, kind, 'renderAs');
 	};
 	return {
@@ -305,8 +306,8 @@ export function planRenderOptions(
 			.map(({ path, site, index }) => ({ path: formatPreferencePath(path), segments: path, site, index })),
 		delimiterSites: delimiters,
 		depthSites: [...depthSites].map(([kind, sites]) => ({ kind, sites })).sort((a, b) => byTuple([a.kind], [b.kind])),
-		indentId: idOfText(INDENT_TEXT),
-		dedentId: idOfText(DEDENT_TEXT),
+		indentId: depthId(INDENT_TEXT, depth.indent),
+		dedentId: depthId(DEDENT_TEXT, depth.dedent),
 		whitespaceText: [...whitespaceText]
 			.map(([kind, text]) => ({ id: idOf(kindEntries, kind, 'renderAs'), text }))
 			.sort((a, b) => a.id - b.id),

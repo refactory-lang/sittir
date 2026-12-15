@@ -11474,8 +11474,10 @@ at the end, the same walk the build runs over the declared defaults
 
 `spacing_text` writes each whitespace kind's literal text: a depth mark
 (`isDepthText`) as it is, anything else behind a SEAM mark. `INDENT_KIND`
-and `DEDENT_KIND` are the ids of the kinds whose text is `INDENT_TEXT` and
-`DEDENT_TEXT`, zero when the grammar declares neither.
+and `DEDENT_KIND` identify the grammar's depth tokens. Each takes its id
+from the corresponding whitespace marker when present, then from the
+grammar's declared depth member, or zero when neither exists. External
+depth tokens can render on their own without becoming spacing options.
 
 A `source: 'separator'` site becomes a spacing-table row under its kind
 (`SITE_<KIND>_<SLOT>_SEPARATOR`) that fills `separator_kind`. The

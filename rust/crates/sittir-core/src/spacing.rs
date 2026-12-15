@@ -1826,6 +1826,10 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
         Ok(())
     }
 
+    fn standalone_depth(&self, kind: crate::types::KindId) -> bool {
+        self.frames.is_empty() && kind != crate::types::KindId::BLANK && self.moves_depth(kind)
+    }
+
     fn enter_kind(&mut self, kind: crate::types::KindId) {
         let Some(probe) = self.probe else { return };
         let step = if self.probe_paused == 0 { probe.step(kind) } else { ProbeStep::Pause };

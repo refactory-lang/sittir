@@ -47,6 +47,17 @@ const whitespaceText = new Map([
 ]);
 
 describe('planRenderOptions', () => {
+	it('recognizes external depth tokens even when a grammar offers neither as a spacing option', () => {
+		const entries = [{ kind: 'push', member: 'Push', id: 170 }, { kind: 'pop', member: 'Pop', id: 171 }];
+		const nodeMap = makeSiteKindsNodeMap(entries);
+		nodeMap.nodes.get('push')!.externalRole = 'indent';
+		nodeMap.nodes.get('pop')!.externalRole = 'dedent';
+		const plan = planRenderOptions([], [...kindEntries, ...entries], nodeMap, NO_JOINS, whitespaceText, undefined, 'python');
+		expect([plan.indentId, plan.dedentId]).toEqual([170, 171]);
+		expect(plan.depthSites).toEqual([]);
+		expect(plan.whitespaceText.map(({ id }) => id)).toEqual([167, 168, 169]);
+	});
+
 	it('flags a kind whose last token can join what follows from the join facts, and no other', () => {
 		const joins = { ...NO_JOINS, joinsNextKinds: new Set(['lparen']) };
 		const plan = planRenderOptions(sites, kindEntries, makeSiteKindsNodeMap(sites), joins, whitespaceText, undefined, 'rust');
