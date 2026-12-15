@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -73,5 +73,28 @@ describe('a pinned read is memoised by pin, mode, input and reader', () => {
 		});
 		await expect(pinnedMemo(dir, 'reader-A').read('mode', 'input', run)).rejects.toThrow('child failed');
 		expect(() => readFileSync(entryFile(dir, 'mode', 'input'), 'utf8')).toThrow();
+	});
+});
+
+describe('a read with a slot keeps one entry for the slot', () => {
+	const slot = 'packages/rust/src/portable/build.ts';
+	const slotEntry = () => join(dir, 'emit', `${sha256Hex(slot)}.json`);
+
+	it('a new input runs again and overwrites the entry; the same input returns it', async () => {
+		const run = vi.fn<() => Promise<string>>().mockResolvedValueOnce('from-a').mockResolvedValueOnce('from-b');
+		const memo = pinnedMemo(dir, 'reader-A');
+		expect(await memo.read('emit', 'a', run, slot)).toBe('from-a');
+		expect(await memo.read('emit', 'b', run, slot)).toBe('from-b');
+		expect(await memo.read('emit', 'b', run, slot)).toBe('from-b');
+		expect(run).toHaveBeenCalledTimes(2);
+		expect(readdirSync(join(dir, 'emit'))).toEqual([`${sha256Hex(slot)}.json`]);
+		expect(JSON.parse(readFileSync(slotEntry(), 'utf8'))).toEqual({ reader: 'reader-A', input: sha256Hex('b'), value: 'from-b' });
+	});
+
+	it('an entry another reader stored under the slot is not returned', async () => {
+		const run = vi.fn(async () => 'v');
+		await pinnedMemo(dir, 'reader-A').read('emit', 'a', run, slot);
+		await pinnedMemo(dir, 'reader-B').read('emit', 'a', run, slot);
+		expect(run).toHaveBeenCalledTimes(2);
 	});
 });

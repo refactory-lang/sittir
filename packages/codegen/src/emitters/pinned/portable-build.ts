@@ -1,6 +1,4 @@
-import { GENERATED_HEADER_TEXT, asciiJson, isAscii, unicodeEscape } from '../../../../util/generated-source.ts';
-import { loadPinnedBuild } from '../../../../bootstrap/pinned.ts';
-import { readPin } from '../../../../bootstrap/bootstrap.ts';
+import { GENERATED_HEADER_TEXT, asciiJson } from '../../util/generated-source.ts';
 import type {
 	PortableBuildArm,
 	PortableBuildPath,
@@ -11,70 +9,14 @@ import type {
 	PortablePickTest,
 	PortableSeat,
 	PortableSpelledFact
-} from '../../../../../../types/src/portable-build.ts';
-import type { PinnedBuilders } from './engine.ts';
+} from '../../../../types/src/portable-build.ts';
+import { PinnedGap, Unfit, codeKit, pinnedGapsOf, regexOf, type B, type Built, type Expression, type Primary, type Argument, type Operand, type Statement, type Consequence, type TypeNode } from './code.ts';
 import { flagFormOf } from '@sittir/model/portable-forms';
 import { buildsOnlyItem, flagContainersOf, readsWhole, setsOn } from '@sittir/model/portable-seats';
-import type { PortableEmitDiagnostic, PortableEmitInput, PortableEmitOutput, PortableEmitSlot, PortableOwnTextClaim } from '../../../../bindings/portable-emit-input.ts';
+import type { PortableEmitDiagnostic, PortableEmitInput, PortableEmitSlot, PortableOwnTextClaim } from '../inputs/portable-build.ts';
+import type { EmitBuilt } from './index.ts';
 
-type B = PinnedBuilders;
-type Built<F> = F extends (...args: never[]) => infer R ? R : never;
-type ConfigOf<F> = F extends (config: infer C, ...rest: never[]) => unknown ? Extract<C, object> : never;
-type SlotOf<F, K extends string> = ConfigOf<F> extends infer C ? (C extends { readonly [P in K]?: infer V } ? Exclude<V, undefined> : never) : never;
-type Expression = SlotOf<B['pair'], 'value'>;
-type Primary = SlotOf<B['memberExpression'], 'object'>;
-type Argument = Expression | Built<B['spreadElement']>;
-type Operand = SlotOf<B['binaryExpression'], 'left'>;
-type Operator = SlotOf<B['binaryExpression'], 'operator'>;
-type Statement =
-	| Built<B['returnStatement']>
-	| Built<B['lexicalDeclaration']>
-	| Built<B['ifStatement']>
-	| Built<B['switchStatement']>
-	| Built<B['throwStatement']>
-	| Built<B['statementBlock']>
-	| Built<B['typeAliasDeclaration']>;
-type Consequence = Exclude<Statement, Built<B['lexicalDeclaration']> | Built<B['typeAliasDeclaration']>>;
 type Presence = Extract<PortablePickTest, { readonly absent: readonly string[] }>;
-type TypeNode = string | Built<B['genericType']> | Built<B['literalType']> | Built<B['unionType']> | Built<B['lookupType']> | Built<B['typeQuery']> | Built<B['objectType']> | Built<B['readonlyType']>;
-
-class Unfit extends Error {}
-
-export class PinnedGap extends Unfit {}
-
-const ESCAPES: Readonly<Record<string, string>> = { '\\': '\\', "'": "'", '\n': 'n', '\r': 'r', '\t': 't' };
-
-export function stringOf(t: B, text: string): Built<B['stringSingle']> {
-	const parts: (string | Built<B['escapeSequence']>)[] = [];
-	for (const part of text.split(/([\\'\n\r\t\u0080-\uffff])/)) if (part !== '') parts.push(Object.hasOwn(ESCAPES, part) ? t.escapeSequence(ESCAPES[part]!) : isAscii(part) ? part : t.escapeSequence(unicodeEscape(part)));
-	return t.stringSingle(...parts);
-}
-
-export function regexOf(t: B, pattern: { readonly source: string; readonly flags: string }): Built<B['regex']> | Built<B['parenthesizedExpression']['sequence']> {
-	if (isAscii(pattern.source)) return t.regex({ pattern: pattern.source, ...(pattern.flags === '' ? {} : { flags: pattern.flags }) });
-	return t.parenthesizedExpression.sequence(t.newExpression({ function: 'RegExp', arguments: t.arguments(stringOf(t, pattern.source), stringOf(t, pattern.flags)) }));
-}
-
-export const pinnedGapsOf = <T extends object>(builders: T, pin: string): T => {
-	const wrap = (value: object, name: string): object =>
-		new Proxy(value, {
-			get: (target, key, receiver) => {
-				const held: unknown = Reflect.get(target, key, receiver);
-				const fixed = Object.getOwnPropertyDescriptor(target, key);
-				if (typeof key !== 'string' || typeof held !== 'function' || (fixed !== undefined && !fixed.configurable && !fixed.writable)) return held;
-				return wrap(held, `${name}.${key}`);
-			},
-			apply: (target, self, args) => {
-				try {
-					return Reflect.apply(target as (...args: unknown[]) => unknown, self, args);
-				} catch (error) {
-					if (error instanceof Unfit) throw error;
-					throw new PinnedGap(`the pinned builders (${pin}) can't express ${name}: ${error instanceof Error ? error.message : String(error)}`);
-				}
-			}
-		});
-	return wrap(builders, 'b') as T;
-};
 
 const identifierOf = (path: string): string => path.replace(/\./g, '_');
 
@@ -98,33 +40,16 @@ interface Trie {
 
 export function emitPortableModule(builders: B, input: PortableEmitInput<PortableBuildTable>, pin: string): { readonly program: Built<B['program']>; readonly diagnostics: readonly PortableEmitDiagnostic[] } {
 	const t = pinnedGapsOf(builders, pin);
+	const { id, dot, call, builderRef, str, num, obj, binary, and, paren, typeIs, ternary, ret, block, when, constant, typeRef, builtType, union, arrow, listOf, flagged, shaped, raise, kindOf, kinded } = codeKit(t);
 	const { table } = input;
 	const found: (readonly [diagnostic: PortableEmitDiagnostic, scope: string | undefined])[] = [];
 	const fail = (message: string): never => {
 		throw new Unfit(message);
 	};
-	const id = (name: string) => t.identifier(name);
-	const dot = (object: Primary, property: string) => t.memberExpression({ object, operator: '.', property });
-	const call = (callee: Primary, ...args: Argument[]) => t.callExpressionCall({ function: callee, arguments: t.arguments(...args) });
-	const builderRef = (builder: string) => builder.split('.').reduce<Built<B['identifier']> | Built<B['memberExpression']>>((object, property) => dot(object, property), id('b'));
-	const str = (text: string) => stringOf(t, text);
-	const num = (value: number) => t.number.decimal(String(value));
-	const key = (name: string) => (/^[A-Za-z_$][\w$]*$/.test(name) ? name : str(name));
-	const obj = (entries: readonly (readonly [string, Expression])[]) => t.object(...entries.map(([name, value]) => t.pair({ key: key(name), value })));
-	const binary = (left: Operand, operator: Operator, right: Operand) => t.binaryExpression({ left, operator, right });
-	const and = (parts: readonly Operand[]): Operand | undefined => (parts.length === 0 ? undefined : parts.reduce((left, right) => binary(left, '&&', right)));
-	const paren = (value: Expression) => t.parenthesizedExpression.sequence(value);
-	const typeIs = (value: Operand, name: string) => binary(t.unaryExpression({ operator: 'typeof', argument: value }), '===', str(name));
 	const partIs = (value: Primary, part: string) => call(id(uses('partIs')), value, str(part));
 	const partOf = (route: PortableSlotRoute): string | undefined => route.seats.find((seat) => seat.part !== undefined)?.part;
 	const partedOf = (owner: string, name: string): readonly string[] =>
 		[...new Set((rowOf(owner)?.arms ?? []).flatMap((arm) => arm.slots.flatMap((route) => (route.name === name ? (partOf(route) ?? []) : []))))].sort();
-	const ternary = (condition: Operand, consequence: Expression, alternative: Expression) => t.ternaryExpression({ condition, consequence, alternative });
-	const ret = (value?: Expression) => t.returnStatement(value);
-	const block = (...statements: Statement[]) => t.statementBlock(...statements);
-	const when = (condition: Expression, consequence: Consequence) => t.ifStatement({ condition: paren(condition), consequence });
-	const constant = (name: string, value: Expression) => t.lexicalDeclaration({ kind: 'const', declarators: [t.variableDeclaratorPlain({ name, value })] });
-	const typeRef = (name: string, first: TypeNode, ...rest: TypeNode[]) => t.genericType({ name, typeArguments: t.typeArguments(first, ...rest) });
 	const pathType = (path: string) => typeRef(uses('BuildInput'), input.map, t.literalType(str(path)));
 	const pathInputType = (path: string, tails: readonly string[] = []) =>
 		tails.length === 0
@@ -135,29 +60,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	for (const slots of Object.values(input.tails ?? {}))
 		for (const tails of Object.values(slots)) for (const [path, tail] of Object.entries(tails)) (tailsOfPath.get(path) ?? tailsOfPath.set(path, new Set()).get(path)!).add(tail);
 	const armInputType = (path: string) => pathInputType(path, [...(tailsOfPath.get(path) ?? [])].sort());
-	const queried = (segments: readonly string[]): SlotOf<B['typeQueryMemberExpression'], 'object'> =>
-		segments.length === 1 ? segments[0]! : t.typeQueryMemberExpression({ object: queried(segments.slice(0, -1)), operator: '.', property: segments.at(-1)! });
-	const builtType = (builder: string) => typeRef('ReturnType', t.typeQuery({ expression: queried(['b', ...builder.split('.')]) }));
 	const nodesType = (path: string) => t.lookupType({ type: t.lookupType({ type: input.map, indexType: t.literalType(str('nodes')) }), indexType: t.literalType(str(path)) });
-	const union = (types: readonly TypeNode[]): TypeNode => types.reduce((left, right) => t.unionType({ left, right }));
-	const arrow = (name: string, type: TypeNode, body: Built<B['statementBlock']>, returns?: TypeNode, more: readonly (readonly [string, TypeNode])[] = []) =>
-		t.arrowFunction.callSignature({
-			parameters: t.formalParameters(
-				t.formalParametersElements(
-					t.requiredParameter({ name, type: t.typeAnnotation(type) }),
-					...more.map(([parameter, annotated]) => t.requiredParameter({ name: parameter, type: t.typeAnnotation(annotated) }))
-				)
-			),
-			...(returns === undefined ? {} : { returnType: t.typeAnnotation(returns) }),
-			body
-		});
-	const listOf = (value: Operand) => paren(binary(value, '??', t.array()));
-	const flagged = (value: Primary, flag: string) => call(dot(listOf(dot(value, '$flags')), 'includes'), str(flag));
-	const shaped = (property: string, type: TypeNode, optional = false) =>
-		t.objectType({ opening: '{', members: [t.propertySignature({ readonly: true, name: property, ...(optional ? { optional } : {}), type: t.typeAnnotation(type) })], closing: '}' });
-	const raise = (message: Expression) => t.throwStatement(t.newExpression({ function: 'Error', arguments: t.arguments(message) }));
-	const kindOf = (value: Primary) => ternary(typeIs(value, 'number'), value, dot(value, '$type'));
-	const kinded = union(['number', shaped('$type', 'number')]);
 	let refs = new Set<string>();
 	let deps = new Map<string, ReadonlySet<string>>();
 	let scope: string | undefined;
@@ -1696,7 +1599,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			}
 			if (!generated) {
 				const reason = failed.get(path) ?? arms.map((arm) => failed.get(armFunctionName(path, arm))).find((error) => error !== undefined);
-				found.push([{ code: reason instanceof PinnedGap ? 'portable-emit-pinned-gap' : 'portable-emit-unfit-slot', path, message: reason?.message ?? 'no arm builds it at the root' }, undefined]);
+				found.push([{ code: reason instanceof PinnedGap ? 'emit-pinned-gap' : 'portable-emit-unfit-slot', path, message: reason?.message ?? 'no arm builds it at the root' }, undefined]);
 				continue;
 			}
 			pathFunctions.push(constant(identifierOf(path), arrow('input', type, block(...statements), returns)));
@@ -1784,9 +1687,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	return { program, diagnostics: found.filter(([, at]) => at === undefined || live.has(at)).map(([diagnostic]) => diagnostic) };
 }
 
-export async function emitPortableBuildInProcess(input: PortableEmitInput<PortableBuildTable>): Promise<PortableEmitOutput> {
-	const pinned = await loadPinnedBuild();
-	using engine = await pinned.common.createEngine(pinned.typescript.default);
-	const { program, diagnostics } = emitPortableModule(engine.build, input, readPin());
-	return { text: String(engine.render(program)), diagnostics };
+export function emitPortableBuild(builders: B, input: PortableEmitInput<PortableBuildTable>, pin: string): EmitBuilt {
+	const { program, diagnostics } = emitPortableModule(builders, input, pin);
+	return { root: program, diagnostics: diagnostics.map((diagnostic) => ({ ...diagnostic, module: 'src/portable/build.ts' as const })) };
 }

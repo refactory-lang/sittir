@@ -14,12 +14,18 @@ import { coerceToComment } from './factories/coerce.js';
 import { RENDER_MODULE_HASH } from './hash.js';
 import { createRenderEngine, type ModuleRoot } from './render-engine.js';
 import { wrapNode, hydrate, nativeSlots, type ModuleTree } from './wrap.js';
-
 export interface PythonAPI extends LanguageAPI {
 	readonly name: 'python';
-	readonly build: { readonly default: typeof looseIr; readonly strict: typeof strictIr };
-	readonly is: typeof is & { readonly portable: PortableIs };
-	readonly kinds: typeof TSKindId & { readonly portable: PortableKinds };
+	readonly build: {
+		readonly default: typeof looseIr;
+		readonly strict: typeof strictIr;
+	};
+	readonly is: typeof is & {
+		readonly portable: PortableIs;
+	};
+	readonly kinds: typeof TSKindId & {
+		readonly portable: PortableKinds;
+	};
 	readonly types: KindTypes<TypeKeyOf, NamespaceMap>;
 	readonly root: ModuleTree;
 	readonly node: PythonNode;
@@ -28,7 +34,10 @@ export interface PythonAPI extends LanguageAPI {
 	readonly options: Options & IndentOption<string, IndentChar>;
 	readonly indentChar: IndentChar;
 	readonly empty: PythonTypeMap['empty'];
-	readonly portable: { readonly kinds: PortableKinds; readonly is: PortableIs };
+	readonly portable: {
+		readonly kinds: PortableKinds;
+		readonly is: PortableIs;
+	};
 }
 
 export const hooks: LanguageHooks<PythonAPI> = Object.freeze<LanguageHooks<PythonAPI>>({

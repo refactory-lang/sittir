@@ -15,12 +15,18 @@ import { coerceToCommentArm1 } from './factories/coerce.js';
 import { RENDER_MODULE_HASH } from './hash.js';
 import { createRenderEngine, type SourceFileRoot } from './render-engine.js';
 import { wrapNode, hydrate, nativeSlots, type SourceFileTree } from './wrap.js';
-
 export interface GoAPI extends LanguageAPI {
 	readonly name: 'go';
-	readonly build: { readonly default: typeof looseIr; readonly strict: typeof strictIr };
-	readonly is: typeof is & { readonly portable: PortableIs };
-	readonly kinds: typeof TSKindId & { readonly portable: PortableKinds };
+	readonly build: {
+		readonly default: typeof looseIr;
+		readonly strict: typeof strictIr;
+	};
+	readonly is: typeof is & {
+		readonly portable: PortableIs;
+	};
+	readonly kinds: typeof TSKindId & {
+		readonly portable: PortableKinds;
+	};
 	readonly types: KindTypes<TypeKeyOf, NamespaceMap>;
 	readonly root: SourceFileTree;
 	readonly node: GoNode;
@@ -29,7 +35,10 @@ export interface GoAPI extends LanguageAPI {
 	readonly options: Options & IndentOption<string, IndentChar>;
 	readonly indentChar: IndentChar;
 	readonly empty: GoTypeMap['empty'];
-	readonly portable: { readonly kinds: PortableKinds; readonly is: PortableIs };
+	readonly portable: {
+		readonly kinds: PortableKinds;
+		readonly is: PortableIs;
+	};
 }
 
 export const hooks: LanguageHooks<GoAPI> = Object.freeze<LanguageHooks<GoAPI>>({

@@ -13,12 +13,18 @@ import { querySlots, structure, triviaFacts } from './utils.js';
 import { RENDER_MODULE_HASH } from './hash.js';
 import { createRenderEngine, type ProgramRoot } from './render-engine.js';
 import { wrapNode, hydrate, nativeSlots, type ProgramTree } from './wrap.js';
-
 export interface JavaAPI extends LanguageAPI {
 	readonly name: 'java';
-	readonly build: { readonly default: typeof looseIr; readonly strict: typeof strictIr };
-	readonly is: typeof is & { readonly portable: PortableIs };
-	readonly kinds: typeof TSKindId & { readonly portable: PortableKinds };
+	readonly build: {
+		readonly default: typeof looseIr;
+		readonly strict: typeof strictIr;
+	};
+	readonly is: typeof is & {
+		readonly portable: PortableIs;
+	};
+	readonly kinds: typeof TSKindId & {
+		readonly portable: PortableKinds;
+	};
 	readonly types: KindTypes<TypeKeyOf, NamespaceMap>;
 	readonly root: ProgramTree;
 	readonly node: JavaNode;
@@ -27,7 +33,10 @@ export interface JavaAPI extends LanguageAPI {
 	readonly options: Options & IndentOption<string, IndentChar>;
 	readonly indentChar: IndentChar;
 	readonly empty: JavaTypeMap['empty'];
-	readonly portable: { readonly kinds: PortableKinds; readonly is: PortableIs };
+	readonly portable: {
+		readonly kinds: PortableKinds;
+		readonly is: PortableIs;
+	};
 }
 
 export const hooks: LanguageHooks<JavaAPI> = Object.freeze<LanguageHooks<JavaAPI>>({

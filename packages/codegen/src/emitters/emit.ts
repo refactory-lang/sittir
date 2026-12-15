@@ -1,6 +1,7 @@
 import type { OptionsConfig } from '../dsl/wire/options-block.ts';
 import { assertReparseHostKeys, type ReparseHostsConfig } from '@sittir/model/reparse-hosts';
-import { emitReparseHosts } from './reparse-hosts.ts';
+import { reparseHostsEmitInput } from './reparse-hosts.ts';
+import type { ReparseHostsEmitInput } from './inputs/small-modules.ts';
 import { isBuilderlessPunctuationLeaf } from '../compiler/model/node-map.ts';
 import type { AssembledAlias, AssembledEnum, AssembledKeyword, AssembledList, AssembledPattern, AssembledPunctuation, AuthoredCompound, SlotBearingCompound } from '../compiler/model/node-map.ts';
 import { DiagnosticSink, EmitHaltedError } from '../types/diagnostics.ts';
@@ -70,7 +71,7 @@ export interface EmitAllResult {
 	tests: string;
 	templates: EmittedTemplates;
 	utils: string;
-	reparseHosts?: string;
+	reparseHosts?: ReparseHostsEmitInput;
 	renderModule?: RenderModuleBundle;
 	rootTreeTypeName?: string;
 	kindEntries: readonly KindEnumEntry[];
@@ -254,7 +255,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 		tests,
 		templates,
 		utils,
-		reparseHosts: emitReparseHosts(reparseHosts),
+		reparseHosts: reparseHostsEmitInput(reparseHosts),
 		renderModule,
 		rootTreeTypeName: wrapEmitter.rootTreeTypeName,
 		kindEntries
