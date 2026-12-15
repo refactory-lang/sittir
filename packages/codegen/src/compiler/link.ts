@@ -61,7 +61,7 @@ import { buildRuleCatalog, collectReferences } from './rule-catalog.ts';
 import { stampSpellings, structureTokenInterior } from './token-interior.ts';
 
 import { isAsciiIdentifier } from '../util/identifier-shape.ts';
-import { compileWordMatcher, matchesWordShape } from '../util/word-matcher.ts';
+import { matchesWordShape } from '../util/word-matcher.ts';
 import { dfaAccepts, patternDfa } from './model/pattern-automaton.ts';
 import { admittedLineEndings } from './model/line-endings.ts';
 import { rootRuleName } from '../util/reachable-rules.ts';
@@ -158,7 +158,7 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 	const kindEntries = collectGeneratedKindEntries(generatedIdTables);
 	const catalogCtx: KindCatalogCtx = { kindEntries };
 	const spliced = spliceTextLeaves(collapseRenamedRules(evaluated, catalogCtx), catalogCtx);
-	const wordMatcherRegex = compileWordMatcher(spliced.word, spliced.rules);
+	const wordMatcherRegex = evaluated.wordMatcher;
 	const visible = stampParserVisibility(spliced, catalogCtx, wordMatcherRegex);
 	const externalRoles = buildExternalRolesMap(visible.externalRoles);
 	const sentinels = new Set([...externalRoles].filter(([, { role }]) => role === 'sentinel').map(([name]) => name));

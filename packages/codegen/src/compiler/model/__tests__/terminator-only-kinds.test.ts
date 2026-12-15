@@ -20,6 +20,7 @@ function synthetic(rules: Record<string, unknown>): NodeMap {
 		conflicts: [],
 		precedences: [],
 		word: null,
+		wordMatcher: undefined,
 		references: []
 	};
 	return assemblePredicted(raw).nodeMap;

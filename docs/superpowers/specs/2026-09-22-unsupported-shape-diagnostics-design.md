@@ -70,7 +70,6 @@ The `rules:` block's value shape becomes a declaration, not a bare body:
 
 ```ts
 rules: {
-  primary_expression:    reauthored('ambiguity', ($, original) => …),
   tuple_type:            reauthored('alias-shape', ($) => …),
   _whitespace:           vocabulary(($) => choice($._tight, …)),
   _tuple_type_elements:  vocabulary(($) => …),
@@ -78,7 +77,8 @@ rules: {
 ```
 
 - `reauthored(cause, body)`: replaces an upstream rule of the same name.
-  `cause` is one of `'alias-shape' | 'ambiguity'`.
+  `cause` is `'alias-shape'` or one of the witnessed causes, as the
+  authoring DSL spec lists them (§3.4).
 - `vocabulary(body)`: a rule sittir adds (the `_whitespace` vocabulary and
   every helper rule a re-authoring introduces); never replaces an upstream
   rule. `vocabulary-replaces-upstream`, blocking, otherwise.
@@ -175,9 +175,9 @@ A token whose interior the grammar addresses but the token-interior pass
 cannot structure is not a replacement cause: it is
 `token-interior-unstructurable` (§3), resolved by a patch naming the group
 and claimed like every resolving patch (§2). `'alias-shape'` is provoked by
-`alias-distributed`, `display-union-mixed`, or the four shape codes of §3;
-`'ambiguity'` by a parser-generation failure or a corpus divergence recorded
-in `expectTestFailures`. The provocation table records only codes the
+`alias-distributed`, `display-union-mixed`, or the four shape codes of §3.
+A witnessed cause is judged by its witnesses instead (authoring DSL spec
+§3.4). The provocation table records only codes the
 upstream compiles are observed to report. A cause whose provoking diagnostic
 is not among those fired is a mismatch and is reported as
 `rule-cause-mismatch`; a `reauthored` declaration on a name upstream does not
@@ -426,7 +426,7 @@ type ResolvedBy = { rule: string } | { patch: { ownerKind: string; path: string;
 ## 7. Out of scope
 
 - Fixing any of the shapes the census surfaces; each is its own work item.
-- The `expectTestFailures` list: it stays as the corpus-divergence record and
-  is only read here as the provocation for `'ambiguity'`.
+- The `expectTestFailures` list: it stays as the corpus-divergence record,
+  and nothing here reads it.
 - A cause vocabulary for `patches:` entries; the claim is the diagnostic
   code itself.

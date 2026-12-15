@@ -345,16 +345,16 @@ Inside a `rules:` callback or a replacing function:
 // Generated from bindings.scm and the vocabulary by `pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --write`. Do not edit.
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
-import { enrich, field, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
+import { enrich, field, lead, match, rename, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
 export const hash = '…';
-
-export const renames = { source_file: 'file', function_item: 'function_declaration' /* … */ };
 
 export default grammar(
 	enrich(sittir),
 	wire({
 		edits: {
+			function_item: { '.': rename('function_declaration') },
+			struct_item: { '.': rename('struct_declaration') },
 			attribute_item: { '2': field('content') },
 			parameters_elements: {
 				'.': lead('attributed_parameter', 'receiver', match('attributed_parameter', [match('self_parameter'), match('parameter', { name: [match('self')] }, 'receiver_parameter_declaration')]))
@@ -367,9 +367,9 @@ export default grammar(
 - **The staleness hash** is the named export `hash`. `assertBindingsFresh` reads it from there, never from the grammar config.
   - `compile` checks freshness before it evaluates the top layer. A stale layer then reports the regenerate command, not a missing site.
   - The hash covers bindings.scm and the vocabulary, not grammar.sittir.ts. A layer-1 change that moves a site is caught when the layer evaluates (`edit-site-missing`, and the alias check in §3.2) and by the regeneration drift check.
-- **The derived kind renames** are the named export `renames`, a map from each base kind to its bound name.
-  - They are data. No layer applies them, and they are not written as `rename` entries (§3.3).
-  - The inventory derives and reports them, as it does today.
+- **The derived kind renames are `rename` entries** (§3.3): each kind the bindings claim takes its bound name in the parser, as field names do ("Kind renames reach the parser", 2026-11-20). The layer exports no `renames` map.
+  - A rename the derivation refuses is reported by the inventory with its reason: a merge (onto an existing kind, or one another rename already gives), the start rule, a `factoryInline` kind, or a change of hiddenness.
+  - A variant the bindings claim takes its claim's name. A kind they don't claim keeps its base name, except a variant of a renamed kind, which follows its parent (§3.3).
 - **Paths are derived against layer 1's result.** The inventory derives every path there, and the existence and alias checks run when the layer evaluates, as today.
 - **The printer prints entries, never a record.**
 - **Splits stay off until the wiring plan's contextual-alias stage turns them on.** Until then the generator computes and reports split entries but does not print them. Today this switch is grammar.sittir.ts passing `splits: []`.
@@ -439,13 +439,14 @@ The "parser" column says whether tree-sitter sees the edit, or only the model do
 - appends a rule `to` with the kind's body;
 - rewrites every reference to the kind, in every rule and in `word`, `extras`, `externals`, `inline`, `supertypes`, `conflicts`, `precedences` and `reserved`;
 - leaves the old name as an unreachable blank rule, as a dead enrich mint is left;
+- carries down to the kind's variants: each takes the new name followed by its own label, at every level, unless the layer renames that variant itself (the user, 2026-12-15: "Cascade; a claim wins"). So `export_statement`'s rename reaches `export_statement_default_from_clause_from` through each level between them;
 - records the rename effect. The effect rewrites every kind name an inherited record holds, as a key or as a name, except in `stages`, which stays as recorded (§1.7). It also gives `renamedFrom`.
 
 It is refused with `rename-invalid` when:
 - the source is not a rule or an external;
 - the source is the start rule, which must stay first;
 - the rename flips hiddenness;
-- the grammar already has the target name. That makes it a merge, which an `alias` to the existing display declares (§3.2).
+- the grammar already has the target name, the target of a carried variant name included. That makes it a merge, which an `alias` to the existing display declares (§3.2).
 - the layer is the first. The first layer records no provenance, so a rename there could not give `renamedFrom`, and the conflict derivation would read its sources in first-layer names. The first grammar that needs a first-layer rename designs the mapping from first-layer names to upstream names.
 - the source is a `factoryInline` kind. `factoryInline` is metadata only sittir reads, and a rename does not rewrite it.
 

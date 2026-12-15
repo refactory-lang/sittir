@@ -46,6 +46,7 @@ describe('NodeMap back-pointer maps', () => {
 			conflicts: [],
 			precedences: [],
 			word: null,
+			wordMatcher: undefined,
 			references: []
 		};
 		const linked = linkPredicted(raw);
@@ -76,6 +77,7 @@ describe('NodeMap back-pointer maps', () => {
 			conflicts: [],
 			precedences: [],
 			word: null,
+			wordMatcher: undefined,
 			references: []
 		};
 		const linked = linkPredicted(raw);
