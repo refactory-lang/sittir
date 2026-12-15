@@ -335,7 +335,7 @@ The rest is Task 19, the next PR from master (the user, 2026-12-12: "Land the ga
 
 ### Task 19: The commented list's build, continued
 
-**Status:** Step 1 is done, and Step 2 lands B alone (the user, 2026-12-14: "Land B alone"): B is 735e1954b on `perf/commented-list-build`, measured by paired run 49414759338. The user picked "B + C, keep the ruling" on 2026-12-14, knowing that neither reaches object storage's time and that "the 1× placement" is designed separately (Steps 3 and 4). The task follows the deduplication PR (the user, 2026-12-12: "Land the gain, continue next"). Arena storage slower than object storage on any workflow is a defect (the user, 2026-11-09).
+**Status:** Step 1 is done, and Step 2 lands B alone (the user, 2026-12-14: "Land B alone"): B is 735e1954b on `perf/commented-list-build`, measured by paired run 49429299812. The user picked "B + C, keep the ruling" on 2026-12-14, knowing that neither reaches object storage's time and that "the 1× placement" is designed separately (Steps 3 and 4). The task follows the deduplication PR (the user, 2026-12-12: "Land the gain, continue next"). Arena storage slower than object storage on any workflow is a defect (the user, 2026-11-09).
 
 After Task 18, arena's build of Task 17's list is about 6× object storage's at every N, as on master (×5.8 to ×6.6 at 800 to 6,400 items on the PR's paired session at `c0164ff7d`). A profile of 120 such builds before Task 18's Step 4 (882 ms with the coercion both storages share) names what is left past that step's 154 ms:
 
@@ -356,15 +356,17 @@ One site of Task 18 Step 4's second fill stays, outside this list's build (not m
   | option | estimate |
   |---|---|
   | A. items filled lazily | ×5.0 |
-  | B. the holder's own site and the head of its side rows read once per build, not once per leaf | ×5.5 |
+  | B. the head of the holder's side rows read once per leaf, not about five times (as built: Step 2) | ×5.5 estimated; ×4.8 to ×5.2 measured |
   | C. site rows written and held in one pass | ×5.7 |
   | D. the rebuild's owner view seeded | none on this row |
-  | B + C (picked) | ×5.0 |
+  | B + C (picked; B lands alone) | ×5.0 estimated; B alone ×4.8 to ×5.2 measured |
   | A + B + C | **×3.8** |
 
   ×5.0 is the sum of B's and C's savings; the question the user answered said ×4.6. A stays out, so the 2026-10-29 ruling on a list's own elements stands.
-- [ ] **Step 2: B,** red first, with no cost on any path that has no comments. The paired session shows the commented list's build faster than master's arena and no other row worse. This step doesn't have to reach 1×. B reads the head of the holder's side rows once per leaf, not once per build, so that a side written between two leaves is seen. C stays out. Written literally it saves about 1–2%. Its sharing form, C′, holds the read's row run in the built record instead of copying it, and so keeps the read's chunk alive. With one built leaf taken from a parse of 6,400 commented rust items, held after the parse's release: 449,632 bytes of chunks with B, 525,928 with B and C′. Both come back to 4,776 bytes once the built leaf is released too.
-- [ ] **Step 3: A design note for the 1× placement,** right after Step 2 and before Task 16, because the row is still a defect. Arena writes a cell and copies each leaf's comment sides where object storage keeps a reference. The option to cost first is a placement that reads the sides through from the read's holder at render (not checked). The note also settles what a built record keeps alive of the read it came from: with B, one built leaf with a comment keeps 449,632 bytes of the read's chunks after the read's release, because its copied comment cell is a record in the read's chunk (master's figure not checked). C′'s row sharing is weighed there, against that retention. The user picks.
+- [x] **Step 2: B,** red first, with no cost on any path that has no comments. The paired session shows the commented list's build faster than master's arena and no other row worse. This step doesn't have to reach 1×. B reads the head of the holder's side rows once per leaf, not once per build, so that a side written between two leaves is seen. C stays out. Written literally it saves about 1–2%. Its sharing form, C′, holds the read's row run in the built record instead of copying it, and so keeps the read's chunk alive. With one built leaf taken from a parse of 6,400 commented rust items, held after the parse's release: 449,632 bytes of chunks with B, 525,928 with B and C′. Both come back to 4,776 bytes once the built leaf is released too.
+
+  On paired run 49429299812 (ARM64, B at 735e1954b against master `2da1cb8c7`), arena's build is ×0.839, ×0.803, ×0.747 and ×0.786 master's arena at 800, 1,600, 3,200 and 6,400 items: faster at the first three, and equal at 6,400 within that row's A/A floor of 0.401. The render is equal at every N, and object storage's rows are equal or inconclusive. Arena's build is now ×5.1, ×4.8, ×5.1 and ×5.2 object storage's (2.28 against 0.46 ms at 800 items, 17.37 against 3.25 ms at 6,400). A test pins a side written between two leaves of the same holder in one record; it is red under a per-record cache of the read's replaced ranges.
+- [ ] **Step 3: A design note for the 1× placement,** right after Step 2 and before Task 16, because the row is still a defect. Arena writes a cell and copies each leaf's comment sides where object storage keeps a reference. The option to cost first is a placement that reads the sides through from the read's holder at render (not checked). The note also settles what a built record keeps alive of the read it came from: with B, one built leaf with a comment keeps 449,632 bytes of the read's chunks after the read's release, because its copied comment cell is a record in the read's chunk; master's figure is the same, so B doesn't change it. C′'s row sharing is weighed there, against that retention. The user picks.
 - [ ] **Step 4:** follow the pick, red first, on Task 17's row: arena's build at most 1× object storage's within the A/A floor at every N.
 
 ### Task 20: The read's finish
