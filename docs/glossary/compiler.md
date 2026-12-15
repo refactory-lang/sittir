@@ -7552,7 +7552,9 @@ among them, are still nodes. Each stage is canonicalized on its own, so the raw 
 `undefined` when the grammar has no word rule or the rule is not one regex. Link reads it into
 `LinkedGrammar::wordMatcher` and every later phase carries it on; the rule-causes judge reads it to decide which texts
 the word reads (`diagnostics/rule-causes.ts::derivesForm`). Enrich compiles its own from the base it enriches
-(`dsl/enrich.ts::ENRICH_WORD_MATCHER_KEY`), which no evaluated grammar carries.
+(`dsl/enrich.ts::ENRICH_WORD_MATCHER_KEY`), which no evaluated grammar carries. The two are separate facts, the base's
+word rule and the authored grammar's, which the config may reauthor; the word-matcher pin test holds them equal, so a
+config that changes the word's language fails it.
 
 ### `packages/codegen/src/compiler/simplify.ts::UniversalShapeCtx`
 
