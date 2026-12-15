@@ -7517,276 +7517,6 @@ function wrapImaginaryLiteralArm9Arm3$with(node: Held, setter: string, args: rea
 	throw new Error(`imaginary_literal_arm9_arm3 has no $with.${setter}`);
 }
 
-export function wrapRuneLiteralArm1(data: T.RuneLiteralArm1, tree: TreeHandle): T.RuneLiteralArm1.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.RuneLiteralArm1 as const,
-		$with: undefined as unknown as object,
-		content: O.objectRuneLiteralArm1$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapRuneLiteralArm1$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectRuneLiteralArm1$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.RuneLiteralArm1.Parsed;
-}
-function wrapRuneLiteralArm1$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.RuneLiteralArm1;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.RuneLiteralArm1['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapRuneLiteralArm1(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.RuneLiteralArm1, 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`rune_literal_arm1 has no $with.${setter}`);
-}
-
-export function wrapRuneLiteralArm2Arm1(data: T.RuneLiteralArm2Arm1, tree: TreeHandle): T.RuneLiteralArm2Arm1.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.RuneLiteralArm2Arm1 as const,
-		$with: undefined as unknown as object,
-		content: O.objectRuneLiteralArm2Arm1$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapRuneLiteralArm2Arm1$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectRuneLiteralArm2Arm1$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.RuneLiteralArm2Arm1.Parsed;
-}
-function wrapRuneLiteralArm2Arm1$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.RuneLiteralArm2Arm1;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.RuneLiteralArm2Arm1['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapRuneLiteralArm2Arm1(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.RuneLiteralArm2Arm1, 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`rune_literal_arm2_arm1 has no $with.${setter}`);
-}
-
-export function wrapRuneLiteralArm2Arm2(data: T.RuneLiteralArm2Arm2, tree: TreeHandle): T.RuneLiteralArm2Arm2.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.RuneLiteralArm2Arm2 as const,
-		$with: undefined as unknown as object,
-		content: O.objectRuneLiteralArm2Arm2$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapRuneLiteralArm2Arm2$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectRuneLiteralArm2Arm2$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.RuneLiteralArm2Arm2.Parsed;
-}
-function wrapRuneLiteralArm2Arm2$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.RuneLiteralArm2Arm2;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.RuneLiteralArm2Arm2['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapRuneLiteralArm2Arm2(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.RuneLiteralArm2Arm2, 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`rune_literal_arm2_arm2 has no $with.${setter}`);
-}
-
-export function wrapRuneLiteralArm2Arm3(data: T.RuneLiteralArm2Arm3, tree: TreeHandle): T.RuneLiteralArm2Arm3.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.RuneLiteralArm2Arm3 as const,
-		$with: undefined as unknown as object,
-		content: O.objectRuneLiteralArm2Arm3$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapRuneLiteralArm2Arm3$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectRuneLiteralArm2Arm3$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.RuneLiteralArm2Arm3.Parsed;
-}
-function wrapRuneLiteralArm2Arm3$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.RuneLiteralArm2Arm3;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.RuneLiteralArm2Arm3['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapRuneLiteralArm2Arm3(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.RuneLiteralArm2Arm3, 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`rune_literal_arm2_arm3 has no $with.${setter}`);
-}
-
-export function wrapRuneLiteralArm2Arm4(data: T.RuneLiteralArm2Arm4, tree: TreeHandle): T.RuneLiteralArm2Arm4.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.RuneLiteralArm2Arm4 as const,
-		$with: undefined as unknown as object,
-		content: O.objectRuneLiteralArm2Arm4$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapRuneLiteralArm2Arm4$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectRuneLiteralArm2Arm4$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.RuneLiteralArm2Arm4.Parsed;
-}
-function wrapRuneLiteralArm2Arm4$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.RuneLiteralArm2Arm4;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.RuneLiteralArm2Arm4['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapRuneLiteralArm2Arm4(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.RuneLiteralArm2Arm4, 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`rune_literal_arm2_arm4 has no $with.${setter}`);
-}
-
-export function wrapRuneLiteralArm2Arm5(data: T.RuneLiteralArm2Arm5, tree: TreeHandle): T.RuneLiteralArm2Arm5.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.RuneLiteralArm2Arm5 as const,
-		$with: undefined as unknown as object,
-		content: O.objectRuneLiteralArm2Arm5$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapRuneLiteralArm2Arm5$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectRuneLiteralArm2Arm5$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.RuneLiteralArm2Arm5.Parsed;
-}
-function wrapRuneLiteralArm2Arm5$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.RuneLiteralArm2Arm5;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.RuneLiteralArm2Arm5['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapRuneLiteralArm2Arm5(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.RuneLiteralArm2Arm5, 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`rune_literal_arm2_arm5 has no $with.${setter}`);
-}
-
 export function wrapCommentArm1(data: T.CommentArm1, tree: TreeHandle): T.CommentArm1.Parsed {
 	const handle = currentHandle();
 	const node = {
@@ -10494,6 +10224,291 @@ function wrapChannelTypeReceiveOnly$with(node: Held, setter: string, args: reado
 			);
 	}
 	throw new Error(`channel_type_receive_only has no $with.${setter}`);
+}
+
+export function wrapRuneLiteralPlain(data: T.RuneLiteralPlain, tree: TreeHandle): T.RuneLiteralPlain.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.RuneLiteralPlain as const,
+		$with: undefined as unknown as object,
+		content: O.objectRuneLiteralPlain$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapRuneLiteralPlain$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: O.objectRuneLiteralPlain$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.RuneLiteralPlain.Parsed;
+}
+function wrapRuneLiteralPlain$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.RuneLiteralPlain;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.RuneLiteralPlain['_content']>) =>
+				rebuilt(node, handle, () =>
+					wrapRuneLiteralPlain(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.RuneLiteralPlain, 'content', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`rune_literal_plain has no $with.${setter}`);
+}
+
+export function wrapRuneLiteralEscapedHexByte(
+	data: T.RuneLiteralEscapedHexByte,
+	tree: TreeHandle
+): T.RuneLiteralEscapedHexByte.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.RuneLiteralEscapedHexByte as const,
+		$with: undefined as unknown as object,
+		content: O.objectRuneLiteralEscapedHexByte$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapRuneLiteralEscapedHexByte$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: O.objectRuneLiteralEscapedHexByte$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.RuneLiteralEscapedHexByte.Parsed;
+}
+function wrapRuneLiteralEscapedHexByte$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.RuneLiteralEscapedHexByte;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.RuneLiteralEscapedHexByte['_content']>) =>
+				rebuilt(node, handle, () =>
+					wrapRuneLiteralEscapedHexByte(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.RuneLiteralEscapedHexByte, 'content', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`rune_literal_escaped_hex_byte has no $with.${setter}`);
+}
+
+export function wrapRuneLiteralEscapedOctalByte(
+	data: T.RuneLiteralEscapedOctalByte,
+	tree: TreeHandle
+): T.RuneLiteralEscapedOctalByte.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.RuneLiteralEscapedOctalByte as const,
+		$with: undefined as unknown as object,
+		content: O.objectRuneLiteralEscapedOctalByte$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapRuneLiteralEscapedOctalByte$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: O.objectRuneLiteralEscapedOctalByte$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.RuneLiteralEscapedOctalByte.Parsed;
+}
+function wrapRuneLiteralEscapedOctalByte$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.RuneLiteralEscapedOctalByte;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.RuneLiteralEscapedOctalByte['_content']>) =>
+				rebuilt(node, handle, () =>
+					wrapRuneLiteralEscapedOctalByte(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.RuneLiteralEscapedOctalByte, 'content', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`rune_literal_escaped_octal_byte has no $with.${setter}`);
+}
+
+export function wrapRuneLiteralEscapedLittleU(
+	data: T.RuneLiteralEscapedLittleU,
+	tree: TreeHandle
+): T.RuneLiteralEscapedLittleU.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.RuneLiteralEscapedLittleU as const,
+		$with: undefined as unknown as object,
+		content: O.objectRuneLiteralEscapedLittleU$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapRuneLiteralEscapedLittleU$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: O.objectRuneLiteralEscapedLittleU$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.RuneLiteralEscapedLittleU.Parsed;
+}
+function wrapRuneLiteralEscapedLittleU$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.RuneLiteralEscapedLittleU;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.RuneLiteralEscapedLittleU['_content']>) =>
+				rebuilt(node, handle, () =>
+					wrapRuneLiteralEscapedLittleU(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.RuneLiteralEscapedLittleU, 'content', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`rune_literal_escaped_little_u has no $with.${setter}`);
+}
+
+export function wrapRuneLiteralEscapedBigU(
+	data: T.RuneLiteralEscapedBigU,
+	tree: TreeHandle
+): T.RuneLiteralEscapedBigU.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.RuneLiteralEscapedBigU as const,
+		$with: undefined as unknown as object,
+		content: O.objectRuneLiteralEscapedBigU$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapRuneLiteralEscapedBigU$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: O.objectRuneLiteralEscapedBigU$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.RuneLiteralEscapedBigU.Parsed;
+}
+function wrapRuneLiteralEscapedBigU$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.RuneLiteralEscapedBigU;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.RuneLiteralEscapedBigU['_content']>) =>
+				rebuilt(node, handle, () =>
+					wrapRuneLiteralEscapedBigU(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.RuneLiteralEscapedBigU, 'content', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`rune_literal_escaped_big_u has no $with.${setter}`);
+}
+
+export function wrapRuneLiteralEscapedChar(
+	data: T.RuneLiteralEscapedChar,
+	tree: TreeHandle
+): T.RuneLiteralEscapedChar.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.RuneLiteralEscapedChar as const,
+		$with: undefined as unknown as object,
+		content: O.objectRuneLiteralEscapedChar$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapRuneLiteralEscapedChar$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: O.objectRuneLiteralEscapedChar$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.RuneLiteralEscapedChar.Parsed;
+}
+function wrapRuneLiteralEscapedChar$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.RuneLiteralEscapedChar;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.RuneLiteralEscapedChar['_content']>) =>
+				rebuilt(node, handle, () =>
+					wrapRuneLiteralEscapedChar(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.RuneLiteralEscapedChar, 'content', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`rune_literal_escaped_char has no $with.${setter}`);
 }
 
 export function wrapTypeConstraint(data: T.TypeConstraint, tree: TreeHandle): T.TypeConstraint.Parsed {
@@ -14535,186 +14550,6 @@ function viewImaginaryLiteralArm9Arm3(data: RecordPosition, tree: TreeHandle): T
 	return node as unknown as T.ImaginaryLiteralArm9Arm3.Parsed;
 }
 
-function viewRuneLiteralArm1$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
-}
-function viewRuneLiteralArm1(data: RecordPosition, tree: TreeHandle): T.RuneLiteralArm1.Parsed {
-	const node = {
-		$type: TSKindId.RuneLiteralArm1 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		$verbatim: undefined as string | undefined,
-		content: viewRuneLiteralArm1$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
-	return node as unknown as T.RuneLiteralArm1.Parsed;
-}
-
-function viewRuneLiteralArm2Arm1$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
-}
-function viewRuneLiteralArm2Arm1(data: RecordPosition, tree: TreeHandle): T.RuneLiteralArm2Arm1.Parsed {
-	const node = {
-		$type: TSKindId.RuneLiteralArm2Arm1 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		$verbatim: undefined as string | undefined,
-		content: viewRuneLiteralArm2Arm1$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
-	return node as unknown as T.RuneLiteralArm2Arm1.Parsed;
-}
-
-function viewRuneLiteralArm2Arm2$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
-}
-function viewRuneLiteralArm2Arm2(data: RecordPosition, tree: TreeHandle): T.RuneLiteralArm2Arm2.Parsed {
-	const node = {
-		$type: TSKindId.RuneLiteralArm2Arm2 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		$verbatim: undefined as string | undefined,
-		content: viewRuneLiteralArm2Arm2$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
-	return node as unknown as T.RuneLiteralArm2Arm2.Parsed;
-}
-
-function viewRuneLiteralArm2Arm3$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
-}
-function viewRuneLiteralArm2Arm3(data: RecordPosition, tree: TreeHandle): T.RuneLiteralArm2Arm3.Parsed {
-	const node = {
-		$type: TSKindId.RuneLiteralArm2Arm3 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		$verbatim: undefined as string | undefined,
-		content: viewRuneLiteralArm2Arm3$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
-	return node as unknown as T.RuneLiteralArm2Arm3.Parsed;
-}
-
-function viewRuneLiteralArm2Arm4$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2);
-}
-function viewRuneLiteralArm2Arm4(data: RecordPosition, tree: TreeHandle): T.RuneLiteralArm2Arm4.Parsed {
-	const node = {
-		$type: TSKindId.RuneLiteralArm2Arm4 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		$verbatim: undefined as string | undefined,
-		content: viewRuneLiteralArm2Arm4$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
-	return node as unknown as T.RuneLiteralArm2Arm4.Parsed;
-}
-
-function viewRuneLiteralArm2Arm5$content(this: RecordHandle) {
-	return viewSlot<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>(this, 2);
-}
-function viewRuneLiteralArm2Arm5(data: RecordPosition, tree: TreeHandle): T.RuneLiteralArm2Arm5.Parsed {
-	const node = {
-		$type: TSKindId.RuneLiteralArm2Arm5 as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		$verbatim: undefined as string | undefined,
-		content: viewRuneLiteralArm2Arm5$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 3);
-	return node as unknown as T.RuneLiteralArm2Arm5.Parsed;
-}
-
 function viewCommentArm1$content(this: RecordHandle) {
 	return viewSlot<string>(this, 2);
 }
@@ -16262,6 +16097,186 @@ function viewChannelTypeReceiveOnly(data: RecordPosition, tree: TreeHandle): T.C
 	return node as unknown as T.ChannelTypeReceiveOnly.Parsed;
 }
 
+function viewRuneLiteralPlain$content(this: RecordHandle) {
+	return viewSlot<string>(this, 2);
+}
+function viewRuneLiteralPlain(data: RecordPosition, tree: TreeHandle): T.RuneLiteralPlain.Parsed {
+	const node = {
+		$type: TSKindId.RuneLiteralPlain as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		$verbatim: undefined as string | undefined,
+		content: viewRuneLiteralPlain$content,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { content: $with$content, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	return node as unknown as T.RuneLiteralPlain.Parsed;
+}
+
+function viewRuneLiteralEscapedHexByte$content(this: RecordHandle) {
+	return viewSlot<string>(this, 2);
+}
+function viewRuneLiteralEscapedHexByte(data: RecordPosition, tree: TreeHandle): T.RuneLiteralEscapedHexByte.Parsed {
+	const node = {
+		$type: TSKindId.RuneLiteralEscapedHexByte as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		$verbatim: undefined as string | undefined,
+		content: viewRuneLiteralEscapedHexByte$content,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { content: $with$content, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	return node as unknown as T.RuneLiteralEscapedHexByte.Parsed;
+}
+
+function viewRuneLiteralEscapedOctalByte$content(this: RecordHandle) {
+	return viewSlot<string>(this, 2);
+}
+function viewRuneLiteralEscapedOctalByte(data: RecordPosition, tree: TreeHandle): T.RuneLiteralEscapedOctalByte.Parsed {
+	const node = {
+		$type: TSKindId.RuneLiteralEscapedOctalByte as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		$verbatim: undefined as string | undefined,
+		content: viewRuneLiteralEscapedOctalByte$content,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { content: $with$content, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	return node as unknown as T.RuneLiteralEscapedOctalByte.Parsed;
+}
+
+function viewRuneLiteralEscapedLittleU$content(this: RecordHandle) {
+	return viewSlot<string>(this, 2);
+}
+function viewRuneLiteralEscapedLittleU(data: RecordPosition, tree: TreeHandle): T.RuneLiteralEscapedLittleU.Parsed {
+	const node = {
+		$type: TSKindId.RuneLiteralEscapedLittleU as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		$verbatim: undefined as string | undefined,
+		content: viewRuneLiteralEscapedLittleU$content,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { content: $with$content, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	return node as unknown as T.RuneLiteralEscapedLittleU.Parsed;
+}
+
+function viewRuneLiteralEscapedBigU$content(this: RecordHandle) {
+	return viewSlot<string>(this, 2);
+}
+function viewRuneLiteralEscapedBigU(data: RecordPosition, tree: TreeHandle): T.RuneLiteralEscapedBigU.Parsed {
+	const node = {
+		$type: TSKindId.RuneLiteralEscapedBigU as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		$verbatim: undefined as string | undefined,
+		content: viewRuneLiteralEscapedBigU$content,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { content: $with$content, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	return node as unknown as T.RuneLiteralEscapedBigU.Parsed;
+}
+
+function viewRuneLiteralEscapedChar$content(this: RecordHandle) {
+	return viewSlot<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>(this, 2);
+}
+function viewRuneLiteralEscapedChar(data: RecordPosition, tree: TreeHandle): T.RuneLiteralEscapedChar.Parsed {
+	const node = {
+		$type: TSKindId.RuneLiteralEscapedChar as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		$verbatim: undefined as string | undefined,
+		content: viewRuneLiteralEscapedChar$content,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { content: $with$content, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	return node as unknown as T.RuneLiteralEscapedChar.Parsed;
+}
+
 function viewTypeConstraint$types(this: RecordHandle) {
 	return viewSlots<T.Type>(this, 2, true);
 }
@@ -16696,12 +16711,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 		wrapImaginaryLiteralArm9Arm2(d as unknown as T.ImaginaryLiteralArm9Arm2, t),
 	[TSKindId.ImaginaryLiteralArm9Arm3]: (d, t) =>
 		wrapImaginaryLiteralArm9Arm3(d as unknown as T.ImaginaryLiteralArm9Arm3, t),
-	[TSKindId.RuneLiteralArm1]: (d, t) => wrapRuneLiteralArm1(d as unknown as T.RuneLiteralArm1, t),
-	[TSKindId.RuneLiteralArm2Arm1]: (d, t) => wrapRuneLiteralArm2Arm1(d as unknown as T.RuneLiteralArm2Arm1, t),
-	[TSKindId.RuneLiteralArm2Arm2]: (d, t) => wrapRuneLiteralArm2Arm2(d as unknown as T.RuneLiteralArm2Arm2, t),
-	[TSKindId.RuneLiteralArm2Arm3]: (d, t) => wrapRuneLiteralArm2Arm3(d as unknown as T.RuneLiteralArm2Arm3, t),
-	[TSKindId.RuneLiteralArm2Arm4]: (d, t) => wrapRuneLiteralArm2Arm4(d as unknown as T.RuneLiteralArm2Arm4, t),
-	[TSKindId.RuneLiteralArm2Arm5]: (d, t) => wrapRuneLiteralArm2Arm5(d as unknown as T.RuneLiteralArm2Arm5, t),
 	[TSKindId.CommentArm1]: (d, t) => wrapCommentArm1(d as unknown as T.CommentArm1, t),
 	[TSKindId.CommentArm2]: (d, t) => wrapCommentArm2(d as unknown as T.CommentArm2, t),
 	[TSKindId.SourceFileArm1]: (d, t) => wrapSourceFileArm1(d as unknown as T.SourceFileArm1, t),
@@ -16740,6 +16749,15 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 		wrapChannelTypeBidirectional(d as unknown as T.ChannelTypeBidirectional, t),
 	[TSKindId.ChannelTypeSendOnly]: (d, t) => wrapChannelTypeSendOnly(d as unknown as T.ChannelTypeSendOnly, t),
 	[TSKindId.ChannelTypeReceiveOnly]: (d, t) => wrapChannelTypeReceiveOnly(d as unknown as T.ChannelTypeReceiveOnly, t),
+	[TSKindId.RuneLiteralPlain]: (d, t) => wrapRuneLiteralPlain(d as unknown as T.RuneLiteralPlain, t),
+	[TSKindId.RuneLiteralEscapedHexByte]: (d, t) =>
+		wrapRuneLiteralEscapedHexByte(d as unknown as T.RuneLiteralEscapedHexByte, t),
+	[TSKindId.RuneLiteralEscapedOctalByte]: (d, t) =>
+		wrapRuneLiteralEscapedOctalByte(d as unknown as T.RuneLiteralEscapedOctalByte, t),
+	[TSKindId.RuneLiteralEscapedLittleU]: (d, t) =>
+		wrapRuneLiteralEscapedLittleU(d as unknown as T.RuneLiteralEscapedLittleU, t),
+	[TSKindId.RuneLiteralEscapedBigU]: (d, t) => wrapRuneLiteralEscapedBigU(d as unknown as T.RuneLiteralEscapedBigU, t),
+	[TSKindId.RuneLiteralEscapedChar]: (d, t) => wrapRuneLiteralEscapedChar(d as unknown as T.RuneLiteralEscapedChar, t),
 	[TSKindId.TypeConstraint]: (d, t) => wrapTypeConstraint(d as unknown as T.TypeConstraint, t),
 	[TSKindId.SourceFileText]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.Identifier]: (d, t) => wrapLeaf(d, t),
@@ -16863,12 +16881,6 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ImaginaryLiteralArm9Arm1]: viewImaginaryLiteralArm9Arm1,
 	[TSKindId.ImaginaryLiteralArm9Arm2]: viewImaginaryLiteralArm9Arm2,
 	[TSKindId.ImaginaryLiteralArm9Arm3]: viewImaginaryLiteralArm9Arm3,
-	[TSKindId.RuneLiteralArm1]: viewRuneLiteralArm1,
-	[TSKindId.RuneLiteralArm2Arm1]: viewRuneLiteralArm2Arm1,
-	[TSKindId.RuneLiteralArm2Arm2]: viewRuneLiteralArm2Arm2,
-	[TSKindId.RuneLiteralArm2Arm3]: viewRuneLiteralArm2Arm3,
-	[TSKindId.RuneLiteralArm2Arm4]: viewRuneLiteralArm2Arm4,
-	[TSKindId.RuneLiteralArm2Arm5]: viewRuneLiteralArm2Arm5,
 	[TSKindId.CommentArm1]: viewCommentArm1,
 	[TSKindId.CommentArm2]: viewCommentArm2,
 	[TSKindId.SourceFileArm1]: viewSourceFileArm1,
@@ -16902,6 +16914,12 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ChannelTypeBidirectional]: viewChannelTypeBidirectional,
 	[TSKindId.ChannelTypeSendOnly]: viewChannelTypeSendOnly,
 	[TSKindId.ChannelTypeReceiveOnly]: viewChannelTypeReceiveOnly,
+	[TSKindId.RuneLiteralPlain]: viewRuneLiteralPlain,
+	[TSKindId.RuneLiteralEscapedHexByte]: viewRuneLiteralEscapedHexByte,
+	[TSKindId.RuneLiteralEscapedOctalByte]: viewRuneLiteralEscapedOctalByte,
+	[TSKindId.RuneLiteralEscapedLittleU]: viewRuneLiteralEscapedLittleU,
+	[TSKindId.RuneLiteralEscapedBigU]: viewRuneLiteralEscapedBigU,
+	[TSKindId.RuneLiteralEscapedChar]: viewRuneLiteralEscapedChar,
 	[TSKindId.TypeConstraint]: viewTypeConstraint
 };
 

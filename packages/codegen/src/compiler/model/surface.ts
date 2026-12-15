@@ -1,6 +1,6 @@
 import type { GeneratedIdTables } from '../../dsl/symbol-table.ts';
 import type { NodeMap } from '../types.ts';
-import { isAuthoredCompound, isNodeRef, storageKindOfValue, storageNodeOf, type AssembledNode, type AssembledNonterminal, type PassFacts, type SlotFactoryFacts, type NodeOrTerminal } from './node-map.ts';
+import { canonicalSeparatedListField, isAuthoredCompound, isNodeRef, storageKindOfValue, storageNodeOf, type AssembledNode, type AssembledNonterminal, type PassFacts, type SlotFactoryFacts, type NodeOrTerminal } from './node-map.ts';
 import { buildFactoryMap, type FactoryMapData } from './factory-map.ts';
 import { collectPolymorphWires } from './polymorphs.ts';
 import { shownAsOf, spelledSeat } from './node-model.ts';
@@ -110,9 +110,8 @@ function stampValueSeats(nodes: Iterable<AssembledNode>, seatAt: SeatAt): void {
 
 function elementSeatsOf(node: AssembledNode, seatAt: SeatAt): readonly Seat[] | undefined {
 	if (node.modelType !== 'list') return undefined;
-	const slot = node.slots.find((f) => f.arity === 'many') ?? node.slots[0];
-	if (slot === undefined) return undefined;
-	const seats = node.elements.flatMap((value) => seatAt(node, slot, value) ?? []);
+	const slot = canonicalSeparatedListField(node);
+	const seats = slot.values.flatMap((value) => seatAt(node, slot, value) ?? []);
 	return seats.length === 0 ? undefined : seats;
 }
 

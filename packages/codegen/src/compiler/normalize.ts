@@ -363,6 +363,7 @@ export function normalizeGrammar(linked: LinkedGrammar, ctx?: NormalizeCtx): Sim
 		references: linked.references,
 		linkedRules: linked.rules,
 		externals: linked.externals,
+		evaluateSynthesized: linked.evaluateSynthesized,
 		extras: linked.extras,
 		nodelessExtrasRun: linked.nodelessExtrasRun,
 		lineEndings: linked.lineEndings,

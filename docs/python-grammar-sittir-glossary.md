@@ -732,6 +732,8 @@ shrinks.
   re-authored shape (without it `emitFieldCarryingFactory` throws on the
   optional-delimiter `argument` field of `print_statement_arm1`). missing detector: 'alias-shape' ← an alias spanning part of a seq, or a restructure that changes the parse.
 
+The `portable-kind-unclaimed` floor: the kinds a route seats that no claim or container reads, so a portable read of one carries the raw node. The floor only shrinks: once a claim reads a kind, its entry matches nothing, and generation stops until the entry goes. `key_value_pattern` (`case {"k": v}`) leaves when a claim reads it. `as_pattern` leaves when a patch confines it to with items: tree-sitter reads `x = a as b` and `print(a as b)`, which python rejects, so it is seated at every expression route.
+
 ### `tuple_pattern` (`packages/python/grammar.sittir.ts`)
 
 The `semantic-gap` override uses `edit(original, …)` to replace only the optional middle of the upstream sequence. A singleton pattern requires its comma and builds as `(x,)`. The parser rejects `(x) = y`, per the maintainer's #550 decision; it still accepts empty and multi-element tuple patterns. The upstream witness records that `(x) = y` binds the whole value, rather than unpacking a tuple. Tuple expressions reuse the same element construction in `_tuple_elements`, with their existing separate `parenthesized_expression` kind.

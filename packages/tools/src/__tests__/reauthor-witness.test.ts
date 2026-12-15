@@ -15,8 +15,9 @@ interface WitnessCase {
 
 const cases: WitnessCase[] = [];
 for (const grammar of await invoke('grammars', 'allGrammars')) {
-	const { ruleCauses = {} } = await evaluateGrammar(grammar);
-	for (const [rule, declaration] of Object.entries(ruleCauses)) {
+	const { ruleCauses = {}, reservedCauses = {} } = await evaluateGrammar(grammar);
+	const declared = [...Object.entries(ruleCauses), ...Object.entries(reservedCauses).map(([set, declaration]) => [`reserved:${set}`, declaration] as const)];
+	for (const [rule, declaration] of declared) {
 		if (declaration.kind !== 'reauthored') continue;
 		for (const { cause, witnesses = [] } of declaration.causes)
 			for (const witness of witnesses) {
@@ -32,7 +33,8 @@ const SENTINELS: Readonly<Record<string, readonly [string, string]>> = {
 	typescript: ['let sittirBefore = 0;\n', 'let sittirAfter = 0;\n'],
 	python: ['sittir_before = 0\n', 'sittir_after = 0\n'],
 	rust: ['fn sittir_before() {}\n', 'fn sittir_after() {}\n'],
-	java: ['class SittirBefore {}\n', 'class SittirAfter {}\n']
+	java: ['class SittirBefore {}\n', 'class SittirAfter {}\n'],
+	csharp: ['class SittirBefore {}\n', 'class SittirAfter {}\n']
 };
 
 function nodesOf(root: TSNode): TSNode[] {

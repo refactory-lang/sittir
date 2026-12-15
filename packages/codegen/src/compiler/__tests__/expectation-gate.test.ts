@@ -3,6 +3,9 @@ import { diagnoseGrammar } from '../compile.ts';
 import { surfaceDiagnosis } from '../../emitters/surface/diagnostics.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { predictedIdTablesOf } from '../../dsl/symbol-table.ts';
+import { staleExpectEntries } from '../diagnostics/grammar-diagnostics.ts';
+import { PICK_DIAGNOSTIC_CODES } from '../../types/diagnostics.ts';
+import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 
 const UPSTREAM = {
 	extras: '/\\s/',
@@ -47,5 +50,18 @@ describe('the generation gate and expectDiagnostics', () => {
 		expect(diagnosis.blocked).toEqual([
 			expect.objectContaining({ code: 'expect-diagnostics-stale', ownerKind: 'pair', details: { code: 'unclassifiable-shape' } })
 		]);
+	}, 60_000);
+
+	it("leaves an entry of a code the portable table raises to the table's own gate", async () => {
+		const diagnosis = surfaceDiagnosis(await diagnose(["expectDiagnostics: { 'portable-kind-unclaimed': ['pair'] }", ['storagename-collision']]));
+		expect(diagnosis.blocked).toEqual([]);
+	}, 60_000);
+
+	it("judges an entry of a portable code stale at the table's gate when the table raises no record for it", async () => {
+		const evaluated = await evaluateTempGrammar(UPSTREAM, "expectDiagnostics: { 'portable-kind-unclaimed': ['pair'] }");
+		const portable = (code: string): boolean => (PICK_DIAGNOSTIC_CODES as readonly string[]).includes(code);
+		const raised: GrammarDiagnostic = { scope: 'grammar', grammar: 'demo', code: 'portable-kind-unclaimed', severity: 'error', canProceed: false, ownerKind: 'pair', message: '' };
+		expect(staleExpectEntries(evaluated, [raised], portable)).toEqual([]);
+		expect(staleExpectEntries(evaluated, [], portable)).toEqual([expect.objectContaining({ code: 'expect-diagnostics-stale', ownerKind: 'pair', details: { code: 'portable-kind-unclaimed' } })]);
 	}, 60_000);
 });

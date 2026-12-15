@@ -60,6 +60,7 @@ export interface ClaimFact {
 	readonly template?: TemplateFact;
 	readonly match?: LeadMatch;
 	readonly value?: boolean | number;
+	readonly part?: string;
 	readonly token?: string;
 }
 
@@ -161,6 +162,8 @@ export interface ModelNode {
 	readonly layout: boolean;
 	readonly seated: boolean;
 	readonly anon: boolean;
+	readonly hidden: boolean;
+	readonly clone: boolean;
 	readonly slots: readonly ModelSlot[];
 	readonly subtypes: readonly string[];
 	readonly defaultSubtype: string | null;
@@ -184,6 +187,7 @@ export interface ModelList {
 	readonly trailing: ListDelimiter;
 	readonly separator?: string;
 	readonly singleElementNeedsTrailing?: true;
+	readonly singleElementNoTrailingKinds?: readonly string[];
 }
 
 export const isFixedText = (node: ModelNode | undefined): node is ModelNode & { readonly text: string } =>

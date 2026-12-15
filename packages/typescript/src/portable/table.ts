@@ -281,6 +281,18 @@ export const build: PortableBuildTable = {
 		usingDeclaration: ['terminator'],
 		variableDeclaration: ['terminator']
 	},
+	branches: {
+		numberFloatLeadingPoint: {
+			keys: ['exponentSign', 'exponent'],
+			needed: ['exponent'],
+			options: ['marker']
+		},
+		numberFloatPoint: {
+			keys: ['exponentSign', 'exponent'],
+			needed: ['exponent'],
+			options: ['marker']
+		}
+	},
 	paths: {
 		'attribute.call': {
 			root: true,
@@ -1583,7 +1595,8 @@ export const build: PortableBuildTable = {
 										{
 											builder: 'namedImports',
 											key: 'importSpecifiers',
-											optional: true
+											optional: true,
+											kind: 203
 										},
 										{
 											builder: 'importSpecifiers',
@@ -35143,8 +35156,7 @@ export const build: PortableBuildTable = {
 						[316, 'name'],
 						[317, 'name'],
 						[319, 'value'],
-						[320, 'qualifier'],
-						[245, 'qualifier']
+						[320, 'qualifier']
 					]
 				},
 				{
@@ -35744,7 +35756,8 @@ export const build: PortableBuildTable = {
 				integer: 144,
 				float: 140,
 				bigint: 150
-			}
+			},
+			scalar: true
 		},
 		'literal.number.float': {
 			root: true,
@@ -35773,7 +35786,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				float: 140
-			}
+			},
+			scalar: true
 		},
 		'literal.number.float.leading_point': {
 			root: true,
@@ -35801,7 +35815,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				float: 141
-			}
+			},
+			scalar: true
 		},
 		'literal.number.float.scientific': {
 			root: true,
@@ -35830,7 +35845,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				float: 142
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer': {
 			root: true,
@@ -35856,7 +35872,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				integer: 144
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.big': {
 			root: true,
@@ -35883,7 +35900,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				bigint: 150
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.big.binary': {
 			root: true,
@@ -35910,7 +35928,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				bigint: 148
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.big.hex': {
 			root: true,
@@ -35937,7 +35956,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				bigint: 147
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.big.octal': {
 			root: true,
@@ -35964,7 +35984,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				bigint: 149
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.binary': {
 			root: true,
@@ -35992,7 +36013,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				integer: 145
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.hex': {
 			root: true,
@@ -36020,7 +36042,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				integer: 139
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.octal': {
 			root: true,
@@ -36067,7 +36090,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				integer: 146
-			}
+			},
+			scalar: true
 		},
 		'literal.number.negative': {
 			root: true,
@@ -37977,7 +38001,8 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'expressionStatement',
-											key: 'expression'
+											key: 'expression',
+											kind: 207
 										}
 									]
 								},
@@ -38012,7 +38037,8 @@ export const build: PortableBuildTable = {
 														}
 													]
 												}
-											]
+											],
+											kind: 229
 										}
 									]
 								}
@@ -38080,7 +38106,8 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'expressionStatement',
-											key: 'expression'
+											key: 'expression',
+											kind: 207
 										}
 									]
 								},
@@ -38115,7 +38142,8 @@ export const build: PortableBuildTable = {
 														}
 													]
 												}
-											]
+											],
+											kind: 229
 										}
 									]
 								}
@@ -38880,7 +38908,8 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'expressionStatement',
-											key: 'expression'
+											key: 'expression',
+											kind: 207
 										}
 									]
 								},
@@ -38915,7 +38944,8 @@ export const build: PortableBuildTable = {
 														}
 													]
 												}
-											]
+											],
+											kind: 229
 										}
 									]
 								}
@@ -39115,7 +39145,8 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'expressionStatement',
-											key: 'expression'
+											key: 'expression',
+											kind: 207
 										}
 									]
 								},
@@ -39150,7 +39181,8 @@ export const build: PortableBuildTable = {
 														}
 													]
 												}
-											]
+											],
+											kind: 229
 										}
 									]
 								}
@@ -39409,7 +39441,8 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'expressionStatement',
-											key: 'expression'
+											key: 'expression',
+											kind: 207
 										}
 									]
 								},
@@ -39444,7 +39477,8 @@ export const build: PortableBuildTable = {
 														}
 													]
 												}
-											]
+											],
+											kind: 229
 										}
 									]
 								}
@@ -39727,7 +39761,8 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'expressionStatement',
-											key: 'expression'
+											key: 'expression',
+											kind: 207
 										}
 									]
 								},
@@ -39762,7 +39797,8 @@ export const build: PortableBuildTable = {
 														}
 													]
 												}
-											]
+											],
+											kind: 229
 										}
 									]
 								}
@@ -39987,7 +40023,8 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'expressionStatement',
-											key: 'expression'
+											key: 'expression',
+											kind: 207
 										}
 									]
 								},
@@ -40022,7 +40059,8 @@ export const build: PortableBuildTable = {
 														}
 													]
 												}
-											]
+											],
+											kind: 229
 										}
 									]
 								}
@@ -42952,79 +42990,6 @@ export const build: PortableBuildTable = {
 			true: 'literal.boolean.true',
 			false: 'literal.boolean.false'
 		}
-	},
-	tokens: {
-		'191': ['shebang'],
-		'207': ['expression'],
-		'216': ['initializer', 'condition', 'increment'],
-		'217': ['iterable'],
-		'226': ['expression'],
-		'227': ['expression'],
-		'231': ['labels'],
-		'238': ['expression'],
-		'241': ['right'],
-		'242': ['right'],
-		'243': ['elements'],
-		'253': ['body'],
-		'258': ['function'],
-		'259': ['expression'],
-		'260': ['object', 'property'],
-		'261': ['object', 'index'],
-		'263': ['right'],
-		'265': ['right'],
-		'268': ['expression'],
-		'269': ['condition', 'consequence', 'alternative'],
-		'271': ['argument'],
-		'273': ['expressions'],
-		'275': ['elements'],
-		'276': ['expression'],
-		'285': ['elements'],
-		'295': ['key', 'value'],
-		'296': ['key'],
-		'298': ['expression'],
-		'301': ['expression'],
-		'306': ['expression'],
-		'307': ['expression'],
-		'308': ['expression'],
-		'309': ['function'],
-		'312': ['value'],
-		'325': ['name', 'value'],
-		'329': ['value'],
-		'330': ['value'],
-		'336': ['property'],
-		'349': ['elements'],
-		'355': ['property'],
-		'356': ['index'],
-		'363': ['content'],
-		'372': ['name'],
-		'389': ['name'],
-		'405': ['value'],
-		'407': ['left', 'right'],
-		'408': ['left', 'right'],
-		'417': ['expression'],
-		'421': ['expression'],
-		'424': ['value'],
-		'426': ['function'],
-		'427': ['function'],
-		'428': ['function'],
-		'429': ['elements'],
-		'430': ['elements'],
-		'431': ['argument'],
-		'432': ['argument'],
-		'442': ['value'],
-		'443': ['value'],
-		'466': ['name'],
-		'467': ['name'],
-		'468': ['name'],
-		'469': ['name'],
-		'470': ['name'],
-		'471': ['name'],
-		'472': ['name'],
-		'473': ['name'],
-		'474': ['name'],
-		'475': ['name', 'value'],
-		'476': ['name', 'value'],
-		'485': ['value']
 	},
 	features: [
 		'AbstractClasses',

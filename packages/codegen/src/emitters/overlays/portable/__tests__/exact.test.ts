@@ -56,7 +56,9 @@ describe('exactSlotsOf', () => {
 
 	it('gives no preset reason to a preset its read entry pins: a visibility, an operator', () => {
 		expect(setAt('file', 'statements').raw.map((arm) => arm.kind)).not.toContain('enum_item');
-		expect(reasonsAt(exact, 'argument', 'value', 'binary_expression')).not.toContain('preset');
+		const input = typedInputs.get('rust')!;
+		expect((input.routes.readEntries.get('binary_expression') ?? []).some((entry) => input.presetCarried.has(entry))).toBe(false);
+		expect(setAt('argument', 'value').raw.map((arm) => arm.kind)).not.toContain('binary_expression');
 	});
 
 	it("gives no preset reason to a string's delimiters, which its claim spells", () => {

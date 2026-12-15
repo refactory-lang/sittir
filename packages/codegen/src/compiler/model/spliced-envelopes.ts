@@ -6,7 +6,7 @@ export function splicedEnvelopesOf(nodeMap: NodeMap, exported: ReadonlySet<strin
 	for (const node of nodeMap.nodes.values()) {
 		for (const slot of storageNodeOf(node).slots) {
 			const envelope = slot.inlinedFrom === undefined ? undefined : nodeMap.nodes.get(slot.inlinedFrom);
-			if (isMaterializedHiddenEnvelope(envelope, exported)) spliced.set(slot, envelope.kind);
+			if (envelope !== undefined && isMaterializedHiddenEnvelope(envelope.foldedInto ?? envelope, exported)) spliced.set(slot, envelope.kind);
 		}
 	}
 	return spliced;

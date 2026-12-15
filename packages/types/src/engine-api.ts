@@ -267,8 +267,8 @@ export interface StructureRow {
 	readonly hoisted?: readonly (readonly [propertyName: string, label: string, expected: string, kinds: readonly number[]])[];
 	/** `[storageKey, label, fold, held]`: a node of the fold `fold` that the slot stores fits one of the grammar kinds `held` names, as the fold's row reads them (`narrowings`). A copy shown as its source has no name of its own, so it is named by what it holds: `a pointer_type whose type is identifier / qualified_type / generic_type`. */
 	readonly folds?: readonly (readonly [storageKey: string, label: string, fold: number, held: readonly string[]])[];
-	/** On a fold's row, `[name, reads]` for each grammar kind under it that narrows it: a node of the fold fits that grammar kind when every `[accessor, kinds, required]` read is a node or kind id of one of `kinds` (membership), and is absent only when not `required`. */
-	readonly narrowings?: readonly (readonly [name: string, reads: readonly (readonly [accessor: string, kinds: readonly number[], required: boolean])[]])[];
+	/** On a fold's row, `[name, reads]` for each grammar kind under it that narrows it: a node of the fold fits that grammar kind when every `[accessor, kinds, required, folds]` read is a node or kind id of one of `kinds` (membership), is absent only when not `required`, and, for each `[fold, held]` of `folds`, holds only nodes of the fold `fold` that fit one of the grammar kinds `held` names, as that fold's row reads them. */
+	readonly narrowings?: readonly (readonly [name: string, reads: readonly (readonly [accessor: string, kinds: readonly number[], required: boolean, folds?: readonly (readonly [fold: number, held: readonly string[]])[]])[]])[];
 	/** The config keys the kind declares; only a kind whose builder takes a config first has it. */
 	readonly config?: readonly string[];
 	/** `[propertyName, holes, arrival]`: a list the builder takes as input. `holes` lists admit absent items; `arrival` is `'key'` for a config key, or the index the items start at in the builder's arguments (1 after a leading options argument). */
@@ -390,8 +390,18 @@ export type BuilderMode = Exclude<ApiSurface, 'portable'>;
 /** The builder namespace an engine of mode `M` builds with; a portable engine has none. */
 export type BuildSurface<API extends LanguageAPI, M extends ApiSurface> = M extends BuilderMode ? API['build'][M] : never;
 
-/** The facet `engine.query` returns: the node's own `$query` result, or a leaf's empty facet. */
-export type FacetOf<N> = N extends { readonly $query: () => infer F } ? F : QueryFacet<N, {}>;
+type QueriedFacet<N> = N extends { readonly $query: () => infer F } ? F : never;
+
+/**
+ * The facet `engine.query` returns: the node's own `$query` result, or a leaf's empty facet. Over a union of node types, the
+ * facets of its members; when the union holds a leaf and a node with structure, one facet with only `$children` and
+ * `$descendants`, the views every member with structure shares, since a leaf has no slot and adds no node to either view.
+ */
+export type FacetOf<N> = [Exclude<N, { readonly $query: () => unknown }>] extends [never]
+	? QueriedFacet<N>
+	: [QueriedFacet<N>] extends [never]
+		? QueryFacet<N, {}>
+		: { readonly [K in '$children' | '$descendants']: QueriedFacet<N>[K & keyof QueriedFacet<N>] };
 
 type ExactEmptyForm<Entries, N> = Entries extends { readonly node: infer Node; readonly empty: infer Empty }
 	? IsExactly<N, Node> extends true

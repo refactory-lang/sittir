@@ -2,7 +2,8 @@
 import { ir as b } from '../ir-strict.js';
 import type { BuildInput, PathInput, TailInput, Text, Unmapped } from '@sittir/types/vocabulary';
 import type { GoMap } from './map.js';
-import { literalValueIs } from '@sittir/common/portable/utils';
+import type { NarrowingMember } from '@sittir/types';
+import { literalValueIs, partIs } from '@sittir/common/portable/utils';
 import type { GoNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
 const isNode = (value: unknown): value is GoNode => isAnyNode(value);
@@ -348,10 +349,10 @@ const declaration_parameter$149_type = (value: declaration_parameter$149_type$It
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225])) return value;
-		if (seated(value, [260])) return b.interfaceType(value);
-		if (seated(value, [265])) return b.channelTypeBidirectional(value);
-		if (seated(value, [266])) return b.channelTypeBidirectional(b.channelTypeSendOnly(value));
-		if (seated(value, [267])) return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(value)));
+		if (seated(value, [259])) return b.interfaceType(value);
+		if (seated(value, [264])) return b.channelTypeBidirectional(value);
+		if (seated(value, [265])) return b.channelTypeBidirectional(b.channelTypeSendOnly(value));
+		if (seated(value, [266])) return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(value)));
 		if (seated(value, [164]))
 			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(value))));
 		return unseated('declaration.parameter.type', value);
@@ -620,10 +621,10 @@ const declaration_parameter_variadic$150_type = (value: declaration_parameter_va
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225])) return value;
-		if (seated(value, [260])) return b.interfaceType(value);
-		if (seated(value, [265])) return b.channelTypeBidirectional(value);
-		if (seated(value, [266])) return b.channelTypeBidirectional(b.channelTypeSendOnly(value));
-		if (seated(value, [267])) return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(value)));
+		if (seated(value, [259])) return b.interfaceType(value);
+		if (seated(value, [264])) return b.channelTypeBidirectional(value);
+		if (seated(value, [265])) return b.channelTypeBidirectional(b.channelTypeSendOnly(value));
+		if (seated(value, [266])) return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(value)));
 		if (seated(value, [164]))
 			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(value))));
 		return unseated('declaration.parameter.variadic.type', value);
@@ -702,10 +703,57 @@ const declaration_type_parameter$147_names = (value: declaration_type_parameter$
 			return unbuilt('declaration.type_parameter.names', value);
 	}
 };
-type literal_character$103_content$Item = string | '"' | "'" | '\\' | 'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v';
-const literal_character$103_content = (value: literal_character$103_content$Item) => {
+type literal_character$118_content$Item =
+	| string
+	| {
+			readonly $path: 'literal.string.escape';
+			readonly $value: string;
+	  }
+	| '"'
+	| "'"
+	| '\\'
+	| 'a'
+	| 'b'
+	| 'f'
+	| 'n'
+	| 'r'
+	| 't'
+	| 'v'
+	| GoMap['nodes']['literal.string.escape'];
+const literal_character$118_content = (value: literal_character$118_content$Item) => {
 	if (typeof value === 'string') {
 		return value;
+	}
+	if (partIs(value, 'literal.string.escape')) return unbuilt('literal.character.content', value);
+	if (typeof value === 'number') {
+		return unnumbered('literal.character.content', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		return unseated('literal.character.content', value);
+	}
+	throw new Error('literal.character.content takes no structure');
+};
+type literal_character$119_content$Item =
+	| string
+	| {
+			readonly $path: 'literal.string.escape';
+			readonly $value: string;
+	  }
+	| '"'
+	| "'"
+	| '\\'
+	| 'a'
+	| 'b'
+	| 'f'
+	| 'n'
+	| 'r'
+	| 't'
+	| 'v'
+	| GoMap['nodes']['literal.string.escape'];
+const literal_character$119_content = (value: literal_character$119_content$Item) => {
+	if (typeof value === 'string') return untexted('literal.character.content', value);
+	if (partIs(value, 'literal.string.escape')) {
+		return value.$value;
 	}
 	if (typeof value === 'number') {
 		return unnumbered('literal.character.content', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -715,10 +763,27 @@ const literal_character$103_content = (value: literal_character$103_content$Item
 	}
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_character$104_content$Item = string | '"' | "'" | '\\' | 'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v';
-const literal_character$104_content = (value: literal_character$104_content$Item) => {
-	if (typeof value === 'string') {
-		return value;
+type literal_character$120_content$Item =
+	| string
+	| {
+			readonly $path: 'literal.string.escape';
+			readonly $value: string;
+	  }
+	| '"'
+	| "'"
+	| '\\'
+	| 'a'
+	| 'b'
+	| 'f'
+	| 'n'
+	| 'r'
+	| 't'
+	| 'v'
+	| GoMap['nodes']['literal.string.escape'];
+const literal_character$120_content = (value: literal_character$120_content$Item) => {
+	if (typeof value === 'string') return untexted('literal.character.content', value);
+	if (partIs(value, 'literal.string.escape')) {
+		return value.$value;
 	}
 	if (typeof value === 'number') {
 		return unnumbered('literal.character.content', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -728,10 +793,27 @@ const literal_character$104_content = (value: literal_character$104_content$Item
 	}
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_character$105_content$Item = string | '"' | "'" | '\\' | 'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v';
-const literal_character$105_content = (value: literal_character$105_content$Item) => {
-	if (typeof value === 'string') {
-		return value;
+type literal_character$121_content$Item =
+	| string
+	| {
+			readonly $path: 'literal.string.escape';
+			readonly $value: string;
+	  }
+	| '"'
+	| "'"
+	| '\\'
+	| 'a'
+	| 'b'
+	| 'f'
+	| 'n'
+	| 'r'
+	| 't'
+	| 'v'
+	| GoMap['nodes']['literal.string.escape'];
+const literal_character$121_content = (value: literal_character$121_content$Item) => {
+	if (typeof value === 'string') return untexted('literal.character.content', value);
+	if (partIs(value, 'literal.string.escape')) {
+		return value.$value;
 	}
 	if (typeof value === 'number') {
 		return unnumbered('literal.character.content', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -741,10 +823,27 @@ const literal_character$105_content = (value: literal_character$105_content$Item
 	}
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_character$106_content$Item = string | '"' | "'" | '\\' | 'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v';
-const literal_character$106_content = (value: literal_character$106_content$Item) => {
-	if (typeof value === 'string') {
-		return value;
+type literal_character$122_content$Item =
+	| string
+	| {
+			readonly $path: 'literal.string.escape';
+			readonly $value: string;
+	  }
+	| '"'
+	| "'"
+	| '\\'
+	| 'a'
+	| 'b'
+	| 'f'
+	| 'n'
+	| 'r'
+	| 't'
+	| 'v'
+	| GoMap['nodes']['literal.string.escape'];
+const literal_character$122_content = (value: literal_character$122_content$Item) => {
+	if (typeof value === 'string') return untexted('literal.character.content', value);
+	if (partIs(value, 'literal.string.escape')) {
+		return value.$value;
 	}
 	if (typeof value === 'number') {
 		return unnumbered('literal.character.content', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -754,23 +853,27 @@ const literal_character$106_content = (value: literal_character$106_content$Item
 	}
 	throw new Error('literal.character.content takes no structure');
 };
-type literal_character$107_content$Item = string | '"' | "'" | '\\' | 'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v';
-const literal_character$107_content = (value: literal_character$107_content$Item) => {
-	if (typeof value === 'string') {
-		return value;
-	}
-	if (typeof value === 'number') {
-		return unnumbered('literal.character.content', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		return unseated('literal.character.content', value);
-	}
-	throw new Error('literal.character.content takes no structure');
-};
-type literal_character$108_content$Item = string | '"' | "'" | '\\' | 'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v';
-const literal_character$108_content = (value: literal_character$108_content$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
+type literal_character$123_content$Item =
+	| string
+	| {
+			readonly $path: 'literal.string.escape';
+			readonly $value: string;
+	  }
+	| '"'
+	| "'"
+	| '\\'
+	| 'a'
+	| 'b'
+	| 'f'
+	| 'n'
+	| 'r'
+	| 't'
+	| 'v'
+	| GoMap['nodes']['literal.string.escape'];
+const literal_character$123_content = (value: literal_character$123_content$Item) => {
+	if (typeof value === 'string') return untexted('literal.character.content', value);
+	if (partIs(value, 'literal.string.escape')) {
+		switch (value.$value) {
 			case 'a':
 			case 'b':
 			case 'f':
@@ -781,9 +884,9 @@ const literal_character$108_content = (value: literal_character$108_content$Item
 			case '\\':
 			case "'":
 			case '"':
-				return value;
+				return value.$value;
 			default:
-				return untexted('literal.character.content', value);
+				return untexted('literal.character.content', value.$value);
 		}
 	}
 	if (typeof value === 'number') {
@@ -1100,10 +1203,10 @@ const type_array$162_element = (value: type_array$162_element$Item) => {
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225])) return value;
-		if (seated(value, [260])) return b.interfaceType(value);
-		if (seated(value, [265])) return b.channelTypeBidirectional(value);
-		if (seated(value, [266])) return b.channelTypeBidirectional(b.channelTypeSendOnly(value));
-		if (seated(value, [267])) return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(value)));
+		if (seated(value, [259])) return b.interfaceType(value);
+		if (seated(value, [264])) return b.channelTypeBidirectional(value);
+		if (seated(value, [265])) return b.channelTypeBidirectional(b.channelTypeSendOnly(value));
+		if (seated(value, [266])) return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(value)));
 		if (seated(value, [164]))
 			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(value))));
 		return unseated('type.array.element', value);
@@ -1392,10 +1495,10 @@ const type_generic$157_typeArguments$item = (value: type_generic$157_typeArgumen
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225])) return b.typeElem(value);
-		if (seated(value, [260])) return b.typeElem(b.interfaceType(value));
-		if (seated(value, [265])) return b.typeElem(b.channelTypeBidirectional(value));
-		if (seated(value, [266])) return b.typeElem(b.channelTypeBidirectional(b.channelTypeSendOnly(value)));
-		if (seated(value, [267]))
+		if (seated(value, [259])) return b.typeElem(b.interfaceType(value));
+		if (seated(value, [264])) return b.typeElem(b.channelTypeBidirectional(value));
+		if (seated(value, [265])) return b.typeElem(b.channelTypeBidirectional(b.channelTypeSendOnly(value)));
+		if (seated(value, [266]))
 			return b.typeElem(b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(value))));
 		if (seated(value, [164]))
 			return b.typeElem(
@@ -1644,10 +1747,10 @@ const type_parenthesized$155_type = (value: type_parenthesized$155_type$Item) =>
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225])) return value;
-		if (seated(value, [260])) return b.interfaceType(value);
-		if (seated(value, [265])) return b.channelTypeBidirectional(value);
-		if (seated(value, [266])) return b.channelTypeBidirectional(b.channelTypeSendOnly(value));
-		if (seated(value, [267])) return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(value)));
+		if (seated(value, [259])) return b.interfaceType(value);
+		if (seated(value, [264])) return b.channelTypeBidirectional(value);
+		if (seated(value, [265])) return b.channelTypeBidirectional(b.channelTypeSendOnly(value));
+		if (seated(value, [266])) return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(value)));
 		if (seated(value, [164]))
 			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(value))));
 		return unseated('type.parenthesized.type', value);
@@ -1893,10 +1996,10 @@ const type_pointer$159_type = (value: type_pointer$159_type$Item) => {
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225])) return value;
-		if (seated(value, [260])) return b.interfaceType(value);
-		if (seated(value, [265])) return b.channelTypeBidirectional(value);
-		if (seated(value, [266])) return b.channelTypeBidirectional(b.channelTypeSendOnly(value));
-		if (seated(value, [267])) return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(value)));
+		if (seated(value, [259])) return b.interfaceType(value);
+		if (seated(value, [264])) return b.channelTypeBidirectional(value);
+		if (seated(value, [265])) return b.channelTypeBidirectional(b.channelTypeSendOnly(value));
+		if (seated(value, [266])) return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(value)));
 		if (seated(value, [164]))
 			return b.channelTypeBidirectional(b.channelTypeSendOnly(b.channelTypeReceiveOnly(b.negatedType(value))));
 		return unseated('type.pointer.type', value);
@@ -1941,13 +2044,13 @@ const clause_import_wildcard$135 = (
 		name: 136
 	});
 };
-const comment_block$110 = (input: PathInput<GoMap, 'comment.block'>): ReturnType<typeof b.commentArm2> => {
+const comment_block$104 = (input: PathInput<GoMap, 'comment.block'>): ReturnType<typeof b.commentArm2> => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('comment.block', unroutedSlot);
 	const text = input.$value;
 	return b.commentArm2(text);
 };
-const comment_line$109 = (input: PathInput<GoMap, 'comment.line'>): ReturnType<typeof b.commentArm1> => {
+const comment_line$103 = (input: PathInput<GoMap, 'comment.line'>): ReturnType<typeof b.commentArm1> => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('comment.line', unroutedSlot);
 	const text = input.$value;
@@ -2007,58 +2110,58 @@ const literal_boolean_true$71 = (input: PathInput<GoMap, 'literal.boolean.true',
 	if (unroutedSlot !== undefined) return unrouted('literal.boolean.true', unroutedSlot);
 	return 71;
 };
-const literal_character$103 = (
+const literal_character$118 = (
 	input: PathInput<GoMap, 'literal.character', 'character'>
-): ReturnType<typeof b.runeLiteralArm1> => {
+): ReturnType<typeof b.runeLiteralPlain> => {
 	const unroutedSlot = unroutedIn(input, ['content']);
 	if (unroutedSlot !== undefined) return unrouted('literal.character', unroutedSlot);
-	return b.runeLiteralArm1(
-		input.content === undefined ? missing('literal.character.content') : literal_character$103_content(input.content)
+	return b.runeLiteralPlain(
+		input.content === undefined ? missing('literal.character.content') : literal_character$118_content(input.content)
 	);
 };
-const literal_character$104 = (
+const literal_character$119 = (
 	input: PathInput<GoMap, 'literal.character', 'character'>
-): ReturnType<typeof b.runeLiteralArm2Arm1> => {
+): ReturnType<typeof b.runeLiteralEscapedHexByte> => {
 	const unroutedSlot = unroutedIn(input, ['content']);
 	if (unroutedSlot !== undefined) return unrouted('literal.character', unroutedSlot);
-	return b.runeLiteralArm2Arm1(
-		input.content === undefined ? missing('literal.character.content') : literal_character$104_content(input.content)
+	return b.runeLiteralEscapedHexByte(
+		input.content === undefined ? missing('literal.character.content') : literal_character$119_content(input.content)
 	);
 };
-const literal_character$105 = (
+const literal_character$120 = (
 	input: PathInput<GoMap, 'literal.character', 'character'>
-): ReturnType<typeof b.runeLiteralArm2Arm2> => {
+): ReturnType<typeof b.runeLiteralEscapedOctalByte> => {
 	const unroutedSlot = unroutedIn(input, ['content']);
 	if (unroutedSlot !== undefined) return unrouted('literal.character', unroutedSlot);
-	return b.runeLiteralArm2Arm2(
-		input.content === undefined ? missing('literal.character.content') : literal_character$105_content(input.content)
+	return b.runeLiteralEscapedOctalByte(
+		input.content === undefined ? missing('literal.character.content') : literal_character$120_content(input.content)
 	);
 };
-const literal_character$106 = (
+const literal_character$121 = (
 	input: PathInput<GoMap, 'literal.character', 'character'>
-): ReturnType<typeof b.runeLiteralArm2Arm3> => {
+): ReturnType<typeof b.runeLiteralEscapedLittleU> => {
 	const unroutedSlot = unroutedIn(input, ['content']);
 	if (unroutedSlot !== undefined) return unrouted('literal.character', unroutedSlot);
-	return b.runeLiteralArm2Arm3(
-		input.content === undefined ? missing('literal.character.content') : literal_character$106_content(input.content)
+	return b.runeLiteralEscapedLittleU(
+		input.content === undefined ? missing('literal.character.content') : literal_character$121_content(input.content)
 	);
 };
-const literal_character$107 = (
+const literal_character$122 = (
 	input: PathInput<GoMap, 'literal.character', 'character'>
-): ReturnType<typeof b.runeLiteralArm2Arm4> => {
+): ReturnType<typeof b.runeLiteralEscapedBigU> => {
 	const unroutedSlot = unroutedIn(input, ['content']);
 	if (unroutedSlot !== undefined) return unrouted('literal.character', unroutedSlot);
-	return b.runeLiteralArm2Arm4(
-		input.content === undefined ? missing('literal.character.content') : literal_character$107_content(input.content)
+	return b.runeLiteralEscapedBigU(
+		input.content === undefined ? missing('literal.character.content') : literal_character$122_content(input.content)
 	);
 };
-const literal_character$108 = (
+const literal_character$123 = (
 	input: PathInput<GoMap, 'literal.character', 'character'>
-): ReturnType<typeof b.runeLiteralArm2Arm5> => {
+): ReturnType<typeof b.runeLiteralEscapedChar> => {
 	const unroutedSlot = unroutedIn(input, ['content']);
 	if (unroutedSlot !== undefined) return unrouted('literal.character', unroutedSlot);
-	return b.runeLiteralArm2Arm5(
-		input.content === undefined ? missing('literal.character.content') : literal_character$108_content(input.content)
+	return b.runeLiteralEscapedChar(
+		input.content === undefined ? missing('literal.character.content') : literal_character$123_content(input.content)
 	);
 };
 const literal_null$70 = (input: PathInput<GoMap, 'literal.null', 'null'>) => {
@@ -2238,10 +2341,10 @@ const clause_import_wildcard = (input: PathInput<GoMap, 'clause.import.wildcard'
 	return clause_import_wildcard$135(input);
 };
 const comment_block = (input: PathInput<GoMap, 'comment.block'>) => {
-	return comment_block$110(input);
+	return comment_block$104(input);
 };
 const comment_line = (input: PathInput<GoMap, 'comment.line'>) => {
-	return comment_line$109(input);
+	return comment_line$103(input);
 };
 const declaration_parameter = (input: PathInput<GoMap, 'declaration.parameter'>) => {
 	return declaration_parameter$149(input);
@@ -2262,33 +2365,38 @@ const literal_boolean_true = (input: PathInput<GoMap, 'literal.boolean.true'>) =
 	return literal_boolean_true$71(input);
 };
 const literal_character = (input: PathInput<GoMap, 'literal.character'>) => {
-	if ((typeof input.content !== 'string' || /^(?:(?:[^'\\]))$/u.test(input.content)) && input.content !== undefined)
-		return literal_character$103(input);
 	if (
-		(typeof input.content !== 'string' || /^(?:\\x(?:[0-9a-fA-F])(?:[0-9a-fA-F]))$/u.test(input.content)) &&
+		(typeof input.content !== 'string'
+			? !partIs(input.content, 'literal.string.escape')
+			: /^(?:(?:[^'\\]))$/u.test(input.content)) &&
 		input.content !== undefined
 	)
-		return literal_character$104(input);
+		return literal_character$118(input);
 	if (
-		(typeof input.content !== 'string' || /^(?:\\(?:[0-7])(?:[0-7])(?:[0-7]))$/u.test(input.content)) &&
+		partIs(input.content, 'literal.string.escape') &&
+		/^(?:(?:U[0-9a-fA-F]{8}))$/u.test(input.content.$value) &&
 		input.content !== undefined
 	)
-		return literal_character$105(input);
+		return literal_character$122(input);
 	if (
-		(typeof input.content !== 'string' ||
-			/^(?:\\u(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F]))$/u.test(input.content)) &&
+		partIs(input.content, 'literal.string.escape') &&
+		/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(input.content.$value) &&
 		input.content !== undefined
 	)
-		return literal_character$106(input);
+		return literal_character$123(input);
 	if (
-		(typeof input.content !== 'string' ||
-			/^(?:\\U(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F])(?:[0-9a-fA-F]))$/u.test(
-				input.content
-			)) &&
+		partIs(input.content, 'literal.string.escape') &&
+		/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(input.content.$value) &&
 		input.content !== undefined
 	)
-		return literal_character$107(input);
-	return literal_character$108(input);
+		return literal_character$119(input);
+	if (
+		partIs(input.content, 'literal.string.escape') &&
+		/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(input.content.$value) &&
+		input.content !== undefined
+	)
+		return literal_character$121(input);
+	return literal_character$120(input);
 };
 const literal_null = (input: PathInput<GoMap, 'literal.null'>) => {
 	return literal_null$70(input);

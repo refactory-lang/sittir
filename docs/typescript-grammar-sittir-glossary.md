@@ -916,6 +916,8 @@ without its entry):
   splitting the row, until the structured-arm enrich mint gives each
   structured arm its own kind in the union slot.
 
+The `portable-kind-unclaimed` floor: the kinds a route seats that no claim or container reads, so a portable read of one carries the raw node. The floor only shrinks: once a claim reads a kind, its entry matches nothing, and generation stops until the entry goes. `extends_clause_single` (`class A extends B {}` reads its type as the raw node) leaves when a claim reads it. `type_query_subscript_expression` is an arm of `type_query` the parser never yields (`typeof a["k"]` parses as `lookup_type` over `type_query`) and leaves when the arm is dropped from its four referencing choices, which needs a rule cause for an arm the parser never yields.
+
 ### `jsx_namespace_name` (`packages/typescript/grammar.sittir.ts:1194`)
 
 ```text

@@ -660,7 +660,7 @@ function containerFact(
 	};
 }
 
-const DIRECTIVES: ReadonlySet<string> = new Set(['claim', 'reason', 'value']);
+const DIRECTIVES: ReadonlySet<string> = new Set(['claim', 'part', 'reason', 'value']);
 
 function directivesOf(predicates: readonly Predicate.Parsed[]): ReadonlyMap<string, string | true> {
 	const out = new Map<string, string | true>();
@@ -680,6 +680,11 @@ function valueOf(declared: string | true | undefined, origin: PatternOrigin): bo
 	if (declared === 'true' || declared === 'false') return declared === 'true';
 	if (declared !== true && NUMBER_VALUE.test(declared)) return Number(declared);
 	return refuse(origin, `#set! value takes true, false or a number, not ${declared === true ? 'nothing' : declared}`);
+}
+
+function partOf(declared: string | true | undefined, origin: PatternOrigin): string | undefined {
+	if (declared === undefined) return undefined;
+	return declared === true ? refuse(origin, '#set! part names the path whose part the capture reads as') : declared;
 }
 
 function reasonOf(predicates: readonly Predicate.Parsed[]): string | null {
@@ -731,7 +736,13 @@ function patternFacts({ top, nodes, predicates }: Pattern, facts: Facts, origin:
 			(claimed.get(v) ?? claimed.set(v, []).get(v))?.push(facts.claims.length);
 			const claim = claimFact(v, name, top, nodes, claimPredicates, origin);
 			const value = atTop(v, top) ? valueOf(directivesOf(predicates).get('value'), origin) : undefined;
-			facts.claims.push({ ...claim, ...(value === undefined ? {} : { value }), ...(templates[0] === undefined ? {} : { template: templates[0] }) });
+			const part = atTop(v, top) ? partOf(directivesOf(predicates).get('part'), origin) : undefined;
+			facts.claims.push({
+				...claim,
+				...(value === undefined ? {} : { value }),
+				...(part === undefined ? {} : { part }),
+				...(templates[0] === undefined ? {} : { template: templates[0] })
+			});
 		}
 	}
 	for (const v of nodes) {

@@ -1,5 +1,6 @@
 import { describe, it, expectTypeOf } from 'vitest';
 import type { RustGrammarShape } from '../grammar-shape.rust.ts';
+import type { PythonGrammarShape } from '../grammar-shape.python.ts';
 import type { EnrichRule } from '@sittir/model/enrich-type';
 import type { EnrichedGrammar } from '../../dsl/enrich.ts';
 import type { IsPath } from '../path-type.ts';
@@ -12,6 +13,8 @@ import { emptyBase } from '../../__tests__/helpers/empty-base.ts';
 
 type Rules = RustGrammarShape['rules'];
 type R<K extends keyof Rules> = EnrichRule<Rules[K]>;
+type PythonRules = PythonGrammarShape['rules'];
+type Py<K extends keyof PythonRules> = EnrichRule<PythonRules[K]>;
 
 declare const enriched: EnrichedGrammar<RustGrammarShape>;
 
@@ -40,7 +43,19 @@ describe('IsPath accepts what applyPath walks and rejects what it throws on', ()
 	it('a field segment names the field wrapper it sits on', () => {
 		expectTypeOf<IsPath<R<'await_expression'>, '0/expression:'>>().toEqualTypeOf<true>();
 		expectTypeOf<IsPath<R<'await_expression'>, '0/nope:'>>().toEqualTypeOf<false>();
-		expectTypeOf<IsPath<R<'await_expression'>, 'expression:'>>().toEqualTypeOf<false>();
+		expectTypeOf<IsPath<R<'await_expression'>, 'expression:'>>().toEqualTypeOf<true>();
+	});
+
+	it('a field segment on a node that is no field names every field of that name below it, without crossing another field or a symbol', () => {
+		type Nested = {
+			readonly type: 'SEQ';
+			readonly members: readonly [{ readonly type: 'FIELD'; readonly name: 'outer'; readonly content: { readonly type: 'FIELD'; readonly name: 'value'; readonly content: { readonly type: 'SYMBOL'; readonly name: 'a' } } }];
+		};
+		expectTypeOf<IsPath<Py<'with_item'>, 'value:'>>().toEqualTypeOf<true>();
+		expectTypeOf<IsPath<Py<'with_item'>, 'value:/(expression)'>>().toEqualTypeOf<true>();
+		expectTypeOf<IsPath<Py<'with_item'>, 'missing:'>>().toEqualTypeOf<false>();
+		expectTypeOf<IsPath<Nested, 'value:'>>().toEqualTypeOf<false>();
+		expectTypeOf<IsPath<Nested, 'outer:/value:'>>().toEqualTypeOf<true>();
 	});
 
 	it('a label segment on a bare node passes only when an earlier map minted that label', () => {

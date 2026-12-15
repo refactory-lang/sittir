@@ -8,8 +8,10 @@
 
 import rust from '../src/index.ts';
 import { createEngine } from '@sittir/common';
+import type * as T from '../src/types.ts';
 
 const rs = await createEngine(rust);
+const rsStrict = await createEngine(rust, { api: 'strict' });
 
 export function aSuperPathIsAnExpressionNotAType(): void {
 	const path = rs.build.qualifiedIdentifier({ qualifier: 'x', name: 'super' });
@@ -17,4 +19,56 @@ export function aSuperPathIsAnExpressionNotAType(): void {
 	// @ts-expect-error a path ending in super names no type
 	rs.build.fieldDeclaration({ name: 'a', type: path });
 	rs.build.fieldDeclaration({ name: 'a', type: rs.build.qualifiedIdentifier({ qualifier: 'x', name: 'Y' }) });
+}
+
+export function aSuperPathFillsNoTypePosition(): void {
+	const path = rs.build.qualifiedIdentifier({ qualifier: 'x', name: 'super' });
+	const typePath = rs.build.qualifiedIdentifier({ qualifier: 'x', name: 'Y' });
+	const strictPath = rsStrict.build.qualifiedIdentifier({ qualifier: rsStrict.build.identifier('x'), name: rsStrict.kinds.Super });
+	const strictTypePath = rsStrict.build.qualifiedIdentifier({ qualifier: rsStrict.build.identifier('x'), name: rsStrict.build.identifier('Y') });
+	rs.build.dynamicType(typePath);
+	// @ts-expect-error a path ending in super names no trait
+	rs.build.dynamicType(path);
+	rsStrict.build.dynamicType(strictTypePath);
+	// @ts-expect-error a path ending in super names no trait
+	rsStrict.build.dynamicType(strictPath);
+	rs.build.implItemBody.positiveClause({ traitClause: typePath, type: 'S', body: ';' });
+	// @ts-expect-error a path ending in super names no trait
+	rs.build.implItemBody.positiveClause({ traitClause: path, type: 'S', body: ';' });
+	rs.build.implItemBody.negativeClause({ traitClause: typePath, type: 'S', body: ';' });
+	// @ts-expect-error a path ending in super names no trait
+	rs.build.implItemBody.negativeClause({ traitClause: path, type: 'S', body: ';' });
+	const positiveArgs: T.ImplItemPositiveClause.BuildArgs = [strictTypePath];
+	// @ts-expect-error a path ending in super names no trait
+	const superPositiveArgs: T.ImplItemPositiveClause.BuildArgs = [strictPath];
+	const negativeArgs: T.ImplItemNegativeClause.BuildArgs = [strictTypePath];
+	// @ts-expect-error a path ending in super names no trait
+	const superNegativeArgs: T.ImplItemNegativeClause.BuildArgs = [strictPath];
+	void [positiveArgs, superPositiveArgs, negativeArgs, superNegativeArgs];
+	const dynamic = rs.build.dynamicType(typePath);
+	dynamic.$with.trait(typePath);
+	// @ts-expect-error a path ending in super names no trait
+	dynamic.$with.trait(path);
+	const strictDynamic = rsStrict.build.dynamicType(strictTypePath);
+	strictDynamic.$with.trait(strictTypePath);
+	// @ts-expect-error a path ending in super names no trait
+	strictDynamic.$with.trait(strictPath);
+	rs.build.pointerTypeConst(typePath);
+	// @ts-expect-error a path ending in super names no type
+	rs.build.pointerTypeConst(path);
+	rsStrict.build.pointerTypeConst(strictTypePath);
+	// @ts-expect-error a path ending in super names no type
+	rsStrict.build.pointerTypeConst(strictPath);
+	rs.build.abstractType({ trait: typePath });
+	// @ts-expect-error a path ending in super names no trait
+	rs.build.abstractType({ trait: path });
+	rs.build.boundedType({ left: typePath, right: 'Y' });
+	// @ts-expect-error a path ending in super names no type
+	rs.build.boundedType({ left: path, right: 'Y' });
+	rs.build.tupleType(typePath);
+	// @ts-expect-error a path ending in super names no type
+	rs.build.tupleType(path);
+	rs.build.referenceType({ type: typePath });
+	// @ts-expect-error a path ending in super names no type
+	rs.build.referenceType({ type: path });
 }

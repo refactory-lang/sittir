@@ -761,7 +761,8 @@ export default grammar(enrich(base), wire({
 	extras: ($, previous) => [...(previous ?? [])],
 	expectDiagnostics: {
 		'unclassifiable-shape': ['public_field_definition_plain'],
-		'rule-reauthored-without-cause': ['object_type']
+		'rule-reauthored-without-cause': ['object_type'],
+		'portable-kind-unclaimed': ['extends_clause_single', 'type_query_subscript_expression']
 	},
 	rules: {
 		_get_accessor_signature: vocabulary(() => edit(copy('_call_signature'), { 0: blank(), 'parameters:': replace(copy('formal_parameters'), '1', blank()) })),

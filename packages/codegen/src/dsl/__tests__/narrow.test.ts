@@ -253,6 +253,39 @@ describe('narrow through a supertype', () => {
 		expect(declared.rules.expr).toEqual(choice(sym('a'), sym('b')));
 	});
 
+	it('keeps a supertype the admits name, whatever its name, as a reference, and drops one they exclude', () => {
+		const ctx = supertyped();
+		expect(narrowAt(ctx, sym('_super'), [match('_super')], 'keep')).toEqual(sym('_super'));
+		expect(narrowAt(ctx, sym('_super'), [match('_super')], 'except')).toBeUndefined();
+		expect(narrowAt(ctx, sym('_super'), [match('a'), match('_inner')], 'keep')).toEqual(choice(sym('a'), sym('_inner')));
+		expect(narrowAt(ctx, sym('_super'), [match('_inner')], 'except')).toEqual(choice(sym('a'), sym('b'), sym('_hidden')));
+		untouched(ctx);
+	});
+
+	it('finds the unfielded child of a kind narrowed within by a supertype it admits', () => {
+		const KIND = seq(choice(sym('e'), { type: 'BLANK' }), choice(sym('a'), sym('_super')));
+		const except = supertyped({ k: KIND });
+		expect(narrowAt(except, sym('k'), [match('k', [match('_super')])], 'except')).toEqual(sym('k'));
+		expect(except.rules.k).toEqual(seq(choice(sym('e'), { type: 'BLANK' }), sym('a')));
+		const keep = supertyped({ k: KIND });
+		expect(narrowAt(keep, sym('k'), [match('k', [match('_super')])], 'keep')).toEqual(alias(sym('_k_owner'), 'k_owner'));
+		expect([keep.rules._k_owner, keep.rules.k]).toEqual([seq(choice(sym('e'), { type: 'BLANK' }), sym('_super')), KIND]);
+	});
+
+	it('refuses a within on a supertype, whatever its name', () => {
+		const ctx = supertyped({ owner: field('x', sym('expr')), expr: choice(sym('a'), sym('b')) });
+		const declared = verbCtxOf({ name: 'g', rules: { ...ctx.rules }, supertypes: ['_super', '_inner', 'expr'], inline: [] });
+		expect(refusal(declared, () => narrowAt(declared, sym('_super'), [match('_super', [match('a')])], 'keep'))).toEqual([
+			'narrow-invalid',
+			"'_super' is a supertype, which a narrowing keeps or excludes only whole"
+		]);
+		expect(refusal(declared, () => narrowAt(declared, sym('expr'), [match('expr', [match('a')])], 'except'))).toEqual([
+			'narrow-invalid',
+			"'expr' is a supertype, which a narrowing keeps or excludes only whole"
+		]);
+		expect([declared.rules._super, declared.rules.expr, declared.created]).toEqual([SUPER, choice(sym('a'), sym('b')), []]);
+	});
+
 });
 
 describe("narrow's refusals", () => {

@@ -269,6 +269,8 @@ One table states what each effect rewrites. It replaces `renameGrammar`'s three 
 
 A rename leaves the old name only as an unreachable blank rule (§3.3), so a fact still keyed to it would describe nothing. Every record that holds a kind name therefore follows the rename, as a key or as a name. The one exception is `stages`, the layer's evaluation snapshots, which stay as they were recorded.
 
+An option under the shared owner `_` holds on every kind that has its segments (brainstorm's call, 2026-12-14). So when a rename reaches a field on some of its owners, the option holds under the new segment on those and under the old one on the rest. An inherited option that matched a kind before the rewrite and matches none after it is refused, so a rename never drops one silently. Typescript's `_: { 'decorator:/(_)/after': newline }` is the case: the bindings rename `decorator` to `attributes` on each class and field holder, and the line break follows them there.
+
 How a copy is treated depends on its origin:
 - **A path that enters a rule, or `copy()`.** The copy inherits its source's options and `_labels` entries, layout included, as split copies do today (`inheritSplitOptions`).
 - **`narrow`, or a `lead`.** The copy has a new shape and inherits nothing, as the lead's forms do today.

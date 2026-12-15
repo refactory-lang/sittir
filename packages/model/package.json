@@ -138,6 +138,16 @@
 			"import": "./src/pattern-automaton.ts",
 			"default": "./src/pattern-automaton.ts"
 		},
+		"./portable-forms": {
+			"types": "./src/portable-forms.ts",
+			"import": "./src/portable-forms.ts",
+			"default": "./src/portable-forms.ts"
+		},
+		"./portable-seats": {
+			"types": "./src/portable-seats.ts",
+			"import": "./src/portable-seats.ts",
+			"default": "./src/portable-seats.ts"
+		},
 		"./render-body": {
 			"types": "./src/render-body.ts",
 			"import": "./src/render-body.ts",
@@ -251,6 +261,16 @@
 				"types": "./dist/multiplicity.d.ts",
 				"import": "./dist/multiplicity.js",
 				"default": "./dist/multiplicity.js"
+			},
+			"./portable-forms": {
+				"types": "./dist/portable-forms.d.ts",
+				"import": "./dist/portable-forms.js",
+				"default": "./dist/portable-forms.js"
+			},
+			"./portable-seats": {
+				"types": "./dist/portable-seats.d.ts",
+				"import": "./dist/portable-seats.js",
+				"default": "./dist/portable-seats.js"
 			}
 		}
 	}
