@@ -8,6 +8,8 @@
 //! template with no `{}` is written whole when the slot is present, which is
 //! how a boolean primitive renders its keyword.
 
+use crate::output::ListPlace;
+use crate::spacing::SeamStrength;
 use crate::render::{Render, RenderResult, RenderSink};
 use crate::slot::SlotValue;
 use crate::types::KindId;
@@ -116,11 +118,31 @@ impl<S: Slot> Slot for Option<S> {
     }
 }
 
-impl Slot for str {
+impl Slot for [u8] {
     fn write_slot(&self, prefix: &str, suffix: &str, w: &mut dyn RenderSink) -> RenderResult {
         write_literal(prefix, w)?;
-        w.text(self)?;
+        w.text_bytes(self)?;
         write_literal(suffix, w)
+    }
+
+    fn is_present(&self) -> bool {
+        true
+    }
+}
+
+impl Slot for crate::utf8::Text<'_> {
+    fn write_slot(&self, prefix: &str, suffix: &str, w: &mut dyn RenderSink) -> RenderResult {
+        self.as_bytes().write_slot(prefix, suffix, w)
+    }
+
+    fn is_present(&self) -> bool {
+        true
+    }
+}
+
+impl Slot for str {
+    fn write_slot(&self, prefix: &str, suffix: &str, w: &mut dyn RenderSink) -> RenderResult {
+        self.as_bytes().write_slot(prefix, suffix, w)
     }
 
     fn is_present(&self) -> bool {
@@ -130,7 +152,7 @@ impl Slot for str {
 
 impl Slot for String {
     fn write_slot(&self, prefix: &str, suffix: &str, w: &mut dyn RenderSink) -> RenderResult {
-        self.as_str().write_slot(prefix, suffix, w)
+        self.as_bytes().write_slot(prefix, suffix, w)
     }
 
     fn is_present(&self) -> bool {
@@ -253,27 +275,66 @@ impl<S: Slot> Render for View<'_, S> {
 /// The items of a list slot named in a template but absent from the node.
 pub const NO_ITEMS: &[&str] = &[];
 
+/// One side of a list's separator: the arm the node carries, else the site
+/// whose arm the resolved options give. Neither writes nothing.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct SeparatorSpacing {
+    pub stamped: Option<crate::types::KindId>,
+    pub site: Option<crate::types::SiteId>,
+}
+
+impl SeparatorSpacing {
+    fn write(self, w: &mut dyn RenderSink) {
+        match (self.stamped, self.site) {
+            (Some(arm), _) => w.site_with(arm, SeamStrength::Named),
+            (None, Some(site)) => w.separator_at(site),
+            (None, None) => {}
+        }
+    }
+}
+
+/// Whether a list writes its separator after its last item.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Trailing {
+    No,
+    Always,
+    /// Only when the list is broken: by the writer, or as written by a line
+    /// break in one of its own gaps.
+    IfBroken,
+}
+
+impl Trailing {
+    /// What a list's delimiter flags ask for.
+    #[must_use]
+    pub fn of(delimiter: Option<crate::types::Delimiter>) -> Self {
+        match delimiter {
+            Some(flags) if flags.has(crate::types::Delimiter::TRAILING) => Self::Always,
+            Some(flags) if flags.has(crate::types::Delimiter::TRAILING_IF_BROKEN) => Self::IfBroken,
+            _ => Self::No,
+        }
+    }
+}
+
 /// A repeated slot with everything its rendering needs. Between items every
 /// separator part is written; a leading flank writes the token and what
 /// follows it, a trailing flank what precedes it and the token, so the
 /// list's edges never carry whitespace the surrounding template did not ask
 /// for. `head` and `tail` (spacing) sit inside the template's text and, like
-/// it, are written only when there are items. `before`/`after` are whitespace
-/// arms (`KindId::BLANK` = none) the list carries; `head`/`tail` are spacing sites the
-/// writer reads from its resolved options.
+/// it, are written only when there are items. `head`/`tail` are spacing sites
+/// the writer reads from its resolved options.
 #[derive(Debug, Clone, Copy)]
 pub struct ListView<'a, L: SlotItems> {
     pub items: L,
     /// The list's surrounding text, `{}` standing for the joined items.
     pub template: &'a str,
-    /// Whitespace site written before the separator token.
-    pub before: crate::types::KindId,
+    /// The spacing before the separator token.
+    pub before: SeparatorSpacing,
     /// The separator token itself; empty for an unseparated repeat.
     pub token: &'a str,
-    /// Whitespace site written after the separator token.
-    pub after: crate::types::KindId,
+    /// The spacing after the separator token.
+    pub after: SeparatorSpacing,
     pub leading: bool,
-    pub trailing: bool,
+    pub trailing: Trailing,
     /// Spacing site read from the resolved options inside the template, before the first item.
     pub head: Option<crate::types::SiteId>,
     /// Spacing site read from the resolved options inside the template, after the last item.
@@ -356,19 +417,27 @@ impl<L: SlotItems> Render for ListView<'_, L> {
         }
         let (prefix, suffix) = split_template(self.template);
         write_literal(prefix, w)?;
+        let separated = !self.token.is_empty();
+        let followed = separated && w.list_open(self.trailing == Trailing::IfBroken);
+        if followed {
+            w.list_gap(ListPlace::Head, self.head);
+        }
         if let Some(head) = self.head {
             w.flank_at(head);
         }
         if self.leading {
             w.text(self.token)?;
-            w.site(self.after);
+            self.after.write(w);
         }
         for (i, item) in (0..self.items.count()).filter_map(|i| Some((i, self.items.item(i)?))) {
             if i > 0 {
                 let blank = w.take_blank_seam();
-                w.site(self.before);
+                self.before.write(w);
                 w.text(self.token)?;
-                w.site(self.after);
+                if followed {
+                    w.list_gap(ListPlace::AfterSeparator, self.after.site);
+                }
+                self.after.write(w);
                 if let Some(blank) = blank {
                     w.restore_seam(blank);
                 }
@@ -380,12 +449,22 @@ impl<L: SlotItems> Render for ListView<'_, L> {
             }
         }
         w.take_blank_seam();
-        if self.trailing {
-            w.site(self.before);
-            w.text(self.token)?;
+        match self.trailing {
+            Trailing::Always => {
+                self.before.write(w);
+                w.text(self.token)?;
+            }
+            Trailing::IfBroken => w.trailing_if_broken(self.token, self.tail)?,
+            Trailing::No => {}
+        }
+        if followed {
+            w.list_gap(ListPlace::Tail, self.tail);
         }
         if let Some(tail) = self.tail {
             w.flank_at(tail);
+        }
+        if followed {
+            w.list_close();
         }
         write_literal(suffix, w)
     }
@@ -406,12 +485,12 @@ mod presence_tests {
     }
 
     fn rendered(flag: bool) -> String {
-        let mut s = String::new();
+        let mut s = Vec::new();
         let mut w = crate::spacing::SpacingWriter::new(&mut s, crate::spacing::WordMatcher::default_ident());
         let view = View::new(Presence::new(flag, Keyword), "{}");
         view.render(&mut w).unwrap();
         w.finish().unwrap();
-        s
+        String::from_utf8(s).unwrap()
     }
 
     #[test]

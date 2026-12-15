@@ -2,7 +2,7 @@ import type { LayerRecords } from '../layer-record.ts';
 import type { DisplayFamilies } from '../rule-transforms.ts';
 import { isPreference } from '../primitives/preference.ts';
 import { formatPreferencePath, parsePreferencePath } from '../primitives/preference-path.ts';
-import { fieldThrough, subtypeNames, supertypesOf, transparentReach } from '../rule-patterns.ts';
+import { fieldThrough, refRule, subtypeNames, supertypesOf, transparentReach } from '../rule-patterns.ts';
 import { fieldNames, isRecord, type GrammarRecord } from '@sittir/model/rule-patterns';
 import { LABELS_KEY } from '../wire/options-block.ts';
 import { groupLiftNames } from '../annotations.ts';
@@ -96,6 +96,7 @@ export interface EffectCtx {
 
 export interface Provenance {
 	readonly splitFrom: Readonly<Record<string, string>>;
+	readonly clones?: readonly string[];
 	readonly leadFrom?: Readonly<Record<string, string>>;
 	readonly renamedFrom?: Readonly<Record<string, string>>;
 	readonly bindingEffects: readonly BindingEffect[];
@@ -380,10 +381,15 @@ function splitFromOf(effects: readonly Effect[]): Record<string, string> {
 	return splitFrom;
 }
 
-type RecordRename = 'optionPaths' | 'keysAndBodies' | 'keys' | 'names' | 'reparseHosts' | { readonly entry: string };
+function clonesOf(effects: readonly Effect[]): string[] {
+	return effects.flatMap((effect) => (effect.kind === 'copy' && effect.origin.kind === 'path' ? [effect.copy] : []));
+}
+
+type RecordRename = 'optionPaths' | 'keysAndBodies' | 'keys' | 'names' | 'reparseHosts' | 'unrenamed' | { readonly entry: string };
 
 const RECORD_RENAMES = {
 	options: 'optionPaths',
+	layout: 'unrenamed',
 	renderAs: 'keysAndBodies',
 	visibleAs: 'keysAndBodies',
 	reparseHosts: 'reparseHosts',
@@ -392,6 +398,8 @@ const RECORD_RENAMES = {
 	spellings: 'keys',
 	ruleCauses: 'keys',
 	undeclaredRules: 'names',
+	reservedCauses: 'unrenamed',
+	undeclaredReserved: 'unrenamed',
 	patchSites: { entry: 'ownerKind' },
 	externalRoles: 'keys',
 	expectDiagnostics: 'names',
@@ -424,6 +432,8 @@ function renamedRecord(value: unknown, as: RecordRename, rename: (name: string) 
 			return renameValue(value, rename);
 		case 'reparseHosts':
 			return isRecord(value) ? renameReparseHosts(value, rename) : value;
+		case 'unrenamed':
+			return value;
 	}
 }
 
@@ -483,8 +493,7 @@ function symbolsOutsideField(rule: unknown, field: string, out: string[] = []): 
 function fieldsHolding(rule: unknown, symbol: string, out: string[] = []): string[] {
 	if (Array.isArray(rule)) for (const r of rule) fieldsHolding(r, symbol, out);
 	else if (isRecord(rule)) {
-		if (rule.type === 'FIELD' && typeof rule.name === 'string' && isRecord(rule.content) && rule.content.type === 'SYMBOL' && rule.content.name === symbol)
-			out.push(rule.name);
+		if (rule.type === 'FIELD' && typeof rule.name === 'string' && refRule(rule.content) === symbol) out.push(rule.name);
 		for (const value of Object.values(rule)) fieldsHolding(value, symbol, out);
 	}
 	return out;
@@ -540,12 +549,12 @@ function leadEffectOf(lead: LeadCopies, rules: Readonly<Record<string, unknown>>
 	};
 }
 
-export function displayFamiliesOf(effects: readonly Effect[]): DisplayFamilies {
+export function displayFamiliesOf(effects: readonly Effect[], shown: ReadonlyMap<string, ReadonlySet<string>>): DisplayFamilies {
 	const members = new Map<string, Set<string>>();
 	const add = (display: string, member: string): void => void members.set(display, (members.get(display) ?? new Set()).add(member));
 	for (const effect of effects) {
 		if (effect.kind === 'alias') add(effect.to, effect.from);
-		if (effect.kind === 'copy' && effect.display === effect.source) {
+		if (effect.kind === 'copy' && effect.display !== undefined && (effect.display === effect.source || shown.get(effect.source)?.has(effect.display) === true)) {
 			add(effect.display, effect.source);
 			add(effect.display, effect.copy);
 		}
@@ -569,7 +578,7 @@ export function provenanceOf(effects: readonly Effect[], rules: Readonly<Record<
 		leads.set(key, lead);
 		lead.copies.push(effect);
 	}
-	return provenance(splitFrom, leadFrom, renamedFrom, [
+	return provenance(splitFrom, clonesOf(effects), leadFrom, renamedFrom, [
 		...effects.filter((effect): effect is SegmentEffect | AliasEffect | MergeEffect => effect.kind === 'segment' || effect.kind === 'alias' || effect.kind === 'merge'),
 		...[...leads.values()].map((lead) => leadEffectOf(lead, rules))
 	]);
@@ -578,6 +587,7 @@ export function provenanceOf(effects: readonly Effect[], rules: Readonly<Record<
 export function appendProvenance(inherited: Provenance, own: Provenance): Provenance {
 	return provenance(
 		{ ...inherited.splitFrom, ...own.splitFrom },
+		[...new Set([...(inherited.clones ?? []), ...(own.clones ?? [])])],
 		{ ...inherited.leadFrom, ...own.leadFrom },
 		{ ...inherited.renamedFrom, ...own.renamedFrom },
 		[...inherited.bindingEffects, ...own.bindingEffects]
@@ -586,12 +596,14 @@ export function appendProvenance(inherited: Provenance, own: Provenance): Proven
 
 function provenance(
 	splitFrom: Readonly<Record<string, string>>,
+	clones: readonly string[],
 	leadFrom: Readonly<Record<string, string>>,
 	renamedFrom: Readonly<Record<string, string>>,
 	bindingEffects: readonly BindingEffect[]
 ): Provenance {
 	return {
 		splitFrom,
+		...(clones.length === 0 ? {} : { clones }),
 		...(Object.keys(leadFrom).length === 0 ? {} : { leadFrom }),
 		...(Object.keys(renamedFrom).length === 0 ? {} : { renamedFrom }),
 		bindingEffects

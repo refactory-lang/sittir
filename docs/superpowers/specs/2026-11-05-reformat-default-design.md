@@ -69,7 +69,7 @@ The render-options design specified a per-call `reformat`, and it was never buil
 - A reformat reparses to the same syntax tree.
 - Every comment appears once, in source order, with the same line relation (own line, or end of line).
 - Reformatting the output again, with the same options, gives the same bytes.
-- A union written over several lines with a leading `|` reformats equal to its one-line form.
+- An or-pattern written over several lines with a leading `|` reformats equal to its one-line form in rust, where the bar is a preference. A typescript union keeps its leading `|`, which is its parsed form.
 - Arena and object render the same bytes.
 - `styleFrom` over a file, passed to a reformat of that file, reproduces the file's list spacing wherever it's consistent.
 

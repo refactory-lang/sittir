@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { Arena, cellFormatOf, chunkOf, wordOf } from '@sittir/common/engine';
+import { Arena, cellFormatOf, chunkOf } from '@sittir/common/engine';
+import { grantBuilderBytes } from '../src/built-arena.ts';
 import { PLAIN_KINDS } from '../src/node-data.ts';
 import { getActiveBackend } from '../../rust/src/backend.ts';
 
@@ -18,48 +19,45 @@ const never = (): never => {
 };
 
 function chunks(): Records['read'] {
-	const encoder = new TextEncoder();
 	const refsChunk = chunkOf(fixture.refs[0]!.at, format!);
 	const refs = new Uint32Array(2 ** format!.chunkShift);
 	refs.set(fixture.words);
 	const meta = new Uint8Array(8);
 	new Uint32Array(meta.buffer, 0, 2).set([1, fixture.words.length]);
-	const sources = new Map<number, Uint8Array>();
-	fixture.refs.forEach(({ source, entry }) => {
-		const bytes = sources.get(chunkOf(entry, format!)) ?? new Uint8Array(2 ** format!.chunkShift);
-		sources.set(chunkOf(entry, format!), bytes);
-		const text = encoder.encode(fixture.sources[source]!);
-		new DataView(bytes.buffer).setUint32(wordOf(entry, format!), text.length, true);
-		bytes.set(text, wordOf(entry, format!) + format!.sourceEntry.headBytes);
-	});
+	const sources = new Set(fixture.refs.map(({ entry }) => chunkOf(entry, format!)));
 	return (chunk) => {
 		if (chunk === refsChunk) return { refs, meta };
-		const bytes = sources.get(chunk);
-		return bytes === undefined ? undefined : { bytes, meta: new Uint8Array(8) };
+		return sources.has(chunk) ? { meta: new Uint8Array(8) } : undefined;
 	};
 }
 
+const entryText = (entry: number): string => fixture.sources[fixture.refs.find((ref) => ref.entry === entry)!.source]!;
+
 const arenaOf = (): Arena =>
 	new Arena(
-		{
-			format: format!,
-			owner: {},
-			kinds: PLAIN_KINDS,
-			words: never,
-			bytes: never,
-			bump: () => undefined,
-			release: () => [],
-			cross: () => undefined,
-			onFreed: () => undefined,
-			read: chunks(),
-			parse: never,
-			unitSpan: never,
-			query: { descendants: never, planHolds: never },
-			snapshotLayouts: never,
-			slotLayouts: never,
-			slotSeparator: never,
-			isEmpty: never
-		},
+		grantBuilderBytes(
+			{
+				format: format!,
+				owner: {},
+				kinds: PLAIN_KINDS,
+				words: never,
+				textRefs: never,
+				bump: () => undefined,
+				release: () => [],
+				cross: () => undefined,
+				onFreed: () => undefined,
+				read: chunks(),
+				entryText,
+				parse: never,
+				unitSpan: never,
+				query: { descendants: never, planHolds: never },
+				snapshotLayouts: never,
+				slotLayouts: never,
+				slotSeparator: never,
+				isEmpty: never
+			},
+			never
+		),
 		(data) => data,
 		{ current: {}, settle: <T>(node: T): T => node, hydrate: () => undefined, querySlots: {}, structure: {} } as never,
 		{ withs: {}, words: {}, cells: {}, places: {}, leaves: {} }

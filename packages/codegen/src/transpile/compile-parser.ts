@@ -155,7 +155,7 @@ export function copyRelativeScannerIncludes(baseScanner: string, sittirScanner: 
 		const sittirInc = resolve(dirname(sittirScanner), incPath);
 		if (copied.includes(sittirInc)) continue;
 		mkdirSync(dirname(sittirInc), { recursive: true });
-		copyFileSync(baseInc, sittirInc);
+		if (!existsSync(sittirInc)) copyFileSync(baseInc, sittirInc);
 		copied.push(sittirInc);
 		copyRelativeScannerIncludes(baseInc, sittirInc, copied);
 	}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { hiddenTerminalNonliteralDiagnostics } from '../grammar-diagnostics.ts';
+import { hiddenTerminalNonliteralDiagnostics, unexpectableExpectEntries } from '../grammar-diagnostics.ts';
 import { blockedRecords } from '@sittir/model/grammar-diagnostics';
 import type { RawGrammar } from '../../types.ts';
 import { diagnoseRuleCauses, isWitnessVerified, unverifiedRuleNames } from '../rule-causes.ts';
@@ -7,6 +7,7 @@ import { reauthored, ruleCauseOf } from '../../../dsl/primitives/rule-cause.ts';
 import type { StageDiagnosis } from '../../stage.ts';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import type { RuleCauseDeclaration } from '../../../dsl/primitives/rule-cause.ts';
+import { compileWordMatcher } from '../../../util/word-matcher.ts';
 
 function enriched(partial: Partial<StageDiagnosis>): StageDiagnosis {
 	return { ruleNames: new Set(), externalNames: new Set(), diagnostics: [], ...partial };
@@ -25,30 +26,44 @@ function fired(code: string, ownerKind: string, canProceed = true): GrammarDiagn
 function diagnose(input: {
 	ruleCauses?: Record<string, RuleCauseDeclaration>;
 	undeclaredRules?: readonly string[];
+	reservedCauses?: Record<string, RuleCauseDeclaration>;
+	undeclaredReserved?: readonly string[];
 	renderAs?: readonly string[];
 	enriched: StageDiagnosis;
 	upstreamRules?: Record<string, unknown>;
+	upstreamWords?: Words;
 	supertypes?: readonly string[];
 	inline?: readonly string[];
 	authoredRules?: Record<string, unknown>;
+	authoredWords?: Words;
 }): GrammarDiagnostic[] {
 	return diagnoseRuleCauses({
 		grammar: 'synth',
 		raw: {
 			ruleCauses: input.ruleCauses,
 			undeclaredRules: input.undeclaredRules,
+			reservedCauses: input.reservedCauses,
+			undeclaredReserved: input.undeclaredReserved,
 			renderAs:
 				input.renderAs === undefined
 					? undefined
-					: Object.fromEntries(input.renderAs.map((n) => [n, { type: 'BLANK' } as never]))
+					: Object.fromEntries(input.renderAs.map((n) => [n, { type: 'BLANK' } as never])),
+			externals: [...input.enriched.externalNames].map((name) => ({ type: 'SYMBOL' as const, name }))
 		},
 		enriched: input.enriched,
 		upstream:
 			input.upstreamRules === undefined
 				? undefined
-				: { rules: input.upstreamRules as never, supertypes: input.supertypes, inline: input.inline },
-		authoredRules: input.authoredRules as never
+				: { rules: input.upstreamRules as never, supertypes: input.supertypes, inline: input.inline, word: input.upstreamWords?.word, wordMatcher: compileWordMatcher(input.upstreamWords?.word, input.upstreamRules as never), reserved: input.upstreamWords?.reserved as never },
+		authored:
+			input.authoredRules === undefined
+				? undefined
+				: { rules: input.authoredRules as never, word: input.authoredWords?.word, wordMatcher: compileWordMatcher(input.authoredWords?.word, input.authoredRules as never), reserved: input.authoredWords?.reserved as never }
 	});
+}
+interface Words {
+	readonly word: string;
+	readonly reserved?: Record<string, readonly unknown[]>;
 }
 const codesOf = (ds: readonly GrammarDiagnostic[]) => ds.map((d) => `${d.code}:${d.ownerKind}`).sort();
 
@@ -372,7 +387,7 @@ describe('a rule reauthored because upstream reads valid syntax as another rule'
 		expect(check({ form: ['*', { symbol: 'identifier' }], read: 'subscript' })).toEqual([]);
 	});
 
-	it('leaves a rejected-syntax witness a mismatch when the upstream rule derives its form', () => {
+	it('gives a rejected-syntax witness whose form the upstream rule derives its own code, apart from other mismatches', () => {
 		const ds = diagnose({
 			ruleCauses: {
 				splat_type: {
@@ -383,8 +398,13 @@ describe('a rule reauthored because upstream reads valid syntax as another rule'
 			enriched: enriched({ ruleNames }),
 			upstreamRules
 		});
-		expect(codesOf(ds)).toEqual(['rule-cause-mismatch:splat_type']);
+		expect(codesOf(ds)).toEqual(['rule-cause-witness-derived:splat_type']);
 		expect(ds[0]!.message).toContain("upstream 'splat_type' already derives the witness form");
+	});
+
+	it('lets a grammar floor a derived rejected-syntax witness, which a parse can overturn, but no other mismatch', () => {
+		expect(unexpectableExpectEntries('synth', { 'rule-cause-witness-derived': ['splat_type'] })).toEqual([]);
+		expect(codesOf(unexpectableExpectEntries('synth', { 'rule-cause-mismatch': ['splat_type'] }))).toEqual(['expect-diagnostics-invalid:undefined']);
 	});
 
 	it('is a mismatch when the witness names no read, its own kind, or a rule upstream does not declare', () => {
@@ -624,7 +644,8 @@ describe('unverifiedRuleNames counts a vocabulary helper only when every rule re
 			undeclaredRules: [],
 			references,
 			stages: { raw: { grammar: { rules: Object.fromEntries(upstream.map((name) => [name, {}])) } } },
-			splitFrom
+			splitFrom,
+			externals: []
 		}) as never;
 
 	it('does not count a helper reached only through verified rules', () => {
@@ -878,7 +899,8 @@ describe('a helper that serves a witnessed reauthoring', () => {
 			undeclaredRules: [],
 			references,
 			stages: { raw: { grammar: { rules: Object.fromEntries(upstream.map((name) => [name, {}])) } } },
-			splitFrom
+			splitFrom,
+			externals: []
 		}) as never;
 	const judged = (input: never) =>
 		codesOf(diagnoseRuleCauses({ grammar: 'synth', raw: input, enriched: enriched({ ruleNames: new Set(['block']) }) })).filter((code) => code.startsWith('vocabulary-serves-'));
@@ -955,5 +977,216 @@ describe('a helper that serves a witnessed reauthoring', () => {
 		const input = raw({ ok: verified, block: verified, labelled: serving('block') }, [{ from: 'ok', to: 'labelled' }], ['ok', 'block']);
 		expect(unverifiedRuleNames(input)).toEqual(['labelled']);
 		expect(judged(input)).toEqual(['vocabulary-serves-unrelated:labelled']);
+	});
+});
+
+describe('a reserved set reauthored because upstream accepts a word the language reserves', () => {
+	const str = (value: string) => ({ type: 'STRING', value });
+	const sym = (name: string) => ({ type: 'SYMBOL', name });
+	const seq = (...members: unknown[]) => ({ type: 'SEQ', members });
+	const reserved = (context_name: string, content: unknown) => ({ type: 'RESERVED', context_name, content });
+	const rules = {
+		let_declaration: seq(str('let'), sym('identifier'), str('='), sym('integer_literal'), str(';')),
+		function_item: seq(str('fn'), sym('identifier')),
+		identifier: { type: 'PATTERN', value: '[a-z]+' },
+		integer_literal: { type: 'PATTERN', value: '[0-9]+' }
+	};
+	const keywords = { global: [str('fn'), str('let')] };
+	const witness = {
+		text: 'fn f() { let fn = 1; }',
+		form: ['let', 'fn', '=', { symbol: 'integer_literal' }, ';'],
+		kind: 'let_declaration',
+		production: 'Rust reference IDENTIFIER_OR_KEYWORD: a strict keyword is no identifier'
+	};
+	const judge = ({
+		witnesses = [witness],
+		declaration = { kind: 'reauthored', causes: [{ cause: 'accepts-invalid-syntax', witnesses: witnesses as never }] },
+		authoredRules = rules,
+		authoredReserved = keywords,
+		upstreamReserved,
+		set = 'global'
+	}: {
+		witnesses?: readonly (typeof witness)[];
+		declaration?: RuleCauseDeclaration;
+		authoredRules?: Record<string, unknown>;
+		authoredReserved?: Record<string, readonly unknown[]>;
+		upstreamReserved?: Record<string, readonly unknown[]>;
+		set?: string;
+	} = {}) =>
+		diagnose({
+			reservedCauses: { [set]: declaration },
+			enriched: enriched({ ruleNames: new Set(Object.keys(rules)) }),
+			upstreamRules: rules,
+			upstreamWords: { word: 'identifier', ...(upstreamReserved === undefined ? {} : { reserved: upstreamReserved }) },
+			authoredRules,
+			authoredWords: { word: 'identifier', reserved: authoredReserved }
+		});
+
+	it("verifies rust's `let fn = 1;` witness: upstream reads `fn` as the word, and the authored global set refuses it", () => {
+		expect(judge()).toEqual([]);
+	});
+
+	it('is a mismatch when the set does not hold the word the witness spells', () => {
+		const ds = judge({ witnesses: [{ ...witness, text: 'fn f() { let x = 1; }', form: ['let', 'x', '=', { symbol: 'integer_literal' }, ';'] }] });
+		expect(codesOf(ds)).toEqual(['rule-cause-mismatch:global']);
+		expect(ds[0]!.message).toContain("reserved: 'global'");
+		expect(ds[0]!.message).toContain('the authored rule still derives');
+	});
+
+	it('is a mismatch when another set refuses the word, not the set judged', () => {
+		const ds = judge({ set: 'unrelated', authoredReserved: { ...keywords, unrelated: [str('unused')] } });
+		expect(codesOf(ds)).toEqual(['rule-cause-mismatch:unrelated']);
+		expect(ds[0]!.message).toContain("reserved: 'unrelated'");
+		expect(ds[0]!.message).toContain('the authored rule still derives the witness form');
+	});
+
+	it('is a mismatch when the authored rule refuses the form with every set as upstream has it', () => {
+		const changed = { ...rules, let_declaration: seq(str('let'), str('mut'), sym('identifier'), str('='), sym('integer_literal'), str(';')) };
+		const ds = judge({ authoredRules: changed });
+		expect(codesOf(ds)).toEqual(['rule-cause-mismatch:global']);
+		expect(ds[0]!.message).toContain('the authored rule refuses the witness form without the set');
+	});
+
+	it('verifies each of two sets that both refuse the word', () => {
+		const loose = { ...rules, let_declaration: seq(str('let'), reserved('loose', sym('identifier')), str('='), sym('integer_literal'), str(';')) };
+		expect(judge({ set: 'loose', authoredRules: loose, authoredReserved: { ...keywords, loose: [str('fn')] } })).toEqual([]);
+	});
+
+	it("is a mismatch when upstream's own set already refuses the word", () => {
+		const ds = judge({ upstreamReserved: keywords });
+		expect(codesOf(ds)).toEqual(['rule-cause-mismatch:global']);
+		expect(ds[0]!.message).toContain("upstream 'let_declaration' does not derive the witness form");
+	});
+
+	it("reads a word inside a `reserved()` wrapper against the wrapper's set", () => {
+		const loose = { ...rules, let_declaration: seq(str('let'), reserved('loose', sym('identifier')), str('='), sym('integer_literal'), str(';')) };
+		const ds = judge({ authoredRules: loose, authoredReserved: { ...keywords, loose: [str('let')] } });
+		expect(codesOf(ds)).toEqual(['rule-cause-mismatch:global']);
+		expect(ds[0]!.message).toContain('the authored rule still derives');
+	});
+
+	it("reads a word inside another rule against the global set, even when a wrapper holds that rule's reference", () => {
+		const nested = {
+			...rules,
+			let_declaration: seq(str('let'), reserved('loose', sym('_binding')), str('='), sym('integer_literal'), str(';')),
+			_binding: sym('identifier')
+		};
+		expect(judge({ authoredRules: nested, authoredReserved: { ...keywords, loose: [str('let')] } })).toEqual([]);
+	});
+
+	it('reads the word, judged as the witness kind itself, against the global set', () => {
+		expect(judge({ witnesses: [{ ...witness, form: ['fn'], kind: 'identifier' }] })).toEqual([]);
+	});
+
+	const bare = (authoredReserved: Record<string, readonly unknown[]>, upstreamReserved: Record<string, readonly unknown[]>) =>
+		diagnose({
+			undeclaredReserved: Object.keys(authoredReserved),
+			enriched: enriched({ ruleNames: new Set(Object.keys(rules)) }),
+			upstreamRules: rules,
+			upstreamWords: { word: 'identifier', reserved: upstreamReserved },
+			authoredRules: rules,
+			authoredWords: { word: 'identifier', reserved: authoredReserved }
+		});
+
+	it("passes python's global restated bare, its words as upstream's", () => {
+		const global = [str('print'), str('exec')];
+		expect(bare({ global }, { global })).toEqual([]);
+	});
+
+	it("passes typescript's properties restated bare beside the global set, its words as upstream's in another order", () => {
+		expect(bare({ properties: [str('get'), str('set')] }, { global: [str('class')], properties: [str('set'), str('get')] })).toEqual([]);
+	});
+
+	it("passes rust's tokens declared bare and empty, where upstream has no set of that name", () => {
+		expect(bare({ tokens: [] }, { global: [str('fn')] })).toEqual([]);
+	});
+
+	it('refuses a bare set with one word added to upstream’s', () => {
+		const ds = bare({ global: [str('print'), str('exec'), str('async')] }, { global: [str('print'), str('exec')] });
+		expect(codesOf(ds)).toEqual(['rule-cause-missing:global']);
+		expect(ds[0]!.message).toContain("reserved: 'global'");
+	});
+
+	it('refuses a bare set with words where upstream has no set of that name', () => {
+		expect(codesOf(bare({ tokens: [str('macro_rules')] }, { global: [str('fn')] }))).toEqual(['rule-cause-missing:tokens']);
+	});
+
+	it('refuses a cause that does not narrow the word', () => {
+		const ds = judge({ declaration: { kind: 'reauthored', causes: [{ cause: 'alias-shape' }] } });
+		expect(codesOf(ds)).toEqual(['rule-cause-mismatch:global']);
+		expect(ds[0]!.message).toContain("reserved: 'global'");
+	});
+
+	it('refuses a set declared as vocabulary', () => {
+		const ds = judge({ declaration: { kind: 'vocabulary' } });
+		expect(codesOf(ds)).toEqual(['rule-cause-mismatch:global']);
+		expect(ds[0]!.message).toContain("reserved: 'global'");
+	});
+});
+
+describe("python's `{**_}`: a reserved context the rules carry on the node it wraps", () => {
+	const str = (value: string) => ({ type: 'STRING', value });
+	const sym = (name: string) => ({ type: 'SYMBOL', name });
+	const seq = (...members: unknown[]) => ({ type: 'SEQ', members });
+	const rules = {
+		splat_pattern_dictionary: seq(str('**'), sym('identifier')),
+		identifier: { type: 'PATTERN', value: '[_a-z]+' }
+	};
+	const authoredRules = { ...rules, splat_pattern_dictionary: seq(str('**'), { ...sym('identifier'), reservedWordsets: ['pattern_capture_target'] }) };
+	const witness = {
+		text: 'match x:\n    case {**_}: pass\n',
+		form: ['**', '_'],
+		kind: 'splat_pattern_dictionary',
+		production: "CPython double_star_pattern: '**' pattern_capture_target, and a capture target is a NAME other than '_'"
+	};
+	const declared: RuleCauseDeclaration = { kind: 'reauthored', causes: [{ cause: 'accepts-invalid-syntax', witnesses: [witness] as never }] };
+	const judged = (on: { rule?: boolean; set?: boolean }) =>
+		diagnose({
+			...(on.rule ? { ruleCauses: { splat_pattern_dictionary: declared } } : {}),
+			...(on.set ? { reservedCauses: { pattern_capture_target: declared } } : {}),
+			enriched: enriched({ ruleNames: new Set(Object.keys(rules)) }),
+			upstreamRules: rules,
+			upstreamWords: { word: 'identifier', reserved: { global: [str('match')] } },
+			authoredRules,
+			authoredWords: { word: 'identifier', reserved: { global: [str('match')], pattern_capture_target: [str('_')] } }
+		});
+
+	it('verifies the rule: the identifier reads under its own context, which refuses `_`', () => {
+		expect(judged({ rule: true })).toEqual([]);
+	});
+
+	it('verifies the set: without it the authored rule derives `{**_}`, and with it the rule refuses it', () => {
+		expect(judged({ set: true })).toEqual([]);
+	});
+});
+
+describe("typescript's `let enum = 1;`: the word reads every text its matcher accepts", () => {
+	const str = (value: string) => ({ type: 'STRING', value });
+	const sym = (name: string) => ({ type: 'SYMBOL', name });
+	const seq = (...members: unknown[]) => ({ type: 'SEQ', members });
+	const rules = {
+		lexical_declaration: seq(str('let'), sym('identifier'), str('='), sym('number'), str(';')),
+		identifier: { type: 'TOKEN', content: seq({ type: 'PATTERN', value: '[a-z]' }, { type: 'REPEAT', content: { type: 'PATTERN', value: '[a-z0-9]' } }) },
+		number: { type: 'PATTERN', value: '[0-9]+' }
+	};
+	const witness = {
+		text: 'let enum = 1;',
+		form: ['let', 'enum', '=', { symbol: 'number' }, ';'],
+		kind: 'lexical_declaration',
+		production: 'ECMAScript ReservedWord: `enum` is reserved, so a BindingIdentifier is never `enum`'
+	};
+	const declared: RuleCauseDeclaration = { kind: 'reauthored', causes: [{ cause: 'accepts-invalid-syntax', witnesses: [witness] as never }] };
+
+	it('verifies a global set that adds `enum`, though no one pattern of the word spans it', () => {
+		expect(
+			diagnose({
+				reservedCauses: { global: declared },
+				enriched: enriched({ ruleNames: new Set(Object.keys(rules)) }),
+				upstreamRules: rules,
+				upstreamWords: { word: 'identifier', reserved: { global: [str('let')] } },
+				authoredRules: rules,
+				authoredWords: { word: 'identifier', reserved: { global: [str('let'), str('enum')] } }
+			})
+		).toEqual([]);
 	});
 });

@@ -14,7 +14,7 @@ struct Tally {
 }
 
 fn groups(found: Option<sittir_core::read::InteriorCaptures<'_>>, names: &[&str]) -> Option<Vec<Option<(usize, usize, String)>>> {
-    found.map(|captures| names.iter().map(|name| captures.name(name).map(|group| (group.start(), group.end(), group.as_str().to_owned()))).collect())
+    found.map(|captures| names.iter().map(|name| captures.name(name).map(|group| (group.start(), group.end(), group.text().owned()))).collect())
 }
 
 fn parse(language: &tree_sitter::Language, source: &str) -> tree_sitter::Tree {

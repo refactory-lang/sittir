@@ -29,6 +29,7 @@ import {
 	kindIdStorage,
 	listStorage,
 	numberText,
+	rejectBareText,
 	strictBooleanStorage,
 	unaffixed,
 	engineArenaOf,
@@ -95,7 +96,7 @@ function buildPattern$patch(source: object, value: Admit<T.Alternation | T.Term>
 	handle?.verifyStored?.(TSKindId.Pattern as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Pattern as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.Pattern.Bound;
 	});
@@ -116,7 +117,7 @@ export function buildAlternation<A extends NonEmptyArray<Admit<T.Term> | null>>(
 ): T.Alternation.Bound;
 export function buildAlternation(...children: NonEmptyArray<Admit<T.Term> | null>): T.Alternation.Bound {
 	currentHandle()?.admit?.(TSKindId.Alternation, children);
-	const _terms = admitHoles(children, 'Alternation.terms');
+	const _terms = admitHoles(rejectBareText(children, 'Alternation.terms', 'a built Term'), 'Alternation.terms');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'alternation', { terms: _terms });
 	const arena = engineArenaOf(handle);
@@ -131,14 +132,14 @@ export function buildAlternation(...children: NonEmptyArray<Admit<T.Term> | null
 
 function buildAlternation$patch(source: object, ...children: NonEmptyArray<Admit<T.Term> | null>): T.Alternation.Bound {
 	currentHandle()?.admit?.(TSKindId.Alternation, children);
-	const _terms = admitHoles(children, 'Alternation.terms');
+	const _terms = admitHoles(rejectBareText(children, 'Alternation.terms', 'a built Term'), 'Alternation.terms');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'alternation', { terms: _terms });
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.Alternation as const, { _terms });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Alternation as const);
-		patchList(arena, record, 2, 2, _terms);
+		patchList(arena, record, 2, _terms);
 		const node = arena.view(record);
 		return node as unknown as T.Alternation.Bound;
 	});
@@ -159,7 +160,7 @@ export function buildTerm<A extends NonEmptyArray<Admit<T.TermGroup>>>(
 ): T.Term.Bound;
 export function buildTerm(...children: NonEmptyArray<Admit<T.TermGroup>>): T.Term.Bound {
 	currentHandle()?.admit?.(TSKindId.Term, children);
-	const _term_group = children;
+	const _term_group = rejectBareText(children, 'Term.termGroups', 'a built TermGroup');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'term', { termGroups: _term_group });
 	const arena = engineArenaOf(handle);
@@ -174,14 +175,14 @@ export function buildTerm(...children: NonEmptyArray<Admit<T.TermGroup>>): T.Ter
 
 function buildTerm$patch(source: object, ...children: NonEmptyArray<Admit<T.TermGroup>>): T.Term.Bound {
 	currentHandle()?.admit?.(TSKindId.Term, children);
-	const _term_group = children;
+	const _term_group = rejectBareText(children, 'Term.termGroups', 'a built TermGroup');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'term', { termGroups: _term_group });
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.Term as const, { _term_group });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Term as const);
-		patchList(arena, record, 2, 2, _term_group);
+		patchList(arena, record, 2, _term_group);
 		const node = arena.view(record);
 		return node as unknown as T.Term.Bound;
 	});
@@ -243,7 +244,7 @@ function buildLookaroundAssertion$patch(
 	handle?.verifyStored?.(TSKindId.LookaroundAssertion as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.LookaroundAssertion as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.LookaroundAssertion.Bound;
 	});
@@ -292,8 +293,8 @@ function buildLookaheadAssertion$patch(
 	handle?.verifyStored?.(TSKindId.LookaheadAssertion as const, { _operator, _pattern });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.LookaheadAssertion as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'operator', _operator));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'pattern', _pattern));
+		patchCell(arena, record, 2, carriedSlot(source, 'operator', _operator));
+		patchCell(arena, record, 3, carriedSlot(source, 'pattern', _pattern));
 		const node = arena.view(record);
 		return node as unknown as T.LookaheadAssertion.Bound;
 	});
@@ -401,8 +402,8 @@ function buildLookbehindAssertion$patch(
 	handle?.verifyStored?.(TSKindId.LookbehindAssertion as const, { _operator, _pattern });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.LookbehindAssertion as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'operator', _operator));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'pattern', _pattern));
+		patchCell(arena, record, 2, carriedSlot(source, 'operator', _operator));
+		patchCell(arena, record, 3, carriedSlot(source, 'pattern', _pattern));
 		const node = arena.view(record);
 		return node as unknown as T.LookbehindAssertion.Bound;
 	});
@@ -489,7 +490,7 @@ export function buildPatternCharacter(text: string): LeafLiteral<T.PatternCharac
 
 function leafPatternCharacter(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -497,7 +498,7 @@ function leafPatternCharacter(
 	const node = {
 		$type: TSKindId.PatternCharacter as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -568,7 +569,7 @@ function buildCharacterClass$patch(
 		const record = arena.copy(source, TSKindId.CharacterClass as const);
 		patchFlag(record, 2, 1, _negation);
 		patchFlag(record, 2, 2, _leading);
-		patchList(arena, record, 3, 3, _class_atoms);
+		patchList(arena, record, 3, _class_atoms);
 		patchFlag(record, 2, 4, _trailing);
 		const node = arena.view(record);
 		return node as unknown as T.CharacterClass.Bound;
@@ -707,7 +708,7 @@ function buildPosixCharacterClass$patch(source: object, value: Admit<T.PosixClas
 	handle?.verifyStored?.(TSKindId.PosixCharacterClass as const, { _posix_class_name });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.PosixCharacterClass as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'posixClassName', _posix_class_name));
+		patchCell(arena, record, 2, carriedSlot(source, 'posixClassName', _posix_class_name));
 		const node = arena.view(record);
 		return node as unknown as T.PosixCharacterClass.Bound;
 	});
@@ -735,7 +736,7 @@ export function buildPosixClassName(text: string): LeafLiteral<T.PosixClassName.
 
 function leafPosixClassName(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -743,7 +744,7 @@ function leafPosixClassName(
 	const node = {
 		$type: TSKindId.PosixClassName as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -792,8 +793,8 @@ function buildClassRange$patch(source: object, config: T.ClassRange.Config): T.C
 	handle?.verifyStored?.(TSKindId.ClassRange as const, { _start, _end });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ClassRange as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'start', _start));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'end', _end));
+		patchCell(arena, record, 2, carriedSlot(source, 'start', _start));
+		patchCell(arena, record, 3, carriedSlot(source, 'end', _end));
 		const node = arena.view(record);
 		return node as unknown as T.ClassRange.Bound;
 	});
@@ -864,7 +865,7 @@ export function buildClassCharacter(text: string): LeafLiteral<T.ClassCharacter.
 
 function leafClassCharacter(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -872,7 +873,7 @@ function leafClassCharacter(
 	const node = {
 		$type: TSKindId.ClassCharacter as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -946,7 +947,7 @@ function _buildAnonymousCapturingGroup$patch(source: object, value: Admit<T.Patt
 	handle?.verifyStored?.(TSKindId.AnonymousCapturingGroup as const, { _pattern });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AnonymousCapturingGroup as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'pattern', _pattern));
+		patchCell(arena, record, 2, carriedSlot(source, 'pattern', _pattern));
 		const node = arena.view(record);
 		return node as unknown as T.AnonymousCapturingGroup.Bound;
 	});
@@ -1017,9 +1018,9 @@ function buildNamedCapturingGroup$patch(
 	handle?.verifyStored?.(TSKindId.NamedCapturingGroup as const, { _operator, _group_name, _pattern });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NamedCapturingGroup as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'operator', _operator));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'groupName', _group_name));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'pattern', _pattern));
+		patchCell(arena, record, 2, carriedSlot(source, 'operator', _operator));
+		patchCell(arena, record, 3, carriedSlot(source, 'groupName', _group_name));
+		patchCell(arena, record, 4, carriedSlot(source, 'pattern', _pattern));
 		const node = arena.view(record);
 		return node as unknown as T.NamedCapturingGroup.Bound;
 	});
@@ -1166,7 +1167,7 @@ function _buildNonCapturingGroup$patch(source: object, value: Admit<T.Pattern>):
 	handle?.verifyStored?.(TSKindId.NonCapturingGroup as const, { _pattern });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NonCapturingGroup as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'pattern', _pattern));
+		patchCell(arena, record, 2, carriedSlot(source, 'pattern', _pattern));
 		const node = arena.view(record);
 		return node as unknown as T.NonCapturingGroup.Bound;
 	});
@@ -1207,7 +1208,7 @@ export function buildFlags(text: string): LeafLiteral<T.Flags.Bound['$type']> {
 
 function leafFlags(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -1215,7 +1216,7 @@ function leafFlags(
 	const node = {
 		$type: TSKindId.Flags as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -1451,7 +1452,7 @@ function buildCountQuantifier$patch(source: object, config: T.CountQuantifier.Co
 	handle?.verifyStored?.(TSKindId.CountQuantifier as const, { _content, _lazy });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CountQuantifier as const);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 3, carriedSlot(source, 'content', _content));
 		patchFlag(record, 2, 1, _lazy);
 		const node = arena.view(record);
 		return node as unknown as T.CountQuantifier.Bound;
@@ -1536,7 +1537,7 @@ function buildBackreferenceEscape$patch(source: object, value: Admit<T.GroupName
 	handle?.verifyStored?.(TSKindId.BackreferenceEscape as const, { _group_name });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.BackreferenceEscape as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'groupName', _group_name));
+		patchCell(arena, record, 2, carriedSlot(source, 'groupName', _group_name));
 		const node = arena.view(record);
 		return node as unknown as T.BackreferenceEscape.Bound;
 	});
@@ -1580,7 +1581,7 @@ function buildNamedGroupBackreference$patch(
 	handle?.verifyStored?.(TSKindId.NamedGroupBackreference as const, { _group_name });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NamedGroupBackreference as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'groupName', _group_name));
+		patchCell(arena, record, 2, carriedSlot(source, 'groupName', _group_name));
 		const node = arena.view(record);
 		return node as unknown as T.NamedGroupBackreference.Bound;
 	});
@@ -1608,7 +1609,7 @@ export function buildDecimalEscape(text: string): LeafLiteral<T.DecimalEscape.Bo
 
 function leafDecimalEscape(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -1616,7 +1617,7 @@ function leafDecimalEscape(
 	const node = {
 		$type: TSKindId.DecimalEscape as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -1664,7 +1665,7 @@ function buildCharacterClassEscape$patch(
 	handle?.verifyStored?.(TSKindId.CharacterClassEscape as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CharacterClassEscape as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.CharacterClassEscape.Bound;
 	});
@@ -1697,7 +1698,7 @@ export function buildCharacterClassEscapeText1(text: string): LeafLiteral<T.Char
 
 function leafCharacterClassEscapeText1(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -1705,7 +1706,7 @@ function leafCharacterClassEscapeText1(
 	const node = {
 		$type: TSKindId.CharacterClassEscapeText1 as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -1738,7 +1739,7 @@ export function buildCharacterClassEscapeText2(text: string): LeafLiteral<T.Char
 
 function leafCharacterClassEscapeText2(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -1746,7 +1747,7 @@ function leafCharacterClassEscapeText2(
 	const node = {
 		$type: TSKindId.CharacterClassEscapeText2 as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -1779,7 +1780,7 @@ export function buildUnicodeCharacterEscape(text: string): LeafLiteral<T.Unicode
 
 function leafUnicodeCharacterEscape(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -1787,7 +1788,7 @@ function leafUnicodeCharacterEscape(
 	const node = {
 		$type: TSKindId.UnicodeCharacterEscape as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -1868,10 +1869,9 @@ function buildUnicodePropertyValueExpression$patch(
 			arena,
 			record,
 			2,
-			2,
 			carriedSlot(source, 'unicodePropertyValueExpressionGroup', _unicode_property_value_expression_group)
 		);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'unicodePropertyValue', _unicode_property_value));
+		patchCell(arena, record, 3, carriedSlot(source, 'unicodePropertyValue', _unicode_property_value));
 		const node = arena.view(record);
 		return node as unknown as T.UnicodePropertyValueExpression.Bound;
 	});
@@ -1956,7 +1956,7 @@ export function buildUnicodePropertyValue(text: string): LeafLiteral<T.UnicodePr
 
 function leafUnicodePropertyValue(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -1964,7 +1964,7 @@ function leafUnicodePropertyValue(
 	const node = {
 		$type: TSKindId.UnicodePropertyValue as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -1994,7 +1994,7 @@ export function buildControlEscape(text: string): LeafLiteral<T.ControlEscape.Bo
 
 function leafControlEscape(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -2002,7 +2002,7 @@ function leafControlEscape(
 	const node = {
 		$type: TSKindId.ControlEscape as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -2034,7 +2034,7 @@ export function buildControlLetterEscape(text: string): LeafLiteral<T.ControlLet
 
 function leafControlLetterEscape(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -2042,7 +2042,7 @@ function leafControlLetterEscape(
 	const node = {
 		$type: TSKindId.ControlLetterEscape as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -2104,7 +2104,7 @@ function buildIdentityEscape$patch(source: object, input: string, affix: boolean
 	handle?.verifyStored?.(TSKindId.IdentityEscape as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.IdentityEscape as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.IdentityEscape.Bound;
 	});
@@ -2132,7 +2132,7 @@ export function buildGroupName(text: string): LeafLiteral<T.GroupName.Bound['$ty
 
 function leafGroupName(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -2140,7 +2140,7 @@ function leafGroupName(
 	const node = {
 		$type: TSKindId.GroupName as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -2174,7 +2174,7 @@ export function buildDecimalDigits(text: string | number | bigint): LeafLiteral<
 
 function leafDecimalDigits(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -2182,7 +2182,7 @@ function leafDecimalDigits(
 	const node = {
 		$type: TSKindId.DecimalDigits as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -2233,8 +2233,8 @@ function buildTermGroup$patch(source: object, config: T.TermGroup.Config): T.Ter
 	handle?.verifyStored?.(TSKindId.TermGroup as const, { _content, _quantifier });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TermGroup as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'quantifier', _quantifier));
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 3, carriedSlot(source, 'quantifier', _quantifier));
 		const node = arena.view(record);
 		return node as unknown as T.TermGroup.Bound;
 	});
@@ -2318,7 +2318,7 @@ function buildCountQuantifierGroup$patch(source: object, value?: Admit<T.Decimal
 	handle?.verifyStored?.(TSKindId.CountQuantifierGroup as const, { _decimal_digits });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CountQuantifierGroup as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'decimalDigits', _decimal_digits));
+		patchCell(arena, record, 2, carriedSlot(source, 'decimalDigits', _decimal_digits));
 		const node = arena.view(record);
 		return node as unknown as T.CountQuantifierGroup.Bound;
 	});
@@ -2381,8 +2381,8 @@ function buildCountQuantifierArm$patch(
 	handle?.verifyStored?.(TSKindId.CountQuantifierArm as const, { _decimal_digits, _count_quantifier_group });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CountQuantifierArm as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'decimalDigits', _decimal_digits));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'countQuantifierGroup', _count_quantifier_group));
+		patchCell(arena, record, 2, carriedSlot(source, 'decimalDigits', _decimal_digits));
+		patchCell(arena, record, 3, carriedSlot(source, 'countQuantifierGroup', _count_quantifier_group));
 		const node = arena.view(record);
 		return node as unknown as T.CountQuantifierArm.Bound;
 	});
@@ -2503,11 +2503,10 @@ function buildCharacterClassEscapeArm$patch(
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CharacterClassEscapeArm as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'characterClassEscapeText2', _character_class_escape_text2));
+		patchCell(arena, record, 2, carriedSlot(source, 'characterClassEscapeText2', _character_class_escape_text2));
 		patchCell(
 			arena,
 			record,
-			3,
 			3,
 			carriedSlot(source, 'unicodePropertyValueExpression', _unicode_property_value_expression)
 		);
@@ -2612,7 +2611,7 @@ function buildUnicodePropertyValueExpressionGroup$patch(
 	handle?.verifyStored?.(TSKindId.UnicodePropertyValueExpressionGroup as const, { _unicode_property_name });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.UnicodePropertyValueExpressionGroup as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'unicodePropertyName', _unicode_property_name));
+		patchCell(arena, record, 2, carriedSlot(source, 'unicodePropertyName', _unicode_property_name));
 		const node = arena.view(record);
 		return node as unknown as T.UnicodePropertyValueExpressionGroup.Bound;
 	});
@@ -2668,8 +2667,8 @@ function buildInlineFlagsGroupEnable$patch(
 	handle?.verifyStored?.(TSKindId.InlineFlagsGroupEnable as const, { _enabled, _pattern });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.InlineFlagsGroupEnable as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'enabled', _enabled));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'pattern', _pattern));
+		patchCell(arena, record, 2, carriedSlot(source, 'enabled', _enabled));
+		patchCell(arena, record, 3, carriedSlot(source, 'pattern', _pattern));
 		const node = arena.view(record);
 		return node as unknown as T.InlineFlagsGroupEnable.Bound;
 	});
@@ -2792,9 +2791,9 @@ function buildInlineFlagsGroupToggle$patch(
 	handle?.verifyStored?.(TSKindId.InlineFlagsGroupToggle as const, { _enabled, _disabled, _pattern });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.InlineFlagsGroupToggle as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'enabled', _enabled));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'disabled', _disabled));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'pattern', _pattern));
+		patchCell(arena, record, 2, carriedSlot(source, 'enabled', _enabled));
+		patchCell(arena, record, 3, carriedSlot(source, 'disabled', _disabled));
+		patchCell(arena, record, 4, carriedSlot(source, 'pattern', _pattern));
 		const node = arena.view(record);
 		return node as unknown as T.InlineFlagsGroupToggle.Bound;
 	});
@@ -2930,8 +2929,8 @@ function buildInlineFlagsGroupDisable$patch(
 	handle?.verifyStored?.(TSKindId.InlineFlagsGroupDisable as const, { _disabled, _pattern });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.InlineFlagsGroupDisable as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'disabled', _disabled));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'pattern', _pattern));
+		patchCell(arena, record, 2, carriedSlot(source, 'disabled', _disabled));
+		patchCell(arena, record, 3, carriedSlot(source, 'pattern', _pattern));
 		const node = arena.view(record);
 		return node as unknown as T.InlineFlagsGroupDisable.Bound;
 	});
@@ -3031,7 +3030,7 @@ export function buildUnicodePropertyName(text: string): LeafLiteral<T.UnicodePro
 
 function leafUnicodePropertyName(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -3039,7 +3038,7 @@ function leafUnicodePropertyName(
 	const node = {
 		$type: TSKindId.UnicodePropertyName as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -3267,77 +3266,77 @@ export const builtViews: BuiltViews = Object.freeze({
 		86: 2
 	}),
 	places: Object.freeze({
-		43: [[2, 2, 2, 4, 0, '_content']],
-		51: [[2, 2, 1, 1, 0, '_content']],
-		52: [[2, 2, 1, 1, 1, '_terms']],
-		53: [[2, 2, 1, 1, 1, '_term_group']],
-		55: [[2, 2, 1, 1, 0, '_content']],
+		43: [[2, false, '_content']],
+		51: [[2, false, '_content']],
+		52: [[2, true, '_terms']],
+		53: [[2, true, '_term_group']],
+		55: [[2, false, '_content']],
 		56: [
-			[2, 2, 1, 2, 0, '_operator'],
-			[3, 3, 1, 1, 0, '_pattern']
+			[2, false, '_operator'],
+			[3, false, '_pattern']
 		],
 		57: [
-			[2, 2, 1, 2, 0, '_operator'],
-			[3, 3, 1, 1, 0, '_pattern']
+			[2, false, '_operator'],
+			[3, false, '_pattern']
 		],
 		58: [
 			[2, 0, '_negation'],
 			[2, 1, '_leading'],
-			[3, 3, 1, 1, 1, '_class_atoms'],
+			[3, true, '_class_atoms'],
 			[2, 2, '_trailing']
 		],
-		59: [[2, 2, 1, 1, 0, '_posix_class_name']],
+		59: [[2, false, '_posix_class_name']],
 		61: [
-			[2, 2, 1, 3, 0, '_start'],
-			[3, 3, 1, 3, 0, '_end']
+			[2, false, '_start'],
+			[3, false, '_end']
 		],
-		62: [[2, 2, 1, 1, 0, '_pattern']],
+		62: [[2, false, '_pattern']],
 		63: [
-			[2, 2, 1, 2, 0, '_operator'],
-			[3, 3, 1, 1, 0, '_group_name'],
-			[4, 4, 1, 1, 0, '_pattern']
+			[2, false, '_operator'],
+			[3, false, '_group_name'],
+			[4, false, '_pattern']
 		],
-		64: [[2, 2, 1, 1, 0, '_pattern']],
+		64: [[2, false, '_pattern']],
 		67: [[2, 0, '_lazy']],
 		68: [[2, 0, '_lazy']],
 		69: [[2, 0, '_lazy']],
 		70: [
-			[3, 3, 1, 1, 0, '_content'],
+			[3, false, '_content'],
 			[2, 0, '_lazy']
 		],
-		71: [[2, 2, 1, 1, 0, '_group_name']],
-		72: [[2, 2, 1, 1, 0, '_group_name']],
-		73: [[2, 2, 1, 1, 0, '_content']],
+		71: [[2, false, '_group_name']],
+		72: [[2, false, '_group_name']],
+		73: [[2, false, '_content']],
 		75: [
-			[2, 2, 1, 1, 0, '_unicode_property_value_expression_group'],
-			[3, 3, 1, 1, 0, '_unicode_property_value']
+			[2, false, '_unicode_property_value_expression_group'],
+			[3, false, '_unicode_property_value']
 		],
 		78: [
-			[2, 2, 1, 3, 0, '_content'],
-			[3, 3, 1, 1, 0, '_quantifier']
+			[2, false, '_content'],
+			[3, false, '_quantifier']
 		],
-		79: [[2, 2, 1, 1, 0, '_decimal_digits']],
+		79: [[2, false, '_decimal_digits']],
 		80: [
-			[2, 2, 1, 1, 0, '_decimal_digits'],
-			[3, 3, 1, 1, 0, '_count_quantifier_group']
+			[2, false, '_decimal_digits'],
+			[3, false, '_count_quantifier_group']
 		],
 		81: [
-			[2, 2, 1, 1, 0, '_character_class_escape_text2'],
-			[3, 3, 1, 1, 0, '_unicode_property_value_expression']
+			[2, false, '_character_class_escape_text2'],
+			[3, false, '_unicode_property_value_expression']
 		],
-		82: [[2, 2, 1, 1, 0, '_unicode_property_name']],
+		82: [[2, false, '_unicode_property_name']],
 		84: [
-			[2, 2, 1, 1, 0, '_enabled'],
-			[3, 3, 1, 1, 0, '_pattern']
+			[2, false, '_enabled'],
+			[3, false, '_pattern']
 		],
 		85: [
-			[2, 2, 1, 1, 0, '_enabled'],
-			[3, 3, 1, 1, 0, '_disabled'],
-			[4, 4, 1, 1, 0, '_pattern']
+			[2, false, '_enabled'],
+			[3, false, '_disabled'],
+			[4, false, '_pattern']
 		],
 		86: [
-			[2, 2, 1, 1, 0, '_disabled'],
-			[3, 3, 1, 1, 0, '_pattern']
+			[2, false, '_disabled'],
+			[3, false, '_pattern']
 		]
 	} as const),
 	leaves: Object.freeze({

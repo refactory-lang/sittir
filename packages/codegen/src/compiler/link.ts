@@ -61,7 +61,7 @@ import { buildRuleCatalog, collectReferences } from './rule-catalog.ts';
 import { stampSpellings, structureTokenInterior } from './token-interior.ts';
 
 import { isAsciiIdentifier } from '../util/identifier-shape.ts';
-import { compileWordMatcher, matchesWordShape } from '../util/word-matcher.ts';
+import { matchesWordShape } from '../util/word-matcher.ts';
 import { dfaAccepts, patternDfa } from './model/pattern-automaton.ts';
 import { admittedLineEndings } from './model/line-endings.ts';
 import { rootRuleName } from '../util/reachable-rules.ts';
@@ -158,11 +158,13 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 	const kindEntries = collectGeneratedKindEntries(generatedIdTables);
 	const catalogCtx: KindCatalogCtx = { kindEntries };
 	const spliced = spliceTextLeaves(collapseRenamedRules(evaluated, catalogCtx), catalogCtx);
-	const wordMatcherRegex = compileWordMatcher(spliced.word, spliced.rules);
-	const raw = stampParserVisibility(spliced, catalogCtx, wordMatcherRegex);
+	const wordMatcherRegex = evaluated.wordMatcher;
+	const visible = stampParserVisibility(spliced, catalogCtx, wordMatcherRegex);
+	const externalRoles = buildExternalRolesMap(visible.externalRoles);
+	const sentinels = new Set([...externalRoles].filter(([, { role }]) => role === 'sentinel').map(([name]) => name));
+	const raw = withoutReferences(visible, sentinels);
 	const supertypes = new Set(raw.supertypes);
 	const factoryInline = new Set(raw.factoryInline);
-	const externalRoles = buildExternalRolesMap(raw.externalRoles);
 	const references = [...raw.references];
 
 	const hiddenNamedArmChoices = collectHiddenNamedArmChoices(raw.rules);
@@ -193,7 +195,10 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 	}
 
 	stripResolvedRoleRules(rules);
-	createSyntheticExternalRules(rules, ruleListParts(raw.externals).names);
+	createSyntheticExternalRules(
+		rules,
+		ruleListParts(raw.externals).names.filter((name) => !sentinels.has(name))
+	);
 	const inlineListCycle = inlineListCycleNames(rules, linkCtx);
 	if (inlineListCycle.length > 0) {
 		linkCtx.diagnostics.fail({
@@ -321,6 +326,7 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 		factoryInline,
 		externalRoles,
 		externals: raw.externals,
+		evaluateSynthesized: raw.evaluateSynthesized,
 		extras: raw.extras,
 		nodelessExtrasRun: nodelessExtrasRun(raw.extras, raw.rules),
 		lineEndings: admittedLineEndings(raw, generatedIdTables.parser === null ? null : treeShapeOf(generatedIdTables.parser.language)),
@@ -329,7 +335,7 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 		reserved: raw.reserved,
 		fixedNameLiterals: raw.fixedNameLiterals,
 		fileTypes: raw.fileTypes,
-		provenance: { renamedFrom: raw.renamedFrom, splitFrom: raw.splitFrom, collapsedFrom: raw.collapsedFrom },
+		provenance: { renamedFrom: raw.renamedFrom, splitFrom: raw.splitFrom, clones: raw.clones, collapsedFrom: raw.collapsedFrom },
 		references,
 		displayUnions: new Map([...displayUnions].filter(([display]) => !folds.has(display))),
 		folds: folds.size > 0 ? folds : undefined,
@@ -367,6 +373,31 @@ function stripResolvedRoleRules(rules: Record<string, Rule<'link'>>): void {
 			delete rules[name];
 		}
 	}
+}
+
+function withoutReferences(raw: RawGrammar, names: ReadonlySet<string>): RawGrammar {
+	if (names.size === 0) return raw;
+	const pruned = (rule: Rule<'evaluate'>): Rule<'evaluate'> | undefined => {
+		if (rule.type === SYMBOL) return names.has(rule.name) ? undefined : rule;
+		const { content, members } = rule as { content?: Rule<'evaluate'>; members?: readonly Rule<'evaluate'>[] };
+		if (content !== undefined) {
+			const kept = pruned(content);
+			if (kept === content) return rule;
+			return kept === undefined ? undefined : ({ ...rule, content: kept } as Rule<'evaluate'>);
+		}
+		if (members === undefined) return rule;
+		const kept = members.flatMap((member) => pruned(member) ?? []);
+		if (kept.length === members.length && kept.every((member, i) => member === members[i])) return rule;
+		return kept.length === 0 ? undefined : ({ ...rule, members: kept } as Rule<'evaluate'>);
+	};
+	const rules = Object.fromEntries(
+		Object.entries(raw.rules).map(([name, rule]) => {
+			const kept = pruned(rule as Rule<'evaluate'>);
+			if (kept === undefined) throw new Error(`link: rule '${name}' is only sentinel references, so it has nothing to model`);
+			return [name, kept];
+		})
+	);
+	return { ...raw, rules: rules as RawGrammar['rules'] };
 }
 
 function createSyntheticExternalRules(
@@ -885,6 +916,7 @@ function renameRules(raw: RawGrammar, renames: ReadonlyMap<string, string>): Raw
 			raw.splitFrom === undefined
 				? undefined
 				: Object.fromEntries(Object.entries(raw.splitFrom).map(([to, from]) => [rename(to), rename(from)])),
+		clones: raw.clones?.map(rename),
 		references,
 		extras: raw.extras.map(renameEntry),
 		externals: raw.externals.map(renameEntry),
@@ -1079,7 +1111,10 @@ function stampCopyRefs(rules: Record<string, Rule<'link'>>, copyBase: CopyBase):
 		const base = copyBase(node.name);
 		return base === node.name ? node : { ...node, copyOf: base };
 	};
-	for (const [name, rule] of Object.entries(rules)) rules[name] = visit(copyRefWalker.map(rule, visit));
+	for (const [name, rule] of Object.entries(rules)) {
+		const mapped = visit(copyRefWalker.map(rule, visit));
+		rules[name] = mapped.type === SUPERTYPE ? { ...mapped, subtypes: mapped.subtypes.map((subtype) => visit(subtype) as typeof subtype) } : mapped;
+	}
 }
 
 function stampLinkMintedVisibility(rules: Record<string, Rule<'link'>>, ctx: LinkCtx): void {
@@ -1811,7 +1846,7 @@ const RULE_TYPE_TO_ROLE = {
 function resolveSymbolRoleOrPass(rule: SymbolRule<'link'>, ctx: LinkCtx): Rule<'link'> {
 	const { rules: allRules, externalRoles } = ctx;
 	const preBound = externalRoles.get(rule.name);
-	if (preBound) {
+	if (preBound && preBound.role !== 'sentinel') {
 		return { type: ROLE_TO_RULE_TYPE[preBound.role], inlinedFrom: rule.name } as Rule<'link'>;
 	}
 	const target = allRules[rule.name];
@@ -1891,7 +1926,7 @@ function classifyHiddenChoiceRule(
 
 	if (
 		!isShownConcreteKind(name, ctx.kindEntries) &&
-		((shape === 'supertype' && !isAliasedHiddenStorage(name, ctx.kindEntries)) || supertypes.has(name))
+		((shape === 'supertype' && !isAliasedHiddenStorage(ctx.copyBase(name), ctx.kindEntries)) || supertypes.has(name))
 	) {
 		const flatMembers = flattenNestedChoiceMembers(rule.members);
 		const subtypes = collectSubtypeRefs(rule, ctx);
@@ -2002,32 +2037,33 @@ export function computeParentSets(refs: SymbolRef[]): Map<string, SymbolRef[]> {
 	return parents;
 }
 
-function liftTerminatedList(seq: SeqRule<'link'>, ctx: LinkCtx): Rule<'link'> | null {
-	const info = separatedListBodyInfo(seq, ctx.sourceSymbols);
+function liftTerminatedList(body: SeqRule<'link'> | ChoiceRule<'link'>, ctx: LinkCtx): Rule<'link'> | null {
+	const info = separatedListBodyInfo(body, ctx.sourceSymbols);
 	if (info?.form !== 'terminated') return null;
+	const lone = info.singleElementNoTrailingKinds;
 	const list = absorbDroppedIds<Repeat1Rule<'link'>>(
 		{
 			type: REPEAT1,
 			content: liftSeparators(info.element, ctx),
-			separator: { value: info.separatorRule, trailing: 'optional', terminated: true }
+			separator: { value: info.separatorRule, trailing: 'optional', terminated: true, ...(lone === undefined ? {} : { singleElementNoTrailingKinds: lone }) }
 		},
-		...seq.members
+		...body.members
 	);
-	return { ...seq, members: [list] };
+	return { ...body, type: SEQ, members: [list] } as SeqRule<'link'>;
 }
 
 function separatedListAt(seq: SeqRule<'link'>, start: number, ctx: LinkCtx): { list: Rule<'link'>; end: number; whole: boolean } | null {
 	for (let end = seq.members.length; end >= start + 2; end--) {
 		const info = separatedListBodyInfo({ type: SEQ, members: seq.members.slice(start, end) } as SeqRule<'link'>, ctx.sourceSymbols);
 		if (info === null || info.form === 'terminated' || info.repeat === undefined) continue;
-		const separator = { value: info.separatorRule, trailing: info.trailing, leading: info.leading };
-		const element = liftSeparators(info.element, ctx);
+		const separator = { value: info.separatorRule, trailing: info.trailing, leading: info.leading, ...(info.finalKinds === undefined ? {} : { finalKinds: info.finalKinds }) };
+		const element = liftSeparators(info.final ?? info.element, ctx);
 		const content = info.outerElement === undefined ? element : absorbAlignedIds(element, liftSeparators(info.outerElement, ctx));
 		const whole = info.form === 'head' && start === 0 && end === seq.members.length;
 		const list = absorbDroppedIds(
 			{
 				...(info.form !== 'head' ? info.repeat : info.carrier === undefined || whole ? {} : carrySeqAttrs(info.carrier as SeqRule<'link'>)),
-				...(info.form === 'head' ? { type: REPEAT1 } : {}),
+				...(info.form === 'head' || info.final !== undefined ? { type: REPEAT1 } : {}),
 				content,
 				separator
 			} as Rule<'link'>,
@@ -2063,7 +2099,7 @@ export function liftSeparators(rule: Rule<'link'>, ctx: LinkCtx): Rule<'link'> {
 		case SEQ:
 			return liftTerminatedList(rule, ctx) ?? liftSeq(rule, ctx);
 		case CHOICE:
-			return { ...rule, members: rule.members.map((m) => liftSeparators(m, ctx)) };
+			return liftTerminatedList(rule, ctx) ?? { ...rule, members: rule.members.map((m) => liftSeparators(m, ctx)) };
 		case REPEAT:
 		case REPEAT1: {
 			const content = liftSeparators(rule.content, ctx);

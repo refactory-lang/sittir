@@ -964,3 +964,5 @@ without its entry):
 - `unclassifiable-shape` on `_let_chain`: a choice with structured arms beside
   leaves. Resolve with `rule(name, body)` in `edits:` naming the structured
   arm as its own rule.
+
+The `portable-kind-unclaimed` floor: the kinds a route seats that no claim or container reads, so a portable read of one carries the raw node. The floor only shrinks: once a claim reads a kind, its entry matches nothing, and generation stops until the entry goes. `impl_item_negative_clause` (`impl !Send for X {}`) leaves when a claim reads it. `impl_item_positive_clause` is seated unread only in `impl Send for X;`, which rustc rejects ("expected `{}`, found `;`"), and leaves when a patch refuses that form.

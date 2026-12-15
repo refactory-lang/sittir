@@ -17,9 +17,9 @@ import { kindIdRef } from './kind-discriminant.ts';
 import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { DELIMITER_IMPORT } from './shared.ts';
 import { indentChars, newlineArms, whitespaceKindsOf, layoutKindsOf } from '../compiler/model/layout-kinds.ts';
-import { addressSegments, addressSites, matchAddress, type AddressedSite } from '../compiler/model/site-addresses.ts';
+import { addressSegments, addressSites, matchAddress, optionSlotsOf, type AddressedSite } from '../compiler/model/site-addresses.ts';
 import { formatPreferencePath, parsePreferencePath, type PreferenceSegment } from '../dsl/primitives/preference-path.ts';
-import { readOptionsBlock, type OptionsConfig, type OptionsDeclarations } from '../dsl/wire/options-block.ts';
+import { readOptionsBlock, type OptionsConfig, type OptionsDeclarations, listsMayBreak } from '../dsl/wire/options-block.ts';
 
 export type ArmTypeResolver = (arm: PreferenceArm) => string;
 
@@ -212,13 +212,14 @@ export function deriveAddressTables(
 	}
 	if (declared !== undefined) {
 		const addressed = addressSites(sites, kindEntries, nodeMap);
+		const optionSlot = optionSlotsOf(nodeMap);
 		const reached = new Map<string, AddressedSite<SitePreference>[]>();
 		for (const label of declared.labels) {
-			const hits = matchAddress(addressSegments(label.address), addressed, membersOf);
+			const hits = matchAddress(addressSegments(label.address), addressed, membersOf, optionSlot);
 			reached.set(label.label, [...(reached.get(label.label) ?? []), ...hits]);
 		}
 		for (const declaration of declared.declarations) {
-			if (matchAddress(addressSegments(declaration.path), addressed, membersOf).length > 0) continue;
+			if (matchAddress(addressSegments(declaration.path), addressed, membersOf, optionSlot).length > 0) continue;
 			const bound = (reached.get(declaration.path) ?? []).filter((site) => admitsArm(site, declaration.arm));
 			if (bound.length === 0) continue;
 			const declaredSegments = parsePreferencePath(declaration.path);
@@ -264,6 +265,7 @@ export interface OptionsModuleInputs {
 	readonly hints?: HintEmitter;
 	readonly indentChars?: readonly string[];
 	readonly newlineArms?: readonly string[];
+	readonly width?: boolean;
 }
 
 export function renderOptionsModule(inputs: OptionsModuleInputs = {}): string {
@@ -290,7 +292,8 @@ export function renderOptionsModule(inputs: OptionsModuleInputs = {}): string {
 	L.push('export interface LabelOptions {');
 	for (const l of labels) L.push(`\treadonly ${l.key}?: ${l.hint};`);
 	L.push('}', '');
-	L.push('export type Options = DerivedOptions<T.OptionsHintMap, IndentChar, LineEnding> & LabelOptions;', '');
+	const width = inputs.width === true ? ', true' : '';
+	L.push(`export type Options = DerivedOptions<T.OptionsHintMap, IndentChar, LineEnding${width}> & LabelOptions;`, '');
 	return L.join('\n');
 }
 
@@ -310,6 +313,7 @@ export interface EmitOptionsConfig {
 	readonly kindEntries: readonly KindEnumEntry[];
 	readonly renderRules: RenderRules;
 	readonly options?: OptionsConfig;
+	readonly layout?: unknown;
 	readonly sites?: readonly SitePreference[];
 	readonly addresses?: AddressTables;
 }
@@ -329,6 +333,7 @@ export function emitOptions(config: EmitOptionsConfig): string {
 		layoutKindAliases: aliases,
 		hints: hintEmitterOf(addresses, config.kindEntries, aliases, displayedKinds(config.nodeMap)),
 		indentChars: indentChars(config.nodeMap),
-		newlineArms: newlineArms(config.nodeMap)
+		newlineArms: newlineArms(config.nodeMap),
+		width: listsMayBreak(config.layout)
 	});
 }

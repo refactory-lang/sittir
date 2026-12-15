@@ -163,6 +163,11 @@ id_newtype! {
 }
 
 impl KindId {
+    /// The bits a kind takes wherever a word packs one: a record header's
+    /// kind field, a `TextRef` head's and a node's facts word. A whole
+    /// `KindId`, in every grammar.
+    pub const BITS: u32 = u16::BITS;
+
     /// tree-sitter's builtin ERROR symbol (`ts_builtin_sym_error`): the kind
     /// of the node error recovery wraps unparsable source in. It is issued by
     /// tree-sitter itself, not by any grammar, so every grammar shares it.
@@ -530,6 +535,8 @@ impl Delimiter {
     pub const NONE: Self = Self(0);
     pub const LEADING: Self = Self(1);
     pub const TRAILING: Self = Self(1 << 1);
+    /// The separator after the last item, only when the list is broken.
+    pub const TRAILING_IF_BROKEN: Self = Self(1 << 2);
 
     /// Whether the set holds any delimiter of `other`.
     #[must_use]
@@ -683,8 +690,8 @@ impl Span {
     /// The bytes of the whole of `source`, which tree-sitter parsed and so
     /// spans in `u32` offsets.
     #[must_use]
-    pub fn whole(source: &str) -> Self {
-        Self { start: 0, end: narrow(source.len()) }
+    pub fn whole(source: impl AsRef<[u8]>) -> Self {
+        Self { start: 0, end: narrow(source.as_ref().len()) }
     }
 
     /// The span as a range that slices its source.

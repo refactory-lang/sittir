@@ -259,6 +259,15 @@ const EXTERN_CRATE_SELF_MISREAD = [
 	{ text: 'extern crate self as x;\n', form: ['extern', { symbol: 'crate' }, { symbol: 'self' }, 'as', { symbol: 'identifier' }, ';'], kind: 'self', read: 'identifier' }
 ] as const;
 
+const KEYWORD_AS_IDENTIFIER =
+	"Rust reference Identifiers: an identifier is IDENTIFIER_OR_KEYWORD except a strict or reserved keyword, and a label's or lifetime's name is one too, `'static` aside (rustc: expected identifier, found keyword; labels and lifetimes cannot use keyword names)";
+
+const RESERVED_KEYWORD_WITNESSES = [
+	{ text: 'let fn = 1;\n', form: ['fn'], kind: 'identifier', production: KEYWORD_AS_IDENTIFIER },
+	{ text: "'fn: loop {}\n", form: ['fn'], kind: 'identifier', production: KEYWORD_AS_IDENTIFIER },
+	{ text: "fn f<'fn>() {}\n", form: ['fn'], kind: 'identifier', production: KEYWORD_AS_IDENTIFIER }
+] as const;
+
 const STRICT_KEYWORDS = ['as', 'break', 'const', 'continue', 'crate', 'else', 'enum', 'extern', 'false', 'fn', 'for', 'if', 'impl', 'in', 'let', 'loop', 'match', 'mod', 'move', 'mut', 'pub', 'ref', 'return', 'self', 'static', 'struct', 'super', 'trait', 'true', 'type', 'unsafe', 'use', 'where', 'while', 'yield'] as const;
 
 const METAVARIABLE_OUTSIDE_MACRO =
@@ -354,7 +363,7 @@ export default grammar(enrich(base), wire({
 	resolutions,
 	name: 'rust',
 	reserved: {
-		global: () => [...STRICT_KEYWORDS],
+		global: reauthored('accepts-invalid-syntax', RESERVED_KEYWORD_WITNESSES, () => [...STRICT_KEYWORDS]),
 		tokens: () => []
 	},
 	supertypes: ($, previous) => [...(previous ?? []), $.comment, $._statement, $._pattern_no_top_alt],
@@ -383,6 +392,7 @@ export default grammar(enrich(base), wire({
 
 		match_block_arms: ($) => seq(field('arms', repeat($.match_arm)), field('arms', $.last_match_arm))
 	},
+	layout: { newline: 'lists' },
 	options: {
 		indent: preference('    '),
 		body: { before: preference('indent'), after: preference('dedent') },
@@ -395,8 +405,15 @@ export default grammar(enrich(base), wire({
 			'item:/separator/","/after': preference('newline'),
 			'item:/delimiter': preference('Delimiter.Trailing')
 		},
+		// One element is a parenthesized pattern, and a comma after it makes a
+		// tuple.
+		tuple_pattern_elements: { 'item:/delimiter': preference('Delimiter.None') },
+		// rustc refuses a comma after a struct literal's base and after a struct
+		// pattern's rest, which are the last element of these lists.
+		field_initializer_list_elements: { 'item:/delimiter': preference('Delimiter.None') },
 
 		_: {
+			'item:/delimiter': preference('Delimiter.TrailingIfBroken'),
 			'_/separator/"+"/before': preference('space'),
 			'_/separator/"+"/after': preference('space'),
 			'"("/before': preference('tight'),
@@ -451,7 +468,11 @@ export default grammar(enrich(base), wire({
 		captured_pattern: { '"@"/after': preference('space') },
 		negative_literal: { '"-"/after': preference('tight') },
 		parameters_elements_receiver_group: { '","/after': preference('space') },
-		struct_pattern_elements: { 'item:/start': preference('space'), 'item:/end': preference('space') },
+		struct_pattern_elements: {
+			'item:/start': preference('space'),
+			'item:/end': preference('space'),
+			'item:/delimiter': preference('Delimiter.None')
+		},
 		macro_invocation: { '"!"/before': preference('tight'), '"!"/after': preference('tight') },
 		inner_attribute_item: { '"!"/before': preference('tight') },
 		attributed_enum_variant: { 'attribute_item:/end': preference('newline') },
@@ -471,6 +492,8 @@ export default grammar(enrich(base), wire({
 			'statements:/(function_item)/after': preference('blankline'),
 			'statements:/(struct_item_brace)/after': preference('blankline'),
 			'statements:/(enum_item)/after': preference('blankline'),
+			'statements:/(_)/run/after': preference('blank'),
+			'statements:/(attribute_item)/run/after': preference('blank'),
 			'statements:/(impl_item)/after': preference('blankline'),
 			'statements:/(trait_item)/after': preference('blankline'),
 			'statements:/(mod_item_inline)/after': preference('blankline'),
@@ -564,6 +587,10 @@ export default grammar(enrich(base), wire({
 			'0/1/0/0': field('byte'),
 			'0/2/0/0': field('byte'),
 			'0/3/0/0': field('byte'),
+			'0/0/0/2/1': field('content'),
+			'0/1/0/2/1': field('content'),
+			'0/2/0/2/1': field('content'),
+			'0/3/0/2/1': field('content'),
 			'1/0/0': field('byte')
 		},
 		escape_sequence: {
@@ -870,7 +897,8 @@ export default grammar(enrich(base), wire({
 			'_pattern',
 			'impl_item',
 			'reference_expression'
-		]
+		],
+		'portable-kind-unclaimed': ['impl_item_negative_clause']
 	},
 	rules: {
 		_pattern: reauthored('alias-shape', ($) => choice($._pattern_no_top_alt, $.or_pattern)),

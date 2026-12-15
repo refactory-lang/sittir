@@ -11,9 +11,22 @@
  * accepts the semicolon by itself, as javascript's comment_condition branch
  * does: the first character of the next line still decides, so a union that
  * continues with `|` on the next line stays one type.
+ *
+ * 2. misreads-valid-syntax, `let\nx = 1;` (a lexical_declaration): upstream
+ *    reads `let` as an identifier and inserts a semicolon. The grammar places
+ *    the never-emitted external `_after_let` after `let`; where it is valid,
+ *    no semicolon is inserted before a line that starts a binding.
+ *
+ * 3. rejects-valid-syntax, `type F = ({a\n}: Foo) => T;` (an object_pattern):
+ *    upstream takes no automatic semicolon before a `}` followed by `:`, but
+ *    only while the `}` is on the same line. A `}` on the next line gets the
+ *    same check (scan_semicolon_before_brace) where the never-emitted external
+ *    `_before_pattern_close`, which the grammar places before an object
+ *    pattern's `}`, is valid. The same-line check is upstream's.
  */
 #include "tree_sitter/parser.h"
 
+#include <string.h>
 #include <wctype.h>
 
 enum TokenType {
@@ -27,6 +40,20 @@ enum TokenType {
     JSX_TEXT,
     FUNCTION_SIGNATURE_AUTOMATIC_SEMICOLON,
     ERROR_RECOVERY,
+    // The enum mirrors the grammar's externals list, where sittir's layout
+    // kinds, never scanned, precede the markers this copy reads.
+    TIGHT,
+    SPACE,
+    TAB,
+    NEWLINE,
+    BLANKLINE,
+    DOUBLE_BLANKLINE,
+    INDENT,
+    DEDENT,
+    // Never emitted: valid only where the parser has just read `let`.
+    AFTER_LET,
+    // Never emitted: valid only where an object pattern's `}` can follow.
+    BEFORE_PATTERN_CLOSE,
 };
 
 static void advance(TSLexer *lexer) { lexer->advance(lexer, false); }
@@ -93,6 +120,69 @@ static bool scan_whitespace_and_comments(TSLexer *lexer, bool *scanned_comment) 
     }
 }
 
+// The words ECMAScript reserves, which no binding can be named.
+static const char *const RESERVED_WORDS[] = {
+    "break",    "case",   "catch",    "class",   "const",      "continue", "debugger", "default", "delete",
+    "do",       "else",   "enum",     "export",  "extends",    "false",    "finally",  "for",     "function",
+    "if",       "import", "in",       "instanceof", "new",     "null",     "return",   "super",   "switch",
+    "this",     "throw",  "true",     "try",     "typeof",     "var",      "void",     "while",   "with",
+};
+
+// A character past ASCII that is not a space can only start or continue a name
+// here, whatever `iswalnum` says of it.
+static bool is_identifier_part(int32_t c) { return iswalnum(c) || c == '_' || c == '$' || c == '\\' || (c > 127 && !iswspace(c)); }
+
+enum AfterLet {
+    BINDING,          // a pattern, or a name a binding can take
+    RESERVED_OPERATOR, // `in` or `instanceof`, which continue the expression
+    RESERVED_OTHER,   // any other reserved word
+    NOT_A_WORD,       // nothing was read
+};
+
+// What follows `let`. Reads past a word, which the caller's marked end leaves
+// unconsumed.
+static enum AfterLet read_after_let(TSLexer *lexer) {
+    if (lexer->lookahead == '{' || lexer->lookahead == '[') {
+        return BINDING;
+    }
+    if (iswdigit(lexer->lookahead) || !is_identifier_part(lexer->lookahead)) {
+        return NOT_A_WORD;
+    }
+    char word[11]; // the longest reserved word, "instanceof", and its end
+    unsigned length = 0;
+    while (is_identifier_part(lexer->lookahead)) {
+        if (length + 1 >= sizeof(word) || lexer->lookahead > 127) {
+            return BINDING;
+        }
+        word[length++] = (char)lexer->lookahead;
+        skip(lexer);
+    }
+    word[length] = '\0';
+    if (strcmp(word, "in") == 0 || strcmp(word, "instanceof") == 0) {
+        return RESERVED_OPERATOR;
+    }
+    for (unsigned i = 0; i < sizeof(RESERVED_WORDS) / sizeof(RESERVED_WORDS[0]); i++) {
+        if (strcmp(word, RESERVED_WORDS[i]) == 0) {
+            return RESERVED_OTHER;
+        }
+    }
+    return BINDING;
+}
+
+// Automatic semicolon insertion breaks detection of object patterns in a typed
+// context:
+//   type F = ({a}: {a: number}) => number;
+// Therefore, no automatic semicolon before a `}` followed by typing.
+static bool scan_semicolon_before_brace(TSLexer *lexer, const bool *valid_symbols) {
+    do {
+        skip(lexer);
+    } while (iswspace(lexer->lookahead));
+    if (lexer->lookahead == ':') {
+        return valid_symbols[LOGICAL_OR]; // Don't return false if we're in a ternary by checking if || is valid
+    }
+    return true;
+}
+
 static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, bool *scanned_comment) {
     lexer->result_symbol = AUTOMATIC_SEMICOLON;
     lexer->mark_end(lexer);
@@ -102,17 +192,7 @@ static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, 
             return true;
         }
         if (lexer->lookahead == '}') {
-            // Automatic semicolon insertion breaks detection of object patterns
-            // in a typed context:
-            //   type F = ({a}: {a: number}) => number;
-            // Therefore, disable automatic semicolons when followed by typing
-            do {
-                skip(lexer);
-            } while (iswspace(lexer->lookahead));
-            if (lexer->lookahead == ':') {
-                return valid_symbols[LOGICAL_OR]; // Don't return false if we're in a ternary by checking if || is valid
-            }
-            return true;
+            return scan_semicolon_before_brace(lexer, valid_symbols);
         }
         if (lexer->lookahead == '/') {
             skip(lexer);
@@ -157,7 +237,30 @@ static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, 
         return false;
     }
 
+    // `let` followed by a binding on the next line is a declaration, so the
+    // identifier reading gets no semicolon there.
+    if (valid_symbols[AFTER_LET] && !valid_symbols[ERROR_RECOVERY]) {
+        switch (read_after_let(lexer)) {
+            case BINDING:
+            case RESERVED_OPERATOR:
+                return false;
+            case RESERVED_OTHER:
+                return true;
+            case NOT_A_WORD:
+                break;
+        }
+    }
+
     switch (lexer->lookahead) {
+        // After a line break, only where the `}` can close an object pattern:
+        // elsewhere a `:` after it continues a ternary, and the statement
+        // before it needs its semicolon.
+        case '}':
+            if (!valid_symbols[BEFORE_PATTERN_CLOSE]) {
+                return true;
+            }
+            return scan_semicolon_before_brace(lexer, valid_symbols);
+
         case '`':
         case ',':
         case '.':

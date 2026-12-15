@@ -19,7 +19,7 @@ import type { PolymorphVariantMap } from '@sittir/model/node-model-members';
 import type { ExternalRole } from '../types/ir.ts';
 export type { ExternalRole };
 export type { OptionsConfig } from '../dsl/wire/options-block.ts';
-import type { OptionsConfig } from '../dsl/wire/options-block.ts';
+import type { OptionsConfig, LayoutConfig } from '../dsl/wire/options-block.ts';
 import type { BindingEffect } from '../dsl/verbs/effects.ts';
 import type { ReparseHostsConfig } from '@sittir/model/reparse-hosts';
 import type { RuleCauseDeclaration } from '../dsl/primitives/rule-cause.ts';
@@ -34,6 +34,7 @@ export type RulePathSegment =
 export interface KindProvenance {
 	readonly renamedFrom?: Readonly<Record<string, string>>;
 	readonly splitFrom?: Readonly<Record<string, string>>;
+	readonly clones?: readonly string[];
 	readonly collapsedFrom?: Readonly<Record<string, string>>;
 	readonly variantOf?: Readonly<Record<string, string>>;
 }
@@ -143,6 +144,7 @@ export interface RawGrammar {
 	readonly conflicts: string[][];
 	readonly precedences: PrecedenceEntry[][];
 	readonly word: string | null;
+	readonly wordMatcher: RegExp | undefined;
 	readonly reserved?: ReservedWordsets;
 	readonly fixedNameLiterals?: Readonly<Record<string, readonly string[]>>;
 	readonly fileTypes: readonly string[];
@@ -159,12 +161,15 @@ export interface RawGrammar {
 	readonly upstreamAliasSites?: readonly ExternalAliasSite[];
 	readonly whitespaceCollisions?: readonly WhitespaceCollision[];
 	readonly options?: OptionsConfig;
+	readonly layout?: LayoutConfig;
 	readonly bindingEffects?: readonly BindingEffect[];
 	readonly expectDiagnostics?: Readonly<Record<string, readonly string[]>>;
 	readonly expectTestFailures?: Readonly<Record<string, string>>;
 	readonly reparseHosts?: ReparseHostsConfig;
 	readonly ruleCauses?: Readonly<Record<string, RuleCauseDeclaration>>;
 	readonly undeclaredRules?: readonly string[];
+	readonly reservedCauses?: Readonly<Record<string, RuleCauseDeclaration>>;
+	readonly undeclaredReserved?: readonly string[];
 	readonly patchSites?: readonly PatchSite[];
 	readonly stages?: EvaluationStages;
 	readonly orphanedSyntheticGroups?: readonly string[];
@@ -180,6 +185,7 @@ export interface RawGrammar {
 	readonly derivationRecords?: DerivationRecords;
 	readonly renamedFrom?: Readonly<Record<string, string>>;
 	readonly splitFrom?: Readonly<Record<string, string>>;
+	readonly clones?: readonly string[];
 	readonly collapsedFrom?: Readonly<Record<string, string>>;
 }
 
@@ -193,7 +199,7 @@ export interface EvaluationStages<G = RawGrammar> {
 	readonly enriched: StageEvaluation<G>;
 }
 
-export interface EvaluatedGrammar extends Omit<RawGrammar, 'ruleCatalog' | 'references' | 'stages' | 'fileTypes'> {
+export interface EvaluatedGrammar extends Omit<RawGrammar, 'ruleCatalog' | 'references' | 'stages' | 'fileTypes' | 'wordMatcher'> {
 	readonly protectedRuleNames?: readonly string[];
 	readonly stages?: EvaluationStages<EvaluatedGrammar>;
 }
@@ -231,6 +237,7 @@ export interface LinkedGrammar {
 	readonly factoryInline: ReadonlySet<string>;
 	readonly externalRoles: Map<string, ExternalRole>;
 	readonly externals?: readonly RuleListEntry[];
+	readonly evaluateSynthesized?: ReadonlySet<string>;
 	readonly extras?: readonly RuleListEntry[];
 	readonly nodelessExtrasRun?: RegExp;
 	readonly lineEndings: LineEndings;
@@ -313,6 +320,7 @@ export interface SimplifiedGrammar {
 	readonly references: SymbolRef[];
 	readonly linkedRules: Record<string, Rule<'link'>>;
 	readonly externals?: readonly RuleListEntry[];
+	readonly evaluateSynthesized?: ReadonlySet<string>;
 	readonly extras?: readonly RuleListEntry[];
 	readonly nodelessExtrasRun?: RegExp;
 	readonly lineEndings: LineEndings;

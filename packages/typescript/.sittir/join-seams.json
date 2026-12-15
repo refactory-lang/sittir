@@ -1,9 +1,9 @@
 {
 	"parser": {
-		"source": "b3d1fee23bfa91ac3aaef84d233069dba6d7c7054ad9a47524fd7cd12159da47",
-		"wasm": "d1710a23786b521f653b381a95af58d194d5075e3d9c0d984d3b9f807e821dbf"
+		"source": "b1009dbc82b28695e9a5feb21c7c182093c3a994a0a51cc5418e29fa2b66a19f",
+		"wasm": "829c2fb97a5391a37a8a409e9f9fe7d9dff4d1f9e04aa8f17e833d6de04568e9"
 	},
-	"inputs": "33492f4baa44f29a473cbec9f682f2bff04ae8a19a5ab570ec8b67786c4eadfd",
+	"inputs": "1ac2088f992ca350a1c87f6eb7dbffaff204dd2856d380d16e756ed537ba488f",
 	"seams": [
 		{"seam":"_expressions:members.0","next":"proven"},
 		{"seam":"_expressions:members.1","next":"proven"},
@@ -65,7 +65,7 @@
 		{"seam":"assignment_expression:members.2","next":"proven"},
 		{"seam":"assignment_pattern:members.0","next":"proven"},
 		{"seam":"assignment_pattern:members.1","previous":"proven"},
-		{"seam":"assignment_pattern:members.2","next":"unproven"},
+		{"seam":"assignment_pattern:members.2","next":"proven"},
 		{"seam":"augmented_assignment_expression:members.2","next":"proven"},
 		{"seam":"await_expression:members.1","next":"proven"},
 		{"seam":"binary_expression_default:members.0/members.2","next":"proven"},
@@ -410,7 +410,7 @@
 		"yield_expression_delegate"
 	],
 	"blocked": [
-		{"seam":"regex:members.1","pair":"/=","states":[2,3,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,129,146,479,480,481,482],"reasons":["the tight text does not parse as built"]}
+		{"seam":"regex:members.1","pair":"/=","states":[2,3,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,143,145,536,537,538,541],"reasons":["the tight text does not parse as built"]}
 	],
 	"tight": [
 		{"seam":"string_double:members.1/content","previous":"\"","next":"\\a","witness":"built","reason":"the space lexes into the next token"},

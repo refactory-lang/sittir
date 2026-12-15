@@ -110,7 +110,7 @@ Stamps each external's declared structural-whitespace role (`externalRoles`) on 
 #### body
 
 ```text
-// Link-time-pinned, carried — NOT recompiled here. See
+// Pinned in `RawGrammar.wordMatcher`, carried — NOT recompiled here. See
 // `LinkedGrammar.wordMatcher`'s doc comment for why a post-link recompile
 // from `normalized.rules`, the wrapper-deleted view, is unsound in general.
 ```
@@ -1243,6 +1243,8 @@ Relaxes a slot that some arm of its choice doesn't hold: the slot is no longer r
  */
 ```
 
+A separator stamp that names `finalKinds` makes the slot's values a final seat (`node-map.ts::finalSeatValuesOf`) before the list facts are stamped, so only the values before the last carry the separator, as in a compound final seat.
+
 #### body
 
 ```text
@@ -1778,6 +1780,15 @@ rule, which is what the hand-written rule ratchet counts.
 
 The grammar's `rules:` entries with a bare body, sorted.
 
+### `packages/codegen/src/compiler/types.ts::RawGrammar::reservedCauses`
+
+The reserved sets the grammar's config declares with a `reauthored` or `vocabulary` declaration, by set name. Set names
+are not rule names: a kind rename leaves them as they are.
+
+### `packages/codegen/src/compiler/types.ts::RawGrammar::undeclaredReserved`
+
+The reserved sets the grammar's config declares as a bare list, sorted. One that restates upstream's set of that name passes (`restatesUpstreamSet`); any other is `rule-cause-missing`.
+
 ### `packages/codegen/src/compiler/rule-catalog.ts::classifyIntrinsic`
 
 ```text
@@ -1862,6 +1873,14 @@ A render rule's structure, as the fold check compares templates: each fixed toke
 ### `packages/codegen/src/compiler/merge-shape.ts::withoutSlotNames`
 
 A template layout with every slot's name erased, its multiplicity and the fixed tokens kept. The bindings derivation compares layouts this way, as it compares slots without their names, because the fields its own edits add are not yet in the model it reads.
+
+### `packages/codegen/src/compiler/merge-shape.ts::asSourceHolds`
+
+A copy's merge shape read as its source holds it. A slot the copy requires and the source holds optional narrows the source, since requiring it keeps fewer forms, so it is read with the source's requiredness and with the source's slot multiplicity in the template (`layoutOf`). `alias-envelopes.ts::decideCopyFolds` compares that shape with the source's by `mergeDifference`, so a copy that differs only in what it requires folds. A copy that leaves a slot optional where its source requires it, or differs in arity or template, still differs.
+
+### `packages/codegen/src/compiler/link.ts::withoutReferences`
+
+The grammar with every reference to the named externals gone from its rules, applied to the `sentinel` externals before link reads any rule. A rule, sequence or choice a removal empties goes with it; a rule left with nothing is refused. A rule that held none of them is returned as the same object, so a grammar without sentinels is untouched.
 
 ### `packages/codegen/src/compiler/link.ts::buildExternalRolesMap`
 
@@ -2204,7 +2223,10 @@ afterwards on its own. The separator's flanks come from the recognizer
   `repeat1`, with the flank the neighbouring member adds. A `tail` list is
   valid with no element (an empty `macro_rules! m {}` body), so it stays a
   plain `repeat`; it is not `terminated`, because a lone element can be the
-  unterminated tail.
+  unterminated tail. A `tail` list with a `final` position is a `repeat1` of
+  that position's rule, so every element reads as any kind the list holds,
+  and its separator carries `finalKinds`, which slot derivation reads into a
+  final seat (`finalSeatValuesOf`).
 
 The `terminated` form is not read here; it is lifted for a whole seq only, by
 `liftTerminatedList`.
@@ -4024,7 +4046,7 @@ parser.c's `#define TOKEN_COUNT`: symbol ids below it are the parser's tokens (t
 
 ### `packages/codegen/src/compiler/types.ts::RawGrammar::evaluateSynthesized`
 
-The names of the rules whose bodies sittir's evaluate added itself: the render-only rules (`renderAs:`) and the visible externals' bodies, which the layer record carries (`evaluate.ts::withRecords`). It says who supplied the rule body, not whether the parser has a symbol for the kind: most of these have none, but a visible external does. `canonical-rules.ts::predictKinds` leaves them out of kind prediction. `generate.ts::collectEvaluateSynthesizedKinds` hands the ones with a catalog root to the emitters, where `emitters/shared.ts::classifyParserSymbolEmission` looks a kind up in the parser catalog first and emits it when it is there; the set only classifies a kind that is missing from the parser catalog as intentionally synthesized, so it is skipped with a warning instead of being an error. link's rename carries the set to the parser-facing names (`renameRules`).
+The names of the rules whose bodies sittir's evaluate added itself: the render-only rules (`renderAs:`) and the visible externals' bodies, which the layer record carries (`evaluate.ts::withRecords`). It says who supplied the rule body, not whether the parser has a symbol for the kind: most of these have none, but a visible external does. `canonical-rules.ts::predictKinds` leaves them out of kind prediction. `generate.ts::collectEvaluateSynthesizedKinds` hands the ones with a catalog root to the emitters, where `emitters/shared.ts::classifyParserSymbolEmission` looks a kind up in the parser catalog first and emits it when it is there; the set only classifies a kind that is missing from the parser catalog as intentionally synthesized, so it is skipped with a warning instead of being an error. link's rename carries the set to the parser-facing names (`renameRules`), and link and normalize carry it on to assemble (`SimplifiedGrammar::evaluateSynthesized`), where an external in it is a scanner token with no rule of the grammar's own (`AssembledLexedPattern::renderOnly`).
 
 It is the only authorship fact evaluate records. Who authored any other rule is answered elsewhere: `RuleProvenanceStage` (`compiler/diagnostics/diagnostic-records.ts`) says which stage first declares a rule (upstream, enrich or wire), and wire holds the authored rule names and patch sites.
 
@@ -4319,28 +4341,17 @@ grammar no wire ran over; then no label is automatic.
 	 */
 ```
 
+### `packages/codegen/src/compiler/types.ts::LinkedGrammar::evaluateSynthesized`
+
+The names of the rules whose bodies evaluate supplied itself (`RawGrammar::evaluateSynthesized`), under the parser-facing names link's rename gives them. Link carries the set unchanged, so assemble can tell a scanner token whose interior `renderAs` authors from one the grammar writes as its own rule.
+
 ### `packages/codegen/src/compiler/types.ts::LinkedGrammar::wordMatcher`
 
-```text
-/**
-	 * Link-time-pinned word-shape matcher, compiled ONCE from `raw.rules` (the
-	 * evaluate-view rule tree, where the `word` rule's authored wrappers —
-	 * notably a trailing `REPEAT` — are still intact). `undefined` when the
-	 * grammar declares no `word` rule, or the rule's shape isn't expressible as
-	 * a single regex (see `util/word-matcher.ts`'s `compileWordMatcher`).
-	 *
-	 * Every later phase CARRIES this value forward (`NormalizedGrammar` →
-	 * `SimplifiedGrammar` → `NodeMap`) rather than recompiling from its own
-	 * `rules`/`normalizedRules` view: compiling from a post-normalize view is
-	 * unsound in general — normalize's wrapper-deletion collapses
-	 * `REPEAT`/`OPTIONAL` wrappers into leaf `multiplicity` attributes that
-	 * `ruleToRegexSource`'s walker doesn't consult, so a post-link recompile
-	 * can silently undercount the regex (confirmed regression: typescript's
-	 * `identifier` word rule loses its trailing `REPEAT`). Pinning at link
-	 * time — where the wrapper is still a real node — and carrying the single
-	 * compiled result is the fix.
-	 */
-```
+The grammar's word matcher, read from `RawGrammar::wordMatcher`: link compiles none of its own. Every later phase
+carries it forward (`NormalizedGrammar` → `SimplifiedGrammar` → `NodeMap`) rather than compiling from its own rules:
+normalize collapses `REPEAT` and `OPTIONAL` wrappers into leaf `multiplicity` attributes that `ruleToRegexSource` does
+not read, so a compile from a post-normalize view undercounts the regex (typescript's `identifier` word rule loses its
+trailing `REPEAT`). `undefined` when the grammar declares no `word` rule, or the rule's shape is not one regex.
 
 ### `packages/codegen/src/compiler/types.ts::rules`
 
@@ -4350,7 +4361,7 @@ grammar no wire ran over; then no label is automatic.
 
 ### `packages/codegen/src/compiler/types.ts::KindProvenance`
 
-Where a kind came from: `renamedFrom` maps a kind a layer renamed to its base kind, `splitFrom` maps a split clone to the kind it was cloned from, and `variantOf` maps an owned variant to the kind it is a variant of (`ownedVariants`). An inheriting layer projects the first two from its effects (`dsl/verbs/effects.ts::provenanceOf`), evaluate spreads them onto the evaluated grammar (`evaluate.ts::importAndExtractGrammar`), and link derives the third from the linked rules; link carries them under linked names, and every stage after it passes the one object through to the nodes.
+Where a kind came from: `renamedFrom` maps a kind a layer renamed to its base kind, `splitFrom` maps a split copy to the kind it was copied from, `clones` lists the split copies a path's `(kind as name)` segment made, and `variantOf` maps an owned variant to the kind it is a variant of (`ownedVariants`). An inheriting layer projects the first three from its effects (`dsl/verbs/effects.ts::provenanceOf`), evaluate spreads them onto the evaluated grammar (`evaluate.ts::importAndExtractGrammar`), and link derives the fourth from the linked rules; link carries them under linked names, and every stage after it passes the one object through to the nodes.
 
 A `splitFrom` value names the source as the layer that copied it named it, and link renames the values with the keys, so the base name of a copy of a renamed kind is one more step through `renamedFrom`.
 
@@ -4394,9 +4405,7 @@ they hold — normalize's inline gate, `resolveGroupOrMultiInlineTarget`,
 
 ### `packages/codegen/src/compiler/types.ts::NormalizedGrammar::wordMatcher`
 
-```text
-/** Carried from {@link LinkedGrammar.wordMatcher} — link-time-pinned, never recompiled. See that field's doc comment. */
-```
+Carried from `LinkedGrammar::wordMatcher`, never recompiled; `RawGrammar::wordMatcher` is where it is compiled.
 
 ### `packages/codegen/src/compiler/types.ts::NormalizedGrammar::parentAliasedKinds`
 
@@ -4443,11 +4452,13 @@ they hold — normalize's inline gate, `resolveGroupOrMultiInlineTarget`,
 	 */
 ```
 
+### `packages/codegen/src/compiler/types.ts::SimplifiedGrammar::evaluateSynthesized`
+
+Carried from `LinkedGrammar::evaluateSynthesized`. Assemble stamps a lexed token in it that the externals list also holds as render-only (`AssembledLexedPattern::renderOnly`).
+
 ### `packages/codegen/src/compiler/types.ts::SimplifiedGrammar::wordMatcher`
 
-```text
-/** Carried from {@link LinkedGrammar.wordMatcher} — link-time-pinned, never recompiled. See that field's doc comment. */
-```
+Carried from `LinkedGrammar::wordMatcher`, never recompiled; `RawGrammar::wordMatcher` is where it is compiled.
 
 ### `packages/codegen/src/compiler/types.ts::PhaseRuleOf`
 
@@ -4558,16 +4569,9 @@ they hold — normalize's inline gate, `resolveGroupOrMultiInlineTarget`,
 
 ### `packages/codegen/src/compiler/types.ts::NodeMap::wordMatcher`
 
-```text
-/**
-	 * Link-time-pinned word-shape matcher, carried from
-	 * `SimplifiedGrammar.wordMatcher` (itself carried from
-	 * `LinkedGrammar.wordMatcher`) — see that field's doc comment for the
-	 * pin-at-link rationale. `undefined` when the grammar declares no `word`
-	 * rule; consumers fall back to `matchesWordShape`'s `/^\w+$/` heuristic
-	 * in that case, same as before.
-	 */
-```
+The grammar's word matcher, carried from `SimplifiedGrammar::wordMatcher`; `RawGrammar::wordMatcher` is where it is
+compiled, and `LinkedGrammar::wordMatcher` says why no phase recompiles it. `undefined` when the grammar declares no
+`word` rule; consumers then fall back to `matchesWordShape`'s `/^\w+$/`.
 
 ### `packages/codegen/src/compiler/types.ts::NodeMap::externals`
 
@@ -5069,10 +5073,13 @@ since the parser never mints the aliased node.
 
 ### `packages/codegen/src/compiler/link.ts::liftTerminatedList`
 
-Lifts a seq that is a `terminated` separated list (a list whose first element
+Lifts a body that is a `terminated` separated list (a list whose first element
 carries a required separator) to one `repeat1` with
 `separator: { value, trailing: 'optional', terminated: true }`, kept as the
-sole member of the seq. The form is read from `separatedListBodyInfo`, the same
+sole member of a seq. The body is the list's seq, or a choice of it and
+elements written alone: then the stamp also names their kinds as
+`singleElementNoTrailingKinds`, and the choice becomes that seq.
+`liftSeparators` tries a choice here before it lifts the choice's arms. The form is read from `separatedListBodyInfo`, the same
 recognizer enrich used on the same body, so it matches either spelling (the
 suffix one and the choice one) and link holds no window of its own for it.
 
@@ -5302,8 +5309,8 @@ catalog and the reference list over the canonical rules. The predicted kind
 catalog (`predictKinds`) is taken from the evaluated rules before any of
 this, since canonicalization peels wrappers the parser's symbol table
 depends on. So are the empty choices (`emptyChoicesOf`, stamped as
-`emptyChoices`, with the ones the layer passes' rewrites annotate where they erased them), since the fold writes a blank in the same shape. Every
-stage goes through here too, so each carries its own stamp.
+`emptyChoices`, with the ones the layer passes' rewrites annotate where they erased them), since the fold writes a blank in the same shape. The grammar's word matcher is compiled here, once, from the canonical rules (`RawGrammar::wordMatcher`). Every
+stage goes through here too, so each carries its own stamp and its own matcher.
 
 The orphan pass removes the rules wire pre-registered for a placeholder that
 never deposited, and any other rule nothing reaches (`util/reachable-rules.ts::pruneOrphanedRules`).
@@ -5453,15 +5460,13 @@ wire has no protected names and prunes nothing.
 #### body
 
 ```text
-// PIN POINT (2026-07-05 design): compiled exactly ONCE here, from the spliced rules (before stamping),
-// the spliced rules — the evaluate-view rule tree, where the `word` rule's
-// authored wrappers (notably a trailing REPEAT) are still intact. This is
-// the grammar's single word-matcher compilation for the entire pipeline;
-// every later phase CARRIES `wordMatcherRegex` forward on its
+// The word matcher is read from `RawGrammar.wordMatcher`, which
+// `canonicalGrammar` compiled once from the canonical rules; link compiles
+// none. Every later phase CARRIES `wordMatcherRegex` forward on its
 // `LinkedGrammar`/`NormalizedGrammar`/`SimplifiedGrammar`/`NodeMap`
 // container rather than recompiling from its own post-link rules view
-// (see `LinkedGrammar.wordMatcher`'s doc comment for why recompiling from
-// a post-normalize view is unsound).
+// (see `LinkedGrammar.wordMatcher` for why recompiling from a
+// post-normalize view is unsound).
 ```
 
 #### body
@@ -7088,7 +7093,7 @@ The renames the parser catalog records for the grammar's rules and externals (`d
 
 ### `packages/codegen/src/compiler/link.ts::renameRules`
 
-Rewrites a grammar under a rename map, as `collapseRenamedRules` describes; an empty map returns the grammar unchanged. The rebuilt catalog keeps each renamed kind's source rule ids (`BuildRuleCatalogCtx.sourceKindOf`). The provenance maps follow the rename: `renamedFrom` keys, and both the keys and the source kinds of `splitFrom`, since a split's source is itself a kind of the grammar. In `precedences` it renames only the `SYMBOL` entries: a `STRING` entry is a named level, which no rule rename reaches.
+Rewrites a grammar under a rename map, as `collapseRenamedRules` describes; an empty map returns the grammar unchanged. The rebuilt catalog keeps each renamed kind's source rule ids (`BuildRuleCatalogCtx.sourceKindOf`). The provenance maps follow the rename: `renamedFrom` keys, both the keys and the source kinds of `splitFrom`, since a split's source is itself a kind of the grammar, and the names in `clones`. In `precedences` it renames only the `SYMBOL` entries: a `STRING` entry is a named level, which no rule rename reaches.
 
 ### `packages/codegen/src/compiler/link.ts::splicedRuleNames`
 
@@ -7251,7 +7256,7 @@ Gives each fold's display the body of the first kind under it, reowned to the di
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::linkFolds`
 
-Links every fold in the node map: each node whose rule metadata names a `fold` goes through `linkFold`, then every copy shown under its source's name through `linkCopyFolds`, so one site decides, checks and stamps every fold. With every fold linked, it refuses a fold whose kinds hold different kinds of another fold in one slot (`heldFoldDifference`): `merge-shape-differs` for a `merge` (`mergeRefusal`), `shown-copy-not-narrowing` for a copy (`copyRefusal`). An alias is never a fold. Assemble runs it after `markUserFacing`, so the kinds a fold leaves not user-facing stay that way, and then points each folded kind's id at its fold in `nodeByKindId`.
+Links every fold in the node map: each node whose rule metadata names a `fold` goes through `linkFold`, then every copy shown under its source's name through `linkCopyFolds`, so one site decides, checks and stamps every fold. With every fold linked, it refuses a `merge` (`isMergeDisplay`) whose kinds hold different kinds of another fold in one slot (`heldFoldDifference`), as `merge-shape-differs` (`mergeRefusal`). A copy fold, whose display is one of its kinds, is not checked there: where a copy holds other kinds of another fold than its source, the copy's narrowing read names them (`emitters/factories.ts::foldReadsUnder`), and the run-time check places them through it. An alias is never a fold. Assemble runs it after `markUserFacing`, so the kinds a fold leaves not user-facing stay that way, and then points each folded kind's id at its fold in `nodeByKindId`.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::kindDisplaysOf`
 
@@ -7271,31 +7276,27 @@ A copy shown under its source's name (`shownCopiesOf`), with that source.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::CopyDecision`
 
-What `decideCopyFolds` decides for a copy shown under its source's name: it folds, and whether it narrows the source (a slot of it admits fewer kinds than the source's slot of that name), or it is refused, with the first condition it fails.
+What `decideCopyFolds` decides for a copy shown under its source's name: it folds, or it is refused, with the first condition it fails.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::slotRefsOf`
 
-Each node reference a slot holds, with the slot, over every node but an alias, whose slots are its storage's.
+Each node reference a node holds, over every node but an alias, whose slots are its storage's: its slots' values, a list's items among them, and a supertype's subtypes. A copy any of them holds is found as shown, folded and pointed at its source alike, so a copy a supertype lists, declared or inferred, folds as one a slot holds.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::shownCopiesOf`
 
-The copies shown under their source's name, by copy. A slot shows a copy as its source when its reference to the copy names the source (`node-map.ts::NodeRef::copyOf`) and is parsed as the source's kind id, and the copy is split from that source (`splitFrom`), visible, and not left to `node-map.ts::isNamelessCopy` (a supertype copy, or a copy whose kind id implies its text). Neither side is an alias.
+The copies shown under their source's name, by copy, over every reference `slotRefsOf` reaches: a slot's values or a supertype's subtypes. A holder shows a copy as its source when its reference to the copy names the source (`node-map.ts::NodeRef::copyOf`) and is parsed as the source's kind id, and the copy is split from that source (`splitFrom`), visible, and not left to `node-map.ts::isNamelessCopy` (a supertype copy, or a copy whose kind id implies its text). Neither side is an alias. A hidden envelope has no node of its own, so no reference shows its copy: its holder splices the envelope's arms into a slot that names it (`inlinedFrom`). A copy a slot names so, split from its source, is shown as that source when both are envelopes.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::compoundOf`
 
 A node as a compound, or undefined: a shown copy folds only where it and its source are compounds.
 
-### `packages/codegen/src/compiler/alias-envelopes.ts::supertypeListing`
-
-The supertype that lists a kind among its subtypes, if any. A copy a supertype lists is refused as a fold (`decideCopyFolds`).
-
 ### `packages/codegen/src/compiler/alias-envelopes.ts::decideCopyFolds`
 
-Decides, for each copy shown under its source's name, whether it folds into its source (`CopyDecision`). A copy folds only when it and its source are compounds (`compoundOf`), no supertype lists it (`supertypeListing`), its shape is the source's (`mergeDifference` over `shapeOf`, the check a `merge`'s kinds take), and no slot widens the source: each slot admits only kinds the source's slot of that name admits. Kinds are compared as concrete kinds (`node-map.ts::concreteKindsOf`), and a value under a fold as the kind it holds there (`node-map.ts::foldedKindOf`, through the node map in a `NodesCtx`, since the references are not resolved yet). A copy a slot holds counts as its source when it folds, and one that narrows its own source refuses the fold of the copy holding it. A copy reached again while it is being decided holds itself; it counts as its own kind there, so the copy holding it is refused for admitting it. These two refusals keep a copy's narrowing from ever referring to itself, so its type can be written inline (`emitters/types.ts::foldMemberTypeText`). An option on the copy needs no check here: an address naming a kind under a fold names no site (`option-address-invalid`).
+Decides, for each copy shown under its source's name, whether it folds into its source (`CopyDecision`). A copy folds only when it and its source are compounds (`compoundOf`), its shape is the source's as the source holds it (`merge-shape.ts::asSourceHolds`, then `mergeDifference` over `shapeOf`, the check a `merge`'s kinds take), and no slot widens the source: each slot admits only kinds the source's slot of that name admits, and holds a fold's own kind only where the source's slot holds it too, not just copies of it. Where both templates are exactly the choice of their content slot's arms (`choosesContentArms`), as a hidden choice's and its copy's are, the shapes are compared by slots alone: the arms are what the content slots admit, and the slot check compares those. Kinds are compared as concrete kinds (`node-map.ts::concreteKindsOf`), and a value under a fold as the kind it holds there (`node-map.ts::foldedKindOf`, through the node map in a `NodesCtx`, since the references are not resolved yet). A copy a slot holds counts as its source when it folds, so a copy holding a copy that narrows its own source folds too, and its narrowing read names the copy it holds (`emitters/factories.ts::foldReadsUnder`). A refused copy counts as its own kind, so the copy holding it is refused for admitting it. A copy reached again while it is being decided holds itself; it counts as its own kind there too, which keeps a copy's narrowing from ever referring to itself, so its type can be written inline (`emitters/types.ts::foldMemberTypeText`). An option on the copy needs no check here: an address naming a kind under a fold names no site (`option-address-invalid`).
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::linkCopyFolds`
 
-Folds each copy shown under its source's name into its source: the copy half of `linkFolds`. A refused copy (`decideCopyFolds`) stops generation with a `shown-copy-not-narrowing` failure naming the condition it fails and the fix, a visible name of its own (`alias(copy(…), $.<name>)`), as a `merge` the check refuses does. A folded copy stays a kind: it is stamped `foldedInto` its source and not user-facing (`node-map.ts::isFoldedCopy`), and the source's `foldedKinds` are the source followed by its copies, so the source is both the fold's display and one of its kinds. Each reference to the copy then names the source and keeps the copy's kind id, so `node-map.ts::foldedKindOf` gives the copy and the slot is a fold position narrowed to it: its type is the source narrowed inline to what the copy holds, and in the `'runtime'` mode `common/src/verify-structure.ts::checkRow` checks a node stored there. The reference's `copyOf` and cached storage go; the storage re-derives from the source. The source's slots stay its own, since no slot of the copy widens them, and the source's display union, which shows the copy as the source, stays, so the bindings model reads the copy as the source's kind.
+Folds each copy shown under its source's name into its source: the copy half of `linkFolds`. A refused copy (`decideCopyFolds`) stops generation with a `shown-copy-not-narrowing` failure naming the condition it fails and the fix, a visible name of its own (`alias(copy(…), $.<name>)`), as a `merge` the check refuses does. A folded copy stays a kind: it is stamped `foldedInto` its source and not user-facing (`node-map.ts::isFoldedCopy`), it loses the IR key `assemble.ts::resolveIrKeys` gave it, since it is read as its source wherever it is held, and the source's `foldedKinds` are the source followed by its copies, so the source is both the fold's display and one of its kinds. Each reference to the copy then names the source and keeps the copy's kind id, so `node-map.ts::foldedKindOf` gives the copy and the slot is a fold position narrowed to it: its type is the source narrowed inline to what the copy holds, and in the `'runtime'` mode `common/src/verify-structure.ts::checkRow` checks a node stored there. The reference's `copyOf` and cached storage go; the storage re-derives from the source. The source's slots stay its own, since no slot of the copy widens them, and the source's display union, which shows the copy as the source, stays, so the bindings model reads the copy as the source's kind.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::heldFoldKinds`
 
@@ -7303,7 +7304,7 @@ What one slot holds of each fold it names: for each fold display a value referen
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::heldFoldDifference`
 
-The first slot where the kinds of one fold hold different kinds of another fold (`heldFoldKinds`), with the kind that differs from the first kind holding it: the reason `linkFolds` refuses the fold. Only the kinds that hold the other fold in that slot are compared, since a kind holding none of it refuses a node of it by kind id. The run-time check (`common/src/verify-structure.ts::checkFoldPlacement`) places a node of a fold by its kind id alone, and a built node of a fold carries the id of the fold's first kind, so kinds that narrow another fold differently could not be told apart there; the shape stops generation instead.
+The first slot where the kinds of a `merge` hold different kinds of another fold (`heldFoldKinds`), as the reason `linkFolds` refuses it. Only the kinds that hold the other fold in that slot are compared, since a kind holding none of it refuses a node of it by kind id. The refusal may be stricter than the run-time check needs: its message says that check places a node of a fold by its kind id alone, but a narrowing's read carries the fold its slot holds (`emitters/factories.ts::foldReadsUnder`), and the check places the node through that fold's row, by what the node holds (`common/src/verify-structure.ts::placementMisfit`). Whether generation works for the shape without the refusal is untested, and no grammar has it. The kinds a slot lists through a supertype are not compared, so kinds that reach another fold that way pass. A copy fold is not compared: a copy's narrowing read names what it holds of another fold (`emitters/factories.ts::foldReadsUnder`).
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::mergeRefusal`
 
@@ -7312,6 +7313,10 @@ The `merge-shape-differs` failure of the fold `display` over `kinds`, with the r
 ### `packages/codegen/src/compiler/alias-envelopes.ts::copyRefusal`
 
 The `shown-copy-not-narrowing` failure of a copy shown as `source`, with the reason its check gives and the fix, a visible name of its own (`alias(copy(…), $.<name>)`): the one form of each refusal of a copy fold.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::choosesContentArms`
+
+Whether a node's template is exactly the choice of its one content slot's arms: one slot, whose values are all node references, and a `templateLayout` of `{CHOICE: [{SYMBOL: …}, …]}` naming each in order. A hidden choice's envelope has this template, so the template says no more than what the content slot admits, and `decideCopyFolds` compares such a copy and source by their slots. A choice that also holds a field of its own (csharp's `_variable_designation`, whose arms include the `name` slot) does not qualify and keeps the template compare.
 
 ### `packages/codegen/src/compiler/link.ts::ApplyGroupOverridesArgs`
 
@@ -7358,7 +7363,7 @@ Builds the render-as stamps from the grammar's render-as bodies. A string body, 
 Classifies a hidden choice rule. The decision is `hiddenChoiceClass` (`dsl/rule-patterns.ts`), the same predicate the automatic stamp's `isSupertypeOwner` asks, fed the rule, a storage lookup into the rules map under construction, and the named-arm fact from `collectHiddenNamedArmChoices`. What remains here is construction and the declared-supertype override:
 - `'enum'` and not a declared supertype: the members become an enum rule (`normalizeEnumMembers` when all are strings, else a choice of literal symbols). A declared supertype (`_layout`, a choice over fixed-text tokens) stays a supertype.
 - `'named-arms'` and not a declared supertype: the rule unchanged.
-- `'supertype'`, or a declared supertype: a `SupertypeRule` when at least one subtype ref resolves (`collectSubtypeRefs`), with `variantArms` for the members `isAliasMintedRef` marks as mints, and `declared: true` when the grammar's `supertypes` names it. A `'supertype'` over aliased hidden storage (`isAliasedHiddenStorage`) that the grammar does not declare a supertype is not one: the parser shows it as a node, so it stays a choice rule and assemble makes it an envelope (`compoundModelTypeFor`).
+- `'supertype'`, or a declared supertype: a `SupertypeRule` when at least one subtype ref resolves (`collectSubtypeRefs`), with `variantArms` for the members `isAliasMintedRef` marks as mints, and `declared: true` when the grammar's `supertypes` names it. A `'supertype'` over aliased hidden storage (`isAliasedHiddenStorage`) that the grammar does not declare a supertype is not one: the parser shows it as a node, so it stays a choice rule and assemble makes it an envelope (`compoundModelTypeFor`). A copy asks this of its root source (`ctx.copyBase`), so a copy of such a choice stays a choice rule too.
 - Otherwise the rule unchanged; assemble classifies it by shape. A hidden choice of structural members (seqs, fields) is a real alternative, not an abstract kind union.
 
 Neither supertype case applies to a kind the parser shows as a concrete node (`isShownConcreteKind`): a declared supertype that a default alias displays (python `match_block`) keeps its choice rule, so the surface has the node the tree has.
@@ -7538,6 +7543,18 @@ The link-time rules, as on the normalized grammar.
 ### `packages/codegen/src/compiler/types.ts::SimplifiedGrammar::references`
 
 The rule references, as on the normalized grammar.
+
+### `packages/codegen/src/compiler/types.ts::RawGrammar::wordMatcher`
+
+The grammar's word matcher: the regex its word rule lexes, compiled once by `canonical-rules.ts::canonicalGrammar` from
+the canonical rules (`util/word-matcher.ts::compileWordMatcher`), where the word rule's wrappers, a trailing `REPEAT`
+among them, are still nodes. Each stage is canonicalized on its own, so the raw stage carries upstream's matcher.
+`undefined` when the grammar has no word rule or the rule is not one regex. Link reads it into
+`LinkedGrammar::wordMatcher` and every later phase carries it on; the rule-causes judge reads it to decide which texts
+the word reads (`diagnostics/rule-causes.ts::derivesForm`). Enrich compiles its own from the base it enriches
+(`dsl/enrich.ts::ENRICH_WORD_MATCHER_KEY`), which no evaluated grammar carries. The two are separate facts, the base's
+word rule and the authored grammar's, which the config may reauthor; the word-matcher pin test holds them equal, so a
+config that changes the word's language fails it.
 
 ### `packages/codegen/src/compiler/simplify.ts::UniversalShapeCtx`
 

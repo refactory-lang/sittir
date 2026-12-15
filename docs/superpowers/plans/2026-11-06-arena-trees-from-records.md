@@ -660,7 +660,7 @@ The (B) column is not checked. Every native read of those records' side records,
 The read's words in chunks rise by these words, since today the map holds them outside the chunks. The deep-read word pins (`deep_read_words`) move by that amount, a planned trade that is reported with numbers when built.
 
 The paired-run rows that judge it are in the corpus table, for each of the five grammars: `parse`, `whole-tree read` and `pipeline`.
-- `feature-arena/base` (cross-storage) carries the arena-over-object bar of 1.
+- `feature-arena/feature` (cross-storage: the feature tree in arena storage against itself in object storage) carries the arena-over-object bar of 1 (the user, 2026-12-13: "Direct row replaces both").
 - `feature-arena/base-arena` is read against the arena null pair, `master-arena/base-arena`.
 
 **Every read record with placed sides gets a side record.**

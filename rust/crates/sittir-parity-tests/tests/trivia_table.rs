@@ -225,7 +225,7 @@ fn a_node_is_empty_when_no_child_has_width() {
     for (source, block, empty) in [("function f() {\n}\n", "{\n}", true), ("function f() {\n  ;\n}\n", "{\n  ;\n}", false)] {
         let case = Case::new(typescript(), source);
         let work = sittir_core::layout::LayoutWorkCounter::default();
-        let mut nodes = sittir_core::nodes::TreeNodes::new(&case.tree, case.source, &work);
+        let mut nodes = sittir_core::nodes::TreeNodes::new(&case.tree, case.source.as_bytes(), &work);
         assert_eq!(is_empty(&mut nodes, case.at("statement_block", block), &|_| false), empty, "{source:?}");
     }
 }

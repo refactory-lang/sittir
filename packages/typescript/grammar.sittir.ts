@@ -24,6 +24,7 @@ import {
 	reserved,
 	token,
 	reauthored,
+	role,
 	vocabulary,
 	copy,
 	edit,
@@ -47,6 +48,10 @@ const PUBLIC_FIELD_DEFINITION_ACCEPTED = [
 const PUBLIC_FIELD_DEFINITION_NARROWED = [
 	{ text: 'export class A { declare accessor x: number; }\n', form: ['declare', 'accessor', { symbol: 'identifier' }, { symbol: 'type_annotation' }], kind: 'public_field_definition', ruling: AUTO_ACCESSOR_RULING },
 	{ text: 'export class A { accessor x?: number; }\n', form: ['accessor', { symbol: 'identifier' }, '?', { symbol: 'type_annotation' }], kind: 'public_field_definition', ruling: AUTO_ACCESSOR_RULING }
+] as const;
+
+const ENUM_AS_IDENTIFIER_WITNESSES = [
+	{ text: 'let enum = 1;\n', form: ['enum'], kind: 'identifier', production: 'ECMA-262 Identifier: an IdentifierName but not a ReservedWord, and `enum` is a ReservedWord in every context (tsc refuses it as a binding name)' }
 ] as const;
 
 const METHOD_DEFINITION_WITNESSES = [
@@ -201,6 +206,8 @@ const EXPORTED_DEFAULT_DECLARATION_WITNESSES = [
 ] as const;
 const singleStatement = ($: Readonly<Record<string, SymbolRule<string>>>, name: string, ...refused: ReturnType<typeof match>[]) =>
 	edit(copy('statement', { name }), { 4: $._single_statement_declaration, '.': narrow.except(...moduleItems(), ...refused) });
+const LET_LINE_BREAK_WITNESSES = [{ text: 'let\nx = 1;\n', form: ['let', { symbol: 'variable_declarator' }], kind: 'lexical_declaration', read: 'expression_statement' }] as const;
+const PATTERN_LINE_BREAK_WITNESSES = [{ text: 'type F = ({a\n}: Foo) => T;\n', form: ['{', { symbol: 'shorthand_property_identifier_pattern' }, '\n', '}'], kind: 'object_pattern' }] as const;
 const FOR_INITIALIZER_SEMICOLON = 'ECMAScript ForStatement: the two semicolons of a for header are never inserted automatically, so a declaration initializer is followed by the loop\'s own `;`';
 const FOR_INITIALIZER_WITNESSES = [
 	{ text: 'for (let i = 0\ni < 3;) {}\n', form: ['for', '(', { symbol: 'lexical_declaration' }, { symbol: '_expressions' }, ';', ')', { symbol: 'statement' }], kind: 'for_statement', production: FOR_INITIALIZER_SEMICOLON },
@@ -405,6 +412,8 @@ function accessorArms($: Readonly<Record<string, SymbolRule<string>>>, original:
 export default grammar(enrich(base), wire({
 	resolutions,
 	name: 'typescript',
+	layout: { newline: 'lists' },
+	externals: ($, previous) => previous.concat([role($._after_let, 'sentinel'), role($._before_pattern_close, 'sentinel')]),
 	options: {
 		indent: preference('  '),
 		body: { before: preference('indent'), after: preference('dedent') },
@@ -916,12 +925,14 @@ export default grammar(enrich(base), wire({
 	],
 	extras: ($, previous) => [...(previous ?? [])],
 	reserved: {
-		global: ($, previous) => [...(previous ?? []), 'enum'],
+		global: reauthored('accepts-invalid-syntax', ENUM_AS_IDENTIFIER_WITNESSES, ($, previous) => [...(previous ?? []), 'enum']),
 		properties: ($, previous) => previous ?? []
 	},
 	expectDiagnostics: {
 		'unclassifiable-shape': ['public_field_definition_plain'],
-		'rule-reauthored-without-cause': ['object_type']
+		'rule-reauthored-without-cause': ['object_type'],
+		'rule-cause-witness-derived': ['primary_expression', '_lhs_expression', 'member_expression'],
+		'portable-kind-unclaimed': ['extends_clause_single', 'type_query_subscript_expression']
 	},
 	rules: {
 		_get_accessor_signature: vocabulary(() => edit(copy('_call_signature'), { 0: blank(), 'parameters:': replace(copy('formal_parameters'), '1', blank()) })),
@@ -1161,8 +1172,16 @@ export default grammar(enrich(base), wire({
 		decorator_call_expression: reauthored('misreads-valid-syntax', DECORATOR_CALL_NAME_WITNESSES, ($, original) => edit(original, { 'function:': choice($.identifier, $.nested_identifier) })),
 		decorator_parenthesized_expression: reauthored('rejects-valid-syntax', DECORATOR_PARENTHESIZED_WITNESSES, ($) => seq('(', field('expression', $._expressions), ')')),
 
+		lexical_declaration: reauthored('misreads-valid-syntax', LET_LINE_BREAK_WITNESSES, ($, original) => edit(original, { 0: (_$: unknown, kind: GrammarRule) => seq(kind, optional($._after_let)) })),
+
 		object: reauthored('accepts-invalid-syntax', OBJECT_SHORTHAND_WITNESSES, (_$, original) => withoutExportAndNewArms(original)),
-		object_pattern: reauthored('accepts-invalid-syntax', OBJECT_PATTERN_SHORTHAND_WITNESSES, (_$, original) => withoutExportAndNewArms(original)),
+		object_pattern: reauthored(
+			[
+				['accepts-invalid-syntax', OBJECT_PATTERN_SHORTHAND_WITNESSES],
+				['rejects-valid-syntax', PATTERN_LINE_BREAK_WITNESSES]
+			],
+			($, original) => edit(withoutExportAndNewArms(original), { '-1': (_$: unknown, brace: GrammarRule) => seq(optional($._before_pattern_close), brace) })
+		),
 		object_assignment_pattern: reauthored('accepts-invalid-syntax', OBJECT_ASSIGNMENT_PATTERN_WITNESSES, (_$, original) => withoutExportAndNewArms(original)),
 		type_assertion: reauthored('accepts-invalid-syntax', TYPE_ASSERTION_WITNESSES, ($, original) => replace(original, '0', seq('<', field('type', $.type), '>'))),
 

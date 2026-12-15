@@ -8,7 +8,7 @@ import { engineArenaOf as handleArena, currentHandle, engineOf, hydrateOn, hydra
 import { Delimiter } from './delimiter.ts';
 import { isCoordinate, readNode, type TreeHandle, type TriviaSideName } from './read.ts';
 import { undoIfFillFails } from './list-fills.ts';
-import { hydrateSlotBy, hydrateSlotsBy, hydrateStoredSlot, hydrateStoredSlots, storedSlotRead } from './stored-slot.ts';
+import { hydrateWith, objectSlot, objectSlots, storedSlotRead, type WrapNode } from './stored-slot.ts';
 import { treeOf, treeOfToken, treeTokenOf } from './tree-token.ts';
 import { sourceOf } from './source-stamp.ts';
 import { spelledForm } from './interior.ts';
@@ -46,11 +46,6 @@ export function restItems<A extends readonly unknown[]>(slot: string, items: A):
 		throw new TypeError(`${slot} takes its items as arguments, not one array: call ${slot}(...items)`);
 	}
 	return items;
-}
-
-/** Whether `node` is typed: it carries the methods `withMethods` attaches, so a wrap or a builder produced it. */
-export function isTypedNode(node: object): boolean {
-	return typeof (node as { readonly $render?: unknown }).$render === 'function';
 }
 
 export function queryOf(handle: EngineHandle, node: object): object {
@@ -343,14 +338,14 @@ function carryLeafSides(source: Record<string, unknown>, result: object): void {
 		const taken = fresh[key];
 		if (!Array.isArray(held)) {
 			const sides = heldLeafSides(held, source, taken);
-			if (sides !== undefined) writeTrivia(hydrateStoredSlot(result, key) as object, sides);
+			if (sides !== undefined) writeTrivia(objectSlot(result, key) as object, sides);
 			continue;
 		}
 		if (!Array.isArray(taken)) continue;
 		let items: readonly unknown[] | undefined;
 		for (let index = 0; index < held.length; index++) {
 			const sides = heldLeafSides(held[index], source, taken[index]);
-			if (sides !== undefined) writeTrivia((items ??= hydrateStoredSlots(result, key))[index] as object, sides);
+			if (sides !== undefined) writeTrivia((items ??= objectSlots(result, key))[index] as object, sides);
 		}
 	}
 }
@@ -392,9 +387,9 @@ export function setSlot(source: object, kind: number, kindName: string, at: numb
 		const place = arena.placeAt(kind, at);
 		if (place.length === 1) patchCount(record, place[0], value);
 		else if (isFlagPlace(place)) patchFlag(record, place[0], 2 ** place[1], value);
-		else if (place.length === 6) {
-			if (place[4] === 0) patchCell(arena, record, place[1], place[0], carriedSlot(source, accessor, value));
-			else patchList(arena, record, place[1], place[0], value as readonly unknown[]);
+		else if (place[0] !== 'side') {
+			if (!place[1]) patchCell(arena, record, place[0], carriedSlot(source, accessor, value));
+			else patchList(arena, record, place[0], value as readonly unknown[]);
 		}
 		arena.carry(source, record, at);
 		return arena.view(record);
@@ -623,7 +618,7 @@ export { holdListItems, holdReadItems } from './list-fills.ts';
 
 export function holdBuiltItems(node: object, key: string, wrapper?: ListViewWrapper): void {
 	if ((node as Record<string, unknown>)[key] == null) return;
-	const items = hydrateStoredSlots(node, key);
+	const items = objectSlots(node, key);
 	const held = node as Record<number, unknown>;
 	for (let index = 0; index < items.length; index++) held[index] = collapseWrapper(items[index], wrapper);
 }
@@ -913,69 +908,28 @@ export function hasKind(v: object): v is { kind: string } & Record<string, unkno
 	return 'kind' in v && typeof (v as Record<string, unknown>).kind === 'string';
 }
 
-/** How a hydrate turns a native node into its kind's node: the grammar's `wrapNode`. */
-export type WrapNode = (data: object, tree: TreeHandle) => unknown;
-
-/**
- * One stored value as an accessor returns it: a coordinate read `depth` levels down (one when absent) and
- * hydrated as the node it reads as, a native node wrapped, and anything else (a wrapped node, a kind id such
- * as a unit variant's, a boolean, text) as it is.
- */
-export function hydrateWith(value: unknown, tree: TreeHandle, wrap: WrapNode, depth?: number): unknown {
-	if (value === null || typeof value !== 'object' || Array.isArray(value)) return value;
-	if (isCoordinate(value)) {
-		if (tree.arena !== undefined && '$node' in value) return hydrateWith(tree.arena.named(value as never), tree, wrap);
-		return hydrateWith(readNode(tree, value, depth), tree, wrap);
-	}
-	if (isTypedNode(value) || typeof (value as { readonly $type?: unknown }).$type !== 'number') return value;
-	return wrap(value, tree);
-}
-
-/** The value of slot `key` of a wrapped node, hydrated by `hydrateWith` and written back into the slot. */
-export function hydrateSlotWith(node: object, key: string, tree: TreeHandle, wrap: WrapNode): unknown {
-	return hydrateSlotBy(node, key, (value) => hydrateWith(value, tree, wrap));
-}
-
-export function childSlot(node: RecordHandle, word: number, width: number, forms: number, built: number, wrap?: WrapNode, spellings?: Readonly<Record<string, string>>): unknown {
+export function childSlot(node: RecordHandle, word: number, wrap?: WrapNode, spellings?: Readonly<Record<string, string>>): unknown {
 	const cache = cacheOf(node);
 	const uncached = spellings !== undefined && readingStored();
 	if (!uncached && word in cache) return cache[word];
-	const value = recordSlot(node, word, width, forms, built);
+	const value = recordSlot(node, word);
 	const child = wrap === undefined ? value : hydrateWith(value, node.$tree, wrap);
 	if (uncached) return child;
 	undoIfFillFails(cache, word, undefined);
 	return (cache[word] = spelledMember(child, spellings));
 }
 
-export function childItems(node: RecordHandle, word: number, width: number, run: number | undefined, forms: number, built: number, wrap?: WrapNode): readonly unknown[] {
+export function childItems(node: RecordHandle, word: number, run: boolean, wrap?: WrapNode): readonly unknown[] {
 	const cache = cacheOf(node);
 	if (word in cache) return cache[word] as readonly unknown[];
-	const items = recordSlots(node, word, width, run, forms, built, wrap === undefined ? undefined : (item) => hydrateWith(item, node.$tree, wrap));
+	const items = recordSlots(node, word, run, wrap === undefined ? undefined : (item) => hydrateWith(item, node.$tree, wrap));
 	undoIfFillFails(cache, word, undefined);
 	return (cache[word] = Object.freeze(items)) as readonly unknown[];
 }
 
-/** `hydrateSlotWith` for a list slot. */
-export function hydrateSlotsWith(node: object, key: string, tree: TreeHandle, wrap: WrapNode): readonly unknown[] {
-	return hydrateSlotsBy(node, key, (value) => hydrateWith(value, tree, wrap));
-}
-
-const wrapOn: WrapNode = (data, tree) => hydrateOn(tree, data);
-
-export function objectSlot(node: Held, key: string): unknown {
-	const tree = node[READ_TREE];
-	return tree === undefined ? hydrateStoredSlot(node, key) : hydrateSlotWith(node, key, tree, wrapOn);
-}
-
-export function objectSlots(node: Held, key: string): readonly unknown[] {
-	const tree = node[READ_TREE];
-	return tree === undefined ? hydrateStoredSlots(node, key) : hydrateSlotsWith(node, key, tree, wrapOn);
-}
-
 export function objectHop(accessor: string, storage: string, many: boolean): HoistHop {
 	return function (this: Held) {
-		if (this[READ_TREE] === undefined) return storedSlotRead(this, accessor, storage, many);
-		return many ? objectSlots(this, storage) : objectSlot(this, storage);
+		return storedSlotRead(this, accessor, storage, many);
 	};
 }
 
@@ -1037,7 +991,7 @@ export function wrapHoistedEach<R>(value: unknown, wrap: (value: never) => R, ki
 	return (Array.isArray(value) ? value : [value]).map((item) => wrapHoisted(item, wrap, kind) as R);
 }
 
-export { hydrateStoredSlot, hydrateStoredSlots } from './stored-slot.ts';
+export { hydrateSlotsWith, hydrateSlotWith, hydrateWith, isTypedNode, objectSlot, objectSlots, type WrapNode } from './stored-slot.ts';
 export { numberRefusal, numberText, type NumberBase } from './number.ts';
 export {
 	decodeIndex,

@@ -68,6 +68,7 @@ Per-grammar raw pass/total counts for all four validators
 
 - `--isolate` — Run each grammar in a child process; attributes SIGSEGV to the last attempted kind (default: `false`)
 - `--node-storage <storage>` — Node backend: parsed/built objects (object), or arena views with record builders (arena) (default: `object`)
+- `--render-options <json>` — Render options every validator engine renders with, as a JSON object
 - `--_isolate-worker` — Internal: run as an isolation worker for a single grammar (default: `false`)
 
 **Example**
@@ -659,8 +660,8 @@ Time built trees in interleaved A/B process pairs under a fixed sampling policy,
 
 - `--versus <comparisons...>` — Comparisons as <other>/<base>, every version in one (each version against the first unless named); each is calibrated on its base and runs its own pairs, with an A/A pair of its base at each end
 - `--grammars <grammars...>` — Defaults to all stable grammars
-- `--kinds <kinds...>` — Worker kinds: corpus, built, construction, list, render, hydration, memory, held-read, held-unread, held-dropped, rebuilt-flat, rebuilt-nested, validation, library (unless named, the timed ones without forced collection, and with --gc those with it; validation and library only when named; construction, list, memory and the rebuilt kinds measure rust alone)
-- `--rows <rows...>` — Only these rows, and only the workers that time them: corpus, built, render, hydration and library rows by name, construction and validation steps as construction:<step> and validation:<step>; the corpus worker skips the renders and edits none of them times, the construction worker the long list; takes no --kinds, and adds the forced-collection work when it names matchedPipelineMs
+- `--kinds <kinds...>` — Worker kinds: corpus, built, construction, list, commented-list, render, hydration, memory, held-read, held-unread, held-dropped, rebuilt-flat, rebuilt-nested, validation, library (unless named, the timed ones without forced collection, and with --gc those with it; validation and library only when named; construction, list, commented-list, memory and the rebuilt kinds measure rust alone)
+- `--rows <rows...>` — Only these rows, and only the workers that time them: corpus, built, render, hydration and library rows by name, construction, commented-list and validation steps as construction:<step>, commented-list:<step> and validation:<step>; the corpus worker skips the renders and edits none of them times, the construction worker the long list; takes no --kinds, and adds the forced-collection work when it names matchedPipelineMs
 - `--gc` — Add the forced-collection work: the corpus pipeline again after forced GC, retained memory and the held-tree kinds
 - `--identity <version>` — The version whose renders and edits every version must hold (the base unless named); where it differs from the base, the base may be held
 - `--aa <pairs>` — An A/A run of the first version alone, with this many pairs per kind and grammar
@@ -678,6 +679,25 @@ Time built trees in interleaved A/B process pairs under a fixed sampling policy,
 
 ```sh
 pnpm exec tsx packages/cli/src/cli.ts tool paired-refs <versions> [options]
+```
+
+### `tool paired-decide`
+
+Decide a finished paired run's rows again from its receipts and raw samples, under the runner's current sampling policy, without measuring anything
+
+**Arguments**
+
+- `run` (required) — The finished run's output directory (the run/ directory of its CI artifact)
+
+**Options**
+
+- `--output <dir>` — Where the summary decided again is written
+- `--seed <n>` — The bootstrap seed the run used (default: `1`)
+
+**Example**
+
+```sh
+pnpm exec tsx packages/cli/src/cli.ts tool paired-decide <run> [options]
 ```
 
 ### `tool rebuild-gaps`

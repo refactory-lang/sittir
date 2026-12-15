@@ -5,6 +5,7 @@ import { RuleWalker } from '../dsl/rule-walker.ts';
 import { makeAnnotations } from '../dsl/annotations.ts';
 import { optionalContentOf, withoutBlankMembers } from '../dsl/rule-patterns.ts';
 import { grammarRootNames, pruneOrphanedRules } from '../util/reachable-rules.ts';
+import { compileWordMatcher } from '../util/word-matcher.ts';
 import { buildRuleCatalog, collectReferences } from './rule-catalog.ts';
 import { emptyChoicesOf } from './diagnostics/empty-choice.ts';
 import { flaggedPatternsOf } from './diagnostics/flagged-pattern.ts';
@@ -158,6 +159,7 @@ export function canonicalGrammar(evaluated: EvaluatedGrammar, fileTypes: readonl
 		inline,
 		conflicts,
 		rules: identified.rules,
+		wordMatcher: compileWordMatcher(rest.word, identified.rules),
 		ruleCatalog: identified.ruleCatalog,
 		references: collectReferences(identified.rules, { ruleCatalog: identified.ruleCatalog }),
 		renderAs: renderAs && canonicalRuleBodies(renderAs),

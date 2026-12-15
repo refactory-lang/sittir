@@ -13,6 +13,13 @@ const NEWLINE = 7;
 const ARMS = 8;
 const INPUT = 9;
 const SLICE = 10;
+const DOTTED = 11;
+const KEYED = 12;
+const WORD = 13;
+const PAIR = 14;
+const HOLDER = 15;
+const TREE = 16;
+const ROOT = 17;
 
 const membership: KindMembership = { isMember: (kind, type) => kind === type, membersOf: (kind) => [kind] };
 
@@ -25,6 +32,18 @@ const table: StructureTable = {
 		nodeOnly: [['_callee', 'Call.callee', 'a built Name', [NAME]], ['_arguments', 'Call.arguments', 'a built Name', [NAME, BLOCK]]]
 	},
 	[INPUT]: { kind: 'input', arms: [[[['_value', 'value'], ['_eq', 'eq']], ['_value']], [[['_arguments', 'arguments'], ['_dots', 'dots']], ['_arguments']]] },
+	[DOTTED]: { kind: 'dotted_name', narrowings: [['_dotted_name_key', [['qualifier', [WORD], true]]]] },
+	[KEYED]: { kind: 'keyed', folds: [['_key', 'Keyed.key', DOTTED, ['_dotted_name_key']]] },
+	[PAIR]: {
+		kind: 'pair',
+		narrowings: [
+			['_pair_inner', [['left', [WORD], true]]],
+			['_pair_holder', [['left', [WORD, PAIR], true, [[PAIR, ['_pair_inner']]]]]]
+		]
+	},
+	[HOLDER]: { kind: 'holder', folds: [['_pair', 'Holder.pair', PAIR, ['_pair_holder']]] },
+	[TREE]: { kind: 'tree', narrowings: [['_tree_root', [['items', [PAIR, DOTTED, WORD], true, [[PAIR, ['_pair_inner']], [DOTTED, ['_dotted_name_key']]]]]]] },
+	[ROOT]: { kind: 'root', folds: [['_tree', 'Root.tree', TREE, ['_tree_root']]] },
 	[SLICE]: { kind: 'slice', arms: [[[['_start', 'start'], ['_end', 'end']], []], [[['_start', 'start'], ['_end', 'end'], ['_capacity', 'capacity']], ['_end', '_capacity']]] },
 	[LITERAL]: {
 		kind: 'literal',
@@ -48,6 +67,41 @@ describe('verifyStructure', () => {
 	it('accepts a node that satisfies its row, and a kind with no row', () => {
 		expect(() => verify(built(CALL, { _callee: name(), _arguments: [name()] }))).not.toThrow();
 		expect(() => verify(name())).not.toThrow();
+	});
+
+	it('refuses a node at a fold position that lacks a read its narrowing requires', () => {
+		const dotted = (slots: Record<string, unknown>) => built(DOTTED, slots);
+		expect(() => verify(built(KEYED, { _key: dotted({ qualifier: built(WORD), name: built(WORD) }) }))).not.toThrow();
+		expect(() => verify(built(KEYED, { _key: dotted({ name: built(WORD) }) }))).toThrow('Keyed.key: holds _dotted_name_key, which this dotted_name is not: its qualifier is absent');
+	});
+
+	it("checks a narrowed read that holds another fold's member against that member's narrowing", () => {
+		const pair = (left: unknown) => built(PAIR, { left });
+		expect(() => verify(built(HOLDER, { _pair: pair(pair(built(WORD))) }))).not.toThrow();
+		expect(() => verify(built(HOLDER, { _pair: pair(pair(pair(built(WORD)))) }))).toThrow(
+			`Holder.pair: holds _pair_holder, which this pair is not: its left holds _pair_inner, which this pair is not: its left holds kind id ${PAIR}`
+		);
+	});
+
+	it('refuses an empty list where the narrowing requires an item, and takes one where it does not', () => {
+		const tree = (items: readonly unknown[]) => built(ROOT, { _tree: built(TREE, { items: () => items }) });
+		expect(() => verify(tree([]))).toThrow('Root.tree: holds _tree_root, which this tree is not: its items is empty');
+		expect(() => verify(tree([built(WORD)]))).not.toThrow();
+		const loose: StructureTable = { ...table, [TREE]: { kind: 'tree', narrowings: [['_tree_root', [['items', [WORD], false]]]] } };
+		expect(() => verifyStructure(tree([]), loose, membership, new WeakSet())).not.toThrow();
+	});
+
+	it("checks each item of a narrowed read against the fold it is of, where the read holds members of two folds", () => {
+		const root = (...items: readonly unknown[]) => built(ROOT, { _tree: built(TREE, { items }) });
+		const pair = (left: unknown) => built(PAIR, { left });
+		const dotted = (slots: Record<string, unknown>) => built(DOTTED, slots);
+		expect(() => verify(root(pair(built(WORD)), dotted({ qualifier: built(WORD) }), built(WORD)))).not.toThrow();
+		expect(() => verify(root(built(WORD), pair(pair(built(WORD)))))).toThrow(
+			`Root.tree: holds _tree_root, which this tree is not: its items holds _pair_inner, which this pair is not: its left holds kind id ${PAIR}`
+		);
+		expect(() => verify(root(pair(built(WORD)), dotted({ name: built(WORD) })))).toThrow(
+			'Root.tree: holds _tree_root, which this tree is not: its items holds _dotted_name_key, which this dotted_name is not: its qualifier is absent'
+		);
 	});
 
 	it('refuses a required slot that holds no value, naming the slot and the kind', () => {

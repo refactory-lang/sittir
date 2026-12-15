@@ -4502,19 +4502,19 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "type_keyword",
+					"test": "type_only",
 					"body": [
 						{
 							"kind": "seam",
-							"field": "type_keyword_before"
+							"field": "type_only_before"
 						},
 						{
 							"kind": "slot",
-							"name": "type_keyword"
+							"name": "type_only"
 						},
 						{
 							"kind": "seam",
-							"field": "type_keyword_after"
+							"field": "type_only_after"
 						}
 					]
 				}

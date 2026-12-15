@@ -8,7 +8,8 @@ import {
 	AssembledPunctuation,
 	AssembledSupertype,
 	storageKindOfRef,
-	type AdmitsOnlyTightCtx
+	type AdmitsOnlyTightCtx,
+	surfaceNodeOf
 } from './node-map.ts';
 import { endsWithLineBreak, opensLineEnd, patternDfa, requiresNonSpace } from './pattern-automaton.ts';
 import { lineEndingsOf } from './line-endings.ts';
@@ -221,7 +222,7 @@ export function emptyForms(ctx: InnerSideCtx): ReadonlyMap<string, EmptyForm> {
 		const forms = new Map<string, EmptyForm>();
 		for (const [kind, node] of ctx.nodeMap.nodes) {
 			if (!(storageNodeOf(node) instanceof AbstractAssembledCompound) || node.factoryName === undefined || !innerKinds(ctx).has(kind)) continue;
-			const typeName = `Empty${node.typeName}`;
+			const typeName = `Empty${surfaceNodeOf(node).typeName}`;
 			if (typeNames.has(typeName)) throw emitShapeFailure({ code: 'trivia-empty-form-name-taken', message: `trivia: '${kind}' would name its empty form ${typeName}, which a kind already names` });
 			forms.set(kind, { typeName });
 		}

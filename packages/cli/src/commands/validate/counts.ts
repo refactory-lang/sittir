@@ -19,16 +19,20 @@ export const counts: CommandModule = {
 				)
 			)
 			.addOption(
+				new Option('--render-options <json>', 'Render options every validator engine renders with, as a JSON object')
+			)
+			.addOption(
 				new Option('--_isolate-worker', 'Internal: run as an isolation worker for a single grammar')
 					.hideHelp()
 					.default(false)
 			)
-			.action(async (grammars: string[], opts: { isolate: boolean; _isolateWorker: boolean; nodeStorage: string }) => {
-				const { runCountsCli, parseNodeStorage } = await import('@sittir/tools');
+			.action(async (grammars: string[], opts: { isolate: boolean; _isolateWorker: boolean; nodeStorage: string; renderOptions?: string }) => {
+				const { runCountsCli, parseNodeStorage, parseRenderOptions } = await import('@sittir/tools');
 				await runCountsCli(grammars, 'native', {
 					isolate: opts.isolate,
 					isolateWorker: opts._isolateWorker,
-					nodeStorage: parseNodeStorage(opts.nodeStorage)
+					nodeStorage: parseNodeStorage(opts.nodeStorage),
+					render: opts.renderOptions === undefined ? undefined : parseRenderOptions(opts.renderOptions)
 				});
 			});
 	}

@@ -177,15 +177,48 @@ const RESERVED_WORDS = [
 	'void', 'volatile', 'while', 'true', 'false', 'null'
 ] as const;
 
+const IDENTIFIER_PRODUCTION = 'JLS 3.8 Identifier: IdentifierChars but not a ReservedKeyword, BooleanLiteral or NullLiteral';
+
+const RESERVED_WORD_WITNESSES = [
+	{ text: 'class C { void f() { int class = 1; } }\n', form: ['class'], kind: 'identifier', production: IDENTIFIER_PRODUCTION },
+	{ text: 'class C { int null; }\n', form: ['null'], kind: 'identifier', production: IDENTIFIER_PRODUCTION }
+] as const;
+
 export default grammar(enrich(base), wire({
 	resolutions,
-	reserved: { global: () => [...RESERVED_WORDS] },
+	reserved: { global: reauthored('accepts-invalid-syntax', RESERVED_WORD_WITNESSES, () => [...RESERVED_WORDS]) },
 	options: { indent: preference('    ') },
 	expectDiagnostics: {
 		'token-interior-unstructurable': ['hex_floating_point_literal_arm1'],
 		'unclassifiable-shape': ['_unqualified_object_creation_expression', 'cast_expression', 'object_creation_expression_arm'],
 		'union-slot-mixed-row': ['cast_expression'],
-		'union-slot-routed-repeated': ['annotation_argument_list', 'switch_label_arm']
+		'union-slot-routed-repeated': ['annotation_argument_list', 'switch_label_arm'],
+		'portable-kind-unclaimed': [
+			'annotated_type',
+			'annotation_type_declaration',
+			'array_creation_expression_arm1',
+			'array_creation_expression_arm2',
+			'assert_statement_arm',
+			'cast_expression_arm',
+			'catch_formal_parameter',
+			'constructor_body',
+			'enum_body',
+			'exports_module_directive',
+			'formal_parameters_list',
+			'object_creation_expression_arm',
+			'opens_module_directive',
+			'package_declaration',
+			'provides_module_directive',
+			'record_pattern_component_arm',
+			'requires_module_directive',
+			'resource_arm',
+			'switch_label_arm',
+			'synchronized_statement',
+			'try_statement_catches',
+			'uses_module_directive',
+			'variable_declarator',
+			'wildcard'
+		]
 	},
 	reparseHosts: {
 		hosts: {

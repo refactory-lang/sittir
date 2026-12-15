@@ -1916,6 +1916,246 @@
   {
     "scope": "grammar",
     "grammar": "java",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "annotated_type",
+    "slotName": "types",
+    "message": "clause.bounds.types: annotated_type is seated here and at 27 other routes, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "annotation_type_declaration",
+    "slotName": "statements",
+    "message": "clause.case.switch.statements: annotation_type_declaration is seated here and at 13 other routes, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "array_creation_expression_arm1",
+    "slotName": "content",
+    "message": "expression.collection.list.content: array_creation_expression_arm1 is seated here, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "array_creation_expression_arm2",
+    "slotName": "content",
+    "message": "expression.collection.list.content: array_creation_expression_arm2 is seated here, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "assert_statement_arm",
+    "slotName": "content",
+    "message": "statement.assert.content: assert_statement_arm is seated here, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "cast_expression_arm",
+    "slotName": "castExpressionArm",
+    "message": "expression.cast.castExpressionArm: cast_expression_arm is seated here, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "catch_formal_parameter",
+    "slotName": "catchFormalParameter",
+    "message": "clause.catch.catchFormalParameter: catch_formal_parameter is seated here, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "constructor_body",
+    "slotName": "body",
+    "message": "declaration.member.constructor.body: constructor_body is seated here and at 3 other routes, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "enum_body",
+    "slotName": "body",
+    "message": "declaration.type.enum.body: enum_body is seated here and at 2 other routes, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "exports_module_directive",
+    "slotName": "body",
+    "message": "declaration.module.body: exports_module_directive is seated here, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "formal_parameters_list",
+    "slotName": "parameters",
+    "message": "declaration.member.constructor.parameters: formal_parameters_list is seated here and at 11 other routes, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "object_creation_expression_arm",
+    "slotName": "content",
+    "message": "expression.call.construct.content: object_creation_expression_arm is seated here, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "opens_module_directive",
+    "slotName": "body",
+    "message": "declaration.module.body: opens_module_directive is seated here, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "package_declaration",
+    "slotName": "statements",
+    "message": "clause.case.switch.statements: package_declaration is seated here and at 9 other routes, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "provides_module_directive",
+    "slotName": "body",
+    "message": "declaration.module.body: provides_module_directive is seated here, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "record_pattern_component_arm",
+    "slotName": "content",
+    "message": "pattern.struct.field.content: record_pattern_component_arm is seated here, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "requires_module_directive",
+    "slotName": "body",
+    "message": "declaration.module.body: requires_module_directive is seated here, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "resource_arm",
+    "slotName": "resources",
+    "message": "statement.resource.resources: resource_arm is seated here, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "switch_label_arm",
+    "slotName": "switchLabel",
+    "message": "clause.case.match.switchLabel: switch_label_arm is seated here and at 1 other routes, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "synchronized_statement",
+    "slotName": "statements",
+    "message": "clause.case.switch.statements: synchronized_statement is seated here and at 9 other routes, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "try_statement_catches",
+    "slotName": "statements",
+    "message": "clause.case.switch.statements: try_statement_catches is seated here and at 9 other routes, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "uses_module_directive",
+    "slotName": "body",
+    "message": "declaration.module.body: uses_module_directive is seated here, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "variable_declarator",
+    "slotName": "declarators",
+    "message": "declaration.constant.declarators: variable_declarator is seated here and at 9 other routes, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-kind-unclaimed",
+    "severity": "error",
+    "canProceed": false,
+    "ownerKind": "wildcard",
+    "slotName": "typeArguments",
+    "message": "expression.call.construct.typeArguments: wildcard is seated here and at 3 other routes, and no claim or container reads it, so a read of it carries the node"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,

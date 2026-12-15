@@ -95,25 +95,11 @@ function hydrateSlots<T>(node: object, key: string, tree: TreeHandle): readonly 
 export function hydrate<T>(value: T, tree: TreeHandle, depth?: number): ParsedOfData<T> {
 	return hydrateWith(value, tree, _wrap, depth) as ParsedOfData<T>;
 }
-function viewSlot<T>(
-	view: RecordHandle,
-	word: number,
-	width: number,
-	forms: number,
-	built: number,
-	spellings?: Readonly<Record<string, string>>
-): ParsedOfData<T> {
-	return childSlot(view, word, width, forms, built, _wrap, spellings) as ParsedOfData<T>;
+function viewSlot<T>(view: RecordHandle, word: number, spellings?: Readonly<Record<string, string>>): ParsedOfData<T> {
+	return childSlot(view, word, _wrap, spellings) as ParsedOfData<T>;
 }
-function viewSlots<T>(
-	view: RecordHandle,
-	word: number,
-	width: number,
-	run: number | undefined,
-	forms: number,
-	built: number
-): readonly ParsedOfData<T>[] {
-	return childItems(view, word, width, run, forms, built, _wrap) as readonly ParsedOfData<T>[];
+function viewSlots<T>(view: RecordHandle, word: number, run: boolean): readonly ParsedOfData<T>[] {
+	return childItems(view, word, run, _wrap) as readonly ParsedOfData<T>[];
 }
 
 export function wrapProgram(data: T.Program, tree: TreeHandle): T.Program.Parsed {
@@ -9575,8 +9561,11 @@ function wrapResources$with(node: Held, setter: string, args: readonly unknown[]
 				TSKindId.Resource
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapResources({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapResources({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`resources has no $with.${setter}`);
@@ -9670,8 +9659,11 @@ function wrapElementValues$with(node: Held, setter: string, args: readonly unkno
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapElementValues({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapElementValues({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`element_values has no $with.${setter}`);
@@ -9774,8 +9766,11 @@ function wrapEnumConstants$with(node: Held, setter: string, args: readonly unkno
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapEnumConstants({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapEnumConstants({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`enum_constants has no $with.${setter}`);
@@ -10003,8 +9998,11 @@ function wrapVariableInitializers$with(node: Held, setter: string, args: readonl
 				)
 			);
 		case 'delimiter':
-			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapVariableInitializers({ ...$edited(data), _delimiter: v }, tree))
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapVariableInitializers({ ...$edited(data), _delimiter: v }, tree))
 			);
 	}
 	throw new Error(`variable_initializers has no $with.${setter}`);
@@ -11340,7 +11338,7 @@ function wrapUpdateExpressionPrefix$with(node: Held, setter: string, args: reado
 }
 
 function viewProgram$toplevelStatements(this: RecordHandle) {
-	return viewSlots<T.Statement | T.MethodDeclaration>(this, 2, 1, 1, 3, 2);
+	return viewSlots<T.Statement | T.MethodDeclaration>(this, 2, true);
 }
 function viewProgram(data: RecordPosition, tree: TreeHandle): T.Program.Parsed {
 	const node = {
@@ -11370,13 +11368,13 @@ function viewProgram(data: RecordPosition, tree: TreeHandle): T.Program.Parsed {
 }
 
 function viewOctalIntegerLiteral$prefix(this: RecordHandle) {
-	return viewSlot<'0o' | '0O' | '0'>(this, 2, 2, 4, 2);
+	return viewSlot<'0o' | '0O' | '0'>(this, 2);
 }
 function viewOctalIntegerLiteral$content(this: RecordHandle) {
-	return viewSlot<string>(this, 4, 2, 4, 3);
+	return viewSlot<string>(this, 3);
 }
 function viewOctalIntegerLiteral$suffix(this: RecordHandle) {
-	return viewSlot<'l' | 'L' | undefined>(this, 6, 2, 4, 4);
+	return viewSlot<'l' | 'L' | undefined>(this, 4);
 }
 function viewOctalIntegerLiteral(data: RecordPosition, tree: TreeHandle): T.OctalIntegerLiteral.Parsed {
 	const node = {
@@ -11403,18 +11401,18 @@ function viewOctalIntegerLiteral(data: RecordPosition, tree: TreeHandle): T.Octa
 	};
 	node.$with = { prefix: $with$prefix, content: $with$content, suffix: $with$suffix, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 8, 2, 4, 5);
+	node.$verbatim = viewSlot<string | undefined>(node, 5);
 	return node as unknown as T.OctalIntegerLiteral.Parsed;
 }
 
 function viewBinaryIntegerLiteral$prefix(this: RecordHandle) {
-	return viewSlot<'0b' | '0B'>(this, 2, 2, 4, 2);
+	return viewSlot<'0b' | '0B'>(this, 2);
 }
 function viewBinaryIntegerLiteral$content(this: RecordHandle) {
-	return viewSlot<string>(this, 4, 2, 4, 3);
+	return viewSlot<string>(this, 3);
 }
 function viewBinaryIntegerLiteral$suffix(this: RecordHandle) {
-	return viewSlot<'l' | 'L' | undefined>(this, 6, 2, 4, 4);
+	return viewSlot<'l' | 'L' | undefined>(this, 4);
 }
 function viewBinaryIntegerLiteral(data: RecordPosition, tree: TreeHandle): T.BinaryIntegerLiteral.Parsed {
 	const node = {
@@ -11441,12 +11439,12 @@ function viewBinaryIntegerLiteral(data: RecordPosition, tree: TreeHandle): T.Bin
 	};
 	node.$with = { prefix: $with$prefix, content: $with$content, suffix: $with$suffix, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 8, 2, 4, 5);
+	node.$verbatim = viewSlot<string | undefined>(node, 5);
 	return node as unknown as T.BinaryIntegerLiteral.Parsed;
 }
 
 function viewCharacterLiteral$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2, 2, 4, 2);
+	return viewSlot<string>(this, 2);
 }
 function viewCharacterLiteral(data: RecordPosition, tree: TreeHandle): T.CharacterLiteral.Parsed {
 	const node = {
@@ -11471,12 +11469,12 @@ function viewCharacterLiteral(data: RecordPosition, tree: TreeHandle): T.Charact
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4, 2, 4, 3);
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
 	return node as unknown as T.CharacterLiteral.Parsed;
 }
 
 function viewStringInterpolation$expression(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 2, 1, 3, 2);
+	return viewSlot<T.Expression>(this, 2);
 }
 function viewStringInterpolation(data: RecordPosition, tree: TreeHandle): T.StringInterpolation.Parsed {
 	const node = {
@@ -11504,7 +11502,7 @@ function viewStringInterpolation(data: RecordPosition, tree: TreeHandle): T.Stri
 }
 
 function viewMultilineStringLiteralArm1$content(this: RecordHandle) {
-	return viewSlot<T.EscapeSequenceText | T.EscapeSequence>(this, 2, 1, 1, 2);
+	return viewSlot<T.EscapeSequenceText | T.EscapeSequence>(this, 2);
 }
 function viewMultilineStringLiteralArm1(data: RecordPosition, tree: TreeHandle): T.MultilineStringLiteralArm1.Parsed {
 	const node = {
@@ -11532,7 +11530,7 @@ function viewMultilineStringLiteralArm1(data: RecordPosition, tree: TreeHandle):
 }
 
 function viewEscapeSequenceText$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2, 2, 4, 2);
+	return viewSlot<string>(this, 2);
 }
 function viewEscapeSequenceText(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceText.Parsed {
 	const node = {
@@ -11557,18 +11555,18 @@ function viewEscapeSequenceText(data: RecordPosition, tree: TreeHandle): T.Escap
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4, 2, 4, 3);
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
 	return node as unknown as T.EscapeSequenceText.Parsed;
 }
 
 function viewCastExpression$types(this: RecordHandle) {
-	return viewSlots<T.Type>(this, 2, 1, 1, 3, 2);
+	return viewSlots<T.Type>(this, 2, true);
 }
 function viewCastExpression$value(this: RecordHandle) {
-	return viewSlot<T.PrimaryExpression | T.LambdaExpression | undefined>(this, 3, 1, 3, 3);
+	return viewSlot<T.PrimaryExpression | T.LambdaExpression | undefined>(this, 3);
 }
 function viewCastExpression$castExpressionArm(this: RecordHandle) {
-	return viewSlot<T.CastExpressionArm | undefined>(this, 4, 1, 1, 4);
+	return viewSlot<T.CastExpressionArm | undefined>(this, 4);
 }
 function viewCastExpression(data: RecordPosition, tree: TreeHandle): T.CastExpression.Parsed {
 	const node = {
@@ -11598,13 +11596,13 @@ function viewCastExpression(data: RecordPosition, tree: TreeHandle): T.CastExpre
 }
 
 function viewAssignmentExpression$left(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.FieldAccess | T.ArrayAccess>(this, 2, 1, 1, 2);
+	return viewSlot<T.Identifier | T.FieldAccess | T.ArrayAccess>(this, 2);
 }
 function viewAssignmentExpression$operator(this: RecordHandle) {
-	return childSlot(this, 3, 1, 2, 3);
+	return childSlot(this, 3);
 }
 function viewAssignmentExpression$right(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 4, 1, 3, 4);
+	return viewSlot<T.Expression>(this, 4);
 }
 function viewAssignmentExpression(data: RecordPosition, tree: TreeHandle): T.AssignmentExpression.Parsed {
 	const node = {
@@ -11634,13 +11632,13 @@ function viewAssignmentExpression(data: RecordPosition, tree: TreeHandle): T.Ass
 }
 
 function viewBinaryExpression$left(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 2, 1, 3, 2);
+	return viewSlot<T.Expression>(this, 2);
 }
 function viewBinaryExpression$operator(this: RecordHandle) {
-	return childSlot(this, 3, 1, 2, 3);
+	return childSlot(this, 3);
 }
 function viewBinaryExpression$right(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 4, 1, 3, 4);
+	return viewSlot<T.Expression>(this, 4);
 }
 function viewBinaryExpression(data: RecordPosition, tree: TreeHandle): T.BinaryExpression.Parsed {
 	const node = {
@@ -11670,10 +11668,10 @@ function viewBinaryExpression(data: RecordPosition, tree: TreeHandle): T.BinaryE
 }
 
 function viewInstanceofExpression$left(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 2, 1, 3, 2);
+	return viewSlot<T.Expression>(this, 2);
 }
 function viewInstanceofExpression$right(this: RecordHandle) {
-	return viewSlot<T.Type | T.TypePattern | T.RecordPattern>(this, 3, 1, 3, 3);
+	return viewSlot<T.Type | T.TypePattern | T.RecordPattern>(this, 3);
 }
 function viewInstanceofExpression(data: RecordPosition, tree: TreeHandle): T.InstanceofExpression.Parsed {
 	const node = {
@@ -11702,10 +11700,10 @@ function viewInstanceofExpression(data: RecordPosition, tree: TreeHandle): T.Ins
 }
 
 function viewLambdaExpression$parameters(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.FormalParameters | T.InferredParameters>(this, 2, 1, 1, 2);
+	return viewSlot<T.Identifier | T.FormalParameters | T.InferredParameters>(this, 2);
 }
 function viewLambdaExpression$body(this: RecordHandle) {
-	return viewSlot<T.Expression | T.Block>(this, 3, 1, 3, 3);
+	return viewSlot<T.Expression | T.Block>(this, 3);
 }
 function viewLambdaExpression(data: RecordPosition, tree: TreeHandle): T.LambdaExpression.Parsed {
 	const node = {
@@ -11734,7 +11732,7 @@ function viewLambdaExpression(data: RecordPosition, tree: TreeHandle): T.LambdaE
 }
 
 function viewInferredParameters$elements(this: RecordHandle) {
-	return viewSlots<T.Identifier>(this, 2, 1, 1, 1, 2);
+	return viewSlots<T.Identifier>(this, 2, true);
 }
 function viewInferredParameters(data: RecordPosition, tree: TreeHandle): T.InferredParameters.Parsed {
 	const node = {
@@ -11762,13 +11760,13 @@ function viewInferredParameters(data: RecordPosition, tree: TreeHandle): T.Infer
 }
 
 function viewTernaryExpression$condition(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 2, 1, 3, 2);
+	return viewSlot<T.Expression>(this, 2);
 }
 function viewTernaryExpression$consequence(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 3, 1, 3, 3);
+	return viewSlot<T.Expression>(this, 3);
 }
 function viewTernaryExpression$alternative(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 4, 1, 3, 4);
+	return viewSlot<T.Expression>(this, 4);
 }
 function viewTernaryExpression(data: RecordPosition, tree: TreeHandle): T.TernaryExpression.Parsed {
 	const node = {
@@ -11803,10 +11801,10 @@ function viewTernaryExpression(data: RecordPosition, tree: TreeHandle): T.Ternar
 }
 
 function viewUnaryExpression$operator(this: RecordHandle) {
-	return childSlot(this, 2, 1, 2, 2);
+	return childSlot(this, 2);
 }
 function viewUnaryExpression$operand(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 3, 1, 3, 3);
+	return viewSlot<T.Expression>(this, 3);
 }
 function viewUnaryExpression(data: RecordPosition, tree: TreeHandle): T.UnaryExpression.Parsed {
 	const node = {
@@ -11835,13 +11833,13 @@ function viewUnaryExpression(data: RecordPosition, tree: TreeHandle): T.UnaryExp
 }
 
 function viewArrayCreationExpression$annotations(this: RecordHandle) {
-	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 2, 1, 1, 1, 2);
+	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 2, true);
 }
 function viewArrayCreationExpression$type(this: RecordHandle) {
-	return viewSlot<T.SimpleType>(this, 3, 1, 3, 3);
+	return viewSlot<T.SimpleType>(this, 3);
 }
 function viewArrayCreationExpression$content(this: RecordHandle) {
-	return viewSlot<T.ArrayCreationExpressionArm1 | T.ArrayCreationExpressionArm2>(this, 4, 1, 1, 4);
+	return viewSlot<T.ArrayCreationExpressionArm1 | T.ArrayCreationExpressionArm2>(this, 4);
 }
 function viewArrayCreationExpression(data: RecordPosition, tree: TreeHandle): T.ArrayCreationExpression.Parsed {
 	const node = {
@@ -11871,10 +11869,10 @@ function viewArrayCreationExpression(data: RecordPosition, tree: TreeHandle): T.
 }
 
 function viewDimensionsExpr$annotations(this: RecordHandle) {
-	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 2, 1, 1, 1, 2);
+	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 2, true);
 }
 function viewDimensionsExpr$expression(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 3, 1, 3, 3);
+	return viewSlot<T.Expression>(this, 3);
 }
 function viewDimensionsExpr(data: RecordPosition, tree: TreeHandle): T.DimensionsExpr.Parsed {
 	const node = {
@@ -11903,7 +11901,7 @@ function viewDimensionsExpr(data: RecordPosition, tree: TreeHandle): T.Dimension
 }
 
 function viewParenthesizedExpression$expression(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 2, 1, 3, 2);
+	return viewSlot<T.Expression>(this, 2);
 }
 function viewParenthesizedExpression(data: RecordPosition, tree: TreeHandle): T.ParenthesizedExpression.Parsed {
 	const node = {
@@ -11931,7 +11929,7 @@ function viewParenthesizedExpression(data: RecordPosition, tree: TreeHandle): T.
 }
 
 function viewClassLiteral$content(this: RecordHandle) {
-	return viewSlot<T.UnannotatedType | TSKindId.VoidType>(this, 2, 1, 3, 2);
+	return viewSlot<T.UnannotatedType | TSKindId.VoidType>(this, 2);
 }
 function viewClassLiteral(data: RecordPosition, tree: TreeHandle): T.ClassLiteral.Parsed {
 	const node = {
@@ -11959,7 +11957,7 @@ function viewClassLiteral(data: RecordPosition, tree: TreeHandle): T.ClassLitera
 }
 
 function viewObjectCreationExpression$content(this: RecordHandle) {
-	return viewSlot<T.UnqualifiedObjectCreationExpression | T.ObjectCreationExpressionArm>(this, 2, 1, 1, 2);
+	return viewSlot<T.UnqualifiedObjectCreationExpression | T.ObjectCreationExpressionArm>(this, 2);
 }
 function viewObjectCreationExpression(data: RecordPosition, tree: TreeHandle): T.ObjectCreationExpression.Parsed {
 	const node = {
@@ -11987,19 +11985,19 @@ function viewObjectCreationExpression(data: RecordPosition, tree: TreeHandle): T
 }
 
 function viewUnqualifiedObjectCreationExpression$annotations(this: RecordHandle) {
-	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 2, 1, 1, 1, 2);
+	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 2, true);
 }
 function viewUnqualifiedObjectCreationExpression$typeArguments(this: RecordHandle) {
-	return viewSlot<T.TypeArguments | undefined>(this, 3, 1, 1, 3);
+	return viewSlot<T.TypeArguments | undefined>(this, 3);
 }
 function viewUnqualifiedObjectCreationExpression$type(this: RecordHandle) {
-	return viewSlot<T.SimpleType>(this, 4, 1, 3, 4);
+	return viewSlot<T.SimpleType>(this, 4);
 }
 function viewUnqualifiedObjectCreationExpression$arguments(this: RecordHandle) {
-	return viewSlot<T.ArgumentList>(this, 5, 1, 1, 5);
+	return viewSlot<T.ArgumentList>(this, 5);
 }
 function viewUnqualifiedObjectCreationExpression$classBody(this: RecordHandle) {
-	return viewSlot<T.ClassBody | undefined>(this, 6, 1, 1, 6);
+	return viewSlot<T.ClassBody | undefined>(this, 6);
 }
 function viewUnqualifiedObjectCreationExpression(
 	data: RecordPosition,
@@ -12041,10 +12039,10 @@ function viewUnqualifiedObjectCreationExpression(
 }
 
 function viewFieldAccess$object(this: RecordHandle) {
-	return viewSlot<T.PrimaryExpression | TSKindId.Super | T.QualifiedSuper>(this, 2, 1, 3, 2);
+	return viewSlot<T.PrimaryExpression | TSKindId.Super | T.QualifiedSuper>(this, 2);
 }
 function viewFieldAccess$property(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 3, 1, 1, 3);
+	return viewSlot<T.Identifier>(this, 3);
 }
 function viewFieldAccess(data: RecordPosition, tree: TreeHandle): T.FieldAccess.Parsed {
 	const node = {
@@ -12073,10 +12071,10 @@ function viewFieldAccess(data: RecordPosition, tree: TreeHandle): T.FieldAccess.
 }
 
 function viewTemplateExpression$templateProcessor(this: RecordHandle) {
-	return viewSlot<T.PrimaryExpression>(this, 2, 1, 3, 2);
+	return viewSlot<T.PrimaryExpression>(this, 2);
 }
 function viewTemplateExpression$templateArgument(this: RecordHandle) {
-	return viewSlot<T.StringLiteral>(this, 3, 1, 1, 3);
+	return viewSlot<T.StringLiteral>(this, 3);
 }
 function viewTemplateExpression(data: RecordPosition, tree: TreeHandle): T.TemplateExpression.Parsed {
 	const node = {
@@ -12109,10 +12107,10 @@ function viewTemplateExpression(data: RecordPosition, tree: TreeHandle): T.Templ
 }
 
 function viewArrayAccess$array(this: RecordHandle) {
-	return viewSlot<T.PrimaryExpression>(this, 2, 1, 3, 2);
+	return viewSlot<T.PrimaryExpression>(this, 2);
 }
 function viewArrayAccess$index(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 3, 1, 3, 3);
+	return viewSlot<T.Expression>(this, 3);
 }
 function viewArrayAccess(data: RecordPosition, tree: TreeHandle): T.ArrayAccess.Parsed {
 	const node = {
@@ -12141,21 +12139,21 @@ function viewArrayAccess(data: RecordPosition, tree: TreeHandle): T.ArrayAccess.
 }
 
 function viewMethodInvocation$content(this: RecordHandle) {
-	return viewSlot<T.MethodInvocationArm | T.Identifier>(this, 2, 1, 1, 2);
+	return viewSlot<T.MethodInvocationArm | T.Identifier>(this, 2);
 }
 function viewMethodInvocation$arguments(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.ArgumentList>(this, 3, 1, 1, 3),
+		viewSlot<T.ArgumentList>(this, 3),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Expression>(this, 2, 1, 1, 3, 2);
+				return viewSlots<T.Expression>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewMethodInvocation$arguments$native(this: RecordHandle) {
-	return viewSlot<T.ArgumentList>(this, 3, 1, 1, 3);
+	return viewSlot<T.ArgumentList>(this, 3);
 }
 function viewMethodInvocation(data: RecordPosition, tree: TreeHandle): T.MethodInvocation.Parsed {
 	const node = {
@@ -12184,7 +12182,7 @@ function viewMethodInvocation(data: RecordPosition, tree: TreeHandle): T.MethodI
 }
 
 function viewArgumentList$expressions(this: RecordHandle) {
-	return viewSlots<T.Expression>(this, 2, 1, 1, 3, 2);
+	return viewSlots<T.Expression>(this, 2, true);
 }
 function viewArgumentList(data: RecordPosition, tree: TreeHandle): T.ArgumentList.Parsed {
 	const node = {
@@ -12212,13 +12210,13 @@ function viewArgumentList(data: RecordPosition, tree: TreeHandle): T.ArgumentLis
 }
 
 function viewMethodReference$content(this: RecordHandle) {
-	return viewSlot<T.Type | T.PrimaryExpression | TSKindId.Super | T.QualifiedSuper>(this, 2, 1, 3, 2);
+	return viewSlot<T.Type | T.PrimaryExpression | TSKindId.Super | T.QualifiedSuper>(this, 2);
 }
 function viewMethodReference$typeArguments(this: RecordHandle) {
-	return viewSlot<T.TypeArguments | undefined>(this, 3, 1, 1, 3);
+	return viewSlot<T.TypeArguments | undefined>(this, 3);
 }
 function viewMethodReference$method(this: RecordHandle) {
-	return viewSlot<TSKindId.NewKeyword | T.Identifier>(this, 4, 1, 3, 4);
+	return viewSlot<TSKindId.NewKeyword | T.Identifier>(this, 4);
 }
 function viewMethodReference(data: RecordPosition, tree: TreeHandle): T.MethodReference.Parsed {
 	const node = {
@@ -12248,7 +12246,7 @@ function viewMethodReference(data: RecordPosition, tree: TreeHandle): T.MethodRe
 }
 
 function viewTypeArguments$elements(this: RecordHandle) {
-	return viewSlots<T.Type | T.Wildcard>(this, 2, 1, 1, 3, 2);
+	return viewSlots<T.Type | T.Wildcard>(this, 2, true);
 }
 function viewTypeArguments(data: RecordPosition, tree: TreeHandle): T.TypeArguments.Parsed {
 	const node = {
@@ -12276,21 +12274,21 @@ function viewTypeArguments(data: RecordPosition, tree: TreeHandle): T.TypeArgume
 }
 
 function viewWildcard$annotations(this: RecordHandle) {
-	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 2, 1, 1, 1, 2);
+	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 2, true);
 }
 function viewWildcard$wildcardBounds(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.WildcardBounds | undefined>(this, 3, 1, 1, 3),
+		viewSlot<T.WildcardBounds | undefined>(this, 3),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<T.Type | T.WildcardBoundsArm>(this, 2, 1, 3, 2);
+				return viewSlot<T.Type | T.WildcardBoundsArm>(this, 2);
 			}
 		],
 		false
 	);
 }
 function viewWildcard$wildcardBounds$native(this: RecordHandle) {
-	return viewSlot<T.WildcardBounds | undefined>(this, 3, 1, 1, 3);
+	return viewSlot<T.WildcardBounds | undefined>(this, 3);
 }
 function viewWildcard(data: RecordPosition, tree: TreeHandle): T.Wildcard.Parsed {
 	const node = {
@@ -12319,7 +12317,7 @@ function viewWildcard(data: RecordPosition, tree: TreeHandle): T.Wildcard.Parsed
 }
 
 function viewWildcardBounds$content(this: RecordHandle) {
-	return viewSlot<T.Type | T.WildcardBoundsArm>(this, 2, 1, 3, 2);
+	return viewSlot<T.Type | T.WildcardBoundsArm>(this, 2);
 }
 function viewWildcardBounds(data: RecordPosition, tree: TreeHandle): T.WildcardBounds.Parsed {
 	const node = {
@@ -12347,7 +12345,7 @@ function viewWildcardBounds(data: RecordPosition, tree: TreeHandle): T.WildcardB
 }
 
 function viewDimensions$annotations(this: RecordHandle) {
-	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 2, 1, 1, 1, 2);
+	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 2, true);
 }
 function viewDimensions(data: RecordPosition, tree: TreeHandle): T.Dimensions.Parsed {
 	const node = {
@@ -12376,10 +12374,10 @@ function viewDimensions(data: RecordPosition, tree: TreeHandle): T.Dimensions.Pa
 
 function viewSwitchExpression$condition(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.ParenthesizedExpression>(this, 2, 1, 1, 2),
+		viewSlot<T.ParenthesizedExpression>(this, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<T.Expression>(this, 2, 1, 3, 2);
+				return viewSlot<T.Expression>(this, 2);
 			}
 		],
 		false
@@ -12387,20 +12385,20 @@ function viewSwitchExpression$condition(this: RecordHandle) {
 }
 function viewSwitchExpression$body(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.SwitchBlock>(this, 3, 1, 1, 3),
+		viewSlot<T.SwitchBlock>(this, 3),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.SwitchBlockStatementGroup | T.SwitchRule>(this, 2, 1, 1, 1, 2);
+				return viewSlots<T.SwitchBlockStatementGroup | T.SwitchRule>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewSwitchExpression$condition$native(this: RecordHandle) {
-	return viewSlot<T.ParenthesizedExpression>(this, 2, 1, 1, 2);
+	return viewSlot<T.ParenthesizedExpression>(this, 2);
 }
 function viewSwitchExpression$body$native(this: RecordHandle) {
-	return viewSlot<T.SwitchBlock>(this, 3, 1, 1, 3);
+	return viewSlot<T.SwitchBlock>(this, 3);
 }
 function viewSwitchExpression(data: RecordPosition, tree: TreeHandle): T.SwitchExpression.Parsed {
 	const node = {
@@ -12429,7 +12427,7 @@ function viewSwitchExpression(data: RecordPosition, tree: TreeHandle): T.SwitchE
 }
 
 function viewSwitchBlock$contents(this: RecordHandle) {
-	return viewSlots<T.SwitchBlockStatementGroup | T.SwitchRule>(this, 2, 1, 1, 1, 2);
+	return viewSlots<T.SwitchBlockStatementGroup | T.SwitchRule>(this, 2, true);
 }
 function viewSwitchBlock(data: RecordPosition, tree: TreeHandle): T.SwitchBlock.Parsed {
 	const node = {
@@ -12457,10 +12455,10 @@ function viewSwitchBlock(data: RecordPosition, tree: TreeHandle): T.SwitchBlock.
 }
 
 function viewSwitchBlockStatementGroup$switchLabels(this: RecordHandle) {
-	return viewSlots<T.SwitchLabel>(this, 2, 1, 1, 1, 2);
+	return viewSlots<T.SwitchLabel>(this, 2, true);
 }
 function viewSwitchBlockStatementGroup$statements(this: RecordHandle) {
-	return viewSlots<T.Statement>(this, 3, 1, 1, 3, 3);
+	return viewSlots<T.Statement>(this, 3, true);
 }
 function viewSwitchBlockStatementGroup(data: RecordPosition, tree: TreeHandle): T.SwitchBlockStatementGroup.Parsed {
 	const node = {
@@ -12489,10 +12487,10 @@ function viewSwitchBlockStatementGroup(data: RecordPosition, tree: TreeHandle): 
 }
 
 function viewSwitchRule$switchLabel(this: RecordHandle) {
-	return viewSlot<T.SwitchLabel>(this, 2, 1, 1, 2);
+	return viewSlot<T.SwitchLabel>(this, 2);
 }
 function viewSwitchRule$content(this: RecordHandle) {
-	return viewSlot<T.ExpressionStatement | T.ThrowStatement | T.Block>(this, 3, 1, 1, 3);
+	return viewSlot<T.ExpressionStatement | T.ThrowStatement | T.Block>(this, 3);
 }
 function viewSwitchRule(data: RecordPosition, tree: TreeHandle): T.SwitchRule.Parsed {
 	const node = {
@@ -12521,7 +12519,7 @@ function viewSwitchRule(data: RecordPosition, tree: TreeHandle): T.SwitchRule.Pa
 }
 
 function viewSwitchLabel$switchLabelArm(this: RecordHandle) {
-	return viewSlot<T.SwitchLabelArm | TSKindId.DefaultKeyword>(this, 2, 1, 3, 2);
+	return viewSlot<T.SwitchLabelArm | TSKindId.DefaultKeyword>(this, 2);
 }
 function viewSwitchLabel(data: RecordPosition, tree: TreeHandle): T.SwitchLabel.Parsed {
 	const node = {
@@ -12549,7 +12547,7 @@ function viewSwitchLabel(data: RecordPosition, tree: TreeHandle): T.SwitchLabel.
 }
 
 function viewPattern$content(this: RecordHandle) {
-	return viewSlot<T.TypePattern | T.RecordPattern>(this, 2, 1, 1, 2);
+	return viewSlot<T.TypePattern | T.RecordPattern>(this, 2);
 }
 function viewPattern(data: RecordPosition, tree: TreeHandle): T.Pattern.Parsed {
 	const node = {
@@ -12580,10 +12578,10 @@ function viewTypePattern$final(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewTypePattern$type(this: RecordHandle) {
-	return viewSlot<T.Type>(this, 3, 1, 3, 3);
+	return viewSlot<T.Type>(this, 3);
 }
 function viewTypePattern$name(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 4, 1, 1, 4);
+	return viewSlot<T.Identifier>(this, 4);
 }
 function viewTypePattern(data: RecordPosition, tree: TreeHandle): T.TypePattern.Parsed {
 	const node = {
@@ -12613,21 +12611,21 @@ function viewTypePattern(data: RecordPosition, tree: TreeHandle): T.TypePattern.
 }
 
 function viewRecordPattern$content(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.GenericType>(this, 2, 1, 1, 2);
+	return viewSlot<T.Identifier | T.GenericType>(this, 2);
 }
 function viewRecordPattern$recordPatternBody(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.RecordPatternBody>(this, 3, 1, 1, 3),
+		viewSlot<T.RecordPatternBody>(this, 3),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.RecordPatternComponent | T.RecordPattern>(this, 2, 1, 1, 1, 2);
+				return viewSlots<T.RecordPatternComponent | T.RecordPattern>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewRecordPattern$recordPatternBody$native(this: RecordHandle) {
-	return viewSlot<T.RecordPatternBody>(this, 3, 1, 1, 3);
+	return viewSlot<T.RecordPatternBody>(this, 3);
 }
 function viewRecordPattern(data: RecordPosition, tree: TreeHandle): T.RecordPattern.Parsed {
 	const node = {
@@ -12656,7 +12654,7 @@ function viewRecordPattern(data: RecordPosition, tree: TreeHandle): T.RecordPatt
 }
 
 function viewRecordPatternBody$elements(this: RecordHandle) {
-	return viewSlots<T.RecordPatternComponent | T.RecordPattern>(this, 2, 1, 1, 1, 2);
+	return viewSlots<T.RecordPatternComponent | T.RecordPattern>(this, 2, true);
 }
 function viewRecordPatternBody(data: RecordPosition, tree: TreeHandle): T.RecordPatternBody.Parsed {
 	const node = {
@@ -12684,7 +12682,7 @@ function viewRecordPatternBody(data: RecordPosition, tree: TreeHandle): T.Record
 }
 
 function viewRecordPatternComponent$content(this: RecordHandle) {
-	return viewSlot<TSKindId.UnderscorePattern | T.RecordPatternComponentArm>(this, 2, 1, 3, 2);
+	return viewSlot<TSKindId.UnderscorePattern | T.RecordPatternComponentArm>(this, 2);
 }
 function viewRecordPatternComponent(data: RecordPosition, tree: TreeHandle): T.RecordPatternComponent.Parsed {
 	const node = {
@@ -12712,7 +12710,7 @@ function viewRecordPatternComponent(data: RecordPosition, tree: TreeHandle): T.R
 }
 
 function viewGuard$expression(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 2, 1, 3, 2);
+	return viewSlot<T.Expression>(this, 2);
 }
 function viewGuard(data: RecordPosition, tree: TreeHandle): T.Guard.Parsed {
 	const node = {
@@ -12740,7 +12738,7 @@ function viewGuard(data: RecordPosition, tree: TreeHandle): T.Guard.Parsed {
 }
 
 function viewBlock$statements(this: RecordHandle) {
-	return viewSlots<T.Statement>(this, 2, 1, 1, 3, 2);
+	return viewSlots<T.Statement>(this, 2, true);
 }
 function viewBlock(data: RecordPosition, tree: TreeHandle): T.Block.Parsed {
 	const node = {
@@ -12768,7 +12766,7 @@ function viewBlock(data: RecordPosition, tree: TreeHandle): T.Block.Parsed {
 }
 
 function viewExpressionStatement$expression(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 2, 1, 3, 2);
+	return viewSlot<T.Expression>(this, 2);
 }
 function viewExpressionStatement(data: RecordPosition, tree: TreeHandle): T.ExpressionStatement.Parsed {
 	const node = {
@@ -12796,10 +12794,10 @@ function viewExpressionStatement(data: RecordPosition, tree: TreeHandle): T.Expr
 }
 
 function viewLabeledStatement$identifier(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 2, 1, 1, 2);
+	return viewSlot<T.Identifier>(this, 2);
 }
 function viewLabeledStatement$statement(this: RecordHandle) {
-	return viewSlot<T.Statement>(this, 3, 1, 3, 3);
+	return viewSlot<T.Statement>(this, 3);
 }
 function viewLabeledStatement(data: RecordPosition, tree: TreeHandle): T.LabeledStatement.Parsed {
 	const node = {
@@ -12828,7 +12826,7 @@ function viewLabeledStatement(data: RecordPosition, tree: TreeHandle): T.Labeled
 }
 
 function viewAssertStatement$content(this: RecordHandle) {
-	return viewSlot<T.AssertStatementArm | T.Expression>(this, 2, 1, 3, 2);
+	return viewSlot<T.AssertStatementArm | T.Expression>(this, 2);
 }
 function viewAssertStatement(data: RecordPosition, tree: TreeHandle): T.AssertStatement.Parsed {
 	const node = {
@@ -12856,21 +12854,21 @@ function viewAssertStatement(data: RecordPosition, tree: TreeHandle): T.AssertSt
 }
 
 function viewDoStatement$body(this: RecordHandle) {
-	return viewSlot<T.Statement>(this, 2, 1, 3, 2);
+	return viewSlot<T.Statement>(this, 2);
 }
 function viewDoStatement$condition(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.ParenthesizedExpression>(this, 3, 1, 1, 3),
+		viewSlot<T.ParenthesizedExpression>(this, 3),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<T.Expression>(this, 2, 1, 3, 2);
+				return viewSlot<T.Expression>(this, 2);
 			}
 		],
 		false
 	);
 }
 function viewDoStatement$condition$native(this: RecordHandle) {
-	return viewSlot<T.ParenthesizedExpression>(this, 3, 1, 1, 3);
+	return viewSlot<T.ParenthesizedExpression>(this, 3);
 }
 function viewDoStatement(data: RecordPosition, tree: TreeHandle): T.DoStatement.Parsed {
 	const node = {
@@ -12899,7 +12897,7 @@ function viewDoStatement(data: RecordPosition, tree: TreeHandle): T.DoStatement.
 }
 
 function viewBreakStatement$label(this: RecordHandle) {
-	return viewSlot<T.Identifier | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.Identifier | undefined>(this, 2);
 }
 function viewBreakStatement(data: RecordPosition, tree: TreeHandle): T.BreakStatement.Parsed {
 	const node = {
@@ -12927,7 +12925,7 @@ function viewBreakStatement(data: RecordPosition, tree: TreeHandle): T.BreakStat
 }
 
 function viewContinueStatement$label(this: RecordHandle) {
-	return viewSlot<T.Identifier | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.Identifier | undefined>(this, 2);
 }
 function viewContinueStatement(data: RecordPosition, tree: TreeHandle): T.ContinueStatement.Parsed {
 	const node = {
@@ -12955,7 +12953,7 @@ function viewContinueStatement(data: RecordPosition, tree: TreeHandle): T.Contin
 }
 
 function viewReturnStatement$expression(this: RecordHandle) {
-	return viewSlot<T.Expression | undefined>(this, 2, 1, 3, 2);
+	return viewSlot<T.Expression | undefined>(this, 2);
 }
 function viewReturnStatement(data: RecordPosition, tree: TreeHandle): T.ReturnStatement.Parsed {
 	const node = {
@@ -12983,7 +12981,7 @@ function viewReturnStatement(data: RecordPosition, tree: TreeHandle): T.ReturnSt
 }
 
 function viewYieldStatement$expression(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 2, 1, 3, 2);
+	return viewSlot<T.Expression>(this, 2);
 }
 function viewYieldStatement(data: RecordPosition, tree: TreeHandle): T.YieldStatement.Parsed {
 	const node = {
@@ -13012,10 +13010,10 @@ function viewYieldStatement(data: RecordPosition, tree: TreeHandle): T.YieldStat
 
 function viewSynchronizedStatement$parenthesizedExpression(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.ParenthesizedExpression>(this, 2, 1, 1, 2),
+		viewSlot<T.ParenthesizedExpression>(this, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<T.Expression>(this, 2, 1, 3, 2);
+				return viewSlot<T.Expression>(this, 2);
 			}
 		],
 		false
@@ -13023,20 +13021,20 @@ function viewSynchronizedStatement$parenthesizedExpression(this: RecordHandle) {
 }
 function viewSynchronizedStatement$body(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.Block>(this, 3, 1, 1, 3),
+		viewSlot<T.Block>(this, 3),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Statement>(this, 2, 1, 1, 3, 2);
+				return viewSlots<T.Statement>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewSynchronizedStatement$parenthesizedExpression$native(this: RecordHandle) {
-	return viewSlot<T.ParenthesizedExpression>(this, 2, 1, 1, 2);
+	return viewSlot<T.ParenthesizedExpression>(this, 2);
 }
 function viewSynchronizedStatement$body$native(this: RecordHandle) {
-	return viewSlot<T.Block>(this, 3, 1, 1, 3);
+	return viewSlot<T.Block>(this, 3);
 }
 function viewSynchronizedStatement(data: RecordPosition, tree: TreeHandle): T.SynchronizedStatement.Parsed {
 	const node = {
@@ -13065,7 +13063,7 @@ function viewSynchronizedStatement(data: RecordPosition, tree: TreeHandle): T.Sy
 }
 
 function viewThrowStatement$expression(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 2, 1, 3, 2);
+	return viewSlot<T.Expression>(this, 2);
 }
 function viewThrowStatement(data: RecordPosition, tree: TreeHandle): T.ThrowStatement.Parsed {
 	const node = {
@@ -13093,21 +13091,21 @@ function viewThrowStatement(data: RecordPosition, tree: TreeHandle): T.ThrowStat
 }
 
 function viewCatchClause$catchFormalParameter(this: RecordHandle) {
-	return viewSlot<T.CatchFormalParameter>(this, 2, 1, 1, 2);
+	return viewSlot<T.CatchFormalParameter>(this, 2);
 }
 function viewCatchClause$body(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.Block>(this, 3, 1, 1, 3),
+		viewSlot<T.Block>(this, 3),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Statement>(this, 2, 1, 1, 3, 2);
+				return viewSlots<T.Statement>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewCatchClause$body$native(this: RecordHandle) {
-	return viewSlot<T.Block>(this, 3, 1, 1, 3);
+	return viewSlot<T.Block>(this, 3);
 }
 function viewCatchClause(data: RecordPosition, tree: TreeHandle): T.CatchClause.Parsed {
 	const node = {
@@ -13136,27 +13134,27 @@ function viewCatchClause(data: RecordPosition, tree: TreeHandle): T.CatchClause.
 }
 
 function viewCatchFormalParameter$modifiers(this: RecordHandle) {
-	return viewSlot<T.Modifiers | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.Modifiers | undefined>(this, 2);
 }
 function viewCatchFormalParameter$catchType(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.CatchType>(this, 3, 1, 1, 3),
+		viewSlot<T.CatchType>(this, 3),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.UnannotatedType>(this, 2, 1, 1, 3, 2);
+				return viewSlots<T.UnannotatedType>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewCatchFormalParameter$name(this: RecordHandle) {
-	return viewSlot<T.Identifier | TSKindId.UnderscorePattern>(this, 4, 1, 3, 4);
+	return viewSlot<T.Identifier | TSKindId.UnderscorePattern>(this, 4);
 }
 function viewCatchFormalParameter$dimensions(this: RecordHandle) {
-	return viewSlot<T.Dimensions | undefined>(this, 5, 1, 1, 5);
+	return viewSlot<T.Dimensions | undefined>(this, 5);
 }
 function viewCatchFormalParameter$catchType$native(this: RecordHandle) {
-	return viewSlot<T.CatchType>(this, 3, 1, 1, 3);
+	return viewSlot<T.CatchType>(this, 3);
 }
 function viewCatchFormalParameter(data: RecordPosition, tree: TreeHandle): T.CatchFormalParameter.Parsed {
 	const node = {
@@ -13193,7 +13191,7 @@ function viewCatchFormalParameter(data: RecordPosition, tree: TreeHandle): T.Cat
 }
 
 function viewCatchType$unannotatedTypes(this: RecordHandle) {
-	return viewSlots<T.UnannotatedType>(this, 2, 1, 1, 3, 2);
+	return viewSlots<T.UnannotatedType>(this, 2, true);
 }
 function viewCatchType(data: RecordPosition, tree: TreeHandle): T.CatchType.Parsed {
 	const node = {
@@ -13222,17 +13220,17 @@ function viewCatchType(data: RecordPosition, tree: TreeHandle): T.CatchType.Pars
 
 function viewFinallyClause$block(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.Block>(this, 2, 1, 1, 2),
+		viewSlot<T.Block>(this, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Statement>(this, 2, 1, 1, 3, 2);
+				return viewSlots<T.Statement>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewFinallyClause$block$native(this: RecordHandle) {
-	return viewSlot<T.Block>(this, 2, 1, 1, 2);
+	return viewSlot<T.Block>(this, 2);
 }
 function viewFinallyClause(data: RecordPosition, tree: TreeHandle): T.FinallyClause.Parsed {
 	const node = {
@@ -13261,16 +13259,16 @@ function viewFinallyClause(data: RecordPosition, tree: TreeHandle): T.FinallyCla
 
 function viewTryWithResourcesStatement$resources(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.ResourceSpecification>(this, 2, 1, 1, 2),
+		viewSlot<T.ResourceSpecification>(this, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<T.Resources>(this, 2, 1, 1, 2);
+				return viewSlot<T.Resources>(this, 2);
 			},
 			function (this: RecordHandle) {
-				return viewSlots<T.Resource>(this, 2, 1, 1, 1, 2);
+				return viewSlots<T.Resource>(this, 2, true);
 			},
 			function (this: RecordHandle) {
-				return viewSlot<T.ResourceArm | T.Identifier | T.FieldAccess>(this, 2, 1, 1, 2);
+				return viewSlot<T.ResourceArm | T.Identifier | T.FieldAccess>(this, 2);
 			}
 		],
 		true
@@ -13278,26 +13276,26 @@ function viewTryWithResourcesStatement$resources(this: RecordHandle) {
 }
 function viewTryWithResourcesStatement$body(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.Block>(this, 3, 1, 1, 3),
+		viewSlot<T.Block>(this, 3),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Statement>(this, 2, 1, 1, 3, 2);
+				return viewSlots<T.Statement>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewTryWithResourcesStatement$catchClauses(this: RecordHandle) {
-	return viewSlots<T.CatchClause>(this, 4, 1, 1, 1, 4);
+	return viewSlots<T.CatchClause>(this, 4, true);
 }
 function viewTryWithResourcesStatement$finallyClause(this: RecordHandle) {
-	return viewSlot<T.FinallyClause | undefined>(this, 5, 1, 1, 5);
+	return viewSlot<T.FinallyClause | undefined>(this, 5);
 }
 function viewTryWithResourcesStatement$resources$native(this: RecordHandle) {
-	return viewSlot<T.ResourceSpecification>(this, 2, 1, 1, 2);
+	return viewSlot<T.ResourceSpecification>(this, 2);
 }
 function viewTryWithResourcesStatement$body$native(this: RecordHandle) {
-	return viewSlot<T.Block>(this, 3, 1, 1, 3);
+	return viewSlot<T.Block>(this, 3);
 }
 function viewTryWithResourcesStatement(data: RecordPosition, tree: TreeHandle): T.TryWithResourcesStatement.Parsed {
 	const node = {
@@ -13335,20 +13333,20 @@ function viewTryWithResourcesStatement(data: RecordPosition, tree: TreeHandle): 
 
 function viewResourceSpecification$resources(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.Resources>(this, 2, 1, 1, 2),
+		viewSlot<T.Resources>(this, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Resource>(this, 2, 1, 1, 1, 2);
+				return viewSlots<T.Resource>(this, 2, true);
 			},
 			function (this: RecordHandle) {
-				return viewSlot<T.ResourceArm | T.Identifier | T.FieldAccess>(this, 2, 1, 1, 2);
+				return viewSlot<T.ResourceArm | T.Identifier | T.FieldAccess>(this, 2);
 			}
 		],
 		true
 	);
 }
 function viewResourceSpecification$resources$native(this: RecordHandle) {
-	return viewSlot<T.Resources>(this, 2, 1, 1, 2);
+	return viewSlot<T.Resources>(this, 2);
 }
 function viewResourceSpecification$listRead(this: { readonly resources: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.resources(), 'items'), undefined);
@@ -13359,7 +13357,7 @@ function viewResourceSpecification(data: RecordPosition, tree: TreeHandle): T.Re
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
+		$cache: (data as Partial<RecordHandle>).$cache,
 		$_layout: data.$_layout,
 		resources: viewResourceSpecification$resources,
 		length: 0,
@@ -13407,7 +13405,7 @@ function viewResourceSpecification(data: RecordPosition, tree: TreeHandle): T.Re
 	};
 	node.$with = { resources: $with$resources, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	const listView = ownerView(childSlot(node, 2, 1, 1, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
 	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
 	holdReadItems(node, viewResourceSpecification$listRead);
@@ -13415,7 +13413,7 @@ function viewResourceSpecification(data: RecordPosition, tree: TreeHandle): T.Re
 }
 
 function viewResource$content(this: RecordHandle) {
-	return viewSlot<T.ResourceArm | T.Identifier | T.FieldAccess>(this, 2, 1, 1, 2);
+	return viewSlot<T.ResourceArm | T.Identifier | T.FieldAccess>(this, 2);
 }
 function viewResource(data: RecordPosition, tree: TreeHandle): T.Resource.Parsed {
 	const node = {
@@ -13444,23 +13442,23 @@ function viewResource(data: RecordPosition, tree: TreeHandle): T.Resource.Parsed
 
 function viewIfStatement$condition(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.ParenthesizedExpression>(this, 2, 1, 1, 2),
+		viewSlot<T.ParenthesizedExpression>(this, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<T.Expression>(this, 2, 1, 3, 2);
+				return viewSlot<T.Expression>(this, 2);
 			}
 		],
 		false
 	);
 }
 function viewIfStatement$consequence(this: RecordHandle) {
-	return viewSlot<T.Statement>(this, 3, 1, 3, 3);
+	return viewSlot<T.Statement>(this, 3);
 }
 function viewIfStatement$alternative(this: RecordHandle) {
-	return viewSlot<T.Statement | undefined>(this, 4, 1, 3, 4);
+	return viewSlot<T.Statement | undefined>(this, 4);
 }
 function viewIfStatement$condition$native(this: RecordHandle) {
-	return viewSlot<T.ParenthesizedExpression>(this, 2, 1, 1, 2);
+	return viewSlot<T.ParenthesizedExpression>(this, 2);
 }
 function viewIfStatement(data: RecordPosition, tree: TreeHandle): T.IfStatement.Parsed {
 	const node = {
@@ -13496,20 +13494,20 @@ function viewIfStatement(data: RecordPosition, tree: TreeHandle): T.IfStatement.
 
 function viewWhileStatement$condition(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.ParenthesizedExpression>(this, 2, 1, 1, 2),
+		viewSlot<T.ParenthesizedExpression>(this, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<T.Expression>(this, 2, 1, 3, 2);
+				return viewSlot<T.Expression>(this, 2);
 			}
 		],
 		false
 	);
 }
 function viewWhileStatement$body(this: RecordHandle) {
-	return viewSlot<T.Statement>(this, 3, 1, 3, 3);
+	return viewSlot<T.Statement>(this, 3);
 }
 function viewWhileStatement$condition$native(this: RecordHandle) {
-	return viewSlot<T.ParenthesizedExpression>(this, 2, 1, 1, 2);
+	return viewSlot<T.ParenthesizedExpression>(this, 2);
 }
 function viewWhileStatement(data: RecordPosition, tree: TreeHandle): T.WhileStatement.Parsed {
 	const node = {
@@ -13538,16 +13536,16 @@ function viewWhileStatement(data: RecordPosition, tree: TreeHandle): T.WhileStat
 }
 
 function viewForStatement$content(this: RecordHandle) {
-	return viewSlot<T.ForStatementArm | T.LocalVariableDeclaration>(this, 2, 1, 1, 2);
+	return viewSlot<T.ForStatementArm | T.LocalVariableDeclaration>(this, 2);
 }
 function viewForStatement$condition(this: RecordHandle) {
-	return viewSlot<T.Expression | undefined>(this, 3, 1, 3, 3);
+	return viewSlot<T.Expression | undefined>(this, 3);
 }
 function viewForStatement$updates(this: RecordHandle) {
-	return viewSlots<T.Expression>(this, 4, 1, 1, 3, 4);
+	return viewSlots<T.Expression>(this, 4, true);
 }
 function viewForStatement$body(this: RecordHandle) {
-	return viewSlot<T.Statement>(this, 5, 1, 3, 5);
+	return viewSlot<T.Statement>(this, 5);
 }
 function viewForStatement(data: RecordPosition, tree: TreeHandle): T.ForStatement.Parsed {
 	const node = {
@@ -13584,22 +13582,22 @@ function viewForStatement(data: RecordPosition, tree: TreeHandle): T.ForStatemen
 }
 
 function viewEnhancedForStatement$modifiers(this: RecordHandle) {
-	return viewSlot<T.Modifiers | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.Modifiers | undefined>(this, 2);
 }
 function viewEnhancedForStatement$type(this: RecordHandle) {
-	return viewSlot<T.UnannotatedType>(this, 3, 1, 3, 3);
+	return viewSlot<T.UnannotatedType>(this, 3);
 }
 function viewEnhancedForStatement$name(this: RecordHandle) {
-	return viewSlot<T.Identifier | TSKindId.UnderscorePattern>(this, 4, 1, 3, 4);
+	return viewSlot<T.Identifier | TSKindId.UnderscorePattern>(this, 4);
 }
 function viewEnhancedForStatement$dimensions(this: RecordHandle) {
-	return viewSlot<T.Dimensions | undefined>(this, 5, 1, 1, 5);
+	return viewSlot<T.Dimensions | undefined>(this, 5);
 }
 function viewEnhancedForStatement$value(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 6, 1, 3, 6);
+	return viewSlot<T.Expression>(this, 6);
 }
 function viewEnhancedForStatement$body(this: RecordHandle) {
-	return viewSlot<T.Statement>(this, 7, 1, 3, 7);
+	return viewSlot<T.Statement>(this, 7);
 }
 function viewEnhancedForStatement(data: RecordPosition, tree: TreeHandle): T.EnhancedForStatement.Parsed {
 	const node = {
@@ -13640,7 +13638,7 @@ function viewEnhancedForStatement(data: RecordPosition, tree: TreeHandle): T.Enh
 }
 
 function viewMarkerAnnotation$path(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 2, 1, 1, 2);
+	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 2);
 }
 function viewMarkerAnnotation(data: RecordPosition, tree: TreeHandle): T.MarkerAnnotation.Parsed {
 	const node = {
@@ -13668,23 +13666,23 @@ function viewMarkerAnnotation(data: RecordPosition, tree: TreeHandle): T.MarkerA
 }
 
 function viewAnnotation$path(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 2, 1, 1, 2);
+	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 2);
 }
 function viewAnnotation$arguments(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.AnnotationArgumentList>(this, 3, 1, 1, 3),
+		viewSlot<T.AnnotationArgumentList>(this, 3),
 		[
 			function (this: RecordHandle) {
 				return viewSlots<
 					T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation | T.ElementValuePair
-				>(this, 2, 1, 1, 3, 2);
+				>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewAnnotation$arguments$native(this: RecordHandle) {
-	return viewSlot<T.AnnotationArgumentList>(this, 3, 1, 1, 3);
+	return viewSlot<T.AnnotationArgumentList>(this, 3);
 }
 function viewAnnotation(data: RecordPosition, tree: TreeHandle): T.Annotation.Parsed {
 	const node = {
@@ -13715,7 +13713,7 @@ function viewAnnotation(data: RecordPosition, tree: TreeHandle): T.Annotation.Pa
 function viewAnnotationArgumentList$contents(this: RecordHandle) {
 	return viewSlots<
 		T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation | T.ElementValuePair
-	>(this, 2, 1, 1, 3, 2);
+	>(this, 2, true);
 }
 function viewAnnotationArgumentList(data: RecordPosition, tree: TreeHandle): T.AnnotationArgumentList.Parsed {
 	const node = {
@@ -13743,10 +13741,10 @@ function viewAnnotationArgumentList(data: RecordPosition, tree: TreeHandle): T.A
 }
 
 function viewElementValuePair$parameter(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 2, 1, 1, 2);
+	return viewSlot<T.Identifier>(this, 2);
 }
 function viewElementValuePair$value(this: RecordHandle) {
-	return viewSlot<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>(this, 3, 1, 3, 3);
+	return viewSlot<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>(this, 3);
 }
 function viewElementValuePair(data: RecordPosition, tree: TreeHandle): T.ElementValuePair.Parsed {
 	const node = {
@@ -13775,14 +13773,10 @@ function viewElementValuePair(data: RecordPosition, tree: TreeHandle): T.Element
 }
 
 function viewElementValueArrayInitializer$elementValues(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.ElementValues | undefined>(this, 2, 1, 1, 2),
-		[listElementsHop(undefined, 'items')],
-		true
-	);
+	return hoistRead(viewSlot<T.ElementValues | undefined>(this, 2), [listElementsHop(undefined, 'items')], true);
 }
 function viewElementValueArrayInitializer$elementValues$native(this: RecordHandle) {
-	return viewSlot<T.ElementValues | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.ElementValues | undefined>(this, 2);
 }
 function viewElementValueArrayInitializer$listRead(this: {
 	readonly elementValues: () => unknown;
@@ -13798,7 +13792,7 @@ function viewElementValueArrayInitializer(
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
+		$cache: (data as Partial<RecordHandle>).$cache,
 		$_layout: data.$_layout,
 		elementValues: viewElementValueArrayInitializer$elementValues,
 		length: 0,
@@ -13846,7 +13840,7 @@ function viewElementValueArrayInitializer(
 	};
 	node.$with = { elementValues: $with$elementValues, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
-	const listView = ownerView(childSlot(node, 2, 1, 1, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
 	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
 	holdReadItems(node, viewElementValueArrayInitializer$listRead);
@@ -13854,27 +13848,27 @@ function viewElementValueArrayInitializer(
 }
 
 function viewModuleDeclaration$annotations(this: RecordHandle) {
-	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 3, 1, 1, 1, 3);
+	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 3, true);
 }
 function viewModuleDeclaration$reflective(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewModuleDeclaration$name(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 4, 1, 1, 4);
+	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 4);
 }
 function viewModuleDeclaration$body(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.ModuleBody>(this, 5, 1, 1, 5),
+		viewSlot<T.ModuleBody>(this, 5),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.ModuleDirective>(this, 2, 1, 1, 1, 2);
+				return viewSlots<T.ModuleDirective>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewModuleDeclaration$body$native(this: RecordHandle) {
-	return viewSlot<T.ModuleBody>(this, 5, 1, 1, 5);
+	return viewSlot<T.ModuleBody>(this, 5);
 }
 function viewModuleDeclaration(data: RecordPosition, tree: TreeHandle): T.ModuleDeclaration.Parsed {
 	const node = {
@@ -13911,7 +13905,7 @@ function viewModuleDeclaration(data: RecordPosition, tree: TreeHandle): T.Module
 }
 
 function viewModuleBody$moduleDirectives(this: RecordHandle) {
-	return viewSlots<T.ModuleDirective>(this, 2, 1, 1, 1, 2);
+	return viewSlots<T.ModuleDirective>(this, 2, true);
 }
 function viewModuleBody(data: RecordPosition, tree: TreeHandle): T.ModuleBody.Parsed {
 	const node = {
@@ -13939,10 +13933,10 @@ function viewModuleBody(data: RecordPosition, tree: TreeHandle): T.ModuleBody.Pa
 }
 
 function viewRequiresModuleDirective$modifiers(this: RecordHandle) {
-	return childItems(this, 2, 1, 1, 2, 2);
+	return childItems(this, 2, true);
 }
 function viewRequiresModuleDirective$module(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 3, 1, 1, 3);
+	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 3);
 }
 function viewRequiresModuleDirective(data: RecordPosition, tree: TreeHandle): T.RequiresModuleDirective.Parsed {
 	const node = {
@@ -13971,10 +13965,10 @@ function viewRequiresModuleDirective(data: RecordPosition, tree: TreeHandle): T.
 }
 
 function viewExportsModuleDirective$package(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 2, 1, 1, 2);
+	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 2);
 }
 function viewExportsModuleDirective$modules(this: RecordHandle) {
-	return viewSlots<T.Identifier | T.ScopedIdentifier>(this, 3, 1, 1, 1, 3);
+	return viewSlots<T.Identifier | T.ScopedIdentifier>(this, 3, true);
 }
 function viewExportsModuleDirective(data: RecordPosition, tree: TreeHandle): T.ExportsModuleDirective.Parsed {
 	const node = {
@@ -14003,10 +13997,10 @@ function viewExportsModuleDirective(data: RecordPosition, tree: TreeHandle): T.E
 }
 
 function viewOpensModuleDirective$package(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 2, 1, 1, 2);
+	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 2);
 }
 function viewOpensModuleDirective$modules(this: RecordHandle) {
-	return viewSlots<T.Identifier | T.ScopedIdentifier>(this, 3, 1, 1, 1, 3);
+	return viewSlots<T.Identifier | T.ScopedIdentifier>(this, 3, true);
 }
 function viewOpensModuleDirective(data: RecordPosition, tree: TreeHandle): T.OpensModuleDirective.Parsed {
 	const node = {
@@ -14035,7 +14029,7 @@ function viewOpensModuleDirective(data: RecordPosition, tree: TreeHandle): T.Ope
 }
 
 function viewUsesModuleDirective$type(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 2, 1, 1, 2);
+	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 2);
 }
 function viewUsesModuleDirective(data: RecordPosition, tree: TreeHandle): T.UsesModuleDirective.Parsed {
 	const node = {
@@ -14063,10 +14057,10 @@ function viewUsesModuleDirective(data: RecordPosition, tree: TreeHandle): T.Uses
 }
 
 function viewProvidesModuleDirective$provided(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 2, 1, 1, 2);
+	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 2);
 }
 function viewProvidesModuleDirective$providers(this: RecordHandle) {
-	return viewSlots<T.Identifier | T.ScopedIdentifier>(this, 3, 1, 1, 1, 3);
+	return viewSlots<T.Identifier | T.ScopedIdentifier>(this, 3, true);
 }
 function viewProvidesModuleDirective(data: RecordPosition, tree: TreeHandle): T.ProvidesModuleDirective.Parsed {
 	const node = {
@@ -14095,10 +14089,10 @@ function viewProvidesModuleDirective(data: RecordPosition, tree: TreeHandle): T.
 }
 
 function viewPackageDeclaration$annotations(this: RecordHandle) {
-	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 2, 1, 1, 1, 2);
+	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 2, true);
 }
 function viewPackageDeclaration$name(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 3, 1, 1, 3);
+	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 3);
 }
 function viewPackageDeclaration(data: RecordPosition, tree: TreeHandle): T.PackageDeclaration.Parsed {
 	const node = {
@@ -14130,7 +14124,7 @@ function viewImportDeclaration$static(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewImportDeclaration$argument(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.ScopedIdentifier | T.Asterisk>(this, 3, 1, 1, 3);
+	return viewSlot<T.Identifier | T.ScopedIdentifier | T.Asterisk>(this, 3);
 }
 function viewImportDeclaration(data: RecordPosition, tree: TreeHandle): T.ImportDeclaration.Parsed {
 	const node = {
@@ -14159,7 +14153,7 @@ function viewImportDeclaration(data: RecordPosition, tree: TreeHandle): T.Import
 }
 
 function viewAsterisk$path(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 2, 1, 1, 2);
+	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 2);
 }
 function viewAsterisk(data: RecordPosition, tree: TreeHandle): T.Asterisk.Parsed {
 	const node = {
@@ -14187,30 +14181,30 @@ function viewAsterisk(data: RecordPosition, tree: TreeHandle): T.Asterisk.Parsed
 }
 
 function viewEnumDeclaration$modifiers(this: RecordHandle) {
-	return viewSlot<T.Modifiers | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.Modifiers | undefined>(this, 2);
 }
 function viewEnumDeclaration$name(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 3, 1, 1, 3);
+	return viewSlot<T.Identifier>(this, 3);
 }
 function viewEnumDeclaration$interfaces(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.SuperInterfaces | undefined>(this, 4, 1, 1, 4),
+		viewSlot<T.SuperInterfaces | undefined>(this, 4),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<T.TypeList>(this, 2, 1, 1, 2);
+				return viewSlot<T.TypeList>(this, 2);
 			},
 			function (this: RecordHandle) {
-				return viewSlots<T.Type>(this, 2, 1, 1, 3, 2);
+				return viewSlots<T.Type>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewEnumDeclaration$body(this: RecordHandle) {
-	return viewSlot<T.EnumBody>(this, 5, 1, 1, 5);
+	return viewSlot<T.EnumBody>(this, 5);
 }
 function viewEnumDeclaration$interfaces$native(this: RecordHandle) {
-	return viewSlot<T.SuperInterfaces | undefined>(this, 4, 1, 1, 4);
+	return viewSlot<T.SuperInterfaces | undefined>(this, 4);
 }
 function viewEnumDeclaration(data: RecordPosition, tree: TreeHandle): T.EnumDeclaration.Parsed {
 	const node = {
@@ -14247,17 +14241,13 @@ function viewEnumDeclaration(data: RecordPosition, tree: TreeHandle): T.EnumDecl
 }
 
 function viewEnumBody$enumConstants(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.EnumConstants | undefined>(this, 2, 1, 1, 2),
-		[listElementsHop(undefined, 'items')],
-		true
-	);
+	return hoistRead(viewSlot<T.EnumConstants | undefined>(this, 2), [listElementsHop(undefined, 'items')], true);
 }
 function viewEnumBody$enumBodyDeclarations(this: RecordHandle) {
-	return viewSlot<T.EnumBodyDeclarations | undefined>(this, 3, 1, 1, 3);
+	return viewSlot<T.EnumBodyDeclarations | undefined>(this, 3);
 }
 function viewEnumBody$enumConstants$native(this: RecordHandle) {
-	return viewSlot<T.EnumConstants | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.EnumConstants | undefined>(this, 2);
 }
 function viewEnumBody(data: RecordPosition, tree: TreeHandle): T.EnumBody.Parsed {
 	const node = {
@@ -14303,7 +14293,7 @@ function viewEnumBodyDeclarations$classBodyDeclarations(this: RecordHandle) {
 		| T.StaticInitializer
 		| T.ConstructorDeclaration
 		| TSKindId.Semi
-	>(this, 2, 1, 1, 3, 2);
+	>(this, 2, true);
 }
 function viewEnumBodyDeclarations(data: RecordPosition, tree: TreeHandle): T.EnumBodyDeclarations.Parsed {
 	const node = {
@@ -14331,16 +14321,16 @@ function viewEnumBodyDeclarations(data: RecordPosition, tree: TreeHandle): T.Enu
 }
 
 function viewEnumConstant$modifiers(this: RecordHandle) {
-	return viewSlot<T.Modifiers | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.Modifiers | undefined>(this, 2);
 }
 function viewEnumConstant$name(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 3, 1, 1, 3);
+	return viewSlot<T.Identifier>(this, 3);
 }
 function viewEnumConstant$arguments(this: RecordHandle) {
-	return viewSlot<T.ArgumentList | undefined>(this, 4, 1, 1, 4);
+	return viewSlot<T.ArgumentList | undefined>(this, 4);
 }
 function viewEnumConstant$body(this: RecordHandle) {
-	return viewSlot<T.ClassBody | undefined>(this, 5, 1, 1, 5);
+	return viewSlot<T.ClassBody | undefined>(this, 5);
 }
 function viewEnumConstant(data: RecordPosition, tree: TreeHandle): T.EnumConstant.Parsed {
 	const node = {
@@ -14377,17 +14367,17 @@ function viewEnumConstant(data: RecordPosition, tree: TreeHandle): T.EnumConstan
 }
 
 function viewClassDeclaration$modifiers(this: RecordHandle) {
-	return viewSlot<T.Modifiers | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.Modifiers | undefined>(this, 2);
 }
 function viewClassDeclaration$name(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 3, 1, 1, 3);
+	return viewSlot<T.Identifier>(this, 3);
 }
 function viewClassDeclaration$typeParameters(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.TypeParameters | undefined>(this, 4, 1, 1, 4),
+		viewSlot<T.TypeParameters | undefined>(this, 4),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.TypeParameter>(this, 2, 1, 1, 1, 2);
+				return viewSlots<T.TypeParameter>(this, 2, true);
 			}
 		],
 		true
@@ -14395,10 +14385,10 @@ function viewClassDeclaration$typeParameters(this: RecordHandle) {
 }
 function viewClassDeclaration$extends(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.Superclass | undefined>(this, 5, 1, 1, 5),
+		viewSlot<T.Superclass | undefined>(this, 5),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<T.Type>(this, 2, 1, 3, 2);
+				return viewSlot<T.Type>(this, 2);
 			}
 		],
 		false
@@ -14406,13 +14396,13 @@ function viewClassDeclaration$extends(this: RecordHandle) {
 }
 function viewClassDeclaration$implements(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.SuperInterfaces | undefined>(this, 6, 1, 1, 6),
+		viewSlot<T.SuperInterfaces | undefined>(this, 6),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<T.TypeList>(this, 2, 1, 1, 2);
+				return viewSlot<T.TypeList>(this, 2);
 			},
 			function (this: RecordHandle) {
-				return viewSlots<T.Type>(this, 2, 1, 1, 3, 2);
+				return viewSlots<T.Type>(this, 2, true);
 			}
 		],
 		true
@@ -14420,32 +14410,32 @@ function viewClassDeclaration$implements(this: RecordHandle) {
 }
 function viewClassDeclaration$permits(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.Permits | undefined>(this, 7, 1, 1, 7),
+		viewSlot<T.Permits | undefined>(this, 7),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<T.TypeList>(this, 2, 1, 1, 2);
+				return viewSlot<T.TypeList>(this, 2);
 			},
 			function (this: RecordHandle) {
-				return viewSlots<T.Type>(this, 2, 1, 1, 3, 2);
+				return viewSlots<T.Type>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewClassDeclaration$body(this: RecordHandle) {
-	return viewSlot<T.ClassBody>(this, 8, 1, 1, 8);
+	return viewSlot<T.ClassBody>(this, 8);
 }
 function viewClassDeclaration$typeParameters$native(this: RecordHandle) {
-	return viewSlot<T.TypeParameters | undefined>(this, 4, 1, 1, 4);
+	return viewSlot<T.TypeParameters | undefined>(this, 4);
 }
 function viewClassDeclaration$extends$native(this: RecordHandle) {
-	return viewSlot<T.Superclass | undefined>(this, 5, 1, 1, 5);
+	return viewSlot<T.Superclass | undefined>(this, 5);
 }
 function viewClassDeclaration$implements$native(this: RecordHandle) {
-	return viewSlot<T.SuperInterfaces | undefined>(this, 6, 1, 1, 6);
+	return viewSlot<T.SuperInterfaces | undefined>(this, 6);
 }
 function viewClassDeclaration$permits$native(this: RecordHandle) {
-	return viewSlot<T.Permits | undefined>(this, 7, 1, 1, 7);
+	return viewSlot<T.Permits | undefined>(this, 7);
 }
 function viewClassDeclaration(data: RecordPosition, tree: TreeHandle): T.ClassDeclaration.Parsed {
 	const node = {
@@ -14505,7 +14495,7 @@ function viewModifiers$elements(this: RecordHandle) {
 		| TSKindId.VolatileKeyword
 		| TSKindId.SealedKeyword
 		| TSKindId.NonDashsealed
-	>(this, 2, 1, 1, 3, 2);
+	>(this, 2, true);
 }
 function viewModifiers(data: RecordPosition, tree: TreeHandle): T.Modifiers.Parsed {
 	const node = {
@@ -14533,7 +14523,7 @@ function viewModifiers(data: RecordPosition, tree: TreeHandle): T.Modifiers.Pars
 }
 
 function viewTypeParameters$typeParameters(this: RecordHandle) {
-	return viewSlots<T.TypeParameter>(this, 2, 1, 1, 1, 2);
+	return viewSlots<T.TypeParameter>(this, 2, true);
 }
 function viewTypeParameters(data: RecordPosition, tree: TreeHandle): T.TypeParameters.Parsed {
 	const node = {
@@ -14561,24 +14551,24 @@ function viewTypeParameters(data: RecordPosition, tree: TreeHandle): T.TypeParam
 }
 
 function viewTypeParameter$annotations(this: RecordHandle) {
-	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 2, 1, 1, 1, 2);
+	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 2, true);
 }
 function viewTypeParameter$identifier(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 3, 1, 1, 3);
+	return viewSlot<T.Identifier>(this, 3);
 }
 function viewTypeParameter$bounds(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.TypeBound | undefined>(this, 4, 1, 1, 4),
+		viewSlot<T.TypeBound | undefined>(this, 4),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Type>(this, 2, 1, 1, 3, 2);
+				return viewSlots<T.Type>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewTypeParameter$bounds$native(this: RecordHandle) {
-	return viewSlot<T.TypeBound | undefined>(this, 4, 1, 1, 4);
+	return viewSlot<T.TypeBound | undefined>(this, 4);
 }
 function viewTypeParameter(data: RecordPosition, tree: TreeHandle): T.TypeParameter.Parsed {
 	const node = {
@@ -14608,7 +14598,7 @@ function viewTypeParameter(data: RecordPosition, tree: TreeHandle): T.TypeParame
 }
 
 function viewTypeBound$types(this: RecordHandle) {
-	return viewSlots<T.Type>(this, 2, 1, 1, 3, 2);
+	return viewSlots<T.Type>(this, 2, true);
 }
 function viewTypeBound(data: RecordPosition, tree: TreeHandle): T.TypeBound.Parsed {
 	const node = {
@@ -14636,7 +14626,7 @@ function viewTypeBound(data: RecordPosition, tree: TreeHandle): T.TypeBound.Pars
 }
 
 function viewSuperclass$type(this: RecordHandle) {
-	return viewSlot<T.Type>(this, 2, 1, 3, 2);
+	return viewSlot<T.Type>(this, 2);
 }
 function viewSuperclass(data: RecordPosition, tree: TreeHandle): T.Superclass.Parsed {
 	const node = {
@@ -14665,17 +14655,17 @@ function viewSuperclass(data: RecordPosition, tree: TreeHandle): T.Superclass.Pa
 
 function viewSuperInterfaces$typeList(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.TypeList>(this, 2, 1, 1, 2),
+		viewSlot<T.TypeList>(this, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Type>(this, 2, 1, 1, 3, 2);
+				return viewSlots<T.Type>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewSuperInterfaces$typeList$native(this: RecordHandle) {
-	return viewSlot<T.TypeList>(this, 2, 1, 1, 2);
+	return viewSlot<T.TypeList>(this, 2);
 }
 function viewSuperInterfaces(data: RecordPosition, tree: TreeHandle): T.SuperInterfaces.Parsed {
 	const node = {
@@ -14703,7 +14693,7 @@ function viewSuperInterfaces(data: RecordPosition, tree: TreeHandle): T.SuperInt
 }
 
 function viewTypeList$types(this: RecordHandle) {
-	return viewSlots<T.Type>(this, 2, 1, 1, 3, 2);
+	return viewSlots<T.Type>(this, 2, true);
 }
 function viewTypeList(data: RecordPosition, tree: TreeHandle): T.TypeList.Parsed {
 	const node = {
@@ -14732,17 +14722,17 @@ function viewTypeList(data: RecordPosition, tree: TreeHandle): T.TypeList.Parsed
 
 function viewPermits$typeList(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.TypeList>(this, 2, 1, 1, 2),
+		viewSlot<T.TypeList>(this, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Type>(this, 2, 1, 1, 3, 2);
+				return viewSlots<T.Type>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewPermits$typeList$native(this: RecordHandle) {
-	return viewSlot<T.TypeList>(this, 2, 1, 1, 2);
+	return viewSlot<T.TypeList>(this, 2);
 }
 function viewPermits(data: RecordPosition, tree: TreeHandle): T.Permits.Parsed {
 	const node = {
@@ -14783,7 +14773,7 @@ function viewClassBody$classBodyDeclarations(this: RecordHandle) {
 		| T.StaticInitializer
 		| T.ConstructorDeclaration
 		| TSKindId.Semi
-	>(this, 2, 1, 1, 3, 2);
+	>(this, 2, true);
 }
 function viewClassBody(data: RecordPosition, tree: TreeHandle): T.ClassBody.Parsed {
 	const node = {
@@ -14812,17 +14802,17 @@ function viewClassBody(data: RecordPosition, tree: TreeHandle): T.ClassBody.Pars
 
 function viewStaticInitializer$block(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.Block>(this, 2, 1, 1, 2),
+		viewSlot<T.Block>(this, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Statement>(this, 2, 1, 1, 3, 2);
+				return viewSlots<T.Statement>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewStaticInitializer$block$native(this: RecordHandle) {
-	return viewSlot<T.Block>(this, 2, 1, 1, 2);
+	return viewSlot<T.Block>(this, 2);
 }
 function viewStaticInitializer(data: RecordPosition, tree: TreeHandle): T.StaticInitializer.Parsed {
 	const node = {
@@ -14850,44 +14840,44 @@ function viewStaticInitializer(data: RecordPosition, tree: TreeHandle): T.Static
 }
 
 function viewConstructorDeclaration$modifiers(this: RecordHandle) {
-	return viewSlot<T.Modifiers | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.Modifiers | undefined>(this, 2);
 }
 function viewConstructorDeclaration$typeParameters(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.TypeParameters | undefined>(this, 3, 1, 1, 3),
+		viewSlot<T.TypeParameters | undefined>(this, 3),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.TypeParameter>(this, 2, 1, 1, 1, 2);
+				return viewSlots<T.TypeParameter>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewConstructorDeclaration$name(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 4, 1, 1, 4);
+	return viewSlot<T.Identifier>(this, 4);
 }
 function viewConstructorDeclaration$parameters(this: RecordHandle) {
-	return viewSlot<T.FormalParameters>(this, 5, 1, 1, 5);
+	return viewSlot<T.FormalParameters>(this, 5);
 }
 function viewConstructorDeclaration$throws(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.Throws | undefined>(this, 6, 1, 1, 6),
+		viewSlot<T.Throws | undefined>(this, 6),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Type>(this, 2, 1, 1, 3, 2);
+				return viewSlots<T.Type>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewConstructorDeclaration$body(this: RecordHandle) {
-	return viewSlot<T.ConstructorBody>(this, 7, 1, 1, 7);
+	return viewSlot<T.ConstructorBody>(this, 7);
 }
 function viewConstructorDeclaration$typeParameters$native(this: RecordHandle) {
-	return viewSlot<T.TypeParameters | undefined>(this, 3, 1, 1, 3);
+	return viewSlot<T.TypeParameters | undefined>(this, 3);
 }
 function viewConstructorDeclaration$throws$native(this: RecordHandle) {
-	return viewSlot<T.Throws | undefined>(this, 6, 1, 1, 6);
+	return viewSlot<T.Throws | undefined>(this, 6);
 }
 function viewConstructorDeclaration(data: RecordPosition, tree: TreeHandle): T.ConstructorDeclaration.Parsed {
 	const node = {
@@ -14928,10 +14918,10 @@ function viewConstructorDeclaration(data: RecordPosition, tree: TreeHandle): T.C
 }
 
 function viewConstructorBody$explicitConstructorInvocation(this: RecordHandle) {
-	return viewSlot<T.ExplicitConstructorInvocation | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.ExplicitConstructorInvocation | undefined>(this, 2);
 }
 function viewConstructorBody$statements(this: RecordHandle) {
-	return viewSlots<T.Statement>(this, 3, 1, 1, 3, 3);
+	return viewSlots<T.Statement>(this, 3, true);
 }
 function viewConstructorBody(data: RecordPosition, tree: TreeHandle): T.ConstructorBody.Parsed {
 	const node = {
@@ -14964,21 +14954,21 @@ function viewConstructorBody(data: RecordPosition, tree: TreeHandle): T.Construc
 }
 
 function viewExplicitConstructorInvocation$content(this: RecordHandle) {
-	return viewSlot<T.ExplicitConstructorInvocationArm1 | T.ExplicitConstructorInvocationArm2>(this, 2, 1, 1, 2);
+	return viewSlot<T.ExplicitConstructorInvocationArm1 | T.ExplicitConstructorInvocationArm2>(this, 2);
 }
 function viewExplicitConstructorInvocation$arguments(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.ArgumentList>(this, 3, 1, 1, 3),
+		viewSlot<T.ArgumentList>(this, 3),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Expression>(this, 2, 1, 1, 3, 2);
+				return viewSlots<T.Expression>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewExplicitConstructorInvocation$arguments$native(this: RecordHandle) {
-	return viewSlot<T.ArgumentList>(this, 3, 1, 1, 3);
+	return viewSlot<T.ArgumentList>(this, 3);
 }
 function viewExplicitConstructorInvocation(
 	data: RecordPosition,
@@ -15010,10 +15000,10 @@ function viewExplicitConstructorInvocation(
 }
 
 function viewScopedIdentifier$scope(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 2, 1, 1, 2);
+	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 2);
 }
 function viewScopedIdentifier$name(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 3, 1, 1, 3);
+	return viewSlot<T.Identifier>(this, 3);
 }
 function viewScopedIdentifier(data: RecordPosition, tree: TreeHandle): T.ScopedIdentifier.Parsed {
 	const node = {
@@ -15042,13 +15032,13 @@ function viewScopedIdentifier(data: RecordPosition, tree: TreeHandle): T.ScopedI
 }
 
 function viewFieldDeclaration$modifiers(this: RecordHandle) {
-	return viewSlot<T.Modifiers | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.Modifiers | undefined>(this, 2);
 }
 function viewFieldDeclaration$type(this: RecordHandle) {
-	return viewSlot<T.UnannotatedType>(this, 3, 1, 3, 3);
+	return viewSlot<T.UnannotatedType>(this, 3);
 }
 function viewFieldDeclaration$declarators(this: RecordHandle) {
-	return viewSlots<T.VariableDeclarator>(this, 4, 1, 1, 1, 4);
+	return viewSlots<T.VariableDeclarator>(this, 4, true);
 }
 function viewFieldDeclaration(data: RecordPosition, tree: TreeHandle): T.FieldDeclaration.Parsed {
 	const node = {
@@ -15078,47 +15068,47 @@ function viewFieldDeclaration(data: RecordPosition, tree: TreeHandle): T.FieldDe
 }
 
 function viewRecordDeclaration$modifiers(this: RecordHandle) {
-	return viewSlot<T.Modifiers | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.Modifiers | undefined>(this, 2);
 }
 function viewRecordDeclaration$name(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 3, 1, 1, 3);
+	return viewSlot<T.Identifier>(this, 3);
 }
 function viewRecordDeclaration$typeParameters(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.TypeParameters | undefined>(this, 4, 1, 1, 4),
+		viewSlot<T.TypeParameters | undefined>(this, 4),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.TypeParameter>(this, 2, 1, 1, 1, 2);
+				return viewSlots<T.TypeParameter>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewRecordDeclaration$parameters(this: RecordHandle) {
-	return viewSlot<T.FormalParameters>(this, 5, 1, 1, 5);
+	return viewSlot<T.FormalParameters>(this, 5);
 }
 function viewRecordDeclaration$implements(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.SuperInterfaces | undefined>(this, 6, 1, 1, 6),
+		viewSlot<T.SuperInterfaces | undefined>(this, 6),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<T.TypeList>(this, 2, 1, 1, 2);
+				return viewSlot<T.TypeList>(this, 2);
 			},
 			function (this: RecordHandle) {
-				return viewSlots<T.Type>(this, 2, 1, 1, 3, 2);
+				return viewSlots<T.Type>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewRecordDeclaration$body(this: RecordHandle) {
-	return viewSlot<T.ClassBody>(this, 7, 1, 1, 7);
+	return viewSlot<T.ClassBody>(this, 7);
 }
 function viewRecordDeclaration$typeParameters$native(this: RecordHandle) {
-	return viewSlot<T.TypeParameters | undefined>(this, 4, 1, 1, 4);
+	return viewSlot<T.TypeParameters | undefined>(this, 4);
 }
 function viewRecordDeclaration$implements$native(this: RecordHandle) {
-	return viewSlot<T.SuperInterfaces | undefined>(this, 6, 1, 1, 6);
+	return viewSlot<T.SuperInterfaces | undefined>(this, 6);
 }
 function viewRecordDeclaration(data: RecordPosition, tree: TreeHandle): T.RecordDeclaration.Parsed {
 	const node = {
@@ -15159,13 +15149,13 @@ function viewRecordDeclaration(data: RecordPosition, tree: TreeHandle): T.Record
 }
 
 function viewAnnotationTypeDeclaration$modifiers(this: RecordHandle) {
-	return viewSlot<T.Modifiers | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.Modifiers | undefined>(this, 2);
 }
 function viewAnnotationTypeDeclaration$name(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 3, 1, 1, 3);
+	return viewSlot<T.Identifier>(this, 3);
 }
 function viewAnnotationTypeDeclaration$body(this: RecordHandle) {
-	return viewSlot<T.AnnotationTypeBody>(this, 4, 1, 1, 4);
+	return viewSlot<T.AnnotationTypeBody>(this, 4);
 }
 function viewAnnotationTypeDeclaration(data: RecordPosition, tree: TreeHandle): T.AnnotationTypeDeclaration.Parsed {
 	const node = {
@@ -15203,7 +15193,7 @@ function viewAnnotationTypeBody$elements(this: RecordHandle) {
 		| T.EnumDeclaration
 		| T.AnnotationTypeDeclaration
 		| TSKindId.Semi
-	>(this, 2, 1, 1, 3, 2);
+	>(this, 2, true);
 }
 function viewAnnotationTypeBody(data: RecordPosition, tree: TreeHandle): T.AnnotationTypeBody.Parsed {
 	const node = {
@@ -15231,23 +15221,20 @@ function viewAnnotationTypeBody(data: RecordPosition, tree: TreeHandle): T.Annot
 }
 
 function viewAnnotationTypeElementDeclaration$modifiers(this: RecordHandle) {
-	return viewSlot<T.Modifiers | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.Modifiers | undefined>(this, 2);
 }
 function viewAnnotationTypeElementDeclaration$type(this: RecordHandle) {
-	return viewSlot<T.UnannotatedType>(this, 3, 1, 3, 3);
+	return viewSlot<T.UnannotatedType>(this, 3);
 }
 function viewAnnotationTypeElementDeclaration$name(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 4, 1, 1, 4);
+	return viewSlot<T.Identifier>(this, 4);
 }
 function viewAnnotationTypeElementDeclaration$dimensions(this: RecordHandle) {
-	return viewSlot<T.Dimensions | undefined>(this, 5, 1, 1, 5);
+	return viewSlot<T.Dimensions | undefined>(this, 5);
 }
 function viewAnnotationTypeElementDeclaration$value(this: RecordHandle) {
 	return viewSlot<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation | undefined>(
 		this,
-		6,
-		1,
-		3,
 		6
 	);
 }
@@ -15291,17 +15278,17 @@ function viewAnnotationTypeElementDeclaration(
 }
 
 function viewInterfaceDeclaration$modifiers(this: RecordHandle) {
-	return viewSlot<T.Modifiers | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.Modifiers | undefined>(this, 2);
 }
 function viewInterfaceDeclaration$name(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 3, 1, 1, 3);
+	return viewSlot<T.Identifier>(this, 3);
 }
 function viewInterfaceDeclaration$typeParameters(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.TypeParameters | undefined>(this, 4, 1, 1, 4),
+		viewSlot<T.TypeParameters | undefined>(this, 4),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.TypeParameter>(this, 2, 1, 1, 1, 2);
+				return viewSlots<T.TypeParameter>(this, 2, true);
 			}
 		],
 		true
@@ -15309,13 +15296,13 @@ function viewInterfaceDeclaration$typeParameters(this: RecordHandle) {
 }
 function viewInterfaceDeclaration$extendsInterfaces(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.ExtendsInterfaces | undefined>(this, 5, 1, 1, 5),
+		viewSlot<T.ExtendsInterfaces | undefined>(this, 5),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<T.TypeList>(this, 2, 1, 1, 2);
+				return viewSlot<T.TypeList>(this, 2);
 			},
 			function (this: RecordHandle) {
-				return viewSlots<T.Type>(this, 2, 1, 1, 3, 2);
+				return viewSlots<T.Type>(this, 2, true);
 			}
 		],
 		true
@@ -15323,29 +15310,29 @@ function viewInterfaceDeclaration$extendsInterfaces(this: RecordHandle) {
 }
 function viewInterfaceDeclaration$permits(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.Permits | undefined>(this, 6, 1, 1, 6),
+		viewSlot<T.Permits | undefined>(this, 6),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<T.TypeList>(this, 2, 1, 1, 2);
+				return viewSlot<T.TypeList>(this, 2);
 			},
 			function (this: RecordHandle) {
-				return viewSlots<T.Type>(this, 2, 1, 1, 3, 2);
+				return viewSlots<T.Type>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewInterfaceDeclaration$body(this: RecordHandle) {
-	return viewSlot<T.InterfaceBody>(this, 7, 1, 1, 7);
+	return viewSlot<T.InterfaceBody>(this, 7);
 }
 function viewInterfaceDeclaration$typeParameters$native(this: RecordHandle) {
-	return viewSlot<T.TypeParameters | undefined>(this, 4, 1, 1, 4);
+	return viewSlot<T.TypeParameters | undefined>(this, 4);
 }
 function viewInterfaceDeclaration$extendsInterfaces$native(this: RecordHandle) {
-	return viewSlot<T.ExtendsInterfaces | undefined>(this, 5, 1, 1, 5);
+	return viewSlot<T.ExtendsInterfaces | undefined>(this, 5);
 }
 function viewInterfaceDeclaration$permits$native(this: RecordHandle) {
-	return viewSlot<T.Permits | undefined>(this, 6, 1, 1, 6);
+	return viewSlot<T.Permits | undefined>(this, 6);
 }
 function viewInterfaceDeclaration(data: RecordPosition, tree: TreeHandle): T.InterfaceDeclaration.Parsed {
 	const node = {
@@ -15387,17 +15374,17 @@ function viewInterfaceDeclaration(data: RecordPosition, tree: TreeHandle): T.Int
 
 function viewExtendsInterfaces$typeList(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.TypeList>(this, 2, 1, 1, 2),
+		viewSlot<T.TypeList>(this, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Type>(this, 2, 1, 1, 3, 2);
+				return viewSlots<T.Type>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewExtendsInterfaces$typeList$native(this: RecordHandle) {
-	return viewSlot<T.TypeList>(this, 2, 1, 1, 2);
+	return viewSlot<T.TypeList>(this, 2);
 }
 function viewExtendsInterfaces(data: RecordPosition, tree: TreeHandle): T.ExtendsInterfaces.Parsed {
 	const node = {
@@ -15434,7 +15421,7 @@ function viewInterfaceBody$elements(this: RecordHandle) {
 		| T.RecordDeclaration
 		| T.AnnotationTypeDeclaration
 		| TSKindId.Semi
-	>(this, 2, 1, 1, 3, 2);
+	>(this, 2, true);
 }
 function viewInterfaceBody(data: RecordPosition, tree: TreeHandle): T.InterfaceBody.Parsed {
 	const node = {
@@ -15462,13 +15449,13 @@ function viewInterfaceBody(data: RecordPosition, tree: TreeHandle): T.InterfaceB
 }
 
 function viewConstantDeclaration$modifiers(this: RecordHandle) {
-	return viewSlot<T.Modifiers | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.Modifiers | undefined>(this, 2);
 }
 function viewConstantDeclaration$type(this: RecordHandle) {
-	return viewSlot<T.UnannotatedType>(this, 3, 1, 3, 3);
+	return viewSlot<T.UnannotatedType>(this, 3);
 }
 function viewConstantDeclaration$declarators(this: RecordHandle) {
-	return viewSlots<T.VariableDeclarator>(this, 4, 1, 1, 1, 4);
+	return viewSlots<T.VariableDeclarator>(this, 4, true);
 }
 function viewConstantDeclaration(data: RecordPosition, tree: TreeHandle): T.ConstantDeclaration.Parsed {
 	const node = {
@@ -15498,13 +15485,13 @@ function viewConstantDeclaration(data: RecordPosition, tree: TreeHandle): T.Cons
 }
 
 function viewVariableDeclarator$name(this: RecordHandle) {
-	return viewSlot<T.Identifier | TSKindId.UnderscorePattern>(this, 2, 1, 3, 2);
+	return viewSlot<T.Identifier | TSKindId.UnderscorePattern>(this, 2);
 }
 function viewVariableDeclarator$dimensions(this: RecordHandle) {
-	return viewSlot<T.Dimensions | undefined>(this, 3, 1, 1, 3);
+	return viewSlot<T.Dimensions | undefined>(this, 3);
 }
 function viewVariableDeclarator$value(this: RecordHandle) {
-	return viewSlot<T.Expression | T.ArrayInitializer | undefined>(this, 4, 1, 3, 4);
+	return viewSlot<T.Expression | T.ArrayInitializer | undefined>(this, 4);
 }
 function viewVariableDeclarator(data: RecordPosition, tree: TreeHandle): T.VariableDeclarator.Parsed {
 	const node = {
@@ -15534,14 +15521,10 @@ function viewVariableDeclarator(data: RecordPosition, tree: TreeHandle): T.Varia
 }
 
 function viewArrayInitializer$variableInitializers(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.VariableInitializers | undefined>(this, 2, 1, 1, 2),
-		[listElementsHop(undefined, 'items')],
-		true
-	);
+	return hoistRead(viewSlot<T.VariableInitializers | undefined>(this, 2), [listElementsHop(undefined, 'items')], true);
 }
 function viewArrayInitializer$variableInitializers$native(this: RecordHandle) {
-	return viewSlot<T.VariableInitializers | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.VariableInitializers | undefined>(this, 2);
 }
 function viewArrayInitializer$listRead(this: { readonly variableInitializers: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.variableInitializers(), 'items'), undefined);
@@ -15552,7 +15535,7 @@ function viewArrayInitializer(data: RecordPosition, tree: TreeHandle): T.ArrayIn
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
+		$cache: (data as Partial<RecordHandle>).$cache,
 		$_layout: data.$_layout,
 		variableInitializers: viewArrayInitializer$variableInitializers,
 		length: 0,
@@ -15600,7 +15583,7 @@ function viewArrayInitializer(data: RecordPosition, tree: TreeHandle): T.ArrayIn
 	};
 	node.$with = { variableInitializers: $with$variableInitializers, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
-	const listView = ownerView(childSlot(node, 2, 1, 1, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
 	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
 	holdReadItems(node, viewArrayInitializer$listRead);
@@ -15608,10 +15591,10 @@ function viewArrayInitializer(data: RecordPosition, tree: TreeHandle): T.ArrayIn
 }
 
 function viewAnnotatedType$annotations(this: RecordHandle) {
-	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 2, 1, 1, 1, 2);
+	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 2, true);
 }
 function viewAnnotatedType$unannotatedType(this: RecordHandle) {
-	return viewSlot<T.UnannotatedType>(this, 3, 1, 3, 3);
+	return viewSlot<T.UnannotatedType>(this, 3);
 }
 function viewAnnotatedType(data: RecordPosition, tree: TreeHandle): T.AnnotatedType.Parsed {
 	const node = {
@@ -15640,13 +15623,13 @@ function viewAnnotatedType(data: RecordPosition, tree: TreeHandle): T.AnnotatedT
 }
 
 function viewScopedTypeIdentifier$qualifier(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>(this, 2, 1, 1, 2);
+	return viewSlot<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>(this, 2);
 }
 function viewScopedTypeIdentifier$annotations(this: RecordHandle) {
-	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 3, 1, 1, 1, 3);
+	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 3, true);
 }
 function viewScopedTypeIdentifier$name(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 4, 1, 1, 4);
+	return viewSlot<T.Identifier>(this, 4);
 }
 function viewScopedTypeIdentifier(data: RecordPosition, tree: TreeHandle): T.ScopedTypeIdentifier.Parsed {
 	const node = {
@@ -15676,21 +15659,21 @@ function viewScopedTypeIdentifier(data: RecordPosition, tree: TreeHandle): T.Sco
 }
 
 function viewGenericType$content(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.ScopedTypeIdentifier>(this, 2, 1, 1, 2);
+	return viewSlot<T.Identifier | T.ScopedTypeIdentifier>(this, 2);
 }
 function viewGenericType$typeArguments(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.TypeArguments>(this, 3, 1, 1, 3),
+		viewSlot<T.TypeArguments>(this, 3),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Type | T.Wildcard>(this, 2, 1, 1, 3, 2);
+				return viewSlots<T.Type | T.Wildcard>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewGenericType$typeArguments$native(this: RecordHandle) {
-	return viewSlot<T.TypeArguments>(this, 3, 1, 1, 3);
+	return viewSlot<T.TypeArguments>(this, 3);
 }
 function viewGenericType(data: RecordPosition, tree: TreeHandle): T.GenericType.Parsed {
 	const node = {
@@ -15719,10 +15702,10 @@ function viewGenericType(data: RecordPosition, tree: TreeHandle): T.GenericType.
 }
 
 function viewArrayType$element(this: RecordHandle) {
-	return viewSlot<T.UnannotatedType>(this, 2, 1, 3, 2);
+	return viewSlot<T.UnannotatedType>(this, 2);
 }
 function viewArrayType$dimensions(this: RecordHandle) {
-	return viewSlot<T.Dimensions>(this, 3, 1, 1, 3);
+	return viewSlot<T.Dimensions>(this, 3);
 }
 function viewArrayType(data: RecordPosition, tree: TreeHandle): T.ArrayType.Parsed {
 	const node = {
@@ -15751,16 +15734,16 @@ function viewArrayType(data: RecordPosition, tree: TreeHandle): T.ArrayType.Pars
 }
 
 function viewFormalParameter$modifiers(this: RecordHandle) {
-	return viewSlot<T.Modifiers | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.Modifiers | undefined>(this, 2);
 }
 function viewFormalParameter$type(this: RecordHandle) {
-	return viewSlot<T.UnannotatedType>(this, 3, 1, 3, 3);
+	return viewSlot<T.UnannotatedType>(this, 3);
 }
 function viewFormalParameter$name(this: RecordHandle) {
-	return viewSlot<T.Identifier | TSKindId.UnderscorePattern>(this, 4, 1, 3, 4);
+	return viewSlot<T.Identifier | TSKindId.UnderscorePattern>(this, 4);
 }
 function viewFormalParameter$dimensions(this: RecordHandle) {
-	return viewSlot<T.Dimensions | undefined>(this, 5, 1, 1, 5);
+	return viewSlot<T.Dimensions | undefined>(this, 5);
 }
 function viewFormalParameter(data: RecordPosition, tree: TreeHandle): T.FormalParameter.Parsed {
 	const node = {
@@ -15797,13 +15780,13 @@ function viewFormalParameter(data: RecordPosition, tree: TreeHandle): T.FormalPa
 }
 
 function viewReceiverParameter$annotations(this: RecordHandle) {
-	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 2, 1, 1, 1, 2);
+	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 2, true);
 }
 function viewReceiverParameter$unannotatedType(this: RecordHandle) {
-	return viewSlot<T.UnannotatedType>(this, 3, 1, 3, 3);
+	return viewSlot<T.UnannotatedType>(this, 3);
 }
 function viewReceiverParameter$identifiers(this: RecordHandle) {
-	return viewSlots<T.Identifier>(this, 4, 1, 1, 1, 4);
+	return viewSlots<T.Identifier>(this, 4, true);
 }
 function viewReceiverParameter(data: RecordPosition, tree: TreeHandle): T.ReceiverParameter.Parsed {
 	const node = {
@@ -15838,16 +15821,16 @@ function viewReceiverParameter(data: RecordPosition, tree: TreeHandle): T.Receiv
 }
 
 function viewSpreadParameter$modifiers(this: RecordHandle) {
-	return viewSlot<T.Modifiers | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.Modifiers | undefined>(this, 2);
 }
 function viewSpreadParameter$unannotatedType(this: RecordHandle) {
-	return viewSlot<T.UnannotatedType>(this, 3, 1, 3, 3);
+	return viewSlot<T.UnannotatedType>(this, 3);
 }
 function viewSpreadParameter$annotations(this: RecordHandle) {
-	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 4, 1, 1, 1, 4);
+	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 4, true);
 }
 function viewSpreadParameter$variableDeclarator(this: RecordHandle) {
-	return viewSlot<T.VariableDeclarator>(this, 5, 1, 1, 5);
+	return viewSlot<T.VariableDeclarator>(this, 5);
 }
 function viewSpreadParameter(data: RecordPosition, tree: TreeHandle): T.SpreadParameter.Parsed {
 	const node = {
@@ -15884,7 +15867,7 @@ function viewSpreadParameter(data: RecordPosition, tree: TreeHandle): T.SpreadPa
 }
 
 function viewThrows$types(this: RecordHandle) {
-	return viewSlots<T.Type>(this, 2, 1, 1, 3, 2);
+	return viewSlots<T.Type>(this, 2, true);
 }
 function viewThrows(data: RecordPosition, tree: TreeHandle): T.Throws.Parsed {
 	const node = {
@@ -15912,13 +15895,13 @@ function viewThrows(data: RecordPosition, tree: TreeHandle): T.Throws.Parsed {
 }
 
 function viewLocalVariableDeclaration$modifiers(this: RecordHandle) {
-	return viewSlot<T.Modifiers | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.Modifiers | undefined>(this, 2);
 }
 function viewLocalVariableDeclaration$type(this: RecordHandle) {
-	return viewSlot<T.UnannotatedType>(this, 3, 1, 3, 3);
+	return viewSlot<T.UnannotatedType>(this, 3);
 }
 function viewLocalVariableDeclaration$declarators(this: RecordHandle) {
-	return viewSlots<T.VariableDeclarator>(this, 4, 1, 1, 1, 4);
+	return viewSlots<T.VariableDeclarator>(this, 4, true);
 }
 function viewLocalVariableDeclaration(data: RecordPosition, tree: TreeHandle): T.LocalVariableDeclaration.Parsed {
 	const node = {
@@ -15948,53 +15931,53 @@ function viewLocalVariableDeclaration(data: RecordPosition, tree: TreeHandle): T
 }
 
 function viewMethodDeclaration$modifiers(this: RecordHandle) {
-	return viewSlot<T.Modifiers | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.Modifiers | undefined>(this, 2);
 }
 function viewMethodDeclaration$typeParameters(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.TypeParameters | undefined>(this, 3, 1, 1, 3),
+		viewSlot<T.TypeParameters | undefined>(this, 3),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.TypeParameter>(this, 2, 1, 1, 1, 2);
+				return viewSlots<T.TypeParameter>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewMethodDeclaration$annotations(this: RecordHandle) {
-	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 4, 1, 1, 1, 4);
+	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 4, true);
 }
 function viewMethodDeclaration$returnType(this: RecordHandle) {
-	return viewSlot<T.UnannotatedType | TSKindId.VoidType>(this, 5, 1, 3, 5);
+	return viewSlot<T.UnannotatedType | TSKindId.VoidType>(this, 5);
 }
 function viewMethodDeclaration$name(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 6, 1, 1, 6);
+	return viewSlot<T.Identifier>(this, 6);
 }
 function viewMethodDeclaration$parameters(this: RecordHandle) {
-	return viewSlot<T.FormalParameters>(this, 7, 1, 1, 7);
+	return viewSlot<T.FormalParameters>(this, 7);
 }
 function viewMethodDeclaration$dimensions(this: RecordHandle) {
-	return viewSlot<T.Dimensions | undefined>(this, 8, 1, 1, 8);
+	return viewSlot<T.Dimensions | undefined>(this, 8);
 }
 function viewMethodDeclaration$throws(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.Throws | undefined>(this, 9, 1, 1, 9),
+		viewSlot<T.Throws | undefined>(this, 9),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Type>(this, 2, 1, 1, 3, 2);
+				return viewSlots<T.Type>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewMethodDeclaration$body(this: RecordHandle) {
-	return viewSlot<T.Block | undefined>(this, 10, 1, 1, 10);
+	return viewSlot<T.Block | undefined>(this, 10);
 }
 function viewMethodDeclaration$typeParameters$native(this: RecordHandle) {
-	return viewSlot<T.TypeParameters | undefined>(this, 3, 1, 1, 3);
+	return viewSlot<T.TypeParameters | undefined>(this, 3);
 }
 function viewMethodDeclaration$throws$native(this: RecordHandle) {
-	return viewSlot<T.Throws | undefined>(this, 9, 1, 1, 9);
+	return viewSlot<T.Throws | undefined>(this, 9);
 }
 function viewMethodDeclaration(data: RecordPosition, tree: TreeHandle): T.MethodDeclaration.Parsed {
 	const node = {
@@ -16041,24 +16024,24 @@ function viewMethodDeclaration(data: RecordPosition, tree: TreeHandle): T.Method
 }
 
 function viewCompactConstructorDeclaration$modifiers(this: RecordHandle) {
-	return viewSlot<T.Modifiers | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.Modifiers | undefined>(this, 2);
 }
 function viewCompactConstructorDeclaration$name(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 3, 1, 1, 3);
+	return viewSlot<T.Identifier>(this, 3);
 }
 function viewCompactConstructorDeclaration$body(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.Block>(this, 4, 1, 1, 4),
+		viewSlot<T.Block>(this, 4),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Statement>(this, 2, 1, 1, 3, 2);
+				return viewSlots<T.Statement>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewCompactConstructorDeclaration$body$native(this: RecordHandle) {
-	return viewSlot<T.Block>(this, 4, 1, 1, 4);
+	return viewSlot<T.Block>(this, 4);
 }
 function viewCompactConstructorDeclaration(
 	data: RecordPosition,
@@ -16091,7 +16074,7 @@ function viewCompactConstructorDeclaration(
 }
 
 function viewLineComment$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2, 2, 4, 2);
+	return viewSlot<string>(this, 2);
 }
 function viewLineComment(data: RecordPosition, tree: TreeHandle): T.LineComment.Parsed {
 	const node = {
@@ -16114,12 +16097,12 @@ function viewLineComment(data: RecordPosition, tree: TreeHandle): T.LineComment.
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4, 2, 4, 3);
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
 	return node as unknown as T.LineComment.Parsed;
 }
 
 function viewBlockComment$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2, 2, 4, 2);
+	return viewSlot<string>(this, 2);
 }
 function viewBlockComment(data: RecordPosition, tree: TreeHandle): T.BlockComment.Parsed {
 	const node = {
@@ -16142,15 +16125,15 @@ function viewBlockComment(data: RecordPosition, tree: TreeHandle): T.BlockCommen
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4, 2, 4, 3);
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
 	return node as unknown as T.BlockComment.Parsed;
 }
 
 function viewDecimalFloatingPointLiteralArm1$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2, 2, 4, 2);
+	return viewSlot<string>(this, 2);
 }
 function viewDecimalFloatingPointLiteralArm1$content2(this: RecordHandle) {
-	return viewSlot<string>(this, 4, 2, 4, 3);
+	return viewSlot<string>(this, 3);
 }
 function viewDecimalFloatingPointLiteralArm1(
 	data: RecordPosition,
@@ -16179,12 +16162,12 @@ function viewDecimalFloatingPointLiteralArm1(
 	};
 	node.$with = { content: $with$content, content2: $with$content2, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 6, 2, 4, 4);
+	node.$verbatim = viewSlot<string | undefined>(node, 4);
 	return node as unknown as T.DecimalFloatingPointLiteralArm1.Parsed;
 }
 
 function viewDecimalFloatingPointLiteralArm2$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2, 2, 4, 2);
+	return viewSlot<string>(this, 2);
 }
 function viewDecimalFloatingPointLiteralArm2(
 	data: RecordPosition,
@@ -16212,18 +16195,18 @@ function viewDecimalFloatingPointLiteralArm2(
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4, 2, 4, 3);
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
 	return node as unknown as T.DecimalFloatingPointLiteralArm2.Parsed;
 }
 
 function viewDecimalFloatingPointLiteralArm3Arm1$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2, 2, 4, 2);
+	return viewSlot<string>(this, 2);
 }
 function viewDecimalFloatingPointLiteralArm3Arm1$suffix(this: RecordHandle) {
-	return viewSlot<'-' | '+' | undefined>(this, 4, 2, 4, 3);
+	return viewSlot<'-' | '+' | undefined>(this, 3);
 }
 function viewDecimalFloatingPointLiteralArm3Arm1$content2(this: RecordHandle) {
-	return viewSlot<string>(this, 6, 2, 4, 4);
+	return viewSlot<string>(this, 4);
 }
 function viewDecimalFloatingPointLiteralArm3Arm1(
 	data: RecordPosition,
@@ -16253,18 +16236,18 @@ function viewDecimalFloatingPointLiteralArm3Arm1(
 	};
 	node.$with = { content: $with$content, suffix: $with$suffix, content2: $with$content2, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 8, 2, 4, 5);
+	node.$verbatim = viewSlot<string | undefined>(node, 5);
 	return node as unknown as T.DecimalFloatingPointLiteralArm3Arm1.Parsed;
 }
 
 function viewDecimalFloatingPointLiteralArm3Arm2$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2, 2, 4, 2);
+	return viewSlot<string>(this, 2);
 }
 function viewDecimalFloatingPointLiteralArm3Arm2$suffix(this: RecordHandle) {
-	return viewSlot<'-' | '+' | undefined>(this, 4, 2, 4, 3);
+	return viewSlot<'-' | '+' | undefined>(this, 3);
 }
 function viewDecimalFloatingPointLiteralArm3Arm2$content2(this: RecordHandle) {
-	return viewSlot<string>(this, 6, 2, 4, 4);
+	return viewSlot<string>(this, 4);
 }
 function viewDecimalFloatingPointLiteralArm3Arm2(
 	data: RecordPosition,
@@ -16294,18 +16277,18 @@ function viewDecimalFloatingPointLiteralArm3Arm2(
 	};
 	node.$with = { content: $with$content, suffix: $with$suffix, content2: $with$content2, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 8, 2, 4, 5);
+	node.$verbatim = viewSlot<string | undefined>(node, 5);
 	return node as unknown as T.DecimalFloatingPointLiteralArm3Arm2.Parsed;
 }
 
 function viewHexFloatingPointLiteralArm2$prefix(this: RecordHandle) {
-	return viewSlot<'0x' | '0X'>(this, 2, 2, 4, 2);
+	return viewSlot<'0x' | '0X'>(this, 2);
 }
 function viewHexFloatingPointLiteralArm2$content(this: RecordHandle) {
-	return viewSlot<string>(this, 4, 2, 4, 3);
+	return viewSlot<string>(this, 3);
 }
 function viewHexFloatingPointLiteralArm2$content3(this: RecordHandle) {
-	return viewSlot<string>(this, 6, 2, 4, 4);
+	return viewSlot<string>(this, 4);
 }
 function viewHexFloatingPointLiteralArm2(data: RecordPosition, tree: TreeHandle): T.HexFloatingPointLiteralArm2.Parsed {
 	const node = {
@@ -16332,12 +16315,12 @@ function viewHexFloatingPointLiteralArm2(data: RecordPosition, tree: TreeHandle)
 	};
 	node.$with = { prefix: $with$prefix, content: $with$content, content3: $with$content3, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 8, 2, 4, 5);
+	node.$verbatim = viewSlot<string | undefined>(node, 5);
 	return node as unknown as T.HexFloatingPointLiteralArm2.Parsed;
 }
 
 function viewEscapeSequenceArm1$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2, 2, 4, 2);
+	return viewSlot<string>(this, 2);
 }
 function viewEscapeSequenceArm1(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceArm1.Parsed {
 	const node = {
@@ -16362,12 +16345,12 @@ function viewEscapeSequenceArm1(data: RecordPosition, tree: TreeHandle): T.Escap
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4, 2, 4, 3);
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
 	return node as unknown as T.EscapeSequenceArm1.Parsed;
 }
 
 function viewEscapeSequenceArm2$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2, 2, 4, 2);
+	return viewSlot<string>(this, 2);
 }
 function viewEscapeSequenceArm2(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceArm2.Parsed {
 	const node = {
@@ -16392,12 +16375,12 @@ function viewEscapeSequenceArm2(data: RecordPosition, tree: TreeHandle): T.Escap
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4, 2, 4, 3);
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
 	return node as unknown as T.EscapeSequenceArm2.Parsed;
 }
 
 function viewEscapeSequenceArm3$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2, 2, 4, 2);
+	return viewSlot<string>(this, 2);
 }
 function viewEscapeSequenceArm3(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceArm3.Parsed {
 	const node = {
@@ -16422,12 +16405,12 @@ function viewEscapeSequenceArm3(data: RecordPosition, tree: TreeHandle): T.Escap
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4, 2, 4, 3);
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
 	return node as unknown as T.EscapeSequenceArm3.Parsed;
 }
 
 function viewEscapeSequenceArm4$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2, 2, 4, 2);
+	return viewSlot<string>(this, 2);
 }
 function viewEscapeSequenceArm4(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceArm4.Parsed {
 	const node = {
@@ -16452,12 +16435,12 @@ function viewEscapeSequenceArm4(data: RecordPosition, tree: TreeHandle): T.Escap
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4, 2, 4, 3);
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
 	return node as unknown as T.EscapeSequenceArm4.Parsed;
 }
 
 function viewEscapeSequenceArm5$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2, 2, 4, 2);
+	return viewSlot<string>(this, 2);
 }
 function viewEscapeSequenceArm5(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceArm5.Parsed {
 	const node = {
@@ -16482,12 +16465,12 @@ function viewEscapeSequenceArm5(data: RecordPosition, tree: TreeHandle): T.Escap
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4, 2, 4, 3);
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
 	return node as unknown as T.EscapeSequenceArm5.Parsed;
 }
 
 function viewArrayCreationExpressionArm1$dimensions(this: RecordHandle) {
-	return viewSlots<T.DimensionsExpr | T.Dimensions>(this, 2, 1, 1, 1, 2);
+	return viewSlots<T.DimensionsExpr | T.Dimensions>(this, 2, true);
 }
 function viewArrayCreationExpressionArm1(data: RecordPosition, tree: TreeHandle): T.ArrayCreationExpressionArm1.Parsed {
 	const node = {
@@ -16515,17 +16498,13 @@ function viewArrayCreationExpressionArm1(data: RecordPosition, tree: TreeHandle)
 }
 
 function viewArrayCreationExpressionArm2$dimensions(this: RecordHandle) {
-	return viewSlot<T.Dimensions>(this, 2, 1, 1, 2);
+	return viewSlot<T.Dimensions>(this, 2);
 }
 function viewArrayCreationExpressionArm2$value(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.ArrayInitializer>(this, 3, 1, 1, 3),
-		[listElementsHop('variableInitializers', 'items')],
-		true
-	);
+	return hoistRead(viewSlot<T.ArrayInitializer>(this, 3), [listElementsHop('variableInitializers', 'items')], true);
 }
 function viewArrayCreationExpressionArm2$value$native(this: RecordHandle) {
-	return viewSlot<T.ArrayInitializer>(this, 3, 1, 1, 3);
+	return viewSlot<T.ArrayInitializer>(this, 3);
 }
 function viewArrayCreationExpressionArm2(data: RecordPosition, tree: TreeHandle): T.ArrayCreationExpressionArm2.Parsed {
 	const node = {
@@ -16555,17 +16534,17 @@ function viewArrayCreationExpressionArm2(data: RecordPosition, tree: TreeHandle)
 
 function viewResources$items(this: RecordHandle) {
 	return hoistRead(
-		viewSlots<T.Resource>(this, 2, 1, 1, 1, 2),
+		viewSlots<T.Resource>(this, 2, true),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<T.ResourceArm | T.Identifier | T.FieldAccess>(this, 2, 1, 1, 2);
+				return viewSlot<T.ResourceArm | T.Identifier | T.FieldAccess>(this, 2);
 			}
 		],
 		true
 	);
 }
 function viewResources$items$native(this: RecordHandle) {
-	return viewSlots<T.Resource>(this, 2, 1, 1, 1, 2);
+	return viewSlots<T.Resource>(this, 2, true);
 }
 function viewResources$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), undefined);
@@ -16624,21 +16603,14 @@ function viewResources(data: RecordPosition, tree: TreeHandle): T.Resources.Pars
 	};
 	node.$with = { items: $with$items, delimiter: $with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.length = recordLength(node, 2, 1, 1, 1, 2);
+	node.length = recordLength(node, 2, true);
 	node.delimiter = recordDelimiter(node) ?? undefined;
 	holdReadItems(node, viewResources$listRead);
 	return node as unknown as T.Resources.Parsed;
 }
 
 function viewElementValues$items(this: RecordHandle) {
-	return viewSlots<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>(
-		this,
-		2,
-		1,
-		1,
-		3,
-		2
-	);
+	return viewSlots<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>(this, 2, true);
 }
 function viewElementValues$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), undefined);
@@ -16697,14 +16669,14 @@ function viewElementValues(data: RecordPosition, tree: TreeHandle): T.ElementVal
 	};
 	node.$with = { items: $with$items, delimiter: $with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.length = recordLength(node, 2, 1, 1, 3, 2);
+	node.length = recordLength(node, 2, true);
 	node.delimiter = recordDelimiter(node) ?? undefined;
 	holdReadItems(node, viewElementValues$listRead);
 	return node as unknown as T.ElementValues.Parsed;
 }
 
 function viewEnumConstants$items(this: RecordHandle) {
-	return viewSlots<T.EnumConstant>(this, 2, 1, 1, 1, 2);
+	return viewSlots<T.EnumConstant>(this, 2, true);
 }
 const viewEnumConstants$wrapper = {
 	kind: TSKindId.EnumConstant,
@@ -16772,17 +16744,17 @@ function viewEnumConstants(data: RecordPosition, tree: TreeHandle): T.EnumConsta
 	};
 	node.$with = { items: $with$items, delimiter: $with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.length = recordLength(node, 2, 1, 1, 1, 2);
+	node.length = recordLength(node, 2, true);
 	node.delimiter = recordDelimiter(node) ?? undefined;
 	holdReadItems(node, viewEnumConstants$listRead);
 	return node as unknown as T.EnumConstants.Parsed;
 }
 
 function viewExplicitConstructorInvocationArm1$typeArguments(this: RecordHandle) {
-	return viewSlot<T.TypeArguments | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.TypeArguments | undefined>(this, 2);
 }
 function viewExplicitConstructorInvocationArm1$constructor_(this: RecordHandle) {
-	return childSlot(this, 3, 1, 2, 3);
+	return childSlot(this, 3);
 }
 function viewExplicitConstructorInvocationArm1(
 	data: RecordPosition,
@@ -16814,10 +16786,10 @@ function viewExplicitConstructorInvocationArm1(
 }
 
 function viewExplicitConstructorInvocationArm2$object(this: RecordHandle) {
-	return viewSlot<T.PrimaryExpression>(this, 2, 1, 3, 2);
+	return viewSlot<T.PrimaryExpression>(this, 2);
 }
 function viewExplicitConstructorInvocationArm2$typeArguments(this: RecordHandle) {
-	return viewSlot<T.TypeArguments | undefined>(this, 3, 1, 1, 3);
+	return viewSlot<T.TypeArguments | undefined>(this, 3);
 }
 function viewExplicitConstructorInvocationArm2(
 	data: RecordPosition,
@@ -16849,7 +16821,7 @@ function viewExplicitConstructorInvocationArm2(
 }
 
 function viewVariableInitializers$items(this: RecordHandle) {
-	return viewSlots<T.Expression | T.ArrayInitializer>(this, 2, 1, 1, 3, 2);
+	return viewSlots<T.Expression | T.ArrayInitializer>(this, 2, true);
 }
 function viewVariableInitializers$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), undefined);
@@ -16908,17 +16880,17 @@ function viewVariableInitializers(data: RecordPosition, tree: TreeHandle): T.Var
 	};
 	node.$with = { items: $with$items, delimiter: $with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.length = recordLength(node, 2, 1, 1, 3, 2);
+	node.length = recordLength(node, 2, true);
 	node.delimiter = recordDelimiter(node) ?? undefined;
 	holdReadItems(node, viewVariableInitializers$listRead);
 	return node as unknown as T.VariableInitializers.Parsed;
 }
 
 function viewCastExpressionArm$type(this: RecordHandle) {
-	return viewSlot<T.Type>(this, 2, 1, 3, 2);
+	return viewSlot<T.Type>(this, 2);
 }
 function viewCastExpressionArm$value(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 3, 1, 3, 3);
+	return viewSlot<T.Expression>(this, 3);
 }
 function viewCastExpressionArm(data: RecordPosition, tree: TreeHandle): T.CastExpressionArm.Parsed {
 	const node = {
@@ -16947,33 +16919,33 @@ function viewCastExpressionArm(data: RecordPosition, tree: TreeHandle): T.CastEx
 }
 
 function viewObjectCreationExpressionArm$primaryExpression(this: RecordHandle) {
-	return viewSlot<T.PrimaryExpression>(this, 2, 1, 3, 2);
+	return viewSlot<T.PrimaryExpression>(this, 2);
 }
 function viewObjectCreationExpressionArm$annotations(this: RecordHandle) {
-	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 3, 1, 1, 1, 3);
+	return viewSlots<T.MarkerAnnotation | T.Annotation>(this, 3, true);
 }
 function viewObjectCreationExpressionArm$typeArguments(this: RecordHandle) {
-	return viewSlot<T.TypeArguments | undefined>(this, 4, 1, 1, 4);
+	return viewSlot<T.TypeArguments | undefined>(this, 4);
 }
 function viewObjectCreationExpressionArm$type(this: RecordHandle) {
-	return viewSlot<T.SimpleType>(this, 5, 1, 3, 5);
+	return viewSlot<T.SimpleType>(this, 5);
 }
 function viewObjectCreationExpressionArm$arguments(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.ArgumentList>(this, 6, 1, 1, 6),
+		viewSlot<T.ArgumentList>(this, 6),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Expression>(this, 2, 1, 1, 3, 2);
+				return viewSlots<T.Expression>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewObjectCreationExpressionArm$classBody(this: RecordHandle) {
-	return viewSlot<T.ClassBody | undefined>(this, 7, 1, 1, 7);
+	return viewSlot<T.ClassBody | undefined>(this, 7);
 }
 function viewObjectCreationExpressionArm$arguments$native(this: RecordHandle) {
-	return viewSlot<T.ArgumentList>(this, 6, 1, 1, 6);
+	return viewSlot<T.ArgumentList>(this, 6);
 }
 function viewObjectCreationExpressionArm(data: RecordPosition, tree: TreeHandle): T.ObjectCreationExpressionArm.Parsed {
 	const node = {
@@ -17014,13 +16986,13 @@ function viewObjectCreationExpressionArm(data: RecordPosition, tree: TreeHandle)
 }
 
 function viewMethodInvocationArm$object(this: RecordHandle) {
-	return viewSlot<T.PrimaryExpression | TSKindId.Super | T.QualifiedSuper>(this, 2, 1, 3, 2);
+	return viewSlot<T.PrimaryExpression | TSKindId.Super | T.QualifiedSuper>(this, 2);
 }
 function viewMethodInvocationArm$typeArguments(this: RecordHandle) {
-	return viewSlot<T.TypeArguments | undefined>(this, 3, 1, 1, 3);
+	return viewSlot<T.TypeArguments | undefined>(this, 3);
 }
 function viewMethodInvocationArm$property(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 4, 1, 1, 4);
+	return viewSlot<T.Identifier>(this, 4);
 }
 function viewMethodInvocationArm(data: RecordPosition, tree: TreeHandle): T.MethodInvocationArm.Parsed {
 	const node = {
@@ -17050,7 +17022,7 @@ function viewMethodInvocationArm(data: RecordPosition, tree: TreeHandle): T.Meth
 }
 
 function viewWildcardBoundsArm$type(this: RecordHandle) {
-	return viewSlot<T.Type>(this, 2, 1, 3, 2);
+	return viewSlot<T.Type>(this, 2);
 }
 function viewWildcardBoundsArm(data: RecordPosition, tree: TreeHandle): T.WildcardBoundsArm.Parsed {
 	const node = {
@@ -17078,21 +17050,21 @@ function viewWildcardBoundsArm(data: RecordPosition, tree: TreeHandle): T.Wildca
 }
 
 function viewSwitchLabelArm$contents(this: RecordHandle) {
-	return viewSlots<T.Pattern | T.Expression>(this, 2, 1, 1, 3, 2);
+	return viewSlots<T.Pattern | T.Expression>(this, 2, true);
 }
 function viewSwitchLabelArm$guard(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.Guard | undefined>(this, 3, 1, 1, 3),
+		viewSlot<T.Guard | undefined>(this, 3),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<T.Expression>(this, 2, 1, 3, 2);
+				return viewSlot<T.Expression>(this, 2);
 			}
 		],
 		false
 	);
 }
 function viewSwitchLabelArm$guard$native(this: RecordHandle) {
-	return viewSlot<T.Guard | undefined>(this, 3, 1, 1, 3);
+	return viewSlot<T.Guard | undefined>(this, 3);
 }
 function viewSwitchLabelArm(data: RecordPosition, tree: TreeHandle): T.SwitchLabelArm.Parsed {
 	const node = {
@@ -17121,10 +17093,10 @@ function viewSwitchLabelArm(data: RecordPosition, tree: TreeHandle): T.SwitchLab
 }
 
 function viewRecordPatternComponentArm$unannotatedType(this: RecordHandle) {
-	return viewSlot<T.UnannotatedType>(this, 2, 1, 3, 2);
+	return viewSlot<T.UnannotatedType>(this, 2);
 }
 function viewRecordPatternComponentArm$identifier(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 3, 1, 1, 3);
+	return viewSlot<T.Identifier>(this, 3);
 }
 function viewRecordPatternComponentArm(data: RecordPosition, tree: TreeHandle): T.RecordPatternComponentArm.Parsed {
 	const node = {
@@ -17153,10 +17125,10 @@ function viewRecordPatternComponentArm(data: RecordPosition, tree: TreeHandle): 
 }
 
 function viewAssertStatementArm$condition(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 2, 1, 3, 2);
+	return viewSlot<T.Expression>(this, 2);
 }
 function viewAssertStatementArm$message(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 3, 1, 3, 3);
+	return viewSlot<T.Expression>(this, 3);
 }
 function viewAssertStatementArm(data: RecordPosition, tree: TreeHandle): T.AssertStatementArm.Parsed {
 	const node = {
@@ -17185,19 +17157,19 @@ function viewAssertStatementArm(data: RecordPosition, tree: TreeHandle): T.Asser
 }
 
 function viewResourceArm$modifiers(this: RecordHandle) {
-	return viewSlot<T.Modifiers | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.Modifiers | undefined>(this, 2);
 }
 function viewResourceArm$type(this: RecordHandle) {
-	return viewSlot<T.UnannotatedType>(this, 3, 1, 3, 3);
+	return viewSlot<T.UnannotatedType>(this, 3);
 }
 function viewResourceArm$name(this: RecordHandle) {
-	return viewSlot<T.Identifier | TSKindId.UnderscorePattern>(this, 4, 1, 3, 4);
+	return viewSlot<T.Identifier | TSKindId.UnderscorePattern>(this, 4);
 }
 function viewResourceArm$dimensions(this: RecordHandle) {
-	return viewSlot<T.Dimensions | undefined>(this, 5, 1, 1, 5);
+	return viewSlot<T.Dimensions | undefined>(this, 5);
 }
 function viewResourceArm$value(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 6, 1, 3, 6);
+	return viewSlot<T.Expression>(this, 6);
 }
 function viewResourceArm(data: RecordPosition, tree: TreeHandle): T.ResourceArm.Parsed {
 	const node = {
@@ -17236,7 +17208,7 @@ function viewResourceArm(data: RecordPosition, tree: TreeHandle): T.ResourceArm.
 }
 
 function viewForStatementArm$inits(this: RecordHandle) {
-	return viewSlots<T.Expression>(this, 2, 1, 1, 3, 2);
+	return viewSlots<T.Expression>(this, 2, true);
 }
 function viewForStatementArm(data: RecordPosition, tree: TreeHandle): T.ForStatementArm.Parsed {
 	const node = {
@@ -17264,7 +17236,7 @@ function viewForStatementArm(data: RecordPosition, tree: TreeHandle): T.ForState
 }
 
 function viewQualifiedSuper$object(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 2, 1, 1, 2);
+	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 2);
 }
 function viewQualifiedSuper(data: RecordPosition, tree: TreeHandle): T.QualifiedSuper.Parsed {
 	const node = {
@@ -17292,7 +17264,7 @@ function viewQualifiedSuper(data: RecordPosition, tree: TreeHandle): T.Qualified
 }
 
 function viewQualifiedThis$object(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 2, 1, 1, 2);
+	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 2);
 }
 function viewQualifiedThis(data: RecordPosition, tree: TreeHandle): T.QualifiedThis.Parsed {
 	const node = {
@@ -17320,7 +17292,7 @@ function viewQualifiedThis(data: RecordPosition, tree: TreeHandle): T.QualifiedT
 }
 
 function viewFormalParametersReceiver$receiverParameter(this: RecordHandle) {
-	return viewSlot<T.ReceiverParameter>(this, 2, 1, 1, 2);
+	return viewSlot<T.ReceiverParameter>(this, 2);
 }
 function viewFormalParametersReceiver(data: RecordPosition, tree: TreeHandle): T.FormalParametersReceiver.Parsed {
 	const node = {
@@ -17348,10 +17320,10 @@ function viewFormalParametersReceiver(data: RecordPosition, tree: TreeHandle): T
 }
 
 function viewFormalParametersList$receiverParameter(this: RecordHandle) {
-	return viewSlot<T.ReceiverParameter | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.ReceiverParameter | undefined>(this, 2);
 }
 function viewFormalParametersList$elements(this: RecordHandle) {
-	return viewSlots<T.FormalParameter | T.SpreadParameter>(this, 3, 1, 1, 1, 3);
+	return viewSlots<T.FormalParameter | T.SpreadParameter>(this, 3, true);
 }
 function viewFormalParametersList(data: RecordPosition, tree: TreeHandle): T.FormalParametersList.Parsed {
 	const node = {
@@ -17380,7 +17352,7 @@ function viewFormalParametersList(data: RecordPosition, tree: TreeHandle): T.For
 }
 
 function viewStringLiteralLine$elements(this: RecordHandle) {
-	return viewSlots<T.StringFragment | T.EscapeSequence | T.StringInterpolation>(this, 2, 1, 1, 1, 2);
+	return viewSlots<T.StringFragment | T.EscapeSequence | T.StringInterpolation>(this, 2, true);
 }
 function viewStringLiteralLine(data: RecordPosition, tree: TreeHandle): T.StringLiteralLine.Parsed {
 	const node = {
@@ -17408,17 +17380,10 @@ function viewStringLiteralLine(data: RecordPosition, tree: TreeHandle): T.String
 }
 
 function viewStringLiteralTextBlock$whiteSpace(this: RecordHandle) {
-	return viewSlot<T.TextBlockWhiteSpace | undefined>(this, 2, 1, 1, 2);
+	return viewSlot<T.TextBlockWhiteSpace | undefined>(this, 2);
 }
 function viewStringLiteralTextBlock$elements(this: RecordHandle) {
-	return viewSlots<T.MultilineStringFragment | T.MultilineStringLiteralArm1 | T.StringInterpolation>(
-		this,
-		3,
-		1,
-		1,
-		1,
-		3
-	);
+	return viewSlots<T.MultilineStringFragment | T.MultilineStringLiteralArm1 | T.StringInterpolation>(this, 3, true);
 }
 function viewStringLiteralTextBlock(data: RecordPosition, tree: TreeHandle): T.StringLiteralTextBlock.Parsed {
 	const node = {
@@ -17448,20 +17413,20 @@ function viewStringLiteralTextBlock(data: RecordPosition, tree: TreeHandle): T.S
 
 function viewTryStatementCatches$body(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.Block>(this, 2, 1, 1, 2),
+		viewSlot<T.Block>(this, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Statement>(this, 2, 1, 1, 3, 2);
+				return viewSlots<T.Statement>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewTryStatementCatches$catchClauses(this: RecordHandle) {
-	return viewSlots<T.CatchClause>(this, 3, 1, 1, 1, 3);
+	return viewSlots<T.CatchClause>(this, 3, true);
 }
 function viewTryStatementCatches$body$native(this: RecordHandle) {
-	return viewSlot<T.Block>(this, 2, 1, 1, 2);
+	return viewSlot<T.Block>(this, 2);
 }
 function viewTryStatementCatches(data: RecordPosition, tree: TreeHandle): T.TryStatementCatches.Parsed {
 	const node = {
@@ -17491,37 +17456,37 @@ function viewTryStatementCatches(data: RecordPosition, tree: TreeHandle): T.TryS
 
 function viewTryStatementFinally$body(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.Block>(this, 2, 1, 1, 2),
+		viewSlot<T.Block>(this, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Statement>(this, 2, 1, 1, 3, 2);
+				return viewSlots<T.Statement>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewTryStatementFinally$catchClauses(this: RecordHandle) {
-	return viewSlots<T.CatchClause>(this, 3, 1, 1, 1, 3);
+	return viewSlots<T.CatchClause>(this, 3, true);
 }
 function viewTryStatementFinally$finallyClause(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.FinallyClause>(this, 4, 1, 1, 4),
+		viewSlot<T.FinallyClause>(this, 4),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<T.Block>(this, 2, 1, 1, 2);
+				return viewSlot<T.Block>(this, 2);
 			},
 			function (this: RecordHandle) {
-				return viewSlots<T.Statement>(this, 2, 1, 1, 3, 2);
+				return viewSlots<T.Statement>(this, 2, true);
 			}
 		],
 		true
 	);
 }
 function viewTryStatementFinally$body$native(this: RecordHandle) {
-	return viewSlot<T.Block>(this, 2, 1, 1, 2);
+	return viewSlot<T.Block>(this, 2);
 }
 function viewTryStatementFinally$finallyClause$native(this: RecordHandle) {
-	return viewSlot<T.FinallyClause>(this, 4, 1, 1, 4);
+	return viewSlot<T.FinallyClause>(this, 4);
 }
 function viewTryStatementFinally(data: RecordPosition, tree: TreeHandle): T.TryStatementFinally.Parsed {
 	const node = {
@@ -17556,10 +17521,10 @@ function viewTryStatementFinally(data: RecordPosition, tree: TreeHandle): T.TryS
 }
 
 function viewUpdateExpressionPostfix$expression(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 2, 1, 3, 2);
+	return viewSlot<T.Expression>(this, 2);
 }
 function viewUpdateExpressionPostfix$operator(this: RecordHandle) {
-	return childSlot(this, 3, 1, 2, 3);
+	return childSlot(this, 3);
 }
 function viewUpdateExpressionPostfix(data: RecordPosition, tree: TreeHandle): T.UpdateExpressionPostfix.Parsed {
 	const node = {
@@ -17588,10 +17553,10 @@ function viewUpdateExpressionPostfix(data: RecordPosition, tree: TreeHandle): T.
 }
 
 function viewUpdateExpressionPrefix$operator(this: RecordHandle) {
-	return childSlot(this, 2, 1, 2, 2);
+	return childSlot(this, 2);
 }
 function viewUpdateExpressionPrefix$expression(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 3, 1, 3, 3);
+	return viewSlot<T.Expression>(this, 3);
 }
 function viewUpdateExpressionPrefix(data: RecordPosition, tree: TreeHandle): T.UpdateExpressionPrefix.Parsed {
 	const node = {

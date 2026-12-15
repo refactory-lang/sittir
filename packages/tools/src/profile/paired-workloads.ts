@@ -9,6 +9,7 @@ import { load } from '../codegen-surface.ts';
 import { SAMPLE_SOURCE } from '../sample-source.ts';
 import { harnessScript, type NodeStorage } from './paired-gate.ts';
 import { arenaClassValues } from './paired-memory.ts';
+import { namedKinds } from './paired-inputs.ts';
 import { KINDS, fixedRowKindOf, kindOrder, stepKindOf, type HeldMode, type RebuiltShape, type WorkerKind } from './paired-kinds.ts';
 import { collectGarbage } from './storage-common.ts';
 
@@ -117,6 +118,12 @@ interface ConstructionModule {
 		sample: { retainedFunctionRoots: number; delta: Readonly<Record<string, number>> };
 		sink: number;
 	};
+}
+
+interface CommentedListModule {
+	readonly COMMENTED_LIST_ITEMS: readonly number[];
+	commentedListName(n: number): string;
+	commentedLists(engine: Engine): { timed(n: number): { buildMs: number; renderMs: number; sha256: string } };
 }
 
 interface HeldModule {
@@ -301,6 +308,24 @@ async function rustWorkload(request: WorkloadRequest, engine: Engine): Promise<W
 				return { values: memoryValues(sample.delta), identity: facts, facts };
 			}
 		};
+	if (request.kind === 'commented-list') {
+		const { COMMENTED_LIST_ITEMS, commentedListName, commentedLists } = await scriptModule<CommentedListModule>('scripts/ci/paired-refs/commented-list.mjs');
+		const lists = commentedLists(engine);
+		return {
+			calibrated: true,
+			warmup: () => void lists.timed(COMMENTED_LIST_ITEMS[0]!),
+			sample: () => {
+				const values: Record<string, number> = {};
+				const identity = COMMENTED_LIST_ITEMS.map((n) => {
+					const { buildMs, renderMs, sha256 } = lists.timed(n);
+					values[`${commentedListName(n)}.buildMs`] = buildMs;
+					values[`${commentedListName(n)}.renderMs`] = renderMs;
+					return { name: commentedListName(n), rendered: sha256 };
+				});
+				return { values, identity, entries: () => identity.map(({ name, rendered }) => ({ name, rendered, edits: {} })) };
+			}
+		};
+	}
 	const edit = construction.parsedList(cases);
 	if (request.kind === 'list') {
 		const name = (list: ListSample) => `${list.items} parsed items`;
@@ -380,7 +405,9 @@ async function renderWorkload(request: WorkloadRequest, engine: Engine): Promise
 	const { renderModuleFixturesPath } = await load('renderModulePaths');
 	const fixtures = JSON.parse(readFileSync(join(request.tree, renderModuleFixturesPath(request.grammar)), 'utf8')) as { readonly kind: string; readonly input: object }[];
 	const inputs = fixtures.flatMap((fixture) => (fixture.kind === 'render' ? [fixture.input] : []));
-	const digest = batches.hash(inputs);
+	const types = join(request.tree, 'packages', request.grammar, 'dist', 'types.js');
+	const { KIND_NAMES } = (await import(pathToFileURL(types).href)) as { readonly KIND_NAMES: ReadonlyMap<number, string> };
+	const digest = batches.hash(namedKinds(inputs, KIND_NAMES));
 	return {
 		calibrated: true,
 		sample: () => {

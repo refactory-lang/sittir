@@ -6,7 +6,7 @@ const ts = await typescript.createEngine();
 export function rebuildFormatLoose() {
 	return ts.build.program({
 		statements: [ts.build.importStatement.clauseFrom({
-			typeKeyword: true,
+			typeOnly: true,
 			importClause: ts.build.namedImports(ts.build.importSpecifierName({
 				name: "FormatRecord",
 			}), ts.build.importSpecifierName({

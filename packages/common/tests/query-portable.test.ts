@@ -160,15 +160,15 @@ describe('ofType selects an element by the kind it reads as', async () => {
 describe('ofType holds only for an element of the view\'s language, as the guards do', async () => {
 	const rs = await createEngine(rust);
 	const ts = await createEngine(typescript);
-	const foreign = [...descendants(ts, 'if (a) {} else {}\n')].find((item) => kindOf(item) === rs.kinds.FunctionItem);
-	const mapped = (): View => descendants(rs, 'fn f() {}').map(() => foreign);
+	const foreign = [...descendants(ts, 'if (a) {}\n')].find((item) => kindOf(item) === rs.kinds.FunctionSignatureItem);
+	const mapped = (): View => descendants(rs, 'trait T { fn f(); }').map(() => foreign);
 
 	it('rejects a node of another language whose kind id the view\'s kind would accept', () => {
-		expect(foreign, "no typescript node in the source has rust function_item's kind id: write the typescript kind that now shares it into the source").toBeTypeOf('object');
-		const is = rust.is as unknown as Record<string, Guard> & { portable: { declaration: { function: Guard } } };
-		expect([is.functionItem!(foreign), is.portable.declaration.function(foreign)]).toEqual([false, false]);
-		expect([...mapped().ofType(rs.kinds.FunctionItem)]).toEqual([]);
-		expect([...mapped().ofType(kinds.declaration.function)]).toEqual([]);
+		expect(foreign, "no typescript node in the source has rust function_signature_item's kind id: write the typescript kind that now shares it into the source").toBeTypeOf('object');
+		const is = rust.is as unknown as Record<string, Guard> & { portable: { declaration: { function: { signature: Guard } } } };
+		expect([is.functionSignatureItem!(foreign), is.portable.declaration.function.signature(foreign)]).toEqual([false, false]);
+		expect([...mapped().ofType(rs.kinds.FunctionSignatureItem)]).toEqual([]);
+		expect([...mapped().ofType(kinds.declaration.function.signature)]).toEqual([]);
 	});
 });
 

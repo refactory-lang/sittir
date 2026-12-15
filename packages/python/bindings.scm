@@ -13,6 +13,7 @@
 (function_definition body: (_) @dropped)
 (constructor_declaration body: (suite_block (block statements: (_) @statements)))
 (constructor_declaration body: (suite_inline elements: (_) @statements))
+(constructor_declaration body: (_) @dropped)
 (constructor_declaration body: (suite_block (block . (simple_statements (simple_statements_elements . item: (expression_statement (string) @doc))))))
 (function_definition body: (suite_block (block . (simple_statements (simple_statements_elements . item: (expression_statement (string) @doc))))))
 (class_definition superclasses: (_)? @bases) @declaration.type.class

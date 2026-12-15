@@ -5,11 +5,13 @@ import type { KindEntryLike } from '@sittir/model/symbol-table';
 import { rustStringLiteral as q } from '../util/string-literal.ts';
 import { findEntryForKindName, modelKindOfEntry } from '@sittir/model/symbol-table';
 import { Delimiter } from '@sittir/model/delimiter';
-import { AssembledLeaf, separatorTextOfArm, storageNodeOf } from '../compiler/model/node-map.ts';
+import { AssembledLeaf, admittedIdsOf, separatorTextOfArm, storageNodeOf } from '../compiler/model/node-map.ts';
+import { isOwnText } from '../compiler/model/interior.ts';
 import { LAYOUT_KIND_BITS, leafEdgesOf, terminatorOnlyKinds } from '../compiler/model/layout-kinds.ts';
 import {
 	type SitePreference
 } from '../compiler/model/site-preferences.ts';
+import type { RunSite } from '../compiler/model/site-preferences.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import type { DisplayUnions, DisplayUnionMember } from '@sittir/model/node-model-members';
 import { displayNameOf } from '../compiler/model/display-name.ts';
@@ -66,6 +68,7 @@ export interface SpacingSite {
 	readonly role?: 'separator';
 	readonly defaultText?: string;
 	readonly seat?: { readonly kind: string; readonly display: string; readonly kindId?: number };
+	readonly run?: RunSite;
 	readonly path?: readonly PreferenceSegment[];
 	readonly edgeArm?: EdgeArm;
 	readonly kindEdge?: true;
@@ -103,12 +106,14 @@ export interface RenderOptionsPlan {
 	readonly dedentId: number;
 	readonly whitespaceText: readonly { readonly id: number; readonly text: string }[];
 	readonly kindFlags: readonly { readonly id: number; readonly flags: number }[];
+	readonly rootFlanks: readonly SeparatorSide[];
 	readonly leafEdges: readonly { readonly id: number; readonly flags: number }[];
 	readonly seatWrappers: readonly SeatWrapper[];
 	readonly gaps: readonly { readonly bit: number; readonly id: number }[];
 	readonly indentChars: readonly string[];
 	readonly indent: string;
 	readonly newlineArms: readonly string[];
+	readonly width?: boolean;
 	readonly newline: string;
 }
 
@@ -120,11 +125,9 @@ export interface SeatWrapper {
 const KIND_ANON = 1;
 const KIND_LINE_TERMINATED = 2;
 const KIND_LINE_BREAK_TERMINATED = 4;
-const KIND_ROOT = 8;
+const KIND_OWN_TEXT = 8;
 const KIND_JOINS_NEXT = 16;
 const KIND_TERMINATOR_ONLY = 32;
-const KIND_FLANK_BEFORE = 64;
-const KIND_FLANK_AFTER = 128;
 
 const DELIMITER_BITS: Readonly<Record<string, number>> = Object.fromEntries(
 	Object.entries(Delimiter).map(([member, bits]) => [`Delimiter.${member}`, bits])
@@ -142,30 +145,46 @@ function screaming(s: string): string {
 	return toScreamingSnakeCase(s, s);
 }
 
-function kindFlagsOf(
-	kindEntries: readonly IdEntry[],
-	nodeMap: NodeMap,
-	joins: JoinFacts,
-	tightSides: ReadonlyMap<string, ReadonlySet<SeparatorSide>>
-): { readonly id: number; readonly flags: number }[] {
+function kindFlagsOf(kindEntries: readonly IdEntry[], nodeMap: NodeMap, joins: JoinFacts): { readonly id: number; readonly flags: number }[] {
 	const flags = new Map<number, number>();
 	for (const entry of kindEntries) {
 		if (entry.id === undefined) continue;
 		const model = modelKindOfEntry(entry, kindEntries);
-		const root = nodeMap.nodes.get(model)?.grammarRoot === true;
-		const flanks = root ? tightSides.get(model) : undefined;
 		const bits =
 			(entry.anon === true ? KIND_ANON : 0) |
 			(lineTerminatedKinds(nodeMap).has(model) ? KIND_LINE_TERMINATED : 0) |
 			(lineBreakTerminatedKinds(nodeMap).has(model) ? KIND_LINE_BREAK_TERMINATED : 0) |
-			(root ? KIND_ROOT : 0) |
-			(flanks?.has('before') === true ? KIND_FLANK_BEFORE : 0) |
-			(flanks?.has('after') === true ? KIND_FLANK_AFTER : 0) |
 			(joins.joinsNextKinds.has(model) ? KIND_JOINS_NEXT : 0) |
 			(terminatorOnlyKinds(nodeMap).has(model) ? KIND_TERMINATOR_ONLY : 0);
 		if (bits !== 0) flags.set(entry.id, (flags.get(entry.id) ?? 0) | bits);
 	}
+	for (const id of ownTextIdsOf(kindEntries, nodeMap)) flags.set(id, (flags.get(id) ?? 0) | KIND_OWN_TEXT);
 	return [...flags].map(([id, bits]) => ({ id, flags: bits })).sort((a, b) => a.id - b.id);
+}
+
+function ownTextIdsOf(kindEntries: readonly IdEntry[], nodeMap: NodeMap): ReadonlySet<number> {
+	const own = new Map<number, string>();
+	const entered = new Map<number, string>();
+	for (const node of nodeMap.nodes.values()) {
+		const held = isOwnText(node) ? own : entered;
+		for (const id of admittedIdsOf(node, findEntryForKindName(kindEntries, node.kind)?.id, { nodeMap })) held.set(id, node.kind);
+	}
+	for (const [id, kind] of own) {
+		const other = entered.get(id);
+		if (other === undefined) continue;
+		throw emitShapeFailure({
+			code: 'own-text-id-shared',
+			ownerKind: kind,
+			message: `kind id ${id} is read both as '${kind}', which holds its own text, and as '${other}', which a query walk enters, so the kind flag table cannot say whether a node of it is one token`,
+			proposal: `alias one of '${kind}' and '${other}' to a name of its own in the grammar`
+		});
+	}
+	return new Set(own.keys());
+}
+
+function rootFlanksOf(nodeMap: NodeMap, tightSides: ReadonlyMap<string, ReadonlySet<SeparatorSide>>): readonly SeparatorSide[] {
+	const root = [...tightSides].find(([kind]) => nodeMap.nodes.get(kind)?.grammarRoot === true);
+	return root === undefined ? [] : [...root[1]];
 }
 
 function leafEdgesTable(kindEntries: readonly IdEntry[], nodeMap: NodeMap): { readonly id: number; readonly flags: number }[] {
@@ -260,6 +279,7 @@ export function planRenderOptions(
 			strength: seamStrength(site.outward && site.origin === 'literal-default' ? 'cascade' : site.origin),
 			...(place === undefined ? {} : { spacing: place }),
 			...(site.seat === undefined ? {} : { seat: { ...site.seat, ...stampOf(nodeMap, site.seat.kind) } }),
+			...(site.run === undefined ? {} : { run: site.run }),
 			...(site.path === undefined ? {} : { path: site.path }),
 			...(site.edgeArm === undefined ? {} : { edgeArm: site.edgeArm }),
 			...(site.kindEdge === undefined ? {} : { kindEdge: site.kindEdge })
@@ -290,7 +310,8 @@ export function planRenderOptions(
 		whitespaceText: [...whitespaceText]
 			.map(([kind, text]) => ({ id: idOf(kindEntries, kind, 'renderAs'), text }))
 			.sort((a, b) => a.id - b.id),
-		kindFlags: kindFlagsOf(kindEntries, nodeMap, joins, tightSides),
+		kindFlags: kindFlagsOf(kindEntries, nodeMap, joins),
+		rootFlanks: rootFlanksOf(nodeMap, tightSides),
 		leafEdges: leafEdgesTable(kindEntries, nodeMap),
 		seatWrappers: [...seatWrappers].sort((a, b) => a.id - b.id),
 		gaps: [...whitespaceText.keys()]
@@ -591,6 +612,37 @@ export function seatTablesOf(plan: RenderOptionsPlan): SeatTable[] {
 	}));
 }
 
+export interface RunTable {
+	readonly name: string;
+	readonly anyName: string;
+	readonly rows: readonly { readonly seat: number; readonly run: number }[];
+	readonly any?: number;
+}
+
+export function runTableNames(kind: string, slot: string): Pick<RunTable, 'name' | 'anyName'> {
+	const owner = `${screaming(kind)}_${screaming(slot)}`;
+	return { name: `RUNS_${owner}`, anyName: `RUN_ANY_${owner}` };
+}
+
+export function runTablesOf(plan: RenderOptionsPlan): RunTable[] {
+	const bySlot = new Map<string, { name: string; anyName: string; rows: { seat: number; run: number }[]; any?: number }>();
+	plan.spacingSites.forEach((site, index) => {
+		if (site.run === undefined) return;
+		const names = runTableNames(site.source, site.slot);
+		const table = bySlot.get(names.name) ?? { ...names, rows: [] };
+		bySlot.set(names.name, table);
+		const ending = site.run.seat?.kind;
+		if (ending === undefined) {
+			table.any = index;
+			return;
+		}
+		const seat = plan.spacingSites.findIndex((other) => other.source === site.source && other.slot === site.slot && other.seat?.kind === ending);
+		if (seat < 0) throw new Error(`run site '${site.address}' of '${site.source}' ends '${ending}', which has no seat there`);
+		table.rows.push({ seat, run: index });
+	});
+	return [...bySlot.values()];
+}
+
 function separatorSitesOf(plan: RenderOptionsPlan): Map<number, number> {
 	const rows = new Map<number, number>();
 	plan.spacingSites.forEach((site, index) => {
@@ -769,7 +821,7 @@ export function renderOptionsRs(
 	L.push('];', '');
 	L.push('/// Per kind id, its row in `EDGE_SITES`.');
 	L.push(...denseTable('EDGE_ROWS', 'EdgeRow', new Map(edgeRows.map((e, row) => [e.kind, row]))));
-	L.push('/// Per kind id, its `KindFlags`: `ANON` (the parser\'s anonymous token), `LINE_TERMINATED`, `LINE_BREAK_TERMINATED`, `ROOT`, `JOINS_NEXT`.');
+	L.push('/// Per kind id, its `KindFlags`: `ANON` (the parser\'s anonymous token), `LINE_TERMINATED`, `LINE_BREAK_TERMINATED`, `OWN_TEXT`, `JOINS_NEXT`, `TERMINATOR_ONLY`.');
 	L.push(...denseFlags('KIND_FLAGS', plan.kindFlags, 'KindFlags'));
 	L.push('/// Per kind id, the layout kinds its leaf pattern takes before it (low byte) and after it (high byte); 0 where the kind has no stamp.');
 	L.push(...denseFlags('LEAF_EDGES', plan.leafEdges, 'u16').map((line) => line.replace('pub static', 'pub const')));
@@ -810,6 +862,13 @@ export function renderOptionsRs(
 		L.push("/// Per kind id, the site a seated element's after gap reads.");
 		L.push(...denseTable(table.name, 'SiteId', new Map(table.rows.map((row) => [row.kindId, row.site]))));
 	}
+	const siteId = (index: number) => `SiteId(${index})`;
+	for (const table of runTablesOf(plan)) {
+		L.push("/// Per seat site of an item that ends a run, that kind's own run site.");
+		L.push(`pub static ${table.name}: &[(SiteId, SiteId)] = &[${table.rows.map((row) => `(${siteId(row.seat)}, ${siteId(row.run)})`).join(', ')}];`);
+		L.push("/// The run site every other kind's run takes.");
+		L.push(`pub const ${table.anyName}: Option<SiteId> = ${table.any === undefined ? 'None' : `Some(${siteId(table.any)})`};`);
+	}
 	L.push('/// Per kind id of a wrapper, the way its seat passes through to the node it holds.');
 	L.push(...denseCells('SEAT_WRAPPERS', 'SeatPath', new Map(plan.seatWrappers.map((row) => [row.id, row.field === undefined ? 'SeatPath::Content' : `SeatPath::Field(${idLiteral('FieldId', row.field)})`]))));
 	L.push("/// Per kind id of a list, the site its items' separator reads.");
@@ -828,6 +887,8 @@ export function renderOptionsRs(
 	L.push('        separator_sites: SEPARATOR_SITES,');
 	L.push('        token_seams: TOKEN_SEAMS,');
 	L.push('        sites: SITE_SPECS,');
+	L.push('        allowed,');
+	L.push('        width: None,');
 	L.push(`        newline: ${q(plan.newline)}.to_string(),`);
 	if (plan.indent !== '') L.push(`        indent: ${q(plan.indent)}.to_string(),`);
 	else L.push('        ..ResolvedOptions::default()');
@@ -848,6 +909,7 @@ export function renderOptionsRs(
 	L.push('        dedent: DEDENT_KIND,');
 	L.push(`        indent_chars: ${q(plan.indentChars.join(''))},`);
 	L.push(`        newline_arms: &[${plan.newlineArms.map(q).join(', ')}],`);
+	L.push(`        width: ${plan.width === true},`);
 	L.push('    };');
 	L.push('}', '');
 	L.push('pub type Options = ::sittir_core::options::Options<Sites>;', '');

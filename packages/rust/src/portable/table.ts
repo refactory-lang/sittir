@@ -48551,9 +48551,7 @@ export const build: PortableBuildTable = {
 						[419, 'end'],
 						[420, 'start'],
 						[420, 'end'],
-						[421, 'start'],
-						[260, 'qualifier'],
-						[260, 'name']
+						[421, 'start']
 					]
 				},
 				{
@@ -48582,8 +48580,7 @@ export const build: PortableBuildTable = {
 						[419, 'end'],
 						[420, 'start'],
 						[420, 'end'],
-						[421, 'start'],
-						[260, 'qualifier']
+						[421, 'start']
 					]
 				},
 				{
@@ -48611,8 +48608,7 @@ export const build: PortableBuildTable = {
 						[419, 'end'],
 						[420, 'start'],
 						[420, 'end'],
-						[421, 'start'],
-						[260, 'qualifier']
+						[421, 'start']
 					]
 				},
 				{
@@ -48971,7 +48967,6 @@ export const build: PortableBuildTable = {
 						[439, 'items'],
 						[440, 'element'],
 						[440, 'length'],
-						[260, 'qualifier'],
 						[487, 'callee'],
 						[482, 'content'],
 						[486, 'callee']
@@ -49228,8 +49223,9 @@ export const build: PortableBuildTable = {
 									at: [150, 'content'],
 									kinds: [],
 									text: true,
+									part: 'literal.string.escape',
 									pattern: {
-										source: '^(?:\\\\(?:x[0-9a-fA-F]{2}))$',
+										source: '^(?:(?:x[0-9a-fA-F]{2}))$',
 										flags: 'u'
 									}
 								}
@@ -49267,8 +49263,9 @@ export const build: PortableBuildTable = {
 									at: [147, 'content'],
 									kinds: [],
 									text: true,
+									part: 'literal.string.escape',
 									pattern: {
-										source: '^(?:\\\\(?:[^xu]))$',
+										source: '^(?:(?:[^xu]))$',
 										flags: 'u'
 									}
 								}
@@ -49306,8 +49303,9 @@ export const build: PortableBuildTable = {
 									at: [149, 'content'],
 									kinds: [],
 									text: true,
+									part: 'literal.string.escape',
 									pattern: {
-										source: '^(?:\\\\(?:u\\{[0-9a-fA-F]+\\}))$',
+										source: '^(?:(?:u\\{[0-9a-fA-F]+\\}))$',
 										flags: 'u'
 									}
 								}
@@ -49345,8 +49343,9 @@ export const build: PortableBuildTable = {
 									at: [148, 'content'],
 									kinds: [],
 									text: true,
+									part: 'literal.string.escape',
 									pattern: {
-										source: '^(?:\\\\(?:u[0-9a-fA-F]{4}))$',
+										source: '^(?:(?:u[0-9a-fA-F]{4}))$',
 										flags: 'u'
 									}
 								}
@@ -49406,7 +49405,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				float: 162
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer': {
 			root: true,
@@ -49456,7 +49456,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				integer: 141
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.binary': {
 			root: true,
@@ -49506,7 +49507,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				integer: 143
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.hex': {
 			root: true,
@@ -49556,7 +49558,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				integer: 142
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.octal': {
 			root: true,
@@ -49606,7 +49609,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				integer: 144
-			}
+			},
+			scalar: true
 		},
 		'literal.number.negative': {
 			root: true,
@@ -57349,82 +57353,9 @@ export const build: PortableBuildTable = {
 		}
 	},
 	tokens: {
-		'176': ['shebang'],
-		'184': ['name'],
-		'185': ['tokenPatterns'],
-		'188': ['tokens'],
-		'189': ['content'],
-		'200': ['value'],
-		'205': ['value'],
-		'206': ['value'],
-		'219': ['default'],
-		'222': ['name', 'value'],
-		'231': ['pattern'],
-		'232': ['name'],
-		'238': ['length'],
-		'264': ['argument'],
-		'265': ['argument'],
-		'267': ['left', 'right'],
-		'268': ['left', 'right'],
-		'269': ['left', 'right'],
-		'270': ['expression'],
-		'271': ['expression'],
-		'272': ['expression'],
-		'273': ['function'],
-		'276': ['expression'],
-		'282': ['name', 'value'],
-		'283': ['value'],
-		'284': ['condition'],
-		'285': ['pattern', 'value'],
-		'286': ['left', 'rights'],
-		'289': ['subject'],
-		'292': ['body'],
-		'293': ['pattern', 'condition'],
-		'294': ['condition'],
-		'296': ['target', 'iterable'],
-		'301': ['expression'],
-		'303': ['object', 'index'],
-		'304': ['expression'],
-		'305': ['object', 'property'],
-		'310': ['trailingExpression'],
-		'322': ['pattern'],
-		'323': ['pattern'],
-		'327': ['value'],
-		'329': ['elements'],
-		'330': ['rawStringLiteralStart', 'rawStringLiteralEnd'],
-		'351': ['items'],
-		'354': ['items'],
-		'367': ['expression'],
-		'368': ['items'],
-		'369': ['items'],
-		'372': ['value'],
-		'374': ['body'],
-		'375': ['argument'],
-		'376': ['argument'],
-		'377': ['argument'],
-		'378': ['argument'],
-		'390': ['start', 'end'],
-		'391': ['start'],
-		'392': ['end'],
-		'394': ['expression'],
-		'397': ['body'],
-		'405': ['tokenPatterns'],
-		'406': ['tokenPatterns'],
-		'407': ['tokenPatterns'],
-		'408': ['tokens'],
-		'409': ['tokens'],
-		'410': ['tokens'],
-		'415': ['pattern'],
-		'419': ['end'],
-		'420': ['start', 'end'],
-		'421': ['start'],
-		'428': ['expression'],
-		'430': ['content'],
-		'436': ['pattern'],
-		'438': ['patternNoTopAlt'],
-		'439': ['items'],
-		'440': ['element', 'length'],
-		'482': ['content']
+		'159': [],
+		'161': [],
+		'330': ['rawStringLiteralStart', 'rawStringLiteralEnd']
 	},
 	delimiters: {
 		'159': {

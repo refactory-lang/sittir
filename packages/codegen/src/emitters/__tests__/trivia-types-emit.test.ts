@@ -1,5 +1,8 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
+import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
+import { hydrateSlotRefs } from '../../compiler/assemble.ts';
 import { compileGrammar } from '../../compiler/compile.ts';
 import { loadGeneratedIdTables } from '../../compiler/generated-metadata.ts';
 import { grammarPackage } from '../../grammars.ts';
@@ -53,5 +56,25 @@ describe('empty forms in the emitted types', () => {
 		});
 		expect(twoGaps.innerSite({ rules: {} })).toEqual({ key: 'elements', precedingTokens: 2 });
 		expect(innerKinds({ nodeMap: { nodes: new Map([['switch', twoGaps]]), normalizedRules: {} } as unknown as NodeMap })).toEqual(new Set(['switch']));
+	});
+});
+
+describe('the empty form of a fold whose kinds can each be empty', () => {
+	it("is the fold's one form, which each of its kinds pairs with, since no type of a folded kind is emitted", async () => {
+		const upstream = {
+			extras: '/\\s/',
+			rules: [
+				"source: ($) => repeat(choice(seq('match', field('nest', $.left)), seq('make', field('nest', alias($.right, $.left)))))",
+				"left: ($) => seq('[', repeat(field('item', $.word)), ']')",
+				"right: ($) => seq('[', repeat(field('item', $.num)), ']')",
+				'num: () => /[0-9]+/'
+			].join(', ')
+		};
+		const { nodeMap, generatedIdTables } = assemblePredicted(await evaluateTempGrammar(upstream, '', { bindings: "edits: { left: { '.': merge('nest', ['left', 'right']) } }" }));
+		hydrateSlotRefs(nodeMap);
+		expect(['left', 'right', 'nest'].map((kind) => emptyForms({ nodeMap }).get(kind)?.typeName)).toEqual(['EmptyNest', 'EmptyNest', 'EmptyNest']);
+		const types = emitTypes({ grammar: 'demo', nodeMap, generatedIdTables });
+		expect(types.match(/export interface Empty\w+ extends [\w.]+/g)).toEqual(['export interface EmptySource extends Source.Bound', 'export interface EmptyNest extends Nest.Bound']);
+		expect(types.match(/readonly node: \w+; readonly empty: \w+/g)).toEqual(['readonly node: Source; readonly empty: EmptySource', 'readonly node: Nest; readonly empty: EmptyNest']);
 	});
 });

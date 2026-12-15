@@ -60,27 +60,35 @@ function slotInput(row: StructureRow, args: readonly unknown[], property: string
 	return arrival === 'key' ? (isConfigInput(head) && property in head ? [head[property]] : []) : listInput(args, property, arrival);
 }
 
-function checkFoldPlacement(value: unknown, label: string, foldId: number, fold: StructureRow | undefined, held: readonly string[], membership: NamedMembership): void {
-	if (fold === undefined || typeof value !== 'object' || value === null || isCoordinate(value)) return;
+type NarrowingRead = NonNullable<StructureRow['narrowings']>[number][1][number];
+
+function placementMisfit(value: unknown, [foldId, held]: readonly [fold: number, held: readonly string[]], membership: NamedMembership, table: StructureTable): string | undefined {
+	const fold = table[foldId];
+	if (fold === undefined || typeof value !== 'object' || value === null || isCoordinate(value)) return undefined;
 	const type = (value as { $type?: unknown }).$type;
-	if (typeof type !== 'number' || !membership.isMember(foldId, type)) return;
+	if (typeof type !== 'number' || !membership.isMember(foldId, type)) return undefined;
 	const node = value as Readonly<Record<string, unknown>>;
 	let misfit: string | undefined;
 	for (const name of held) {
 		const reads = fold.narrowings?.find(([narrowing]) => narrowing === name)?.[1];
-		misfit = reads === undefined ? undefined : reads.map(([accessor, kinds, required]) => readMisfit(node, accessor, kinds, required, membership)).find((found) => found !== undefined);
-		if (misfit === undefined) return;
+		misfit = reads === undefined ? undefined : reads.map((read) => readMisfit(node, read, membership, table)).find((found) => found !== undefined);
+		if (misfit === undefined) return undefined;
 	}
-	throw new Error(`${label}: holds ${held.join(' or ')}, which this ${fold.kind} is not: ${misfit}`);
+	return `holds ${held.join(' or ')}, which this ${fold.kind} is not: ${misfit}`;
 }
 
-function readMisfit(node: Readonly<Record<string, unknown>>, accessor: string, kinds: readonly number[], required: boolean, membership: NamedMembership): string | undefined {
+function readMisfit(node: Readonly<Record<string, unknown>>, [accessor, kinds, required, folds]: NarrowingRead, membership: NamedMembership, table: StructureTable): string | undefined {
 	const read = node[accessor];
 	const value = typeof read === 'function' ? (read as () => unknown).call(node) : read;
 	if (value === undefined || value === null) return required ? `its ${accessor} is absent` : undefined;
+	if (required && Array.isArray(value) && value.length === 0) return `its ${accessor} is empty`;
 	for (const item of Array.isArray(value) ? value : [value]) {
 		const type = typeof item === 'number' ? item : (item as { $type?: unknown } | null)?.$type;
 		if (typeof type === 'number' && !kinds.some((kind) => membership.isMember(kind, type))) return `its ${accessor} holds ${membership.nameOf?.(type) ?? `kind id ${type}`}`;
+		for (const fold of folds ?? []) {
+			const nested = placementMisfit(item, fold, membership, table);
+			if (nested !== undefined) return `its ${accessor} ${nested}`;
+		}
 	}
 	return undefined;
 }
@@ -140,7 +148,10 @@ export function checkRow(node: Readonly<Record<string, unknown>>, row: Structure
 		if (kinds !== undefined) rejectForeignKind(value, label, expected, kinds, membership);
 	}
 	for (const [storage, label, fold, held] of row.folds ?? []) {
-		for (const value of [node[storage]].flat()) checkFoldPlacement(value, label, fold, table[fold], held, membership);
+		for (const value of [node[storage]].flat()) {
+			const misfit = placementMisfit(value, [fold, held], membership, table);
+			if (misfit !== undefined) throw new Error(`${label}: ${misfit}`);
+		}
 	}
 	for (const [storage, label] of row.booleans ?? []) {
 		requireScalar(rejectBareText(node[storage], label, 'a boolean'), label, 'a boolean', (value) => typeof value === 'boolean');

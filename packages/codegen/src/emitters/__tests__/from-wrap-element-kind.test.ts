@@ -26,9 +26,6 @@ import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
  * resolution lives in the list's own coercer, which the wrap dispatcher
  * calls, so an array and a direct call share one element resolver.
  */
-const ELEMENT_SIMPLIFIED_RULE: SimplifiedRule = { type: SYMBOL, name: 'field_pattern' };
-const ELEMENT_RENDER_RULE: RenderRule = { type: SYMBOL, name: 'field_pattern' };
-
 const LIST_RULE: SeparatedListElementRule = {
 	type: CHOICE,
 	members: [
@@ -55,8 +52,8 @@ function makeNodeMap(kindEntries: readonly GeneratedKindEntry[]) {
 		'_struct_pattern_elements',
 		new AssembledList('_struct_pattern_elements', LIST_RULE, { kindEntries }, {
 			separatorRule: undefined,
-			simplifiedRule: ELEMENT_SIMPLIFIED_RULE,
-			renderRule: ELEMENT_RENDER_RULE,
+			simplifiedRule: LIST_RULE as SimplifiedRule,
+			renderRule: LIST_RULE as RenderRule,
 			kindEntries: KIND_ENTRIES
 		})
 	);

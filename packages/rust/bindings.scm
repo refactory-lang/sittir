@@ -508,6 +508,7 @@
 ((raw_string_literal (raw_string_literal_start) @_p) @literal.string.bytes.raw (#match? @_p "^br"))
 ((raw_string_literal (raw_string_literal_start) @_p) @literal.string.c.raw (#match? @_p "^cr"))
 (char_literal) @literal.char
+((char_literal_escaped) @literal.char (#set! part "literal.string.escape"))
 (escape_sequence) @literal.string.escape
 (string_content) @literal.string.text
 (integer_literal_decimal) @literal.number.integer

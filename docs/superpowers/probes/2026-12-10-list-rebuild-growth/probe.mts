@@ -3,18 +3,34 @@
 // root released unless the shape says it is kept. Reads arenaMemory() only.
 //
 // Usage, from the repository root, with the rust and python packages built:
-//   pnpm exec tsx docs/superpowers/probes/2026-12-10-list-rebuild-growth/probe.mts
+//   pnpm exec tsx docs/superpowers/probes/2026-12-10-list-rebuild-growth/probe.mts [<grammar>...] [<change>:<items>...]
+// With grammars named (rust), only those run; with shapes named (edit:1000 nested:3000), only those.
 
 import python from '../../../../packages/python/dist/index.js';
 import rust from '../../../../packages/rust/dist/index.js';
 
 const GRAMMARS = {
-	rust: { language: rust, item: (i: number) => `fn f${i}() { ${i} }\n` },
-	python: { language: python, item: (i: number) => `def f${i}():\n    return ${i}\n` }
+	rust: {
+		language: rust,
+		item: (i: number) => `fn f${i}() { ${i} }\n`,
+		holder: (i: number, inner: number) => `fn f${i}() {${Array.from({ length: inner }, (_, at) => ` fn g${at}() {}`).join('')} }\n`,
+		inner: (holder: any): any[] => [...holder.body().statements()],
+		withInner: (holder: any, items: any[]): any => holder.$with.body(holder.body().$with.statements(...items))
+	},
+	python: {
+		language: python,
+		item: (i: number) => `def f${i}():\n    return ${i}\n`,
+		holder: (i: number, inner: number) => `def f${i}():\n${Array.from({ length: inner }, (_, at) => `    def g${at}():\n        pass\n`).join('')}`,
+		inner: (holder: any): any[] => [...holder.body().block()],
+		withInner: (holder: any, items: any[]): any => holder.$with.body(holder.body().$with.block(...items))
+	}
 };
 
-/** reorder: one item moves; edit: one item is rebuilt; keep: edit, releasing nothing. */
-type Change = 'reorder' | 'edit' | 'keep';
+/** reorder: one item moves; edit: one item is rebuilt; nested: one item inside one item's body is rebuilt; keep: edit, releasing nothing. */
+type Change = 'reorder' | 'edit' | 'nested' | 'keep';
+
+/** The items each body holds in the nested shape. */
+const INNER = 4;
 
 interface Shape {
 	readonly items: number;
@@ -33,8 +49,14 @@ const SHAPES: readonly Shape[] = [
 	{ items: 1000, roots: 1, change: 'edit', steps: 20_000, rebuiltFirst: true },
 	{ items: 100, roots: 1, change: 'keep', steps: 20_000 },
 	{ items: 300, roots: 1, change: 'edit', steps: 20_000 },
-	{ items: 3000, roots: 1, change: 'edit', steps: 40_000 }
+	{ items: 3000, roots: 1, change: 'edit', steps: 40_000 },
+	{ items: 1000, roots: 1, change: 'nested', steps: 60_000 },
+	{ items: 3000, roots: 1, change: 'nested', steps: 120_000 }
 ];
+
+const ONLY = process.argv.slice(2);
+const ONLY_GRAMMARS = ONLY.filter((arg) => arg in GRAMMARS);
+const ONLY_SHAPES = ONLY.filter((arg) => !(arg in GRAMMARS));
 
 const DENSE_COPIES = 50;
 const SAMPLES = 10;
@@ -51,14 +73,21 @@ function sequence(seed: number): (below: number) => number {
 const mib = (bytes: number): string => (bytes / 2 ** 20).toFixed(2);
 
 async function measure(grammar: keyof typeof GRAMMARS, shape: Shape): Promise<void> {
-	const { language, item } = GRAMMARS[grammar];
-	const source = Array.from({ length: shape.items }, (_, i) => item(i)).join('');
+	const { language, item, holder, inner, withInner } = GRAMMARS[grammar];
+	const source = Array.from({ length: shape.items }, (_, i) => (shape.change === 'nested' ? holder(i, INNER) : item(i))).join('');
 	// The two grammars' node types differ; the probe uses the members they share.
 	const create = async (): Promise<any> => language.createEngine({ nodeStorage: 'arena' });
 
 	const rebuild = (root: any, at: number): any => {
 		const items = [...root.statements()];
 		items[at] = items[at].$with.name(items[at].name());
+		return root.$with.statements(...items);
+	};
+	const rebuildInner = (root: any, at: number, within: number): any => {
+		const items = [...root.statements()];
+		const held = inner(items[at]);
+		held[within] = held[within].$with.name(held[within].name());
+		items[at] = withInner(items[at], held);
 		return root.$with.statements(...items);
 	};
 	const move = (root: any, from: number, to: number): any => {
@@ -76,7 +105,7 @@ async function measure(grammar: keyof typeof GRAMMARS, shape: Shape): Promise<vo
 	const held: unknown[] = [];
 	for (let copy = 0; copy < DENSE_COPIES; copy++) {
 		const items = [...parsedDense.statements()];
-		const written = shape.change === 'reorder' ? items : items.map((node: any) => node.$with.name(node.name()));
+		const written = shape.change === 'reorder' ? items : shape.change === 'nested' ? items.map((node: any) => withInner(node, inner(node).map((within: any) => within.$with.name(within.name())))) : items.map((node: any) => node.$with.name(node.name()));
 		held.push(parsedDense.$with.statements(...written));
 	}
 	const denseBytes = ((dense.diagnostics.arenaMemory().chunks - denseStart) / DENSE_COPIES) * shape.roots;
@@ -100,7 +129,7 @@ async function measure(grammar: keyof typeof GRAMMARS, shape: Shape): Promise<vo
 	for (let step = 1; step <= shape.steps; step++) {
 		const r = next(shape.roots);
 		const before = roots[r];
-		roots[r] = shape.change === 'reorder' ? move(before, next(shape.items), next(shape.items)) : rebuild(before, next(shape.items));
+		roots[r] = shape.change === 'reorder' ? move(before, next(shape.items), next(shape.items)) : shape.change === 'nested' ? rebuildInner(before, next(shape.items), next(INNER)) : rebuild(before, next(shape.items));
 		if (shape.change !== 'keep') engine.release(before);
 		const built = engine.diagnostics.arenaMemory().chunks - parsed.chunks;
 		peak = Math.max(peak, built);
@@ -125,5 +154,6 @@ async function measure(grammar: keyof typeof GRAMMARS, shape: Shape): Promise<vo
 }
 
 for (const grammar of Object.keys(GRAMMARS) as (keyof typeof GRAMMARS)[]) {
-	for (const shape of SHAPES) await measure(grammar, shape);
+	if (ONLY_GRAMMARS.length !== 0 && !ONLY_GRAMMARS.includes(grammar)) continue;
+	for (const shape of SHAPES) if (ONLY_SHAPES.length === 0 || ONLY_SHAPES.includes(`${shape.change}:${shape.items}`)) await measure(grammar, shape);
 }

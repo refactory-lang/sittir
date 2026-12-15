@@ -12,6 +12,8 @@ const table = await (await python.load()).portableBuild!();
 
 const readerOf = (built: PortableBuildTable) =>
 	portableReader({
+		language: python.name,
+		kindName: (kind) => engine.trivia.kindName(kind),
 		table: built,
 		classify: classifierOf(rows),
 		factsOf: (node, container) => factsOf(rows, node, container),

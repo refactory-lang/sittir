@@ -1,6 +1,7 @@
 import type { OptionsConfig } from '../dsl/wire/options-block.ts';
 import { assertReparseHostKeys, type ReparseHostsConfig } from '@sittir/model/reparse-hosts';
-import { emitReparseHosts } from './reparse-hosts.ts';
+import { reparseHostsEmitInput } from './reparse-hosts.ts';
+import type { ReparseHostsEmitInput } from './inputs/small-modules.ts';
 import { isBuilderlessPunctuationLeaf } from '../compiler/model/node-map.ts';
 import type { AssembledAlias, AssembledEnum, AssembledKeyword, AssembledList, AssembledPattern, AssembledPunctuation, AuthoredCompound, SlotBearingCompound } from '../compiler/model/node-map.ts';
 import { DiagnosticSink, EmitHaltedError } from '../types/diagnostics.ts';
@@ -47,6 +48,7 @@ export interface EmitAllConfig {
 	expectTestFailures?: Readonly<Record<string, string>>;
 	reparseHosts?: ReparseHostsConfig;
 	options?: OptionsConfig;
+	layout?: unknown;
 	renderAs?: Readonly<Record<string, EvaluatedRule<'evaluate'>>>;
 	joins: JoinFacts;
 	diagnostics?: DiagnosticSink;
@@ -69,7 +71,7 @@ export interface EmitAllResult {
 	tests: string;
 	templates: EmittedTemplates;
 	utils: string;
-	reparseHosts?: string;
+	reparseHosts?: ReparseHostsEmitInput;
 	renderModule?: RenderModuleBundle;
 	rootTreeTypeName?: string;
 	kindEntries: readonly KindEnumEntry[];
@@ -100,6 +102,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 		expectTestFailures,
 		reparseHosts,
 		options: optionsBlock,
+		layout,
 		renderAs,
 		joins,
 		diagnostics
@@ -169,6 +172,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 					...grammarRenderInputs(renderModuleEmission.validGrammar, {
 						renderRules,
 						options: optionsBlock,
+			layout,
 						renderAs,
 						sites: sitePreferences,
 						addresses: addressTables,
@@ -210,7 +214,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 					})
 				);
 	const consts = collector.guard(() => emitConsts({ grammar, nodeMap, tight }));
-	const options = collector.guard(() => emitOptions({ nodeMap, kindEntries, renderRules, options: optionsBlock, sites: sitePreferences, addresses: addressTables }));
+	const options = collector.guard(() => emitOptions({ nodeMap, kindEntries, renderRules, options: optionsBlock, layout, sites: sitePreferences, addresses: addressTables }));
 	const is = collector.guard(() => emitIs({ grammar, nodeMap, generatedIdTables }));
 	const tests = templates === undefined ? undefined : collector.guard(() => emitTests({ grammar, nodeMap, generatedIdTables, expectTestFailures, renderBodies: templates.bodies }));
 	const utils = collector.guard(() => emitClientUtils({ grammar, nodeMap, tight, triviaKinds, structure: factoryEmitter.structure }));
@@ -251,7 +255,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 		tests,
 		templates,
 		utils,
-		reparseHosts: emitReparseHosts(reparseHosts),
+		reparseHosts: reparseHostsEmitInput(reparseHosts),
 		renderModule,
 		rootTreeTypeName: wrapEmitter.rootTreeTypeName,
 		kindEntries

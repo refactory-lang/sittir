@@ -26,7 +26,7 @@ const CEILING = JSON.parse(
 	readonly compiling: readonly string[];
 	readonly vocabularyDisagreements: readonly string[];
 	readonly unroutedScope: readonly string[];
-	readonly stoppedAtClones: readonly string[];
+	readonly stoppedAtSplitCopies: readonly string[];
 };
 
 describe('bindingIssues', () => {
@@ -248,8 +248,8 @@ describe('the authored vocabulary', () => {
 		if (input === undefined) return;
 		expect(vocabularyDiagnostics(input)).toEqual([]);
 	}, FULL_PIPELINE_TIMEOUT);
-	it("stops a base's claim only at the clones the ceiling records, where the clone's own unconditional claim sits at an unrelated path", async () => {
-		expect((await deriveVocabulary()).stoppedReads).toEqual(CEILING.stoppedAtClones);
+	it("stops a base's claim only at the split copies the ceiling records, where the copy's own unconditional claim sits at an unrelated path", async () => {
+		expect((await deriveVocabulary()).stoppedReads).toEqual(CEILING.stoppedAtSplitCopies);
 	}, 120_000);
 	it('has its scope routed wherever it declares one, but where the ceiling records', async () => {
 		const d = await deriveVocabulary();

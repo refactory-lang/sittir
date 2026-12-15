@@ -10,7 +10,6 @@
  * the decision via `getActiveBackend()` and
  * optionally via the `SITTIR_BACKEND_DEBUG` stderr nudge.
  */
-
 import { createRequire } from 'node:module';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -22,11 +21,10 @@ import type {
 	NativeModuleLike
 } from '@sittir/common/engine';
 import { RENDER_MODULE_HASH } from './hash.js';
-
 const NATIVE_RENDER_NODE_ABI = 27;
-
 /** Which backend is currently serving render/read/splice. */
 export type BackendName = 'native' | 'js';
+
 /** User-facing backend choices. `auto` is the default policy. */
 export type BackendChoice = 'auto' | 'native' | 'wasm' | 'js';
 
@@ -63,16 +61,12 @@ export interface NativeModule extends NativeModuleLike<unknown, NativeEngine> {
  * retried, reference-stable.
  */
 let cached: BackendStatus | null = null;
-
 /** Fires only once across the process lifetime; see emitDebug. */
 let debugEmitted = false;
-
 /** Package identifier baked into the `SITTIR_BACKEND_DEBUG` log line. */
 const PACKAGE_ID = 'sittir/regex';
-
 /** The native loader this package ships beside its binaries, at the same depth from `src/` and `dist/`. */
 const NATIVE_MODULE_PATH = fileURLToPath(new URL('../native/index.cjs', import.meta.url));
-
 function createJsStatus(reason: string, hashMatch?: false): JsBackendStatus {
 	if (hashMatch === false) {
 		return Object.freeze({ name: 'js', reason, hashMatch: false });
@@ -108,7 +102,11 @@ function emitDebug(status: BackendStatus): void {
  * CJS native backends. Returns either the loaded module or a status
  * object carrying the fallback reason.
  */
-function tryLoadNative(): NativeModule | { reason: string } {
+function tryLoadNative():
+	| NativeModule
+	| {
+			reason: string;
+	  } {
 	try {
 		const req = createRequire(import.meta.url);
 		const mod = req(NATIVE_MODULE_PATH) as NativeModule;
@@ -154,7 +152,6 @@ function computeBackend(): BackendStatus {
 	if (forced === 'wasm') {
 		return createJsStatus('forced by SITTIR_BACKEND=wasm, but @sittir/regex does not package a WASM backend yet');
 	}
-
 	const loaded = tryLoadNative();
 	if ('reason' in loaded) {
 		if (forced === 'native') {
@@ -162,7 +159,6 @@ function computeBackend(): BackendStatus {
 		}
 		return createJsStatus(loaded.reason);
 	}
-
 	let hashMatch: boolean;
 	let nativeHash: string;
 	let nativeRenderNodeAbi: number;
@@ -178,7 +174,6 @@ function computeBackend(): BackendStatus {
 		}
 		return createJsStatus(`native-engine error at init: ${message}`);
 	}
-
 	if (!hashMatch) {
 		if (forced === 'native') {
 			throw new Error(
@@ -187,7 +182,6 @@ function computeBackend(): BackendStatus {
 		}
 		return createJsStatus('render-module hash mismatch', false);
 	}
-
 	if (nativeRenderNodeAbi !== NATIVE_RENDER_NODE_ABI) {
 		if (forced === 'native') {
 			throw new Error(
@@ -196,7 +190,6 @@ function computeBackend(): BackendStatus {
 		}
 		return createJsStatus('native render node ABI mismatch');
 	}
-
 	return createNativeStatus(loaded);
 }
 

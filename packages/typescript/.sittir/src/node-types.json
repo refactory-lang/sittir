@@ -5289,7 +5289,7 @@
           }
         ]
       },
-      "type_keyword": {
+      "type_only": {
         "multiple": false,
         "required": false,
         "types": [

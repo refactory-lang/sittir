@@ -20,36 +20,47 @@ function addon() {
 function arenaEngine() {
 	const native = nativeEngineOf(addon());
 	const format = cellFormatOf(addon());
-	const { arenaRender, renderBuiltLeaf, arenaWords, arenaBytes } = native;
+	const { arenaBytes } = addon();
+	const { arenaRender, renderBuiltLeaf, arenaWords, arenaTextRefs } = native;
 	if (
 		format === undefined ||
 		arenaRender === undefined ||
 		renderBuiltLeaf === undefined ||
 		arenaWords === undefined ||
-		arenaBytes === undefined
+		arenaBytes === undefined ||
+		arenaTextRefs === undefined
 	)
 		throw new Error('the native addon was built without the arena feature');
 	return {
 		at: (chunk: number, word: number) => addressOf(chunk, word, format),
 		words: (values: readonly number[], length = values.length) => {
-			const chunk = arenaWords(length);
+			const chunk = arenaWords(length, false);
 			chunk.data.set(values);
 			return chunk;
 		},
-		entry: (kind: number, text: string) => {
-			const encoded = new TextEncoder().encode(text);
+		entry: (text: string | Uint8Array) => {
+			const encoded = typeof text === 'string' ? new TextEncoder().encode(text) : text;
 			const size = (4 + encoded.length + 3) & ~3;
-			const chunk = arenaBytes(size);
+			const chunk = arenaBytes(native.handle, size);
 			const marks = new Uint32Array(chunk.meta.buffer, chunk.meta.byteOffset, 2);
 			const at = marks[1]!;
-			new DataView(chunk.data.buffer, chunk.data.byteOffset).setUint32(at, (kind + encoded.length * 2 ** format.kindBits) >>> 0, true);
+			new DataView(chunk.data.buffer, chunk.data.byteOffset).setUint32(at, encoded.length, true);
 			chunk.data.set(encoded, at + 4);
 			marks[1] = at + size;
 			return addressOf(chunk.chunk, at, format);
 		},
+		textRef: (kind: number, entry: number) => {
+			const chunk = arenaTextRefs(2);
+			const marks = new Uint32Array(chunk.meta.buffer, chunk.meta.byteOffset, 2);
+			const at = marks[1]!;
+			chunk.data.set([(kind * 2 ** format.textRef.lengthBits + format.textRef.whole) >>> 0, entry], at);
+			marks[1] = at + 2;
+			return addressOf(chunk.chunk, at, format);
+		},
 		arenaWords,
+		readEntryText: (entry: number) => native.readEntryText!(entry),
 		arenaRender: (address: number) => arenaRender(native.handle, address, false, false),
-		renderBuiltLeaf: (kind: number, entry: number) => renderBuiltLeaf(native.handle, kind, entry, null, false, false),
+		renderBuiltLeaf: (kind: number, text: number) => renderBuiltLeaf(native.handle, kind, text, null, false, false),
 		dispose: () => native.dispose()
 	};
 }
@@ -61,15 +72,15 @@ const recordEngine = () => rust.createEngine();
 describe('a built arena rendered natively', () => {
 	it('writes records into native chunks in place, numbered from 1 as they are made, frees one it leaves with nothing live, and refuses an empty chunk', () => {
 		const native = arenaEngine();
-		const first = native.arenaWords(4);
+		const first = native.arenaWords(4, false);
 		expect(first.chunk).toBe(1);
 		expect(Array.from(first.data)).toEqual([0, 0, 0, 0]);
 		first.data.set([TSKindId.Identifier, 0]);
 		expect(Array.from(first.data)).toEqual([TSKindId.Identifier, 0, 0, 0]);
-		const second = native.arenaWords(8);
+		const second = native.arenaWords(8, false);
 		expect([second.chunk, second.data.length, second.freed]).toEqual([2, 8, [1]]);
 		expect(first.data.length).toBe(0);
-		expect(() => native.arenaWords(0)).toThrow(/chunk past/);
+		expect(() => native.arenaWords(0, false)).toThrow(/chunk past/);
 	});
 
 	it('reads a word no builder wrote as zero, inside its chunk', () => {
@@ -78,21 +89,33 @@ describe('a built arena rendered natively', () => {
 		expect(() => native.arenaRender(native.at(chunk, 9))).toThrow(/record kind 0 is not one a record writer writes/);
 	});
 
-	it('admits a lone leaf by its kind and its entry', () => {
+	it('admits a lone leaf by its kind and its TextRef', () => {
 		const native = arenaEngine();
-		const x = native.entry(TSKindId.Identifier, 'x');
+		const x = native.textRef(TSKindId.Identifier, native.entry('x'));
 		expect(native.renderBuiltLeaf(TSKindId.Identifier, x)).toBe('x');
 		expect(() => native.renderBuiltLeaf(60000, x)).toThrow(/built leaf kind 60000/);
 		expect(() => native.renderBuiltLeaf(TSKindId.Identifier, x + 64)).toThrow();
 	});
 
+	it('renders a built leaf whose bytes are no UTF-8 with U+FFFD for each bad sequence, and refuses nothing', () => {
+		const native = arenaEngine();
+		const bad = native.textRef(TSKindId.Identifier, native.entry(Uint8Array.of(0x61, 0xff, 0x62, 0xe2, 0x82)));
+		expect(native.renderBuiltLeaf(TSKindId.Identifier, bad)).toBe('a\uFFFDb\uFFFD');
+	});
+
+	it("reads an entry's text natively, with U+FFFD for each bad sequence", () => {
+		const native = arenaEngine();
+		expect(native.readEntryText(native.entry('héllo'))).toBe('héllo');
+		expect(native.readEntryText(native.entry(Uint8Array.of(0x61, 0xff, 0x62, 0xe2, 0x82)))).toBe('a\uFFFDb\uFFFD');
+	});
+
 	it('answers the string chunk an entry was written into while it has room, its written mark past that entry', () => {
 		const native = arenaEngine();
-		const first = native.entry(TSKindId.Identifier, 'first');
-		const second = native.entry(TSKindId.Identifier, 'second');
+		const first = native.entry('first');
+		const second = native.entry('second');
 		expect(second).toBe(first + 12);
-		expect(native.renderBuiltLeaf(TSKindId.Identifier, first)).toBe('first');
-		expect(native.renderBuiltLeaf(TSKindId.Identifier, second)).toBe('second');
+		expect(native.renderBuiltLeaf(TSKindId.Identifier, native.textRef(TSKindId.Identifier, first))).toBe('first');
+		expect(native.renderBuiltLeaf(TSKindId.Identifier, native.textRef(TSKindId.Identifier, second))).toBe('second');
 	});
 
 	it('refuses words that are no record it admits', () => {
@@ -112,7 +135,7 @@ describe('a built arena rendered natively', () => {
 		native.dispose();
 		expect(data.length).toBe(0);
 		expect(() => native.arenaRender(native.at(chunk, 0))).toThrow(/the arena that built a side's record was released/);
-		expect(() => native.arenaWords(4)).toThrow(/the arena that built a side's record was released/);
+		expect(() => native.arenaWords(4, false)).toThrow(/the arena that built a side's record was released/);
 	});
 
 	it("refuses, by name, a record in a side once the engine that built it is disposed, and renders the rest after", async () => {

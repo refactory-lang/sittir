@@ -21,7 +21,7 @@ import { grammarMapName, scalarInputsOf, VOCABULARY_MODULE, type ScalarInput } f
 import type { ExactSet } from './exact.ts';
 import type { PortableBuildTable } from '@sittir/types';
 import { readsEmptyWhenAbsent } from '@sittir/common/engine';
-import type { PortableEmitInput, PortableEmitSlot } from '../../../bindings/portable-emit-input.ts';
+import type { PortableEmitInput, PortableEmitSlot } from '../../inputs/portable-build.ts';
 import { foldNarrowingsOf } from '../../types.ts';
 
 export interface PortableOutputs {
@@ -80,7 +80,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 		});
 		return isSlotBearingCompound(node) && readable.length > 0 ? [[surfaceNodeOf(node).typeName, readable] as const] : [];
 	});
-	const build = emitPortableBuild({ routes, model: input.model, nodeMap, kindEntries, flagPlans: plansByKind, features: [...input.vocabulary.featuresOf(compositionOf(input.grammar))].sort(byCodepoint), factOf, readTest, flagsOf: (path) => declaredFlags(input.vocabulary, path), valueScalarOf: (path) => (input.vocabulary.kinds.has(path) ? input.vocabulary.slots(path).get('$value')?.scalar : undefined), bodies });
+	const build = emitPortableBuild({ routes, model: input.model, nodeMap, kindEntries, flagPlans: plansByKind, features: [...input.vocabulary.featuresOf(compositionOf(input.grammar))].sort(byCodepoint), factOf, readTest, flagsOf: (path) => declaredFlags(input.vocabulary, path), valueScalarOf: (path) => (input.vocabulary.kinds.has(path) ? input.vocabulary.slots(path).get('$value')?.scalar : undefined), declares: (path, slot) => input.vocabulary.kinds.has(path) && input.vocabulary.slots(path).has(slot), bodies });
 	const coverage = familyCoverageOf({ routes, nodeMap, table: build.table, readTest, kindEntries });
 	const typed = emitPortableTyped({ routes, input, nodeMap, kindEntries, readTest, table: build.table, presetCarried: build.presetCarried, covered: new Set(coverage.map(({ entry }) => entry)), totalIntegerReads: build.totalIntegerReads, freeTextClosedBy: build.freeTextClosedBy, flags: new Map([...plansByKind].map(([kind, plans]) => [kind, [...plans.keys()]])) });
 	return {
@@ -121,7 +121,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			...[...typed.slots].flatMap(([path, sets]) =>
 				[...sets].flatMap(([slot, set]) =>
 					Object.entries(set.narrowings)
-						.filter(([child, admitted]) => set.kinds.includes(child) && admitted.some((names) => names.length > 1))
+						.filter(([child, admitted]) => set.kinds.includes(child) && (admitted.length === 0 || admitted.some((names) => names.length > 1)))
 						.map(([child, admitted]): PickDiagnostic => ({ code: 'portable-narrowing-intersected', path, slot, kinds: [child, ...admitted.map((names) => names.join(' & '))] }))
 				)
 			)

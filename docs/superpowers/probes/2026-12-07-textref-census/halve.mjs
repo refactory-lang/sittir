@@ -1,8 +1,8 @@
 // Usage: node halve.mjs <corpora dir> <name> <out dir>
-// Writes a malformed corpus from one fetch-corpora.py corpus: each source cut
+// Writes a malformed corpus from one fetch-corpora.mts corpus: each source cut
 // to its first half of lines (rounded up), as an editor holds a file mid-edit,
 // into <out dir>/<name>-halved/ with a manifest <out dir>/<name>-halved.json
-// in fetch-corpora.py's shape, so run.sh reads it like a fetched corpus.
+// in fetch-corpora.mts's shape, so run.sh reads it like a fetched corpus.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 

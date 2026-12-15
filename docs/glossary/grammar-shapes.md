@@ -78,7 +78,7 @@ One segment against one node, returning the child it lands on or `never`.
 Mirrors the dispatch in `applyPath`: a FIELD takes `0`, `-1`, `_`, its own
 `name:` and a literal of its content; ALIAS and the repeat/token wrappers take
 `0`, `-1`, `_` and a literal; a `(kind)` match is terminal and lands on the
-symbol itself. A `label:` segment on a non-field node is not a step (see `Walk`).
+symbol itself. On a node that is no FIELD, a `label:` segment lands on the content of every field named `label` below it (`FieldBelow`), as `descendThroughNamedField` walks; a label no such field carries is no step unless an earlier map minted it (see `Walk`).
 
 ### `packages/codegen/src/grammar-shapes/path-type.ts::Segments`
 
@@ -89,15 +89,7 @@ Shared with `IsPreferencePath` (`dsl/primitives/preference-path.ts`), the way
 
 ### `packages/codegen/src/grammar-shapes/path-type.ts::Walk`
 
-Steps every segment; `true` when all resolve. A union child (from `_`)
-distributes, so a member on which the rest fails drops out as `never` and the
-path holds if any member accepts it — the walker's skip-on-failure rule.
-`Minted` is the union of field labels that earlier maps in the same patch list
-introduced with `field(...)`. A `label:` segment that `Step` rejects on a node
-that is not a FIELD stays on the same node only when its label is in `Minted`:
-the earlier map wrapped that node in the field, and the fielded content is the
-node itself. A FIELD with a different name still rejects, and a label no earlier
-map minted rejects, in the first map as in any other.
+Steps every segment; `true` when all resolve. A union child (from `_`, or from a `label:` that finds several fields) distributes, so a member on which the rest fails drops out as `never` and the path holds if any member accepts it — the walker's skip-on-failure rule. `Minted` is the union of field labels that earlier maps in the same patch list introduced with `field(...)`. Beside the step `Step` takes, a `label:` segment whose label is in `Minted` may also stay on the same node (`MintedLabel`): the earlier map wrapped that node in the field, and the fielded content is the node itself. A FIELD with a different name still rejects, and a label no earlier map minted and no field below carries rejects, in the first map as in any other.
 
 ### `packages/codegen/src/grammar-shapes/path-type.ts::IsPath`
 
@@ -114,6 +106,18 @@ A single patch value: a rule or literal (tree-sitter's or the grammar-json `Gram
 A patch map for one rule, path key to patch value. Keys are open here; their
 validity is decided per written key by `EditsCheck`, from the base the
 grammar hands `wire()`.
+
+### `packages/codegen/src/grammar-shapes/path-type.ts::NamedFields`
+
+The contents of every field named `L` below a node, through PREC, containers and the repeat and token wrappers. A field of another name, a symbol and an ALIAS stop the walk, and a field named `L` is not entered further: the stop set of `walkMatches`, which `descendThroughNamedField` walks with.
+
+### `packages/codegen/src/grammar-shapes/path-type.ts::FieldBelow`
+
+A `label:` segment on a container, a token or a wrapper: `NamedFields` of the node for that label, `never` for any other segment.
+
+### `packages/codegen/src/grammar-shapes/path-type.ts::MintedLabel`
+
+The walk that keeps a `label:` segment on the node it names when an earlier map minted that label and the node is no FIELD; `false` otherwise. `Walk` takes it beside `Step`'s own step.
 
 ### `packages/codegen/src/grammar-shapes/emit-grammar-shape.ts::module`
 

@@ -6,7 +6,7 @@ const ts = await typescript.createEngine({ api: 'strict' });
 export function rebuildFormatGenerated() {
 	return ts.build.program({
 		statements: [ts.build.importStatement.clauseFrom({
-			typeKeyword: true,
+			typeOnly: true,
 			importClause: ts.build.importClause(ts.build.namedImports(ts.build.importSpecifierName({
 				name: ts.build.identifier("FormatRecord"),
 			}), ts.build.importSpecifierName({

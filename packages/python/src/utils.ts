@@ -1787,7 +1787,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		hoisted: [['parameters', 'LambdaExpression.parameters', 'a built LambdaParameters', [172, 197, 199]]],
 		folds: [['_body', 'lambda_expression.body', 205, ['list_splat_pattern']]],
-		narrowings: [['lambda', [['body', [63, 68, 69, 70, 209], true]]]],
+		narrowings: [['lambda', [['body', [63, 68, 69, 70, 209], true, [[218, ['lambda']]]]]]],
 		config: ['parameters', 'body']
 	},
 	221: {
@@ -1827,8 +1827,8 @@ export const structure: StructureTable = Object.freeze({
 			['_elements', 'BareTuplePattern.elements', 'a built Pattern / CasePattern / RestPattern', [188, 200, 205]]
 		],
 		narrowings: [
-			['pattern_list', [['elements', [200], true]]],
-			['case_pattern_list', [['elements', [188, 205], true]]]
+			['pattern_list', [['elements', [200], true, [[205, ['list_splat_pattern']]]]]],
+			['case_pattern_list', [['elements', [188, 205], true, [[205, ['splat_pattern_list']]]]]]
 		],
 		lists: [['elements', false, 0]]
 	},

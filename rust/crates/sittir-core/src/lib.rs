@@ -10,6 +10,7 @@
 //!   kind templates interpolate.
 
 pub mod boundary;
+pub mod break_output;
 pub mod classify;
 pub mod codec;
 pub mod delimiters;
@@ -24,6 +25,7 @@ pub mod list_slots;
 #[cfg(feature = "napi-bindings")]
 pub mod napi_engine;
 pub mod options;
+pub mod output;
 pub mod points;
 pub mod trivia_table;
 pub mod prepare;
@@ -42,6 +44,7 @@ pub mod stack;
 pub mod trivia;
 pub mod trivia_store;
 pub mod types;
+pub mod utf8;
 pub mod verbatim;
 pub mod view;
 

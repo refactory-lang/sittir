@@ -27,10 +27,13 @@ An alias edit's effect: the member displayed as `from` now shows as `to`. On inh
 ### `packages/codegen/src/dsl/verbs/effects.ts::displayFamiliesOf`
 
 The display families an effect log declares (`rule-transforms.ts::DisplayFamilies`): each display that alias effects
-give two or more distinct members (`AliasEffect.to`), with those members (`from`). A copy shown as its source
-(`CopyEffect.display` is its `source`) puts the source and the copy in the source's family, since the tree shows both
-storages under the source's name. A display that one member shows, however often, is not a family. Enrich's fixpoint
-run reads them (`layer.ts::enrichFixpoint`).
+give two or more distinct members (`AliasEffect.to`), with those members (`from`). A copy shown as a display its source
+is shown as puts the source and the copy in that display's family, since the tree shows both storages under it. A
+source is shown as its own name, or as the display of a named alias site that holds it (`shown`, from
+`rule-transforms.ts::shownDisplaysOf`). So a copy of a hidden list shown as the list's visible kind keeps that kind, as a
+copy of a visible kind shown as that kind does. A copy shown as a display its source is never shown as declares nothing,
+and enrich's overload check gives it a display of its own. A display that one member shows, however often, is not a
+family. Enrich's fixpoint run reads them (`layer.ts::enrichFixpoint`).
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::RenameEffect`
 
@@ -62,7 +65,7 @@ The effect table's input: the layer's effects, and the rules as the layer's edit
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::Provenance`
 
-The projections of a layer's effects, under the names the evaluated grammar exposes them by. `splitFrom` maps each copy a path or `copy()` made to its source, `leadFrom` each copy a lead made, and `renamedFrom` each rename's target to its source. `bindingEffects` lists the alias and segment effects in log order, then one entry per lead. `splitFrom` and `bindingEffects` are always present; `leadFrom` only when a lead made a copy, and `renamedFrom` only when a rename exists. A layer that inherits a record appends its own projections to the ones it inherits. The first layer, which inherits none, projects the `splitFrom` of its own copies and no binding effects.
+The projections of a layer's effects, under the names the evaluated grammar exposes them by. `splitFrom` maps each copy a path or `copy()` made to its source, `clones` lists the ones a path made, `leadFrom` maps each copy a lead made, and `renamedFrom` each rename's target to its source. `bindingEffects` lists the alias and segment effects in log order, then one entry per lead. `splitFrom` and `bindingEffects` are always present; `clones` only when a path made a copy, `leadFrom` only when a lead made a copy, and `renamedFrom` only when a rename exists. A layer that inherits a record appends its own projections to the ones it inherits. The first layer, which inherits none, projects the `splitFrom` and `clones` of its own copies and no binding effects.
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::KIND_KEYS`
 
@@ -146,11 +149,11 @@ Each copy whose origin `inheritsOptions`, mapped to its source, in log order. It
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::RecordRename`
 
-What a kind rename does to one record: `optionPaths` renames option heads, `(kind)` segments and label heads; `keysAndBodies` re-keys the record and renames the kinds its values reference as rule bodies do; `keys` re-keys it and leaves its values; `names` renames the names a list holds, or the lists a record holds; `{ entry }` renames, in each entry of a list, the name under that key; `reparseHosts` renames the hosts' keys, the priority and the gated names.
+What a kind rename does to one record: `optionPaths` renames option heads, `(kind)` segments and label heads; `keysAndBodies` re-keys the record and renames the kinds its values reference as rule bodies do; `keys` re-keys it and leaves its values; `names` renames the names a list holds, or the lists a record holds; `{ entry }` renames, in each entry of a list, the name under that key; `reparseHosts` renames the hosts' keys, the priority and the gated names; `unrenamed` leaves a record whose names are not kind names, the reserved sets' names, as it is.
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::RECORD_RENAMES`
 
-The one table of which records a kind rename rewrites, and how. It is typed over every `LayerRecords` key, so a new record fails the type-check until it is given an entry. A rename leaves the old name only as an unreachable blank rule, so every record that holds a kind name follows it, as a key or as a name. The stages are not a record: evaluate evaluates them from the stage bases the layer record carries, which no rename rewrites (`layer-record.ts::StageBases`).
+The one table of which records a kind rename rewrites, and how. It is typed over every `LayerRecords` key, so a new record fails the type-check until it is given an entry. A rename leaves the old name only as an unreachable blank rule, so every record that holds a kind name follows it, as a key or as a name; a record keyed by reserved set names is `unrenamed`. The stages are not a record: evaluate evaluates them from the stage bases the layer record carries, which no rename rewrites (`layer-record.ts::StageBases`).
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::renamedRecord`
 
@@ -174,7 +177,7 @@ The symbol names a rule references outside its fields named `field`: in a receiv
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::fieldsHolding`
 
-The names of the fields in a rule whose content is `symbol` itself.
+The names of the fields in a rule whose content refers to `symbol` (`refRule`, through precedence and an alias), the reach `lead.ts::listSites` uses to find the list's sites, so a list held as a copy shown as its source is found in both.
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::soleName`
 
@@ -202,11 +205,11 @@ The `Provenance` of a layer's effects, read over the layer's final rules, where 
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::appendProvenance`
 
-A layer's projections appended to the ones it inherits: each map merged with the layer's entries last, and the binding effects in order, under `provenance`'s presence rules.
+A layer's projections appended to the ones it inherits: each map merged with the layer's entries last, the clones in their union, and the binding effects in order, under `provenance`'s presence rules.
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::provenance`
 
-A `Provenance` under the presence rules: `splitFrom` and `bindingEffects` always, `leadFrom` and `renamedFrom` only when they hold an entry.
+A `Provenance` under the presence rules: `splitFrom` and `bindingEffects` always, `clones`, `leadFrom` and `renamedFrom` only when they hold an entry.
 
 ### `packages/codegen/src/dsl/verbs/effects.ts::renamedKinds`
 
@@ -361,9 +364,9 @@ Whether the narrowing walks into a referenced rule: a hidden rule the grammar de
 ### `packages/codegen/src/dsl/verbs/narrow.ts::narrowRef`
 
 Narrows one reference, or returns `undefined` when nothing of it is left.
-- A visible kind the admits do not name stays under `except` and goes under `keep`. A kind admitted twice is `narrow-invalid`. A supertype or inline rule whose name reads visible is still a kind here, so one that holds an admitted kind (`admittedInside`) is refused rather than split.
-- A kind admitted with no restriction is kept whole, renamed to `as` when the match gives one (`renamedKind`), and goes under `except`.
-- A kind admitted with a restriction must have a rule to narrow; an alias of a literal is `narrow-invalid`.
+- A reference is matched by the name an admit gives it (`admitKindOf`): the kind it shows as, or a supertype's own name, whether or not that name reads visible. A visible kind the admits do not name stays under `except` and goes under `keep`. A kind admitted twice is `narrow-invalid`. An inline rule whose name reads visible is still a kind here, so one that holds an admitted kind (`admittedInside`) is refused rather than split.
+- A kind admitted with no restriction is kept whole, renamed to `as` when the match gives one (`renamedKind`), and goes under `except`. So a supertype the admits name stays a reference under `keep` and goes under `except`.
+- A kind admitted with a restriction must have a rule to narrow; an alias of a literal is `narrow-invalid`. So is a supertype admitted with a restriction, since a narrowing keeps or excludes a supertype only whole: narrowing within it would change it at every site or copy it.
 - A kind admitted with a restriction is narrowed by `narrowWithin`. `keep` always copies it, `_<rule>_<context>`, shown as `as` or else as `<kind>_<context>`, so a form never takes its kind's own name. `except` narrows a visible kind in place, losing its admitted forms wherever else the grammar uses it, but only when the site holds it at no other position (`SitePositions`): a second position would lose forms on both sides, so that is `narrow-invalid`. Every in-place narrowing goes through `narrowInPlace`. A hidden rule is narrowed in place only when `exclusiveTo` allows, and copied in the site's context otherwise.
 - A choice narrows each arm and keeps the arms left in their order; one arm left stands alone, inside the precedence that wrapped the choice.
 - A supertype is placed at the site narrowed (`placedAtSite`): nothing is copied or narrowed in place, and inside it a hidden rule is placed the same way. This holds whatever the supertype's name, since tree-sitter hides every supertype, unless the admits name the supertype itself. Under a supertype, a kind admitted with a restriction is `narrow-invalid`, because narrowing it would copy it, and so is a placed body holding anything but choices, blanks, strings, symbols of rules that are not inline, and aliases of a string or such a symbol (`unplaceable`).
@@ -372,11 +375,11 @@ Narrows one reference, or returns `undefined` when nothing of it is left.
 
 ### `packages/codegen/src/dsl/verbs/narrow.ts::admittedInside`
 
-The first admitted kind a rule holds as a child of the node it sits in: through every rule the parse tree does not show (a hidden name, or a supertype or inline rule of any name), but not into a visible kind, which is a node of its own, nor into a token.
+The first admitted kind, or supertype the admits name (`admitKindOf`), a rule holds as a child of the node it sits in: through every rule the parse tree does not show (a hidden name, or a supertype or inline rule of any name), but not into a visible kind, which is a node of its own, nor into a token.
 
 ### `packages/codegen/src/dsl/verbs/narrow.ts::narrowWithin`
 
-Narrows a kind's body to a match's restriction. The restriction's position is the field it names, or for an unfielded child a choice holding an admitted kind, found in the body or in a hidden rule it descends into. The kind must hold exactly one such position, outside any repeat: two sides cannot split a position the kind holds more than once (twice in its body, under a repeat, or through a recursive hidden rule, which shows as two), so those are `narrow-invalid`, as is a restriction with no position. The position is narrowed by `narrowRef`, and a position left empty is `narrow-invalid`. Under `keep`, an alternative that does not hold the position goes, and an optional holding it becomes required, since a claim that tests the position needs it present; `except` keeps every alternative. A hidden rule on the way is narrowed in place or copied, by the same rule as `narrowRef`'s.
+Narrows a kind's body to a match's restriction. The restriction's position is the field it names, or for an unfielded child a choice holding an admitted kind or a supertype the admits name (`admitKindOf`), found in the body or in a hidden rule it descends into. The kind must hold exactly one such position, outside any repeat: two sides cannot split a position the kind holds more than once (twice in its body, under a repeat, or through a recursive hidden rule, which shows as two), so those are `narrow-invalid`, as is a restriction with no position. The position is narrowed by `narrowRef`, and a position left empty is `narrow-invalid`. Under `keep`, an alternative that does not hold the position goes, and an optional holding it becomes required, since a claim that tests the position needs it present; `except` keeps every alternative. A hidden rule on the way is narrowed in place or copied, by the same rule as `narrowRef`'s.
 
 ### `packages/codegen/src/dsl/verbs/narrow.ts::sitePositions`
 
@@ -829,7 +832,7 @@ A choice with each member that is itself a choice replaced by its members, one l
 
 ### `packages/codegen/src/dsl/verbs/narrow.ts::isSupertype`
 
-Whether a name is one of the grammar's supertypes and has a rule, so that `narrowRef` places it at the site (`placedAtSite`) rather than descending into it.
+Whether a name is one of the grammar's supertypes and has a rule, so that a reference to it (`supertypeAt`) is placed at the site (`placedAtSite`) rather than descended into.
 
 ### `packages/codegen/src/dsl/verbs/narrow.ts::unplaceable`
 
@@ -855,6 +858,14 @@ The kind a narrowing is reported on and the name its refusals begin with, from i
 ### `packages/codegen/src/dsl/verbs/narrow.ts::stampedPlacement`
 
 Stamps each string and alias of a placed body with its `Placement` (the entry that placed it and the outermost supertype), through the choices and the precedence around the reference. It copies what it stamps, so the supertype's and hidden rules' own nodes stay unstamped, and returns a node unchanged, by identity, when nothing in it is stamped. `placedAtSite` calls it once, for the outermost supertype. The compiler judges the stamped nodes on the evaluated grammar (`compiler/diagnostics/placement.ts::placementRecords`).
+
+### `packages/codegen/src/dsl/verbs/narrow.ts::supertypeAt`
+
+The supertype a reference names, when it is a plain symbol of one (`refersTo`, `isSupertype`), under any precedence. An alias of a supertype is not one, since it shows a node of its own.
+
+### `packages/codegen/src/dsl/verbs/narrow.ts::admitKindOf`
+
+The name an admit matches a reference by: the kind it shows as (`refKind`), or else the supertype it names (`supertypeAt`). Tree-sitter hides every supertype, so a supertype's own name, visible or hidden, is how an admit names it whole; `narrowRef`, `narrowWithin` and `admittedInside` all match through it.
 
 ### `packages/codegen/src/dsl/verbs/rename.ts::RenameEntry::from`
 
@@ -899,3 +910,11 @@ The alias applied within a scope.
 ### `packages/codegen/src/dsl/verbs/effects.ts::leadEffectsOf`
 
 The lead effects among a binding's effects, in order. Segment and alias effects are dropped, and no effects yields an empty list.
+
+### `packages/codegen/src/dsl/verbs/effects.ts::clonesOf`
+
+The copies a path's `(kind as name)` segment made, the copy effects whose origin is `path`, in log order: the `clones` projection. A `copy()` copy is in `splitFrom` but not here. A clone reads through the claims written on its source along its path, while a copy re-shown under its own name reads none of them (`bindings/routes.ts::formOfItsSource`).
+
+### `packages/codegen/src/dsl/verbs/effects.ts::Provenance::clones`
+
+The kinds in `splitFrom` that a path's `(kind as name)` segment made rather than `copy()`: the clones.

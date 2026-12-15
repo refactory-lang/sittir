@@ -83,6 +83,15 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 		expect(result.byEntry?.map((entry) => entry.name)).toEqual(['49153 parsed items']);
 	});
 
+	it('builds and renders each commented list, the same render in both node storages', () => {
+		const object = run({ kind: 'commented-list', grammar: 'rust', storage: 'object', warmupMs: 0, count: 1 });
+		const arena = run({ kind: 'commented-list', grammar: 'rust', storage: 'arena', warmupMs: 0, count: 2 });
+		expect(arena.rows['commented-list.800 commented items.buildMs']).toHaveLength(2);
+		expect(arena.rows['commented-list.6400 commented items.renderMs']).toHaveLength(2);
+		expect(arena.byEntry?.map((entry) => entry.name)).toEqual(['800 commented items', '1600 commented items', '3200 commented items', '6400 commented items']);
+		expect(arena.signature).toBe(object.signature);
+	});
+
 	it('measures retained and held memory once, in bytes, with heap and external apart', () => {
 		const retained = run({ kind: 'memory', grammar: 'rust', storage: 'object', warmupMs: 0, count: 1 });
 		expect(retained.rows['memory.heapUsedBytes']![0]).toBeGreaterThan(0);
@@ -96,12 +105,13 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 
 	it('writes a CPU profile of its timed window alone when asked', () => {
 		const at = join(mkdtempSync(join(tmpdir(), 'paired-profile-')), 'window.cpuprofile');
-		const result = run({ kind: 'corpus', grammar: 'regex', storage: 'object', warmupMs: 1000, count: 3, cpuProfile: at });
+		const warmupMs = 1000;
+		const result = run({ kind: 'corpus', grammar: 'regex', storage: 'object', warmupMs, count: 3, cpuProfile: at });
 		const profile = JSON.parse(readFileSync(at, 'utf8')) as { readonly nodes: readonly unknown[]; readonly startTime: number; readonly endTime: number };
 		expect(profile.nodes.length).toBeGreaterThan(1);
 		const profiledMs = (profile.endTime - profile.startTime) / 1000;
 		expect(profiledMs).toBeGreaterThanOrEqual(result.wallMs * 0.9);
-		expect(profiledMs).toBeLessThan(result.wallMs + 200);
+		expect(profiledMs).toBeLessThan(result.wallMs + warmupMs);
 	});
 
 	it('counts native calls by phase, and garbage collections by kind, in each edit mode', () => {

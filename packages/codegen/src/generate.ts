@@ -7,9 +7,9 @@ import { assertPackageBindingsFresh } from './bindings/module.ts';
 
 import { emitKindIdRust } from './emitters/kind-id-rust.ts';
 import { emitFieldIdRust } from './emitters/field-id-rust.ts';
-import { emitConfig } from './emitters/config.ts';
+import { configEmitInput } from './emitters/config.ts';
 import { grammarPackage, isStableGrammar, REPO_ROOT, type GrammarPackage } from './grammars.ts';
-import { emitDescriptor, emitIndex } from './emitters/index-file.ts';
+import { descriptorEmitInput, indexEmitInput } from './emitters/index-file.ts';
 import { buildNodeModel, printNodeModel } from './emitters/node-model.ts';
 import { accessorClassDiagnostics } from './compiler/model/accessor-classes.ts';
 import { leadEffectsOf } from './dsl/verbs/effects.ts';
@@ -18,18 +18,19 @@ import { readVocabulary } from './bindings/vocabulary.ts';
 import { grammarInput } from './bindings/input.ts';
 import { vocabularyDiagnostics } from './bindings/derive.ts';
 import { emitPortable } from './emitters/overlays/portable/index.ts';
-import { runPinned } from './bindings/read.ts';
+import { emitModule } from './bindings/read.ts';
+import type { EmitDiagnostic, EmitInputs, EmitModule, EmitRequest } from './emitters/inputs/index.ts';
 import type { PortableTypedOutput } from './emitters/overlays/portable/typed.ts';
-import { emitApi, emitRenderEngine, spelledTriviaBuilders } from './emitters/engine.ts';
+import { apiEmitInput, renderEngineEmitInput, spelledTriviaBuilders } from './emitters/engine.ts';
 import { rootKindIds } from './emitters/wrap.ts';
-import { emitBackend } from './emitters/grammar-runtime.ts';
+import { backendEmitInput } from './emitters/grammar-runtime.ts';
 import { emitAll } from './emitters/emit.ts';
 import type { RenderModuleBundle } from './emitters/render-module.ts';
 import { loadPackageIdTables } from './compiler/generated-metadata.ts';
 import { assertGrammarJsonInlineIntegrity } from './compiler/inline-sets.ts';
-import { DiagnosticSink, type CompilerDiagnostic } from './types/diagnostics.ts';
+import { DiagnosticSink, PICK_DIAGNOSTIC_CODES, type CompilerDiagnostic } from './types/diagnostics.ts';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
-import { assertGatePasses, formatCompilerDiagnostics, formatNamingEvents, fromStaleJoinSeams, GrammarDiagnosticError, REFUSED_PORTABLE_CODES } from './compiler/diagnostics/grammar-diagnostics.ts';
+import { assertGatePasses, expectationsInEitherSpelling, FLOORED_PORTABLE_CODES, formatCompilerDiagnostics, formatNamingEvents, fromStaleJoinSeams, GrammarDiagnosticError, REFUSED_PORTABLE_CODES, staleExpectEntries } from './compiler/diagnostics/grammar-diagnostics.ts';
 import { addUnnamedChoiceListener } from './compiler/collect-slots.ts';
 
 import type { NodeMap, RawGrammar } from './compiler/types.ts';
@@ -91,6 +92,24 @@ export interface GenerateConfig {
 	compilation?: Compilation;
 	allowDiagnostics?: ReadonlySet<string>;
 	rederiveJoinSeams?: boolean;
+}
+
+export interface Emitted {
+	readonly text: string;
+	readonly diagnostics: readonly EmitDiagnostic[];
+}
+
+const emitMessage = ({ module, path, slot, message }: EmitDiagnostic): string => `${path === undefined ? module : `${path}${slot === undefined ? '' : `.${slot}`}`}: ${message}`;
+
+export async function emitGenerated<M extends EmitModule>(grammar: string, request: EmitRequest<M>): Promise<Emitted> {
+	const { text, diagnostics } = await emitModule(request);
+	const gaps = diagnostics.filter(({ code }) => code === 'emit-pinned-gap');
+	if (gaps.length > 0) {
+		const blocked = gaps.map((gap): GrammarDiagnostic => ({ scope: 'grammar', grammar, code: gap.code, severity: 'error', canProceed: false, message: emitMessage(gap) }));
+		throw new GrammarDiagnosticError(blocked, blocked);
+	}
+	if (text === undefined) throw new Error(`the emitter of ${request.module} returned no text and reported no pinned gap`);
+	return { text, diagnostics };
 }
 
 export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
@@ -169,6 +188,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			expectTestFailures: raw.expectTestFailures,
 			reparseHosts: raw.reparseHosts,
 			options: raw.options,
+			layout: raw.layout,
 			renderAs: raw.renderAs,
 			joins,
 			diagnostics: compilation.diagnostics
@@ -183,17 +203,28 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 		const vocabularyRecords = routesInput === undefined ? [] : vocabularyDiagnostics(routesInput);
 		assertGatePasses(vocabularyRecords, undefined, cfg.allowDiagnostics);
 		const portable = routesInput === undefined ? undefined : emitPortable(routesInput, nodeMap, emitted.kindEntries, emitted.templates.bodies);
-		const portableModule = portable === undefined ? undefined : await runPinned('portableBuild', portable.emit);
+		const portableModule =
+			portable === undefined
+				? undefined
+				: await emitGenerated(cfg.grammar, { module: 'src/portable/build.ts', file: relative(REPO_ROOT, join(cfg.outputDir, 'portable', 'build.ts')), input: portable.emit });
+		const moduleText = async <M extends EmitModule>(module: M, path: string, input: EmitInputs[M]): Promise<string> =>
+			(await emitGenerated(cfg.grammar, { module, file: relative(REPO_ROOT, join(cfg.outputDir, path)), input })).text;
+		const [descriptor, index, config, reparseHosts] = await Promise.all([
+			moduleText('src/descriptor.ts', 'descriptor.ts', descriptorEmitInput({ grammar: cfg.grammar, nodeMap, portable: portable !== undefined })),
+			moduleText('src/index.ts', 'index.ts', indexEmitInput()),
+			moduleText('vitest.config.ts', join('..', 'vitest.config.ts'), configEmitInput({ grammar: cfg.grammar, stable: isStableGrammar(cfg.grammar) })),
+			emitted.reparseHosts === undefined ? undefined : moduleText('src/reparse-hosts.ts', 'reparse-hosts.ts', emitted.reparseHosts)
+		]);
 		const emitDiagnostics = (portableModule?.diagnostics ?? []).map(
-			({ code, path, slot, message }): GrammarDiagnostic => ({ scope: 'grammar', grammar: cfg.grammar, code, severity: 'warning', canProceed: true, message: `${path}${slot === undefined ? '' : `.${slot}`}: ${message}` })
+			(diagnostic): GrammarDiagnostic => ({ scope: 'grammar', grammar: cfg.grammar, code: diagnostic.code, severity: 'warning', canProceed: true, message: emitMessage(diagnostic) })
 		);
 		const portableDiagnostics = (portable?.pickDiagnostics ?? []).map(
 			({ code, path, kinds, holder, slot, arms, slots, text }): GrammarDiagnostic => ({
 				scope: 'grammar',
 				grammar: cfg.grammar,
 				code,
-				severity: REFUSED_PORTABLE_CODES.has(code) ? 'error' : code === 'portable-narrowing-intersected' ? 'info' : 'warning',
-				canProceed: !REFUSED_PORTABLE_CODES.has(code),
+				severity: REFUSED_PORTABLE_CODES.has(code) || FLOORED_PORTABLE_CODES.has(code) ? 'error' : code === 'portable-narrowing-intersected' ? 'info' : 'warning',
+				canProceed: !REFUSED_PORTABLE_CODES.has(code) && !FLOORED_PORTABLE_CODES.has(code),
 				...(holder === undefined ? {} : { ownerKind: holder }),
 				...(slot === undefined ? {} : { slotName: slot }),
 				message:
@@ -207,6 +238,8 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 									? `${holder}'s slot ${slot}: ${kinds.join(', ')} share the text "${text}", so the text alone does not pick one`
 								: code === 'portable-claim-unplaced'
 									? `${path}: the claim on ${kinds[0]} names no kind the grammar's model has, so nothing reads as ${path} through it`
+								: code === 'portable-kind-unclaimed'
+									? `${path}.${slot}: ${kinds[0]} is seated here${(slots ?? []).length > 1 ? ` and at ${(slots ?? []).length - 1} other routes` : ''}, and no claim or container reads it, so a read of it carries the node`
 								: code === 'portable-kind-armless'
 									? `${path}: ${kinds[0]} reads as a vocabulary path, but no arm builds it${(slots ?? []).length === 0 ? '' : ` (nothing fills ${(slots ?? []).join(', ')})`}, so every read carries it`
 								: code === 'portable-integer-partial'
@@ -214,7 +247,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 								: code === 'portable-value-unshaped'
 									? `${path}: its $value is a number, but ${kinds[0]} has no number shape, so no read or build of it carries one`
 								: code === 'portable-narrowing-intersected'
-									? `${path}.${slot}: each of its kinds holds ${kinds[0]} under a different narrowing, so it takes only what every one admits: ${kinds.slice(1).join(' | ')}`
+									? `${path}.${slot}: each of its kinds holds ${kinds[0]} under a different narrowing, so ${kinds.length === 1 ? 'no node of it fits every one, and it goes in as a structure only' : `it takes only what every one admits: ${kinds.slice(1).join(' | ')}`}`
 								: code === 'portable-presence-unflagged'
 									? `${holder}'s slot ${slot} is a presence slot that a route seats as a slot; only a flag builds a presence slot, so claim it as a flag`
 								: code === 'portable-preset-stepless'
@@ -222,7 +255,8 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 								: `${path}: nothing picks among ${kinds.join(', ')}${holder === undefined ? ', and no holder slot admits them' : ` in ${holder}'s slot ${slot}`}`
 			})
 		);
-		assertGatePasses(portableDiagnostics, undefined, cfg.allowDiagnostics);
+		const stalePortableExpectations = staleExpectEntries(compilation.evaluated, portableDiagnostics, (code) => (PICK_DIAGNOSTIC_CODES as readonly string[]).includes(code));
+		assertGatePasses([...portableDiagnostics, ...stalePortableExpectations], expectationsInEitherSpelling(compilation.evaluated), cfg.allowDiagnostics);
 
 		const rootTypeName = nodeMap.nodes.get(rootKind)?.typeName;
 		if (rootTypeName === undefined) {
@@ -237,22 +271,32 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			);
 		}
 
+		const [renderEngine, api, backend] = await Promise.all([
+			moduleText('src/render-engine.ts', 'render-engine.ts', renderEngineEmitInput({ grammar: cfg.grammar, rootTypeName, rootTreeTypeName })),
+			moduleText(
+				'src/api.ts',
+				'api.ts',
+				apiEmitInput({
+					grammar: cfg.grammar,
+					rootTypeName,
+					rootTreeTypeName,
+					rootKinds: rootKindIds(nodeMap),
+					commentCoercer: defaultTriviaForm(nodeMap)?.coercer,
+					spelledTrivia: spelledTriviaBuilders(nodeMap),
+					portable: portable !== undefined
+				})
+			),
+			moduleText('src/backend.ts', 'backend.ts', backendEmitInput({ grammar: cfg.grammar }))
+		]);
+
 		const result: GeneratedFiles = {
-			renderEngine: emitRenderEngine({ grammar: cfg.grammar, rootTypeName, rootTreeTypeName }),
-			api: emitApi({
-				grammar: cfg.grammar,
-				rootTypeName,
-				rootTreeTypeName,
-				rootKinds: rootKindIds(nodeMap),
-				commentCoercer: defaultTriviaForm(nodeMap)?.coercer,
-				spelledTrivia: spelledTriviaBuilders(nodeMap),
-				portable: portable !== undefined
-			}),
-			backend: emitBackend({ grammar: cfg.grammar }),
+			renderEngine,
+			api,
+			backend,
 			types: emitted.types,
 			typesInternal: emitted.typesInternal,
 			kinds: emitted.kinds,
-			descriptor: emitDescriptor({ grammar: cfg.grammar, nodeMap, portable: portable !== undefined }),
+			descriptor,
 			templates: emitted.templates,
 			factories: emitted.factories,
 			factoriesRecords: emitted.factoriesRecords,
@@ -260,20 +304,20 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			builderNamespaceFiles: emitted.builderNamespaceFiles,
 			wrap: emitted.wrap,
 			utils: emitted.utils,
-			reparseHosts: emitted.reparseHosts,
+			reparseHosts,
 			from: emitted.from,
 			consts: emitted.consts,
 			options: emitted.options,
-			index: emitIndex(),
+			index,
 			tests: emitted.tests,
-			config: emitConfig({ grammar: cfg.grammar, stable: isStableGrammar(cfg.grammar) }),
+			config,
 			nodeModel,
 			portableNodeModel: portable?.nodeModel,
 			portable: portable?.surface,
 			portableTable: portable?.build,
 			portableBuild: portableModule?.text,
 			portableTyped: portable?.typed,
-			emitDiagnostics: [...accessorClassDiagnostics(nodeMap, cfg.grammar, leadEffectsOf(raw.bindingEffects)), ...vocabularyRecords, ...portableDiagnostics, ...emitDiagnostics],
+			emitDiagnostics: [...accessorClassDiagnostics(nodeMap, cfg.grammar, leadEffectsOf(raw.bindingEffects)), ...vocabularyRecords, ...portableDiagnostics, ...stalePortableExpectations, ...emitDiagnostics],
 			is: emitted.is,
 			kindIds: emitKindIdRust({ grammar: cfg.grammar, nodeMap, tight: joins.tight, generatedIdTables }),
 			fieldIds: emitFieldIdRust(cfg.grammar, generatedIdTables),

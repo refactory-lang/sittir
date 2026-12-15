@@ -134,6 +134,7 @@ describe('post-evaluate invariant', () => {
 				'conflicts',
 				'precedences',
 				'word',
+				'wordMatcher',
 				'reserved',
 				// The grammar package's file types, passed to evaluate and stamped on the raw grammar.
 				'fileTypes',
@@ -147,6 +148,7 @@ describe('post-evaluate invariant', () => {
 				// Nested-alias polymorph metadata — populated by alias() in transform.
 				'polymorphVariants',
 				'splitFrom',
+				'clones',
 				'leadFrom',
 				'bindingEffects',
 				// refine() form metadata — populated per ADR-0010 phase 2.
@@ -181,7 +183,12 @@ describe('post-evaluate invariant', () => {
 				// `rules:` entries' reauthored / vocabulary declarations and the
 				// bare bodies — read by the rule-cause diagnostics.
 				'ruleCauses',
+				// The grammar's `layout` declaration — read by the render-module and
+				// options emitters to admit the `width` option.
+				'layout',
 				'undeclaredRules',
+				'reservedCauses',
+				'undeclaredReserved',
 				'whitespaceCollisions',
 				// Every site edit by owner, path and placeholder form — read by the
 				// patch-site labelling and the override census.

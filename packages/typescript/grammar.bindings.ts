@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "fde162fa9d4614ed173739695be33615bf6f6203adb7a685d50d9bd7b41c71d3";
+export const hash = "05547092b727a1aef2ed44e78d70a7c5756271d25bad7bab881b81c1e6affed9";
 
 export const renames = {
 	program: "file",
@@ -145,7 +145,7 @@ export default grammar(
 			import_alias: { "3": field("path") },
 			import_specifier_as: { "0/0": field("type_only") },
 			import_specifier_name: { "0/0": field("type_only") },
-			import_statement: { "3/0": field("attributes") },
+			import_statement: { "1": field("type_only"), "3/0": field("attributes") },
 			instantiation_expression: { "0": field("function") },
 			intersection_type_list: { "0": field("types"), "1/0/1": field("types") },
 			intersection_type_prefix: { "1": field("types"), "2/0/1": field("types") },

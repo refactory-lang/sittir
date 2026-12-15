@@ -488,9 +488,10 @@ re-run disqualifies the same bare symbols the first run did.
  */
 ```
 
-A seq that is a `terminated` separated list (`separatedListBodyInfo`) is
-returned as it is: the whole seq is the list, so the choice after its first
-element is not a set of arms to mint and nothing inside it is hoisted. Without
+A body whose choices are list positions (`choicesAreListPositions`) is
+returned as it is: a `terminated` list, in either spelling or beside elements
+written alone, or a list with a `final` position. The whole body is the list,
+so its choices are not sets of arms to mint and nothing inside it is hoisted. Without
 this the arm holding the further elements would become a kind of its own and
 the list would be split across two nodes.
 
@@ -1675,6 +1676,8 @@ literal text of a keyword-shaped rule body (STRING, TOKEN- or prec-wrapped).
  */
 ```
 
+It compares every fact the separator carries: its flanks, `terminated`, and the kinds `finalKinds` and `singleElementNoTrailingKinds` name, in order. Two lists that differ in only one of those are different lists.
+
 ### `packages/codegen/src/dsl/rule-patterns.ts::rulesEqual`
 
 ```text
@@ -2626,9 +2629,10 @@ itself a CHOICE, which `visit` recurses into so only the innermost arms are
 labelled. A choice with fewer than two non-blank members is walked but not
 labelled. A bare SYMBOL naming a hoisted choice-holding rule is labelled as
 a stand-in for that choice (`isHoistedChoiceGroup`); `SLOT_BOUNDARIES` stop
-the walk. A seq that is a `terminated` list (`separatedListBodyInfo`) is not
-entered: the choice after its first element is the list's own spelling, not a
-set of variants. The label is `labelOf(owner, armDisplayOf(core), <owner is in
+the walk. A body whose choices are list positions (`choicesAreListPositions`) is not
+entered, and this is asked before a choice is labelled: a terminated list's
+choices and a final position are the list's own spelling, not sets of
+variants. The label is `labelOf(owner, armDisplayOf(core), <owner is in
 supertypeOwners>)`, written and recorded by `withAutomaticLabel`.
 
 ### `packages/codegen/src/dsl/automatic-variants.ts::stampAutomaticVariants`
@@ -3977,6 +3981,9 @@ grammar's parser keeps the spelling its upstream wrote:
 
 `flatMembers` is the body's members as written.
 
+A `tail` list may instead end in a required last position that takes a kind
+of its own, with an optional separator after it (`final`).
+
 ### `packages/codegen/src/dsl/rule-patterns.ts::SeparatedListBodyInfo::element`
 
 ```text
@@ -3999,8 +4006,9 @@ grammar's parser keeps the spelling its upstream wrote:
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::isInlineSafe`
 
-A seq that is a `terminated` separated list (`separatedListBodyInfo`) is never
-inline-safe. Its last member is an optional ELEMENT, not an optional
+A body whose choices are list positions (`choicesAreListPositions`: a
+`terminated` list, or one with a `final` position) is never inline-safe. A
+terminated list's last member is an optional ELEMENT, not an optional
 separator, so the separator-flank test (`seqHasGenuineSeparatorVariability`)
 does not see that the list carries per-instance data (whether the last element
 has its separator); asking the form directly does. This is what makes
@@ -4089,6 +4097,14 @@ or after the last, and whether it is `mandatory` or `optional`), and `carrier`
 (the nested seq the list was written as, when it was). Link builds its
 canonical repeat from these (`separatedListAt`); the `terminated` form sets
 none of them.
+
+Two readings say what a list's positions add beyond one element kind. A
+`tail` list whose last element is required and takes a kind the repeated
+element does not, `[repeat(seq(elem, sep)), choice(elem, …), optional(sep)?]`,
+carries that last position as `final` and the kinds only it takes as
+`finalKinds` (`finalKindsOf`). A choice of a terminated list and elements
+written alone, `choice(<terminated>, $.rest)`, is that terminated list with
+`singleElementNoTrailingKinds` naming them (`terminatedBesideLoneElements`).
 
 #### body
 
@@ -6245,6 +6261,10 @@ Token rules grouped by body (`tokenBodyKey`), in the order given: for each body,
 
 Rewrites each alias to a word display (`wordDisplaysOf`) to the word itself, a keyword arm to `alias('<keyword>', <word>)`, so the parser issues the word at those sites. Only a choice holding a site it rewrote drops an equal arm.
 
+### `packages/codegen/src/dsl/rule-transforms.ts::shownDisplaysOf`
+
+Each symbol mapped to the displays the rules show it as: the value of every named alias site whose content is that symbol. `displayFamiliesOf` reads it to decide whether a copy's display is one its source is shown as. It counts every site, declared or not, unlike `unaliasOverloadedDisplays`, which collects only the sites no family declares.
+
 ### `packages/codegen/src/dsl/builders.ts::collapsedInto`
 
 A wrapper that collapses into its one survivor: a sequence of one member, or a choice whose one non-blank arm became optional. The wrapper's attributes merge onto the survivor by the composition rules every collapse uses: `rule-attrs.ts::withAttrsFrom`'s absent-only transfer for the identity and flag attributes, and the multiplicity lattice for the composing one (`withWrapperMultiplicity`), so a survivor `optional` inside an `array` sequence is `array`. The one collapse for `buildSeq` and simplify's sequence and choice collapses (`compiler/simplify.ts::collapseSingleMemberSeq`, `simplifySeqRule`, `simplifyChoiceRule`).
@@ -6903,7 +6923,8 @@ The distinct upstream sources of a resolution: the last name of each source chai
 ### `packages/codegen/src/dsl/layer-record.ts::LayerRecords`
 
 The records that cross layers beside the rules, under the names the evaluated grammar gives them: options and labels,
-groups, render-as, visible externals, reparse hosts, refine forms, rule causes and undeclared rules, patch sites,
+groups, render-as, visible externals, reparse hosts, refine forms, rule causes and undeclared rules, the reserved
+sets' causes and undeclared sets, patch sites,
 external roles, the expectations, protected rule names, whitespace collisions and body-pattern zero matches. A
 layer's inherited records pass through `rewriteInherited`, and its own merge over them (`mergedRecords`).
 `RECORD_RENAMES` gives every key its treatment under a kind rename.
@@ -7085,7 +7106,7 @@ Fills the options from a pass's output: `name` when the config gives none, its l
 ### `packages/codegen/src/dsl/layer.ts::enrichFixpoint`
 
 Runs enrich once over a layer's result, with the sidecars of the base it completed (`enrich.ts::withEnrichSidecarsOf`)
-and the display families an effect log declares (`verbs/effects.ts::displayFamiliesOf`), and names every rule enrich
+and the display families the layer's effect log declares (`verbs/effects.ts::displayFamiliesOf`) over the displays its rules show each rule as (`rule-transforms.ts::shownDisplaysOf`), and names every rule enrich
 would add, remove or change, sorted, with the fields enrich adds to them (`fieldsAddedTo`), so the diagnostic can name the
 field the author must write (`fixpointProposal`). A merge a layer declared therefore passes. The result is the `LayerFixpoint`: the checked run, which the layer above
 takes as its base, and the `layer-not-enrich-fixpoint` naming those rules at the layer's depth, or none.
@@ -7160,7 +7181,7 @@ base it completed. Each whole copy wire made joins the supertype and inline list
 
 ### `packages/codegen/src/dsl/layer.ts::departsFromBase`
 
-Whether a layer departs from its base: its config declares a `rules:` entry or an `edits:` entry. Only a departing
+Whether a layer departs from its base: its config declares a `rules:` entry, a `reserved:` set or an `edits:` entry. Only a departing
 layer has hand-authored departures to judge, so only the first one records the stage bases
 (`layer-record.ts::StageBases`) evaluate judges them against.
 
@@ -8096,7 +8117,7 @@ The evaluated grammar of a layer's file: what it exports (`importedGrammar`) thr
 The evaluated grammar of a `grammar()` result: what the runtime built, with what the top layer's record carries
 (`dsl/layer-record.ts::layerRecordOf`). The records become the grammar's keys, and the render bodies join its rules
 (`withRecords`). The record's automatic-variant record becomes the grammar's, and the stages are evaluated from its
-stage bases (`evaluatedStages`). An inheriting layer's projections (`splitFrom`, `leadFrom`, `renamedFrom` and
+stage bases (`evaluatedStages`). An inheriting layer's projections (`splitFrom`, `clones`, `leadFrom`, `renamedFrom` and
 `bindingEffects`) are spread onto it. The dead enrich mints become `orphanedSyntheticGroups`, the conflict-derivation
 records `derivationRecords`, the text-token names `textTokens`, and the diagnostics the layer passes recorded
 `layerDiagnostics`, which leave out a generated layer's fixpoint check (`generatedLayerDiagnostics`). A grammar no layer pass completed (an upstream `grammar.js`) carries none of them, and comes back
@@ -8529,11 +8550,16 @@ Promotes a reference to a hidden separated-list rule and records the rewrite as 
 
 ### `packages/codegen/src/dsl/enrich.ts::getEnrichWordMatcher`
 
-Reads the word matcher an evaluated grammar carries under `ENRICH_WORD_MATCHER_KEY`. It is `undefined` when the value is not an object, or when the grammar carries no matcher.
+Reads the word matcher `enrich`'s result carries under `ENRICH_WORD_MATCHER_KEY`. It is `undefined` when the value is
+not an object, or carries no matcher, as every evaluated grammar does.
 
 ### `packages/codegen/src/dsl/enrich.ts::ENRICH_WORD_MATCHER_KEY`
 
-The key under which an evaluated grammar carries its word matcher: `'__enrichedWordMatcher__'`.
+The key under which `enrich`'s result carries the word matcher enrich compiled from the base it receives:
+`'__enrichedWordMatcher__'`. It is not enumerable, so a spread of the grammar drops it, and no evaluated grammar or
+stage carries it. The grammar's own matcher is `compiler/types.ts::RawGrammar::wordMatcher`, which `canonicalGrammar`
+compiles from the authored rules. The two are separate facts, the base's word rule and the authored grammar's, which
+the config may reauthor; the word-matcher pin test reads this key to hold them equal.
 
 ### `packages/codegen/src/dsl/enrich.ts::isEligibleFieldReferent`
 
@@ -8713,7 +8739,7 @@ The empty choices within each unreachable enrich mint a layer blanks (`annotatio
 
 ### `packages/codegen/src/dsl/layer.ts::withoutDeadSources`
 
-The projections without the split of a copy the layer reaches whose source is a rule of the layer that it no longer reaches. That copy becomes its own base (`automatic-variants.ts::copyBaseOf`), for the labels the layer stamps and for every later reader of `splitFrom`, so nothing names a rule the grammar drops. A copy the layer does not reach keeps its split, since nothing reads it, and so does a source the layer's rules do not hold, a name a rename moved.
+The projections without the split of a copy the layer reaches whose source is a rule of the layer that it no longer reaches. That copy becomes its own base (`automatic-variants.ts::copyBaseOf`), for the labels the layer stamps and for every later reader of `splitFrom`, so nothing names a rule the grammar drops. A copy the layer does not reach keeps its split, since nothing reads it, and so does a source the layer's rules do not hold, a name a rename moved. A clone stays in `clones` only while its split stays.
 
 ### `packages/codegen/src/dsl/layer-record.ts::LayerFixpoint::checked`
 
@@ -9029,7 +9055,7 @@ One step of a split.
 
 ### `packages/codegen/src/dsl/bind.ts::fieldHoldsOnly`
 
-Whether every site of the named field, reached through the owner's transparent hidden rules, holds only the wrap target or blank. A field wrap around content that holds anything else is refused.
+Whether every site of the named field, reached through the owner's transparent hidden rules, holds only the wrap target or blank, looking through choices, sequences, precedences, fields and the evaluated grammar's optional, which tree-sitter writes as a choice with a blank. A flag capture renames its field only where this holds, so a field authored over `optional('type')` takes the name of the flag that captures `"type"`. A field wrap around content that holds anything else is refused.
 
 ### `packages/codegen/src/dsl/rule-attrs.ts::reownRuleIds`
 
@@ -9141,6 +9167,38 @@ The member indices of the empty choices (`isEmptyChoice`) that `optionalContentO
 ### `packages/codegen/src/dsl/rule-patterns.ts::canonicalRuleForm`
 
 The nested form `ruleKey` serializes: type, name, value, named flag, separator fact and children, from the fields both runtimes agree on. A blank arm (`isBlankArm`: `BLANK` or an empty `seq()`) is one `BLANK` form, and a choice with a blank arm is the `OPTIONAL` form over its other arms (`optionalContentOf` with `isBlankArm`), so the two spellings of an optional key alike. An empty `choice()` is neither: it keys as the `CHOICE` it is, and a choice holding one is not read as an optional. Tree-sitter reads an empty choice as matching nothing, so a pass that shares or replaces a body by its key (a clause-hoist or group mint, a `groups:` pattern, a list fold, `lead`) never takes a body holding `choice()` for one holding `blank()`. After the compile boundary every blank is an empty `CHOICE`, so the compile side's keys do not change.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::SeparatedListBodyInfo::final`
+
+The last position of a `tail` list when it is required and takes a kind the repeated element does not: `[repeat(seq(elem, sep)), choice(elem, …), optional(sep)?]`, python's `{"k": v, **rest}`. Link lowers the list's element as this rule, so any element reads as any kind the list holds, and stamps the kinds only it takes (`finalKinds`) for the element slot's final seat.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::SeparatedListBodyInfo::finalKinds`
+
+The kinds only the `final` position takes: each of its arms that is not the repeated element (or one of the element's arms), each a visible symbol (`finalKindsOf`). A last position that adds no kind, or adds a hidden symbol or a literal, is not this form, so the body is read as it was before: no list.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::SeparatedListBodyInfo::singleElementNoTrailingKinds`
+
+The kinds a `terminated` list writes alone with no separator after them: the body is a choice of the terminated list and those arms, each a visible symbol the list's element admits (`admitsSymbol`), as rust's `choice(<tuple form>, $.remaining_field_pattern)` makes `(..)` a one-element tuple. A choice whose other arm is no element kind is not a list. Link stamps it on the list's separator.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::visibleSymbolOf`
+
+The kind a visible symbol reference names (`refKind`), through precedence wrappers; undefined for an alias, a hidden symbol or a literal. The list readings name a kind only by a reference the slot derivation stores under that kind's own name.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::admitsSymbol`
+
+Whether a list element admits the visible symbol `name`: through fields, precedence wrappers and choice arms, and into a hidden rule or a supertype by its body (`SymbolSource.rules`), each followed once. A visible symbol other than `name` is another kind and admits nothing more.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::finalKindsOf`
+
+The kinds a last position adds to a list's repeated element: the last position is a choice holding the element (each of the element's arms, when the element is a choice), and every other arm is a visible symbol (`visibleSymbolOf`). Undefined when it adds none or adds anything else.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::terminatedBesideLoneElements`
+
+Reads a choice of one terminated list (`terminatedListOf`) and elements written alone as that list: its own reading, with `singleElementNoTrailingKinds` naming the other arms. Each other arm must be a visible symbol the list's element admits; otherwise the choice is no list. `separatedListBodyInfo` tries it first, so enrich and link read the choice the same way.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::choicesAreListPositions`
+
+Whether a list reading's choices are positions of the list itself rather than arms to choose between: a `terminated` list (its choice spelling, and a choice of it beside elements written alone) and a list with a `final` position. Enrich mints no arm and labels no variant inside such a body (`enrich.ts::applyClauseHoist`, `automatic-variants.ts::stampRuleVariants`), and an optional one is never inline-safe (`isInlineSafe`), so it hoists as a list kind of its own. Link recognizes the body as written and lowers it to one list.
 
 ### `packages/codegen/src/dsl/symbol-table.ts::CEnumEntry`
 

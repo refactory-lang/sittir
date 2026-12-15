@@ -13,10 +13,12 @@ import { coerceToComment } from './factories/coerce.js';
 import { RENDER_MODULE_HASH } from './hash.js';
 import { createRenderEngine, type ProgramRoot } from './render-engine.js';
 import { wrapNode, hydrate, nativeSlots, type ProgramTree } from './wrap.js';
-
 export interface ScmAPI extends LanguageAPI {
 	readonly name: 'scm';
-	readonly build: { readonly default: typeof looseIr; readonly strict: typeof strictIr };
+	readonly build: {
+		readonly default: typeof looseIr;
+		readonly strict: typeof strictIr;
+	};
 	readonly is: typeof is;
 	readonly kinds: typeof TSKindId;
 	readonly types: KindTypes<TypeKeyOf, NamespaceMap>;

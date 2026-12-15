@@ -1,5 +1,5 @@
 import { describe, expectTypeOf, it } from 'vitest';
-import type { BoundOf, HoldsSource, HoldsTree, ParsedOf, SlotHint, ListSlotHint, ListViewHint, NodeMethods, WithNode } from '../src/index.ts';
+import type { BoundOf, FoldRead, HoldsSource, HoldsTree, ParsedOf, SlotHint, ListSlotHint, ListViewHint, NodeMethods, WithNode } from '../src/index.ts';
 
 const enum K {
 	Fn = 1,
@@ -158,5 +158,15 @@ describe('BoundOf / ParsedOf', () => {
 	});
 	it('Bound $with returns Bound', () => {
 		expectTypeOf(bound.$with.params(built).params()).toEqualTypeOf<Params.Bound>();
+	});
+});
+
+describe('FoldRead', () => {
+	it('reads a list item by item, as a list that is not written to', () => {
+		expectTypeOf<FoldRead<[Param, 'super'], { readonly super: K.Kw }, never>>().toEqualTypeOf<readonly [Param, K.Kw]>();
+		expectTypeOf<FoldRead<Param[], {}, never>>().toEqualTypeOf<readonly Param[]>();
+	});
+	it('reads a left-out list as left out', () => {
+		expectTypeOf<FoldRead<Param[] | undefined, {}, never>>().toEqualTypeOf<readonly Param[] | undefined>();
 	});
 });

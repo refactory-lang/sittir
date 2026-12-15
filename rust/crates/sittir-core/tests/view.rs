@@ -8,7 +8,8 @@ use sittir_core::KindId;
 use sittir_core::render::{render_to_string, Render, RenderResult, RenderSink, WhitespaceTable};
 use sittir_core::options::{ResolvedOptions, SiteSpec};
 use sittir_core::spacing::{SpacingWriter, WordMatcher};
-use sittir_core::view::{ListView, View, NO_ITEMS};
+use sittir_core::output::{GapFacts, ListPlace, Output};
+use sittir_core::view::{ListView, SeparatorSpacing, View, NO_ITEMS};
 use sittir_core::SlotValue;
 
 const TIGHT: KindId = KindId(1);
@@ -49,14 +50,14 @@ fn rt_with_sites(value: &dyn Render) -> String {
         sites: SITES,
         ..ResolvedOptions::default()
     };
-    let mut out = String::new();
+    let mut out = Vec::new();
     let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident())
         .with_table(&TABLE)
         .with_indent("    ")
         .with_options(&options);
     value.render(&mut w).unwrap();
     w.finish().unwrap();
-    out
+    String::from_utf8(out).unwrap()
 }
 
 struct Word(&'static str);
@@ -132,6 +133,10 @@ fn presence_follows_the_slot_shape() {
     assert!(!list(&[], TIGHT, "", TIGHT, false, false).is_present());
 }
 
+fn stamped(kind: KindId) -> SeparatorSpacing {
+    SeparatorSpacing { stamped: Some(kind), site: None }
+}
+
 fn list<'a>(
     items: &'a [SlotValue<Word>],
     before: KindId,
@@ -143,11 +148,11 @@ fn list<'a>(
     ListView {
         items,
         template: "{}",
-        before,
+        before: stamped(before),
         token,
-        after,
+        after: stamped(after),
         leading,
-        trailing,
+        trailing: if trailing { sittir_core::view::Trailing::Always } else { sittir_core::view::Trailing::No },
         head: None,
         tail: None,
         units: None,
@@ -212,11 +217,11 @@ fn an_empty_list_writes_nothing_even_with_flanks_head_tail_and_template() {
     let view = ListView {
         items: &items,
         template: "in{}",
-        before: TIGHT,
+        before: stamped(TIGHT),
         token: ",",
-        after: SPACE,
+        after: stamped(SPACE),
         leading: true,
-        trailing: true,
+        trailing: sittir_core::view::Trailing::Always,
         head: Some(sittir_core::types::SiteId(0)),
         tail: Some(sittir_core::types::SiteId(1)),
         units: None,
@@ -226,11 +231,11 @@ fn an_empty_list_writes_nothing_even_with_flanks_head_tail_and_template() {
     let none = ListView {
         items: NO_ITEMS,
         template: "in{}",
-        before: TIGHT,
+        before: stamped(TIGHT),
         token: ",",
-        after: TIGHT,
+        after: stamped(TIGHT),
         leading: false,
-        trailing: false,
+        trailing: sittir_core::view::Trailing::No,
         head: None,
         tail: None,
         units: None,
@@ -245,11 +250,11 @@ fn template_is_outside_head_and_tail() {
     let view = ListView {
         items: &items,
         template: "{{{}}}",
-        before: TIGHT,
+        before: stamped(TIGHT),
         token: ",",
-        after: TIGHT,
+        after: stamped(TIGHT),
         leading: false,
-        trailing: false,
+        trailing: sittir_core::view::Trailing::No,
         head: Some(sittir_core::types::SiteId(0)),
         tail: Some(sittir_core::types::SiteId(1)),
         units: None,
@@ -264,11 +269,11 @@ fn optional_elements_still_take_separators() {
     let view = ListView {
         items: &items,
         template: "{}",
-        before: TIGHT,
+        before: stamped(TIGHT),
         token: ",",
-        after: TIGHT,
+        after: stamped(TIGHT),
         leading: false,
-        trailing: false,
+        trailing: sittir_core::view::Trailing::No,
         head: None,
         tail: None,
         units: None,
@@ -302,11 +307,11 @@ fn spelled_list<L: sittir_core::view::SlotItems>(items: L) -> ListView<'static, 
     ListView {
         items,
         template: "[{}]",
-        before: TIGHT,
+        before: stamped(TIGHT),
         token: ",",
-        after: SPACE,
+        after: stamped(SPACE),
         leading: false,
-        trailing: true,
+        trailing: sittir_core::view::Trailing::Always,
         head: None,
         tail: None,
         units: None,
@@ -320,4 +325,72 @@ fn a_list_over_items_made_on_demand_renders_as_over_a_slice() {
     assert_eq!(rt(&spelled_list(Spelled(&["a", "b", "c"]))), rt(&spelled_list(&slice)));
     assert_eq!(rt(&spelled_list(Spelled(&["a", "b", "c"]))), "[a, b, c,]");
     assert_eq!(rt(&spelled_list(Spelled(&[]))), "");
+}
+
+#[test]
+fn a_separator_with_no_stamp_resolves_its_site_and_a_stamped_one_keeps_its_arm() {
+    let items = [node("a"), node("b")];
+    let site = Some(sittir_core::types::SiteId(0));
+    let unset = ListView { after: SeparatorSpacing { stamped: None, site }, ..list(&items, TIGHT, ",", SPACE, false, false) };
+    assert_eq!(rt_with_sites(&unset), "a,\nb");
+    let set = ListView { after: SeparatorSpacing { stamped: Some(SPACE), site }, ..unset };
+    assert_eq!(rt_with_sites(&set), "a, b");
+}
+
+#[derive(Default)]
+struct Calls(Vec<String>, Vec<bool>);
+
+impl Output for Calls {
+    const LAYS_OUT: bool = true;
+    fn text(&mut self, s: &[u8]) {
+        self.0.push(String::from_utf8_lossy(s).into_owned());
+    }
+    fn gap(&mut self, _: &[u8], facts: GapFacts) {
+        self.1.push(facts.explicit);
+    }
+    fn indent(&mut self, _: &str, _: usize) {}
+    fn list_open(&mut self) {
+        self.0.push("open".to_string());
+    }
+    fn list_gap(&mut self, place: ListPlace, _: bool) {
+        self.0.push(format!("{place:?}"));
+    }
+    fn list_close(&mut self) {
+        self.0.push("close".to_string());
+    }
+    fn trailing_if_broken(&mut self, _: &str, _: bool) {}
+    fn finish(&mut self) {}
+}
+
+#[test]
+fn a_list_reports_where_it_opens_separates_and_closes() {
+    let items = [node("a"), node("b")];
+    let mut out = Calls::default();
+    let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(&TABLE);
+    ListView { template: "({})", ..list(&items, TIGHT, ",", SPACE, false, false) }.render(&mut w).unwrap();
+    w.finish().unwrap();
+    assert_eq!(out.0, ["(", "open", "Head", "a", ",", "AfterSeparator", "b", "Tail", "close", ")"]);
+}
+
+#[test]
+fn a_gap_is_explicit_when_its_arm_was_named_or_stamped() {
+    static SITES: &[SiteSpec] = &[SiteSpec { default_arm: SPACE, strength: SeamStrength::Declared }];
+    let items = [node("a"), node("b")];
+    let explicit = |after: SeparatorSpacing, options: &ResolvedOptions| {
+        let mut out = Calls::default();
+        let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(&TABLE).with_options(options);
+        ListView { after, before: SeparatorSpacing { stamped: None, site: None }, ..list(&items, TIGHT, ",", SPACE, false, false) }
+            .render(&mut w)
+            .unwrap();
+        w.finish().unwrap();
+        out.1
+    };
+    let defaults = ResolvedOptions { spacing: ResolvedOptions::default_spacing(SITES), sites: SITES, ..ResolvedOptions::default() };
+    let mut named = defaults.clone();
+    named.set_arm(sittir_core::types::SiteId(0), SPACE);
+    let site = SeparatorSpacing { stamped: None, site: Some(sittir_core::types::SiteId(0)) };
+    let stamped = SeparatorSpacing { stamped: Some(SPACE), site: site.site };
+    assert_eq!(explicit(site, &defaults), [false]);
+    assert_eq!(explicit(site, &named), [true]);
+    assert_eq!(explicit(stamped, &defaults), [true]);
 }

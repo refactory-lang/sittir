@@ -65,6 +65,7 @@ pub struct ArmSite {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[allow(unpredictable_function_pointer_comparisons, reason = "options compare equal in tests, where one grammar's tables are one function")]
 pub struct ResolvedOptions {
     /// Per spacing site, in generated site order: the resolved arm and the strength it writes at.
     pub spacing: Vec<crate::slot::SeamArm>,
@@ -74,13 +75,17 @@ pub struct ResolvedOptions {
     pub indent: String,
     /// The spelling every line break of a render takes.
     pub newline: String,
+    /// The columns a line is kept within by breaking lists; unset breaks none.
+    pub width: Option<u32>,
     /// The edge rows of the kinds that own edge seams.
     pub edges: &'static [EdgeSite],
     /// Per kind id, its row in `edges`, if it owns one.
     pub edge_rows: &'static [Option<EdgeRow>],
     /// Per spacing site, in vector order: the arm its table holds by default and the strength that default carries.
     pub sites: &'static [SiteSpec],
-    /// Per kind id, the kind's flags (`KIND_ANON`, `KIND_LINE_TERMINATED`, `KIND_LINE_BREAK_TERMINATED`, `KIND_ROOT`, `KindFlags::JOINS_NEXT`, `KindFlags::TERMINATOR_ONLY`).
+    /// The arms a site admits.
+    pub allowed: fn(SiteId) -> &'static [KindId],
+    /// Per kind id, the kind's flags (`KindFlags`).
     pub kind_flags: &'static [KindFlags],
     /// Per kind id of a wrapper, the way its seat passes through to the node
     /// it holds; none for any other kind (`prepare::SeatSlot`).
@@ -96,7 +101,7 @@ pub struct ResolvedOptions {
 
 impl HeapBytes for ResolvedOptions {
     fn heap_bytes(&self) -> usize {
-        let Self { spacing, delimiter, indent, newline, edges, edge_rows, sites, kind_flags, seat_wrappers, separator_sites, token_seams } = self;
+        let Self { spacing, delimiter, indent, newline, width: _, edges, edge_rows, sites, allowed: _, kind_flags, seat_wrappers, separator_sites, token_seams } = self;
         spacing.heap_bytes()
             + delimiter.heap_bytes()
             + indent.heap_bytes()
@@ -135,9 +140,11 @@ impl KindFlags {
     /// its span leaves out, and is not the end of an enclosing kind that does:
     /// the node written after it starts a new line.
     pub const LINE_BREAK_TERMINATED: Self = Self(1 << 2);
-    /// The grammar's root kind: its edges are the render's own flanks, written
-    /// at the start and the end of a render instead of dropped there.
-    pub const ROOT: Self = Self(1 << 3);
+    /// A kind whose node is one token, its own text, whether built or read (a
+    /// text leaf or an interior kind): what the parser nests inside it is
+    /// part of that token, so a query walk returns the node but does not
+    /// enter it.
+    pub const OWN_TEXT: Self = Self(1 << 3);
     /// A kind whose last token can join the token written after it into a
     /// third token: some grammar position that can end the kind holds a
     /// derived `next` bit (`render::JoinArm::next`). A slice of the kind
@@ -147,24 +154,6 @@ impl KindFlags {
     /// of its list ends with (an empty statement): no line break goes
     /// before it, whatever the options' arm for the list's gaps.
     pub const TERMINATOR_ONLY: Self = Self(1 << 5);
-    /// The grammar root's edge before it is a flank only: written at the
-    /// start of a render, and nothing where a node of the root kind meets
-    /// the token before it inside another node, since a space there would
-    /// change the parse.
-    pub const FLANK_BEFORE: Self = Self(1 << 6);
-    /// The grammar root's edge after it is a flank only: written at the end
-    /// of a render, and nothing where a node of the root kind meets the
-    /// token after it inside another node.
-    pub const FLANK_AFTER: Self = Self(1 << 7);
-
-    /// The flag that makes a kind's edge on `side` a flank only.
-    #[must_use]
-    pub const fn flank(side: Side) -> Self {
-        match side {
-            Side::Before => Self::FLANK_BEFORE,
-            Side::After => Self::FLANK_AFTER,
-        }
-    }
 
     /// Whether the set holds any flag of `other`.
     #[must_use]
@@ -255,9 +244,11 @@ impl Default for ResolvedOptions {
             delimiter: Vec::new(),
             indent: String::new(),
             newline: "\n".to_string(),
+            width: None,
             edges: &[],
             edge_rows: &[],
             sites: &[],
+            allowed: |_| &[],
             kind_flags: &[],
             seat_wrappers: &[],
             separator_sites: &[],
@@ -310,11 +301,17 @@ impl ResolvedOptions {
         self.delimiter[site.index()]
     }
 
-    /// Resolve `site` to an arm an options object names. A named arm writes at
-    /// declared strength even when it is the site's default: the caller chose
-    /// it, so it must win a seam merge the default would lose.
+    /// Resolve `site` to an arm an options object names. A named arm weighs as
+    /// a declared one even when it is the site's default: the caller chose it,
+    /// so it must win a seam merge the default would lose.
     pub fn set_arm(&mut self, site: SiteId, arm: KindId) {
-        self.spacing[site.index()] = crate::slot::SeamArm { arm, strength: crate::spacing::SeamStrength::Declared };
+        self.spacing[site.index()] = crate::slot::SeamArm { arm, strength: crate::spacing::SeamStrength::Named };
+    }
+
+    /// Whether an engine or per-call options object named `site`.
+    #[must_use]
+    pub fn is_named(&self, site: SiteId) -> bool {
+        self.spacing.get(site.index()).is_some_and(|arm| arm.strength == crate::spacing::SeamStrength::Named)
     }
 
     /// What one side of a kind's edge writes: the stamp when one is set (at its
@@ -353,7 +350,11 @@ impl ResolvedOptions {
         let site = site.index();
         match stamped {
             Some(EdgeArm { arm, strength: Some(strength) }) => crate::slot::SeamArm { arm, strength },
-            Some(EdgeArm { arm, strength: None }) => self.sites[site].seam(arm),
+            Some(EdgeArm { arm, strength: None }) => {
+                let seam = self.sites[site].seam(arm);
+                let strength = if seam.strength == crate::spacing::SeamStrength::Declared { crate::spacing::SeamStrength::Named } else { seam.strength };
+                crate::slot::SeamArm { arm, strength }
+            }
             None => self.spacing[site],
         }
     }
@@ -450,6 +451,8 @@ pub struct OptionTables {
     /// `_newline` whitespace member. Empty when the grammar admits no
     /// `_newline`, and then `newline` is not an option.
     pub newline_arms: &'static [&'static str],
+    /// Whether the grammar's lists may break by width.
+    pub width: bool,
 }
 
 /// A grammar's option tables, named by a marker type.
@@ -476,6 +479,7 @@ pub const LAYOUT_KEY: &str = "layout";
 pub struct Options<S> {
     pub indent: Option<String>,
     pub newline: Option<String>,
+    pub width: Option<u32>,
     pub spacing: Vec<(SiteRef<SiteId>, u32)>,
     pub delimiter: Vec<(SiteRef<FlankId>, u32)>,
     sites: ::std::marker::PhantomData<S>,
@@ -486,6 +490,7 @@ impl<S: OptionSites> Options<S> {
         let mut options = Self {
             indent: None,
             newline: None,
+            width: None,
             spacing: Vec::new(),
             delimiter: Vec::new(),
             sites: ::std::marker::PhantomData,
@@ -495,8 +500,8 @@ impl<S: OptionSites> Options<S> {
         Ok(options)
     }
 
-    /// The `layout` group: the settings of the whole render, `indent` and
-    /// `newline`, each only where the grammar admits it.
+    /// The `layout` group: the settings of the whole render, `indent`,
+    /// `newline` and `width`, each only where the grammar admits it.
     fn read_layout<O: OptionObject>(&mut self, obj: &O) -> Result<(), String> {
         let tables = S::TABLES;
         if !Self::has_layout() {
@@ -507,6 +512,12 @@ impl<S: OptionSites> Options<S> {
             match key.as_str() {
                 "indent" if !tables.indent_chars.is_empty() => self.indent = layout.string(&key)?,
                 "newline" if !tables.newline_arms.is_empty() => self.newline = layout.string(&key)?,
+                "width" if tables.width => {
+                    self.width = layout.number(&key)?;
+                    if self.width == Some(0) {
+                        return Err(format!("options: {LAYOUT_KEY}/width is not a positive column count"));
+                    }
+                }
                 _ => return Err(format!("options: unknown key {LAYOUT_KEY}/{key}")),
             }
         }
@@ -514,7 +525,7 @@ impl<S: OptionSites> Options<S> {
     }
 
     fn has_layout() -> bool {
-        !S::TABLES.indent_chars.is_empty() || !S::TABLES.newline_arms.is_empty()
+        !S::TABLES.indent_chars.is_empty() || !S::TABLES.newline_arms.is_empty() || S::TABLES.width
     }
 
     fn read_level<O: OptionObject>(&mut self, obj: &O, nodes: &'static [AddressNode], at: &str) -> Result<(), String> {
@@ -572,6 +583,7 @@ impl<S: OptionSites> Options<S> {
             }
             table.newline.clone_from(newline);
         }
+        table.width = self.width.or(table.width);
         for (site, value) in &self.spacing {
             let allowed = (tables.allowed)(site.site);
             match u16::try_from(*value).map(KindId) {
@@ -757,7 +769,7 @@ impl InferredOptions {
             .into_iter()
             .filter_map(|(site, ws)| {
                 let site = site?;
-                let arm = crate::classify::classify_whitespace(ws, (tables.allowed)(site), whitespace)?;
+                let arm = crate::classify::classify_whitespace(ws.as_bytes(), (tables.allowed)(site), whitespace)?;
                 (arm != base.spacing[site.index()].arm).then_some((site, arm))
             })
             .collect();
@@ -772,7 +784,7 @@ impl InferredOptions {
             table.indent.clone_from(indent);
         }
         for &(site, arm) in &self.edges {
-            table.set_arm(site, arm);
+            table.spacing[site.index()] = crate::slot::SeamArm { arm, strength: crate::spacing::SeamStrength::Declared };
         }
         table
     }

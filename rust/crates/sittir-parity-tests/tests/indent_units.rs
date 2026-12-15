@@ -18,7 +18,7 @@ fn units_hold_no_line_break<G: EngineGrammar + Copy>(name: &str, grammar: G, opt
     let inferred = fixture_sources(name).iter().filter_map(|source| sittir_core::options::indent_unit(source)).collect::<Vec<_>>();
     let units = [vec![options().indent], inferred].concat();
     for unit in &units {
-        let _ = SpacingWriter::new(&mut String::new(), WordMatcher::default_ident()).with_indent(unit);
+        let _ = SpacingWriter::new(&mut Vec::new(), WordMatcher::default_ident()).with_indent(unit);
         assert!(!unit.contains(['\n', '\r']), "{name}: the indentation unit {unit:?} holds a line break");
     }
     units.len()

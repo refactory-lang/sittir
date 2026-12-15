@@ -12,10 +12,12 @@ import { querySlots, structure, triviaFacts } from './utils.js';
 import { RENDER_MODULE_HASH } from './hash.js';
 import { createRenderEngine, type PatternRoot } from './render-engine.js';
 import { wrapNode, hydrate, nativeSlots, type PatternTree } from './wrap.js';
-
 export interface RegexAPI extends LanguageAPI {
 	readonly name: 'regex';
-	readonly build: { readonly default: typeof looseIr; readonly strict: typeof strictIr };
+	readonly build: {
+		readonly default: typeof looseIr;
+		readonly strict: typeof strictIr;
+	};
 	readonly is: typeof is;
 	readonly kinds: typeof TSKindId;
 	readonly types: KindTypes<TypeKeyOf, NamespaceMap>;

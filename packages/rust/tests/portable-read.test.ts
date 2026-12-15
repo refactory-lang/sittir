@@ -28,12 +28,13 @@ describe('the portable read', () => {
 		['b![];', ['terminated']],
 		['c!{};', ['terminated']],
 		['foo!{a}', undefined]
-	] as const)('reads the macro call of %j with the flags %j, and builds it back as written', (source, flags) => {
+	] as const)('reads the macro call of %j with the flags %j, and builds it back as written, in a file and on its own', (source, flags) => {
 		const call = readFirst(`${source}\n`);
 		expect(call).toMatchObject({ $path: 'expression.call.macro' });
 		expect(call.$flags).toEqual(flags);
 		expect(roundTrip(`${source}\n`)).toBe(`${source}\n`);
 		expect(String(runtime.engine.render(runtime.build({ $path: 'file', statements: [call] } as never) as never))).toBe(`${source}\n`);
+		expect(String(runtime.engine.render(runtime.build(call as never) as never))).toBe(source);
 	});
 
 	it('reads a metavariable as its path with its name as the value, and builds the $ back', () => {
@@ -162,7 +163,7 @@ describe('the portable read', () => {
 	});
 
 	it('builds a character in the form whose spelling admits it: an escape builds the escape form', () => {
-		expect(readFirst("let c = '\\'';").value).toEqual({ $path: 'literal.character', content: "\\'" });
+		expect(readFirst("let c = '\\'';").value).toEqual({ $path: 'literal.character', content: { $path: 'literal.string.escape', $value: "'" } });
 		for (const source of ["let c = 'a';", "let c = '\\'';", "let c = '\\n';", "let c = '\\x41';", "let c = '\\u{0}';"]) expect(roundTrip(source)).toBe(`${source}\n`);
 	});
 

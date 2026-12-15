@@ -13,6 +13,7 @@ import type { PatchSite } from './wire/wire.ts';
 export type LayerRecords = Pick<
 	EvaluatedGrammar,
 	| 'options'
+	| 'layout'
 	| 'renderAs'
 	| 'visibleAs'
 	| 'reparseHosts'
@@ -21,6 +22,8 @@ export type LayerRecords = Pick<
 	| 'spellings'
 	| 'ruleCauses'
 	| 'undeclaredRules'
+	| 'reservedCauses'
+	| 'undeclaredReserved'
 	| 'patchSites'
 	| 'externalRoles'
 	| 'expectDiagnostics'
@@ -104,6 +107,7 @@ function mergedPatchSites(inherited: readonly PatchSite[] | undefined, own: read
 
 const RECORD_MERGES: { readonly [K in keyof LayerRecords]-?: RecordMerge<K> } = {
 	options: mergedEntries,
+	layout: (inherited, own) => own ?? inherited,
 	renderAs: mergedEntries,
 	visibleAs: mergedEntries,
 	reparseHosts: (inherited, own) => own ?? inherited,
@@ -112,6 +116,8 @@ const RECORD_MERGES: { readonly [K in keyof LayerRecords]-?: RecordMerge<K> } = 
 	spellings: mergedMap,
 	ruleCauses: mergedEntries,
 	undeclaredRules: (inherited, own) => (inherited === undefined && own === undefined ? undefined : namesOf(inherited, own)),
+	reservedCauses: mergedEntries,
+	undeclaredReserved: (inherited, own) => (inherited === undefined && own === undefined ? undefined : namesOf(inherited, own)),
 	patchSites: mergedPatchSites,
 	externalRoles: mergedMap,
 	expectDiagnostics: mergedEntries,

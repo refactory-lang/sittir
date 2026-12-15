@@ -5,11 +5,12 @@ import { contentHashes, sha256 } from '../util/content-hash.ts';
 import { writeFileAtomic } from '../util/write-file-atomic.ts';
 
 export interface PinnedMemo {
-	read<T>(mode: string, input: string, run: () => Promise<T>): Promise<T>;
+	read<T>(mode: string, input: string, run: () => Promise<T>, slot?: string): Promise<T>;
 }
 
 interface MemoEntry {
 	readonly reader: string;
+	readonly input?: string;
 	readonly value: unknown;
 }
 
@@ -34,12 +35,13 @@ function storedEntry(file: string): Partial<MemoEntry> | undefined {
 
 export function pinnedMemo(dir: string, reader: string): PinnedMemo {
 	return {
-		async read<T>(mode: string, input: string, run: () => Promise<T>): Promise<T> {
-			const file = join(dir, mode, `${sha256(input)}.json`);
+		async read<T>(mode: string, input: string, run: () => Promise<T>, slot?: string): Promise<T> {
+			const file = join(dir, mode, `${sha256(slot ?? input)}.json`);
+			const slotInput = slot === undefined ? undefined : sha256(input);
 			const stored = storedEntry(file);
-			if (stored?.reader === reader && 'value' in stored) return stored.value as T;
+			if (stored?.reader === reader && stored.input === slotInput && 'value' in stored) return stored.value as T;
 			const value = await run();
-			writeFileAtomic(file, JSON.stringify({ reader, value } satisfies MemoEntry));
+			writeFileAtomic(file, JSON.stringify({ reader, input: slotInput, value } satisfies MemoEntry));
 			return value;
 		}
 	};

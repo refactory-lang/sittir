@@ -20,6 +20,7 @@ import { ENVELOPE_PINS } from '../envelope-claims.ts';
 import { findKindEntryForLiteral } from '../kind-discriminant.ts';
 import { collectKindEntries, findKindEntry } from '../../compiler/model/kind-discriminant.ts';
 import { decidedKindOf } from '../kind-id-rust.ts';
+import { rootKindIds } from '../wrap.ts';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { PATTERN, SUPERTYPE, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
@@ -110,13 +111,13 @@ const _optionsRs = new Map<string, string>();
 
 const _models = new Map<string, ReturnType<typeof buildModel>>();
 
-async function buildModel(grammar: 'rust' | 'typescript' | 'scm' | 'python') {
+async function buildModel(grammar: 'rust' | 'typescript' | 'scm' | 'python' | 'regex') {
 	const { raw, nodeMap, kindEntries, generatedIdTables, renderRules, joins } = await emitReadyModel(grammar);
 	const templates = runTemplateEmitter({ grammar, nodeMap, kindEntries, renderRules, joins });
 	return { raw, nodeMap, kindEntries, generatedIdTables, templates, renderRules, joins };
 }
 
-function modelFor(grammar: 'rust' | 'typescript' | 'scm' | 'python') {
+function modelFor(grammar: 'rust' | 'typescript' | 'scm' | 'python' | 'regex') {
 	const cached = _models.get(grammar);
 	if (cached !== undefined) return cached;
 	const built = buildModel(grammar);
@@ -124,7 +125,7 @@ function modelFor(grammar: 'rust' | 'typescript' | 'scm' | 'python') {
 	return built;
 }
 
-async function getNodeRsForGrammar(grammar: 'rust' | 'typescript' | 'scm' | 'python'): Promise<string> {
+async function getNodeRsForGrammar(grammar: 'rust' | 'typescript' | 'scm' | 'python' | 'regex'): Promise<string> {
 	const { raw, nodeMap, kindEntries, generatedIdTables, templates, renderRules, joins } = await modelFor(grammar);
 	if (grammar === 'rust') _rustKindEntries = kindEntries;
 	const emit = emitRenderModule(
@@ -136,6 +137,11 @@ async function getNodeRsForGrammar(grammar: 'rust' | 'typescript' | 'scm' | 'pyt
 	);
 	_optionsRs.set(grammar, emit.optionsRs.contents);
 	return emit.nodeRs.contents;
+}
+
+function kindFlagTable(optionsRs: string): number[] {
+	const table = /pub static KIND_FLAGS: &\[KindFlags\] = &\[([^\]]*)\];/.exec(optionsRs)![1]!;
+	return [...table.matchAll(/KindFlags\((\d+)\)/g)].map(([, bits]) => Number(bits));
 }
 
 async function getRustOptionsRs(): Promise<string> {
@@ -329,12 +335,7 @@ describe('render options on nodes', () => {
 	it('a list fills its own fields from its own site indices; its owner only recurses', async () => {
 		const src = await getTypescriptNodeRs();
 		const listFill = prepareBody(src, 'FormalParametersElements');
-		expect(listFill).toContain(
-			'::sittir_core::prepare::Setting::fill(&mut parts.item_separator_space_before, overlay, ctx.options.site_arm(options::SITE_FORMAL_PARAMETERS_ELEMENTS_ITEM_SEPARATOR_SPACE_BEFORE).arm);'
-		);
-		expect(listFill).toContain(
-			'::sittir_core::prepare::Setting::fill(&mut parts.item_separator_space_after, overlay, ctx.options.site_arm(options::SITE_FORMAL_PARAMETERS_ELEMENTS_ITEM_SEPARATOR_SPACE_AFTER).arm);'
-		);
+		expect(listFill).not.toContain('SEPARATOR_SPACE');
 		expect(listFill).toMatch(
 			/let delimiter = ::sittir_core::prepare::source_trailing_delimiter\(::sittir_core::prepare::LayoutTarget::sides\(&parts\.layout, overlay\)\.as_ref\(\), ::sittir_core::types::KindId\(\d+\), ctx\.options\.delimiter_at\(options::DELIM_FORMAL_PARAMETERS_ELEMENTS_ITEM\), ctx\);\n\s*::sittir_core::prepare::Setting::fill\(&mut parts\.delimiter, overlay, delimiter\);/
 		);
@@ -351,8 +352,12 @@ describe('render options on nodes', () => {
 		const src = await getTypescriptNodeRs();
 		const fn = src.slice(src.indexOf('fn render_formal_parameters_elements<'));
 		const view = fn.slice(0, fn.indexOf('\n}\n'));
-		expect(view).toContain('before: node.item_separator_space_before().unwrap_or(KindId::BLANK),');
-		expect(view).toContain('after: node.item_separator_space_after().unwrap_or(KindId::BLANK),');
+		expect(view).toContain(
+			'before: SeparatorSpacing { stamped: node.item_separator_space_before(), site: Some(options::SITE_FORMAL_PARAMETERS_ELEMENTS_ITEM_SEPARATOR_SPACE_BEFORE) },'
+		);
+		expect(view).toContain(
+			'after: SeparatorSpacing { stamped: node.item_separator_space_after(), site: Some(options::SITE_FORMAL_PARAMETERS_ELEMENTS_ITEM_SEPARATOR_SPACE_AFTER) },'
+		);
 		expect(view).toMatch(/token: (match node\.separator_kind \{|",",)/);
 		expect(src).not.toMatch(/ListView \{[^}]*\bseparator: /);
 	});
@@ -370,7 +375,7 @@ describe('render options on nodes', () => {
 		expect(render).toMatch(
 			/w\.edge\(::sittir_core::types::KindId\(\d+\), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges\(node\.layout\(\)\)\.before\);\s*\n\s*w\.text\("\("\)\?;\s*\n\s*w\.site_at\(options::SITE_ARGUMENTS_LPAREN_AFTER\);/
 		);
-		expect(src).toContain('    w.finish()?;');
+		expect(src).toContain('::sittir_core::render::write_root(ctx, ');
 		const binary = extractStructBody(src, 'BinaryExpressionNode');
 		expect(binary).not.toContain('pub operator_before: Option<KindId>,');
 		expect(binary).not.toContain('pub operator_after: Option<KindId>,');
@@ -432,7 +437,7 @@ describe('render options on nodes', () => {
 		expect(blockFn.slice(0, blockFn.indexOf('\n}\n'))).toMatch(
 			/w\.edge\(::sittir_core::types::KindId\(\d+\), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges\(node\.layout\(\)\)\.before\);/
 		);
-		expect(src).toContain('.with_sources(ctx.sources).with_options(ctx.options)');
+		expect(src).toContain('::sittir_core::render::write_root(ctx, &GRAMMAR_WORD_MATCHER, &options::WHITESPACE, document, root)');
 		expect(src).not.toMatch(/t\.\w+_after\.get_or_insert/);
 	});
 });
@@ -455,14 +460,15 @@ describe('the typed sink replaces the mark-based Display path', () => {
 		expect(body).toContain('\n    #[node(verbatim)]\n    Verbatim(VerbatimNode),');
 	});
 
-	it("gives a list slot's gaps its stored layout before the list site and the seats fill them", async () => {
+	it("gives a list slot's gaps its stored layout before the seats fill them", async () => {
 		const nodeRs = await getRustTemplatesRs();
 		const body = prepareBody(nodeRs, 'ArgumentsElements');
 		expect(body).toContain(
 			'{ let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_item"); ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref()); }'
 		);
-		// The stored layout is set first: the list site and the seats fill only the gaps it left unset.
-		expect(body.indexOf('SlotTarget::fill_gaps')).toBeLessThan(body.indexOf('ctx.options.site_arm('));
+		// The stored layout is set first: the seats fill only the gaps it left unset, and the view
+		// resolves the list's separator sites as it writes.
+		expect(body).not.toContain('SEPARATOR_SPACE');
 		expect(body.indexOf('SlotTarget::fill_gaps')).toBeLessThan(body.indexOf('SeatSlot::fill_seats'));
 		expect(nodeRs).not.toContain('fill_list_gaps');
 		expect(nodeRs).not.toContain('fn source_gap(');
@@ -480,11 +486,9 @@ describe('the typed sink replaces the mark-based Display path', () => {
 			'fn render_function_item<N: FunctionItemFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {'
 		);
 		expect(nodeRs).toContain(
-			"pub fn render_node_dispatch(node: &RenderRoot, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<String, ::sittir_core::render::RenderError> {"
+			"pub fn render_node_dispatch(node: &RenderRoot, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<Vec<u8>, ::sittir_core::render::RenderError> {"
 		);
-		expect(nodeRs).toContain(
-			'::sittir_core::spacing::SpacingWriter::new(&mut s, &GRAMMAR_WORD_MATCHER).with_table(&options::WHITESPACE).with_indent(&ctx.options.indent).with_sources(ctx.sources)'
-		);
+		expect(nodeRs).toContain('::sittir_core::render::write_root(ctx, &GRAMMAR_WORD_MATCHER, &options::WHITESPACE, ');
 	});
 
 	it("renders each struct through a body generic over the node's fields trait", async () => {
@@ -548,14 +552,12 @@ describe('the typed sink replaces the mark-based Display path', () => {
 		expect(nodeRs).toContain(
 			"fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {"
 		);
-		expect(nodeRs).toMatch(/::sittir_core::prepare::Setting::fill\(&mut parts\.\w+, overlay, ctx\.options\.site_arm\(options::/);
+		expect(nodeRs).toMatch(/ctx\.options\.delimiter_at\(options::DELIM_/);
 		expect(nodeRs).toContain('        prepare_function_item(self, &mut (), ctx)\n');
 		expect(nodeRs).toContain(
-			"pub fn render_node_dispatch(node: &RenderRoot, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<String, ::sittir_core::render::RenderError> {"
+			"pub fn render_node_dispatch(node: &RenderRoot, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<Vec<u8>, ::sittir_core::render::RenderError> {"
 		);
-		expect(nodeRs).toContain(
-			'::sittir_core::spacing::SpacingWriter::new(&mut s, &GRAMMAR_WORD_MATCHER).with_table(&options::WHITESPACE).with_indent(&ctx.options.indent).with_sources(ctx.sources).with_options(ctx.options)'
-		);
+		expect(nodeRs).toContain('::sittir_core::render::write_root(ctx, &GRAMMAR_WORD_MATCHER, &options::WHITESPACE, document, root)');
 		expect(nodeRs).toContain('render_root(ctx, |w| ::sittir_core::view::KindTest::kind_in(node, w, kind::ROOT_KINDS), |w| node.render(w))');
 		expect(nodeRs).toContain('    with_record_node(root, reads, built, store, ctx, |node| render_root(ctx, |_| ::sittir_core::view::KindOf::kind_in(node, kind::ROOT_KINDS), |w| node.render(w)))\n');
 		expect(nodeRs).toContain('    with_record_node(root, reads, built, store, ctx, |node| node.render(w))\n');
@@ -612,7 +614,7 @@ describe('the typed sink replaces the mark-based Display path', () => {
 			nodeRs.indexOf('fn render_block<'),
 			nodeRs.indexOf('fn render_block<') + 2000
 		);
-		expect(block).toMatch(/after: node\.statements_separator_space\(\)\.unwrap_or\(KindId::BLANK\),/);
+		expect(block).toMatch(/after: SeparatorSpacing \{ stamped: node\.statements_separator_space\(\), site: Some\(options::SITE_\w+\) \},/);
 		expect(block).toMatch(/w\.site_at\(options::SITE_\w+_LBRACE_AFTER\);/);
 		expect(block).toContain('w.text("{")?;');
 		expect(block).toContain('statements.render(w)?;');
@@ -812,6 +814,16 @@ describe('node read facts', () => {
 		expect(nodeArgs(leaf, ownId(leaf), scanned, (leaf as AbstractAssembledCompound).slots)).toMatch(/, affixes = \("\\\\", ""\), scanned$/);
 	});
 
+	it('reads an own-text leaf whose interior spells an affix as several literals', () => {
+		const leaf = node('ShebangNode') as AssembledNode & { readonly interiorTree: readonly unknown[] };
+		const [first, ...rest] = leaf.interiorTree;
+		expect(first).toEqual({ lit: '#!' });
+		const split = Object.assign(Object.create(Object.getPrototypeOf(leaf) as object) as object, leaf, {
+			interiorTree: [{ lit: '#' }, { lit: '!' }, ...rest]
+		}) as AssembledNode;
+		expect(nodeArgs(split, ownId(leaf), ctx, (split as AbstractAssembledCompound).slots)).toMatch(/, affixes = \("#!", "\\n"\)$/);
+	});
+
 	it('refuses an own-text leaf whose interior is not its affixes around its one slot', () => {
 		const leaf = node('EscapeSequenceSimpleNode') as AssembledNode & { readonly interiorTree: readonly unknown[] };
 		const widened = Object.assign(Object.create(Object.getPrototypeOf(leaf) as object) as object, leaf, {
@@ -918,9 +930,9 @@ describe('node attributes', () => {
 		const src = await getRustTemplatesRs();
 		expect(src).toContain('use super::{field_ids as field, kind_ids as kind};');
 		expect(src).toMatch(
-			/#\[derive\(Debug, Clone, PartialEq, ::sittir_core::Node\)\]\n#\[node\(kind = kind::FUNCTION_ITEM, displays = \[kind::_METHOD_DECLARATION\], layout = \[kind::FN_KEYWORD, kind::DASH_GT\], words = 11, built_words = 11, order = \[visibility_modifier, defaultness, const_, async_, unsafe_, extern_, name, type_parameters, parameters, return_type, where_clause, body\], edges = \(\[slot\(visibility_modifier\), slot\(defaultness\), slot\(const_\), slot\(async_\), slot\(unsafe_\), slot\(extern_\), token\(kind::FN_KEYWORD\)\], \[slot\(body\)\]\), fields = FunctionItemFields, prepare = FunctionItemPrepare, view = FunctionItemNodeRecord, prepare_fn = prepare_function_item\)\]\npub struct FunctionItemNode \{\n    #\[wire\(key = "\$type"\)\]\n    pub kind: KindId,/
+			/#\[derive\(Debug, Clone, PartialEq, ::sittir_core::Node\)\]\n#\[node\(kind = kind::FUNCTION_ITEM, displays = \[kind::_METHOD_DECLARATION\], layout = \[kind::FN_KEYWORD, kind::DASH_GT\], words = 11, order = \[visibility_modifier, defaultness, const_, async_, unsafe_, extern_, name, type_parameters, parameters, return_type, where_clause, body\], edges = \(\[slot\(visibility_modifier\), slot\(defaultness\), slot\(const_\), slot\(async_\), slot\(unsafe_\), slot\(extern_\), token\(kind::FN_KEYWORD\)\], \[slot\(body\)\]\), fields = FunctionItemFields, prepare = FunctionItemPrepare, view = FunctionItemNodeRecord, prepare_fn = prepare_function_item\)\]\npub struct FunctionItemNode \{\n    #\[wire\(key = "\$type"\)\]\n    pub kind: KindId,/
 		);
-		expect(extractStructBody(src, 'FunctionItemNode')).toMatch(/    #\[slot\(field = field::NAME, word = 5, width = 1, forms = 1, built = 5\)\]\n    pub name: /);
+		expect(extractStructBody(src, 'FunctionItemNode')).toMatch(/    #\[slot\(field = field::NAME, word = 5\)\]\n    pub name: /);
 		expect(extractStructBody(src, 'ParametersElementsNode')).toMatch(/    #\[flank\(trailing = 0\)\]\n    pub delimiter: Option<::sittir_core::types::Delimiter>,/);
 	});
 
@@ -1013,7 +1025,7 @@ describe('the wire codec facts', () => {
 		expect(src).toContain('use ::sittir_core::VerbatimNode;');
 		const item = extractStructBody(src, 'FunctionItemNode');
 		expect(item).toMatch(/    #\[wire\(key = "\$_layout"\)\]\n    #\[layout\]\n    pub layout: Option<Box<NodeLayout>>,/);
-		expect(item).toMatch(/    #\[wire\(key = "_name"\)\]\n    #\[slot\(field = field::NAME, word = 5, width = 1, forms = 1, built = 5\)\]\n    pub name: /);
+		expect(item).toMatch(/    #\[wire\(key = "_name"\)\]\n    #\[slot\(field = field::NAME, word = 5\)\]\n    pub name: /);
 		expect(extractStructBody(src, 'IdentifierNode')).toMatch(/    #\[wire\(key = "\$text"\)\]\n    #\[text\]\n    pub text: String,/);
 	});
 
@@ -1151,5 +1163,41 @@ describe('closeUsedSupertypes', () => {
 		const used = closeUsedSupertypes(new Set([expression.typeName]), nodeMap);
 		expect(used.has(number.typeName)).toBe(true);
 		expect(used.has(literal.typeName)).toBe(false);
+	});
+});
+
+describe('the grammar root', () => {
+	const call = (root: number, side: 'before' | 'after', flank: boolean) =>
+		`w.root_edge(::sittir_core::types::KindId(${root}), ::sittir_core::options::Side::${side === 'before' ? 'Before' : 'After'}, ::sittir_core::layout::BodyLayout::edges(node.layout()).${side}, ${flank});`;
+
+	it('writes its edges through root_edge, a flank only on neither side when its edges meet nothing tight', async () => {
+		const nodeRs = await getRustTemplatesRs();
+		const [root] = rootKindIds((await modelFor('rust')).nodeMap);
+		expect(nodeRs).toContain(call(root!, 'before', false));
+		expect(nodeRs).toContain(call(root!, 'after', false));
+		expect(nodeRs).not.toContain(`w.edge(::sittir_core::types::KindId(${root}),`);
+	});
+
+	it('says of each side whether it is a flank only, from the sides on which the root meets its neighbours tight', async () => {
+		const { raw, nodeMap, generatedIdTables, templates, renderRules, joins } = await modelFor('regex');
+		const root = [...nodeMap.nodes.values()].find((node) => node.grammarRoot === true)!;
+		const tightSides = new Map<string, ReadonlySet<'before' | 'after'>>([...(renderRules.tightSides ?? []), [root.kind, new Set(['before'] as const)]]);
+		const nodeRs = emitRenderModule('regex', templates, nodeMap, generatedIdTables, {
+			...grammarRenderInputs('regex', { renderRules: { ...renderRules, tightSides }, renderAs: raw.renderAs, options: raw.options, joins }),
+			envelopePins: undefined
+		}).nodeRs.contents;
+		expect(nodeRs).toContain(call(root.kindId!, 'before', true));
+		expect(nodeRs).toContain(call(root.kindId!, 'after', false));
+	});
+});
+
+describe('the kind flag table', () => {
+	it('flags a kind holding its own text under every id its read admits it by', async () => {
+		const OWN_TEXT = 8;
+		await getNodeRsForGrammar('regex');
+		const flags = kindFlagTable(_optionsRs.get('regex')!);
+		const { kindEntries } = await modelFor('regex');
+		const ownText = (kind: string) => ((flags[kindEntries.find((entry) => entry.kind === kind)!.id!] ?? 0) & OWN_TEXT) !== 0;
+		expect(['unicode_property', '_unicode_property_name', 'control_escape', 'pattern'].filter(ownText)).toEqual(['unicode_property', '_unicode_property_name', 'control_escape']);
 	});
 });

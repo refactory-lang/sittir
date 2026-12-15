@@ -18,7 +18,7 @@ use sittir_core::read::{descendant_count, LentCursor};
 use sittir_core::tree_sitter;
 use sittir_core::trivia_table::DepthMembers;
 use sittir_core::types::NodeIndex;
-use sittir_parity_tests::{each_grammar, parsed, read_fixtures, with_errors};
+use sittir_parity_tests::{each_grammar, each_grammar_read, parsed, read_fixtures, with_errors};
 use std::fmt::Write as _;
 use std::sync::Arc;
 
@@ -53,7 +53,7 @@ fn backers_agree<G: RecordGrammar, N: HydrateNode + RecordCells>(name: &str, gra
     assert_eq!((parity.differing, parity.first), (0, None), "{name} {source:?}: the records differ from the tree: {parity:?}");
     assert_eq!(parity.nodes, descendant_count(&tree.tree().root_node()), "{name} {source:?}: every node compared");
     let work = LayoutWorkCounter::default();
-    let mut nodes = TreeNodes::new(tree.tree(), tree.source(), &work);
+    let mut nodes = TreeNodes::new(tree.tree(), tree.source().as_bytes(), &work);
     for index in 0..parity.nodes {
         let at = NodeIndex::new(index);
         let kid = nodes.kid(at);
@@ -78,18 +78,6 @@ fn grammar_agrees<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &
     backers_agree::<G, N>(name, grammar, options(), with_errors(name), &mut errors);
     assert!(errors.errors > 0 && errors.missing > 0, "{name}: the error file holds an ERROR ({}) and a MISSING token ({})", errors.errors, errors.missing);
     held
-}
-
-macro_rules! each_grammar_read {
-    ($check:ident) => {
-        [
-            ("python", $check::<_, ::sittir_python::render::AnyNode>("python", ::sittir_python::PythonGrammar, ::sittir_python::render::options::defaults)),
-            ("regex", $check::<_, ::sittir_regex::render::AnyNode>("regex", ::sittir_regex::RegexGrammar, ::sittir_regex::render::options::defaults)),
-            ("rust", $check::<_, ::sittir_rust::render::AnyNode>("rust", ::sittir_rust::RustGrammar, ::sittir_rust::render::options::defaults)),
-            ("scm", $check::<_, ::sittir_scm::render::AnyNode>("scm", ::sittir_scm::ScmGrammar, ::sittir_scm::render::options::defaults)),
-            ("typescript", $check::<_, ::sittir_typescript::render::AnyNode>("typescript", ::sittir_typescript::TypeScriptGrammar, ::sittir_typescript::render::options::defaults)),
-        ]
-    };
 }
 
 #[test]
@@ -171,7 +159,7 @@ struct Counting<'n, 't> {
 }
 
 impl<'t> Nodes<'t> for Counting<'_, 't> {
-    fn text(&self) -> &'t str {
+    fn text(&self) -> &'t [u8] {
         self.inner.text()
     }
 
@@ -256,7 +244,7 @@ fn edge_paths_agree<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name:
     for source in read_fixtures(name) {
         let tree = parsed(grammar, options(), &source);
         let work = LayoutWorkCounter::default();
-        let mut nodes = TreeNodes::new(tree.tree(), tree.source(), &work);
+        let mut nodes = TreeNodes::new(tree.tree(), tree.source().as_bytes(), &work);
         let holders: Vec<NodeIndex> = (0..descendant_count(&tree.tree().root_node())).map(NodeIndex::new).collect();
         let from_tree = edge_paths(name, &source, &mut nodes, &holders);
         over_records::<G, N, _>(name, grammar, options(), &source, |runs, root| {
@@ -264,7 +252,7 @@ fn edge_paths_agree<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name:
             edge_paths(name, &source, runs, &holders)
         });
         let mut cursor = tree.tree().walk();
-        let mut lent = LentCursor::new(&mut cursor, tree.source());
+        let mut lent = LentCursor::new(&mut cursor, tree.source().as_bytes());
         assert_eq!(edge_paths(name, &source, &mut lent, &holders), from_tree, "{name} {source:?}: a lent cursor finds the same edge children");
         levels += from_tree.iter().map(Vec::len).sum::<usize>();
     }
@@ -286,9 +274,9 @@ fn depth_members_match_the_walk() {
         let tree = parsed(sittir_python::PythonGrammar, sittir_python::render::options::defaults(), &source);
         let count = descendant_count(&tree.tree().root_node());
         let work = LayoutWorkCounter::default();
-        let mut nodes = TreeNodes::new(tree.tree(), tree.source(), &work);
+        let mut nodes = TreeNodes::new(tree.tree(), tree.source().as_bytes(), &work);
         let scanned = DepthMembers::scanned((0..count).map(|index| nodes.kid(NodeIndex::new(index))), kinds);
-        let walked = DepthMembers::of(&mut TreeNodes::new(tree.tree(), tree.source(), &LayoutWorkCounter::default()), kinds);
+        let walked = DepthMembers::of(&mut TreeNodes::new(tree.tree(), tree.source().as_bytes(), &LayoutWorkCounter::default()), kinds);
         assert_eq!(scanned.walked(), 0, "{source:?}: the nodes are scanned, not walked");
         for index in 0..count {
             let at = NodeIndex::new(index);

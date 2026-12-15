@@ -59,6 +59,7 @@ function assembledNodeMap(rules: Record<string, Rule<'evaluate'>>, generatedIdTa
 		conflicts: [],
 		precedences: [],
 		word: null,
+		wordMatcher: undefined,
 		references: []
 	};
 	return assemblePredicted(raw, generatedIdTables);

@@ -9,6 +9,8 @@ const rows = engine.portable!;
 const table = await (await rust.load()).portableBuild!();
 const classify = classifierOf(rows);
 const read = portableReader({
+	language: rust.name,
+	kindName: (kind) => engine.trivia.kindName(kind),
 	table,
 	factsOf: () => [],
 	classify: (value) => (hasKind(value) && value.$type === rust.kinds.StringLiteral ? 'literal.string' : classify(value)),

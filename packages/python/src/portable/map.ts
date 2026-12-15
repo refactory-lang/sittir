@@ -104,26 +104,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'parameter' | 'value'>;
 		};
 		readonly 'clause.case.match': {
@@ -212,26 +196,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly pattern:
 				| V.Read<PythonMap, 'identifier.qualified'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
@@ -280,14 +248,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
 				| V.Text<PythonMap, 'pattern.wildcard'>
 				| '_'
-				| T.ComplexPattern.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.KeywordPattern.Parsed
-				| T.SimplePatternNegative.Parsed
-				| T.String.Parsed
-				| T.UnionPattern.Parsed;
+				| T.String.Parsed;
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function'>
@@ -417,39 +381,10 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| T.AssertStatement.Parsed
-				| T.AssignmentEq.Parsed
-				| T.AssignmentTyped.Parsed
-				| T.Attribute.Parsed
-				| T.AugmentedAssignment.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.DeleteStatement.Parsed
-				| T.ExecStatement.Parsed
-				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.ForStatement.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.IfStatement.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.RaiseStatement.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.WhileStatement.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'pattern'>;
 		};
 		readonly 'clause.catch': {
@@ -538,26 +473,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function'>
@@ -687,39 +606,10 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| T.AssertStatement.Parsed
-				| T.AssignmentEq.Parsed
-				| T.AssignmentTyped.Parsed
-				| T.Attribute.Parsed
-				| T.AugmentedAssignment.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.DeleteStatement.Parsed
-				| T.ExecStatement.Parsed
-				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.ForStatement.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.IfStatement.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.RaiseStatement.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.WhileStatement.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly type:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -805,26 +695,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 		};
 		readonly 'clause.comprehension.for': {
 			readonly iterables:
@@ -912,27 +786,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.LambdaExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly target:
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
@@ -940,9 +797,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.list'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple'>
-				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Subscript.Parsed;
+				| V.Read<PythonMap, 'pattern.tuple.bare'>;
 			readonly $forms: V.Form<'target', never, {}, 'iterables'>;
 		};
 		readonly 'clause.comprehension.if': {
@@ -1031,26 +886,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'condition'>;
 		};
 		readonly 'clause.import.alias': {
@@ -1161,26 +1000,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly value:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.variable'>
@@ -1272,30 +1095,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.AssignmentEq.Parsed
-				| T.AssignmentTyped.Parsed
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.ExpressionList.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly $forms:
 				| V.Form<'name' | 'value', 'type'>
 				| V.Form<'name' | 'type', 'value'>
@@ -1387,26 +1190,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly doc:
 				| V.Read<PythonMap, 'literal.string'>
 				| V.Read<PythonMap, 'literal.string.bytes'>
@@ -1434,9 +1221,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.rest.map'>
 				| V.Read<PythonMap, 'pattern.tuple'>
 				| '*'
-				| '/'
-				| T.DefaultParameter.Parsed
-				| T.TypedDefaultParameter.Parsed;
+				| '/';
 			readonly returnType:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -1528,26 +1313,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function'>
@@ -1677,39 +1446,10 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| T.AssertStatement.Parsed
-				| T.AssignmentEq.Parsed
-				| T.AssignmentTyped.Parsed
-				| T.Attribute.Parsed
-				| T.AugmentedAssignment.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.DeleteStatement.Parsed
-				| T.ExecStatement.Parsed
-				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.ForStatement.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.IfStatement.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.RaiseStatement.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.WhileStatement.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly typeParameters:
 				| V.Read<PythonMap, 'declaration.type_parameter'>
 				| V.Read<PythonMap, 'declaration.type_parameter.parameters'>
@@ -1802,26 +1542,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly doc:
 				| V.Read<PythonMap, 'literal.string'>
 				| V.Read<PythonMap, 'literal.string.bytes'>
@@ -1848,9 +1572,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.rest.map'>
 				| V.Read<PythonMap, 'pattern.tuple'>
 				| '*'
-				| '/'
-				| T.DefaultParameter.Parsed
-				| T.TypedDefaultParameter.Parsed;
+				| '/';
 			readonly returnType:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -1942,26 +1664,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function'>
@@ -2091,39 +1797,10 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| T.AssertStatement.Parsed
-				| T.AssignmentEq.Parsed
-				| T.AssignmentTyped.Parsed
-				| T.Attribute.Parsed
-				| T.AugmentedAssignment.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.DeleteStatement.Parsed
-				| T.ExecStatement.Parsed
-				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.ForStatement.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.IfStatement.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.RaiseStatement.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.WhileStatement.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly typeParameters:
 				| V.Read<PythonMap, 'declaration.type_parameter'>
 				| V.Read<PythonMap, 'declaration.type_parameter.parameters'>
@@ -2216,26 +1893,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly doc:
 				| V.Read<PythonMap, 'literal.string'>
 				| V.Read<PythonMap, 'literal.string.bytes'>
@@ -2263,9 +1924,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.rest.map'>
 				| V.Read<PythonMap, 'pattern.tuple'>
 				| '*'
-				| '/'
-				| T.DefaultParameter.Parsed
-				| T.TypedDefaultParameter.Parsed;
+				| '/';
 			readonly returnType:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -2357,26 +2016,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function'>
@@ -2506,39 +2149,10 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| T.AssertStatement.Parsed
-				| T.AssignmentEq.Parsed
-				| T.AssignmentTyped.Parsed
-				| T.Attribute.Parsed
-				| T.AugmentedAssignment.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.DeleteStatement.Parsed
-				| T.ExecStatement.Parsed
-				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.ForStatement.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.IfStatement.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.RaiseStatement.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.WhileStatement.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly typeParameters:
 				| V.Read<PythonMap, 'declaration.type_parameter'>
 				| V.Read<PythonMap, 'declaration.type_parameter.parameters'>
@@ -2631,26 +2245,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly doc:
 				| V.Read<PythonMap, 'literal.string'>
 				| V.Read<PythonMap, 'literal.string.bytes'>
@@ -2677,9 +2275,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.rest.map'>
 				| V.Read<PythonMap, 'pattern.tuple'>
 				| '*'
-				| '/'
-				| T.DefaultParameter.Parsed
-				| T.TypedDefaultParameter.Parsed;
+				| '/';
 			readonly returnType:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -2771,26 +2367,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function'>
@@ -2920,39 +2500,10 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| T.AssertStatement.Parsed
-				| T.AssignmentEq.Parsed
-				| T.AssignmentTyped.Parsed
-				| T.Attribute.Parsed
-				| T.AugmentedAssignment.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.DeleteStatement.Parsed
-				| T.ExecStatement.Parsed
-				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.ForStatement.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.IfStatement.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.RaiseStatement.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.WhileStatement.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly typeParameters:
 				| V.Read<PythonMap, 'declaration.type_parameter'>
 				| V.Read<PythonMap, 'declaration.type_parameter.parameters'>
@@ -3109,39 +2660,10 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| T.AssertStatement.Parsed
-				| T.AssignmentEq.Parsed
-				| T.AssignmentTyped.Parsed
-				| T.Attribute.Parsed
-				| T.AugmentedAssignment.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.DeleteStatement.Parsed
-				| T.ExecStatement.Parsed
-				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.ForStatement.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.IfStatement.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.RaiseStatement.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.WhileStatement.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly type:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -3233,26 +2755,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly typeParameters:
 				| V.Read<PythonMap, 'declaration.type_parameter'>
 				| V.Read<PythonMap, 'declaration.type_parameter.parameters'>
@@ -3287,9 +2793,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.rest.map'>
 				| V.Read<PythonMap, 'pattern.tuple'>
 				| '*'
-				| '/'
-				| T.DefaultParameter.Parsed
-				| T.TypedDefaultParameter.Parsed;
+				| '/';
 			readonly returnType:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -3381,26 +2885,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function'>
@@ -3530,39 +3018,10 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| T.AssertStatement.Parsed
-				| T.AssignmentEq.Parsed
-				| T.AssignmentTyped.Parsed
-				| T.Attribute.Parsed
-				| T.AugmentedAssignment.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.DeleteStatement.Parsed
-				| T.ExecStatement.Parsed
-				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.ForStatement.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.IfStatement.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.RaiseStatement.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.WhileStatement.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly typeParameters:
 				| V.Read<PythonMap, 'declaration.type_parameter'>
 				| V.Read<PythonMap, 'declaration.type_parameter.parameters'>
@@ -3655,26 +3114,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly name:
 				| V.Read<PythonMap, 'identifier'>
 				| V.Read<PythonMap, 'pattern.rest'>
@@ -3771,26 +3214,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms:
 				| V.Form<'name' | 'type', 'default'>
 				| V.Form<'default' | 'name', 'type'>
@@ -3886,29 +3313,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.DictionarySplat.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.KeywordArgument.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.ListSplat.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly decorators:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -3994,26 +3402,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly doc:
 				| V.Read<PythonMap, 'literal.string'>
 				| V.Read<PythonMap, 'literal.string.bytes'>
@@ -4164,39 +3556,10 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| T.AssertStatement.Parsed
-				| T.AssignmentEq.Parsed
-				| T.AssignmentTyped.Parsed
-				| T.Attribute.Parsed
-				| T.AugmentedAssignment.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.DeleteStatement.Parsed
-				| T.ExecStatement.Parsed
-				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.ForStatement.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.IfStatement.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.RaiseStatement.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.WhileStatement.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly name: V.Read<PythonMap, 'identifier'>;
 			readonly typeParameters:
 				| V.Read<PythonMap, 'declaration.type_parameter'>
@@ -4301,26 +3664,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'name' | 'value'>;
 		};
 		readonly 'declaration.type_parameter': {
@@ -4415,26 +3762,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly name: V.Read<PythonMap, 'identifier'>;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -4454,9 +3785,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.list'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple'>
-				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Subscript.Parsed;
+				| V.Read<PythonMap, 'pattern.tuple.bare'>;
 			readonly type:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -4548,26 +3877,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly value:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.variable'>
@@ -4659,30 +3972,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.AssignmentEq.Parsed
-				| T.AssignmentTyped.Parsed
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.ExpressionList.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly $forms:
 				| V.Form<'name' | 'value', 'type'>
 				| V.Form<'name' | 'type', 'value'>
@@ -4756,20 +4049,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 		};
 		readonly 'element.comparator.comparison.equal': {
 			readonly right:
@@ -4839,20 +4122,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'right'>;
 		};
 		readonly 'element.comparator.comparison.greater': {
@@ -4923,20 +4196,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'right'>;
 		};
 		readonly 'element.comparator.comparison.greater_equal': {
@@ -5007,20 +4270,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'right'>;
 		};
 		readonly 'element.comparator.comparison.less': {
@@ -5091,20 +4344,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'right'>;
 		};
 		readonly 'element.comparator.comparison.less_equal': {
@@ -5175,20 +4418,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'right'>;
 		};
 		readonly 'element.comparator.comparison.not_equal': {
@@ -5259,20 +4492,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'right'>;
 		};
 		readonly 'element.comparator.comparison.not_equal.legacy': {
@@ -5343,20 +4566,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'right'>;
 		};
 		readonly 'element.comparator.identity.is': {
@@ -5427,20 +4640,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'right'>;
 		};
 		readonly 'element.comparator.identity.is_not': {
@@ -5511,20 +4714,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'right'>;
 		};
 		readonly 'element.comparator.membership.in': {
@@ -5595,20 +4788,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'right'>;
 		};
 		readonly 'element.comparator.membership.not_in': {
@@ -5679,20 +4862,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'right'>;
 		};
 		readonly 'element.pair': {
@@ -5781,26 +4954,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly value:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -5886,26 +5043,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'key' | 'value'>;
 		};
 		readonly 'element.resource': {
@@ -5994,26 +5135,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly value:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -6099,26 +5224,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'value'>;
 		};
 		readonly 'element.spread': {
@@ -6207,26 +5316,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'expression'>;
 		};
 		readonly 'element.spread.map': {
@@ -6315,33 +5408,14 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'expression'>;
 		};
 		readonly 'element.spread.parenthesized': {
-			readonly expression:
-				| V.Read<PythonMap, 'element.spread'>
-				| V.Read<PythonMap, 'element.spread.parenthesized'>
-				| T.ListSplat.Parsed;
+			readonly expression: V.Read<PythonMap, 'element.spread'> | V.Read<PythonMap, 'element.spread.parenthesized'>;
 			readonly $forms: V.Form<'expression'>;
 		};
 		readonly 'expression.assignment': {
@@ -6431,26 +5505,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound': {
@@ -6461,9 +5519,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.list'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple'>
-				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Subscript.Parsed;
+				| V.Read<PythonMap, 'pattern.tuple.bare'>;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -6553,28 +5609,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.ExpressionList.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 		};
 		readonly 'expression.assignment.compound.add': {
 			readonly left:
@@ -6584,9 +5622,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.list'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple'>
-				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Subscript.Parsed;
+				| V.Read<PythonMap, 'pattern.tuple.bare'>;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -6676,28 +5712,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.ExpressionList.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.bitwise_and': {
@@ -6708,9 +5726,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.list'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple'>
-				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Subscript.Parsed;
+				| V.Read<PythonMap, 'pattern.tuple.bare'>;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -6800,28 +5816,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.ExpressionList.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.bitwise_or': {
@@ -6832,9 +5830,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.list'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple'>
-				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Subscript.Parsed;
+				| V.Read<PythonMap, 'pattern.tuple.bare'>;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -6924,28 +5920,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.ExpressionList.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.bitwise_xor': {
@@ -6956,9 +5934,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.list'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple'>
-				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Subscript.Parsed;
+				| V.Read<PythonMap, 'pattern.tuple.bare'>;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -7048,28 +6024,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.ExpressionList.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.divide': {
@@ -7080,9 +6038,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.list'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple'>
-				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Subscript.Parsed;
+				| V.Read<PythonMap, 'pattern.tuple.bare'>;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -7172,28 +6128,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.ExpressionList.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.exponent': {
@@ -7204,9 +6142,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.list'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple'>
-				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Subscript.Parsed;
+				| V.Read<PythonMap, 'pattern.tuple.bare'>;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -7296,28 +6232,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.ExpressionList.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.floor_divide': {
@@ -7328,9 +6246,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.list'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple'>
-				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Subscript.Parsed;
+				| V.Read<PythonMap, 'pattern.tuple.bare'>;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -7420,28 +6336,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.ExpressionList.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.matrix_multiply': {
@@ -7452,9 +6350,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.list'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple'>
-				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Subscript.Parsed;
+				| V.Read<PythonMap, 'pattern.tuple.bare'>;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -7544,28 +6440,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.ExpressionList.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.modulo': {
@@ -7576,9 +6454,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.list'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple'>
-				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Subscript.Parsed;
+				| V.Read<PythonMap, 'pattern.tuple.bare'>;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -7668,28 +6544,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.ExpressionList.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.multiply': {
@@ -7700,9 +6558,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.list'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple'>
-				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Subscript.Parsed;
+				| V.Read<PythonMap, 'pattern.tuple.bare'>;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -7792,28 +6648,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.ExpressionList.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.shift_left': {
@@ -7824,9 +6662,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.list'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple'>
-				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Subscript.Parsed;
+				| V.Read<PythonMap, 'pattern.tuple.bare'>;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -7916,28 +6752,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.ExpressionList.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.shift_right': {
@@ -7948,9 +6766,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.list'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple'>
-				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Subscript.Parsed;
+				| V.Read<PythonMap, 'pattern.tuple.bare'>;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -8040,28 +6856,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.ExpressionList.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.assignment.compound.subtract': {
@@ -8072,9 +6870,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.list'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple'>
-				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Subscript.Parsed;
+				| V.Read<PythonMap, 'pattern.tuple.bare'>;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -8164,28 +6960,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.ExpressionList.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.await': {
@@ -8256,20 +7034,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'expression'>;
 		};
 		readonly 'expression.binary': {
@@ -8340,20 +7108,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly right:
 				| V.Read<PythonMap, 'expression.await'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
@@ -8421,20 +7179,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 		};
 		readonly 'expression.binary.arithmetic.add': {
 			readonly left:
@@ -8504,20 +7252,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly right:
 				| V.Read<PythonMap, 'expression.await'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
@@ -8585,20 +7323,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.arithmetic.divide': {
@@ -8669,20 +7397,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly right:
 				| V.Read<PythonMap, 'expression.await'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
@@ -8750,20 +7468,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.arithmetic.exponent': {
@@ -8834,20 +7542,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly right:
 				| V.Read<PythonMap, 'expression.await'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
@@ -8915,20 +7613,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.arithmetic.floor_divide': {
@@ -8999,20 +7687,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly right:
 				| V.Read<PythonMap, 'expression.await'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
@@ -9080,20 +7758,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.arithmetic.modulo': {
@@ -9164,20 +7832,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly right:
 				| V.Read<PythonMap, 'expression.await'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
@@ -9245,20 +7903,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.arithmetic.multiply': {
@@ -9329,20 +7977,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly right:
 				| V.Read<PythonMap, 'expression.await'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
@@ -9410,20 +8048,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.arithmetic.subtract': {
@@ -9494,20 +8122,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly right:
 				| V.Read<PythonMap, 'expression.await'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
@@ -9575,20 +8193,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.bitwise.and': {
@@ -9659,20 +8267,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly right:
 				| V.Read<PythonMap, 'expression.await'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
@@ -9740,20 +8338,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.bitwise.or': {
@@ -9824,20 +8412,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly right:
 				| V.Read<PythonMap, 'expression.await'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
@@ -9905,20 +8483,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.bitwise.xor': {
@@ -9989,20 +8557,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly right:
 				| V.Read<PythonMap, 'expression.await'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
@@ -10070,20 +8628,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.chain': {
@@ -10098,8 +8646,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'element.comparator.identity.is'>
 				| V.Read<PythonMap, 'element.comparator.identity.is_not'>
 				| V.Read<PythonMap, 'element.comparator.membership.in'>
-				| V.Read<PythonMap, 'element.comparator.membership.not_in'>
-				| T.ComparisonOperatorComparator.Parsed;
+				| V.Read<PythonMap, 'element.comparator.membership.not_in'>;
 			readonly left:
 				| V.Read<PythonMap, 'expression.await'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
@@ -10167,20 +8714,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly right: never;
 			readonly $forms: V.Form<'left', never, {}, 'comparators'>;
 		};
@@ -10252,20 +8789,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly right:
 				| V.Read<PythonMap, 'expression.await'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
@@ -10333,20 +8860,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.greater': {
@@ -10417,20 +8934,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly right:
 				| V.Read<PythonMap, 'expression.await'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
@@ -10498,20 +9005,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.greater_equal': {
@@ -10582,20 +9079,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly right:
 				| V.Read<PythonMap, 'expression.await'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
@@ -10663,20 +9150,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.less': {
@@ -10747,20 +9224,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly right:
 				| V.Read<PythonMap, 'expression.await'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
@@ -10828,20 +9295,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.less_equal': {
@@ -10912,20 +9369,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly right:
 				| V.Read<PythonMap, 'expression.await'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
@@ -10993,20 +9440,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.not_equal': {
@@ -11077,20 +9514,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly right:
 				| V.Read<PythonMap, 'expression.await'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
@@ -11158,20 +9585,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.comparison.not_equal.legacy': {
@@ -11242,20 +9659,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly right:
 				| V.Read<PythonMap, 'expression.await'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
@@ -11323,20 +9730,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.identity.is': {
@@ -11407,20 +9804,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly right:
 				| V.Read<PythonMap, 'expression.await'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
@@ -11488,20 +9875,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.identity.is_not': {
@@ -11572,20 +9949,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly right:
 				| V.Read<PythonMap, 'expression.await'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
@@ -11653,20 +10020,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.logical': {
@@ -11755,26 +10112,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -11860,26 +10201,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 		};
 		readonly 'expression.binary.logical.and': {
 			readonly left:
@@ -11967,26 +10292,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -12072,26 +10381,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.logical.or': {
@@ -12180,26 +10473,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -12285,26 +10562,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.matrix_multiply': {
@@ -12375,20 +10636,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly right:
 				| V.Read<PythonMap, 'expression.await'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
@@ -12456,20 +10707,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.membership.in': {
@@ -12540,20 +10781,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly right:
 				| V.Read<PythonMap, 'expression.await'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
@@ -12621,20 +10852,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.membership.not_in': {
@@ -12705,20 +10926,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly right:
 				| V.Read<PythonMap, 'expression.await'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
@@ -12786,20 +10997,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'left' | 'right'>;
 		};
 		readonly 'expression.binary.shift.left': {
@@ -12870,20 +11071,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly operand:
 				| V.Read<PythonMap, 'expression.await'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
@@ -12951,20 +11142,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'count' | 'operand'>;
 		};
 		readonly 'expression.binary.shift.right': {
@@ -13035,20 +11216,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly operand:
 				| V.Read<PythonMap, 'expression.await'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
@@ -13116,20 +11287,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'count' | 'operand'>;
 		};
 		readonly 'expression.call': {
@@ -13222,29 +11383,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.DictionarySplat.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.KeywordArgument.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.ListSplat.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly callee:
 				| V.Read<PythonMap, 'expression.await'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
@@ -13311,19 +11453,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'arguments' | 'callee'>;
 		};
 		readonly 'expression.call.member': {
@@ -13416,30 +11549,11 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.DictionarySplat.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.KeywordArgument.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.ListSplat.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
-			readonly callee: V.Read<PythonMap, 'expression.member'> | T.Attribute.Parsed;
+				| T.String.Parsed;
+			readonly callee: V.Read<PythonMap, 'expression.member'>;
 			readonly $forms: V.Form<'arguments' | 'callee'>;
 		};
 		readonly 'expression.collection.list': {
@@ -13532,35 +11646,13 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.ListSplat.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 		};
 		readonly 'expression.collection.map': {
-			readonly elements:
-				| V.Read<PythonMap, 'element.pair'>
-				| V.Read<PythonMap, 'element.spread.map'>
-				| T.DictionarySplat.Parsed
-				| T.Pair.Parsed;
+			readonly elements: V.Read<PythonMap, 'element.pair'> | V.Read<PythonMap, 'element.spread.map'>;
 		};
 		readonly 'expression.collection.set': {
 			readonly elements:
@@ -13652,28 +11744,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.ListSplat.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<never, never, {}, 'elements'>;
 		};
 		readonly 'expression.collection.tuple': {
@@ -13766,28 +11840,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.ListSplat.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 		};
 		readonly 'expression.collection.tuple.bare': {
 			readonly elements:
@@ -13876,27 +11932,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.Slice.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms:
 				| V.Form<
 						never,
@@ -13987,25 +12026,10 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'literal.string.raw.multiline'>
 								| V.Read<PythonMap, 'literal.string.unicode'>
 								| V.Read<PythonMap, 'pattern.rest'>
-								| T.Attribute.Parsed
-								| T.Await.Parsed
-								| T.BinaryOperator.Parsed
-								| T.BooleanOperator.Parsed
-								| T.Call.Parsed
-								| T.ComparisonOperator.Parsed
-								| T.ConditionalExpression.Parsed
 								| T.FloatLeadingPoint.Parsed
 								| T.FloatPoint.Parsed
 								| T.FloatScientific.Parsed
-								| T.GeneratorExpression.Parsed
-								| T.ListComprehension.Parsed
-								| T.NamedExpression.Parsed
-								| T.NotOperator.Parsed
-								| T.ParenthesizedExpression.Parsed
-								| T.SetComprehension.Parsed
 								| T.String.Parsed
-								| T.Subscript.Parsed
-								| T.UnaryOperator.Parsed
 							)[];
 						},
 						'elements'
@@ -14100,26 +12124,10 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'literal.string.raw.multiline'>
 								| V.Read<PythonMap, 'literal.string.unicode'>
 								| V.Read<PythonMap, 'pattern.rest'>
-								| T.Attribute.Parsed
-								| T.Await.Parsed
-								| T.BinaryOperator.Parsed
-								| T.BooleanOperator.Parsed
-								| T.Call.Parsed
-								| T.ComparisonOperator.Parsed
-								| T.ConditionalExpression.Parsed
 								| T.FloatLeadingPoint.Parsed
 								| T.FloatPoint.Parsed
 								| T.FloatScientific.Parsed
-								| T.GeneratorExpression.Parsed
-								| T.ListComprehension.Parsed
-								| T.NamedExpression.Parsed
-								| T.NotOperator.Parsed
-								| T.ParenthesizedExpression.Parsed
-								| T.SetComprehension.Parsed
-								| T.Slice.Parsed
 								| T.String.Parsed
-								| T.Subscript.Parsed
-								| T.UnaryOperator.Parsed
 							)[];
 						},
 						'elements'
@@ -14211,31 +12219,11 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
-			readonly clauses:
-				| V.Read<PythonMap, 'clause.comprehension.for'>
-				| V.Read<PythonMap, 'clause.comprehension.if'>
-				| T.ForInClause.Parsed
-				| T.IfClause.Parsed;
+				| T.String.Parsed;
+			readonly clauses: V.Read<PythonMap, 'clause.comprehension.for'> | V.Read<PythonMap, 'clause.comprehension.if'>;
 			readonly $forms: V.Form<'body', never, {}, 'clauses'>;
 		};
 		readonly 'expression.comprehension.list': {
@@ -14324,40 +12312,16 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
-			readonly clauses:
-				| V.Read<PythonMap, 'clause.comprehension.for'>
-				| V.Read<PythonMap, 'clause.comprehension.if'>
-				| T.ForInClause.Parsed
-				| T.IfClause.Parsed;
+				| T.String.Parsed;
+			readonly clauses: V.Read<PythonMap, 'clause.comprehension.for'> | V.Read<PythonMap, 'clause.comprehension.if'>;
 			readonly $forms: V.Form<'body', never, {}, 'clauses'>;
 		};
 		readonly 'expression.comprehension.map': {
-			readonly body: V.Read<PythonMap, 'element.pair'> | T.Pair.Parsed;
-			readonly clauses:
-				| V.Read<PythonMap, 'clause.comprehension.for'>
-				| V.Read<PythonMap, 'clause.comprehension.if'>
-				| T.ForInClause.Parsed
-				| T.IfClause.Parsed;
+			readonly body: V.Read<PythonMap, 'element.pair'>;
+			readonly clauses: V.Read<PythonMap, 'clause.comprehension.for'> | V.Read<PythonMap, 'clause.comprehension.if'>;
 			readonly $forms: V.Form<'body', never, {}, 'clauses'>;
 		};
 		readonly 'expression.comprehension.set': {
@@ -14446,31 +12410,11 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
-			readonly clauses:
-				| V.Read<PythonMap, 'clause.comprehension.for'>
-				| V.Read<PythonMap, 'clause.comprehension.if'>
-				| T.ForInClause.Parsed
-				| T.IfClause.Parsed;
+				| T.String.Parsed;
+			readonly clauses: V.Read<PythonMap, 'clause.comprehension.for'> | V.Read<PythonMap, 'clause.comprehension.if'>;
 			readonly $forms: V.Form<'body', never, {}, 'clauses'>;
 		};
 		readonly 'expression.conditional': {
@@ -14559,26 +12503,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly condition:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -14664,26 +12592,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly consequence:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -14769,26 +12681,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'alternative' | 'condition' | 'consequence'>;
 		};
 		readonly 'expression.interpolation': {
@@ -14882,28 +12778,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.ExpressionList.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly formatSpec: V.Read<PythonMap, 'expression.interpolation.format'>;
 			readonly $forms: V.Form<'expression'>;
 		};
@@ -15005,27 +12883,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.LambdaExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly parameters:
 				| V.Read<PythonMap, 'declaration.parameter'>
 				| V.Read<PythonMap, 'identifier'>
@@ -15033,231 +12894,102 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.rest.map'>
 				| V.Read<PythonMap, 'pattern.tuple'>
 				| '*'
-				| '/'
-				| T.DefaultParameter.Parsed
-				| T.TypedDefaultParameter.Parsed;
-			readonly $forms:
-				| V.Form<
-						never,
-						never,
-						{
-							readonly body:
-								| V.Read<PythonMap, 'expression.assignment'>
-								| V.Read<PythonMap, 'expression.await'>
-								| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
-								| V.Read<PythonMap, 'expression.binary.arithmetic.divide'>
-								| V.Read<PythonMap, 'expression.binary.arithmetic.exponent'>
-								| V.Read<PythonMap, 'expression.binary.arithmetic.floor_divide'>
-								| V.Read<PythonMap, 'expression.binary.arithmetic.modulo'>
-								| V.Read<PythonMap, 'expression.binary.arithmetic.multiply'>
-								| V.Read<PythonMap, 'expression.binary.arithmetic.subtract'>
-								| V.Read<PythonMap, 'expression.binary.bitwise.and'>
-								| V.Read<PythonMap, 'expression.binary.bitwise.or'>
-								| V.Read<PythonMap, 'expression.binary.bitwise.xor'>
-								| V.Read<PythonMap, 'expression.binary.comparison.chain'>
-								| V.Read<PythonMap, 'expression.binary.comparison.equal'>
-								| V.Read<PythonMap, 'expression.binary.comparison.greater'>
-								| V.Read<PythonMap, 'expression.binary.comparison.greater_equal'>
-								| V.Read<PythonMap, 'expression.binary.comparison.less'>
-								| V.Read<PythonMap, 'expression.binary.comparison.less_equal'>
-								| V.Read<PythonMap, 'expression.binary.comparison.not_equal'>
-								| V.Read<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
-								| V.Read<PythonMap, 'expression.binary.identity.is'>
-								| V.Read<PythonMap, 'expression.binary.identity.is_not'>
-								| V.Read<PythonMap, 'expression.binary.logical.and'>
-								| V.Read<PythonMap, 'expression.binary.logical.or'>
-								| V.Read<PythonMap, 'expression.binary.matrix_multiply'>
-								| V.Read<PythonMap, 'expression.binary.membership.in'>
-								| V.Read<PythonMap, 'expression.binary.membership.not_in'>
-								| V.Read<PythonMap, 'expression.binary.shift.left'>
-								| V.Read<PythonMap, 'expression.binary.shift.right'>
-								| V.Read<PythonMap, 'expression.call'>
-								| V.Read<PythonMap, 'expression.call.member'>
-								| V.Read<PythonMap, 'expression.collection.list'>
-								| V.Read<PythonMap, 'expression.collection.map'>
-								| V.Read<PythonMap, 'expression.collection.set'>
-								| V.Read<PythonMap, 'expression.collection.tuple'>
-								| V.Read<PythonMap, 'expression.comprehension.generator'>
-								| V.Read<PythonMap, 'expression.comprehension.list'>
-								| V.Read<PythonMap, 'expression.comprehension.map'>
-								| V.Read<PythonMap, 'expression.comprehension.set'>
-								| V.Read<PythonMap, 'expression.conditional'>
-								| V.Read<PythonMap, 'expression.lambda'>
-								| V.Read<PythonMap, 'expression.member'>
-								| V.Read<PythonMap, 'expression.parenthesized'>
-								| V.Read<PythonMap, 'expression.subscript'>
-								| V.Read<PythonMap, 'expression.unary.bitwise_not'>
-								| V.Read<PythonMap, 'expression.unary.negation'>
-								| V.Read<PythonMap, 'expression.unary.not'>
-								| V.Read<PythonMap, 'expression.unary.plus'>
-								| V.Read<PythonMap, 'identifier'>
-								| V.Read<PythonMap, 'literal.boolean.false'>
-								| V.Read<PythonMap, 'literal.boolean.true'>
-								| V.Read<PythonMap, 'literal.ellipsis'>
-								| V.Read<PythonMap, 'literal.null'>
-								| V.Read<PythonMap, 'literal.number.float'>
-								| V.Read<PythonMap, 'literal.number.float.leading_point'>
-								| V.Read<PythonMap, 'literal.number.float.scientific'>
-								| V.Read<PythonMap, 'literal.number.integer'>
-								| V.Read<PythonMap, 'literal.number.integer.big'>
-								| V.Read<PythonMap, 'literal.number.integer.big.binary'>
-								| V.Read<PythonMap, 'literal.number.integer.big.hex'>
-								| V.Read<PythonMap, 'literal.number.integer.big.octal'>
-								| V.Read<PythonMap, 'literal.number.integer.binary'>
-								| V.Read<PythonMap, 'literal.number.integer.hex'>
-								| V.Read<PythonMap, 'literal.number.integer.imaginary'>
-								| V.Read<PythonMap, 'literal.number.integer.octal'>
-								| V.Read<PythonMap, 'literal.string'>
-								| V.Read<PythonMap, 'literal.string.bytes'>
-								| V.Read<PythonMap, 'literal.string.bytes.multiline'>
-								| V.Read<PythonMap, 'literal.string.bytes.raw'>
-								| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
-								| V.Read<PythonMap, 'literal.string.concatenated'>
-								| V.Read<PythonMap, 'literal.string.interpolated'>
-								| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
-								| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
-								| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
-								| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
-								| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
-								| V.Read<PythonMap, 'literal.string.interpolated.raw'>
-								| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
-								| V.Read<PythonMap, 'literal.string.multiline'>
-								| V.Read<PythonMap, 'literal.string.raw'>
-								| V.Read<PythonMap, 'literal.string.raw.multiline'>
-								| V.Read<PythonMap, 'literal.string.unicode'>
-								| V.Read<PythonMap, 'pattern.rest'>
-								| T.Attribute.Parsed
-								| T.Await.Parsed
-								| T.BinaryOperator.Parsed
-								| T.BooleanOperator.Parsed
-								| T.Call.Parsed
-								| T.ComparisonOperator.Parsed
-								| T.ConditionalExpression.Parsed
-								| T.FloatLeadingPoint.Parsed
-								| T.FloatPoint.Parsed
-								| T.FloatScientific.Parsed
-								| T.GeneratorExpression.Parsed
-								| T.ListComprehension.Parsed
-								| T.NamedExpression.Parsed
-								| T.NotOperator.Parsed
-								| T.ParenthesizedExpression.Parsed
-								| T.SetComprehension.Parsed
-								| T.String.Parsed
-								| T.Subscript.Parsed
-								| T.UnaryOperator.Parsed;
-						}
-				  >
-				| V.Form<
-						never,
-						never,
-						{
-							readonly body:
-								| V.Read<PythonMap, 'expression.assignment'>
-								| V.Read<PythonMap, 'expression.await'>
-								| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
-								| V.Read<PythonMap, 'expression.binary.arithmetic.divide'>
-								| V.Read<PythonMap, 'expression.binary.arithmetic.exponent'>
-								| V.Read<PythonMap, 'expression.binary.arithmetic.floor_divide'>
-								| V.Read<PythonMap, 'expression.binary.arithmetic.modulo'>
-								| V.Read<PythonMap, 'expression.binary.arithmetic.multiply'>
-								| V.Read<PythonMap, 'expression.binary.arithmetic.subtract'>
-								| V.Read<PythonMap, 'expression.binary.bitwise.and'>
-								| V.Read<PythonMap, 'expression.binary.bitwise.or'>
-								| V.Read<PythonMap, 'expression.binary.bitwise.xor'>
-								| V.Read<PythonMap, 'expression.binary.comparison.chain'>
-								| V.Read<PythonMap, 'expression.binary.comparison.equal'>
-								| V.Read<PythonMap, 'expression.binary.comparison.greater'>
-								| V.Read<PythonMap, 'expression.binary.comparison.greater_equal'>
-								| V.Read<PythonMap, 'expression.binary.comparison.less'>
-								| V.Read<PythonMap, 'expression.binary.comparison.less_equal'>
-								| V.Read<PythonMap, 'expression.binary.comparison.not_equal'>
-								| V.Read<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
-								| V.Read<PythonMap, 'expression.binary.identity.is'>
-								| V.Read<PythonMap, 'expression.binary.identity.is_not'>
-								| V.Read<PythonMap, 'expression.binary.logical.and'>
-								| V.Read<PythonMap, 'expression.binary.logical.or'>
-								| V.Read<PythonMap, 'expression.binary.matrix_multiply'>
-								| V.Read<PythonMap, 'expression.binary.membership.in'>
-								| V.Read<PythonMap, 'expression.binary.membership.not_in'>
-								| V.Read<PythonMap, 'expression.binary.shift.left'>
-								| V.Read<PythonMap, 'expression.binary.shift.right'>
-								| V.Read<PythonMap, 'expression.call'>
-								| V.Read<PythonMap, 'expression.call.member'>
-								| V.Read<PythonMap, 'expression.collection.list'>
-								| V.Read<PythonMap, 'expression.collection.map'>
-								| V.Read<PythonMap, 'expression.collection.set'>
-								| V.Read<PythonMap, 'expression.collection.tuple'>
-								| V.Read<PythonMap, 'expression.comprehension.generator'>
-								| V.Read<PythonMap, 'expression.comprehension.list'>
-								| V.Read<PythonMap, 'expression.comprehension.map'>
-								| V.Read<PythonMap, 'expression.comprehension.set'>
-								| V.Read<PythonMap, 'expression.conditional'>
-								| V.Read<PythonMap, 'expression.lambda'>
-								| V.Read<PythonMap, 'expression.member'>
-								| V.Read<PythonMap, 'expression.parenthesized'>
-								| V.Read<PythonMap, 'expression.subscript'>
-								| V.Read<PythonMap, 'expression.unary.bitwise_not'>
-								| V.Read<PythonMap, 'expression.unary.negation'>
-								| V.Read<PythonMap, 'expression.unary.not'>
-								| V.Read<PythonMap, 'expression.unary.plus'>
-								| V.Read<PythonMap, 'identifier'>
-								| V.Read<PythonMap, 'literal.boolean.false'>
-								| V.Read<PythonMap, 'literal.boolean.true'>
-								| V.Read<PythonMap, 'literal.ellipsis'>
-								| V.Read<PythonMap, 'literal.null'>
-								| V.Read<PythonMap, 'literal.number.float'>
-								| V.Read<PythonMap, 'literal.number.float.leading_point'>
-								| V.Read<PythonMap, 'literal.number.float.scientific'>
-								| V.Read<PythonMap, 'literal.number.integer'>
-								| V.Read<PythonMap, 'literal.number.integer.big'>
-								| V.Read<PythonMap, 'literal.number.integer.big.binary'>
-								| V.Read<PythonMap, 'literal.number.integer.big.hex'>
-								| V.Read<PythonMap, 'literal.number.integer.big.octal'>
-								| V.Read<PythonMap, 'literal.number.integer.binary'>
-								| V.Read<PythonMap, 'literal.number.integer.hex'>
-								| V.Read<PythonMap, 'literal.number.integer.imaginary'>
-								| V.Read<PythonMap, 'literal.number.integer.octal'>
-								| V.Read<PythonMap, 'literal.string'>
-								| V.Read<PythonMap, 'literal.string.bytes'>
-								| V.Read<PythonMap, 'literal.string.bytes.multiline'>
-								| V.Read<PythonMap, 'literal.string.bytes.raw'>
-								| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
-								| V.Read<PythonMap, 'literal.string.concatenated'>
-								| V.Read<PythonMap, 'literal.string.interpolated'>
-								| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
-								| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
-								| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
-								| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
-								| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
-								| V.Read<PythonMap, 'literal.string.interpolated.raw'>
-								| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
-								| V.Read<PythonMap, 'literal.string.multiline'>
-								| V.Read<PythonMap, 'literal.string.raw'>
-								| V.Read<PythonMap, 'literal.string.raw.multiline'>
-								| V.Read<PythonMap, 'literal.string.unicode'>
-								| V.Read<PythonMap, 'pattern.rest'>
-								| T.Attribute.Parsed
-								| T.Await.Parsed
-								| T.BinaryOperator.Parsed
-								| T.BooleanOperator.Parsed
-								| T.Call.Parsed
-								| T.ComparisonOperator.Parsed
-								| T.ConditionalExpression.Parsed
-								| T.FloatLeadingPoint.Parsed
-								| T.FloatPoint.Parsed
-								| T.FloatScientific.Parsed
-								| T.GeneratorExpression.Parsed
-								| T.LambdaExpression.Parsed
-								| T.ListComprehension.Parsed
-								| T.NamedExpression.Parsed
-								| T.NotOperator.Parsed
-								| T.ParenthesizedExpression.Parsed
-								| T.SetComprehension.Parsed
-								| T.String.Parsed
-								| T.Subscript.Parsed
-								| T.UnaryOperator.Parsed;
-						}
-				  >;
+				| '/';
+			readonly $forms: V.Form<
+				never,
+				never,
+				{
+					readonly body:
+						| V.Read<PythonMap, 'expression.assignment'>
+						| V.Read<PythonMap, 'expression.await'>
+						| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
+						| V.Read<PythonMap, 'expression.binary.arithmetic.divide'>
+						| V.Read<PythonMap, 'expression.binary.arithmetic.exponent'>
+						| V.Read<PythonMap, 'expression.binary.arithmetic.floor_divide'>
+						| V.Read<PythonMap, 'expression.binary.arithmetic.modulo'>
+						| V.Read<PythonMap, 'expression.binary.arithmetic.multiply'>
+						| V.Read<PythonMap, 'expression.binary.arithmetic.subtract'>
+						| V.Read<PythonMap, 'expression.binary.bitwise.and'>
+						| V.Read<PythonMap, 'expression.binary.bitwise.or'>
+						| V.Read<PythonMap, 'expression.binary.bitwise.xor'>
+						| V.Read<PythonMap, 'expression.binary.comparison.chain'>
+						| V.Read<PythonMap, 'expression.binary.comparison.equal'>
+						| V.Read<PythonMap, 'expression.binary.comparison.greater'>
+						| V.Read<PythonMap, 'expression.binary.comparison.greater_equal'>
+						| V.Read<PythonMap, 'expression.binary.comparison.less'>
+						| V.Read<PythonMap, 'expression.binary.comparison.less_equal'>
+						| V.Read<PythonMap, 'expression.binary.comparison.not_equal'>
+						| V.Read<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
+						| V.Read<PythonMap, 'expression.binary.identity.is'>
+						| V.Read<PythonMap, 'expression.binary.identity.is_not'>
+						| V.Read<PythonMap, 'expression.binary.logical.and'>
+						| V.Read<PythonMap, 'expression.binary.logical.or'>
+						| V.Read<PythonMap, 'expression.binary.matrix_multiply'>
+						| V.Read<PythonMap, 'expression.binary.membership.in'>
+						| V.Read<PythonMap, 'expression.binary.membership.not_in'>
+						| V.Read<PythonMap, 'expression.binary.shift.left'>
+						| V.Read<PythonMap, 'expression.binary.shift.right'>
+						| V.Read<PythonMap, 'expression.call'>
+						| V.Read<PythonMap, 'expression.call.member'>
+						| V.Read<PythonMap, 'expression.collection.list'>
+						| V.Read<PythonMap, 'expression.collection.map'>
+						| V.Read<PythonMap, 'expression.collection.set'>
+						| V.Read<PythonMap, 'expression.collection.tuple'>
+						| V.Read<PythonMap, 'expression.comprehension.generator'>
+						| V.Read<PythonMap, 'expression.comprehension.list'>
+						| V.Read<PythonMap, 'expression.comprehension.map'>
+						| V.Read<PythonMap, 'expression.comprehension.set'>
+						| V.Read<PythonMap, 'expression.conditional'>
+						| V.Read<PythonMap, 'expression.lambda'>
+						| V.Read<PythonMap, 'expression.member'>
+						| V.Read<PythonMap, 'expression.parenthesized'>
+						| V.Read<PythonMap, 'expression.subscript'>
+						| V.Read<PythonMap, 'expression.unary.bitwise_not'>
+						| V.Read<PythonMap, 'expression.unary.negation'>
+						| V.Read<PythonMap, 'expression.unary.not'>
+						| V.Read<PythonMap, 'expression.unary.plus'>
+						| V.Read<PythonMap, 'identifier'>
+						| V.Read<PythonMap, 'literal.boolean.false'>
+						| V.Read<PythonMap, 'literal.boolean.true'>
+						| V.Read<PythonMap, 'literal.ellipsis'>
+						| V.Read<PythonMap, 'literal.null'>
+						| V.Read<PythonMap, 'literal.number.float'>
+						| V.Read<PythonMap, 'literal.number.float.leading_point'>
+						| V.Read<PythonMap, 'literal.number.float.scientific'>
+						| V.Read<PythonMap, 'literal.number.integer'>
+						| V.Read<PythonMap, 'literal.number.integer.big'>
+						| V.Read<PythonMap, 'literal.number.integer.big.binary'>
+						| V.Read<PythonMap, 'literal.number.integer.big.hex'>
+						| V.Read<PythonMap, 'literal.number.integer.big.octal'>
+						| V.Read<PythonMap, 'literal.number.integer.binary'>
+						| V.Read<PythonMap, 'literal.number.integer.hex'>
+						| V.Read<PythonMap, 'literal.number.integer.imaginary'>
+						| V.Read<PythonMap, 'literal.number.integer.octal'>
+						| V.Read<PythonMap, 'literal.string'>
+						| V.Read<PythonMap, 'literal.string.bytes'>
+						| V.Read<PythonMap, 'literal.string.bytes.multiline'>
+						| V.Read<PythonMap, 'literal.string.bytes.raw'>
+						| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
+						| V.Read<PythonMap, 'literal.string.concatenated'>
+						| V.Read<PythonMap, 'literal.string.interpolated'>
+						| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
+						| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
+						| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
+						| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
+						| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
+						| V.Read<PythonMap, 'literal.string.interpolated.raw'>
+						| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
+						| V.Read<PythonMap, 'literal.string.multiline'>
+						| V.Read<PythonMap, 'literal.string.raw'>
+						| V.Read<PythonMap, 'literal.string.raw.multiline'>
+						| V.Read<PythonMap, 'literal.string.unicode'>
+						| V.Read<PythonMap, 'pattern.rest'>
+						| T.FloatLeadingPoint.Parsed
+						| T.FloatPoint.Parsed
+						| T.FloatScientific.Parsed
+						| T.String.Parsed;
+				}
+			>;
 		};
 		readonly 'expression.member': {
 			readonly object:
@@ -15327,20 +13059,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly property: V.Read<PythonMap, 'identifier'>;
 			readonly $forms: V.Form<'object' | 'property'>;
 		};
@@ -15432,27 +13154,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'expression'>;
 		};
 		readonly 'expression.slice': {
@@ -15541,26 +13246,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly step:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -15646,26 +13335,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly stop:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -15751,26 +13424,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 		};
 		readonly 'expression.subscript': {
 			readonly index:
@@ -15860,28 +13517,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.Slice.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.Subscripts.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly object:
 				| V.Read<PythonMap, 'expression.await'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
@@ -15949,20 +13588,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'index' | 'object'>;
 		};
 		readonly 'expression.unary': {
@@ -16033,20 +13662,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 		};
 		readonly 'expression.unary.bitwise_not': {
 			readonly argument:
@@ -16116,20 +13735,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'argument'>;
 		};
 		readonly 'expression.unary.negation': {
@@ -16200,20 +13809,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'argument'>;
 		};
 		readonly 'expression.unary.not': {
@@ -16302,26 +13901,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'argument'>;
 		};
 		readonly 'expression.unary.plus': {
@@ -16392,20 +13975,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.Call.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.ListComprehension.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'argument'>;
 		};
 		readonly 'expression.yield': {
@@ -16495,27 +14068,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.ExpressionList.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 		};
 		readonly 'expression.yield.delegate': {
 			readonly expression:
@@ -16603,26 +14159,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'expression'>;
 		};
 		readonly file: {
@@ -16755,39 +14295,10 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| T.AssertStatement.Parsed
-				| T.AssignmentEq.Parsed
-				| T.AssignmentTyped.Parsed
-				| T.Attribute.Parsed
-				| T.AugmentedAssignment.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.DeleteStatement.Parsed
-				| T.ExecStatement.Parsed
-				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.ForStatement.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.IfStatement.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.RaiseStatement.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.WhileStatement.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 		};
 		readonly identifier: {
 			readonly $forms: V.Form<'$value'>;
@@ -16885,26 +14396,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms:
 				| V.Form<'name', never, { readonly qualifier?: V.Read<PythonMap, 'identifier.qualified'> }>
 				| V.Form<
@@ -17002,25 +14497,10 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'type.nullable'>
 								| V.Read<PythonMap, 'type.rest'>
 								| V.Read<PythonMap, 'type.union'>
-								| T.Attribute.Parsed
-								| T.Await.Parsed
-								| T.BinaryOperator.Parsed
-								| T.BooleanOperator.Parsed
-								| T.Call.Parsed
-								| T.ComparisonOperator.Parsed
-								| T.ConditionalExpression.Parsed
 								| T.FloatLeadingPoint.Parsed
 								| T.FloatPoint.Parsed
 								| T.FloatScientific.Parsed
-								| T.GeneratorExpression.Parsed
-								| T.ListComprehension.Parsed
-								| T.NamedExpression.Parsed
-								| T.NotOperator.Parsed
-								| T.ParenthesizedExpression.Parsed
-								| T.SetComprehension.Parsed
-								| T.String.Parsed
-								| T.Subscript.Parsed
-								| T.UnaryOperator.Parsed;
+								| T.String.Parsed;
 						}
 				  >;
 		};
@@ -17241,14 +14721,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.tuple'>
 				| V.Text<PythonMap, 'pattern.wildcard'>
 				| '_'
-				| T.ComplexPattern.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.KeywordPattern.Parsed
-				| T.SimplePatternNegative.Parsed
-				| T.String.Parsed
-				| T.UnionPattern.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'name' | 'pattern'>;
 		};
 		readonly 'pattern.complex': {
@@ -17403,14 +14879,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.tuple'>
 				| V.Text<PythonMap, 'pattern.wildcard'>
 				| '_'
-				| T.ComplexPattern.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.KeywordPattern.Parsed
-				| T.SimplePatternNegative.Parsed
-				| T.String.Parsed
-				| T.UnionPattern.Parsed;
+				| T.String.Parsed;
 			readonly fields:
 				| V.Read<PythonMap, 'identifier.qualified'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
@@ -17458,14 +14930,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.tuple'>
 				| V.Text<PythonMap, 'pattern.wildcard'>
 				| '_'
-				| T.ComplexPattern.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.KeywordPattern.Parsed
-				| T.SimplePatternNegative.Parsed
-				| T.String.Parsed
-				| T.UnionPattern.Parsed;
+				| T.String.Parsed;
 			readonly type: V.Read<PythonMap, 'identifier.qualified'>;
 			readonly $forms: V.Form<'type'>;
 		};
@@ -17521,16 +14989,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.tuple'>
 				| V.Text<PythonMap, 'pattern.wildcard'>
 				| '_'
-				| T.Attribute.Parsed
-				| T.ComplexPattern.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.KeywordPattern.Parsed
-				| T.SimplePatternNegative.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnionPattern.Parsed;
+				| T.String.Parsed;
 			readonly $forms:
 				| V.Form<
 						never,
@@ -17543,8 +15005,6 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'pattern.list'>
 								| V.Read<PythonMap, 'pattern.rest'>
 								| V.Read<PythonMap, 'pattern.tuple'>
-								| T.Attribute.Parsed
-								| T.Subscript.Parsed
 							)[];
 						}
 				  >
@@ -17599,23 +15059,16 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'pattern.struct.field'>
 								| V.Read<PythonMap, 'pattern.tuple'>
 								| V.Text<PythonMap, 'pattern.wildcard'>
-								| T.ComplexPattern.Parsed
 								| T.FloatLeadingPoint.Parsed
 								| T.FloatPoint.Parsed
 								| T.FloatScientific.Parsed
-								| T.KeywordPattern.Parsed
-								| T.SimplePatternNegative.Parsed
 								| T.String.Parsed
-								| T.UnionPattern.Parsed
 							)[];
 						}
 				  >;
 		};
 		readonly 'pattern.map': {
-			readonly elements:
-				| V.Read<PythonMap, 'pattern.object.pair'>
-				| V.Read<PythonMap, 'pattern.rest.map'>
-				| T.KeyValuePattern.Parsed;
+			readonly elements: V.Read<PythonMap, 'pattern.object.pair'> | V.Read<PythonMap, 'pattern.rest.map'>;
 		};
 		readonly 'pattern.object.pair': {
 			readonly key:
@@ -17663,13 +15116,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.tuple'>
 				| V.Text<PythonMap, 'pattern.wildcard'>
 				| '_'
-				| T.ComplexPattern.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.SimplePatternNegative.Parsed
-				| T.String.Parsed
-				| T.UnionPattern.Parsed;
+				| T.String.Parsed;
 			readonly value:
 				| V.Read<PythonMap, 'identifier.qualified'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
@@ -17717,14 +15167,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.tuple'>
 				| V.Text<PythonMap, 'pattern.wildcard'>
 				| '_'
-				| T.ComplexPattern.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.KeywordPattern.Parsed
-				| T.SimplePatternNegative.Parsed
-				| T.String.Parsed
-				| T.UnionPattern.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'key' | 'value'>;
 		};
 		readonly 'pattern.or': {
@@ -17773,13 +15219,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.tuple'>
 				| V.Text<PythonMap, 'pattern.wildcard'>
 				| '_'
-				| T.ComplexPattern.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.SimplePatternNegative.Parsed
-				| T.String.Parsed
-				| T.UnionPattern.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<never, never, {}, 'patterns'>;
 		};
 		readonly 'pattern.rest': {
@@ -17787,18 +15230,14 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
 				| V.Read<PythonMap, 'identifier'>
-				| '_'
-				| T.Attribute.Parsed
-				| T.Subscript.Parsed;
+				| '_';
 			readonly $forms: V.Form<'pattern'>;
 		};
 		readonly 'pattern.rest.map': {
 			readonly pattern:
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
-				| V.Read<PythonMap, 'identifier'>
-				| T.Attribute.Parsed
-				| T.Subscript.Parsed;
+				| V.Read<PythonMap, 'identifier'>;
 			readonly $forms: V.Form<'pattern'>;
 		};
 		readonly 'pattern.struct.field': {
@@ -17848,13 +15287,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.tuple'>
 				| V.Text<PythonMap, 'pattern.wildcard'>
 				| '_'
-				| T.ComplexPattern.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.SimplePatternNegative.Parsed
-				| T.String.Parsed
-				| T.UnionPattern.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'member' | 'pattern'>;
 		};
 		readonly 'pattern.tuple': {
@@ -17909,16 +15345,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.tuple'>
 				| V.Text<PythonMap, 'pattern.wildcard'>
 				| '_'
-				| T.Attribute.Parsed
-				| T.ComplexPattern.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.KeywordPattern.Parsed
-				| T.SimplePatternNegative.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnionPattern.Parsed;
+				| T.String.Parsed;
 			readonly $forms:
 				| V.Form<
 						never,
@@ -17931,8 +15361,6 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'pattern.list'>
 								| V.Read<PythonMap, 'pattern.rest'>
 								| V.Read<PythonMap, 'pattern.tuple'>
-								| T.Attribute.Parsed
-								| T.Subscript.Parsed
 							)[];
 						}
 				  >
@@ -17987,14 +15415,10 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'pattern.struct.field'>
 								| V.Read<PythonMap, 'pattern.tuple'>
 								| V.Text<PythonMap, 'pattern.wildcard'>
-								| T.ComplexPattern.Parsed
 								| T.FloatLeadingPoint.Parsed
 								| T.FloatPoint.Parsed
 								| T.FloatScientific.Parsed
-								| T.KeywordPattern.Parsed
-								| T.SimplePatternNegative.Parsed
 								| T.String.Parsed
-								| T.UnionPattern.Parsed
 							)[];
 						}
 				  >;
@@ -18051,16 +15475,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.tuple'>
 				| V.Text<PythonMap, 'pattern.wildcard'>
 				| '_'
-				| T.Attribute.Parsed
-				| T.ComplexPattern.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.KeywordPattern.Parsed
-				| T.SimplePatternNegative.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnionPattern.Parsed;
+				| T.String.Parsed;
 			readonly $forms:
 				| V.Form<
 						never,
@@ -18073,8 +15491,6 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'pattern.list'>
 								| V.Read<PythonMap, 'pattern.rest'>
 								| V.Read<PythonMap, 'pattern.tuple'>
-								| T.Attribute.Parsed
-								| T.Subscript.Parsed
 							)[];
 						},
 						'elements'
@@ -18130,14 +15546,10 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'pattern.struct.field'>
 								| V.Read<PythonMap, 'pattern.tuple'>
 								| V.Text<PythonMap, 'pattern.wildcard'>
-								| T.ComplexPattern.Parsed
 								| T.FloatLeadingPoint.Parsed
 								| T.FloatPoint.Parsed
 								| T.FloatScientific.Parsed
-								| T.KeywordPattern.Parsed
-								| T.SimplePatternNegative.Parsed
 								| T.String.Parsed
-								| T.UnionPattern.Parsed
 							)[];
 						},
 						'elements'
@@ -18232,26 +15644,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly message:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -18337,26 +15733,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'condition'>;
 		};
 		readonly 'statement.block': {
@@ -18492,39 +15872,10 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| T.AssertStatement.Parsed
-				| T.AssignmentEq.Parsed
-				| T.AssignmentTyped.Parsed
-				| T.Attribute.Parsed
-				| T.AugmentedAssignment.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.DeleteStatement.Parsed
-				| T.ExecStatement.Parsed
-				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.ForStatement.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.IfStatement.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.RaiseStatement.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.WhileStatement.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 		};
 		readonly 'statement.break': {
 			readonly $text: PortableTexts['statement.break'];
@@ -18619,27 +15970,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.ExpressionList.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'targets'>;
 		};
 		readonly 'statement.empty': {
@@ -18751,26 +16085,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly locals:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -18856,26 +16174,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'code'>;
 		};
 		readonly 'statement.global': {
@@ -19012,40 +16314,10 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| T.AssertStatement.Parsed
-				| T.AssignmentEq.Parsed
-				| T.AssignmentTyped.Parsed
-				| T.Attribute.Parsed
-				| T.AugmentedAssignment.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.DeleteStatement.Parsed
-				| T.ElifClause.Parsed
-				| T.ExecStatement.Parsed
-				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.ForStatement.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.IfStatement.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.RaiseStatement.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.WhileStatement.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly condition:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -19131,26 +16403,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function'>
@@ -19280,39 +16536,10 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| T.AssertStatement.Parsed
-				| T.AssignmentEq.Parsed
-				| T.AssignmentTyped.Parsed
-				| T.Attribute.Parsed
-				| T.AugmentedAssignment.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.DeleteStatement.Parsed
-				| T.ExecStatement.Parsed
-				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.ForStatement.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.IfStatement.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.RaiseStatement.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.WhileStatement.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'condition'>;
 		};
 		readonly 'statement.import': {
@@ -19462,39 +16689,10 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| T.AssertStatement.Parsed
-				| T.AssignmentEq.Parsed
-				| T.AssignmentTyped.Parsed
-				| T.Attribute.Parsed
-				| T.AugmentedAssignment.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.DeleteStatement.Parsed
-				| T.ExecStatement.Parsed
-				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.ForStatement.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.IfStatement.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.RaiseStatement.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.WhileStatement.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly iterable:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -19581,27 +16779,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.ExpressionList.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function'>
@@ -19731,39 +16912,10 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| T.AssertStatement.Parsed
-				| T.AssignmentEq.Parsed
-				| T.AssignmentTyped.Parsed
-				| T.Attribute.Parsed
-				| T.AugmentedAssignment.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.DeleteStatement.Parsed
-				| T.ExecStatement.Parsed
-				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.ForStatement.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.IfStatement.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.RaiseStatement.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.WhileStatement.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly target:
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
@@ -19771,9 +16923,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.list'>
 				| V.Read<PythonMap, 'pattern.rest'>
 				| V.Read<PythonMap, 'pattern.tuple'>
-				| V.Read<PythonMap, 'pattern.tuple.bare'>
-				| T.Attribute.Parsed
-				| T.Subscript.Parsed;
+				| V.Read<PythonMap, 'pattern.tuple.bare'>;
 			readonly $forms: V.Form<'iterable' | 'target'>;
 		};
 		readonly 'statement.loop.while': {
@@ -19906,39 +17056,10 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| T.AssertStatement.Parsed
-				| T.AssignmentEq.Parsed
-				| T.AssignmentTyped.Parsed
-				| T.Attribute.Parsed
-				| T.AugmentedAssignment.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.DeleteStatement.Parsed
-				| T.ExecStatement.Parsed
-				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.ForStatement.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.IfStatement.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.RaiseStatement.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.WhileStatement.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly condition:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -20024,26 +17145,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function'>
@@ -20173,39 +17278,10 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| T.AssertStatement.Parsed
-				| T.AssignmentEq.Parsed
-				| T.AssignmentTyped.Parsed
-				| T.Attribute.Parsed
-				| T.AugmentedAssignment.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.DeleteStatement.Parsed
-				| T.ExecStatement.Parsed
-				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.ForStatement.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.IfStatement.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.RaiseStatement.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.WhileStatement.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'condition'>;
 		};
 		readonly 'statement.match': {
@@ -20296,27 +17372,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subjects.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'arms' | 'subject'>;
 		};
 		readonly 'statement.nonlocal': {
@@ -20409,26 +17468,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly destination:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -20514,30 +17557,14 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<never, 'destination', {}, 'arguments'> | V.Form<'destination'>;
 		};
 		readonly 'statement.resource': {
-			readonly resources: V.Read<PythonMap, 'element.resource'> | T.WithItem.Parsed;
+			readonly resources: V.Read<PythonMap, 'element.resource'>;
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function'>
@@ -20667,39 +17694,10 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| T.AssertStatement.Parsed
-				| T.AssignmentEq.Parsed
-				| T.AssignmentTyped.Parsed
-				| T.Attribute.Parsed
-				| T.AugmentedAssignment.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.DeleteStatement.Parsed
-				| T.ExecStatement.Parsed
-				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.ForStatement.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.IfStatement.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.RaiseStatement.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.WhileStatement.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<never, never, {}, 'resources'>;
 		};
 		readonly 'statement.return': {
@@ -20789,27 +17787,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.ExpressionList.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 		};
 		readonly 'statement.throw': {
 			readonly cause:
@@ -20897,26 +17878,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly expression:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -21003,27 +17968,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.ExpressionList.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 		};
 		readonly 'statement.try': {
 			readonly alternative:
@@ -21155,39 +18103,10 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| T.AssertStatement.Parsed
-				| T.AssignmentEq.Parsed
-				| T.AssignmentTyped.Parsed
-				| T.Attribute.Parsed
-				| T.AugmentedAssignment.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.DeleteStatement.Parsed
-				| T.ExecStatement.Parsed
-				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.ForStatement.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.IfStatement.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.RaiseStatement.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.WhileStatement.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly finalizer:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function'>
@@ -21317,39 +18236,10 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| T.AssertStatement.Parsed
-				| T.AssignmentEq.Parsed
-				| T.AssignmentTyped.Parsed
-				| T.Attribute.Parsed
-				| T.AugmentedAssignment.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.DeleteStatement.Parsed
-				| T.ExecStatement.Parsed
-				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.ForStatement.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.IfStatement.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.RaiseStatement.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.WhileStatement.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 			readonly handlers: V.Read<PythonMap, 'clause.catch'>;
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
@@ -21480,39 +18370,10 @@ export interface PythonMap extends V.GrammarMap {
 				| 'break'
 				| 'continue'
 				| 'pass'
-				| T.AssertStatement.Parsed
-				| T.AssignmentEq.Parsed
-				| T.AssignmentTyped.Parsed
-				| T.Attribute.Parsed
-				| T.AugmentedAssignment.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
-				| T.DeleteStatement.Parsed
-				| T.ExecStatement.Parsed
-				| T.ExpressionStatementTuple.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.ForStatement.Parsed
-				| T.GeneratorExpression.Parsed
-				| T.IfStatement.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.RaiseStatement.Parsed
-				| T.ReturnStatement.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed
-				| T.WhileStatement.Parsed
-				| T.Yield.Parsed;
+				| T.String.Parsed;
 		};
 		readonly 'type.constrained': {
 			readonly baseType:
@@ -21606,26 +18467,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly constraint:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -21717,26 +18562,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'baseType' | 'constraint'>;
 		};
 		readonly 'type.generic': {
@@ -21832,26 +18661,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'type', never, {}, 'typeArguments'>;
 		};
 		readonly 'type.nullable': {
@@ -21946,26 +18759,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'type.rest': {
@@ -22067,26 +18864,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'type.nullable'>
 				| V.Read<PythonMap, 'type.rest'>
 				| V.Read<PythonMap, 'type.union'>
-				| T.Attribute.Parsed
-				| T.Await.Parsed
-				| T.BinaryOperator.Parsed
-				| T.BooleanOperator.Parsed
-				| T.Call.Parsed
-				| T.ComparisonOperator.Parsed
-				| T.ConditionalExpression.Parsed
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
-				| T.GeneratorExpression.Parsed
-				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| T.ListComprehension.Parsed
-				| T.NamedExpression.Parsed
-				| T.NotOperator.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.SetComprehension.Parsed
-				| T.String.Parsed
-				| T.Subscript.Parsed
-				| T.UnaryOperator.Parsed;
+				| T.String.Parsed;
 			readonly $forms: V.Form<never, never, {}, 'types'>;
 		};
 	};

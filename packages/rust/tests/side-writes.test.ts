@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { decodeBuiltCell, wordOf } from '@sittir/common/engine';
+import { decodeCell, wordOf } from '@sittir/common/engine';
 import { arenaRefOf } from '../../common/src/built-ref.ts';
 import { decodeListCell, decodeSideRows, headerGapKinds } from '../../common/src/record-cell.ts';
 import rust from '../src/index.ts';
@@ -55,10 +55,10 @@ describe("a built record's side written in JavaScript, as the shared fixture the
 							const { run, len } = decodeListCell(arena, cell);
 							const cells = len === 0 ? [] : arena.words(run, len);
 							return Array.from({ length: len }, (_, n): Entry => {
-								const decoded = decodeBuiltCell(arena, cells[wordOf(run, format) + n]);
+								const decoded = decodeCell(arena, cells[wordOf(run, format) + n]);
 								if (decoded.form === 'unit') return named(decoded.kind);
-								if (decoded.form !== 'builtLeaf') throw new Error(`a ${decoded.form} cell is no entry the fixture writes`);
-								return { text: arena.entryAt(decoded.offset).entry.text };
+								if (decoded.form !== 'leaf') throw new Error(`a ${decoded.form} cell is no entry the fixture writes`);
+								return { text: arena.textOf(decoded.text) };
 							});
 						})();
 			expect(kept, `${side} row`).toEqual(row);

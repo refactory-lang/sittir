@@ -136,18 +136,18 @@ describe('a side of a built record naming a read record by its coordinate', () =
 	it('gives back every text count it took when it refuses a later text', async () => {
 		using made = await createEngine(python, { nodeStorage: 'arena' });
 		const engine = made as unknown as Engine;
-		type Kept = { readonly format: { readonly kindBits: number }; writeSide(at: number, side: string, entries: readonly object[]): void; withKeptSides(sides: object, use: () => void): void; holdText(at: number): void; dropCell(cell: number, list: boolean): void };
+		type Kept = { readonly format: { readonly textRef: { readonly lengthBits: number } }; writeSide(at: number, side: string, entries: readonly object[]): void; withKeptSides(sides: object, use: () => void): void; holdText(at: number): void; dropCell(cell: number, list: boolean): void };
 		const { format } = arenaRefOf(engine.build.expressionStatement(engine.build.identifier('b')))!.arena as unknown as Kept;
 		const entries = [
 			{ $type: python.kinds.Comment, $text: '# c' },
-			{ $type: python.kinds.Comment, $text: 'x'.repeat(2 ** (32 - format.kindBits)) }
+			{ $type: 2 ** (32 - format.textRef.lengthBits), $text: '# d' }
 		];
 		for (const write of [(arena: Kept, at: number) => arena.writeSide(at, 'leading', entries), (arena: Kept) => arena.withKeptSides({ leading: entries }, () => undefined)]) {
 			const built = engine.build.expressionStatement(engine.build.identifier('a'));
 			const { arena, at } = arenaRefOf(built)! as unknown as { arena: Kept; at: number };
 			const held = vi.spyOn(arena, 'holdText');
 			const dropped = vi.spyOn(arena, 'dropCell');
-			expect(() => write(arena, at)).toThrow(/past what a leaf entry's length holds/);
+			expect(() => write(arena, at)).toThrow(/a TextRef's head holds a kind/);
 			expect(held.mock.calls.length).toBeGreaterThan(0);
 			expect(dropped.mock.calls.map(([cell]) => cell >>> 2).sort()).toEqual(held.mock.calls.map(([text]) => text).sort());
 			held.mockRestore();

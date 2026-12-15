@@ -1,6 +1,6 @@
 import { emitShapeFailure, type EmitShapeFailure } from './diagnostics/emit-diagnostics.ts';
 import { collapseRenamesOf, ownedVariants, variantChildrenOfGrammar, type VariantChild } from './model/variant-children.ts';
-import { copyBaseOf } from '../dsl/automatic-variants.ts';
+import { copyBaseOf, type CopyBase } from '../dsl/automatic-variants.ts';
 import { storageNodeOf, AssembledAlias, isHiddenPunctuationLeaf, kindIdentityOf, ownedSlotsOf, unwrittenPassFacts } from './model/node-map.ts';
 import { linkFolds } from './alias-envelopes.ts';
 import { irKeyOfTypeName, lowerCamelCase } from './model/casing.ts';
@@ -43,7 +43,7 @@ import type { SimplifiedGrammar, NodeMap, SignaturePool } from './types.ts';
 import { supertypeKindsOf } from './normalize.ts';
 import type { RuleId } from '@sittir/model/rule';
 import { RuleWalker } from '../dsl/rule-walker.ts';
-import { collectGeneratedKindEntries, type GeneratedIdTables, type GeneratedKindEntry, isSurfaceHiddenKind, seatedOf, supertypeArmsOf } from '../dsl/symbol-table.ts';
+import { collectGeneratedKindEntries, type GeneratedIdTables, type GeneratedKindEntry, isSurfaceHiddenKind, parseKindIdOf, seatedOf, supertypeArmsOf } from '../dsl/symbol-table.ts';
 import { findEntryForKindName, findEntryForLiteralText, findOwnKindEntry } from '@sittir/model/symbol-table';
 import type { AssembledNode, AssembledNonterminal, NodeOrTerminal, SubtypeRef } from './model/node-map.ts';
 import type { UnresolvedRef } from '@sittir/model/node-model-members';
@@ -75,6 +75,7 @@ import {
 	aliasEnvelopeOf,
 	aliasEnvelopeStorageIdOf,
 	compoundModelTypeFor,
+	type ClassifyCompoundCtx,
 	type CompoundModelTypeCtx,
 	type KindFacts
 } from './model/node-map.ts';
@@ -163,6 +164,7 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 		ruleSignatures: buildParseKindRuleSignatures(normalized.normalizedRules)
 	} as const;
 
+	const renderOnly = new Set(ruleListParts(normalized.externals ?? []).names.filter((name) => normalized.evaluateSynthesized?.has(name) === true));
 	for (const [kind, renderRule] of Object.entries(normalized.normalizedRules)) {
 		const aliasStorage = normalized.aliasStorages.get(kind);
 		if (aliasStorage !== undefined) {
@@ -185,6 +187,7 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 			seated,
 			simplifiedRules: normalized.rules,
 			kindEntries,
+			copyBase,
 			folds: normalized.folds
 		});
 		const variantChildKinds = variantChildrenByParent.get(kind);
@@ -220,7 +223,7 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 			case 'envelope':
 			case 'polymorph':
 			case 'supertypeEnvelope': {
-				const compoundCtx: CompoundModelTypeCtx = { simplifiedRules: normalized.rules, kindEntries, variantParents, folds: normalized.folds };
+				const compoundCtx: ClassifyCompoundCtx = { simplifiedRules: normalized.rules, kindEntries, copyBase, variantParents, folds: normalized.folds };
 				const CompoundClass = modelType === 'lexedPattern' ? AssembledLexedPattern : branchClassFor(kind, simplifiedRule, compoundCtx);
 				const aliasEntry = CompoundClass === AssembledSupertypeEnvelope ? findEntryForKindName(kindEntries, kind) : undefined;
 				const aliasTypeId = aliasEntry !== undefined ? (aliasEntry.parseId ?? aliasEntry.id) : undefined;
@@ -234,7 +237,8 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 						displayLexemes: normalized.displayLexemes,
 						simplifiedRules: normalized.rules,
 						assembleDiagnostics,
-						aliasTypeId
+						aliasTypeId,
+						renderOnly
 					})
 				);
 				break;
@@ -410,6 +414,7 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 
 function stampExternalRoles(nodeMap: NodeMap, ctx: AssembleCtx): void {
 	for (const [kind, { role }] of ctx.grammar.externalRoles ?? []) {
+		if (role === 'sentinel') continue;
 		const node = nodeMap.nodes.get(kind);
 		if (node === undefined) {
 			throw emitShapeFailure({
@@ -453,6 +458,11 @@ function kindShapeMismatch(kind: string, expected: string, found: string): Assem
 	};
 }
 
+function parseFactsOf(rule: SymbolRule | SupertypeRule['subtypes'][number]): Pick<SubtypeRef, 'parseKindId' | 'copyOf'> {
+	const parseKindId = parseKindIdOf(rule);
+	return { ...(parseKindId === undefined ? {} : { parseKindId }), ...(rule.copyOf === undefined ? {} : { copyOf: rule.copyOf }) };
+}
+
 function relaxedFactsOf(rule: { readonly relaxedKeywords?: readonly string[] }): Pick<SubtypeRef, 'relaxedKeywords'> {
 	return rule.relaxedKeywords === undefined ? {} : { relaxedKeywords: rule.relaxedKeywords };
 }
@@ -466,7 +476,9 @@ function resolveSupertypeSubtypes(
 	const refOf = (s: SymbolRule | SupertypeRule['subtypes'][number]): SubtypeRef => {
 		const display = aliasEnvelopeOf(s, compoundCtx);
 		const armFacts = armOf(s.literal === undefined ? s : { ...s, resolvedKind: s.name }, compoundCtx);
-		return display !== undefined ? { name: display, storageKindId: aliasEnvelopeStorageIdOf(s, compoundCtx), ...armFacts } : { name: s.name, storageKindId: s.kindId, ...relaxedFactsOf(s), ...armFacts };
+		return display !== undefined
+			? { name: display, storageKindId: aliasEnvelopeStorageIdOf(s, compoundCtx), ...armFacts }
+			: { name: s.name, storageKindId: s.kindId, ...parseFactsOf(s), ...relaxedFactsOf(s), ...armFacts };
 	};
 	const subtypes: SubtypeRef[] =
 		rule.type === SUPERTYPE
@@ -1152,12 +1164,14 @@ export function classifyNode(
 		seated?: boolean;
 		simplifiedRules?: Readonly<Record<string, SimplifiedRule>>;
 		kindEntries: readonly GeneratedKindEntry[];
+		copyBase?: CopyBase;
 		folds?: ReadonlyMap<string, readonly string[]>;
 	}
 ): ModelType | undefined {
-	const compoundCtx: CompoundModelTypeCtx = {
+	const compoundCtx: ClassifyCompoundCtx = {
 		simplifiedRules: opts.simplifiedRules ?? {},
 		kindEntries: opts.kindEntries,
+		copyBase: opts.copyBase ?? copyBaseOf(undefined),
 		variantParents: opts.variantParents,
 		folds: opts.folds
 	};

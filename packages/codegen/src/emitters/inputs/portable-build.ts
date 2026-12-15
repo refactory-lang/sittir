@@ -1,0 +1,47 @@
+export interface PortableEmitSlot {
+	readonly paths: readonly string[];
+	readonly texts: readonly string[];
+	readonly unmapped: readonly string[];
+	readonly string: boolean;
+	readonly scalars: readonly ('bigint' | 'number' | 'true' | 'false')[];
+	readonly optional: boolean;
+	readonly narrowed: readonly string[];
+}
+
+export interface PortableOwnTextClaim {
+	readonly kind: string;
+	readonly fixed?: string;
+	readonly pattern?: string;
+}
+
+export interface PortableEmitInput<Table> {
+	readonly grammar: string;
+	readonly map: string;
+	readonly node: string;
+	readonly imports: { readonly vocabulary: string; readonly builders: string; readonly map: string; readonly utils: string; readonly nodes: string; readonly types: string; readonly internal: string; readonly surface: string };
+	readonly table: Table;
+	readonly slots: Readonly<Record<string, Readonly<Record<string, PortableEmitSlot>>>>;
+	readonly viewed: readonly string[];
+	readonly textPaths: readonly string[];
+	readonly textInputs: readonly string[];
+	readonly textValues: readonly string[];
+	readonly textKinds: readonly string[];
+	readonly flags: Readonly<Record<string, readonly string[]>>;
+	readonly facts: Readonly<Record<string, readonly string[]>>;
+	readonly holes: readonly (readonly [holder: number, key: string])[];
+	readonly readsEmptyWhenAbsent?: Readonly<Record<string, readonly string[]>>;
+	readonly textChoices?: Readonly<Record<string, readonly string[]>>;
+	readonly ownTextClaims?: Readonly<Record<string, Readonly<Record<number, PortableOwnTextClaim>>>>;
+	readonly decided: Readonly<Record<string, Readonly<Record<string, string>>>>;
+	readonly narrowings: Readonly<Record<number, string>>;
+	readonly tails?: Readonly<Record<string, Readonly<Record<string, Readonly<Record<string, string>>>>>>;
+}
+
+export type PortableEmitCode = 'portable-emit-unplaced-path' | 'portable-emit-unplaced-arm' | 'portable-emit-unfit-slot' | 'emit-pinned-gap' | 'portable-emit-type' | 'portable-emit-tail-is-path';
+
+export interface PortableEmitDiagnostic {
+	readonly code: PortableEmitCode;
+	readonly path: string;
+	readonly slot?: string;
+	readonly message: string;
+}

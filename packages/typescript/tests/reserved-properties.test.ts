@@ -6,7 +6,6 @@ import grammar from '../.sittir/src/grammar.json' with { type: 'json' };
 const { reserved } = grammar;
 
 const ts = await createEngine(typescript);
-const tsStrict = await createEngine(typescript, { api: 'strict' });
 
 describe('the reserved set in effect at a position', () => {
 	it('admits a keyword where a rule-level reserved set is empty', () => {
@@ -15,12 +14,11 @@ describe('the reserved set in effect at a position', () => {
 		expect(ts.parse('Symbol.for;').$render!().toString()).toBe('Symbol.for;');
 	});
 
-	it.each(reserved.global.map((word) => word.value))('refuses to build %s in each shorthand slot', (value) => {
-		const word = (tsStrict.build.identifier as (text: string) => never)(value);
+	it.each(reserved.global.map((word) => word.value))('refuses %s as text in each shorthand slot', (value) => {
 		const refusal = `'${value}' is a reserved word`;
-		expect(() => tsStrict.build.object(word as never)).toThrow(`Object.properties: ${refusal}`);
-		expect(() => tsStrict.build.objectPattern(word as never)).toThrow(`ObjectPattern.properties: ${refusal}`);
-		expect(() => tsStrict.build.objectAssignmentPattern({ left: word, right: (tsStrict.build.identifier as (text: string) => never)('a') } as never)).toThrow(`ObjectAssignmentPattern.left: ${refusal}`);
+		expect(() => ts.build.object([value] as never)).toThrow(`Object.properties: ${refusal}`);
+		expect(() => ts.build.objectPattern([value] as never)).toThrow(`ObjectPattern.properties: ${refusal}`);
+		expect(() => ts.build.objectAssignmentPattern({ left: value, right: 'a' } as never)).toThrow(`ObjectAssignmentPattern.left: ${refusal}`);
 	});
 
 	it.each(['x = { export, a };', '({ new } = o);', 'const { export } = o;', 'function f({ new = 1 }) {}'])('parses %s with an error', (src) => {
@@ -37,9 +35,8 @@ describe('the reserved set in effect at a position', () => {
 		expect(tree.$render!().toString()).toBe(src);
 	});
 
-	it('still refuses the keyword in a slot under the global set', () => {
-		const word = (ts.build.identifier as (text: string) => never)('for');
-		expect(() => tsStrict.build.throwStatement(word)).toThrow("ThrowStatement.expression: 'for' is a reserved word");
+	it('still refuses the keyword as text in a slot under the global set', () => {
+		expect(() => ts.build.throwStatement('for' as never)).toThrow("ThrowStatement.expression: 'for' is a reserved word");
 	});
 
 	it.each(['a?.for;', 'a?.class();', 'a?.await;', 'a?.static;'])('parses %s after an optional chain', (src) => {

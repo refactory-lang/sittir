@@ -2288,18 +2288,18 @@ pub static EDGE_ROWS: &[Option<EdgeRow>] = &[
     None, Some(EdgeRow(110)), Some(EdgeRow(111)), Some(EdgeRow(112)),
 ];
 
-/// Per kind id, its `KindFlags`: `ANON` (the parser's anonymous token), `LINE_TERMINATED`, `LINE_BREAK_TERMINATED`, `ROOT`, `JOINS_NEXT`.
+/// Per kind id, its `KindFlags`: `ANON` (the parser's anonymous token), `LINE_TERMINATED`, `LINE_BREAK_TERMINATED`, `OWN_TEXT`, `JOINS_NEXT`, `TERMINATOR_ONLY`.
 pub static KIND_FLAGS: &[KindFlags] = &[
-    KindFlags(0), KindFlags(0), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(17), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(17), KindFlags(1), KindFlags(1),
-    KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(17), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(0),
-    KindFlags(1), KindFlags(0), KindFlags(0), KindFlags(1), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(1), KindFlags(2), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0),
-    KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0),
-    KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(8), KindFlags(0), KindFlags(4), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(16), KindFlags(0), KindFlags(0), KindFlags(16), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(4),
+    KindFlags(0), KindFlags(8), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(17), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(17), KindFlags(1), KindFlags(1),
+    KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(17), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(8),
+    KindFlags(1), KindFlags(8), KindFlags(8), KindFlags(1), KindFlags(8), KindFlags(8), KindFlags(8), KindFlags(1), KindFlags(10), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(8), KindFlags(8), KindFlags(8), KindFlags(8), KindFlags(8), KindFlags(8),
+    KindFlags(8), KindFlags(8), KindFlags(8), KindFlags(8), KindFlags(8), KindFlags(8), KindFlags(8), KindFlags(8), KindFlags(8), KindFlags(8), KindFlags(8), KindFlags(8), KindFlags(8), KindFlags(8), KindFlags(8), KindFlags(8), KindFlags(0), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(0), KindFlags(8), KindFlags(8), KindFlags(8), KindFlags(8), KindFlags(8), KindFlags(8), KindFlags(8),
+    KindFlags(8), KindFlags(8), KindFlags(8), KindFlags(8), KindFlags(8), KindFlags(0), KindFlags(0), KindFlags(4), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(16), KindFlags(0), KindFlags(0), KindFlags(24), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(8), KindFlags(8), KindFlags(8), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(4),
     KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(16), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(4), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0),
     KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(16), KindFlags(0), KindFlags(16), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(1), KindFlags(1), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0),
     KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0),
-    KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(16), KindFlags(16), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0),
-    KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(4), KindFlags(4), KindFlags(4), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0),
+    KindFlags(0), KindFlags(8), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(8), KindFlags(24), KindFlags(16), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0),
+    KindFlags(0), KindFlags(0), KindFlags(8), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(4), KindFlags(4), KindFlags(4), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0),
     KindFlags(0), KindFlags(0), KindFlags(4), KindFlags(0), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1),
     KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1),
 ];
@@ -2319,29 +2319,29 @@ pub const LEAF_EDGES: &[u16] = &[
 
 /// (kind, `<slot>_delimiter` key, allowed delimiters, default delimiters), in site order.
 pub static DELIMITER_SITES: &[(&str, &str, Delimiter, Delimiter)] = &[
-    ("argument_list_elements", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("bare_tuple_pattern", "elements_delimiter", Delimiter(2), Delimiter(0)),
-    ("class_pattern_arguments", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("collection_elements", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("dict_pattern_elements", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("dictionary_elements", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("expression_list", "elements_delimiter", Delimiter(2), Delimiter(0)),
-    ("expression_statement_tuple", "elements_delimiter", Delimiter(2), Delimiter(0)),
-    ("import_list", "name_delimiter", Delimiter(2), Delimiter(0)),
-    ("list_pattern_case_patterns", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("parameters_elements", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("patterns", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("print_arguments", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("print_chevron_arguments", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("simple_statements_elements", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("subjects", "elements_delimiter", Delimiter(2), Delimiter(0)),
-    ("subscripts", "elements_delimiter", Delimiter(2), Delimiter(0)),
-    ("tuple_elements", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("tuple_pattern_elements", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("type_params_items", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("types", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("with_clause_bare", "item_delimiter", Delimiter(2), Delimiter(0)),
-    ("with_clause_with_items", "item_delimiter", Delimiter(2), Delimiter(0)),
+    ("argument_list_elements", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("bare_tuple_pattern", "elements_delimiter", Delimiter(6), Delimiter(0)),
+    ("class_pattern_arguments", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("collection_elements", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("dict_pattern_elements", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("dictionary_elements", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("expression_list", "elements_delimiter", Delimiter(6), Delimiter(0)),
+    ("expression_statement_tuple", "elements_delimiter", Delimiter(6), Delimiter(0)),
+    ("import_list", "name_delimiter", Delimiter(6), Delimiter(0)),
+    ("list_pattern_case_patterns", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("parameters_elements", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("patterns", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("print_arguments", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("print_chevron_arguments", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("simple_statements_elements", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("subjects", "elements_delimiter", Delimiter(6), Delimiter(0)),
+    ("subscripts", "elements_delimiter", Delimiter(6), Delimiter(0)),
+    ("tuple_elements", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("tuple_pattern_elements", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("type_params_items", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("types", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("with_clause_bare", "item_delimiter", Delimiter(6), Delimiter(0)),
+    ("with_clause_with_items", "item_delimiter", Delimiter(6), Delimiter(0)),
 ];
 
 pub const INDENT_KIND: KindId = KindId(0);
@@ -4181,6 +4181,8 @@ pub fn defaults() -> ResolvedOptions {
         separator_sites: SEPARATOR_SITES,
         token_seams: TOKEN_SEAMS,
         sites: SITE_SPECS,
+        allowed,
+        width: None,
         newline: "\n".to_string(),
         indent: "    ".to_string(),
     }
@@ -7159,6 +7161,7 @@ impl ::sittir_core::options::OptionSites for Sites {
         dedent: DEDENT_KIND,
         indent_chars: " \t",
         newline_arms: &["\n", "\r\n"],
+        width: false,
     };
 }
 

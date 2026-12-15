@@ -61,7 +61,7 @@ fn assert_reads_as_the_tree(name: &str, tree: &tree_sitter::Tree, nodes: &mut dy
 struct Plain<'n, 't>(&'n mut TreeNodes<'t>);
 
 impl<'t> Nodes<'t> for Plain<'_, 't> {
-    fn text(&self) -> &'t str {
+    fn text(&self) -> &'t [u8] {
         self.0.text()
     }
 
@@ -148,11 +148,11 @@ fn nodes_match_the_tree<G: EngineGrammar + Copy>(name: &str, grammar: G, options
     let parsed = parsed(grammar, options(), &source);
     let tree = parsed.tree();
     let work = LayoutWorkCounter::default();
-    let mut nodes = TreeNodes::new(tree, &source, &work);
-    assert_eq!(nodes.text(), source);
+    let mut nodes = TreeNodes::new(tree, source.as_bytes(), &work);
+    assert_eq!(nodes.text(), source.as_bytes());
     assert_reads_as_the_tree(name, tree, &mut nodes);
     let Answers { walks, siblings, searches } = answers(tree, &mut nodes);
-    let plain = answers(tree, &mut Plain(&mut TreeNodes::new(tree, &source, &work)));
+    let plain = answers(tree, &mut Plain(&mut TreeNodes::new(tree, source.as_bytes(), &work)));
     let (plain_walks, plain_siblings, plain_searches) = (plain.walks, plain.siblings, plain.searches);
     for (at, (walk, plain)) in walks.iter().zip(&plain_walks).enumerate() {
         let apart = walk.iter().zip(plain).position(|(step, plain)| step != plain);
@@ -196,11 +196,11 @@ fn root_descents<G: EngineGrammar + Copy>(name: &str, grammar: G, options: fn() 
     let tree = parsed.tree();
     let descents = |work: &LayoutWorkCounter| work.counts().root_descents;
     let swept = LayoutWorkCounter::default();
-    assert_eq!(sweep(&mut TreeNodes::new(tree, &source, &swept), NodeIndex::ROOT), descendant_count(&tree.root_node()), "{name}: the sweep visits every node");
+    assert_eq!(sweep(&mut TreeNodes::new(tree, source.as_bytes(), &swept), NodeIndex::ROOT), descendant_count(&tree.root_node()), "{name}: the sweep visits every node");
     let grandchildren: Vec<NodeIndex> = walked(tree, NodeIndex::ROOT).1.iter().filter_map(|top| walked(tree, top.index).1.first().map(|kid| kid.index)).collect();
     let apart = |reads: [NodeIndex; 2]| {
         let work = LayoutWorkCounter::default();
-        let mut nodes = TreeNodes::new(tree, &source, &work);
+        let mut nodes = TreeNodes::new(tree, source.as_bytes(), &work);
         for at in reads {
             nodes.kid(at);
         }
@@ -251,7 +251,7 @@ fn out_of_a_wide_body(calls: usize) -> (u32, u32) {
     let at = |text: &str| byte_of(&source, text);
     let (from, to) = (spanning(tree, at("a();"), at("a();") + 1), spanning(tree, at("b();"), at("b();") + 1));
     let work = LayoutWorkCounter::default();
-    let mut nodes = TreeNodes::new(tree, &source, &work);
+    let mut nodes = TreeNodes::new(tree, source.as_bytes(), &work);
     nodes.kid(from);
     let before = work.counts();
     nodes.kid(to);

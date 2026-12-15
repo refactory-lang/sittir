@@ -203,6 +203,23 @@ export const build: PortableBuildTable = {
 		integerOctalPlain: ['radixPrefix'],
 		string: ['quote']
 	},
+	branches: {
+		execStatement: {
+			keys: ['globals', 'locals'],
+			needed: ['globals'],
+			options: []
+		},
+		floatLeadingPoint: {
+			keys: ['exponentSign', 'exponent'],
+			needed: ['exponent'],
+			options: ['marker']
+		},
+		floatPoint: {
+			keys: ['exponentSign', 'exponent'],
+			needed: ['exponent'],
+			options: ['marker']
+		}
+	},
 	paths: {
 		'argument.named': {
 			root: true,
@@ -790,7 +807,8 @@ export const build: PortableBuildTable = {
 													key: 'exception',
 													seats: 'spread'
 												}
-											}
+											},
+											kind: 299
 										}
 									],
 									many: true
@@ -1994,6 +2012,7 @@ export const build: PortableBuildTable = {
 									]
 								}
 							],
+							anchored: 'doc',
 							takers: {
 								integer: 'literal.number.integer',
 								float: 'literal.number.float',
@@ -2021,7 +2040,8 @@ export const build: PortableBuildTable = {
 									builder: 'simpleStatements',
 									optional: true,
 									many: true,
-									kinds: [135]
+									kinds: [135],
+									anchor: 'first'
 								},
 								{
 									key: 'statements',
@@ -2031,7 +2051,8 @@ export const build: PortableBuildTable = {
 									key: 'items',
 									builder: 'expressionStatement',
 									many: true,
-									kinds: [147]
+									kinds: [147],
+									anchor: 'first'
 								},
 								{
 									key: 'content'
@@ -2151,10 +2172,6 @@ export const build: PortableBuildTable = {
 								false: 'literal.boolean.false'
 							}
 						}
-					],
-					owners: [
-						[0, 1, 2, 3, 4],
-						[0, 1, 2, 3, 5]
 					],
 					presets: [],
 					flags: {
@@ -2461,6 +2478,7 @@ export const build: PortableBuildTable = {
 									]
 								}
 							],
+							anchored: 'doc',
 							takers: {
 								integer: 'literal.number.integer',
 								float: 'literal.number.float',
@@ -2488,7 +2506,8 @@ export const build: PortableBuildTable = {
 									builder: 'simpleStatements',
 									optional: true,
 									many: true,
-									kinds: [135]
+									kinds: [135],
+									anchor: 'first'
 								},
 								{
 									key: 'statements',
@@ -2498,7 +2517,8 @@ export const build: PortableBuildTable = {
 									key: 'items',
 									builder: 'expressionStatement',
 									many: true,
-									kinds: [147]
+									kinds: [147],
+									anchor: 'first'
 								},
 								{
 									key: 'content'
@@ -2618,10 +2638,6 @@ export const build: PortableBuildTable = {
 								false: 'literal.boolean.false'
 							}
 						}
-					],
-					owners: [
-						[0, 1, 2, 3],
-						[0, 1, 2, 4]
 					],
 					presets: [],
 					flags: {
@@ -2950,6 +2966,7 @@ export const build: PortableBuildTable = {
 									]
 								}
 							],
+							anchored: 'doc',
 							takers: {
 								integer: 'literal.number.integer',
 								float: 'literal.number.float',
@@ -2977,7 +2994,8 @@ export const build: PortableBuildTable = {
 									builder: 'simpleStatements',
 									optional: true,
 									many: true,
-									kinds: [135]
+									kinds: [135],
+									anchor: 'first'
 								},
 								{
 									key: 'statements',
@@ -2987,7 +3005,8 @@ export const build: PortableBuildTable = {
 									key: 'items',
 									builder: 'expressionStatement',
 									many: true,
-									kinds: [147]
+									kinds: [147],
+									anchor: 'first'
 								},
 								{
 									key: 'content'
@@ -3107,10 +3126,6 @@ export const build: PortableBuildTable = {
 								false: 'literal.boolean.false'
 							}
 						}
-					],
-					owners: [
-						[0, 1, 2, 3, 4],
-						[0, 1, 2, 3, 5]
 					],
 					presets: [],
 					flags: {
@@ -3486,6 +3501,7 @@ export const build: PortableBuildTable = {
 									]
 								}
 							],
+							anchored: 'doc',
 							takers: {
 								integer: 'literal.number.integer',
 								float: 'literal.number.float',
@@ -3513,7 +3529,8 @@ export const build: PortableBuildTable = {
 									builder: 'simpleStatements',
 									optional: true,
 									many: true,
-									kinds: [135]
+									kinds: [135],
+									anchor: 'first'
 								},
 								{
 									key: 'statements',
@@ -3523,7 +3540,8 @@ export const build: PortableBuildTable = {
 									key: 'items',
 									builder: 'expressionStatement',
 									many: true,
-									kinds: [147]
+									kinds: [147],
+									anchor: 'first'
 								},
 								{
 									key: 'content'
@@ -3643,10 +3661,6 @@ export const build: PortableBuildTable = {
 								false: 'literal.boolean.false'
 							}
 						}
-					],
-					owners: [
-						[0, 1, 2, 3, 4],
-						[0, 1, 2, 3, 5]
 					],
 					presets: [],
 					flags: {
@@ -3971,6 +3985,7 @@ export const build: PortableBuildTable = {
 									]
 								}
 							],
+							anchored: 'doc',
 							takers: {
 								integer: 'literal.number.integer',
 								float: 'literal.number.float',
@@ -3998,7 +4013,8 @@ export const build: PortableBuildTable = {
 									builder: 'simpleStatements',
 									optional: true,
 									many: true,
-									kinds: [135]
+									kinds: [135],
+									anchor: 'first'
 								},
 								{
 									key: 'statements',
@@ -4008,7 +4024,8 @@ export const build: PortableBuildTable = {
 									key: 'items',
 									builder: 'expressionStatement',
 									many: true,
-									kinds: [147]
+									kinds: [147],
+									anchor: 'first'
 								},
 								{
 									key: 'content'
@@ -4128,10 +4145,6 @@ export const build: PortableBuildTable = {
 								false: 'literal.boolean.false'
 							}
 						}
-					],
-					owners: [
-						[0, 1, 2, 3],
-						[0, 1, 2, 4]
 					],
 					presets: [
 						{
@@ -4519,6 +4532,7 @@ export const build: PortableBuildTable = {
 									]
 								}
 							],
+							anchored: 'doc',
 							takers: {
 								integer: 'literal.number.integer',
 								float: 'literal.number.float',
@@ -4546,7 +4560,8 @@ export const build: PortableBuildTable = {
 									builder: 'simpleStatements',
 									optional: true,
 									many: true,
-									kinds: [135]
+									kinds: [135],
+									anchor: 'first'
 								},
 								{
 									key: 'statements',
@@ -4556,7 +4571,8 @@ export const build: PortableBuildTable = {
 									key: 'items',
 									builder: 'expressionStatement',
 									many: true,
-									kinds: [147]
+									kinds: [147],
+									anchor: 'first'
 								},
 								{
 									key: 'content'
@@ -4676,10 +4692,6 @@ export const build: PortableBuildTable = {
 								false: 'literal.boolean.false'
 							}
 						}
-					],
-					owners: [
-						[0, 1, 2, 3, 4],
-						[0, 1, 2, 3, 5]
 					],
 					presets: [],
 					flags: {
@@ -5277,6 +5289,7 @@ export const build: PortableBuildTable = {
 									]
 								}
 							],
+							anchored: 'doc',
 							takers: {
 								integer: 'literal.number.integer',
 								float: 'literal.number.float',
@@ -5304,7 +5317,8 @@ export const build: PortableBuildTable = {
 									builder: 'simpleStatements',
 									optional: true,
 									many: true,
-									kinds: [135]
+									kinds: [135],
+									anchor: 'first'
 								},
 								{
 									key: 'statements',
@@ -5314,7 +5328,8 @@ export const build: PortableBuildTable = {
 									key: 'items',
 									builder: 'expressionStatement',
 									many: true,
-									kinds: [147]
+									kinds: [147],
+									anchor: 'first'
 								},
 								{
 									key: 'content'
@@ -5434,10 +5449,6 @@ export const build: PortableBuildTable = {
 								false: 'literal.boolean.false'
 							}
 						}
-					],
-					owners: [
-						[0, 1, 2, 3],
-						[0, 1, 2, 4]
 					],
 					presets: [],
 					flags: {},
@@ -9315,7 +9326,8 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'comparators',
-									many: true
+									many: true,
+									anchor: 'only'
 								},
 								{
 									key: 'primaryExpression'
@@ -9417,7 +9429,8 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'comparators',
-									many: true
+									many: true,
+									anchor: 'only'
 								},
 								{
 									key: 'primaryExpression'
@@ -9519,7 +9532,8 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'comparators',
-									many: true
+									many: true,
+									anchor: 'only'
 								},
 								{
 									key: 'primaryExpression'
@@ -9621,7 +9635,8 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'comparators',
-									many: true
+									many: true,
+									anchor: 'only'
 								},
 								{
 									key: 'primaryExpression'
@@ -9723,7 +9738,8 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'comparators',
-									many: true
+									many: true,
+									anchor: 'only'
 								},
 								{
 									key: 'primaryExpression'
@@ -9825,7 +9841,8 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'comparators',
-									many: true
+									many: true,
+									anchor: 'only'
 								},
 								{
 									key: 'primaryExpression'
@@ -9927,7 +9944,8 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'comparators',
-									many: true
+									many: true,
+									anchor: 'only'
 								},
 								{
 									key: 'primaryExpression'
@@ -10029,7 +10047,8 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'comparators',
-									many: true
+									many: true,
+									anchor: 'only'
 								},
 								{
 									key: 'primaryExpression'
@@ -10131,7 +10150,8 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'comparators',
-									many: true
+									many: true,
+									anchor: 'only'
 								},
 								{
 									key: 'primaryExpression'
@@ -10519,7 +10539,8 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'comparators',
-									many: true
+									many: true,
+									anchor: 'only'
 								},
 								{
 									key: 'primaryExpression'
@@ -10621,7 +10642,8 @@ export const build: PortableBuildTable = {
 							steps: [
 								{
 									key: 'comparators',
-									many: true
+									many: true,
+									anchor: 'only'
 								},
 								{
 									key: 'primaryExpression'
@@ -12452,8 +12474,7 @@ export const build: PortableBuildTable = {
 					],
 					holders: [
 						[219, 'body'],
-						[248, 'iterables'],
-						[218, 'body']
+						[248, 'iterables']
 					]
 				}
 			]
@@ -13631,7 +13652,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				float: 101
-			}
+			},
+			scalar: true
 		},
 		'literal.number.float.leading_point': {
 			root: true,
@@ -13683,7 +13705,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				float: 102
-			}
+			},
+			scalar: true
 		},
 		'literal.number.float.scientific': {
 			root: true,
@@ -13735,7 +13758,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				float: 103
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer': {
 			root: true,
@@ -13761,7 +13785,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				integer: 100
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.big': {
 			root: true,
@@ -13789,7 +13814,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				bigint: 98
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.big.binary': {
 			root: true,
@@ -13817,7 +13843,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				bigint: 94
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.big.hex': {
 			root: true,
@@ -13845,7 +13872,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				bigint: 90
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.big.octal': {
 			root: true,
@@ -13893,7 +13921,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				bigint: 92
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.binary': {
 			root: true,
@@ -13921,7 +13950,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				integer: 95
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.hex': {
 			root: true,
@@ -13949,7 +13979,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				integer: 91
-			}
+			},
+			scalar: true
 		},
 		'literal.number.integer.imaginary': {
 			root: true,
@@ -14014,7 +14045,8 @@ export const build: PortableBuildTable = {
 			],
 			builds: {
 				integer: 93
-			}
+			},
+			scalar: true
 		},
 		'literal.number.negative': {
 			root: false,
@@ -15917,7 +15949,8 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'casePattern',
-											key: 'content'
+											key: 'content',
+											kind: 188
 										}
 									]
 								},
@@ -15933,7 +15966,8 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'casePattern',
-											key: 'content'
+											key: 'content',
+											kind: 188
 										},
 										{
 											builder: 'simplePattern',
@@ -15981,7 +16015,8 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'casePattern',
-											key: 'content'
+											key: 'content',
+											kind: 188
 										}
 									]
 								}
@@ -16060,8 +16095,7 @@ export const build: PortableBuildTable = {
 						[280, 'items'],
 						[304, 'name'],
 						[305, 'name'],
-						[306, 'name'],
-						[222, 'elements']
+						[306, 'name']
 					]
 				},
 				{
@@ -16522,8 +16556,7 @@ export const build: PortableBuildTable = {
 					],
 					holders: [
 						[269, 'items'],
-						[281, 'elements'],
-						[222, 'elements']
+						[281, 'elements']
 					]
 				}
 			]
@@ -16739,8 +16772,7 @@ export const build: PortableBuildTable = {
 						[280, 'items'],
 						[304, 'name'],
 						[305, 'name'],
-						[306, 'name'],
-						[222, 'elements']
+						[306, 'name']
 					]
 				},
 				{
@@ -17866,7 +17898,8 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'elseClause',
-											key: 'body'
+											key: 'body',
+											kind: 158
 										}
 									]
 								},
@@ -17876,7 +17909,8 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'elseClause',
-											key: 'body'
+											key: 'body',
+											kind: 158
 										},
 										{
 											builder: 'suiteBlock',
@@ -18460,7 +18494,8 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'elseClause',
-											key: 'body'
+											key: 'body',
+											kind: 158
 										}
 									]
 								},
@@ -18470,7 +18505,8 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'elseClause',
-											key: 'body'
+											key: 'body',
+											kind: 158
 										},
 										{
 											builder: 'suiteBlock',
@@ -22347,76 +22383,9 @@ export const build: PortableBuildTable = {
 		}
 	},
 	tokens: {
-		'145': ['expression'],
-		'146': ['condition', 'message'],
-		'147': ['content'],
-		'148': ['right'],
-		'150': ['expressions'],
-		'151': ['expressions'],
-		'152': ['expressions', 'cause'],
-		'156': ['condition'],
-		'157': ['condition'],
-		'162': ['iterable'],
-		'163': ['condition'],
-		'169': ['value'],
-		'173': ['expression'],
-		'174': ['expression'],
-		'177': ['globals', 'locals'],
-		'184': ['expression'],
-		'186': ['elements'],
-		'189': ['content'],
-		'191': ['patterns'],
-		'193': ['key'],
-		'194': ['pattern'],
-		'196': ['real', 'imaginary'],
-		'203': ['default'],
-		'204': ['default'],
-		'207': ['expression'],
-		'211': ['argument'],
-		'212': ['left', 'right'],
-		'213': ['left', 'right'],
-		'214': ['argument'],
-		'217': ['left'],
-		'218': ['body'],
-		'219': ['body'],
-		'221': ['right'],
-		'224': ['content'],
-		'225': ['object'],
-		'226': ['object'],
-		'227': ['start', 'stop'],
-		'228': ['callee'],
-		'230': ['content'],
-		'236': ['value'],
-		'241': ['key', 'value'],
-		'242': ['body'],
-		'244': ['body'],
-		'245': ['body'],
-		'246': ['expression'],
-		'247': ['items'],
-		'248': ['iterables'],
-		'249': ['condition'],
-		'250': ['consequence', 'condition', 'alternative'],
-		'252': ['stringStart', 'stringEnd'],
-		'253': ['elements'],
-		'254': ['expression'],
-		'261': ['expression'],
-		'265': ['elements'],
-		'268': ['items'],
-		'271': ['elements'],
-		'273': ['expression'],
-		'282': ['items'],
-		'283': ['value', 'alias'],
-		'286': ['items'],
-		'287': ['items'],
-		'298': ['value'],
-		'299': ['values'],
-		'304': ['value'],
-		'306': ['value'],
-		'307': ['elements'],
-		'313': ['primaryExpression'],
-		'314': ['expression'],
-		'361': ['content'],
-		'362': ['expression']
+		'124': [],
+		'127': [],
+		'252': ['stringStart', 'stringEnd']
 	},
 	delimiters: {
 		'124': {

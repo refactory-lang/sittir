@@ -8,9 +8,9 @@ const SLOTS: Readonly<Record<string, number>> = { python: 0, rust: 0, typescript
 const UNFORMED: Readonly<Record<string, number>> = { python: 0, rust: 0, typescript: 0 };
 
 const RAW: Readonly<Record<string, { readonly kind: number; readonly value: number }>> = {
-	python: { kind: 3, value: 52 },
-	rust: { kind: 9, value: 67 },
-	typescript: { kind: 2, value: 66 }
+	python: { kind: 3, value: 3 },
+	rust: { kind: 9, value: 4 },
+	typescript: { kind: 1, value: 3 }
 };
 
 const pinned = (name: string, count: number, ceiling: number, shown: string): void => {

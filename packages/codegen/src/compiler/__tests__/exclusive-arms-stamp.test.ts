@@ -29,6 +29,7 @@ function assembledOf(rules: Record<string, unknown>): ReturnType<typeof assemble
 		conflicts: [],
 		precedences: [],
 		word: null,
+		wordMatcher: undefined,
 		references: []
 	};
 	return assemblePredicted(raw);
@@ -63,7 +64,7 @@ describe('arm-crossing setters emission', () => {
 			input: choice(field('items', { type: 'REPEAT1', content: sym('word') }), field('value', sym('digits'))),
 			...leaves
 		} as never);
-		const raw: RawGrammar = { name: 'synth', fileTypes: [], rules: catalogRules, ruleCatalog, evaluateSynthesized: new Set<string>(), extras: [], externals: [], supertypes: [], factoryInline: [], inline: [], conflicts: [], precedences: [], word: null, references: [] };
+		const raw: RawGrammar = { name: 'synth', fileTypes: [], rules: catalogRules, ruleCatalog, evaluateSynthesized: new Set<string>(), extras: [], externals: [], supertypes: [], factoryInline: [], inline: [], conflicts: [], precedences: [], word: null, wordMatcher: undefined, references: [] };
 		const assembled = assemblePredicted(raw);
 		return { generatedIdTables: assembled.generatedIdTables as never, nodeMap: assembled.nodeMap };
 	};
@@ -85,7 +86,7 @@ describe('arm-crossing setters in a co-optional branch', () => {
 			input: choice(seq(field('left', sym('word')), { type: 'SEQ', multiplicity: 'optional', members: [{ ...field('exponent', sym('digits')), coOptional: { required: true } }, { ...field('sign', sym('word')), coOptional: { required: false } }] }), field('right', sym('word'))),
 			...leaves
 		} as never);
-		const raw: RawGrammar = { name: 'synth', fileTypes: [], rules: catalogRules, ruleCatalog, evaluateSynthesized: new Set<string>(), extras: [], externals: [], supertypes: [], factoryInline: [], inline: [], conflicts: [], precedences: [], word: null, references: [] };
+		const raw: RawGrammar = { name: 'synth', fileTypes: [], rules: catalogRules, ruleCatalog, evaluateSynthesized: new Set<string>(), extras: [], externals: [], supertypes: [], factoryInline: [], inline: [], conflicts: [], precedences: [], word: null, wordMatcher: undefined, references: [] };
 		const assembled = assemblePredicted(raw);
 		return { generatedIdTables: assembled.generatedIdTables as never, nodeMap: assembled.nodeMap };
 	};

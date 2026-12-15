@@ -77,6 +77,7 @@ function makeRefineRaw(forms: RefineForm[]): RawGrammar {
 		conflicts: [],
 		precedences: [],
 		word: null,
+		wordMatcher: undefined,
 		references: [],
 		refineForms: new Map([['iface_body', forms]])
 	};
@@ -157,6 +158,7 @@ function makeStringRefineRaw(forms: RefineForm[]): RawGrammar {
 		conflicts: [],
 		precedences: [],
 		word: null,
+		wordMatcher: undefined,
 		references: [],
 		refineForms: new Map([['string', forms]])
 	};
@@ -209,6 +211,7 @@ function makeRefineSymbolRaw(forms: RefineForm[], wrapOptional = false): RawGram
 		conflicts: [],
 		precedences: [],
 		word: null,
+		wordMatcher: undefined,
 		references: [],
 		refineForms: new Map([['iface_body', forms]])
 	};

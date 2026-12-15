@@ -3,7 +3,7 @@ import { join, posix, win32 } from 'node:path';
 import { tmpdir } from 'node:os';
 import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { buildParserWasm, buildUpstreamWasm, builtParserWasm, ensureParserWasm, parserSourceKey, readUpstreamRecord, upstreamKeyOf, withUpstreamGrammar, writeUpstreamRecord } from '../compile-parser.ts';
+import { buildParserWasm, buildUpstreamWasm, builtParserWasm, copyRelativeScannerIncludes, ensureParserWasm, parserSourceKey, readUpstreamRecord, upstreamKeyOf, withUpstreamGrammar, writeUpstreamRecord } from '../compile-parser.ts';
 import { treeSitterToolchain } from '../tree-sitter-cli.ts';
 import { sittirDirOf } from '../../grammars.ts';
 import { sha256 } from '../../util/content-hash.ts';
@@ -61,6 +61,26 @@ describe('ensureParserWasm', () => {
 			expect(upstreamKeyOf(dir, scannerFiles)).not.toBe(before);
 		});
 	}, 300_000);
+
+	it('does not write an included header over the one already on its path', () => {
+		const root = mkdtempSync(join(tmpdir(), 'sittir-include-'));
+		const at = (path: string, content: string): string => {
+			const file = join(root, path);
+			mkdirSync(join(file, '..'), { recursive: true });
+			writeFileSync(file, content);
+			return file;
+		};
+		try {
+			const base = at('upstream/typescript/src/scanner.c', '#include "../../common/scanner.h"\n');
+			at('upstream/common/scanner.h', 'int upstream;\n');
+			const sittirScanner = at('package/.sittir/src/scanner.c', '#include "../../common/scanner.h"\n');
+			const tracked = at('package/common/scanner.h', 'int tracked;\n');
+			copyRelativeScannerIncludes(base, sittirScanner);
+			expect(readFileSync(tracked, 'utf8')).toBe('int tracked;\n');
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
 
 	it('keys the upstream judge on the version of each wasm toolchain that builds it', () => {
 		const cache = mkdtempSync(join(tmpdir(), 'sittir-toolchain-'));

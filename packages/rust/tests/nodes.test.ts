@@ -2970,12 +2970,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('char_literal_escaped_simple', () => {
 		it('factory produces correct type', () => {
-			const node = ir.charLiteralEscapedSimple({ content: '\\n' });
+			const node = ir.charLiteralEscapedSimple({ content: 'a' });
 			expect(node.$type).toBe(TSKindId.CharLiteralEscapedSimple);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.charLiteralEscapedSimple({ content: '\\n' });
+			const node = ir.charLiteralEscapedSimple({ content: 'a' });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -2983,12 +2983,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('char_literal_escaped_unicode_fixed', () => {
 		it('factory produces correct type', () => {
-			const node = ir.charLiteralEscapedUnicodeFixed({ content: '\\u0000' });
+			const node = ir.charLiteralEscapedUnicodeFixed({ content: 'u0000' });
 			expect(node.$type).toBe(TSKindId.CharLiteralEscapedUnicodeFixed);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.charLiteralEscapedUnicodeFixed({ content: '\\u0000' });
+			const node = ir.charLiteralEscapedUnicodeFixed({ content: 'u0000' });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -2996,12 +2996,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('char_literal_escaped_unicode_braced', () => {
 		it('factory produces correct type', () => {
-			const node = ir.charLiteralEscapedUnicodeBraced({ content: '\\u{0}' });
+			const node = ir.charLiteralEscapedUnicodeBraced({ content: 'u{0}' });
 			expect(node.$type).toBe(TSKindId.CharLiteralEscapedUnicodeBraced);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.charLiteralEscapedUnicodeBraced({ content: '\\u{0}' });
+			const node = ir.charLiteralEscapedUnicodeBraced({ content: 'u{0}' });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -3009,12 +3009,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('char_literal_escaped_hex', () => {
 		it('factory produces correct type', () => {
-			const node = ir.charLiteralEscapedHex({ content: '\\x00' });
+			const node = ir.charLiteralEscapedHex({ content: 'x00' });
 			expect(node.$type).toBe(TSKindId.CharLiteralEscapedHex);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.charLiteralEscapedHex({ content: '\\x00' });
+			const node = ir.charLiteralEscapedHex({ content: 'x00' });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});

@@ -412,6 +412,7 @@ checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
 name = "sittir-core"
 version = "0.0.0"
 dependencies = [
+ "hashbrown",
  "napi",
  "napi-derive",
  "regex",
@@ -494,6 +495,7 @@ dependencies = [
  "serde_json",
  "sittir-core",
  "sittir-csharp",
+ "sittir-go",
  "sittir-java",
  "sittir-python",
  "sittir-regex",

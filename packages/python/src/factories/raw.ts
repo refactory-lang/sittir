@@ -119,6 +119,7 @@ export const buildFormatSpecifier = dispatched(() => backend().buildFormatSpecif
 export const buildFormatSpecifierText = dispatched(() => backend().buildFormatSpecifierText);
 export const buildTypeConversion = dispatched(() => backend().buildTypeConversion);
 export const buildIdentifier = dispatched(() => backend().buildIdentifier);
+export const buildIdentifier_unguarded = dispatched(() => backend().buildIdentifier_unguarded);
 export const buildTrue = O.buildTrue;
 export const buildFalse = O.buildFalse;
 export const buildNone = O.buildNone;

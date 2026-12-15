@@ -10,8 +10,8 @@ use sittir_core::{NodeCoordinate, SlotValue};
 
 struct Sources(HashMap<sittir_core::types::TreeId, Arc<str>>);
 impl SourceTable for Sources {
-    fn source_of(&self, at: sittir_core::slot::NodeIdOrCoordinate<'_>) -> Option<&str> {
-        self.0.get(&at.tree()?).map(|source| &**source)
+    fn source_of(&self, at: sittir_core::slot::NodeIdOrCoordinate<'_>) -> Option<&[u8]> {
+        self.0.get(&at.tree()?).map(|source| source.as_bytes())
     }
 }
 
@@ -148,11 +148,11 @@ fn at_defaults(sites: &'static [SiteSpec]) -> ResolvedOptions {
 }
 
 #[test]
-fn a_resolved_arm_carries_the_spec_strength_for_the_default_and_declared_otherwise() {
+fn a_resolved_arm_carries_the_spec_strength_for_the_default_and_named_when_set() {
     let mut opts = at_defaults(two_sites());
     opts.set_arm(SiteId(1), KindId(9));
     assert_eq!(opts.site_arm(SiteId(0)), SeamArm { arm: KindId(7), strength: SeamStrength::Cascade });
-    assert_eq!(opts.site_arm(SiteId(1)), SeamArm { arm: KindId(9), strength: SeamStrength::Declared });
+    assert_eq!(opts.site_arm(SiteId(1)), SeamArm { arm: KindId(9), strength: SeamStrength::Named });
 }
 
 fn ws_text(kind: KindId) -> &'static str {
@@ -167,7 +167,7 @@ const WS: WhitespaceTable = WhitespaceTable { text_of: ws_text, indent: KindId(0
 fn a_sink_writes_a_site_from_the_options_it_holds() {
     let mut opts = at_defaults(two_sites());
     opts.set_arm(SiteId(1), KindId(9));
-    let mut out = String::new();
+    let mut out = Vec::new();
     let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident())
         .with_table(&WS)
         .with_options(&opts);
@@ -175,7 +175,7 @@ fn a_sink_writes_a_site_from_the_options_it_holds() {
     w.site_at(SiteId(1));
     w.text("b").unwrap();
     w.finish().unwrap();
-    assert_eq!(out, "a b");
+    assert_eq!(String::from_utf8_lossy(&out), "a b");
 }
 
 static EDGE_ROWS: &[EdgeSite] = &[EdgeSite { before: Some(SiteId(0)), after: Some(SiteId(1)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] }];
@@ -213,7 +213,7 @@ fn an_edged_node_prepares_its_edges_from_the_edge_row() {
 #[test]
 fn a_wire_stamp_takes_its_site_spec_strength_and_a_render_stamp_keeps_its_own() {
     let opts = edged_options();
-    assert_eq!(opts.edge_arm(KindId(3), Side::After, Some(wire(9)), None), Some(SeamArm { arm: KindId(9), strength: SeamStrength::Declared }));
+    assert_eq!(opts.edge_arm(KindId(3), Side::After, Some(wire(9)), None), Some(SeamArm { arm: KindId(9), strength: SeamStrength::Named }));
     assert_eq!(opts.edge_arm(KindId(3), Side::After, Some(wire(6)), None), Some(SeamArm { arm: KindId(6), strength: SeamStrength::Cascade }));
     assert_eq!(opts.edge_arm(KindId(3), Side::After, Some(stamped(6, SeamStrength::Fallback)), None), Some(SeamArm { arm: KindId(6), strength: SeamStrength::Fallback }));
     assert_eq!(opts.edge_arm(KindId(3), Side::Before, None, None), Some(SeamArm { arm: KindId(5), strength: SeamStrength::Cascade }));
@@ -242,7 +242,7 @@ fn an_edge_arm_picks_its_own_site_and_any_other_arm_the_shared_one() {
     let mut opts = arm_options();
     opts.set_arm(SiteId(2), KindId(9));
     let at = |arm: Option<u16>| opts.edge_arm(KindId(3), Side::Before, None, arm.map(KindId));
-    assert_eq!(at(Some(40)), Some(SeamArm { arm: KindId(9), strength: SeamStrength::Declared }));
+    assert_eq!(at(Some(40)), Some(SeamArm { arm: KindId(9), strength: SeamStrength::Named }));
     assert_eq!(at(Some(41)), Some(SeamArm { arm: KindId(5), strength: SeamStrength::Cascade }));
     assert_eq!(at(Some(42)), at(None));
     assert_eq!(opts.edge_arm(KindId(3), Side::After, None, Some(KindId(40))), Some(SeamArm { arm: KindId(6), strength: SeamStrength::Cascade }));
@@ -274,12 +274,12 @@ fn a_node_prepares_the_edge_of_the_arm_its_slot_holds() {
         prepare_edges(&mut node.edges, KindId(3), arms, &ctx);
         node.edges.before
     };
-    assert_eq!(prepared(Some(SlotValue::Node(Token(41)))), Some(stamped(9, SeamStrength::Declared)));
+    assert_eq!(prepared(Some(SlotValue::Node(Token(41)))), Some(stamped(9, SeamStrength::Named)));
     assert_eq!(prepared(Some(SlotValue::Node(Token(40)))), Some(stamped(5, SeamStrength::Cascade)));
     assert_eq!(prepared(None), Some(stamped(5, SeamStrength::Cascade)));
 }
 
-use sittir_core::prepare::{fill_seated_gaps, seat_site, SeatTarget};
+use sittir_core::prepare::{fill_runs, fill_seated_gaps, seat_site, SeatTarget};
 
 struct Seatable {
     kind: u16,
@@ -521,30 +521,29 @@ fn filling_root_edges_keeps_a_side_the_wire_set() {
     assert_eq!(root.edges, Edges { before: Some(wire(4)), after: Some(wire(3)) });
 }
 
-static ROOT_FLAGS: &[sittir_core::options::KindFlags] = &[sittir_core::options::KindFlags::NONE, sittir_core::options::KindFlags::NONE, sittir_core::options::KindFlags::NONE, sittir_core::options::KindFlags::ROOT];
 static ROOT_SPECS: &[SiteSpec] = &[SiteSpec { default_arm: KindId(1), strength: SeamStrength::Cascade }, SiteSpec { default_arm: KindId(3), strength: SeamStrength::Cascade }];
 
-fn root_render(kind_flags: &'static [sittir_core::options::KindFlags], write: impl FnOnce(&mut SpacingWriter<'_, String>)) -> String {
-    let opts = ResolvedOptions { edges: EDGE_ROWS, edge_rows: EDGE_ROW_OF, kind_flags, ..at_defaults(ROOT_SPECS) };
-    let mut out = String::new();
+fn root_render(write: impl FnOnce(&mut SpacingWriter<'_>)) -> String {
+    let opts = ResolvedOptions { edges: EDGE_ROWS, edge_rows: EDGE_ROW_OF, ..at_defaults(ROOT_SPECS) };
+    let mut out = Vec::new();
     let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(&FLANKS).with_options(&opts);
     write(&mut w);
     w.finish().unwrap();
-    out
+    String::from_utf8(out).unwrap()
 }
 
 #[test]
 fn the_roots_edges_are_written_at_both_ends_of_its_render() {
     let root = |before: Option<EdgeArm>| {
-        root_render(ROOT_FLAGS, |w| {
-            w.edge(KindId(3), Side::Before, before);
+        root_render(|w| {
+            w.root_edge(KindId(3), Side::Before, before, false);
             w.text("a").unwrap();
-            w.edge(KindId(3), Side::After, None);
+            w.root_edge(KindId(3), Side::After, None, false);
         })
     };
     assert_eq!(root(None), "a\n");
     assert_eq!(root(Some(wire(4))), "\n\na\n");
-    let not_root = root_render(&[], |w| {
+    let not_root = root_render(|w| {
         w.edge(KindId(3), Side::Before, Some(wire(4)));
         w.text("a").unwrap();
         w.edge(KindId(3), Side::After, None);
@@ -555,16 +554,16 @@ fn the_roots_edges_are_written_at_both_ends_of_its_render() {
 #[test]
 fn a_node_of_the_root_kind_inside_another_meets_its_neighbours_as_any_node() {
     let group = |nested: bool| {
-        root_render(ROOT_FLAGS, |w| {
+        root_render(|w| {
             w.open_frame(None);
             w.text("(").unwrap();
             w.seam(LayoutKinds::NEWLINE);
             if nested {
                 w.open_frame(None);
             }
-            w.edge(KindId(3), Side::Before, None);
+            w.root_edge(KindId(3), Side::Before, None, false);
             w.text("b").unwrap();
-            w.edge(KindId(3), Side::After, None);
+            w.root_edge(KindId(3), Side::After, None, false);
             if nested {
                 w.close_frame();
             }
@@ -576,50 +575,41 @@ fn a_node_of_the_root_kind_inside_another_meets_its_neighbours_as_any_node() {
     assert_eq!(group(false), "(b\n)");
 }
 
-static ROOT_FLANK_FLAGS: &[sittir_core::options::KindFlags] = &[
-    sittir_core::options::KindFlags::NONE,
-    sittir_core::options::KindFlags::NONE,
-    sittir_core::options::KindFlags::NONE,
-    sittir_core::options::KindFlags(
-        sittir_core::options::KindFlags::ROOT.0 | sittir_core::options::KindFlags::FLANK_BEFORE.0 | sittir_core::options::KindFlags::FLANK_AFTER.0,
-    ),
-];
-
 #[test]
 fn a_root_kind_whose_edges_are_flanks_only_writes_no_edge_inside_another_node() {
-    let nested = root_render(ROOT_FLANK_FLAGS, |w| {
+    let nested = root_render(|w| {
         w.open_frame(None);
         w.text("(").unwrap();
         w.open_frame(None);
-        w.edge(KindId(3), Side::Before, Some(wire(4)));
+        w.root_edge(KindId(3), Side::Before, Some(wire(4)), true);
         w.text("b").unwrap();
-        w.edge(KindId(3), Side::After, None);
+        w.root_edge(KindId(3), Side::After, None, true);
         w.close_frame();
         w.text(")").unwrap();
         w.close_frame();
     });
     assert_eq!(nested, "(b)");
-    let root = root_render(ROOT_FLANK_FLAGS, |w| {
-        w.edge(KindId(3), Side::Before, Some(wire(4)));
+    let root = root_render(|w| {
+        w.root_edge(KindId(3), Side::Before, Some(wire(4)), true);
         w.text("a").unwrap();
-        w.edge(KindId(3), Side::After, None);
+        w.root_edge(KindId(3), Side::After, None, true);
     });
     assert_eq!(root, "\n\na\n");
 }
 
 #[test]
 fn a_root_edge_decides_its_gap_and_only_a_terminated_break_floors_it() {
-    let replaced = root_render(ROOT_FLAGS, |w| {
+    let replaced = root_render(|w| {
         w.text("a").unwrap();
         w.hold_line_end(sittir_core::render::LineHold::Break);
-        w.edge(KindId(3), Side::After, Some(wire(1)));
+        w.root_edge(KindId(3), Side::After, Some(wire(1)), false);
         w.site_with(KindId(4), sittir_core::spacing::SeamStrength::Trivia);
     });
     assert_eq!(replaced, "a");
-    let floored = root_render(ROOT_FLAGS, |w| {
+    let floored = root_render(|w| {
         w.text("// c").unwrap();
         w.hold_line_end(sittir_core::render::LineHold::Terminated);
-        w.edge(KindId(3), Side::After, Some(wire(1)));
+        w.root_edge(KindId(3), Side::After, Some(wire(1)), false);
     });
     assert_eq!(floored, "// c\n");
 }
@@ -740,4 +730,96 @@ fn a_slot_layout_leaves_an_edge_already_set_and_a_side_it_stores_nothing_for() {
     fill_slot_gaps(items.iter_mut().map(Option::as_mut), Some(&slot(Some(KindId(1)), None)));
     assert_eq!(edge_arms(items[0].as_ref()).1.map(|(arm, _)| arm), Some(KindId(2)));
     assert_eq!(edge_arms(items[1].as_ref()), (None, None));
+}
+
+/// Kinds 3, 4 and 5 are seated at sites 0, 1 and 2, whose arms are 70, 80
+/// and 85; site 3 is the slot's wildcard run and site 4 kind 5's own.
+static RUN_SEATS: &[Option<SiteId>] = &[None, None, None, Some(SiteId(0)), Some(SiteId(1)), Some(SiteId(2))];
+static RUNS: &[(SiteId, SiteId)] = &[(SiteId(2), SiteId(4))];
+
+fn run_options(wildcard: u16, kind_five: u16) -> ResolvedOptions {
+    ResolvedOptions { spacing: arms(&[70, 80, 85, wildcard, kind_five]), ..ResolvedOptions::default() }
+}
+
+fn filled<const N: usize>(opts: &ResolvedOptions, mut items: [Option<SlotValue<Seatable>>; N]) -> [Option<KindId>; N] {
+    let sources = Sources(HashMap::new());
+    let ctx = ctx(opts, &sources);
+    fill_runs(items.iter_mut().map(Option::as_mut), RUN_SEATS, RUNS, Some(SiteId(3)), &ctx);
+    fill_seated_gaps(items.iter_mut().map(Option::as_mut), RUN_SEATS, &ctx);
+    std::array::from_fn(|at| after_of(items[at].as_ref()))
+}
+
+#[test]
+fn a_run_boundary_takes_the_ending_kinds_run() {
+    let after = filled(&run_options(90, 0), [seatable(3), seatable(3), seatable(4)]);
+    assert_eq!(after[1], Some(KindId(90)));
+    assert_eq!(after[2], None);
+}
+
+#[test]
+fn a_same_kind_gap_keeps_its_seat() {
+    let after = filled(&run_options(90, 0), [seatable(3), seatable(3), seatable(4)]);
+    assert_eq!(after[0], Some(KindId(70)));
+}
+
+#[test]
+fn an_unset_run_leaves_the_seat() {
+    let after = filled(&run_options(KindId::BLANK.get(), KindId::BLANK.get()), [seatable(3), seatable(4), seatable(4)]);
+    assert_eq!(after[0], Some(KindId(70)));
+}
+
+#[test]
+fn a_kind_run_beats_the_wildcard_run_and_an_unset_one_falls_to_it() {
+    let set = filled(&run_options(90, 91), [seatable(5), seatable(4), seatable(4)]);
+    assert_eq!(set[0], Some(KindId(91)));
+    let unset = filled(&run_options(90, KindId::BLANK.get()), [seatable(5), seatable(4), seatable(4)]);
+    assert_eq!(unset[0], Some(KindId(90)));
+}
+
+#[test]
+fn an_edge_the_node_carries_keeps_its_value_against_a_run() {
+    let carried = Some(SlotValue::Node(Seatable { kind: 3, edges: Edges { before: None, after: Some(wire(1)) } }));
+    assert_eq!(filled(&run_options(90, 0), [carried, seatable(4)])[0], Some(KindId(1)));
+}
+
+#[test]
+fn a_run_is_never_written_after_the_last_present_item() {
+    let after = filled(&run_options(90, 0), [seatable(3), None, seatable(4), None]);
+    assert_eq!(after, [Some(KindId(90)), None, None, None]);
+}
+
+/// A seatable item that counts the times its seat is asked for.
+struct Counted<'a> {
+    inner: Seatable,
+    asked: &'a std::cell::Cell<usize>,
+}
+impl SeatTarget for Counted<'_> {
+    fn seat_target(&mut self, table: &[Option<SiteId>], ctx: &RenderContext<'_>) -> Option<(&mut Edges, SiteId)> {
+        self.asked.set(self.asked.get() + 1);
+        self.inner.seat_target(table, ctx)
+    }
+}
+
+fn counted(kind: u16, asked: &std::cell::Cell<usize>) -> SlotValue<Counted<'_>> {
+    SlotValue::Node(Counted { inner: Seatable { kind, edges: Edges::default() }, asked })
+}
+
+#[test]
+fn a_list_with_no_run_set_asks_no_item_for_its_seat() {
+    let opts = run_options(KindId::BLANK.get(), KindId::BLANK.get());
+    let sources = Sources(HashMap::new());
+    let asked = std::cell::Cell::new(0);
+    let mut items = [counted(3, &asked), counted(4, &asked), counted(5, &asked)].map(Some);
+    fill_runs(items.iter_mut().map(Option::as_mut), RUN_SEATS, RUNS, Some(SiteId(3)), &ctx(&opts, &sources));
+    assert_eq!(asked.get(), 0);
+}
+
+#[test]
+fn a_seated_gap_asks_its_item_for_its_seat_once() {
+    let opts = run_options(90, 0);
+    let sources = Sources(HashMap::new());
+    let asked = std::cell::Cell::new(0);
+    let mut items = [counted(3, &asked), counted(4, &asked), counted(5, &asked)].map(Some);
+    fill_seated_gaps(items.iter_mut().map(Option::as_mut), RUN_SEATS, &ctx(&opts, &sources));
+    assert_eq!(asked.get(), 2);
 }

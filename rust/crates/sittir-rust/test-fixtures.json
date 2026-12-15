@@ -117870,7 +117870,7 @@
             "_expression": {
               "$type": 147,
               "_byte": false,
-              "_content": "\\'"
+              "_content": "'"
             }
           }
         },
@@ -117881,7 +117881,7 @@
             "_expression": {
               "$type": 147,
               "_byte": false,
-              "_content": "\\0"
+              "_content": "0"
             }
           }
         },
@@ -117903,7 +117903,7 @@
             "_expression": {
               "$type": 147,
               "_byte": false,
-              "_content": "\\t"
+              "_content": "t"
             }
           }
         },
@@ -117914,7 +117914,7 @@
             "_expression": {
               "$type": 150,
               "_byte": false,
-              "_content": "\\xff"
+              "_content": "xff"
             }
           }
         },
@@ -117925,7 +117925,7 @@
             "_expression": {
               "$type": 147,
               "_byte": false,
-              "_content": "\\\\"
+              "_content": "\\"
             }
           }
         }
@@ -117985,7 +117985,7 @@
         "_expression": {
           "$type": 147,
           "_byte": false,
-          "_content": "\\'"
+          "_content": "'"
         }
       }
     },
@@ -118014,7 +118014,7 @@
         "_expression": {
           "$type": 147,
           "_byte": false,
-          "_content": "\\0"
+          "_content": "0"
         }
       }
     },
@@ -118072,7 +118072,7 @@
         "_expression": {
           "$type": 147,
           "_byte": false,
-          "_content": "\\t"
+          "_content": "t"
         }
       }
     },
@@ -118101,7 +118101,7 @@
         "_expression": {
           "$type": 150,
           "_byte": false,
-          "_content": "\\xff"
+          "_content": "xff"
         }
       }
     },
@@ -118130,7 +118130,7 @@
         "_expression": {
           "$type": 147,
           "_byte": false,
-          "_content": "\\\\"
+          "_content": "\\"
         }
       }
     },
@@ -118183,7 +118183,7 @@
       "_expression": {
         "$type": 147,
         "_byte": false,
-        "_content": "\\'"
+        "_content": "'"
       }
     },
     "kind": "render",
@@ -118209,7 +118209,7 @@
       "_expression": {
         "$type": 147,
         "_byte": false,
-        "_content": "\\0"
+        "_content": "0"
       }
     },
     "kind": "render",
@@ -118261,7 +118261,7 @@
       "_expression": {
         "$type": 147,
         "_byte": false,
-        "_content": "\\t"
+        "_content": "t"
       }
     },
     "kind": "render",
@@ -118287,7 +118287,7 @@
       "_expression": {
         "$type": 150,
         "_byte": false,
-        "_content": "\\xff"
+        "_content": "xff"
       }
     },
     "kind": "render",
@@ -118313,7 +118313,7 @@
       "_expression": {
         "$type": 147,
         "_byte": false,
-        "_content": "\\\\"
+        "_content": "\\"
       }
     },
     "kind": "render",
@@ -118383,7 +118383,7 @@
     "input": {
       "$type": 147,
       "_byte": false,
-      "_content": "\\'"
+      "_content": "'"
     },
     "kind": "render",
     "pattern": "char_literal_escaped_simple",
@@ -118406,7 +118406,7 @@
     "input": {
       "$type": 147,
       "_byte": false,
-      "_content": "\\0"
+      "_content": "0"
     },
     "kind": "render",
     "pattern": "char_literal_escaped_simple",
@@ -118429,7 +118429,7 @@
     "input": {
       "$type": 147,
       "_byte": false,
-      "_content": "\\t"
+      "_content": "t"
     },
     "kind": "render",
     "pattern": "char_literal_escaped_simple",
@@ -118452,7 +118452,7 @@
     "input": {
       "$type": 147,
       "_byte": false,
-      "_content": "\\\\"
+      "_content": "\\"
     },
     "kind": "render",
     "pattern": "char_literal_escaped_simple",
@@ -118475,7 +118475,7 @@
     "input": {
       "$type": 150,
       "_byte": false,
-      "_content": "\\xff"
+      "_content": "xff"
     },
     "kind": "render",
     "pattern": "char_literal_escaped_hex",
@@ -119703,7 +119703,7 @@
                     "_content": {
                       "$type": 149,
                       "_byte": false,
-                      "_content": "\\u{0}"
+                      "_content": "u{0}"
                     }
                   },
                   {
@@ -119715,7 +119715,7 @@
                     "_content": {
                       "$type": 149,
                       "_byte": false,
-                      "_content": "\\u{2}"
+                      "_content": "u{2}"
                     }
                   }
                 ]
@@ -120283,7 +120283,7 @@
                 "_content": {
                   "$type": 149,
                   "_byte": false,
-                  "_content": "\\u{0}"
+                  "_content": "u{0}"
                 }
               },
               {
@@ -120295,7 +120295,7 @@
                 "_content": {
                   "$type": 149,
                   "_byte": false,
-                  "_content": "\\u{2}"
+                  "_content": "u{2}"
                 }
               }
             ]
@@ -120947,7 +120947,7 @@
               "_content": {
                 "$type": 149,
                 "_byte": false,
-                "_content": "\\u{0}"
+                "_content": "u{0}"
               }
             },
             {
@@ -120959,7 +120959,7 @@
               "_content": {
                 "$type": 149,
                 "_byte": false,
-                "_content": "\\u{2}"
+                "_content": "u{2}"
               }
             }
           ]
@@ -121572,7 +121572,7 @@
             "_content": {
               "$type": 149,
               "_byte": false,
-              "_content": "\\u{0}"
+              "_content": "u{0}"
             }
           },
           {
@@ -121584,7 +121584,7 @@
             "_content": {
               "$type": 149,
               "_byte": false,
-              "_content": "\\u{2}"
+              "_content": "u{2}"
             }
           }
         ]
@@ -122179,7 +122179,7 @@
           "_content": {
             "$type": 149,
             "_byte": false,
-            "_content": "\\u{0}"
+            "_content": "u{0}"
           }
         },
         {
@@ -122191,7 +122191,7 @@
           "_content": {
             "$type": 149,
             "_byte": false,
-            "_content": "\\u{2}"
+            "_content": "u{2}"
           }
         }
       ]
@@ -123001,7 +123001,7 @@
       "_content": {
         "$type": 149,
         "_byte": false,
-        "_content": "\\u{0}"
+        "_content": "u{0}"
       }
     },
     "kind": "render",
@@ -123049,7 +123049,7 @@
       "_content": {
         "$type": 149,
         "_byte": false,
-        "_content": "\\u{2}"
+        "_content": "u{2}"
       }
     },
     "kind": "render",
@@ -123432,7 +123432,7 @@
     "input": {
       "$type": 149,
       "_byte": false,
-      "_content": "\\u{0}"
+      "_content": "u{0}"
     },
     "kind": "render",
     "pattern": "char_literal_escaped_unicode_braced",
@@ -123455,7 +123455,7 @@
     "input": {
       "$type": 149,
       "_byte": false,
-      "_content": "\\u{2}"
+      "_content": "u{2}"
     },
     "kind": "render",
     "pattern": "char_literal_escaped_unicode_braced",

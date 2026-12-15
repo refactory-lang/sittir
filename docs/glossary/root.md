@@ -769,6 +769,14 @@ The `name` of the `grammar.json` at a path.
 
 The real directory of the upstream package a grammar package depends on, found by walking `node_modules` up from the package. It does not use `require.resolve`, because that also searches `NODE_PATH`, and pnpm's bin shims put every hoisted package there, so a package with no upstream dependency would read another grammar's.
 
+### `packages/codegen/src/grammars.ts::SCANNER_SOURCES`
+
+File names tree-sitter recognises as an external scanner source.
+
+### `packages/codegen/src/grammars.ts::TRACKED_SCANNER_COPIES`
+
+The files, relative to a grammar package, that may hold the package's patched copy of an upstream scanner source or of a header it includes (rust's `scanner.c`, typescript's `common/scanner.h`). Each copy's header names the upstream package and version it was copied from and lists its changes, each with its cause word and witness. Transpile takes and checks them, and the generation's source hash covers them.
+
 ### `packages/codegen/src/grammars.ts::PORTABLE_FITS_TEST`
 
 The generated type test asserting that a grammar's portable map fits the vocabulary (`V.Assert<V.Fits<Map>>`), relative to the grammar package. It is one of the portable type tests (`PORTABLE_TYPE_TESTS`), so the package type-check leaves it out: a grammar whose map still has misfits type-checks, and the misfit ratchet counts them instead (`portableMisfits`). The conformance mirror checks it with the other portable type tests.
@@ -855,7 +863,7 @@ The bindings are checked against the grammar's composed vocabulary before the
 portable emit (`vocabularyDiagnostics`), so a claim on a path the vocabulary
 does not declare stops the run before anything is built from it.
 
-The build table's pick diagnostics pass the same gate. `portable-presence-unflagged` and `portable-preset-stepless` are errors (`REFUSED_PORTABLE_CODES`), so a route that seats a presence slot as a slot, or a claim whose preset takes no step, stops the run at gen, where no build would otherwise refuse it; every other pick diagnostic is a warning.
+The build table's pick diagnostics pass the same gate. `portable-presence-unflagged` and `portable-preset-stepless` are errors (`REFUSED_PORTABLE_CODES`), so a route that seats a presence slot as a slot, or a claim whose preset takes no step, stops the run at gen, where no build would otherwise refuse it. `portable-kind-unclaimed` is an error too (`FLOORED_PORTABLE_CODES`), but the grammar may floor its kinds in `expectDiagnostics`: the table's records are gated with those floors, and a floor that matches no record is stale. Every other pick diagnostic is a warning.
 
 #### body
 
@@ -1247,3 +1255,11 @@ The diagnostics emit raised for the grammar: an accessor name that holds more th
 ### `packages/codegen/src/generate.ts::GeneratedFiles::portableTyped`
 
 The typed portable module for the grammar, or undefined when the grammar has no routes input.
+
+### `packages/codegen/src/generate.ts::Emitted`
+
+A module's emitted text and the diagnostics gen reports with it.
+
+### `packages/codegen/src/generate.ts::emitGenerated`
+
+One module's text from its pinned emitter (`emitModule`). A pinned gap throws `GrammarDiagnosticError`, so a grammar is never left half written: `generate` returns nothing for its caller to write. An emit with no text and no gap is a bug of the emitter and throws an error naming the module.

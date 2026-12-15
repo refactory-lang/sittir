@@ -488,16 +488,6 @@
   {
     "scope": "grammar",
     "grammar": "python",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "bare_tuple_pattern",
-    "slotName": "elements",
-    "message": "pattern.rest: nothing picks among list_splat_pattern, splat_pattern_list in bare_tuple_pattern's slot elements"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
     "code": "portable-narrowing-intersected",
     "severity": "info",
     "canProceed": true,
@@ -744,7 +734,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.resource: arm 169 builds value through more than one form"
+    "message": "element.resource: a container at content with no builder of its own"
   },
   {
     "scope": "grammar",
@@ -985,13 +975,5 @@
     "severity": "warning",
     "canProceed": true,
     "message": "type.nullable: a preset at typeParameter.types.items that is not one keyword or text"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-type",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "portable/build.ts:91564: TS2345 Argument of type '[{ code: LeafLiteral<TSKindId.Identifier> | Bound | Parsed; globals: number | NamedExpression.Bound | NotOperator.Bound | BooleanOperator.Bound | BinaryOperator.Bound | UnaryOperator.Bound | ... 72 more ... | undefined; locals: number | ... 77 more ... | undefined; }]' is not assignable to parameter of type '[config: { readonly code: ConfigFieldValue<ExecStatement, \"code\">; readonly globals?: ConfigFieldValue<ExecStatement, \"globals\">; readonly locals?: ConfigFieldValue<...>; } & ..., options?: unknown] | ...'."
   }
 ]

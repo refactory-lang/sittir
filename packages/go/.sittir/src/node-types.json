@@ -438,37 +438,37 @@
     "named": true,
     "subtypes": [
       {
-        "type": "rune_literal_arm1",
+        "type": "rune_literal_escaped",
         "named": true
       },
       {
-        "type": "rune_literal_arm2",
+        "type": "rune_literal_plain",
         "named": true
       }
     ]
   },
   {
-    "type": "rune_literal_arm2",
+    "type": "rune_literal_escaped",
     "named": true,
     "subtypes": [
       {
-        "type": "rune_literal_arm2_arm1",
+        "type": "rune_literal_escaped_big_u",
         "named": true
       },
       {
-        "type": "rune_literal_arm2_arm2",
+        "type": "rune_literal_escaped_char",
         "named": true
       },
       {
-        "type": "rune_literal_arm2_arm3",
+        "type": "rune_literal_escaped_hex_byte",
         "named": true
       },
       {
-        "type": "rune_literal_arm2_arm4",
+        "type": "rune_literal_escaped_little_u",
         "named": true
       },
       {
-        "type": "rune_literal_arm2_arm5",
+        "type": "rune_literal_escaped_octal_byte",
         "named": true
       }
     ]
@@ -4083,27 +4083,27 @@
     "named": false
   },
   {
-    "type": "rune_literal_arm1",
+    "type": "rune_literal_escaped_big_u",
     "named": true
   },
   {
-    "type": "rune_literal_arm2_arm1",
+    "type": "rune_literal_escaped_char",
     "named": true
   },
   {
-    "type": "rune_literal_arm2_arm2",
+    "type": "rune_literal_escaped_hex_byte",
     "named": true
   },
   {
-    "type": "rune_literal_arm2_arm3",
+    "type": "rune_literal_escaped_little_u",
     "named": true
   },
   {
-    "type": "rune_literal_arm2_arm4",
+    "type": "rune_literal_escaped_octal_byte",
     "named": true
   },
   {
-    "type": "rune_literal_arm2_arm5",
+    "type": "rune_literal_plain",
     "named": true
   },
   {

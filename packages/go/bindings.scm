@@ -162,6 +162,7 @@
 (float_literal) @literal.number.float
 (imaginary_literal) @literal.number.integer.imaginary
 (rune_literal) @literal.character
+((rune_literal_escaped) @literal.character (#set! part "literal.string.escape"))
 (interpreted_string_literal) @literal.string
 (raw_string_literal) @literal.string.raw
 (raw_string_literal) @literal.string.multiline

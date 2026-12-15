@@ -28,6 +28,7 @@ function synthGrammar(rules: Record<string, Rule<'evaluate'>>, lists: SynthLists
 		conflicts: [],
 		precedences: [],
 		word: null,
+		wordMatcher: undefined,
 		references: [],
 		...(lists.splitFrom === undefined ? {} : { splitFrom: lists.splitFrom })
 	};

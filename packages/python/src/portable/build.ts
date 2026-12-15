@@ -2,7 +2,7 @@
 import { ir as b } from '../ir-strict.js';
 import type { BuildInput, PathInput, TailInput, Text } from '@sittir/types/vocabulary';
 import type { PythonMap } from './map.js';
-import type { SupertypeSurface } from '@sittir/types';
+import type { NarrowingMember, SupertypeSurface } from '@sittir/types';
 import type { BoundByKindId } from '../types.js';
 import type {
 	CasePatternList,
@@ -36,6 +36,9 @@ const unroutedIn = (input: unknown, routed: ReadonlyArray<string>): string | und
 				(entry) => entry[1] !== undefined && !entry[0].startsWith('$') && !routed.includes(entry[0])
 			)?.[0]
 		: undefined;
+const unbranched = (owner: string, slot: string, needed: string): never => {
+	throw new Error(owner + ': ' + slot + ' needs ' + needed);
+};
 const unset = (owner: string, fact: string): never => {
 	throw new Error(owner + ': $at names ' + fact + ', which it does not set');
 };
@@ -4267,7 +4270,6 @@ const declaration_function$170_decorators = (value: declaration_function$170_dec
 	}
 };
 type declaration_function$170_doc$Item =
-	| string
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
 	| PythonMap['nodes']['literal.string']
@@ -4341,94 +4343,32 @@ type declaration_function$170_doc$Item =
 	  };
 const declaration_function$170_doc = (value: declaration_function$170_doc$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.suiteBlock(
-				b.block(b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value)))))
-			);
-		return b.suiteBlock(
-			b.block(b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value)))))
-		);
+		return untexted('declaration.function.doc', value);
 	}
 	if (typeof value === 'bigint') {
-		return b.suiteBlock(
-			b.block(
-				b.simpleStatements(
-					b.simpleStatementsElements(
-						b.expressionStatement(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }))
-					)
-				)
-			)
-		);
+		return unbuilt('declaration.function.doc', { $path: 'literal.number.integer.big' });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(literal_number_integer$100({ $path: 'literal.number.integer', $value: value }))
-						)
-					)
-				)
-			);
+			return unbuilt('declaration.function.doc', { $path: 'literal.number.integer' });
 		}
-		return b.suiteBlock(
-			b.block(
-				b.simpleStatements(
-					b.simpleStatementsElements(
-						b.expressionStatement(literal_number_float$101({ $path: 'literal.number.float', $value: value }))
-					)
-				)
-			)
-		);
+		return unbuilt('declaration.function.doc', { $path: 'literal.number.float' });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(literal_boolean_true$68({ $path: 'literal.boolean.true', $value: value }))
-						)
-					)
-				)
-			);
-		if (value === false)
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(literal_boolean_false$69({ $path: 'literal.boolean.false', $value: value }))
-						)
-					)
-				)
-			);
+		if (value === true) return unbuilt('declaration.function.doc', { $path: 'literal.boolean.true' });
+		if (value === false) return unbuilt('declaration.function.doc', { $path: 'literal.boolean.false' });
 	}
 	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
-					213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
-					259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
-				]
-			)
-		)
-			return b.suiteBlock(b.block(b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(value)))));
+		if (seated(value, [252])) return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(value)));
 		return unseated('declaration.function.doc', value);
 	}
 	switch (value.$path) {
 		case 'string':
 		case 'literal.string':
-			return b.suiteBlock(
-				b.block(b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string$252(value)))))
-			);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string$252(value))));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return b.suiteBlock(
-				b.block(b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_bytes$252(value)))))
-			);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_bytes$252(value))));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.function.doc', value);
@@ -4440,31 +4380,21 @@ const declaration_function$170_doc = (value: declaration_function$170_doc$Item) 
 			return unbuilt('declaration.function.doc', value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated$252(value))))
-				)
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated$252(value)))
 			);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(
-						b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred$252(value)))
-					)
-				)
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred$252(value)))
 			);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.function.doc', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(
-						b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred_raw$252(value)))
-					)
-				)
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred_raw$252(value)))
 			);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
@@ -4474,12 +4404,8 @@ const declaration_function$170_doc = (value: declaration_function$170_doc$Item) 
 			return unbuilt('declaration.function.doc', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(
-						b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_raw$252(value)))
-					)
-				)
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_raw$252(value)))
 			);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
@@ -4495,108 +4421,36 @@ const declaration_function$170_doc = (value: declaration_function$170_doc$Item) 
 			return unbuilt('declaration.function.doc', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$252(value))))
-				)
-			);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$252(value))));
 		case 'literal.boolean.false':
 			if (typeof value.$value === 'boolean') {
-				if (value.$value === false)
-					return b.suiteBlock(
-						b.block(
-							b.simpleStatements(
-								b.simpleStatementsElements(
-									b.expressionStatement(
-										literal_boolean_false$69({ $path: 'literal.boolean.false', $value: value.$value })
-									)
-								)
-							)
-						)
-					);
+				if (value.$value === false) return unbuilt('declaration.function.doc', { $path: 'literal.boolean.false' });
 			}
 			return unbuilt('declaration.function.doc', value);
 		case 'literal.boolean.true':
 			if (typeof value.$value === 'boolean') {
-				if (value.$value === true)
-					return b.suiteBlock(
-						b.block(
-							b.simpleStatements(
-								b.simpleStatementsElements(
-									b.expressionStatement(
-										literal_boolean_true$68({ $path: 'literal.boolean.true', $value: value.$value })
-									)
-								)
-							)
-						)
-					);
+				if (value.$value === true) return unbuilt('declaration.function.doc', { $path: 'literal.boolean.true' });
 			}
 			return unbuilt('declaration.function.doc', value);
 		case 'literal.number.float':
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.suiteBlock(
-						b.block(
-							b.simpleStatements(
-								b.simpleStatementsElements(
-									b.expressionStatement(
-										literal_number_integer$100({ $path: 'literal.number.integer', $value: value.$value })
-									)
-								)
-							)
-						)
-					);
+					return unbuilt('declaration.function.doc', { $path: 'literal.number.integer' });
 				}
-				return b.suiteBlock(
-					b.block(
-						b.simpleStatements(
-							b.simpleStatementsElements(
-								b.expressionStatement(literal_number_float$101({ $path: 'literal.number.float', $value: value.$value }))
-							)
-						)
-					)
-				);
+				return unbuilt('declaration.function.doc', { $path: 'literal.number.float' });
 			}
 			return unbuilt('declaration.function.doc', value);
 		case 'literal.number.integer':
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.suiteBlock(
-						b.block(
-							b.simpleStatements(
-								b.simpleStatementsElements(
-									b.expressionStatement(
-										literal_number_integer$100({ $path: 'literal.number.integer', $value: value.$value })
-									)
-								)
-							)
-						)
-					);
+					return unbuilt('declaration.function.doc', { $path: 'literal.number.integer' });
 				}
-				return b.suiteBlock(
-					b.block(
-						b.simpleStatements(
-							b.simpleStatementsElements(
-								b.expressionStatement(literal_number_float$101({ $path: 'literal.number.float', $value: value.$value }))
-							)
-						)
-					)
-				);
+				return unbuilt('declaration.function.doc', { $path: 'literal.number.float' });
 			}
 			return unbuilt('declaration.function.doc', value);
 		case 'literal.number.integer.big':
 			if (typeof value.$value === 'bigint') {
-				return b.suiteBlock(
-					b.block(
-						b.simpleStatements(
-							b.simpleStatementsElements(
-								b.expressionStatement(
-									literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value.$value })
-								)
-							)
-						)
-					)
-				);
+				return unbuilt('declaration.function.doc', { $path: 'literal.number.integer.big' });
 			}
 			return unbuilt('declaration.function.doc', value);
 		default:
@@ -6821,7 +6675,6 @@ const declaration_member_constructor$319_decorators = (value: declaration_member
 	}
 };
 type declaration_member_constructor$319_doc$Item =
-	| string
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
 	| PythonMap['nodes']['literal.string']
@@ -6895,94 +6748,32 @@ type declaration_member_constructor$319_doc$Item =
 	  };
 const declaration_member_constructor$319_doc = (value: declaration_member_constructor$319_doc$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.suiteBlock(
-				b.block(b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value)))))
-			);
-		return b.suiteBlock(
-			b.block(b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value)))))
-		);
+		return untexted('declaration.member.constructor.doc', value);
 	}
 	if (typeof value === 'bigint') {
-		return b.suiteBlock(
-			b.block(
-				b.simpleStatements(
-					b.simpleStatementsElements(
-						b.expressionStatement(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }))
-					)
-				)
-			)
-		);
+		return unbuilt('declaration.member.constructor.doc', { $path: 'literal.number.integer.big' });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(literal_number_integer$100({ $path: 'literal.number.integer', $value: value }))
-						)
-					)
-				)
-			);
+			return unbuilt('declaration.member.constructor.doc', { $path: 'literal.number.integer' });
 		}
-		return b.suiteBlock(
-			b.block(
-				b.simpleStatements(
-					b.simpleStatementsElements(
-						b.expressionStatement(literal_number_float$101({ $path: 'literal.number.float', $value: value }))
-					)
-				)
-			)
-		);
+		return unbuilt('declaration.member.constructor.doc', { $path: 'literal.number.float' });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(literal_boolean_true$68({ $path: 'literal.boolean.true', $value: value }))
-						)
-					)
-				)
-			);
-		if (value === false)
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(literal_boolean_false$69({ $path: 'literal.boolean.false', $value: value }))
-						)
-					)
-				)
-			);
+		if (value === true) return unbuilt('declaration.member.constructor.doc', { $path: 'literal.boolean.true' });
+		if (value === false) return unbuilt('declaration.member.constructor.doc', { $path: 'literal.boolean.false' });
 	}
 	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
-					213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
-					259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
-				]
-			)
-		)
-			return b.suiteBlock(b.block(b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(value)))));
+		if (seated(value, [252])) return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(value)));
 		return unseated('declaration.member.constructor.doc', value);
 	}
 	switch (value.$path) {
 		case 'string':
 		case 'literal.string':
-			return b.suiteBlock(
-				b.block(b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string$252(value)))))
-			);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string$252(value))));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return b.suiteBlock(
-				b.block(b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_bytes$252(value)))))
-			);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_bytes$252(value))));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.member.constructor.doc', value);
@@ -6994,31 +6785,21 @@ const declaration_member_constructor$319_doc = (value: declaration_member_constr
 			return unbuilt('declaration.member.constructor.doc', value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated$252(value))))
-				)
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated$252(value)))
 			);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(
-						b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred$252(value)))
-					)
-				)
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred$252(value)))
 			);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.member.constructor.doc', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(
-						b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred_raw$252(value)))
-					)
-				)
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred_raw$252(value)))
 			);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
@@ -7028,12 +6809,8 @@ const declaration_member_constructor$319_doc = (value: declaration_member_constr
 			return unbuilt('declaration.member.constructor.doc', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(
-						b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_raw$252(value)))
-					)
-				)
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_raw$252(value)))
 			);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
@@ -7049,108 +6826,38 @@ const declaration_member_constructor$319_doc = (value: declaration_member_constr
 			return unbuilt('declaration.member.constructor.doc', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$252(value))))
-				)
-			);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$252(value))));
 		case 'literal.boolean.false':
 			if (typeof value.$value === 'boolean') {
 				if (value.$value === false)
-					return b.suiteBlock(
-						b.block(
-							b.simpleStatements(
-								b.simpleStatementsElements(
-									b.expressionStatement(
-										literal_boolean_false$69({ $path: 'literal.boolean.false', $value: value.$value })
-									)
-								)
-							)
-						)
-					);
+					return unbuilt('declaration.member.constructor.doc', { $path: 'literal.boolean.false' });
 			}
 			return unbuilt('declaration.member.constructor.doc', value);
 		case 'literal.boolean.true':
 			if (typeof value.$value === 'boolean') {
 				if (value.$value === true)
-					return b.suiteBlock(
-						b.block(
-							b.simpleStatements(
-								b.simpleStatementsElements(
-									b.expressionStatement(
-										literal_boolean_true$68({ $path: 'literal.boolean.true', $value: value.$value })
-									)
-								)
-							)
-						)
-					);
+					return unbuilt('declaration.member.constructor.doc', { $path: 'literal.boolean.true' });
 			}
 			return unbuilt('declaration.member.constructor.doc', value);
 		case 'literal.number.float':
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.suiteBlock(
-						b.block(
-							b.simpleStatements(
-								b.simpleStatementsElements(
-									b.expressionStatement(
-										literal_number_integer$100({ $path: 'literal.number.integer', $value: value.$value })
-									)
-								)
-							)
-						)
-					);
+					return unbuilt('declaration.member.constructor.doc', { $path: 'literal.number.integer' });
 				}
-				return b.suiteBlock(
-					b.block(
-						b.simpleStatements(
-							b.simpleStatementsElements(
-								b.expressionStatement(literal_number_float$101({ $path: 'literal.number.float', $value: value.$value }))
-							)
-						)
-					)
-				);
+				return unbuilt('declaration.member.constructor.doc', { $path: 'literal.number.float' });
 			}
 			return unbuilt('declaration.member.constructor.doc', value);
 		case 'literal.number.integer':
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.suiteBlock(
-						b.block(
-							b.simpleStatements(
-								b.simpleStatementsElements(
-									b.expressionStatement(
-										literal_number_integer$100({ $path: 'literal.number.integer', $value: value.$value })
-									)
-								)
-							)
-						)
-					);
+					return unbuilt('declaration.member.constructor.doc', { $path: 'literal.number.integer' });
 				}
-				return b.suiteBlock(
-					b.block(
-						b.simpleStatements(
-							b.simpleStatementsElements(
-								b.expressionStatement(literal_number_float$101({ $path: 'literal.number.float', $value: value.$value }))
-							)
-						)
-					)
-				);
+				return unbuilt('declaration.member.constructor.doc', { $path: 'literal.number.float' });
 			}
 			return unbuilt('declaration.member.constructor.doc', value);
 		case 'literal.number.integer.big':
 			if (typeof value.$value === 'bigint') {
-				return b.suiteBlock(
-					b.block(
-						b.simpleStatements(
-							b.simpleStatementsElements(
-								b.expressionStatement(
-									literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value.$value })
-								)
-							)
-						)
-					)
-				);
+				return unbuilt('declaration.member.constructor.doc', { $path: 'literal.number.integer.big' });
 			}
 			return unbuilt('declaration.member.constructor.doc', value);
 		default:
@@ -8925,7 +8632,6 @@ const declaration_member_property_getter$363_decorators = (
 	}
 };
 type declaration_member_property_getter$363_doc$Item =
-	| string
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
 	| PythonMap['nodes']['literal.string']
@@ -8999,94 +8705,32 @@ type declaration_member_property_getter$363_doc$Item =
 	  };
 const declaration_member_property_getter$363_doc = (value: declaration_member_property_getter$363_doc$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.suiteBlock(
-				b.block(b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value)))))
-			);
-		return b.suiteBlock(
-			b.block(b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value)))))
-		);
+		return untexted('declaration.member.property.getter.doc', value);
 	}
 	if (typeof value === 'bigint') {
-		return b.suiteBlock(
-			b.block(
-				b.simpleStatements(
-					b.simpleStatementsElements(
-						b.expressionStatement(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }))
-					)
-				)
-			)
-		);
+		return unbuilt('declaration.member.property.getter.doc', { $path: 'literal.number.integer.big' });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(literal_number_integer$100({ $path: 'literal.number.integer', $value: value }))
-						)
-					)
-				)
-			);
+			return unbuilt('declaration.member.property.getter.doc', { $path: 'literal.number.integer' });
 		}
-		return b.suiteBlock(
-			b.block(
-				b.simpleStatements(
-					b.simpleStatementsElements(
-						b.expressionStatement(literal_number_float$101({ $path: 'literal.number.float', $value: value }))
-					)
-				)
-			)
-		);
+		return unbuilt('declaration.member.property.getter.doc', { $path: 'literal.number.float' });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(literal_boolean_true$68({ $path: 'literal.boolean.true', $value: value }))
-						)
-					)
-				)
-			);
-		if (value === false)
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(literal_boolean_false$69({ $path: 'literal.boolean.false', $value: value }))
-						)
-					)
-				)
-			);
+		if (value === true) return unbuilt('declaration.member.property.getter.doc', { $path: 'literal.boolean.true' });
+		if (value === false) return unbuilt('declaration.member.property.getter.doc', { $path: 'literal.boolean.false' });
 	}
 	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
-					213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
-					259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
-				]
-			)
-		)
-			return b.suiteBlock(b.block(b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(value)))));
+		if (seated(value, [252])) return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(value)));
 		return unseated('declaration.member.property.getter.doc', value);
 	}
 	switch (value.$path) {
 		case 'string':
 		case 'literal.string':
-			return b.suiteBlock(
-				b.block(b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string$252(value)))))
-			);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string$252(value))));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return b.suiteBlock(
-				b.block(b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_bytes$252(value)))))
-			);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_bytes$252(value))));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.member.property.getter.doc', value);
@@ -9098,31 +8742,21 @@ const declaration_member_property_getter$363_doc = (value: declaration_member_pr
 			return unbuilt('declaration.member.property.getter.doc', value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated$252(value))))
-				)
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated$252(value)))
 			);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(
-						b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred$252(value)))
-					)
-				)
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred$252(value)))
 			);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.member.property.getter.doc', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(
-						b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred_raw$252(value)))
-					)
-				)
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred_raw$252(value)))
 			);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
@@ -9132,12 +8766,8 @@ const declaration_member_property_getter$363_doc = (value: declaration_member_pr
 			return unbuilt('declaration.member.property.getter.doc', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(
-						b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_raw$252(value)))
-					)
-				)
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_raw$252(value)))
 			);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
@@ -9153,108 +8783,38 @@ const declaration_member_property_getter$363_doc = (value: declaration_member_pr
 			return unbuilt('declaration.member.property.getter.doc', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$252(value))))
-				)
-			);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$252(value))));
 		case 'literal.boolean.false':
 			if (typeof value.$value === 'boolean') {
 				if (value.$value === false)
-					return b.suiteBlock(
-						b.block(
-							b.simpleStatements(
-								b.simpleStatementsElements(
-									b.expressionStatement(
-										literal_boolean_false$69({ $path: 'literal.boolean.false', $value: value.$value })
-									)
-								)
-							)
-						)
-					);
+					return unbuilt('declaration.member.property.getter.doc', { $path: 'literal.boolean.false' });
 			}
 			return unbuilt('declaration.member.property.getter.doc', value);
 		case 'literal.boolean.true':
 			if (typeof value.$value === 'boolean') {
 				if (value.$value === true)
-					return b.suiteBlock(
-						b.block(
-							b.simpleStatements(
-								b.simpleStatementsElements(
-									b.expressionStatement(
-										literal_boolean_true$68({ $path: 'literal.boolean.true', $value: value.$value })
-									)
-								)
-							)
-						)
-					);
+					return unbuilt('declaration.member.property.getter.doc', { $path: 'literal.boolean.true' });
 			}
 			return unbuilt('declaration.member.property.getter.doc', value);
 		case 'literal.number.float':
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.suiteBlock(
-						b.block(
-							b.simpleStatements(
-								b.simpleStatementsElements(
-									b.expressionStatement(
-										literal_number_integer$100({ $path: 'literal.number.integer', $value: value.$value })
-									)
-								)
-							)
-						)
-					);
+					return unbuilt('declaration.member.property.getter.doc', { $path: 'literal.number.integer' });
 				}
-				return b.suiteBlock(
-					b.block(
-						b.simpleStatements(
-							b.simpleStatementsElements(
-								b.expressionStatement(literal_number_float$101({ $path: 'literal.number.float', $value: value.$value }))
-							)
-						)
-					)
-				);
+				return unbuilt('declaration.member.property.getter.doc', { $path: 'literal.number.float' });
 			}
 			return unbuilt('declaration.member.property.getter.doc', value);
 		case 'literal.number.integer':
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.suiteBlock(
-						b.block(
-							b.simpleStatements(
-								b.simpleStatementsElements(
-									b.expressionStatement(
-										literal_number_integer$100({ $path: 'literal.number.integer', $value: value.$value })
-									)
-								)
-							)
-						)
-					);
+					return unbuilt('declaration.member.property.getter.doc', { $path: 'literal.number.integer' });
 				}
-				return b.suiteBlock(
-					b.block(
-						b.simpleStatements(
-							b.simpleStatementsElements(
-								b.expressionStatement(literal_number_float$101({ $path: 'literal.number.float', $value: value.$value }))
-							)
-						)
-					)
-				);
+				return unbuilt('declaration.member.property.getter.doc', { $path: 'literal.number.float' });
 			}
 			return unbuilt('declaration.member.property.getter.doc', value);
 		case 'literal.number.integer.big':
 			if (typeof value.$value === 'bigint') {
-				return b.suiteBlock(
-					b.block(
-						b.simpleStatements(
-							b.simpleStatementsElements(
-								b.expressionStatement(
-									literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value.$value })
-								)
-							)
-						)
-					)
-				);
+				return unbuilt('declaration.member.property.getter.doc', { $path: 'literal.number.integer.big' });
 			}
 			return unbuilt('declaration.member.property.getter.doc', value);
 		default:
@@ -10950,7 +10510,6 @@ const declaration_member_property_setter$363_decorators = (
 	}
 };
 type declaration_member_property_setter$363_doc$Item =
-	| string
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
 	| PythonMap['nodes']['literal.string']
@@ -11024,94 +10583,32 @@ type declaration_member_property_setter$363_doc$Item =
 	  };
 const declaration_member_property_setter$363_doc = (value: declaration_member_property_setter$363_doc$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.suiteBlock(
-				b.block(b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value)))))
-			);
-		return b.suiteBlock(
-			b.block(b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value)))))
-		);
+		return untexted('declaration.member.property.setter.doc', value);
 	}
 	if (typeof value === 'bigint') {
-		return b.suiteBlock(
-			b.block(
-				b.simpleStatements(
-					b.simpleStatementsElements(
-						b.expressionStatement(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }))
-					)
-				)
-			)
-		);
+		return unbuilt('declaration.member.property.setter.doc', { $path: 'literal.number.integer.big' });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(literal_number_integer$100({ $path: 'literal.number.integer', $value: value }))
-						)
-					)
-				)
-			);
+			return unbuilt('declaration.member.property.setter.doc', { $path: 'literal.number.integer' });
 		}
-		return b.suiteBlock(
-			b.block(
-				b.simpleStatements(
-					b.simpleStatementsElements(
-						b.expressionStatement(literal_number_float$101({ $path: 'literal.number.float', $value: value }))
-					)
-				)
-			)
-		);
+		return unbuilt('declaration.member.property.setter.doc', { $path: 'literal.number.float' });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(literal_boolean_true$68({ $path: 'literal.boolean.true', $value: value }))
-						)
-					)
-				)
-			);
-		if (value === false)
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(literal_boolean_false$69({ $path: 'literal.boolean.false', $value: value }))
-						)
-					)
-				)
-			);
+		if (value === true) return unbuilt('declaration.member.property.setter.doc', { $path: 'literal.boolean.true' });
+		if (value === false) return unbuilt('declaration.member.property.setter.doc', { $path: 'literal.boolean.false' });
 	}
 	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
-					213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
-					259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
-				]
-			)
-		)
-			return b.suiteBlock(b.block(b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(value)))));
+		if (seated(value, [252])) return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(value)));
 		return unseated('declaration.member.property.setter.doc', value);
 	}
 	switch (value.$path) {
 		case 'string':
 		case 'literal.string':
-			return b.suiteBlock(
-				b.block(b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string$252(value)))))
-			);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string$252(value))));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return b.suiteBlock(
-				b.block(b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_bytes$252(value)))))
-			);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_bytes$252(value))));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.member.property.setter.doc', value);
@@ -11123,31 +10620,21 @@ const declaration_member_property_setter$363_doc = (value: declaration_member_pr
 			return unbuilt('declaration.member.property.setter.doc', value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated$252(value))))
-				)
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated$252(value)))
 			);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(
-						b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred$252(value)))
-					)
-				)
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred$252(value)))
 			);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.member.property.setter.doc', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(
-						b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred_raw$252(value)))
-					)
-				)
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred_raw$252(value)))
 			);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
@@ -11157,12 +10644,8 @@ const declaration_member_property_setter$363_doc = (value: declaration_member_pr
 			return unbuilt('declaration.member.property.setter.doc', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(
-						b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_raw$252(value)))
-					)
-				)
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_raw$252(value)))
 			);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
@@ -11178,108 +10661,38 @@ const declaration_member_property_setter$363_doc = (value: declaration_member_pr
 			return unbuilt('declaration.member.property.setter.doc', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return b.suiteBlock(
-				b.block(
-					b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$252(value))))
-				)
-			);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$252(value))));
 		case 'literal.boolean.false':
 			if (typeof value.$value === 'boolean') {
 				if (value.$value === false)
-					return b.suiteBlock(
-						b.block(
-							b.simpleStatements(
-								b.simpleStatementsElements(
-									b.expressionStatement(
-										literal_boolean_false$69({ $path: 'literal.boolean.false', $value: value.$value })
-									)
-								)
-							)
-						)
-					);
+					return unbuilt('declaration.member.property.setter.doc', { $path: 'literal.boolean.false' });
 			}
 			return unbuilt('declaration.member.property.setter.doc', value);
 		case 'literal.boolean.true':
 			if (typeof value.$value === 'boolean') {
 				if (value.$value === true)
-					return b.suiteBlock(
-						b.block(
-							b.simpleStatements(
-								b.simpleStatementsElements(
-									b.expressionStatement(
-										literal_boolean_true$68({ $path: 'literal.boolean.true', $value: value.$value })
-									)
-								)
-							)
-						)
-					);
+					return unbuilt('declaration.member.property.setter.doc', { $path: 'literal.boolean.true' });
 			}
 			return unbuilt('declaration.member.property.setter.doc', value);
 		case 'literal.number.float':
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.suiteBlock(
-						b.block(
-							b.simpleStatements(
-								b.simpleStatementsElements(
-									b.expressionStatement(
-										literal_number_integer$100({ $path: 'literal.number.integer', $value: value.$value })
-									)
-								)
-							)
-						)
-					);
+					return unbuilt('declaration.member.property.setter.doc', { $path: 'literal.number.integer' });
 				}
-				return b.suiteBlock(
-					b.block(
-						b.simpleStatements(
-							b.simpleStatementsElements(
-								b.expressionStatement(literal_number_float$101({ $path: 'literal.number.float', $value: value.$value }))
-							)
-						)
-					)
-				);
+				return unbuilt('declaration.member.property.setter.doc', { $path: 'literal.number.float' });
 			}
 			return unbuilt('declaration.member.property.setter.doc', value);
 		case 'literal.number.integer':
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.suiteBlock(
-						b.block(
-							b.simpleStatements(
-								b.simpleStatementsElements(
-									b.expressionStatement(
-										literal_number_integer$100({ $path: 'literal.number.integer', $value: value.$value })
-									)
-								)
-							)
-						)
-					);
+					return unbuilt('declaration.member.property.setter.doc', { $path: 'literal.number.integer' });
 				}
-				return b.suiteBlock(
-					b.block(
-						b.simpleStatements(
-							b.simpleStatementsElements(
-								b.expressionStatement(literal_number_float$101({ $path: 'literal.number.float', $value: value.$value }))
-							)
-						)
-					)
-				);
+				return unbuilt('declaration.member.property.setter.doc', { $path: 'literal.number.float' });
 			}
 			return unbuilt('declaration.member.property.setter.doc', value);
 		case 'literal.number.integer.big':
 			if (typeof value.$value === 'bigint') {
-				return b.suiteBlock(
-					b.block(
-						b.simpleStatements(
-							b.simpleStatementsElements(
-								b.expressionStatement(
-									literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value.$value })
-								)
-							)
-						)
-					)
-				);
+				return unbuilt('declaration.member.property.setter.doc', { $path: 'literal.number.integer.big' });
 			}
 			return unbuilt('declaration.member.property.setter.doc', value);
 		default:
@@ -16417,7 +15830,6 @@ const declaration_type_class$179_decorators = (value: declaration_type_class$179
 	}
 };
 type declaration_type_class$179_doc$Item =
-	| string
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
 	| PythonMap['nodes']['literal.string']
@@ -16491,104 +15903,32 @@ type declaration_type_class$179_doc$Item =
 	  };
 const declaration_type_class$179_doc = (value: declaration_type_class$179_doc$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.suiteBlockClassDeclaration(
-				b.blockClassDeclaration(
-					b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))))
-				)
-			);
-		return b.suiteBlockClassDeclaration(
-			b.blockClassDeclaration(
-				b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(b.identifier(value))))
-			)
-		);
+		return untexted('declaration.type.class.doc', value);
 	}
 	if (typeof value === 'bigint') {
-		return b.suiteBlockClassDeclaration(
-			b.blockClassDeclaration(
-				b.simpleStatements(
-					b.simpleStatementsElements(
-						b.expressionStatement(literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value }))
-					)
-				)
-			)
-		);
+		return unbuilt('declaration.type.class.doc', { $path: 'literal.number.integer.big' });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.suiteBlockClassDeclaration(
-				b.blockClassDeclaration(
-					b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(literal_number_integer$100({ $path: 'literal.number.integer', $value: value }))
-						)
-					)
-				)
-			);
+			return unbuilt('declaration.type.class.doc', { $path: 'literal.number.integer' });
 		}
-		return b.suiteBlockClassDeclaration(
-			b.blockClassDeclaration(
-				b.simpleStatements(
-					b.simpleStatementsElements(
-						b.expressionStatement(literal_number_float$101({ $path: 'literal.number.float', $value: value }))
-					)
-				)
-			)
-		);
+		return unbuilt('declaration.type.class.doc', { $path: 'literal.number.float' });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.suiteBlockClassDeclaration(
-				b.blockClassDeclaration(
-					b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(literal_boolean_true$68({ $path: 'literal.boolean.true', $value: value }))
-						)
-					)
-				)
-			);
-		if (value === false)
-			return b.suiteBlockClassDeclaration(
-				b.blockClassDeclaration(
-					b.simpleStatements(
-						b.simpleStatementsElements(
-							b.expressionStatement(literal_boolean_false$69({ $path: 'literal.boolean.false', $value: value }))
-						)
-					)
-				)
-			);
+		if (value === true) return unbuilt('declaration.type.class.doc', { $path: 'literal.boolean.true' });
+		if (value === false) return unbuilt('declaration.type.class.doc', { $path: 'literal.boolean.false' });
 	}
 	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 209, 210, 211, 212,
-					213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
-					259, 260, 261, 293, 294, 295, 296, 297, 304, 305, 306, 307
-				]
-			)
-		)
-			return b.suiteBlockClassDeclaration(
-				b.blockClassDeclaration(b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(value))))
-			);
+		if (seated(value, [252])) return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(value)));
 		return unseated('declaration.type.class.doc', value);
 	}
 	switch (value.$path) {
 		case 'string':
 		case 'literal.string':
-			return b.suiteBlockClassDeclaration(
-				b.blockClassDeclaration(
-					b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string$252(value))))
-				)
-			);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string$252(value))));
 		case 'bytes':
 		case 'literal.string.bytes':
-			return b.suiteBlockClassDeclaration(
-				b.blockClassDeclaration(
-					b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_bytes$252(value))))
-				)
-			);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_bytes$252(value))));
 		case 'bytes.multiline':
 		case 'literal.string.bytes.multiline':
 			return unbuilt('declaration.type.class.doc', value);
@@ -16600,31 +15940,21 @@ const declaration_type_class$179_doc = (value: declaration_type_class$179_doc$It
 			return unbuilt('declaration.type.class.doc', value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return b.suiteBlockClassDeclaration(
-				b.blockClassDeclaration(
-					b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated$252(value))))
-				)
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated$252(value)))
 			);
 		case 'deferred':
 		case 'literal.string.interpolated.deferred':
-			return b.suiteBlockClassDeclaration(
-				b.blockClassDeclaration(
-					b.simpleStatements(
-						b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred$252(value)))
-					)
-				)
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred$252(value)))
 			);
 		case 'deferred.multiline':
 		case 'literal.string.interpolated.deferred.multiline':
 			return unbuilt('declaration.type.class.doc', value);
 		case 'deferred.raw':
 		case 'literal.string.interpolated.deferred.raw':
-			return b.suiteBlockClassDeclaration(
-				b.blockClassDeclaration(
-					b.simpleStatements(
-						b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred_raw$252(value)))
-					)
-				)
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_deferred_raw$252(value)))
 			);
 		case 'deferred.raw.multiline':
 		case 'literal.string.interpolated.deferred.raw.multiline':
@@ -16634,12 +15964,8 @@ const declaration_type_class$179_doc = (value: declaration_type_class$179_doc$It
 			return unbuilt('declaration.type.class.doc', value);
 		case 'interpolated.raw':
 		case 'literal.string.interpolated.raw':
-			return b.suiteBlockClassDeclaration(
-				b.blockClassDeclaration(
-					b.simpleStatements(
-						b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_raw$252(value)))
-					)
-				)
+			return b.simpleStatements(
+				b.simpleStatementsElements(b.expressionStatement(literal_string_interpolated_raw$252(value)))
 			);
 		case 'interpolated.raw.multiline':
 		case 'literal.string.interpolated.raw.multiline':
@@ -16655,108 +15981,36 @@ const declaration_type_class$179_doc = (value: declaration_type_class$179_doc$It
 			return unbuilt('declaration.type.class.doc', value);
 		case 'unicode':
 		case 'literal.string.unicode':
-			return b.suiteBlockClassDeclaration(
-				b.blockClassDeclaration(
-					b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$252(value))))
-				)
-			);
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_string_unicode$252(value))));
 		case 'literal.boolean.false':
 			if (typeof value.$value === 'boolean') {
-				if (value.$value === false)
-					return b.suiteBlockClassDeclaration(
-						b.blockClassDeclaration(
-							b.simpleStatements(
-								b.simpleStatementsElements(
-									b.expressionStatement(
-										literal_boolean_false$69({ $path: 'literal.boolean.false', $value: value.$value })
-									)
-								)
-							)
-						)
-					);
+				if (value.$value === false) return unbuilt('declaration.type.class.doc', { $path: 'literal.boolean.false' });
 			}
 			return unbuilt('declaration.type.class.doc', value);
 		case 'literal.boolean.true':
 			if (typeof value.$value === 'boolean') {
-				if (value.$value === true)
-					return b.suiteBlockClassDeclaration(
-						b.blockClassDeclaration(
-							b.simpleStatements(
-								b.simpleStatementsElements(
-									b.expressionStatement(
-										literal_boolean_true$68({ $path: 'literal.boolean.true', $value: value.$value })
-									)
-								)
-							)
-						)
-					);
+				if (value.$value === true) return unbuilt('declaration.type.class.doc', { $path: 'literal.boolean.true' });
 			}
 			return unbuilt('declaration.type.class.doc', value);
 		case 'literal.number.float':
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.suiteBlockClassDeclaration(
-						b.blockClassDeclaration(
-							b.simpleStatements(
-								b.simpleStatementsElements(
-									b.expressionStatement(
-										literal_number_integer$100({ $path: 'literal.number.integer', $value: value.$value })
-									)
-								)
-							)
-						)
-					);
+					return unbuilt('declaration.type.class.doc', { $path: 'literal.number.integer' });
 				}
-				return b.suiteBlockClassDeclaration(
-					b.blockClassDeclaration(
-						b.simpleStatements(
-							b.simpleStatementsElements(
-								b.expressionStatement(literal_number_float$101({ $path: 'literal.number.float', $value: value.$value }))
-							)
-						)
-					)
-				);
+				return unbuilt('declaration.type.class.doc', { $path: 'literal.number.float' });
 			}
 			return unbuilt('declaration.type.class.doc', value);
 		case 'literal.number.integer':
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.suiteBlockClassDeclaration(
-						b.blockClassDeclaration(
-							b.simpleStatements(
-								b.simpleStatementsElements(
-									b.expressionStatement(
-										literal_number_integer$100({ $path: 'literal.number.integer', $value: value.$value })
-									)
-								)
-							)
-						)
-					);
+					return unbuilt('declaration.type.class.doc', { $path: 'literal.number.integer' });
 				}
-				return b.suiteBlockClassDeclaration(
-					b.blockClassDeclaration(
-						b.simpleStatements(
-							b.simpleStatementsElements(
-								b.expressionStatement(literal_number_float$101({ $path: 'literal.number.float', $value: value.$value }))
-							)
-						)
-					)
-				);
+				return unbuilt('declaration.type.class.doc', { $path: 'literal.number.float' });
 			}
 			return unbuilt('declaration.type.class.doc', value);
 		case 'literal.number.integer.big':
 			if (typeof value.$value === 'bigint') {
-				return b.suiteBlockClassDeclaration(
-					b.blockClassDeclaration(
-						b.simpleStatements(
-							b.simpleStatementsElements(
-								b.expressionStatement(
-									literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value.$value })
-								)
-							)
-						)
-					)
-				);
+				return unbuilt('declaration.type.class.doc', { $path: 'literal.number.integer.big' });
 			}
 			return unbuilt('declaration.type.class.doc', value);
 		default:
@@ -72302,8 +71556,6 @@ const statement_if$156_alternative$only = (value: PathInput<PythonMap, 'statemen
 	if (item === undefined || typeof item !== 'object') return undefined;
 	if (isNode(item)) {
 		if (seated(item, [157])) return item;
-		if (seated(item, [310, 312])) return b.elseClause(item);
-		if (seated(item, [185])) return b.elseClause(b.suiteBlock(item));
 		return undefined;
 	}
 	switch (item.$path) {
@@ -74747,8 +73999,6 @@ const statement_if$157_alternative$only = (value: PathInput<PythonMap, 'statemen
 	if (item === undefined || typeof item !== 'object') return undefined;
 	if (isNode(item)) {
 		if (seated(item, [157])) return item;
-		if (seated(item, [310, 312])) return b.elseClause(item);
-		if (seated(item, [185])) return b.elseClause(b.suiteBlock(item));
 		return undefined;
 	}
 	switch (item.$path) {
@@ -89723,71 +88973,48 @@ const declaration_function$170 = (
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
-	if (input.doc === undefined)
-		return b.functionDefinition({
-			name: declaration_function$170_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? typeParameters$first === undefined
-					? undefined
-					: b.typeParams(
-							b.typeParamsItems(
-								declaration_function$170_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_function$170_typeParameters$item)
-							)
+	return b.functionDefinition({
+		name: declaration_function$170_name(input.name),
+		typeParameters: listed(input.typeParameters)
+			? typeParameters$first === undefined
+				? undefined
+				: b.typeParams(
+						b.typeParamsItems(
+							declaration_function$170_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_function$170_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_function$170_typeParameters(input.typeParameters),
-			parameters:
-				parameters$first === undefined
-					? b.parameters()
-					: b.parameters(
-							b.parametersElements(
-								declaration_function$170_parameters$item(parameters$first),
-								...parameters$rest.map(declaration_function$170_parameters$item)
-							)
-						),
-			returnType: input.returnType === undefined ? undefined : declaration_function$170_returnType(input.returnType),
-			body:
-				statements$first === undefined
+					)
+			: input.typeParameters === undefined
+				? undefined
+				: declaration_function$170_typeParameters(input.typeParameters),
+		parameters:
+			parameters$first === undefined
+				? b.parameters()
+				: b.parameters(
+						b.parametersElements(
+							declaration_function$170_parameters$item(parameters$first),
+							...parameters$rest.map(declaration_function$170_parameters$item)
+						)
+					),
+		returnType: input.returnType === undefined ? undefined : declaration_function$170_returnType(input.returnType),
+		body:
+			input.doc === undefined
+				? statements$first === undefined
 					? b.suiteEmpty()
 					: b.suiteBlock(
 							b.block(
 								declaration_function$170_statements$item(statements$first),
 								...statements$rest.map(declaration_function$170_statements$item)
 							)
-						),
-			async: (input.$flags ?? []).includes('async')
-		});
-	if ((input.statements ?? []).length === 0)
-		return b.functionDefinition({
-			name: declaration_function$170_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? typeParameters$first === undefined
-					? undefined
-					: b.typeParams(
-							b.typeParamsItems(
-								declaration_function$170_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_function$170_typeParameters$item)
-							)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_function$170_typeParameters(input.typeParameters),
-			parameters:
-				parameters$first === undefined
-					? b.parameters()
-					: b.parameters(
-							b.parametersElements(
-								declaration_function$170_parameters$item(parameters$first),
-								...parameters$rest.map(declaration_function$170_parameters$item)
-							)
-						),
-			returnType: input.returnType === undefined ? undefined : declaration_function$170_returnType(input.returnType),
-			body: input.doc === undefined ? missing('declaration.function.doc') : declaration_function$170_doc(input.doc),
-			async: (input.$flags ?? []).includes('async')
-		});
-	throw new Error('declaration.function: no form of arm 170 takes the slots it states together');
+				: b.suiteBlock(
+						b.block(
+							declaration_function$170_doc(input.doc),
+							...(input.statements ?? []).map(declaration_function$170_statements$item)
+						)
+					),
+		async: (input.$flags ?? []).includes('async')
+	});
 };
 const declaration_member_constructor$319 = (
 	input: PathInput<PythonMap, 'declaration.member.constructor', 'constructor'>
@@ -89807,74 +89034,48 @@ const declaration_member_constructor$319 = (
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
-	if (input.doc === undefined)
-		return b.constructorDeclaration({
-			typeParameters: listed(input.typeParameters)
-				? typeParameters$first === undefined
-					? undefined
-					: b.typeParams(
-							b.typeParamsItems(
-								declaration_member_constructor$319_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_constructor$319_typeParameters$item)
-							)
+	return b.constructorDeclaration({
+		typeParameters: listed(input.typeParameters)
+			? typeParameters$first === undefined
+				? undefined
+				: b.typeParams(
+						b.typeParamsItems(
+							declaration_member_constructor$319_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_constructor$319_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_constructor$319_typeParameters(input.typeParameters),
-			parameters:
-				parameters$first === undefined
-					? b.parameters()
-					: b.parameters(
-							b.parametersElements(
-								declaration_member_constructor$319_parameters$item(parameters$first),
-								...parameters$rest.map(declaration_member_constructor$319_parameters$item)
-							)
-						),
-			returnType:
-				input.returnType === undefined ? undefined : declaration_member_constructor$319_returnType(input.returnType),
-			body:
-				statements$first === undefined
+					)
+			: input.typeParameters === undefined
+				? undefined
+				: declaration_member_constructor$319_typeParameters(input.typeParameters),
+		parameters:
+			parameters$first === undefined
+				? b.parameters()
+				: b.parameters(
+						b.parametersElements(
+							declaration_member_constructor$319_parameters$item(parameters$first),
+							...parameters$rest.map(declaration_member_constructor$319_parameters$item)
+						)
+					),
+		returnType:
+			input.returnType === undefined ? undefined : declaration_member_constructor$319_returnType(input.returnType),
+		body:
+			input.doc === undefined
+				? statements$first === undefined
 					? b.suiteEmpty()
 					: b.suiteBlock(
 							b.block(
 								declaration_member_constructor$319_statements$item(statements$first),
 								...statements$rest.map(declaration_member_constructor$319_statements$item)
 							)
-						),
-			async: (input.$flags ?? []).includes('async')
-		});
-	if ((input.statements ?? []).length === 0)
-		return b.constructorDeclaration({
-			typeParameters: listed(input.typeParameters)
-				? typeParameters$first === undefined
-					? undefined
-					: b.typeParams(
-							b.typeParamsItems(
-								declaration_member_constructor$319_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_constructor$319_typeParameters$item)
-							)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_constructor$319_typeParameters(input.typeParameters),
-			parameters:
-				parameters$first === undefined
-					? b.parameters()
-					: b.parameters(
-							b.parametersElements(
-								declaration_member_constructor$319_parameters$item(parameters$first),
-								...parameters$rest.map(declaration_member_constructor$319_parameters$item)
-							)
-						),
-			returnType:
-				input.returnType === undefined ? undefined : declaration_member_constructor$319_returnType(input.returnType),
-			body:
-				input.doc === undefined
-					? missing('declaration.member.constructor.doc')
-					: declaration_member_constructor$319_doc(input.doc),
-			async: (input.$flags ?? []).includes('async')
-		});
-	throw new Error('declaration.member.constructor: no form of arm 319 takes the slots it states together');
+				: b.suiteBlock(
+						b.block(
+							declaration_member_constructor$319_doc(input.doc),
+							...(input.statements ?? []).map(declaration_member_constructor$319_statements$item)
+						)
+					),
+		async: (input.$flags ?? []).includes('async')
+	});
 };
 const declaration_member_property_getter$363 = (
 	input: PathInput<PythonMap, 'declaration.member.property.getter'>
@@ -89887,52 +89088,37 @@ const declaration_member_property_getter$363 = (
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
-	if (input.doc === undefined)
-		return b.methodDeclaration({
-			name: declaration_member_property_getter$363_name(input.name),
-			typeParameters:
-				typeParameters$first === undefined
-					? undefined
-					: b.typeParams(
-							b.typeParamsItems(
-								declaration_member_property_getter$363_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_property_getter$363_typeParameters$item)
-							)
-						),
-			returnType: input.type === undefined ? undefined : declaration_member_property_getter$363_type(input.type),
-			body:
-				statements$first === undefined
+	return b.methodDeclaration({
+		name: declaration_member_property_getter$363_name(input.name),
+		typeParameters:
+			typeParameters$first === undefined
+				? undefined
+				: b.typeParams(
+						b.typeParamsItems(
+							declaration_member_property_getter$363_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_property_getter$363_typeParameters$item)
+						)
+					),
+		returnType: input.type === undefined ? undefined : declaration_member_property_getter$363_type(input.type),
+		body:
+			input.doc === undefined
+				? statements$first === undefined
 					? b.suiteEmpty()
 					: b.suiteBlock(
 							b.block(
 								declaration_member_property_getter$363_statements$item(statements$first),
 								...statements$rest.map(declaration_member_property_getter$363_statements$item)
 							)
-						),
-			parameters: b.parameters(b.parametersElements(b.identifier('self'))),
-			async: (input.$flags ?? []).includes('async')
-		});
-	if ((input.statements ?? []).length === 0)
-		return b.methodDeclaration({
-			name: declaration_member_property_getter$363_name(input.name),
-			typeParameters:
-				typeParameters$first === undefined
-					? undefined
-					: b.typeParams(
-							b.typeParamsItems(
-								declaration_member_property_getter$363_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_property_getter$363_typeParameters$item)
-							)
-						),
-			returnType: input.type === undefined ? undefined : declaration_member_property_getter$363_type(input.type),
-			body:
-				input.doc === undefined
-					? missing('declaration.member.property.getter.doc')
-					: declaration_member_property_getter$363_doc(input.doc),
-			parameters: b.parameters(b.parametersElements(b.identifier('self'))),
-			async: (input.$flags ?? []).includes('async')
-		});
-	throw new Error('declaration.member.property.getter: no form of arm 363 takes the slots it states together');
+						)
+				: b.suiteBlock(
+						b.block(
+							declaration_member_property_getter$363_doc(input.doc),
+							...(input.statements ?? []).map(declaration_member_property_getter$363_statements$item)
+						)
+					),
+		parameters: b.parameters(b.parametersElements(b.identifier('self'))),
+		async: (input.$flags ?? []).includes('async')
+	});
 };
 const declaration_member_property_setter$363 = (
 	input: PathInput<PythonMap, 'declaration.member.property.setter'>
@@ -89955,74 +89141,46 @@ const declaration_member_property_setter$363 = (
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
-	if (input.doc === undefined)
-		return b.methodDeclaration({
-			name: declaration_member_property_setter$363_name(input.name),
-			typeParameters:
-				typeParameters$first === undefined
-					? undefined
-					: b.typeParams(
-							b.typeParamsItems(
-								declaration_member_property_setter$363_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_property_setter$363_typeParameters$item)
-							)
-						),
-			parameters:
-				parameters$first === undefined
-					? b.parameters()
-					: b.parameters(
-							b.parametersElements(
-								declaration_member_property_setter$363_parameters$item(parameters$first),
-								...parameters$rest.map(declaration_member_property_setter$363_parameters$item)
-							)
-						),
-			returnType:
-				input.returnType === undefined
-					? undefined
-					: declaration_member_property_setter$363_returnType(input.returnType),
-			body:
-				statements$first === undefined
+	return b.methodDeclaration({
+		name: declaration_member_property_setter$363_name(input.name),
+		typeParameters:
+			typeParameters$first === undefined
+				? undefined
+				: b.typeParams(
+						b.typeParamsItems(
+							declaration_member_property_setter$363_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_property_setter$363_typeParameters$item)
+						)
+					),
+		parameters:
+			parameters$first === undefined
+				? b.parameters()
+				: b.parameters(
+						b.parametersElements(
+							declaration_member_property_setter$363_parameters$item(parameters$first),
+							...parameters$rest.map(declaration_member_property_setter$363_parameters$item)
+						)
+					),
+		returnType:
+			input.returnType === undefined ? undefined : declaration_member_property_setter$363_returnType(input.returnType),
+		body:
+			input.doc === undefined
+				? statements$first === undefined
 					? b.suiteEmpty()
 					: b.suiteBlock(
 							b.block(
 								declaration_member_property_setter$363_statements$item(statements$first),
 								...statements$rest.map(declaration_member_property_setter$363_statements$item)
 							)
-						),
-			async: (input.$flags ?? []).includes('async')
-		});
-	if ((input.statements ?? []).length === 0)
-		return b.methodDeclaration({
-			name: declaration_member_property_setter$363_name(input.name),
-			typeParameters:
-				typeParameters$first === undefined
-					? undefined
-					: b.typeParams(
-							b.typeParamsItems(
-								declaration_member_property_setter$363_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_property_setter$363_typeParameters$item)
-							)
-						),
-			parameters:
-				parameters$first === undefined
-					? b.parameters()
-					: b.parameters(
-							b.parametersElements(
-								declaration_member_property_setter$363_parameters$item(parameters$first),
-								...parameters$rest.map(declaration_member_property_setter$363_parameters$item)
-							)
-						),
-			returnType:
-				input.returnType === undefined
-					? undefined
-					: declaration_member_property_setter$363_returnType(input.returnType),
-			body:
-				input.doc === undefined
-					? missing('declaration.member.property.setter.doc')
-					: declaration_member_property_setter$363_doc(input.doc),
-			async: (input.$flags ?? []).includes('async')
-		});
-	throw new Error('declaration.member.property.setter: no form of arm 363 takes the slots it states together');
+						)
+				: b.suiteBlock(
+						b.block(
+							declaration_member_property_setter$363_doc(input.doc),
+							...(input.statements ?? []).map(declaration_member_property_setter$363_statements$item)
+						)
+					),
+		async: (input.$flags ?? []).includes('async')
+	});
 };
 const declaration_parameter$203 = (
 	input: PathInput<PythonMap, 'declaration.parameter', 'parameter'>
@@ -90072,32 +89230,32 @@ const declaration_type_class$179 = (
 	const bases$rest = (input.bases ?? []).slice(1);
 	const members$first = (input.members ?? [])[0];
 	const members$rest = (input.members ?? []).slice(1);
-	if (input.doc === undefined)
-		return b.classDefinition({
-			name: declaration_type_class$179_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? typeParameters$first === undefined
-					? undefined
-					: b.typeParams(
-							b.typeParamsItems(
-								declaration_type_class$179_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_type_class$179_typeParameters$item)
-							)
+	return b.classDefinition({
+		name: declaration_type_class$179_name(input.name),
+		typeParameters: listed(input.typeParameters)
+			? typeParameters$first === undefined
+				? undefined
+				: b.typeParams(
+						b.typeParamsItems(
+							declaration_type_class$179_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_type_class$179_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_type_class$179_typeParameters(input.typeParameters),
-			bases:
-				bases$first === undefined
-					? undefined
-					: b.argumentList(
-							b.argumentListElements(
-								declaration_type_class$179_bases$item(bases$first),
-								...bases$rest.map(declaration_type_class$179_bases$item)
-							)
-						),
-			body:
-				members$first === undefined
+					)
+			: input.typeParameters === undefined
+				? undefined
+				: declaration_type_class$179_typeParameters(input.typeParameters),
+		bases:
+			bases$first === undefined
+				? undefined
+				: b.argumentList(
+						b.argumentListElements(
+							declaration_type_class$179_bases$item(bases$first),
+							...bases$rest.map(declaration_type_class$179_bases$item)
+						)
+					),
+		body:
+			input.doc === undefined
+				? members$first === undefined
 					? b.suiteEmpty()
 					: b.suiteBlockClassDeclaration(
 							b.blockClassDeclaration(
@@ -90105,34 +89263,13 @@ const declaration_type_class$179 = (
 								...members$rest.map(declaration_type_class$179_members$item)
 							)
 						)
-		});
-	if ((input.members ?? []).length === 0)
-		return b.classDefinition({
-			name: declaration_type_class$179_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? typeParameters$first === undefined
-					? undefined
-					: b.typeParams(
-							b.typeParamsItems(
-								declaration_type_class$179_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_type_class$179_typeParameters$item)
-							)
+				: b.suiteBlockClassDeclaration(
+						b.blockClassDeclaration(
+							declaration_type_class$179_doc(input.doc),
+							...(input.members ?? []).map(declaration_type_class$179_members$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_type_class$179_typeParameters(input.typeParameters),
-			bases:
-				bases$first === undefined
-					? undefined
-					: b.argumentList(
-							b.argumentListElements(
-								declaration_type_class$179_bases$item(bases$first),
-								...bases$rest.map(declaration_type_class$179_bases$item)
-							)
-						),
-			body: input.doc === undefined ? missing('declaration.type.class.doc') : declaration_type_class$179_doc(input.doc)
-		});
-	throw new Error('declaration.type.class: no form of arm 179 takes the slots it states together');
+					)
+	});
 };
 const declaration_type_parameter$315 = (
 	input: PathInput<PythonMap, 'declaration.type_parameter', 'type_parameter'>
@@ -91070,7 +90207,9 @@ const literal_number_float$101 = (
 		return b.floatPoint({
 			imaginary: input.imaginary === undefined ? undefined : literal_number_float$101_imaginary(input.imaginary),
 			integer: parts.integer,
-			fraction: parts.fraction
+			fraction: parts.fraction,
+			exponentSign: undefined,
+			exponent: undefined
 		});
 	return b.floatPoint({
 		imaginary: input.imaginary === undefined ? undefined : literal_number_float$101_imaginary(input.imaginary),
@@ -91097,7 +90236,9 @@ const literal_number_float_leading_point$102 = (
 			imaginary:
 				input.imaginary === undefined ? undefined : literal_number_float_leading_point$102_imaginary(input.imaginary),
 			integer: parts.integer,
-			fraction: parts.fraction
+			fraction: parts.fraction,
+			exponentSign: undefined,
+			exponent: undefined
 		});
 	return b.floatLeadingPoint({
 		imaginary:
@@ -91561,11 +90702,15 @@ const statement_exec$177 = (
 ): ReturnType<typeof b.execStatement> => {
 	const unroutedSlot = unroutedIn(input, ['code', 'globals', 'locals']);
 	if (unroutedSlot !== undefined) return unrouted('statement.exec', unroutedSlot);
-	return b.execStatement({
-		code: statement_exec$177_code(input.code),
-		globals: input.globals === undefined ? undefined : statement_exec$177_globals(input.globals),
-		locals: input.locals === undefined ? undefined : statement_exec$177_locals(input.locals)
-	});
+	return input.globals === undefined
+		? input.locals !== undefined
+			? unbranched('statement.exec', 'locals', 'globals')
+			: b.execStatement({ code: statement_exec$177_code(input.code), globals: undefined, locals: undefined })
+		: b.execStatement({
+				code: statement_exec$177_code(input.code),
+				globals: statement_exec$177_globals(input.globals),
+				locals: input.locals === undefined ? undefined : statement_exec$177_locals(input.locals)
+			});
 };
 const statement_global$175 = (
 	input: PathInput<PythonMap, 'statement.global', 'global'>

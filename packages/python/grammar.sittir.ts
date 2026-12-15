@@ -191,7 +191,7 @@ export default grammar(enrich(base), wire({
 	name: 'python',
 	reserved: {
 		global: ($, previous) => previous ?? [],
-		pattern_capture_target: () => [...upstreamGrammar.reserved.global.map(({ value }) => value), '_']
+		pattern_capture_target: reauthored('accepts-invalid-syntax', DOUBLE_STAR_WILDCARD_WITNESSES, () => [...upstreamGrammar.reserved.global.map(({ value }) => value), '_'])
 	},
 	supertypes: ($, previous) => [...(previous ?? []), $._statement!],
 	externals: ($, prev) => {

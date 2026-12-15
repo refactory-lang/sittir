@@ -13,7 +13,7 @@ import { filesUnder } from '../util/files.ts';
 import { hostBinaryFreshnessFor } from './native-binary-freshness.ts';
 import { readUpstreamRecord } from '../transpile/compile-parser.ts';
 import { ensureWasmToolchain, treeSitterToolchain, treeSitterToolchainIdentity, wasmToolchainInstalled } from '../transpile/tree-sitter-cli.ts';
-import { REPO_ROOT, allGrammars, grammarPackageDir, sittirDirOf, stableGrammars } from '../grammars.ts';
+import { TRACKED_SCANNER_COPIES, REPO_ROOT, allGrammars, grammarPackageDir, sittirDirOf, stableGrammars } from '../grammars.ts';
 import { BASE_ENTRY, GRAMMAR_ENTRY, NATIVE_LOADER, nativeBindingRelDir, nativeCrateRelDir, upstreamPackage, type GrammarName } from '@sittir/model/grammars';
 import { setCodegenSwitches } from '../compiler/codegen-switches.ts';
 
@@ -129,7 +129,7 @@ const isBound = (grammar: GrammarName, src: ManifestSource): boolean => existsSy
 
 function grammarSourceInputs(grammar: GrammarName, src: ManifestSource): string[] {
 	const dir = relative(REPO_ROOT, grammarPackageDir(grammar));
-	const own = [`${dir}/${GRAMMAR_ENTRY}`, `${dir}/${BASE_ENTRY}`, `${dir}/package.json`, bindingsInput(grammar), LOCKFILE];
+	const own = [`${dir}/${GRAMMAR_ENTRY}`, `${dir}/${BASE_ENTRY}`, `${dir}/package.json`, bindingsInput(grammar), LOCKFILE, ...TRACKED_SCANNER_COPIES.map((file) => `${dir}/${file}`)];
 	if (!isBound(grammar, src)) return own;
 	const vocabularyDir = join(src.root, VOCABULARY_SOURCE_DIR);
 	const vocabulary = existsSync(vocabularyDir) ? vocabularySources(vocabularyDir).map((name) => `${VOCABULARY_SOURCE_DIR}/${name}`) : [];
@@ -386,6 +386,7 @@ export interface VerifyResult {
 	grammar: GrammarName;
 	ok: boolean;
 	sourceChanged: boolean;
+	changedInputs: string[];
 	missing: string[];
 	modified: string[];
 	extra: string[];
@@ -413,6 +414,7 @@ export function verifyManifestForGrammar(grammar: GrammarName, src: ManifestSour
 		grammar,
 		ok: false,
 		sourceChanged: false,
+		changedInputs: [],
 		missing: [],
 		modified: [],
 		extra: [],
@@ -434,6 +436,10 @@ export function verifyManifestForGrammar(grammar: GrammarName, src: ManifestSour
 			result.differs = differs;
 		} else {
 			result.sourceChanged = manifest.known.at(-1)?.source !== pair.source;
+			if (result.sourceChanged) {
+				const roots = generatedRootsFor(grammar);
+				result.changedInputs = differs.filter((rel) => !roots.some((root) => rel === root || rel.startsWith(`${root}/`)));
+			}
 			for (const [rel, expectedHash] of Object.entries(manifest.files)) {
 				if (!(rel in files)) result.missing.push(rel);
 				else if (files[rel] !== expectedHash) result.modified.push(rel);
@@ -461,6 +467,8 @@ export function verifyManifestForGrammar(grammar: GrammarName, src: ManifestSour
 	return result;
 }
 
+const SHOWN_INPUTS = 8;
+
 export function assertGeneratedManifestsClean(
 	grammars?: readonly GrammarName[],
 	src: ManifestSource = worktreeSource()
@@ -475,8 +483,13 @@ export function assertGeneratedManifestsClean(
 		lines.push(`  ${r.grammar}:`);
 		if (r.sourceChanged) {
 			lines.push(
-				`    SOURCE INPUTS CHANGED (grammar.sittir.ts, package.json, bindings.scm, the vocabulary, bootstrap.json, or packages/codegen/src/** edited since last regen)`
+				`    SOURCE INPUTS CHANGED since the last regen (grammar.sittir.ts, package.json, the lockfile, bindings.scm, the vocabulary, bootstrap.json, the wasm toolchain, packages/codegen/src/**, or the packages/common and packages/model modules codegen imports)`
 			);
+			if (r.changedInputs.length) {
+				const shown = r.changedInputs.slice(0, SHOWN_INPUTS).join(', ');
+				const rest = r.changedInputs.length - SHOWN_INPUTS;
+				lines.push(`    differing from HEAD: ${shown}${rest > 0 ? `, and ${rest} more` : ''}`);
+			}
 		}
 		for (const f of r.modified) lines.push(`    MODIFIED: ${f}`);
 		for (const f of r.missing) lines.push(`    MISSING : ${f}`);
