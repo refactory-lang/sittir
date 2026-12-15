@@ -1,6 +1,6 @@
 import { mkdirSync, existsSync, writeFileSync, renameSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, dirname, join, posix } from 'node:path';
-import { layerPath, packageRequire, parserNameOf, sittirDirOf, topLayerPath, type GrammarPackage } from '../grammars.ts';
+import { layerPath, packageRequire, parserNameOf, SCANNER_SOURCES, sittirDirOf, topLayerPath, TRACKED_SCANNER_COPIES, type GrammarPackage } from '../grammars.ts';
 import { GRAMMAR_ENTRY, grammarTypePrefix, upstreamPackage } from '@sittir/model/grammars';
 import { upstreamFileTypes } from '../compiler/upstream-file-types.ts';
 import { ensureConflictResolutions } from './conflict-resolutions-file.ts';
@@ -91,8 +91,6 @@ export function transpileOverrides(opts: TranspileOptions): TranspileResult {
 	return { outputPath };
 }
 
-const SCANNER_SOURCES = ['scanner.c', 'scanner.cc'];
-
 export function stubScannerSource(grammar: string): string {
 	const fn = `tree_sitter_${grammar}_external_scanner`;
 	return [
@@ -107,6 +105,18 @@ export function stubScannerSource(grammar: string): string {
 	].join('\n');
 }
 
+function checkTrackedScannerCopies(pkg: GrammarPackage, upstreamDir: string): void {
+	const upstream = upstreamPackage(pkg.name);
+	for (const file of TRACKED_SCANNER_COPIES) {
+		const copy = join(pkg.dir, file);
+		if (!existsSync(copy)) continue;
+		const { version } = JSON.parse(readFileSync(join(upstreamDir, 'package.json'), 'utf8')) as { version: string };
+		const named = new RegExp(`${upstream} (\\d+\\.\\d+\\.\\d+)`).exec(readFileSync(copy, 'utf8'))?.[1];
+		if (named === undefined) throw new Error(`transpileOverrides: ${copy} names no version of ${upstream}; its header must name the version it was copied from`);
+		if (named !== version) throw new Error(`transpileOverrides: ${copy} was copied from ${upstream} ${named}, but ${version} is installed; copy the installed scanner and apply its changes again`);
+	}
+}
+
 function copyExternalScannerSources(pkg: GrammarPackage, parserName: string, outputDir: string): void {
 	const grammar = pkg.name;
 	let basePkgPath: string;
@@ -116,6 +126,7 @@ function copyExternalScannerSources(pkg: GrammarPackage, parserName: string, out
 		if ((e as NodeJS.ErrnoException).code === 'MODULE_NOT_FOUND') return;
 		throw e;
 	}
+	checkTrackedScannerCopies(pkg, basePkgPath);
 	const targetSrc = join(outputDir, 'src');
 	const hasUpstreamScanner = [join(basePkgPath, 'src'), join(basePkgPath, grammar, 'src')].some((dir) =>
 		SCANNER_SOURCES.some((file) => existsSync(join(dir, file)))
@@ -130,7 +141,8 @@ function copyExternalScannerSources(pkg: GrammarPackage, parserName: string, out
 	mkdirSync(targetSrc, { recursive: true });
 	for (const file of readdirSync(baseSrc)) {
 		if (SCANNER_SOURCES.includes(file)) {
-			const srcFile = join(baseSrc, file);
+			const trackedCopy = join(pkg.dir, file);
+			const srcFile = existsSync(trackedCopy) ? trackedCopy : join(baseSrc, file);
 			const dstFile = join(targetSrc, file);
 			if (statSync(srcFile).isFile()) {
 				writeFileIfChanged(dstFile, readFileSync(srcFile));

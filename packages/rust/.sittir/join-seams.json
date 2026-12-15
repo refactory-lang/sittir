@@ -1,7 +1,7 @@
 {
 	"parser": {
-		"source": "6b62045386730e0960b208a01732360473690e979392add2273d5e4a222cd45a",
-		"wasm": "d589827fd62c166e1461638a1fed12edba3be1aff3e16effaab4c0829608535c"
+		"source": "1e3b6764b8b1d31c4a1f32bc399bfcb9843f35d1724f015a4271f1ae2904e809",
+		"wasm": "b68cbe6a089d3c74aba08e22da7f1f9126aa9b2a8b2d394b1459bb9faff04fae"
 	},
 	"inputs": "06221d72e8984aad88f8c8dce3f7d54177ddac8ac842777dc52c66c04b3aac45",
 	"seams": [
@@ -308,6 +308,7 @@
 		{"seam":"token_tree_pattern_paren:members.1/content","pair":"''","states":[87,104,354,355,356,357,358,359,360,361,362,363,365,372,373,374,378,379,380,382,383,384,389,390,391,392],"reasons":["seam tokens not where built","the tight text does not parse as built"]}
 	],
 	"tight": [
+		{"seam":"raw_string_literal:members.1","previous":"r#\"","next":"abc","witness":"corpus","reason":"the space lexes into the next token"},
 		{"seam":"raw_string_literal:members.2","previous":"abc","next":"\"#","witness":"corpus","reason":"the space lexes into the previous token"},
 		{"seam":"string_literal:members.1/content","previous":"\"","next":"Got: {}","witness":"corpus","reason":"the space lexes into the next token"},
 		{"seam":"string_literal:members.1","previous":"\"","next":"Got: {}","witness":"corpus","reason":"the space lexes into the next token"},

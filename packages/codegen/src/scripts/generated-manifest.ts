@@ -13,7 +13,7 @@ import { filesUnder } from '../util/files.ts';
 import { hostBinaryFreshnessFor } from './native-binary-freshness.ts';
 import { readUpstreamRecord } from '../transpile/compile-parser.ts';
 import { ensureWasmToolchain, treeSitterToolchain, treeSitterToolchainIdentity, wasmToolchainInstalled } from '../transpile/tree-sitter-cli.ts';
-import { REPO_ROOT, allGrammars, grammarPackageDir, sittirDirOf, stableGrammars } from '../grammars.ts';
+import { TRACKED_SCANNER_COPIES, REPO_ROOT, allGrammars, grammarPackageDir, sittirDirOf, stableGrammars } from '../grammars.ts';
 import { BASE_ENTRY, GRAMMAR_ENTRY, NATIVE_LOADER, nativeBindingRelDir, nativeCrateRelDir, upstreamPackage, type GrammarName } from '@sittir/model/grammars';
 import { setCodegenSwitches } from '../compiler/codegen-switches.ts';
 
@@ -129,7 +129,7 @@ const isBound = (grammar: GrammarName, src: ManifestSource): boolean => existsSy
 
 function grammarSourceInputs(grammar: GrammarName, src: ManifestSource): string[] {
 	const dir = relative(REPO_ROOT, grammarPackageDir(grammar));
-	const own = [`${dir}/${GRAMMAR_ENTRY}`, `${dir}/${BASE_ENTRY}`, `${dir}/package.json`, bindingsInput(grammar), LOCKFILE];
+	const own = [`${dir}/${GRAMMAR_ENTRY}`, `${dir}/${BASE_ENTRY}`, `${dir}/package.json`, bindingsInput(grammar), LOCKFILE, ...TRACKED_SCANNER_COPIES.map((file) => `${dir}/${file}`)];
 	if (!isBound(grammar, src)) return own;
 	const vocabularyDir = join(src.root, VOCABULARY_SOURCE_DIR);
 	const vocabulary = existsSync(vocabularyDir) ? vocabularySources(vocabularyDir).map((name) => `${VOCABULARY_SOURCE_DIR}/${name}`) : [];
