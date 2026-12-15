@@ -2953,6 +2953,73 @@ export const build: PortableBuildTable = {
 			],
 			flags: ['async', 'generator', 'ambient']
 		},
+		'declaration.import.alias': {
+			root: true,
+			arms: [
+				{
+					kind: 313,
+					builder: 'importAlias',
+					slots: [
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [313, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'path',
+							steps: [
+								{
+									key: 'path'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [313, 'path'],
+									kinds: [1, 240],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [],
+					flags: {},
+					when: [
+						{
+							absent: [],
+							required: ['name', 'path']
+						}
+					],
+					options: ['terminator']
+				}
+			],
+			flags: ['ambient']
+		},
 		'declaration.member.constructor': {
 			root: true,
 			arms: [
@@ -34367,7 +34434,7 @@ export const build: PortableBuildTable = {
 						[282, 'function'],
 						[310, 'name'],
 						[311, 'name'],
-						[313, 'value'],
+						[313, 'path'],
 						[314, 'qualifier'],
 						[390, 'qualifier'],
 						[240, 'qualifier']
@@ -34449,7 +34516,7 @@ export const build: PortableBuildTable = {
 						[340, 'extendsType'],
 						[340, 'consequence'],
 						[340, 'alternative'],
-						[341, 'name'],
+						[341, 'type'],
 						[342, 'type'],
 						[348, 'type'],
 						[349, 'objectType'],
@@ -36294,7 +36361,7 @@ export const build: PortableBuildTable = {
 					flags: {},
 					when: [
 						{
-							absent: ['attributes', 'declaration', 'exportClause', 'name', 'source'],
+							absent: ['attributes', 'declaration', 'exportClause', 'module', 'name'],
 							required: ['value']
 						}
 					],
@@ -36332,7 +36399,7 @@ export const build: PortableBuildTable = {
 					flags: {},
 					when: [
 						{
-							absent: ['attributes', 'declaration', 'exportClause', 'source', 'value'],
+							absent: ['attributes', 'declaration', 'exportClause', 'module', 'value'],
 							required: ['name']
 						}
 					],
@@ -36397,7 +36464,7 @@ export const build: PortableBuildTable = {
 					flags: {},
 					when: [
 						{
-							absent: ['exportClause', 'name', 'source', 'value'],
+							absent: ['exportClause', 'module', 'name', 'value'],
 							required: ['declaration']
 						}
 					]
@@ -36456,10 +36523,10 @@ export const build: PortableBuildTable = {
 									kinds: [188]
 								}
 							],
-							requires: [['source']]
+							requires: [['module']]
 						},
 						{
-							name: 'source',
+							name: 'module',
 							steps: [
 								{
 									key: 'content',
@@ -36486,7 +36553,7 @@ export const build: PortableBuildTable = {
 							requires: [['exportClause']]
 						},
 						{
-							name: 'source',
+							name: 'module',
 							steps: [
 								{
 									key: 'content',
@@ -36552,7 +36619,7 @@ export const build: PortableBuildTable = {
 					builder: 'exportStatementDefaultFrom',
 					slots: [
 						{
-							name: 'source',
+							name: 'module',
 							steps: [
 								{
 									key: 'content',
@@ -36612,7 +36679,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['source']
+							required: ['module']
 						}
 					],
 					options: ['terminator']
@@ -37269,7 +37336,7 @@ export const build: PortableBuildTable = {
 					builder: 'importStatement',
 					slots: [
 						{
-							name: 'source',
+							name: 'module',
 							steps: [
 								{
 									key: 'moduleSpecifier'
@@ -37303,7 +37370,7 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'source',
+							name: 'module',
 							steps: [
 								{
 									key: 'moduleSpecifier',
@@ -37353,7 +37420,7 @@ export const build: PortableBuildTable = {
 									kinds: [195]
 								}
 							],
-							requires: [['source']]
+							requires: [['module']]
 						}
 					],
 					owners: [
@@ -37380,7 +37447,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['source']
+							required: ['module']
 						}
 					],
 					options: ['terminator']
@@ -37392,72 +37459,11 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 313,
-					builder: 'importAlias',
-					slots: [
-						{
-							name: 'name',
-							steps: [
-								{
-									key: 'name'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [313, 'name'],
-									kinds: [1],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source:
-											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
-										flags: 'u'
-									}
-								}
-							]
-						},
-						{
-							name: 'value',
-							steps: [
-								{
-									key: 'value'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [313, 'value'],
-									kinds: [1, 240],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source:
-											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
-										flags: 'u'
-									}
-								}
-							]
-						}
-					],
-					presets: [],
-					flags: {},
-					when: [
-						{
-							absent: ['attributes', 'source'],
-							required: ['name', 'value']
-						}
-					],
-					options: ['terminator']
-				},
-				{
 					kind: 194,
 					builder: 'importStatement',
 					slots: [
 						{
-							name: 'source',
+							name: 'module',
 							steps: [
 								{
 									key: 'moduleSpecifier'
@@ -37517,10 +37523,10 @@ export const build: PortableBuildTable = {
 									}
 								}
 							],
-							requires: [['source']]
+							requires: [['module']]
 						},
 						{
-							name: 'source',
+							name: 'module',
 							steps: [
 								{
 									key: 'moduleSpecifier',
@@ -37574,18 +37580,14 @@ export const build: PortableBuildTable = {
 					},
 					when: [
 						{
-							absent: ['value'],
-							required: ['source']
+							absent: [],
+							required: ['module']
 						}
-					],
-					holders: [
-						[186, 'statements'],
-						[207, 'statements']
 					],
 					options: ['terminator']
 				}
 			],
-			flags: ['ambient', 'typeOnly']
+			flags: ['typeOnly']
 		},
 		'statement.labeled': {
 			root: true,
@@ -40541,17 +40543,17 @@ export const build: PortableBuildTable = {
 					builder: 'genericType',
 					slots: [
 						{
-							name: 'name',
+							name: 'type',
 							steps: [
 								{
-									key: 'name'
+									key: 'type'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [341, 'name'],
+									at: [341, 'type'],
 									kinds: [1, 314],
 									leaf: 'identifier',
 									texts: [1],
@@ -40626,7 +40628,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['name', 'typeArguments']
+							required: ['type', 'typeArguments']
 						}
 					]
 				}
@@ -42715,7 +42717,7 @@ export const build: PortableBuildTable = {
 					builder: 'asserts',
 					slots: [
 						{
-							name: 'name',
+							name: 'parameter',
 							steps: [
 								{
 									key: 'content'
@@ -42742,7 +42744,7 @@ export const build: PortableBuildTable = {
 							reads: [1, 275]
 						},
 						{
-							name: 'name',
+							name: 'parameter',
 							steps: [
 								{
 									key: 'content',
@@ -42751,14 +42753,14 @@ export const build: PortableBuildTable = {
 									empty: 'identifier'
 								},
 								{
-									key: 'name'
+									key: 'parameter'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [342, 'name'],
+									at: [342, 'parameter'],
 									kinds: [1, 38, 39, 40, 41, 42, 44, 88, 120, 121, 122, 275, 353],
 									leaf: 'identifier',
 									texts: [1],
@@ -42829,7 +42831,7 @@ export const build: PortableBuildTable = {
 									}
 								}
 							],
-							requires: [['name']]
+							requires: [['parameter']]
 						}
 					],
 					owners: [[0], [1, 2]],
@@ -42842,7 +42844,7 @@ export const build: PortableBuildTable = {
 						},
 						{
 							absent: [],
-							required: ['name']
+							required: ['parameter']
 						}
 					],
 					holders: [
@@ -42855,17 +42857,17 @@ export const build: PortableBuildTable = {
 					builder: 'typePredicate',
 					slots: [
 						{
-							name: 'name',
+							name: 'parameter',
 							steps: [
 								{
-									key: 'name'
+									key: 'parameter'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [342, 'name'],
+									at: [342, 'parameter'],
 									kinds: [1, 38, 39, 40, 41, 42, 44, 88, 120, 121, 122, 275, 353],
 									leaf: 'identifier',
 									texts: [1],
@@ -42940,7 +42942,7 @@ export const build: PortableBuildTable = {
 						},
 						{
 							absent: [],
-							required: ['name', 'type']
+							required: ['parameter', 'type']
 						}
 					],
 					holders: [

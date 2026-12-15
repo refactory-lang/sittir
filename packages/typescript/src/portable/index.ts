@@ -77,6 +77,7 @@ export interface PortableIds {
 		| TSKindId.FunctionDeclaration
 		| TSKindId.FunctionSignature
 		| TSKindId.GeneratorFunctionDeclaration
+		| TSKindId.ImportAlias
 		| TSKindId.IndexSignature
 		| TSKindId.InterfaceDeclaration
 		| TSKindId.InternalModule
@@ -106,6 +107,8 @@ export interface PortableIds {
 		| TSKindId.FunctionSignature
 		| TSKindId.GeneratorFunctionDeclaration;
 	'declaration.function.signature': TSKindId.FunctionSignature;
+	'declaration.import': TSKindId.ImportAlias;
+	'declaration.import.alias': TSKindId.ImportAlias;
 	'declaration.member':
 		| TSKindId.AbstractMethodSignatureGetter
 		| TSKindId.AbstractMethodSignaturePlain
@@ -926,6 +929,7 @@ export interface PortableIds {
 		| TSKindId.FunctionDeclaration
 		| TSKindId.FunctionSignature
 		| TSKindId.GeneratorFunctionDeclaration
+		| TSKindId.ImportAlias
 		| TSKindId.IndexSignature
 		| TSKindId.InterfaceDeclaration
 		| TSKindId.InternalModule
@@ -1030,8 +1034,8 @@ export interface PortableIds {
 		| TSKindId.UpdateExpressionPrefix
 		| TSKindId.YieldExpression;
 	'statement.if': TSKindId.IfStatement;
-	'statement.import': TSKindId.ImportAlias | TSKindId.ImportStatement;
-	'statement.import.alias': TSKindId.ImportAlias | TSKindId.ImportStatement;
+	'statement.import': TSKindId.ImportStatement;
+	'statement.import.alias': TSKindId.ImportStatement;
 	'statement.labeled': TSKindId.LabeledStatement;
 	'statement.loop': TSKindId.DoStatement | TSKindId.ForInStatement | TSKindId.ForStatement | TSKindId.WhileStatement;
 	'statement.loop.counted': TSKindId.ForStatement;
@@ -1185,6 +1189,8 @@ export interface PortableTexts {
 	declaration: never;
 	'declaration.function': never;
 	'declaration.function.signature': never;
+	'declaration.import': never;
+	'declaration.import.alias': never;
 	'declaration.member': never;
 	'declaration.member.constructor': never;
 	'declaration.member.constructor.private': never;
@@ -1572,6 +1578,7 @@ export interface PortableKindsAt {
 	declaration: {
 		readonly $path: 'declaration';
 		readonly function: PortableKindsAt['declaration.function'];
+		readonly import: PortableKindsAt['declaration.import'];
 		readonly member: PortableKindsAt['declaration.member'];
 		readonly module: PortableKindsAt['declaration.module'];
 		readonly module_property: PortableKindsAt['declaration.module_property'];
@@ -1585,6 +1592,11 @@ export interface PortableKindsAt {
 		readonly signature: PortableKindsAt['declaration.function.signature'];
 	};
 	'declaration.function.signature': { readonly $path: 'declaration.function.signature' };
+	'declaration.import': {
+		readonly $namespace: 'declaration.import';
+		readonly alias: PortableKindsAt['declaration.import.alias'];
+	};
+	'declaration.import.alias': { readonly $path: 'declaration.import.alias' };
 	'declaration.member': {
 		readonly $namespace: 'declaration.member';
 		readonly constructor: PortableKindsAt['declaration.member.constructor'];
@@ -2488,6 +2500,7 @@ export interface PortableIsAt {
 	> & {};
 	declaration: PortableGuard<PortableIds['declaration'], TypescriptNode, TSKindId, PortableTexts['declaration']> & {
 		readonly function: PortableIsAt['declaration.function'];
+		readonly import: PortableIsAt['declaration.import'];
 		readonly member: PortableIsAt['declaration.member'];
 		readonly module: PortableIsAt['declaration.module'];
 		readonly module_property: PortableIsAt['declaration.module_property'];
@@ -2507,6 +2520,18 @@ export interface PortableIsAt {
 		TypescriptNode,
 		TSKindId,
 		PortableTexts['declaration.function.signature']
+	> & {};
+	'declaration.import': PortableGuard<
+		PortableIds['declaration.import'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.import']
+	> & { readonly alias: PortableIsAt['declaration.import.alias'] };
+	'declaration.import.alias': PortableGuard<
+		PortableIds['declaration.import.alias'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.import.alias']
 	> & {};
 	'declaration.member': PortableGuard<
 		PortableIds['declaration.member'],
@@ -4663,6 +4688,7 @@ const table: PortableTable = {
 				TSKindId.FunctionDeclaration,
 				TSKindId.FunctionSignature,
 				TSKindId.GeneratorFunctionDeclaration,
+				TSKindId.ImportAlias,
 				TSKindId.IndexSignature,
 				TSKindId.InterfaceDeclaration,
 				TSKindId.InternalModule,
@@ -4695,6 +4721,8 @@ const table: PortableTable = {
 			exact: true
 		},
 		'declaration.function.signature': { ids: [TSKindId.FunctionSignature], exact: true },
+		'declaration.import': { ids: [TSKindId.ImportAlias], exact: true },
+		'declaration.import.alias': { ids: [TSKindId.ImportAlias], exact: true },
 		'declaration.member': {
 			ids: [
 				TSKindId.AbstractMethodSignatureGetter,
@@ -5740,6 +5768,7 @@ const table: PortableTable = {
 				TSKindId.FunctionDeclaration,
 				TSKindId.FunctionSignature,
 				TSKindId.GeneratorFunctionDeclaration,
+				TSKindId.ImportAlias,
 				TSKindId.IndexSignature,
 				TSKindId.InterfaceDeclaration,
 				TSKindId.InternalModule,
@@ -5857,8 +5886,8 @@ const table: PortableTable = {
 			targets: ['expression', 'identifier', 'literal']
 		},
 		'statement.if': { ids: [TSKindId.IfStatement], exact: true },
-		'statement.import': { ids: [TSKindId.ImportAlias, TSKindId.ImportStatement], exact: true },
-		'statement.import.alias': { ids: [TSKindId.ImportAlias, TSKindId.ImportStatement], exact: false },
+		'statement.import': { ids: [TSKindId.ImportStatement], exact: true },
+		'statement.import.alias': { ids: [TSKindId.ImportStatement], exact: false },
 		'statement.labeled': { ids: [TSKindId.LabeledStatement], exact: false },
 		'statement.loop': {
 			ids: [TSKindId.DoStatement, TSKindId.ForInStatement, TSKindId.ForStatement, TSKindId.WhileStatement],
@@ -6465,7 +6494,7 @@ const table: PortableTable = {
 		[TSKindId.IfStatement]: [{ path: 'statement.if', within: [], test: [] }],
 		[TSKindId.ImplementsClause]: [{ path: 'clause.implements', within: [], test: [] }],
 		[TSKindId.Import]: [{ path: 'expression.call.import', within: [], test: [] }],
-		[TSKindId.ImportAlias]: [{ path: 'statement.import.alias', within: [], test: [] }],
+		[TSKindId.ImportAlias]: [{ path: 'declaration.import.alias', within: [], test: [] }],
 		[TSKindId.ImportAttribute]: [
 			{
 				path: 'clause.import.attributes.legacy',

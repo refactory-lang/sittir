@@ -1137,24 +1137,24 @@ const type_array$162_element = (value: type_array$162_element$Item) => {
 			return unbuilt('type.array.element', value);
 	}
 };
-type type_generic$157_name$Item =
+type type_generic$157_type$Item =
 	| Text<GoMap, 'identifier'>
 	| BuildInput<GoMap, 'identifier'>
 	| GoMap['nodes']['identifier']
 	| PathInput<GoMap, 'identifier.qualified'>
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
 	| GoMap['nodes']['identifier.qualified'];
-const type_generic$157_name = (value: type_generic$157_name$Item) => {
+const type_generic$157_type = (value: type_generic$157_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.generic.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.generic.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 225])) return value;
-		return unseated('type.generic.name', value);
+		return unseated('type.generic.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
@@ -1162,9 +1162,9 @@ const type_generic$157_name = (value: type_generic$157_name$Item) => {
 		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
-			return unbuilt('type.generic.name', value);
+			return unbuilt('type.generic.type', value);
 		default:
-			return unbuilt('type.generic.name', value);
+			return unbuilt('type.generic.type', value);
 	}
 };
 type type_generic$157_typeArguments$item$Item =
@@ -2211,10 +2211,10 @@ const type_array$162 = (input: PathInput<GoMap, 'type.array', 'array'>): ReturnT
 	);
 };
 const type_generic$157 = (input: PathInput<GoMap, 'type.generic', 'generic'>): ReturnType<typeof b.genericType> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'typeArguments']);
+	const unroutedSlot = unroutedIn(input, ['type', 'typeArguments']);
 	if (unroutedSlot !== undefined) return unrouted('type.generic', unroutedSlot);
 	return b.genericType({
-		name: input.name === undefined ? missing('type.generic.name') : type_generic$157_name(input.name),
+		type: input.type === undefined ? missing('type.generic.type') : type_generic$157_type(input.type),
 		typeArguments: b.typeArguments(
 			b.typeElems(
 				...nonEmpty('type.generic.typeArguments', (input.typeArguments ?? []).map(type_generic$157_typeArguments$item))

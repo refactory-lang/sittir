@@ -437,7 +437,7 @@ export function wrapRelativeImport(data: T.RelativeImport, tree: TreeHandle): T.
 		$type: TSKindId.RelativeImport as const,
 		$with: undefined as unknown as object,
 		level: O.objectRelativeImport$level,
-		name: O.objectRelativeImport$name,
+		module: O.objectRelativeImport$module,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -454,7 +454,11 @@ export function wrapRelativeImport(data: T.RelativeImport, tree: TreeHandle): T.
 		[WITH]: wrapRelativeImport$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { level: O.objectRelativeImport$with$level, name: O.objectRelativeImport$with$name, [RECEIVER]: node };
+	node.$with = {
+		level: O.objectRelativeImport$with$level,
+		module: O.objectRelativeImport$with$module,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.RelativeImport.Parsed;
 }
@@ -469,10 +473,13 @@ function wrapRelativeImport$with(node: Held, setter: string, args: readonly unkn
 					wrapRelativeImport({ ...$edited(data), _level: admitSlot(handle, TSKindId.RelativeImport, 'level', v) }, tree)
 				)
 			);
-		case 'name':
-			return applySetter(args, (v: NonNullable<T.RelativeImport['_name']>) =>
+		case 'module':
+			return applySetter(args, (v: NonNullable<T.RelativeImport['_module']>) =>
 				rebuilt(node, handle, () =>
-					wrapRelativeImport({ ...$edited(data), _name: admitSlot(handle, TSKindId.RelativeImport, 'name', v) }, tree)
+					wrapRelativeImport(
+						{ ...$edited(data), _module: admitSlot(handle, TSKindId.RelativeImport, 'module', v) },
+						tree
+					)
 				)
 			);
 	}
@@ -533,7 +540,7 @@ export function wrapImportFromStatement(data: T.ImportFromStatement, tree: TreeH
 		...data,
 		$type: TSKindId.ImportFromStatement as const,
 		$with: undefined as unknown as object,
-		moduleName: O.objectImportFromStatement$moduleName,
+		module: O.objectImportFromStatement$module,
 		content: O.objectImportFromStatement$content,
 		$render: objectRender,
 		toString: handleToString,
@@ -552,7 +559,7 @@ export function wrapImportFromStatement(data: T.ImportFromStatement, tree: TreeH
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		moduleName: O.objectImportFromStatement$with$moduleName,
+		module: O.objectImportFromStatement$with$module,
 		content: O.objectImportFromStatement$with$content,
 		[RECEIVER]: node
 	};
@@ -564,11 +571,11 @@ function wrapImportFromStatement$with(node: Held, setter: string, args: readonly
 	const data = node[INPUT] as T.ImportFromStatement;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'moduleName':
-			return applySetter(args, (v: NonNullable<T.ImportFromStatement['_module_name']>) =>
+		case 'module':
+			return applySetter(args, (v: NonNullable<T.ImportFromStatement['_module']>) =>
 				rebuilt(node, handle, () =>
 					wrapImportFromStatement(
-						{ ...$edited(data), _module_name: admitSlot(handle, TSKindId.ImportFromStatement, 'moduleName', v) },
+						{ ...$edited(data), _module: admitSlot(handle, TSKindId.ImportFromStatement, 'module', v) },
 						tree
 					)
 				)
@@ -5709,7 +5716,7 @@ export function wrapGenericType(data: T.GenericType, tree: TreeHandle): T.Generi
 		...data,
 		$type: TSKindId.GenericType as const,
 		$with: undefined as unknown as object,
-		name: O.objectGenericType$name,
+		type: O.objectGenericType$type,
 		typeParameter: O.objectGenericType$typeParameter,
 		$render: objectRender,
 		toString: handleToString,
@@ -5728,7 +5735,7 @@ export function wrapGenericType(data: T.GenericType, tree: TreeHandle): T.Generi
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		name: O.objectGenericType$with$name,
+		type: O.objectGenericType$with$type,
 		typeParameter: O.objectGenericType$with$typeParameter,
 		[RECEIVER]: node
 	};
@@ -5740,10 +5747,10 @@ function wrapGenericType$with(node: Held, setter: string, args: readonly unknown
 	const data = node[INPUT] as T.GenericType;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'name':
-			return applySetter(args, (v: NonNullable<T.GenericType['_name']>) =>
+		case 'type':
+			return applySetter(args, (v: NonNullable<T.GenericType['_type']>) =>
 				rebuilt(node, handle, () =>
-					wrapGenericType({ ...$edited(data), _name: admitSlot(handle, TSKindId.GenericType, 'name', v) }, tree)
+					wrapGenericType({ ...$edited(data), _type: admitSlot(handle, TSKindId.GenericType, 'type', v) }, tree)
 				)
 			);
 		case 'typeParameter':
@@ -13693,7 +13700,7 @@ function viewImportPrefix(data: RecordPosition, tree: TreeHandle): T.ImportPrefi
 function viewRelativeImport$level(this: RecordHandle) {
 	return viewSlot<T.ImportPrefix>(this, 2, 1, 1, 2);
 }
-function viewRelativeImport$name(this: RecordHandle) {
+function viewRelativeImport$module(this: RecordHandle) {
 	return viewSlot<T.DottedName | undefined>(this, 3, 1, 1, 3);
 }
 function viewRelativeImport(data: RecordPosition, tree: TreeHandle): T.RelativeImport.Parsed {
@@ -13705,7 +13712,7 @@ function viewRelativeImport(data: RecordPosition, tree: TreeHandle): T.RelativeI
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		level: viewRelativeImport$level,
-		name: viewRelativeImport$name,
+		module: viewRelativeImport$module,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -13717,7 +13724,7 @@ function viewRelativeImport(data: RecordPosition, tree: TreeHandle): T.RelativeI
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { level: $with$level, name: $with$name, [RECEIVER]: node };
+	node.$with = { level: $with$level, module: $with$module, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.RelativeImport.Parsed;
 }
@@ -13750,7 +13757,7 @@ function viewFutureImportStatement(data: RecordPosition, tree: TreeHandle): T.Fu
 	return node as unknown as T.FutureImportStatement.Parsed;
 }
 
-function viewImportFromStatement$moduleName(this: RecordHandle) {
+function viewImportFromStatement$module(this: RecordHandle) {
 	return viewSlot<T.RelativeImport | T.DottedName>(this, 2, 1, 1, 2);
 }
 function viewImportFromStatement$content(this: RecordHandle) {
@@ -13764,7 +13771,7 @@ function viewImportFromStatement(data: RecordPosition, tree: TreeHandle): T.Impo
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		moduleName: viewImportFromStatement$moduleName,
+		module: viewImportFromStatement$module,
 		content: viewImportFromStatement$content,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -13777,7 +13784,7 @@ function viewImportFromStatement(data: RecordPosition, tree: TreeHandle): T.Impo
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { moduleName: $with$moduleName, content: $with$content, [RECEIVER]: node };
+	node.$with = { module: $with$module, content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ImportFromStatement.Parsed;
 }
@@ -16875,7 +16882,7 @@ function viewSplatType(data: RecordPosition, tree: TreeHandle): T.SplatType.Pars
 	return node as unknown as T.SplatType.Parsed;
 }
 
-function viewGenericType$name(this: RecordHandle) {
+function viewGenericType$type(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 2, 1, 1, 2);
 }
 function viewGenericType$typeParameter(this: RecordHandle) {
@@ -16912,7 +16919,7 @@ function viewGenericType(data: RecordPosition, tree: TreeHandle): T.GenericType.
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		name: viewGenericType$name,
+		type: viewGenericType$type,
 		typeParameter: viewGenericType$typeParameter,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -16925,7 +16932,7 @@ function viewGenericType(data: RecordPosition, tree: TreeHandle): T.GenericType.
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: $with$name, typeParameter: $with$typeParameter, [RECEIVER]: node };
+	node.$with = { type: $with$type, typeParameter: $with$typeParameter, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.GenericType.Parsed;
 }
@@ -21946,8 +21953,8 @@ function $with$member(this: Received<RecordPosition>, ...args: unknown[]): unkno
 function $with$message(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.message'), _wrap, 'message', args);
 }
-function $with$moduleName(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.moduleName'), _wrap, 'moduleName', args);
+function $with$module(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.module'), _wrap, 'module', args);
 }
 function $with$name(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.name'), _wrap, 'name', args);

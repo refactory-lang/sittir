@@ -8938,7 +8938,7 @@
         },
         {
           "type": "FIELD",
-          "name": "value",
+          "name": "path",
           "content": {
             "type": "CHOICE",
             "members": [
@@ -10314,7 +10314,7 @@
         "members": [
           {
             "type": "FIELD",
-            "name": "name",
+            "name": "type",
             "content": {
               "type": "CHOICE",
               "members": [
@@ -10332,6 +10332,9 @@
                   "value": "qualified_identifier"
                 }
               ]
+            },
+            "annotations": {
+              "fieldSource": "override"
             }
           },
           {
@@ -10350,7 +10353,7 @@
       "members": [
         {
           "type": "FIELD",
-          "name": "name",
+          "name": "parameter",
           "content": {
             "type": "CHOICE",
             "members": [
@@ -10367,6 +10370,9 @@
                 "name": "predefined_type"
               }
             ]
+          },
+          "annotations": {
+            "fieldSource": "override"
           }
         },
         {

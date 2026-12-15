@@ -334,11 +334,11 @@ export const querySlots: QuerySlots = Object.freeze({
 		['typeArguments', 1, undefined, '_type_arguments']
 	],
 	243: [
-		['name', 0, undefined, '_name'],
+		['type', 0, undefined, '_type'],
 		['typeArguments', 1, undefined, '_type_arguments']
 	],
 	244: [
-		['name', 0, undefined, '_name'],
+		['type', 0, undefined, '_type'],
 		['typeArguments', 1, undefined, '_type_arguments']
 	],
 	245: [['elements', 0, undefined, '_elements']],
@@ -1862,35 +1862,35 @@ export const structure: StructureTable = Object.freeze({
 	243: {
 		kind: 'generic_type',
 		required: [
-			['_name', 'name'],
+			['_type', 'type'],
 			['_type_arguments', 'typeArguments']
 		],
 		single: [
-			['_name', 'GenericType.name'],
+			['_type', 'GenericType.type'],
 			['_type_arguments', 'GenericType.typeArguments']
 		],
 		nodeOnly: [
-			['_name', 'GenericType.name', 'buildIdentifier(\u2026)', [1, 260]],
+			['_type', 'GenericType.type', 'buildIdentifier(\u2026)', [1, 260]],
 			['_type_arguments', 'GenericType.typeArguments', 'a built TypeArguments', [247]]
 		],
 		hoisted: [
 			['typeArguments', 'GenericType.typeArguments', 'a built TypeArguments', [235, 237, 247, 248, 310, 325, 348, 430]]
 		],
-		folds: [['_name', 'generic_type.name', 260, ['scoped_type_identifier']]],
-		config: ['name', 'typeArguments']
+		folds: [['_type', 'generic_type.type', 260, ['scoped_type_identifier']]],
+		config: ['type', 'typeArguments']
 	},
 	244: {
 		kind: 'generic_type_with_turbofish',
 		required: [
-			['_name', 'name'],
+			['_type', 'type'],
 			['_type_arguments', 'typeArguments']
 		],
 		single: [
-			['_name', 'GenericTypeWithTurbofish.name'],
+			['_type', 'GenericTypeWithTurbofish.type'],
 			['_type_arguments', 'GenericTypeWithTurbofish.typeArguments']
 		],
 		nodeOnly: [
-			['_name', 'GenericTypeWithTurbofish.name', 'buildIdentifier(\u2026)', [1, 260]],
+			['_type', 'GenericTypeWithTurbofish.type', 'buildIdentifier(\u2026)', [1, 260]],
 			['_type_arguments', 'GenericTypeWithTurbofish.typeArguments', 'a built TypeArguments', [247]]
 		],
 		hoisted: [
@@ -1901,8 +1901,8 @@ export const structure: StructureTable = Object.freeze({
 				[235, 237, 247, 248, 310, 325, 348, 430]
 			]
 		],
-		folds: [['_name', 'generic_type_with_turbofish.name', 260, ['scoped_identifier']]],
-		config: ['name', 'typeArguments']
+		folds: [['_type', 'generic_type_with_turbofish.type', 260, ['scoped_identifier']]],
+		config: ['type', 'typeArguments']
 	},
 	245: {
 		kind: 'bounded_type',

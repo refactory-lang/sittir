@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "f067bd7b5412866d24abc33644626faef54b0139ca5877e5daa28a066b56382a";
+export const hash = "fde162fa9d4614ed173739695be33615bf6f6203adb7a685d50d9bd7b41c71d3";
 
 export const renames = {
 	program: "file",
@@ -44,7 +44,7 @@ export const renames = {
 	namespace_import: "namespace_import_clause",
 	import_specifier: "specifier_import_clause",
 	import_attribute: "attributes_import_clause",
-	import_alias: "alias_import_statement",
+	import_alias: "alias_declaration",
 	namespace_export: "namespace_export_clause",
 	export_specifier: "specifier_export_clause",
 	pair: "pair_element",
@@ -141,6 +141,8 @@ export default grammar(
 			for_initializer_using_kind: { "0/0": field("async"), "1": field("disposable") },
 			generator_function: { "2": field("generator") },
 			generator_function_declaration: { "2": field("generator") },
+			generic_type: { "0": field("type") },
+			import_alias: { "3": field("path") },
 			import_specifier_as: { "0/0": field("type_only") },
 			import_specifier_name: { "0/0": field("type_only") },
 			import_statement: { "3/0": field("attributes") },
@@ -162,6 +164,7 @@ export default grammar(
 			switch_case: { "1": field("labels"), "3": field("statements") },
 			switch_default: { "2": field("statements") },
 			try_statement: { "2/0": field("handlers") },
+			type_predicate: { "0": field("parameter") },
 			union_type_list: { "0": field("types"), "1/0/1": field("types") },
 			union_type_prefix: { "1": field("types"), "2/0/1": field("types") },
 			using_declaration: { "0/0/0": field("async"), "0/1": field("disposable") },

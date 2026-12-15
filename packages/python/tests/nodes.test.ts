@@ -131,10 +131,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('import_from_statement', () => {
 		it('factory produces correct type', () => {
 			const node = ir.importFromStatement({
-				moduleName: {
-					$type: TSKindId.RelativeImport,
-					level: { $type: TSKindId.ImportPrefix, dots: 1 } as never
-				} as never,
+				module: { $type: TSKindId.RelativeImport, level: { $type: TSKindId.ImportPrefix, dots: 1 } as never } as never,
 				content: TSKindId.WildcardImport as never
 			});
 			expect(node.$type).toBe(TSKindId.ImportFromStatement);
@@ -142,10 +139,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.importFromStatement({
-				moduleName: {
-					$type: TSKindId.RelativeImport,
-					level: { $type: TSKindId.ImportPrefix, dots: 1 } as never
-				} as never,
+				module: { $type: TSKindId.RelativeImport, level: { $type: TSKindId.ImportPrefix, dots: 1 } as never } as never,
 				content: TSKindId.WildcardImport as never
 			});
 			const rendered = node.$render!();
@@ -156,10 +150,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('import_from_statement sub-factories', () => {
 		it('wildcardImport builds the parent', () => {
 			const node = ir.importFromStatement.wildcardImport({
-				moduleName: {
-					$type: TSKindId.RelativeImport,
-					level: { $type: TSKindId.ImportPrefix, dots: 1 } as never
-				} as never
+				module: { $type: TSKindId.RelativeImport, level: { $type: TSKindId.ImportPrefix, dots: 1 } as never } as never
 			});
 			expect(node.$type).toBe(TSKindId.ImportFromStatement);
 			const seated = (node as any).content();
@@ -168,10 +159,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('importList builds the parent', () => {
 			const node = ir.importFromStatement.importList({
-				moduleName: {
-					$type: TSKindId.RelativeImport,
-					level: { $type: TSKindId.ImportPrefix, dots: 1 } as never
-				} as never,
+				module: { $type: TSKindId.RelativeImport, level: { $type: TSKindId.ImportPrefix, dots: 1 } as never } as never,
 				content: [{ $type: TSKindId.DottedName, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never]
 			});
 			expect(node.$type).toBe(TSKindId.ImportFromStatement);
@@ -180,10 +168,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('parenthesizedImportList builds the parent', () => {
 			const node = ir.importFromStatement.parenthesizedImportList({
-				moduleName: {
-					$type: TSKindId.RelativeImport,
-					level: { $type: TSKindId.ImportPrefix, dots: 1 } as never
-				} as never,
+				module: { $type: TSKindId.RelativeImport, level: { $type: TSKindId.ImportPrefix, dots: 1 } as never } as never,
 				content: ir.importList({
 					$type: TSKindId.DottedName,
 					name: { $type: TSKindId.Identifier, text: 'test' } as never
@@ -3054,7 +3039,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('genericType builds the parent', () => {
 			const node = ir.type.genericType({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				type: { $type: TSKindId.Identifier, text: 'test' } as never,
 				typeParameter: [{ $type: TSKindId.Identifier, text: 'test' } as never]
 			});
 			expect(node.$type).toBe(TSKindId.Type);
@@ -3111,7 +3096,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('generic_type', () => {
 		it('factory produces correct type', () => {
 			const node = ir.genericType({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				type: { $type: TSKindId.Identifier, text: 'test' } as never,
 				typeParameter: [{ $type: TSKindId.Identifier, text: 'test' } as never]
 			});
 			expect(node.$type).toBe(TSKindId.GenericType);
@@ -3119,7 +3104,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.genericType({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				type: { $type: TSKindId.Identifier, text: 'test' } as never,
 				typeParameter: [{ $type: TSKindId.Identifier, text: 'test' } as never]
 			});
 			const rendered = node.$render!();

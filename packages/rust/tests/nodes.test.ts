@@ -1220,7 +1220,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('generic_type', () => {
 		it('factory produces correct type', () => {
 			const node = ir.genericType({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				type: { $type: TSKindId.Identifier, text: 'test' } as never,
 				typeArguments: [{ $type: TSKindId.TypeArgument, content: TSKindId.UnitType as never } as never]
 			});
 			expect(node.$type).toBe(TSKindId.GenericType);
@@ -1228,7 +1228,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.genericType({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				type: { $type: TSKindId.Identifier, text: 'test' } as never,
 				typeArguments: [{ $type: TSKindId.TypeArgument, content: TSKindId.UnitType as never } as never]
 			});
 			const rendered = node.$render!();
@@ -1239,7 +1239,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('generic_type_with_turbofish', () => {
 		it('factory produces correct type', () => {
 			const node = ir.genericTypeWithTurbofish({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				type: { $type: TSKindId.Identifier, text: 'test' } as never,
 				typeArguments: [{ $type: TSKindId.TypeArgument, content: TSKindId.UnitType as never } as never]
 			});
 			expect(node.$type).toBe(TSKindId.GenericTypeWithTurbofish);
@@ -1247,7 +1247,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.genericTypeWithTurbofish({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				type: { $type: TSKindId.Identifier, text: 'test' } as never,
 				typeArguments: [{ $type: TSKindId.TypeArgument, content: TSKindId.UnitType as never } as never]
 			});
 			const rendered = node.$render!();

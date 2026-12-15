@@ -2045,7 +2045,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.ambientDeclaration.importAlias(
 				{
 					name: { $type: TSKindId.Identifier, text: 'test' } as never,
-					value: { $type: TSKindId.Identifier, text: 'test' } as never
+					path: { $type: TSKindId.Identifier, text: 'test' } as never
 				},
 				{ terminator: TSKindId.AutomaticSemicolon }
 			);
@@ -2119,7 +2119,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.importAlias(
 				{
 					name: { $type: TSKindId.Identifier, text: 'test' } as never,
-					value: { $type: TSKindId.Identifier, text: 'test' } as never
+					path: { $type: TSKindId.Identifier, text: 'test' } as never
 				},
 				{ terminator: TSKindId.AutomaticSemicolon }
 			);
@@ -2130,7 +2130,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.importAlias(
 				{
 					name: { $type: TSKindId.Identifier, text: 'test' } as never,
-					value: { $type: TSKindId.Identifier, text: 'test' } as never
+					path: { $type: TSKindId.Identifier, text: 'test' } as never
 				},
 				{ terminator: TSKindId.AutomaticSemicolon }
 			);
@@ -2318,7 +2318,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('asserts sub-factories', () => {
 		it('typePredicate builds the parent', () => {
 			const node = ir.asserts.typePredicate({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				parameter: { $type: TSKindId.Identifier, text: 'test' } as never,
 				type: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			expect(node.$type).toBe(TSKindId.Asserts);
@@ -2518,7 +2518,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('generic_type', () => {
 		it('factory produces correct type', () => {
 			const node = ir.genericType({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				type: { $type: TSKindId.Identifier, text: 'test' } as never,
 				typeArguments: [{ $type: TSKindId.Identifier, text: 'test' } as never]
 			});
 			expect(node.$type).toBe(TSKindId.GenericType);
@@ -2526,7 +2526,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.genericType({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				type: { $type: TSKindId.Identifier, text: 'test' } as never,
 				typeArguments: [{ $type: TSKindId.Identifier, text: 'test' } as never]
 			});
 			const rendered = node.$render!();
@@ -2537,7 +2537,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('type_predicate', () => {
 		it('factory produces correct type', () => {
 			const node = ir.typePredicate({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				parameter: { $type: TSKindId.Identifier, text: 'test' } as never,
 				type: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			expect(node.$type).toBe(TSKindId.TypePredicate);
@@ -2545,7 +2545,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.typePredicate({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				parameter: { $type: TSKindId.Identifier, text: 'test' } as never,
 				type: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			const rendered = node.$render!();
@@ -2557,7 +2557,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.typePredicateAnnotation({
 				$type: TSKindId.TypePredicate,
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				parameter: { $type: TSKindId.Identifier, text: 'test' } as never,
 				type: { $type: TSKindId.Identifier, text: 'test' } as never
 			} as never);
 			expect(node.$type).toBe(TSKindId.TypePredicateAnnotation);
@@ -2566,7 +2566,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.typePredicateAnnotation({
 				$type: TSKindId.TypePredicate,
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				parameter: { $type: TSKindId.Identifier, text: 'test' } as never,
 				type: { $type: TSKindId.Identifier, text: 'test' } as never
 			} as never);
 			const rendered = node.$render!();
@@ -4336,7 +4336,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('importAlias builds the parent', () => {
 			const node = ir.exportStatementDefaultDeclaration.importAlias({
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				value: { $type: TSKindId.Identifier, text: 'test' } as never
+				path: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
 			expect((node as any).content()?.$type).toBe(TSKindId.ImportAlias);
@@ -4529,7 +4529,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				content: [
 					{
 						name: { $type: TSKindId.Identifier, text: 'test' } as never,
-						value: { $type: TSKindId.Identifier, text: 'test' } as never
+						path: { $type: TSKindId.Identifier, text: 'test' } as never
 					},
 					{ terminator: TSKindId.AutomaticSemicolon }
 				]

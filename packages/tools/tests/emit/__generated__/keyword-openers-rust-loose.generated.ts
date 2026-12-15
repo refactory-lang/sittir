@@ -13,7 +13,7 @@ export function rebuildKeywordOpenersRustLoose() {
 			parameters: rs.build.parametersElements(rs.build.parameter({
 				name: "a",
 				type: rs.build.genericType({
-					name: "Vec",
+					type: "Vec",
 					typeArguments: "T",
 				}),
 			}), rs.build.parameter({
@@ -25,7 +25,7 @@ export function rebuildKeywordOpenersRustLoose() {
 				}),
 			})),
 			returnType: rs.build.genericType({
-				name: "Option",
+				type: "Option",
 				typeArguments: rs.build.tupleType("Foo", "Foo"),
 			}),
 			body: rs.build.block({

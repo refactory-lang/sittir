@@ -16031,8 +16031,8 @@ impl ::sittir_core::render::Render for TemplateLiteralTypeElementsNodeSlotRecord
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = kind::decided_kind, view = GenericTypeNameNodeSlotRecord)]
-pub enum GenericTypeNameNodeSlot {
+#[node(choice, stamp = kind::decided_kind, view = GenericTypeTypeNodeSlotRecord)]
+pub enum GenericTypeTypeNodeSlot {
     #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::NESTED_TYPE_IDENTIFIER, display(kind::QUALIFIED_IDENTIFIER))]
@@ -16041,33 +16041,33 @@ pub enum GenericTypeNameNodeSlot {
     Verbatim(VerbatimNode),
 }
 
-impl ::sittir_core::prepare::Prepare for GenericTypeNameNodeSlot {
+impl ::sittir_core::prepare::Prepare for GenericTypeTypeNodeSlot {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
-            GenericTypeNameNodeSlot::Identifier(t) => t.prepare(ctx),
-            GenericTypeNameNodeSlot::QualifiedIdentifier(t) => t.prepare(ctx),
-            GenericTypeNameNodeSlot::Verbatim(t) => t.prepare(ctx),
+            GenericTypeTypeNodeSlot::Identifier(t) => t.prepare(ctx),
+            GenericTypeTypeNodeSlot::QualifiedIdentifier(t) => t.prepare(ctx),
+            GenericTypeTypeNodeSlot::Verbatim(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
-            GenericTypeNameNodeSlot::Identifier(t) => t.gap_edges(),
-            GenericTypeNameNodeSlot::QualifiedIdentifier(t) => t.gap_edges(),
-            GenericTypeNameNodeSlot::Verbatim(t) => t.gap_edges(),
+            GenericTypeTypeNodeSlot::Identifier(t) => t.gap_edges(),
+            GenericTypeTypeNodeSlot::QualifiedIdentifier(t) => t.gap_edges(),
+            GenericTypeTypeNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
-            GenericTypeNameNodeSlot::Identifier(t) => t.snapshot_edge(),
-            GenericTypeNameNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
-            GenericTypeNameNodeSlot::Verbatim(t) => t.snapshot_edge(),
+            GenericTypeTypeNodeSlot::Identifier(t) => t.snapshot_edge(),
+            GenericTypeTypeNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
+            GenericTypeTypeNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
-            GenericTypeNameNodeSlot::Identifier(t) => t.source_coordinate(),
-            GenericTypeNameNodeSlot::QualifiedIdentifier(t) => t.source_coordinate(),
-            GenericTypeNameNodeSlot::Verbatim(t) => t.source_coordinate(),
+            GenericTypeTypeNodeSlot::Identifier(t) => t.source_coordinate(),
+            GenericTypeTypeNodeSlot::QualifiedIdentifier(t) => t.source_coordinate(),
+            GenericTypeTypeNodeSlot::Verbatim(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -16078,7 +16078,7 @@ impl ::sittir_core::prepare::Prepare for GenericTypeNameNodeSlot {
     }
 }
 
-impl ::sittir_core::view::KindOf for GenericTypeNameNodeSlot {
+impl ::sittir_core::view::KindOf for GenericTypeTypeNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::Identifier(inner) => inner.kind_in(kinds),
@@ -16088,18 +16088,18 @@ impl ::sittir_core::view::KindOf for GenericTypeNameNodeSlot {
     }
 }
 
-impl ::sittir_core::render::Render for GenericTypeNameNodeSlot {
+impl ::sittir_core::render::Render for GenericTypeTypeNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            GenericTypeNameNodeSlot::Identifier(inner) => inner.render(w),
-            GenericTypeNameNodeSlot::QualifiedIdentifier(inner) => inner.render(w),
-            GenericTypeNameNodeSlot::Verbatim(inner) => inner.render(w),
+            GenericTypeTypeNodeSlot::Identifier(inner) => inner.render(w),
+            GenericTypeTypeNodeSlot::QualifiedIdentifier(inner) => inner.render(w),
+            GenericTypeTypeNodeSlot::Verbatim(inner) => inner.render(w),
         }
     }
 }
 
 ::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for GenericTypeNameNodeSlotRecord<'_> {
+impl ::sittir_core::view::KindOf for GenericTypeTypeNodeSlotRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::Identifier(inner) => inner.kind_in(kinds),
@@ -16109,20 +16109,20 @@ impl ::sittir_core::view::KindOf for GenericTypeNameNodeSlotRecord<'_> {
     }
 }
 
-impl ::sittir_core::render::Render for GenericTypeNameNodeSlotRecord<'_> {
+impl ::sittir_core::render::Render for GenericTypeTypeNodeSlotRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            GenericTypeNameNodeSlotRecord::Identifier(inner) => inner.render(w),
-            GenericTypeNameNodeSlotRecord::QualifiedIdentifier(inner) => inner.render(w),
-            GenericTypeNameNodeSlotRecord::Verbatim(inner) => inner.render(w),
+            GenericTypeTypeNodeSlotRecord::Identifier(inner) => inner.render(w),
+            GenericTypeTypeNodeSlotRecord::QualifiedIdentifier(inner) => inner.render(w),
+            GenericTypeTypeNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
     }
 }
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = kind::decided_kind, view = TypePredicateNameNodeSlotRecord)]
-pub enum TypePredicateNameNodeSlot {
+#[node(choice, stamp = kind::decided_kind, view = TypePredicateParameterNodeSlotRecord)]
+pub enum TypePredicateParameterNodeSlot {
     #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::PREDEFINED_TYPE, kind::ANY_KEYWORD, kind::NUMBER_KEYWORD, kind::BOOLEAN_KEYWORD, kind::STRING_KEYWORD, kind::SYMBOL_KEYWORD, kind::UNIQUE, kind::VOID_KEYWORD, kind::UNKNOWN_KEYWORD, kind::NEVER_KEYWORD, kind::OBJECT_KEYWORD)]
@@ -16134,37 +16134,37 @@ pub enum TypePredicateNameNodeSlot {
     Verbatim(VerbatimNode),
 }
 
-impl ::sittir_core::prepare::Prepare for TypePredicateNameNodeSlot {
+impl ::sittir_core::prepare::Prepare for TypePredicateParameterNodeSlot {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
-            TypePredicateNameNodeSlot::Identifier(t) => t.prepare(ctx),
-            TypePredicateNameNodeSlot::PredefinedType(t) => t.prepare(ctx),
-            TypePredicateNameNodeSlot::This(_) => Ok(()),
-            TypePredicateNameNodeSlot::Verbatim(t) => t.prepare(ctx),
+            TypePredicateParameterNodeSlot::Identifier(t) => t.prepare(ctx),
+            TypePredicateParameterNodeSlot::PredefinedType(t) => t.prepare(ctx),
+            TypePredicateParameterNodeSlot::This(_) => Ok(()),
+            TypePredicateParameterNodeSlot::Verbatim(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
-            TypePredicateNameNodeSlot::Identifier(t) => t.gap_edges(),
-            TypePredicateNameNodeSlot::PredefinedType(t) => t.gap_edges(),
-            TypePredicateNameNodeSlot::This(edges) => Some(edges),
-            TypePredicateNameNodeSlot::Verbatim(t) => t.gap_edges(),
+            TypePredicateParameterNodeSlot::Identifier(t) => t.gap_edges(),
+            TypePredicateParameterNodeSlot::PredefinedType(t) => t.gap_edges(),
+            TypePredicateParameterNodeSlot::This(edges) => Some(edges),
+            TypePredicateParameterNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
-            TypePredicateNameNodeSlot::Identifier(t) => t.snapshot_edge(),
-            TypePredicateNameNodeSlot::PredefinedType(t) => t.snapshot_edge(),
-            TypePredicateNameNodeSlot::This(_) => None,
-            TypePredicateNameNodeSlot::Verbatim(t) => t.snapshot_edge(),
+            TypePredicateParameterNodeSlot::Identifier(t) => t.snapshot_edge(),
+            TypePredicateParameterNodeSlot::PredefinedType(t) => t.snapshot_edge(),
+            TypePredicateParameterNodeSlot::This(_) => None,
+            TypePredicateParameterNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
-            TypePredicateNameNodeSlot::Identifier(t) => t.source_coordinate(),
-            TypePredicateNameNodeSlot::PredefinedType(t) => t.source_coordinate(),
-            TypePredicateNameNodeSlot::This(_) => None,
-            TypePredicateNameNodeSlot::Verbatim(t) => t.source_coordinate(),
+            TypePredicateParameterNodeSlot::Identifier(t) => t.source_coordinate(),
+            TypePredicateParameterNodeSlot::PredefinedType(t) => t.source_coordinate(),
+            TypePredicateParameterNodeSlot::This(_) => None,
+            TypePredicateParameterNodeSlot::Verbatim(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -16175,7 +16175,7 @@ impl ::sittir_core::prepare::Prepare for TypePredicateNameNodeSlot {
     }
 }
 
-impl ::sittir_core::view::KindOf for TypePredicateNameNodeSlot {
+impl ::sittir_core::view::KindOf for TypePredicateParameterNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::Identifier(inner) => inner.kind_in(kinds),
@@ -16186,19 +16186,19 @@ impl ::sittir_core::view::KindOf for TypePredicateNameNodeSlot {
     }
 }
 
-impl ::sittir_core::render::Render for TypePredicateNameNodeSlot {
+impl ::sittir_core::render::Render for TypePredicateParameterNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            TypePredicateNameNodeSlot::Identifier(inner) => inner.render(w),
-            TypePredicateNameNodeSlot::PredefinedType(inner) => inner.render(w),
-            TypePredicateNameNodeSlot::This(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(275), edges, w, render_this),
-            TypePredicateNameNodeSlot::Verbatim(inner) => inner.render(w),
+            TypePredicateParameterNodeSlot::Identifier(inner) => inner.render(w),
+            TypePredicateParameterNodeSlot::PredefinedType(inner) => inner.render(w),
+            TypePredicateParameterNodeSlot::This(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(275), edges, w, render_this),
+            TypePredicateParameterNodeSlot::Verbatim(inner) => inner.render(w),
         }
     }
 }
 
 ::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for TypePredicateNameNodeSlotRecord<'_> {
+impl ::sittir_core::view::KindOf for TypePredicateParameterNodeSlotRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::Identifier(inner) => inner.kind_in(kinds),
@@ -16209,13 +16209,13 @@ impl ::sittir_core::view::KindOf for TypePredicateNameNodeSlotRecord<'_> {
     }
 }
 
-impl ::sittir_core::render::Render for TypePredicateNameNodeSlotRecord<'_> {
+impl ::sittir_core::render::Render for TypePredicateParameterNodeSlotRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            TypePredicateNameNodeSlotRecord::Identifier(inner) => inner.render(w),
-            TypePredicateNameNodeSlotRecord::PredefinedType(inner) => inner.render(w),
-            TypePredicateNameNodeSlotRecord::This(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(275), edges, w, render_this),
-            TypePredicateNameNodeSlotRecord::Verbatim(inner) => inner.render(w),
+            TypePredicateParameterNodeSlotRecord::Identifier(inner) => inner.render(w),
+            TypePredicateParameterNodeSlotRecord::PredefinedType(inner) => inner.render(w),
+            TypePredicateParameterNodeSlotRecord::This(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(275), edges, w, render_this),
+            TypePredicateParameterNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
     }
 }
@@ -29133,7 +29133,7 @@ fn prepare_internal_module<N: InternalModulePrepare + ?Sized>(node: &mut N, over
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::IMPORT_ALIAS, layout = [kind::IMPORT_KEYWORD, kind::EQ], words = 5, built_words = 5, order = [name, value, terminator], edges = ([token(kind::IMPORT_KEYWORD)], [slot(terminator), slot(value)]), fields = ImportAliasFields, prepare = ImportAliasPrepare, view = ImportAliasNodeRecord, prepare_fn = prepare_import_alias)]
+#[node(kind = kind::IMPORT_ALIAS, layout = [kind::IMPORT_KEYWORD, kind::EQ], words = 5, built_words = 5, order = [name, path, terminator], edges = ([token(kind::IMPORT_KEYWORD)], [slot(terminator), slot(path)]), fields = ImportAliasFields, prepare = ImportAliasPrepare, view = ImportAliasNodeRecord, prepare_fn = prepare_import_alias)]
 pub struct ImportAliasNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -29143,9 +29143,9 @@ pub struct ImportAliasNode {
     #[wire(key = "_name")]
     #[slot(field = field::NAME, word = 2, width = 1, forms = 1, built = 2)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
-    #[wire(key = "_value")]
-    #[slot(field = field::VALUE, word = 3, width = 1, forms = 1, built = 3)]
-    pub value: ::sittir_core::SlotValue<DecoratorCallExpressionFunctionNodeSlot>,
+    #[wire(key = "_path")]
+    #[slot(field = field::PATH, word = 3, width = 1, forms = 1, built = 3)]
+    pub path: ::sittir_core::SlotValue<DecoratorCallExpressionFunctionNodeSlot>,
     #[wire(key = "_terminator")]
     #[slot(field = field::TERMINATOR, word = 4, width = 1, forms = 2, built = 4, defaulted)]
     pub terminator: Option<::sittir_core::SlotValue<ImportStatementTerminatorNodeSlot>>,
@@ -29211,7 +29211,7 @@ fn prepare_import_alias<N: ImportAliasPrepare + ?Sized>(node: &mut N, overlay: &
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(313), (None, None), ctx);
     ::sittir_core::prepare::UnitSlot::fill_unit(&mut parts.terminator, overlay, ctx.options.site_arm(options::SITE_IMPORT_ALIAS_TERMINATOR).arm);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.value, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.path, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.terminator, overlay, ctx)?;
     Ok(())
 }
@@ -30928,16 +30928,16 @@ fn prepare_conditional_type<N: ConditionalTypePrepare + ?Sized>(node: &mut N, ov
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::GENERIC_TYPE, words = 4, built_words = 4, order = [name, type_arguments], edges = ([slot(name)], [slot(type_arguments)]), fields = GenericTypeFields, prepare = GenericTypePrepare, view = GenericTypeNodeRecord, prepare_fn = prepare_generic_type)]
+#[node(kind = kind::GENERIC_TYPE, words = 4, built_words = 4, order = [type_, type_arguments], edges = ([slot(type_)], [slot(type_arguments)]), fields = GenericTypeFields, prepare = GenericTypePrepare, view = GenericTypeNodeRecord, prepare_fn = prepare_generic_type)]
 pub struct GenericTypeNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2, width = 1, forms = 1, built = 2)]
-    pub name: ::sittir_core::SlotValue<GenericTypeNameNodeSlot>,
+    #[wire(key = "_type")]
+    #[slot(field = field::TYPE, word = 2, width = 1, forms = 1, built = 2)]
+    pub type_: ::sittir_core::SlotValue<GenericTypeTypeNodeSlot>,
     #[wire(key = "_type_arguments")]
     #[slot(field = field::TYPE_ARGUMENTS, word = 3, width = 1, forms = 1, built = 3)]
     pub type_arguments: ::sittir_core::SlotValue<TypeArgumentsNode>,
@@ -31001,22 +31001,22 @@ fn prepare_generic_type<N: GenericTypePrepare + ?Sized>(node: &mut N, overlay: &
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(341), (None, None), ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.type_arguments, overlay, ctx)?;
     Ok(())
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::TYPE_PREDICATE, layout = [kind::IS_KEYWORD], words = 4, built_words = 4, order = [name, type_], edges = ([slot(name)], [slot(type_)]), fields = TypePredicateFields, prepare = TypePredicatePrepare, view = TypePredicateNodeRecord, prepare_fn = prepare_type_predicate)]
+#[node(kind = kind::TYPE_PREDICATE, layout = [kind::IS_KEYWORD], words = 4, built_words = 4, order = [parameter, type_], edges = ([slot(parameter)], [slot(type_)]), fields = TypePredicateFields, prepare = TypePredicatePrepare, view = TypePredicateNodeRecord, prepare_fn = prepare_type_predicate)]
 pub struct TypePredicateNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2, width = 1, forms = 3, built = 2)]
-    pub name: ::sittir_core::SlotValue<TypePredicateNameNodeSlot>,
+    #[wire(key = "_parameter")]
+    #[slot(field = field::PARAMETER, word = 2, width = 1, forms = 3, built = 2)]
+    pub parameter: ::sittir_core::SlotValue<TypePredicateParameterNodeSlot>,
     #[wire(key = "_type")]
     #[slot(field = field::TYPE, word = 3, width = 1, forms = 3, built = 3)]
     pub type_: ::sittir_core::SlotValue<Box<TypeNode>>,
@@ -31080,7 +31080,7 @@ fn prepare_type_predicate<N: TypePredicatePrepare + ?Sized>(node: &mut N, overla
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(342), (None, None), ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.parameter, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
     Ok(())
 }
@@ -48913,7 +48913,7 @@ impl ::sittir_core::prepare::SeatTarget for TemplateTypeTypeNodeSlot {
     }
 }
 
-impl ::sittir_core::prepare::SeatTarget for GenericTypeNameNodeSlot {
+impl ::sittir_core::prepare::SeatTarget for GenericTypeTypeNodeSlot {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
             Self::QualifiedIdentifier(t) => t.seat_target(table, ctx),
@@ -48922,7 +48922,7 @@ impl ::sittir_core::prepare::SeatTarget for GenericTypeNameNodeSlot {
     }
 }
 
-impl ::sittir_core::prepare::SeatTarget for TypePredicateNameNodeSlot {
+impl ::sittir_core::prepare::SeatTarget for TypePredicateParameterNodeSlot {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
             Self::This(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(275)).map(|site| (edges, site)),
@@ -51033,8 +51033,8 @@ fn render_internal_module<N: InternalModuleFields + ?Sized>(node: &N, w: &mut dy
 
 fn render_import_alias<N: ImportAliasFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let name = node.name();
+    let path = node.path();
     let terminator = View::new(node.terminator(), "{}");
-    let value = node.value();
     w.edge(::sittir_core::types::KindId(313), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("import")?;
     w.site_at(options::SITE_IMPORT_ALIAS_IMPORT_KEYWORD_AFTER);
@@ -51042,7 +51042,7 @@ fn render_import_alias<N: ImportAliasFields + ?Sized>(node: &N, w: &mut dyn ::si
     w.site_at(options::SITE_IMPORT_ALIAS_EQ_BEFORE);
     w.text("=")?;
     w.site_at(options::SITE_IMPORT_ALIAS_EQ_AFTER);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_value", ::sittir_core::types::ItemIndex(0), w, |w| value.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_path", ::sittir_core::types::ItemIndex(0), w, |w| path.render(w))?;
     if terminator.kind_in(&*w, &[::sittir_core::types::KindId(19)]) { w.site_at(options::SITE_IMPORT_ALIAS_SEMI_BEFORE); }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_terminator", ::sittir_core::types::ItemIndex(0), w, |w| terminator.render(w))?;
     w.edge(::sittir_core::types::KindId(313), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
@@ -51439,10 +51439,10 @@ fn render_conditional_type<N: ConditionalTypeFields + ?Sized>(node: &N, w: &mut 
 }
 
 fn render_generic_type<N: GenericTypeFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let name = node.name();
+    let type_ = node.type_();
     let type_arguments = node.type_arguments();
     w.edge(::sittir_core::types::KindId(341), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::sittir_core::types::ItemIndex(0), w, |w| type_.render(w))?;
     w.join_arm(::sittir_core::render::JoinArm::NEXT);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type_arguments", ::sittir_core::types::ItemIndex(0), w, |w| type_arguments.render(w))?;
     w.edge(::sittir_core::types::KindId(341), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
@@ -51450,10 +51450,10 @@ fn render_generic_type<N: GenericTypeFields + ?Sized>(node: &N, w: &mut dyn ::si
 }
 
 fn render_type_predicate<N: TypePredicateFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let name = node.name();
+    let parameter = node.parameter();
     let type_ = node.type_();
     w.edge(::sittir_core::types::KindId(342), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_parameter", ::sittir_core::types::ItemIndex(0), w, |w| parameter.render(w))?;
     w.site_at(options::SITE_TYPE_PREDICATE_IS_KEYWORD_BEFORE);
     w.text("is")?;
     w.site_at(options::SITE_TYPE_PREDICATE_IS_KEYWORD_AFTER);
@@ -57391,7 +57391,7 @@ const _: () = assert!(::core::mem::size_of::<WithStatementNode>() <= 256, "WithS
 const _: () = assert!(::core::mem::size_of::<YieldExpressionDelegateNode>() <= 256, "YieldExpressionDelegateNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<YieldExpressionNode>() <= 256, "YieldExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 
-::sittir_core::grammar_nodes!(TriviaNode; AnyNode, ExportStatementNode, DeclarationNode, ImportSpecifierNode, StatementNode, VariableDeclaratorNode, ParenthesizedExpressionNode, ExpressionNode, PrimaryExpressionNode, CallExpressionNode, BinaryExpressionNode, UpdateExpressionNode, StringNode, NumberNode, MetaPropertyNode, PatternNode, MethodSignatureNode, TypeNode, PrimaryTypeNode, UnionTypeNode, IntersectionTypeNode, ClassBodyMemberNode, EnumBodyElementNode, NumberBigintNode, ExportStatementDefaultNode, CaseClauseStatementNode, CaseClauseDeclarationNode, SingleStatementNode, IfConsequenceNode, SingleStatementDeclarationNode, StatementWithoutDeclarationNode, MethodDefinitionClassBodyMemberMethodNode, NamespaceExportModuleExportNameNodeSlot, ImportStatementModuleSpecifierNodeSlot, ImportStatementTerminatorNodeSlot, ImportClauseContentNodeSlot, ImportAttributeOperatorNodeSlot, ExpressionStatementExpressionNodeSlot, LexicalDeclarationKindNodeSlot, StatementBlockTerminatorNodeSlot, ForStatementInitializerNodeSlot, ForStatementConditionNodeSlot, ForInStatementTargetNodeSlot, ForInStatementOperatorNodeSlot, DoStatementTerminatorNodeSlot, SwitchBodyCasesNodeSlot, YieldExpressionExpressionNodeSlot, ObjectPropertiesNodeSlot, ObjectPatternPropertiesNodeSlot, ObjectAssignmentPatternLeftNodeSlot, ArrayElementsNodeSlot, ArrayPatternElementsNodeSlot, ClassHeritageContentNodeSlot, FunctionExpressionReturnTypeNodeSlot, ArrowFunctionBodyNodeSlot, ArrowFunctionContentNodeSlot, MemberExpressionObjectNodeSlot, MemberExpressionOperatorNodeSlot, MemberExpressionPropertyNodeSlot, SubscriptExpressionObjectNodeSlot, LhsExpressionContentNodeSlot, AssignmentExpressionLeftNodeSlot, AugmentedAssignmentExpressionLeftNodeSlot, AugmentedAssignmentExpressionOperatorNodeSlot, UnaryExpressionOperatorNodeSlot, TemplateStringElementsNodeSlot, DecoratorExpressionNodeSlot, DecoratorCallExpressionFunctionNodeSlot, FormalParametersElementsNodeSlot, PairKeyNodeSlot, FunctionSignatureTerminatorNodeSlot, AsExpressionTypeNodeSlot, AmbientDeclarationContentNodeSlot, ModuleNameNodeSlot, ExtendsTypeClauseTypeNodeSlot, OptionalParameterNameNodeSlot, AssertsContentNodeSlot, TupleParameterNameNodeSlot, TemplateTypeTypeNodeSlot, TemplateLiteralTypeElementsNodeSlot, GenericTypeNameNodeSlot, TypePredicateNameNodeSlot, TypeQueryMemberExpressionObjectNodeSlot, TypeQueryMemberExpressionOperatorNodeSlot, TypeQuerySubscriptExpressionIndexNodeSlot, TypeQueryInstantiationExpressionFunctionNodeSlot, TypeQueryExpressionNodeSlot, IndexTypeQueryTypeNodeSlot, LiteralTypeContentNodeSlot, ObjectTypeOpeningNodeSlot, ObjectTypeClosingNodeSlot, ConstraintOperatorNodeSlot, FunctionTypeReturnTypeNodeSlot, FormalParametersElementsItemNodeSlot, TupleTypeMembersItemNodeSlot, ImportClauseGroupContentNodeSlot, ImportTypeAttributesTrailingCommaNodeSlot, MappedTypeReadonlyTokenSignNodeSlot, ObjectTypeContentItemNodeSlot, BinaryExpressionInLeftNodeSlot, BinaryExpressionDefaultOperatorNodeSlot, ClassBodyMemberMethodSigTerminatorNodeSlot, ClassBodyMemberDeclarationMemberNodeSlot, ClassBodyMemberDeclarationTerminatorNodeSlot, CallExpressionTemplateCallCalleeNodeSlot, StringDoubleElementsNodeSlot, StringSingleElementsNodeSlot, UpdateExpressionPostfixOperatorNodeSlot, ExportStatementDefaultFromContentNodeSlot, ExportStatementDefaultDeclarationContentNodeSlot, ExportStatementDefaultDeclarationDefaultKwContentNodeSlot, SetterParameterPatternNodeSlot, PublicFieldDefinitionPlainOperatorNodeSlot, ProgramNode, HashBangLineNode, NamespaceExportNode, ExportClauseNode, ExportSpecifierNode, ImportNode, ImportStatementNode, ImportClauseNode, NamespaceImportNode, NamedImportsNode, ImportAttributeNode, ExpressionStatementNode, VariableDeclarationNode, LexicalDeclarationNode, UsingDeclarationNode, StatementBlockNode, ElseClauseNode, IfStatementNode, SwitchStatementNode, ForStatementNode, ForInStatementNode, WhileStatementNode, DoStatementNode, TryStatementNode, WithStatementNode, BreakStatementNode, ContinueStatementNode, DebuggerStatementNode, ReturnStatementNode, ThrowStatementNode, EmptyStatementNode, LabeledStatementNode, SwitchBodyNode, SwitchCaseNode, SwitchDefaultNode, CatchClauseNode, FinallyClauseNode, YieldExpressionNode, ObjectNode, ObjectPatternNode, AssignmentPatternNode, ObjectAssignmentPatternNode, ArrayNode, ArrayPatternNode, ClassNode, ClassDeclarationNode, ClassHeritageNode, FunctionExpressionNode, FunctionDeclarationNode, GeneratorFunctionNode, GeneratorFunctionDeclarationNode, ArrowFunctionNode, OptionalChainNode, NewExpressionNode, AwaitExpressionNode, MemberExpressionNode, SubscriptExpressionNode, LhsExpressionNode, AssignmentExpressionNode, AugmentedAssignmentExpressionNode, SpreadElementNode, TernaryExpressionNode, UnaryExpressionNode, SequenceExpressionNode, UnescapedDoubleStringFragmentNode, UnescapedSingleStringFragmentNode, EscapeSequenceNode, TemplateStringNode, TemplateSubstitutionNode, RegexNode, RegexPatternNode, RegexFlagsNode, IdentifierNode, PrivatePropertyIdentifierNode, ThisNode, SuperNode, TrueNode, FalseNode, NullNode, UndefinedNode, ArgumentsNode, DecoratorNode, DecoratorCallExpressionNode, ClassBodyNode, FormalParametersNode, ClassStaticBlockNode, RestPatternNode, PairNode, PairPatternNode, ComputedPropertyNameNode, NonNullExpressionNode, FunctionSignatureNode, DecoratorParenthesizedExpressionNode, TypeAssertionNode, AsExpressionNode, SatisfiesExpressionNode, InstantiationExpressionNode, ImportRequireClauseNode, ExtendsClauseNode, ExtendsClauseSingleNode, ImplementsClauseNode, AmbientDeclarationNode, AbstractClassDeclarationNode, ModuleNode, InternalModuleNode, ImportAliasNode, InterfaceDeclarationNode, ExtendsTypeClauseNode, EnumDeclarationNode, EnumBodyNode, EnumAssignmentNode, TypeAliasDeclarationNode, AccessibilityModifierEnum, OverrideModifierNode, RequiredParameterNode, OptionalParameterNode, TypeAnnotationNode, AssertsNode, AssertsAnnotationNode, TupleParameterNode, OptionalTupleParameterNode, OptionalTypeNode, RestTypeNode, ConstructorTypeNode, TemplateTypeNode, TemplateLiteralTypeNode, InferTypeNode, ConditionalTypeNode, GenericTypeNode, TypePredicateNode, TypePredicateAnnotationNode, TypeQueryMemberExpressionNode, TypeQuerySubscriptExpressionNode, TypeQueryInstantiationExpressionNode, TypeQueryNode, IndexTypeQueryNode, LookupTypeNode, LiteralTypeNode, ParenthesizedTypeNode, PredefinedTypeEnum, TypeArgumentsNode, ObjectTypeNode, CallSignatureNode, PropertySignatureNode, TypeParametersNode, TypeParameterNode, DefaultTypeNode, ConstraintNode, ConstructSignatureNode, IndexSignatureNode, ArrayTypeNode, TupleTypeNode, ReadonlyTypeNode, FunctionTypeNode, ExportSpecifiersNode, ImportSpecifiersNode, FormalParametersElementsNode, EnumBodyElementNameNode, EnumBodyElementsNode, TypesNode, TypeParametersElementsNode, TupleTypeMembersNode, ImportClauseGroupNode, CatchClauseGroupNode, IndexSignatureArmNode, GetAccessorSignatureNode, ImportAttributeElementsNode, ImportTypeAttributesNode, ImportTypeNode, MappedTypeTypeParameterNode, MappedTypeReadonlyTokenNode, MappedTypeQuestionTokenNode, MappedTypeNode, AmbientDeclarationGlobalNode, AmbientDeclarationModuleNode, ForBindingNode, ObjectTypeContentNode, CommentLineNode, CommentBlockNode, LiteralTypeNegativeNumberNode, NumberHexNode, NumberFloatPointNode, NumberFloatLeadingPointNode, NumberFloatScientificNode, NumberLegacyOctalNode, NumberDecimalNode, NumberBinaryNode, NumberOctalNode, NumberBigintHexNode, NumberBigintBinaryNode, NumberBigintOctalNode, NumberBigintDecimalNode, BinaryExpressionInNode, BinaryExpressionDefaultNode, DefaultCaseLabelNode, EmptyMemberNode, ClassBodyMemberMethodNode, ClassBodyMemberMethodSigNode, ClassBodyMemberDeclarationNode, ImportStatementClauseFromNode, YieldExpressionDelegateNode, OptionalChainMarkerNode, ImportSpecifierNameNode, ImportSpecifierAsNode, ParenthesizedExpressionTypedNode, ParenthesizedExpressionSequenceNode, ExportStatementEqualsExportNode, ExportStatementNamespaceExportNode, CallExpressionCallNode, CallExpressionTemplateCallNode, CallExpressionMemberNode, StringDoubleNode, StringSingleNode, UpdateExpressionPostfixNode, UpdateExpressionPrefixNode, ArrowFunctionParameterNode, ClassHeritageExtendsClauseNode, ImportClauseDefaultImportNode, ExportStatementDefaultFromNode, ExportStatementDefaultDeclarationNode, ExportStatementDefaultFromStarFromNode, ExportStatementDefaultFromNsFromNode, ExportStatementDefaultFromClauseFromNode, ExportStatementDefaultDeclarationDefaultKwNode, ExportStatementDefaultDeclarationDefaultKwValueNode, VariableDeclaratorPlainNode, VariableDeclaratorDefiniteNode, MetaPropertyNewTargetNode, MetaPropertyImportMetaNode, ForDeclarationVarKindNode, ForDeclarationLetConstKindNode, ForDeclarationUsingKindNode, ForInitializerLetConstKindNode, ForInitializerVarKindNode, ForInitializerUsingKindNode, UnionTypeListNode, UnionTypePrefixNode, IntersectionTypeListNode, IntersectionTypePrefixNode, FormalParametersGetAccessorSignatureNode, SetterParametersNode, SetterParameterNode, MethodDefinitionPlainNode, MethodDefinitionGetterNode, MethodDefinitionSetterNode, MethodSignaturePlainNode, MethodSignatureGetterNode, MethodSignatureSetterNode, AbstractMethodSignaturePlainNode, AbstractMethodSignatureGetterNode, AbstractMethodSignatureSetterNode, PublicFieldDefinitionPlainNode, PublicFieldDefinitionAccessorNode, HtmlCommentNode, JsxTextNode, TemplateCharsNode, AutomaticSemicolonNode, FunctionSignatureAutomaticSemicolonNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, ConstructorDeclarationNode, ReceiverParameterDeclarationNode, FormalParametersElementsReceiverNode, FormalParametersElementsReceiverGroupNode, TernaryQmarkNode, ErrorRecoveryNode, QualifiedIdentifierNode, StarNode, AsKeywordNode, DefaultKeywordNode, LbraceNode, RbraceNode, TypeKeywordNode, ImportKeywordNode, SemiNode, WithKeywordNode, AssertKeywordNode, VarKeywordNode, LetKeywordNode, ConstKeywordNode, AwaitKeywordNode, UsingKeywordNode, ElseKeywordNode, IfKeywordNode, SwitchKeywordNode, ForKeywordNode, LparenNode, RparenNode, InKeywordNode, OfKeywordNode, WhileKeywordNode, DoKeywordNode, TryKeywordNode, BreakKeywordNode, ContinueKeywordNode, DebuggerKeywordNode, ReturnKeywordNode, ThrowKeywordNode, ColonNode, CaseKeywordNode, CatchKeywordNode, FinallyKeywordNode, YieldKeywordNode, EqNode, LbrackNode, RbrackNode, DotNode, ClassKeywordNode, AsyncKeywordNode, FunctionKeywordNode, EqGtNode, QmarkDotNode, NewKeywordNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, PercentEqNode, CaretEqNode, AmpEqNode, PipeEqNode, GtGtEqNode, GtGtGtEqNode, LtLtEqNode, StarStarEqNode, AmpAmpEqNode, PipePipeEqNode, QmarkQmarkEqNode, DotDotDotNode, QmarkNode, BangNode, TildeNode, DashNode, PlusNode, TypeofKeywordNode, VoidKeywordNode, DeleteKeywordNode, BquoteNode, DollarLbraceNode, SlashNode, ThisKeywordNode, SuperKeywordNode, TrueKeywordNode, FalseKeywordNode, NullKeywordNode, AtNode, StaticKeywordNode, LtNode, GtNode, SatisfiesKeywordNode, RequireKeywordNode, ExtendsKeywordNode, ImplementsKeywordNode, DeclareKeywordNode, AbstractKeywordNode, ModuleKeywordNode, NamespaceKeywordNode, InterfaceKeywordNode, EnumKeywordNode, PublicKeywordNode, PrivateKeywordNode, ProtectedKeywordNode, OverrideKeywordNode, ReadonlyKeywordNode, AssertsKeywordNode, InferKeywordNode, IsKeywordNode, KeyofKeywordNode, AnyKeywordNode, NumberKeywordNode, BooleanKeywordNode, StringKeywordNode, SymbolKeywordNode, UniqueNode, UnknownKeywordNode, NeverKeywordNode, ObjectKeywordNode, LbracePipeNode, PipeRbraceNode, CommaNode, GlobalKeywordNode, AmpAmpNode, PipePipeNode, GtGtNode, GtGtGtNode, LtLtNode, AmpNode, CaretNode, PipeNode, PercentNode, StarStarNode, LtEqNode, EqEqNode, EqEqEqNode, BangEqNode, BangEqEqNode, GtEqNode, QmarkQmarkNode, InstanceofKeywordNode, FromKeywordNode, ExportKeywordNode, DquoteNode, SquoteNode, PlusPlusNode, DashDashNode, TargetKeywordNode, MetaKeywordNode, GetKeywordNode, SetKeywordNode, AccessorKeywordNode, ConstructorKeywordNode, TriviaNode);
+::sittir_core::grammar_nodes!(TriviaNode; AnyNode, ExportStatementNode, DeclarationNode, ImportSpecifierNode, StatementNode, VariableDeclaratorNode, ParenthesizedExpressionNode, ExpressionNode, PrimaryExpressionNode, CallExpressionNode, BinaryExpressionNode, UpdateExpressionNode, StringNode, NumberNode, MetaPropertyNode, PatternNode, MethodSignatureNode, TypeNode, PrimaryTypeNode, UnionTypeNode, IntersectionTypeNode, ClassBodyMemberNode, EnumBodyElementNode, NumberBigintNode, ExportStatementDefaultNode, CaseClauseStatementNode, CaseClauseDeclarationNode, SingleStatementNode, IfConsequenceNode, SingleStatementDeclarationNode, StatementWithoutDeclarationNode, MethodDefinitionClassBodyMemberMethodNode, NamespaceExportModuleExportNameNodeSlot, ImportStatementModuleSpecifierNodeSlot, ImportStatementTerminatorNodeSlot, ImportClauseContentNodeSlot, ImportAttributeOperatorNodeSlot, ExpressionStatementExpressionNodeSlot, LexicalDeclarationKindNodeSlot, StatementBlockTerminatorNodeSlot, ForStatementInitializerNodeSlot, ForStatementConditionNodeSlot, ForInStatementTargetNodeSlot, ForInStatementOperatorNodeSlot, DoStatementTerminatorNodeSlot, SwitchBodyCasesNodeSlot, YieldExpressionExpressionNodeSlot, ObjectPropertiesNodeSlot, ObjectPatternPropertiesNodeSlot, ObjectAssignmentPatternLeftNodeSlot, ArrayElementsNodeSlot, ArrayPatternElementsNodeSlot, ClassHeritageContentNodeSlot, FunctionExpressionReturnTypeNodeSlot, ArrowFunctionBodyNodeSlot, ArrowFunctionContentNodeSlot, MemberExpressionObjectNodeSlot, MemberExpressionOperatorNodeSlot, MemberExpressionPropertyNodeSlot, SubscriptExpressionObjectNodeSlot, LhsExpressionContentNodeSlot, AssignmentExpressionLeftNodeSlot, AugmentedAssignmentExpressionLeftNodeSlot, AugmentedAssignmentExpressionOperatorNodeSlot, UnaryExpressionOperatorNodeSlot, TemplateStringElementsNodeSlot, DecoratorExpressionNodeSlot, DecoratorCallExpressionFunctionNodeSlot, FormalParametersElementsNodeSlot, PairKeyNodeSlot, FunctionSignatureTerminatorNodeSlot, AsExpressionTypeNodeSlot, AmbientDeclarationContentNodeSlot, ModuleNameNodeSlot, ExtendsTypeClauseTypeNodeSlot, OptionalParameterNameNodeSlot, AssertsContentNodeSlot, TupleParameterNameNodeSlot, TemplateTypeTypeNodeSlot, TemplateLiteralTypeElementsNodeSlot, GenericTypeTypeNodeSlot, TypePredicateParameterNodeSlot, TypeQueryMemberExpressionObjectNodeSlot, TypeQueryMemberExpressionOperatorNodeSlot, TypeQuerySubscriptExpressionIndexNodeSlot, TypeQueryInstantiationExpressionFunctionNodeSlot, TypeQueryExpressionNodeSlot, IndexTypeQueryTypeNodeSlot, LiteralTypeContentNodeSlot, ObjectTypeOpeningNodeSlot, ObjectTypeClosingNodeSlot, ConstraintOperatorNodeSlot, FunctionTypeReturnTypeNodeSlot, FormalParametersElementsItemNodeSlot, TupleTypeMembersItemNodeSlot, ImportClauseGroupContentNodeSlot, ImportTypeAttributesTrailingCommaNodeSlot, MappedTypeReadonlyTokenSignNodeSlot, ObjectTypeContentItemNodeSlot, BinaryExpressionInLeftNodeSlot, BinaryExpressionDefaultOperatorNodeSlot, ClassBodyMemberMethodSigTerminatorNodeSlot, ClassBodyMemberDeclarationMemberNodeSlot, ClassBodyMemberDeclarationTerminatorNodeSlot, CallExpressionTemplateCallCalleeNodeSlot, StringDoubleElementsNodeSlot, StringSingleElementsNodeSlot, UpdateExpressionPostfixOperatorNodeSlot, ExportStatementDefaultFromContentNodeSlot, ExportStatementDefaultDeclarationContentNodeSlot, ExportStatementDefaultDeclarationDefaultKwContentNodeSlot, SetterParameterPatternNodeSlot, PublicFieldDefinitionPlainOperatorNodeSlot, ProgramNode, HashBangLineNode, NamespaceExportNode, ExportClauseNode, ExportSpecifierNode, ImportNode, ImportStatementNode, ImportClauseNode, NamespaceImportNode, NamedImportsNode, ImportAttributeNode, ExpressionStatementNode, VariableDeclarationNode, LexicalDeclarationNode, UsingDeclarationNode, StatementBlockNode, ElseClauseNode, IfStatementNode, SwitchStatementNode, ForStatementNode, ForInStatementNode, WhileStatementNode, DoStatementNode, TryStatementNode, WithStatementNode, BreakStatementNode, ContinueStatementNode, DebuggerStatementNode, ReturnStatementNode, ThrowStatementNode, EmptyStatementNode, LabeledStatementNode, SwitchBodyNode, SwitchCaseNode, SwitchDefaultNode, CatchClauseNode, FinallyClauseNode, YieldExpressionNode, ObjectNode, ObjectPatternNode, AssignmentPatternNode, ObjectAssignmentPatternNode, ArrayNode, ArrayPatternNode, ClassNode, ClassDeclarationNode, ClassHeritageNode, FunctionExpressionNode, FunctionDeclarationNode, GeneratorFunctionNode, GeneratorFunctionDeclarationNode, ArrowFunctionNode, OptionalChainNode, NewExpressionNode, AwaitExpressionNode, MemberExpressionNode, SubscriptExpressionNode, LhsExpressionNode, AssignmentExpressionNode, AugmentedAssignmentExpressionNode, SpreadElementNode, TernaryExpressionNode, UnaryExpressionNode, SequenceExpressionNode, UnescapedDoubleStringFragmentNode, UnescapedSingleStringFragmentNode, EscapeSequenceNode, TemplateStringNode, TemplateSubstitutionNode, RegexNode, RegexPatternNode, RegexFlagsNode, IdentifierNode, PrivatePropertyIdentifierNode, ThisNode, SuperNode, TrueNode, FalseNode, NullNode, UndefinedNode, ArgumentsNode, DecoratorNode, DecoratorCallExpressionNode, ClassBodyNode, FormalParametersNode, ClassStaticBlockNode, RestPatternNode, PairNode, PairPatternNode, ComputedPropertyNameNode, NonNullExpressionNode, FunctionSignatureNode, DecoratorParenthesizedExpressionNode, TypeAssertionNode, AsExpressionNode, SatisfiesExpressionNode, InstantiationExpressionNode, ImportRequireClauseNode, ExtendsClauseNode, ExtendsClauseSingleNode, ImplementsClauseNode, AmbientDeclarationNode, AbstractClassDeclarationNode, ModuleNode, InternalModuleNode, ImportAliasNode, InterfaceDeclarationNode, ExtendsTypeClauseNode, EnumDeclarationNode, EnumBodyNode, EnumAssignmentNode, TypeAliasDeclarationNode, AccessibilityModifierEnum, OverrideModifierNode, RequiredParameterNode, OptionalParameterNode, TypeAnnotationNode, AssertsNode, AssertsAnnotationNode, TupleParameterNode, OptionalTupleParameterNode, OptionalTypeNode, RestTypeNode, ConstructorTypeNode, TemplateTypeNode, TemplateLiteralTypeNode, InferTypeNode, ConditionalTypeNode, GenericTypeNode, TypePredicateNode, TypePredicateAnnotationNode, TypeQueryMemberExpressionNode, TypeQuerySubscriptExpressionNode, TypeQueryInstantiationExpressionNode, TypeQueryNode, IndexTypeQueryNode, LookupTypeNode, LiteralTypeNode, ParenthesizedTypeNode, PredefinedTypeEnum, TypeArgumentsNode, ObjectTypeNode, CallSignatureNode, PropertySignatureNode, TypeParametersNode, TypeParameterNode, DefaultTypeNode, ConstraintNode, ConstructSignatureNode, IndexSignatureNode, ArrayTypeNode, TupleTypeNode, ReadonlyTypeNode, FunctionTypeNode, ExportSpecifiersNode, ImportSpecifiersNode, FormalParametersElementsNode, EnumBodyElementNameNode, EnumBodyElementsNode, TypesNode, TypeParametersElementsNode, TupleTypeMembersNode, ImportClauseGroupNode, CatchClauseGroupNode, IndexSignatureArmNode, GetAccessorSignatureNode, ImportAttributeElementsNode, ImportTypeAttributesNode, ImportTypeNode, MappedTypeTypeParameterNode, MappedTypeReadonlyTokenNode, MappedTypeQuestionTokenNode, MappedTypeNode, AmbientDeclarationGlobalNode, AmbientDeclarationModuleNode, ForBindingNode, ObjectTypeContentNode, CommentLineNode, CommentBlockNode, LiteralTypeNegativeNumberNode, NumberHexNode, NumberFloatPointNode, NumberFloatLeadingPointNode, NumberFloatScientificNode, NumberLegacyOctalNode, NumberDecimalNode, NumberBinaryNode, NumberOctalNode, NumberBigintHexNode, NumberBigintBinaryNode, NumberBigintOctalNode, NumberBigintDecimalNode, BinaryExpressionInNode, BinaryExpressionDefaultNode, DefaultCaseLabelNode, EmptyMemberNode, ClassBodyMemberMethodNode, ClassBodyMemberMethodSigNode, ClassBodyMemberDeclarationNode, ImportStatementClauseFromNode, YieldExpressionDelegateNode, OptionalChainMarkerNode, ImportSpecifierNameNode, ImportSpecifierAsNode, ParenthesizedExpressionTypedNode, ParenthesizedExpressionSequenceNode, ExportStatementEqualsExportNode, ExportStatementNamespaceExportNode, CallExpressionCallNode, CallExpressionTemplateCallNode, CallExpressionMemberNode, StringDoubleNode, StringSingleNode, UpdateExpressionPostfixNode, UpdateExpressionPrefixNode, ArrowFunctionParameterNode, ClassHeritageExtendsClauseNode, ImportClauseDefaultImportNode, ExportStatementDefaultFromNode, ExportStatementDefaultDeclarationNode, ExportStatementDefaultFromStarFromNode, ExportStatementDefaultFromNsFromNode, ExportStatementDefaultFromClauseFromNode, ExportStatementDefaultDeclarationDefaultKwNode, ExportStatementDefaultDeclarationDefaultKwValueNode, VariableDeclaratorPlainNode, VariableDeclaratorDefiniteNode, MetaPropertyNewTargetNode, MetaPropertyImportMetaNode, ForDeclarationVarKindNode, ForDeclarationLetConstKindNode, ForDeclarationUsingKindNode, ForInitializerLetConstKindNode, ForInitializerVarKindNode, ForInitializerUsingKindNode, UnionTypeListNode, UnionTypePrefixNode, IntersectionTypeListNode, IntersectionTypePrefixNode, FormalParametersGetAccessorSignatureNode, SetterParametersNode, SetterParameterNode, MethodDefinitionPlainNode, MethodDefinitionGetterNode, MethodDefinitionSetterNode, MethodSignaturePlainNode, MethodSignatureGetterNode, MethodSignatureSetterNode, AbstractMethodSignaturePlainNode, AbstractMethodSignatureGetterNode, AbstractMethodSignatureSetterNode, PublicFieldDefinitionPlainNode, PublicFieldDefinitionAccessorNode, HtmlCommentNode, JsxTextNode, TemplateCharsNode, AutomaticSemicolonNode, FunctionSignatureAutomaticSemicolonNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, ConstructorDeclarationNode, ReceiverParameterDeclarationNode, FormalParametersElementsReceiverNode, FormalParametersElementsReceiverGroupNode, TernaryQmarkNode, ErrorRecoveryNode, QualifiedIdentifierNode, StarNode, AsKeywordNode, DefaultKeywordNode, LbraceNode, RbraceNode, TypeKeywordNode, ImportKeywordNode, SemiNode, WithKeywordNode, AssertKeywordNode, VarKeywordNode, LetKeywordNode, ConstKeywordNode, AwaitKeywordNode, UsingKeywordNode, ElseKeywordNode, IfKeywordNode, SwitchKeywordNode, ForKeywordNode, LparenNode, RparenNode, InKeywordNode, OfKeywordNode, WhileKeywordNode, DoKeywordNode, TryKeywordNode, BreakKeywordNode, ContinueKeywordNode, DebuggerKeywordNode, ReturnKeywordNode, ThrowKeywordNode, ColonNode, CaseKeywordNode, CatchKeywordNode, FinallyKeywordNode, YieldKeywordNode, EqNode, LbrackNode, RbrackNode, DotNode, ClassKeywordNode, AsyncKeywordNode, FunctionKeywordNode, EqGtNode, QmarkDotNode, NewKeywordNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, PercentEqNode, CaretEqNode, AmpEqNode, PipeEqNode, GtGtEqNode, GtGtGtEqNode, LtLtEqNode, StarStarEqNode, AmpAmpEqNode, PipePipeEqNode, QmarkQmarkEqNode, DotDotDotNode, QmarkNode, BangNode, TildeNode, DashNode, PlusNode, TypeofKeywordNode, VoidKeywordNode, DeleteKeywordNode, BquoteNode, DollarLbraceNode, SlashNode, ThisKeywordNode, SuperKeywordNode, TrueKeywordNode, FalseKeywordNode, NullKeywordNode, AtNode, StaticKeywordNode, LtNode, GtNode, SatisfiesKeywordNode, RequireKeywordNode, ExtendsKeywordNode, ImplementsKeywordNode, DeclareKeywordNode, AbstractKeywordNode, ModuleKeywordNode, NamespaceKeywordNode, InterfaceKeywordNode, EnumKeywordNode, PublicKeywordNode, PrivateKeywordNode, ProtectedKeywordNode, OverrideKeywordNode, ReadonlyKeywordNode, AssertsKeywordNode, InferKeywordNode, IsKeywordNode, KeyofKeywordNode, AnyKeywordNode, NumberKeywordNode, BooleanKeywordNode, StringKeywordNode, SymbolKeywordNode, UniqueNode, UnknownKeywordNode, NeverKeywordNode, ObjectKeywordNode, LbracePipeNode, PipeRbraceNode, CommaNode, GlobalKeywordNode, AmpAmpNode, PipePipeNode, GtGtNode, GtGtGtNode, LtLtNode, AmpNode, CaretNode, PipeNode, PercentNode, StarStarNode, LtEqNode, EqEqNode, EqEqEqNode, BangEqNode, BangEqEqNode, GtEqNode, QmarkQmarkNode, InstanceofKeywordNode, FromKeywordNode, ExportKeywordNode, DquoteNode, SquoteNode, PlusPlusNode, DashDashNode, TargetKeywordNode, MetaKeywordNode, GetKeywordNode, SetKeywordNode, AccessorKeywordNode, ConstructorKeywordNode, TriviaNode);
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AbstractClassDeclarationNode>() == 320, "AbstractClassDeclarationNode is not the 320 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -57809,9 +57809,9 @@ const _: () = assert!(::core::mem::size_of::<GeneratorFunctionDeclarationNode>()
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<GeneratorFunctionNode>() == 280, "GeneratorFunctionNode is not the 280 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<GenericTypeNameNodeSlot>() == 96, "GenericTypeNameNodeSlot is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<GenericTypeNode>() == 176, "GenericTypeNode is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<GenericTypeTypeNodeSlot>() == 96, "GenericTypeTypeNodeSlot is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<GetAccessorSignatureNode>() == 80, "GetAccessorSignatureNode is not the 80 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -58369,9 +58369,9 @@ const _: () = assert!(::core::mem::size_of::<TypeParametersNode>() == 64, "TypeP
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypePredicateAnnotationNode>() == 56, "TypePredicateAnnotationNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TypePredicateNameNodeSlot>() == 40, "TypePredicateNameNodeSlot is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypePredicateNode>() == 104, "TypePredicateNode is not the 104 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<TypePredicateParameterNodeSlot>() == 40, "TypePredicateParameterNodeSlot is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypeQueryExpressionNodeSlot>() == 208, "TypeQueryExpressionNodeSlot is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

@@ -8942,8 +8942,8 @@ impl ::sittir_core::render::Render for GenericFunctionFunctionNodeSlotRecord<'_>
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = kind::decided_kind, view = GenericTypeNameNodeSlotRecord)]
-pub enum GenericTypeNameNodeSlot {
+#[node(choice, stamp = kind::decided_kind, view = GenericTypeTypeNodeSlotRecord)]
+pub enum GenericTypeTypeNodeSlot {
     #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_TYPE_IDENTIFIER, display(kind::QUALIFIED_IDENTIFIER))]
@@ -8952,33 +8952,33 @@ pub enum GenericTypeNameNodeSlot {
     Verbatim(VerbatimNode),
 }
 
-impl ::sittir_core::prepare::Prepare for GenericTypeNameNodeSlot {
+impl ::sittir_core::prepare::Prepare for GenericTypeTypeNodeSlot {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
-            GenericTypeNameNodeSlot::Identifier(t) => t.prepare(ctx),
-            GenericTypeNameNodeSlot::QualifiedIdentifier(t) => t.prepare(ctx),
-            GenericTypeNameNodeSlot::Verbatim(t) => t.prepare(ctx),
+            GenericTypeTypeNodeSlot::Identifier(t) => t.prepare(ctx),
+            GenericTypeTypeNodeSlot::QualifiedIdentifier(t) => t.prepare(ctx),
+            GenericTypeTypeNodeSlot::Verbatim(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
-            GenericTypeNameNodeSlot::Identifier(t) => t.gap_edges(),
-            GenericTypeNameNodeSlot::QualifiedIdentifier(t) => t.gap_edges(),
-            GenericTypeNameNodeSlot::Verbatim(t) => t.gap_edges(),
+            GenericTypeTypeNodeSlot::Identifier(t) => t.gap_edges(),
+            GenericTypeTypeNodeSlot::QualifiedIdentifier(t) => t.gap_edges(),
+            GenericTypeTypeNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
-            GenericTypeNameNodeSlot::Identifier(t) => t.snapshot_edge(),
-            GenericTypeNameNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
-            GenericTypeNameNodeSlot::Verbatim(t) => t.snapshot_edge(),
+            GenericTypeTypeNodeSlot::Identifier(t) => t.snapshot_edge(),
+            GenericTypeTypeNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
+            GenericTypeTypeNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
-            GenericTypeNameNodeSlot::Identifier(t) => t.source_coordinate(),
-            GenericTypeNameNodeSlot::QualifiedIdentifier(t) => t.source_coordinate(),
-            GenericTypeNameNodeSlot::Verbatim(t) => t.source_coordinate(),
+            GenericTypeTypeNodeSlot::Identifier(t) => t.source_coordinate(),
+            GenericTypeTypeNodeSlot::QualifiedIdentifier(t) => t.source_coordinate(),
+            GenericTypeTypeNodeSlot::Verbatim(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -8989,7 +8989,7 @@ impl ::sittir_core::prepare::Prepare for GenericTypeNameNodeSlot {
     }
 }
 
-impl ::sittir_core::view::KindOf for GenericTypeNameNodeSlot {
+impl ::sittir_core::view::KindOf for GenericTypeTypeNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::Identifier(inner) => inner.kind_in(kinds),
@@ -8999,18 +8999,18 @@ impl ::sittir_core::view::KindOf for GenericTypeNameNodeSlot {
     }
 }
 
-impl ::sittir_core::render::Render for GenericTypeNameNodeSlot {
+impl ::sittir_core::render::Render for GenericTypeTypeNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            GenericTypeNameNodeSlot::Identifier(inner) => inner.render(w),
-            GenericTypeNameNodeSlot::QualifiedIdentifier(inner) => inner.render(w),
-            GenericTypeNameNodeSlot::Verbatim(inner) => inner.render(w),
+            GenericTypeTypeNodeSlot::Identifier(inner) => inner.render(w),
+            GenericTypeTypeNodeSlot::QualifiedIdentifier(inner) => inner.render(w),
+            GenericTypeTypeNodeSlot::Verbatim(inner) => inner.render(w),
         }
     }
 }
 
 ::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for GenericTypeNameNodeSlotRecord<'_> {
+impl ::sittir_core::view::KindOf for GenericTypeTypeNodeSlotRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::Identifier(inner) => inner.kind_in(kinds),
@@ -9020,20 +9020,20 @@ impl ::sittir_core::view::KindOf for GenericTypeNameNodeSlotRecord<'_> {
     }
 }
 
-impl ::sittir_core::render::Render for GenericTypeNameNodeSlotRecord<'_> {
+impl ::sittir_core::render::Render for GenericTypeTypeNodeSlotRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            GenericTypeNameNodeSlotRecord::Identifier(inner) => inner.render(w),
-            GenericTypeNameNodeSlotRecord::QualifiedIdentifier(inner) => inner.render(w),
-            GenericTypeNameNodeSlotRecord::Verbatim(inner) => inner.render(w),
+            GenericTypeTypeNodeSlotRecord::Identifier(inner) => inner.render(w),
+            GenericTypeTypeNodeSlotRecord::QualifiedIdentifier(inner) => inner.render(w),
+            GenericTypeTypeNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
     }
 }
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = kind::decided_kind, view = GenericTypeWithTurbofishNameNodeSlotRecord)]
-pub enum GenericTypeWithTurbofishNameNodeSlot {
+#[node(choice, stamp = kind::decided_kind, view = GenericTypeWithTurbofishTypeNodeSlotRecord)]
+pub enum GenericTypeWithTurbofishTypeNodeSlot {
     #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(display(kind::QUALIFIED_IDENTIFIER))]
@@ -9042,33 +9042,33 @@ pub enum GenericTypeWithTurbofishNameNodeSlot {
     Verbatim(VerbatimNode),
 }
 
-impl ::sittir_core::prepare::Prepare for GenericTypeWithTurbofishNameNodeSlot {
+impl ::sittir_core::prepare::Prepare for GenericTypeWithTurbofishTypeNodeSlot {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
-            GenericTypeWithTurbofishNameNodeSlot::Identifier(t) => t.prepare(ctx),
-            GenericTypeWithTurbofishNameNodeSlot::QualifiedIdentifier(t) => t.prepare(ctx),
-            GenericTypeWithTurbofishNameNodeSlot::Verbatim(t) => t.prepare(ctx),
+            GenericTypeWithTurbofishTypeNodeSlot::Identifier(t) => t.prepare(ctx),
+            GenericTypeWithTurbofishTypeNodeSlot::QualifiedIdentifier(t) => t.prepare(ctx),
+            GenericTypeWithTurbofishTypeNodeSlot::Verbatim(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
-            GenericTypeWithTurbofishNameNodeSlot::Identifier(t) => t.gap_edges(),
-            GenericTypeWithTurbofishNameNodeSlot::QualifiedIdentifier(t) => t.gap_edges(),
-            GenericTypeWithTurbofishNameNodeSlot::Verbatim(t) => t.gap_edges(),
+            GenericTypeWithTurbofishTypeNodeSlot::Identifier(t) => t.gap_edges(),
+            GenericTypeWithTurbofishTypeNodeSlot::QualifiedIdentifier(t) => t.gap_edges(),
+            GenericTypeWithTurbofishTypeNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
-            GenericTypeWithTurbofishNameNodeSlot::Identifier(t) => t.snapshot_edge(),
-            GenericTypeWithTurbofishNameNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
-            GenericTypeWithTurbofishNameNodeSlot::Verbatim(t) => t.snapshot_edge(),
+            GenericTypeWithTurbofishTypeNodeSlot::Identifier(t) => t.snapshot_edge(),
+            GenericTypeWithTurbofishTypeNodeSlot::QualifiedIdentifier(t) => t.snapshot_edge(),
+            GenericTypeWithTurbofishTypeNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
-            GenericTypeWithTurbofishNameNodeSlot::Identifier(t) => t.source_coordinate(),
-            GenericTypeWithTurbofishNameNodeSlot::QualifiedIdentifier(t) => t.source_coordinate(),
-            GenericTypeWithTurbofishNameNodeSlot::Verbatim(t) => t.source_coordinate(),
+            GenericTypeWithTurbofishTypeNodeSlot::Identifier(t) => t.source_coordinate(),
+            GenericTypeWithTurbofishTypeNodeSlot::QualifiedIdentifier(t) => t.source_coordinate(),
+            GenericTypeWithTurbofishTypeNodeSlot::Verbatim(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -9079,7 +9079,7 @@ impl ::sittir_core::prepare::Prepare for GenericTypeWithTurbofishNameNodeSlot {
     }
 }
 
-impl ::sittir_core::view::KindOf for GenericTypeWithTurbofishNameNodeSlot {
+impl ::sittir_core::view::KindOf for GenericTypeWithTurbofishTypeNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::Identifier(inner) => inner.kind_in(kinds),
@@ -9089,18 +9089,18 @@ impl ::sittir_core::view::KindOf for GenericTypeWithTurbofishNameNodeSlot {
     }
 }
 
-impl ::sittir_core::render::Render for GenericTypeWithTurbofishNameNodeSlot {
+impl ::sittir_core::render::Render for GenericTypeWithTurbofishTypeNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            GenericTypeWithTurbofishNameNodeSlot::Identifier(inner) => inner.render(w),
-            GenericTypeWithTurbofishNameNodeSlot::QualifiedIdentifier(inner) => inner.render(w),
-            GenericTypeWithTurbofishNameNodeSlot::Verbatim(inner) => inner.render(w),
+            GenericTypeWithTurbofishTypeNodeSlot::Identifier(inner) => inner.render(w),
+            GenericTypeWithTurbofishTypeNodeSlot::QualifiedIdentifier(inner) => inner.render(w),
+            GenericTypeWithTurbofishTypeNodeSlot::Verbatim(inner) => inner.render(w),
         }
     }
 }
 
 ::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for GenericTypeWithTurbofishNameNodeSlotRecord<'_> {
+impl ::sittir_core::view::KindOf for GenericTypeWithTurbofishTypeNodeSlotRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::Identifier(inner) => inner.kind_in(kinds),
@@ -9110,12 +9110,12 @@ impl ::sittir_core::view::KindOf for GenericTypeWithTurbofishNameNodeSlotRecord<
     }
 }
 
-impl ::sittir_core::render::Render for GenericTypeWithTurbofishNameNodeSlotRecord<'_> {
+impl ::sittir_core::render::Render for GenericTypeWithTurbofishTypeNodeSlotRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            GenericTypeWithTurbofishNameNodeSlotRecord::Identifier(inner) => inner.render(w),
-            GenericTypeWithTurbofishNameNodeSlotRecord::QualifiedIdentifier(inner) => inner.render(w),
-            GenericTypeWithTurbofishNameNodeSlotRecord::Verbatim(inner) => inner.render(w),
+            GenericTypeWithTurbofishTypeNodeSlotRecord::Identifier(inner) => inner.render(w),
+            GenericTypeWithTurbofishTypeNodeSlotRecord::QualifiedIdentifier(inner) => inner.render(w),
+            GenericTypeWithTurbofishTypeNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
     }
 }
@@ -22200,16 +22200,16 @@ fn prepare_generic_function<N: GenericFunctionPrepare + ?Sized>(node: &mut N, ov
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::GENERIC_TYPE, words = 4, built_words = 4, order = [name, type_arguments], edges = ([slot(name)], [slot(type_arguments)]), fields = GenericTypeFields, prepare = GenericTypePrepare, view = GenericTypeNodeRecord, prepare_fn = prepare_generic_type)]
+#[node(kind = kind::GENERIC_TYPE, words = 4, built_words = 4, order = [type_, type_arguments], edges = ([slot(type_)], [slot(type_arguments)]), fields = GenericTypeFields, prepare = GenericTypePrepare, view = GenericTypeNodeRecord, prepare_fn = prepare_generic_type)]
 pub struct GenericTypeNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2, width = 1, forms = 1, built = 2)]
-    pub name: ::sittir_core::SlotValue<Box<GenericTypeNameNodeSlot>>,
+    #[wire(key = "_type")]
+    #[slot(field = field::TYPE, word = 2, width = 1, forms = 1, built = 2)]
+    pub type_: ::sittir_core::SlotValue<Box<GenericTypeTypeNodeSlot>>,
     #[wire(key = "_type_arguments")]
     #[slot(field = field::TYPE_ARGUMENTS, word = 3, width = 1, forms = 1, built = 3)]
     pub type_arguments: ::sittir_core::SlotValue<TypeArgumentsNode>,
@@ -22273,22 +22273,22 @@ fn prepare_generic_type<N: GenericTypePrepare + ?Sized>(node: &mut N, overlay: &
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(243), (None, None), ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.type_arguments, overlay, ctx)?;
     Ok(())
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::GENERIC_TYPE_WITH_TURBOFISH, layout = [kind::COLON_COLON], words = 4, built_words = 4, order = [name, type_arguments], edges = ([slot(name)], [slot(type_arguments)]), fields = GenericTypeWithTurbofishFields, prepare = GenericTypeWithTurbofishPrepare, view = GenericTypeWithTurbofishNodeRecord, prepare_fn = prepare_generic_type_with_turbofish)]
+#[node(kind = kind::GENERIC_TYPE_WITH_TURBOFISH, layout = [kind::COLON_COLON], words = 4, built_words = 4, order = [type_, type_arguments], edges = ([slot(type_)], [slot(type_arguments)]), fields = GenericTypeWithTurbofishFields, prepare = GenericTypeWithTurbofishPrepare, view = GenericTypeWithTurbofishNodeRecord, prepare_fn = prepare_generic_type_with_turbofish)]
 pub struct GenericTypeWithTurbofishNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2, width = 1, forms = 1, built = 2)]
-    pub name: ::sittir_core::SlotValue<Box<GenericTypeWithTurbofishNameNodeSlot>>,
+    #[wire(key = "_type")]
+    #[slot(field = field::TYPE, word = 2, width = 1, forms = 1, built = 2)]
+    pub type_: ::sittir_core::SlotValue<Box<GenericTypeWithTurbofishTypeNodeSlot>>,
     #[wire(key = "_type_arguments")]
     #[slot(field = field::TYPE_ARGUMENTS, word = 3, width = 1, forms = 1, built = 3)]
     pub type_arguments: ::sittir_core::SlotValue<TypeArgumentsNode>,
@@ -22352,7 +22352,7 @@ fn prepare_generic_type_with_turbofish<N: GenericTypeWithTurbofishPrepare + ?Siz
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(244), (None, None), ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.type_arguments, overlay, ctx)?;
     Ok(())
 }
@@ -26375,7 +26375,7 @@ pub struct GenericPatternNode {
     height: u16,
     #[wire(key = "_type")]
     #[slot(field = field::TYPE, word = 2, width = 1, forms = 1, built = 2)]
-    pub type_: ::sittir_core::SlotValue<Box<GenericTypeWithTurbofishNameNodeSlot>>,
+    pub type_: ::sittir_core::SlotValue<Box<GenericTypeWithTurbofishTypeNodeSlot>>,
     #[wire(key = "_type_arguments")]
     #[slot(field = field::TYPE_ARGUMENTS, word = 3, width = 1, forms = 1, built = 3)]
     pub type_arguments: ::sittir_core::SlotValue<TypeArgumentsNode>,
@@ -32665,7 +32665,7 @@ pub struct FunctionTypeTraitFormNode {
     height: u16,
     #[wire(key = "_trait")]
     #[slot(field = field::TRAIT, word = 2, width = 1, forms = 1, built = 2)]
-    pub trait_: ::sittir_core::SlotValue<Box<GenericTypeNameNodeSlot>>,
+    pub trait_: ::sittir_core::SlotValue<Box<GenericTypeTypeNodeSlot>>,
     #[wire(key = "_parameters")]
     #[slot(field = field::PARAMETERS, word = 3, width = 1, forms = 1, built = 3)]
     pub parameters: ::sittir_core::SlotValue<Box<ParametersNode>>,
@@ -44740,7 +44740,7 @@ impl ::sittir_core::prepare::SeatTarget for GenericFunctionFunctionNodeSlot {
     }
 }
 
-impl ::sittir_core::prepare::SeatTarget for GenericTypeNameNodeSlot {
+impl ::sittir_core::prepare::SeatTarget for GenericTypeTypeNodeSlot {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
             Self::QualifiedIdentifier(t) => t.seat_target(table, ctx),
@@ -44749,7 +44749,7 @@ impl ::sittir_core::prepare::SeatTarget for GenericTypeNameNodeSlot {
     }
 }
 
-impl ::sittir_core::prepare::SeatTarget for GenericTypeWithTurbofishNameNodeSlot {
+impl ::sittir_core::prepare::SeatTarget for GenericTypeWithTurbofishTypeNodeSlot {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
             Self::QualifiedIdentifier(t) => t.seat_target(table, ctx),
@@ -46571,10 +46571,10 @@ fn render_generic_function<N: GenericFunctionFields + ?Sized>(node: &N, w: &mut 
 }
 
 fn render_generic_type<N: GenericTypeFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let name = node.name();
+    let type_ = node.type_();
     let type_arguments = node.type_arguments();
     w.edge(::sittir_core::types::KindId(243), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::sittir_core::types::ItemIndex(0), w, |w| type_.render(w))?;
     w.join_arm(::sittir_core::render::JoinArm::NEXT);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type_arguments", ::sittir_core::types::ItemIndex(0), w, |w| type_arguments.render(w))?;
     w.edge(::sittir_core::types::KindId(243), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
@@ -46582,10 +46582,10 @@ fn render_generic_type<N: GenericTypeFields + ?Sized>(node: &N, w: &mut dyn ::si
 }
 
 fn render_generic_type_with_turbofish<N: GenericTypeWithTurbofishFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let name = node.name();
+    let type_ = node.type_();
     let type_arguments = node.type_arguments();
     w.edge(::sittir_core::types::KindId(244), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::sittir_core::types::ItemIndex(0), w, |w| type_.render(w))?;
     w.site_at(options::SITE_GENERIC_TYPE_WITH_TURBOFISH_COLON_COLON_BEFORE);
     w.text("::")?;
     w.site_at(options::SITE_GENERIC_TYPE_WITH_TURBOFISH_COLON_COLON_AFTER);
@@ -53064,7 +53064,7 @@ const _: () = assert!(::core::mem::size_of::<WherePredicatesNode>() <= 256, "Whe
 const _: () = assert!(::core::mem::size_of::<WhileExpressionNode>() <= 256, "WhileExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<YieldExpressionNode>() <= 256, "YieldExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 
-::sittir_core::grammar_nodes!(TriviaNode; AnyNode, StatementNode, DeclarationStatementNode, MacroDefinitionNode, TokenTreePatternNode, TokenTreeNode, ModItemNode, ForeignModItemNode, StructItemNode, TypeNode, FunctionTypeNode, PointerTypeNode, ExpressionNode, DelimTokenTreeNode, RangeExpressionNode, ReferenceExpressionNode, ArrayExpressionNode, ClosureExpressionNode, PatternNode, RangePatternNode, OrPatternNode, LiteralPatternNode, IntegerLiteralNode, CharLiteralNode, PatternNoTopAltNode, CharLiteralEscapedNode, BoundTypeNode, PatternWithoutRangeNode, DeclarationStatementTraitItemNode, DeclarationStatementImplItemNode, ExpressionStatementContentNodeSlot, TokenRepetitionPatternTokenPatternsNodeSlot, TokenRepetitionPatternOperatorNodeSlot, TokenRepetitionTokensNodeSlot, NonSpecialTokenContentNodeSlot, AttributePathNodeSlot, EnumVariantBodyNodeSlot, ExternCrateDeclarationNameNodeSlot, WherePredicateLeftNodeSlot, ImplItemTraitNodeSlot, TraitBoundsBoundsNodeSlot, HigherRankedTraitBoundTypeNodeSlot, ConstParameterDefaultNodeSlot, UseDeclarationArgumentNodeSlot, ParametersElementsNodeSlot, VisibilityModifierContentNodeSlot, GenericFunctionFunctionNodeSlot, GenericTypeNameNodeSlot, GenericTypeWithTurbofishNameNodeSlot, MacroInvocationCalleeNodeSlot, UnaryExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, CompoundAssignmentExprOperatorNodeSlot, CallExpressionFunctionNodeSlot, StructExpressionTypeNodeSlot, FieldInitializerNameNodeSlot, IfExpressionConditionNodeSlot, LetChainLeftNodeSlot, LetChainRightNodeSlot, ElseClauseBodyNodeSlot, LastMatchArmAttributesNodeSlot, LastMatchArmTrailingCommaNodeSlot, ClosureParametersParametersNodeSlot, TupleStructPatternTypeNodeSlot, StructPatternTypeNodeSlot, MutPatternPatternNodeSlot, RefPatternPatternNodeSlot, NegativeLiteralValueNodeSlot, StringLiteralElementsNodeSlot, LineCommentContentNodeSlot, BlockCommentContentNodeSlot, UseBoundsElementsItemNodeSlot, FieldInitializerListElementsItemNodeSlot, StructPatternElementsItemNodeSlot, DynamicTypeElementsItemNodeSlot, ArrayExpressionListElementsItemNodeSlot, ClosureExpressionExprBodyNodeSlot, ImplItemPositiveClauseTraitNodeSlot, VisibilityModifierPubScopeContentNodeSlot, RangeExpressionBoundedOperatorNodeSlot, MatchArmBlockEndingBodyNodeSlot, DelimTokenTreeParenDelimTokensNodeSlot, RangePatternUpperBoundedEndNodeSlot, RangePatternUpperBoundedOperatorNodeSlot, RangePatternBoundedOperatorNodeSlot, AttributedParameterContentNodeSlot, TypeArgumentContentNodeSlot, MatchBlockArmsArmsNodeSlot, ParenthesizedTraitBoundTypeNodeSlot, OrPatternListLeadingVertNodeSlot, AttributedTypeParameterContentNodeSlot, AttributedParameterReceiverContentNodeSlot, QualifiedIdentifierQualifierNodeSlot, QualifiedIdentifierNameNodeSlot, SourceFileNode, EmptyStatementNode, ExpressionStatementNode, MacroRuleNode, TokenBindingPatternNode, TokenRepetitionPatternNode, TokenRepetitionPatternTextNode, FragmentSpecifierEnum, TokenRepetitionNode, NonSpecialTokenNode, AttributeItemNode, InnerAttributeItemNode, AttributeNode, DeclarationListNode, UnionItemNode, EnumItemNode, EnumVariantListNode, EnumVariantNode, FieldDeclarationListNode, FieldDeclarationNode, OrderedFieldDeclarationListNode, ExternCrateDeclarationNode, ConstItemNode, StaticItemNode, TypeItemNode, FunctionItemNode, FunctionSignatureItemNode, WhereClauseNode, WherePredicateNode, ImplItemNode, TraitItemNode, AssociatedTypeNode, TraitBoundsNode, HigherRankedTraitBoundNode, RemovedTraitBoundNode, TypeParametersNode, ConstParameterNode, TypeParameterNode, LifetimeParameterNode, LetDeclarationNode, UseDeclarationNode, ScopedUseListNode, UseListNode, UseAsClauseNode, UseWildcardNode, ParametersNode, SelfParameterNode, VariadicParameterNode, ParameterNode, ExternModifierNode, VisibilityModifierNode, BracketedTypeNode, LifetimeNode, ArrayTypeNode, TupleTypeNode, UnitTypeNode, GenericFunctionNode, GenericTypeNode, GenericTypeWithTurbofishNode, BoundedTypeNode, UseBoundsNode, TypeArgumentsNode, TypeBindingNode, ReferenceTypeNode, NeverTypeNode, AbstractTypeNode, DynamicTypeNode, MutableSpecifierNode, MacroInvocationNode, UnaryExpressionNode, TryExpressionNode, BinaryExpressionNode, AssignmentExpressionNode, CompoundAssignmentExprNode, TypeCastExpressionNode, ReturnExpressionNode, YieldExpressionNode, CallExpressionNode, ArgumentsNode, ParenthesizedExpressionNode, TupleExpressionNode, UnitExpressionNode, StructExpressionNode, FieldInitializerListNode, ShorthandFieldInitializerNode, FieldInitializerNode, BaseFieldInitializerNode, IfExpressionNode, LetConditionNode, LetChainNode, ElseClauseNode, MatchExpressionNode, MatchBlockNode, LastMatchArmNode, MatchPatternNode, WhileExpressionNode, LoopExpressionNode, ForExpressionNode, ConstBlockNode, ClosureParametersNode, LabelNode, BreakExpressionNode, ContinueExpressionNode, IndexExpressionNode, AwaitExpressionNode, FieldExpressionNode, UnsafeBlockNode, AsyncBlockNode, GenBlockNode, TryBlockNode, BlockNode, GenericPatternNode, TuplePatternNode, SlicePatternNode, TupleStructPatternNode, StructPatternNode, RemainingFieldPatternNode, MutPatternNode, RefPatternNode, CapturedPatternNode, ReferencePatternNode, NegativeLiteralNode, StringLiteralNode, StringOpenNode, RawStringLiteralNode, BooleanLiteralEnum, LineCommentNode, InnerLineDocCommentMarkerNode, OuterLineDocCommentMarkerNode, BlockCommentNode, IdentifierNode, ShebangNode, Self_Node, SuperNode, CrateNode, MetavariableNode, PrimitiveTypeEnum, MacroRulesNode, EnumVariantListElementsNode, FieldDeclarationListElementsNode, OrderedFieldDeclarationListElementsNode, WherePredicatesNode, TypeParametersElementsNode, UseClausesNode, ParametersElementsNode, UseBoundsElementsNode, TypeArgumentsElementsNode, ArgumentsElementsNode, FieldInitializerListElementsNode, PatternsNode, StructPatternElementsNode, UseWildcardGroupNode, OrPatternElementsNode, DynamicTypeElementsNode, AbstractTypeElementsNode, BoundedTypeElementsNode, ParenthesizedTypeNode, TupleTypeElementsNode, TokenTreePunctuationEnum, TokenKeywordsEnum, _RangeExpressionUnboundedNode, AttributedElementNode, ArrayExpressionListElementsNode, TupleExpressionElementsNode, ImplItemUnsafeMarkerNode, IntegerLiteralDecimalNode, IntegerLiteralHexNode, IntegerLiteralBinaryNode, IntegerLiteralOctalNode, CharLiteralPlainNode, CharLiteralEmptyNode, CharLiteralEscapedSimpleNode, CharLiteralEscapedUnicodeFixedNode, CharLiteralEscapedUnicodeBracedNode, CharLiteralEscapedHexNode, EscapeSequenceSimpleNode, EscapeSequenceUnicodeFixedNode, EscapeSequenceUnicodeBracedNode, EscapeSequenceHexNode, AttributeInputNode, ClosureExpressionBlockNode, ClosureExpressionExprNode, ReferenceExpressionRawConstNode, ReferenceExpressionRawMutNode, ReferenceExpressionMutNode, ReferenceExpressionBareNode, ImplItemPositiveClauseNode, ImplItemNegativeClauseNode, VisibilityModifierPubScopeInPathNode, VisibilityModifierPubScopeNode, VisibilityModifierPubNode, FunctionTypeTraitFormNode, FunctionTypeFnFormNode, ModItemExternalNode, ModItemInlineNode, PointerTypeConstNode, PointerTypeMutNode, RangeExpressionBoundedNode, RangeExpressionLowerBoundedNode, RangeExpressionUpperBoundedNode, RangeExpressionUnboundedNode, ExpressionStatementWithSemiNode, ForeignModItemSemiNode, ForeignModItemBodyNode, MatchArmWithCommaNode, MatchArmBlockEndingNode, LineCommentExtraSlashesNode, LineCommentDocOuterNode, LineCommentDocInnerNode, LineCommentRegularNode, BlockCommentDocOuterNode, BlockCommentDocInnerNode, BlockCommentRegularNode, TokenTreePatternParenNode, TokenTreePatternBracketNode, TokenTreePatternBraceNode, TokenTreeParenNode, TokenTreeBracketNode, TokenTreeBraceNode, DelimTokenTreeParenNode, DelimTokenTreeBracketNode, DelimTokenTreeBraceNode, FieldPatternShorthandNode, FieldPatternNamedNode, MacroDefinitionParenNode, MacroDefinitionBracketNode, MacroDefinitionBraceNode, RangePatternUpperBoundedNode, RangePatternBoundedNode, RangePatternLowerBoundedNode, StructItemBraceNode, StructItemTupleNode, StructItemUnitNode, AttributedFieldDeclarationNode, AttributedEnumVariantNode, AttributedParameterNode, ArgumentNode, AttributedOrderedFieldNode, TypeArgumentNode, MatchBlockArmsNode, ParenthesizedTraitBoundNode, WildcardPatternNode, ParenthesizedPatternNode, OrPatternListNode, OrPatternPrefixNode, TuplePatternElementsNode, ArrayExpressionSemiNode, ArrayExpressionListNode, AttributedTypeParameterNode, FloatLiteralNode, StringContentNode, RawStringLiteralContentNode, OuterDocCommentMarkerNode, InnerDocCommentMarkerNode, RawStringLiteralStartNode, RawStringLiteralEndNode, DocCommentNode, BlockCommentContentNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, TraitInterfaceDeclarationBodyNode, ExtensionDeclarationBodyNode, ReceiverParameterDeclarationNode, AttributedParameterReceiverNode, ParametersElementsReceiverNode, ParametersElementsReceiverGroupNode, ErrorSentinelNode, QualifiedIdentifierNode, ClosureParameterNode, SemiNode, EqGtNode, ColonNode, DollarNode, LparenNode, RparenNode, PlusNode, StarNode, QmarkNode, BlockKeywordNode, ExprKeywordNode, Expr2021KeywordNode, IdentKeywordNode, ItemKeywordNode, LifetimeKeywordNode, LiteralKeywordNode, MetaKeywordNode, PatKeywordNode, PatParamKeywordNode, PathKeywordNode, StmtKeywordNode, TtKeywordNode, TyKeywordNode, VisKeywordNode, PoundNode, LbrackNode, RbrackNode, BangNode, LbraceNode, RbraceNode, UnionKeywordNode, EnumKeywordNode, EqNode, ExternKeywordNode, AsKeywordNode, ConstKeywordNode, StaticKeywordNode, RefKeywordNode, TypeKeywordNode, DefaultKeywordNode, AsyncKeywordNode, UnsafeKeywordNode, FnKeywordNode, DashGtNode, WhereKeywordNode, ForKeywordNode, ImplKeywordNode, TraitKeywordNode, LtNode, GtNode, LetKeywordNode, ElseKeywordNode, UseKeywordNode, ColonColonNode, AmpNode, DotDotDotNode, SquoteNode, DynKeywordNode, DashNode, AmpAmpNode, PipePipeNode, PipeNode, CaretNode, EqEqNode, BangEqNode, LtEqNode, GtEqNode, LtLtNode, GtGtNode, SlashNode, PercentNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, PercentEqNode, AmpEqNode, PipeEqNode, CaretEqNode, LtLtEqNode, GtGtEqNode, ReturnKeywordNode, YieldKeywordNode, DotDotNode, IfKeywordNode, MatchKeywordNode, CommaNode, WhileKeywordNode, LoopKeywordNode, InKeywordNode, BreakKeywordNode, ContinueKeywordNode, DotNode, AwaitKeywordNode, MoveKeywordNode, GenKeywordNode, TryKeywordNode, AtNode, StringCloseNode, TrueKeywordNode, FalseKeywordNode, SlashSlashNode, SlashStarNode, StarSlashNode, U8KeywordNode, I8KeywordNode, U16KeywordNode, I16KeywordNode, U32KeywordNode, I32KeywordNode, U64KeywordNode, I64KeywordNode, U128KeywordNode, I128KeywordNode, IsizeKeywordNode, UsizeKeywordNode, F32KeywordNode, F64KeywordNode, BoolKeywordNode, StrKeywordNode, CharKeywordNode, UnderscoreNode, DotDotEqNode, ModKeywordNode, PubKeywordNode, StructKeywordNode, RawKeywordNode, MacroRulesBangNode, TriviaNode);
+::sittir_core::grammar_nodes!(TriviaNode; AnyNode, StatementNode, DeclarationStatementNode, MacroDefinitionNode, TokenTreePatternNode, TokenTreeNode, ModItemNode, ForeignModItemNode, StructItemNode, TypeNode, FunctionTypeNode, PointerTypeNode, ExpressionNode, DelimTokenTreeNode, RangeExpressionNode, ReferenceExpressionNode, ArrayExpressionNode, ClosureExpressionNode, PatternNode, RangePatternNode, OrPatternNode, LiteralPatternNode, IntegerLiteralNode, CharLiteralNode, PatternNoTopAltNode, CharLiteralEscapedNode, BoundTypeNode, PatternWithoutRangeNode, DeclarationStatementTraitItemNode, DeclarationStatementImplItemNode, ExpressionStatementContentNodeSlot, TokenRepetitionPatternTokenPatternsNodeSlot, TokenRepetitionPatternOperatorNodeSlot, TokenRepetitionTokensNodeSlot, NonSpecialTokenContentNodeSlot, AttributePathNodeSlot, EnumVariantBodyNodeSlot, ExternCrateDeclarationNameNodeSlot, WherePredicateLeftNodeSlot, ImplItemTraitNodeSlot, TraitBoundsBoundsNodeSlot, HigherRankedTraitBoundTypeNodeSlot, ConstParameterDefaultNodeSlot, UseDeclarationArgumentNodeSlot, ParametersElementsNodeSlot, VisibilityModifierContentNodeSlot, GenericFunctionFunctionNodeSlot, GenericTypeTypeNodeSlot, GenericTypeWithTurbofishTypeNodeSlot, MacroInvocationCalleeNodeSlot, UnaryExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, CompoundAssignmentExprOperatorNodeSlot, CallExpressionFunctionNodeSlot, StructExpressionTypeNodeSlot, FieldInitializerNameNodeSlot, IfExpressionConditionNodeSlot, LetChainLeftNodeSlot, LetChainRightNodeSlot, ElseClauseBodyNodeSlot, LastMatchArmAttributesNodeSlot, LastMatchArmTrailingCommaNodeSlot, ClosureParametersParametersNodeSlot, TupleStructPatternTypeNodeSlot, StructPatternTypeNodeSlot, MutPatternPatternNodeSlot, RefPatternPatternNodeSlot, NegativeLiteralValueNodeSlot, StringLiteralElementsNodeSlot, LineCommentContentNodeSlot, BlockCommentContentNodeSlot, UseBoundsElementsItemNodeSlot, FieldInitializerListElementsItemNodeSlot, StructPatternElementsItemNodeSlot, DynamicTypeElementsItemNodeSlot, ArrayExpressionListElementsItemNodeSlot, ClosureExpressionExprBodyNodeSlot, ImplItemPositiveClauseTraitNodeSlot, VisibilityModifierPubScopeContentNodeSlot, RangeExpressionBoundedOperatorNodeSlot, MatchArmBlockEndingBodyNodeSlot, DelimTokenTreeParenDelimTokensNodeSlot, RangePatternUpperBoundedEndNodeSlot, RangePatternUpperBoundedOperatorNodeSlot, RangePatternBoundedOperatorNodeSlot, AttributedParameterContentNodeSlot, TypeArgumentContentNodeSlot, MatchBlockArmsArmsNodeSlot, ParenthesizedTraitBoundTypeNodeSlot, OrPatternListLeadingVertNodeSlot, AttributedTypeParameterContentNodeSlot, AttributedParameterReceiverContentNodeSlot, QualifiedIdentifierQualifierNodeSlot, QualifiedIdentifierNameNodeSlot, SourceFileNode, EmptyStatementNode, ExpressionStatementNode, MacroRuleNode, TokenBindingPatternNode, TokenRepetitionPatternNode, TokenRepetitionPatternTextNode, FragmentSpecifierEnum, TokenRepetitionNode, NonSpecialTokenNode, AttributeItemNode, InnerAttributeItemNode, AttributeNode, DeclarationListNode, UnionItemNode, EnumItemNode, EnumVariantListNode, EnumVariantNode, FieldDeclarationListNode, FieldDeclarationNode, OrderedFieldDeclarationListNode, ExternCrateDeclarationNode, ConstItemNode, StaticItemNode, TypeItemNode, FunctionItemNode, FunctionSignatureItemNode, WhereClauseNode, WherePredicateNode, ImplItemNode, TraitItemNode, AssociatedTypeNode, TraitBoundsNode, HigherRankedTraitBoundNode, RemovedTraitBoundNode, TypeParametersNode, ConstParameterNode, TypeParameterNode, LifetimeParameterNode, LetDeclarationNode, UseDeclarationNode, ScopedUseListNode, UseListNode, UseAsClauseNode, UseWildcardNode, ParametersNode, SelfParameterNode, VariadicParameterNode, ParameterNode, ExternModifierNode, VisibilityModifierNode, BracketedTypeNode, LifetimeNode, ArrayTypeNode, TupleTypeNode, UnitTypeNode, GenericFunctionNode, GenericTypeNode, GenericTypeWithTurbofishNode, BoundedTypeNode, UseBoundsNode, TypeArgumentsNode, TypeBindingNode, ReferenceTypeNode, NeverTypeNode, AbstractTypeNode, DynamicTypeNode, MutableSpecifierNode, MacroInvocationNode, UnaryExpressionNode, TryExpressionNode, BinaryExpressionNode, AssignmentExpressionNode, CompoundAssignmentExprNode, TypeCastExpressionNode, ReturnExpressionNode, YieldExpressionNode, CallExpressionNode, ArgumentsNode, ParenthesizedExpressionNode, TupleExpressionNode, UnitExpressionNode, StructExpressionNode, FieldInitializerListNode, ShorthandFieldInitializerNode, FieldInitializerNode, BaseFieldInitializerNode, IfExpressionNode, LetConditionNode, LetChainNode, ElseClauseNode, MatchExpressionNode, MatchBlockNode, LastMatchArmNode, MatchPatternNode, WhileExpressionNode, LoopExpressionNode, ForExpressionNode, ConstBlockNode, ClosureParametersNode, LabelNode, BreakExpressionNode, ContinueExpressionNode, IndexExpressionNode, AwaitExpressionNode, FieldExpressionNode, UnsafeBlockNode, AsyncBlockNode, GenBlockNode, TryBlockNode, BlockNode, GenericPatternNode, TuplePatternNode, SlicePatternNode, TupleStructPatternNode, StructPatternNode, RemainingFieldPatternNode, MutPatternNode, RefPatternNode, CapturedPatternNode, ReferencePatternNode, NegativeLiteralNode, StringLiteralNode, StringOpenNode, RawStringLiteralNode, BooleanLiteralEnum, LineCommentNode, InnerLineDocCommentMarkerNode, OuterLineDocCommentMarkerNode, BlockCommentNode, IdentifierNode, ShebangNode, Self_Node, SuperNode, CrateNode, MetavariableNode, PrimitiveTypeEnum, MacroRulesNode, EnumVariantListElementsNode, FieldDeclarationListElementsNode, OrderedFieldDeclarationListElementsNode, WherePredicatesNode, TypeParametersElementsNode, UseClausesNode, ParametersElementsNode, UseBoundsElementsNode, TypeArgumentsElementsNode, ArgumentsElementsNode, FieldInitializerListElementsNode, PatternsNode, StructPatternElementsNode, UseWildcardGroupNode, OrPatternElementsNode, DynamicTypeElementsNode, AbstractTypeElementsNode, BoundedTypeElementsNode, ParenthesizedTypeNode, TupleTypeElementsNode, TokenTreePunctuationEnum, TokenKeywordsEnum, _RangeExpressionUnboundedNode, AttributedElementNode, ArrayExpressionListElementsNode, TupleExpressionElementsNode, ImplItemUnsafeMarkerNode, IntegerLiteralDecimalNode, IntegerLiteralHexNode, IntegerLiteralBinaryNode, IntegerLiteralOctalNode, CharLiteralPlainNode, CharLiteralEmptyNode, CharLiteralEscapedSimpleNode, CharLiteralEscapedUnicodeFixedNode, CharLiteralEscapedUnicodeBracedNode, CharLiteralEscapedHexNode, EscapeSequenceSimpleNode, EscapeSequenceUnicodeFixedNode, EscapeSequenceUnicodeBracedNode, EscapeSequenceHexNode, AttributeInputNode, ClosureExpressionBlockNode, ClosureExpressionExprNode, ReferenceExpressionRawConstNode, ReferenceExpressionRawMutNode, ReferenceExpressionMutNode, ReferenceExpressionBareNode, ImplItemPositiveClauseNode, ImplItemNegativeClauseNode, VisibilityModifierPubScopeInPathNode, VisibilityModifierPubScopeNode, VisibilityModifierPubNode, FunctionTypeTraitFormNode, FunctionTypeFnFormNode, ModItemExternalNode, ModItemInlineNode, PointerTypeConstNode, PointerTypeMutNode, RangeExpressionBoundedNode, RangeExpressionLowerBoundedNode, RangeExpressionUpperBoundedNode, RangeExpressionUnboundedNode, ExpressionStatementWithSemiNode, ForeignModItemSemiNode, ForeignModItemBodyNode, MatchArmWithCommaNode, MatchArmBlockEndingNode, LineCommentExtraSlashesNode, LineCommentDocOuterNode, LineCommentDocInnerNode, LineCommentRegularNode, BlockCommentDocOuterNode, BlockCommentDocInnerNode, BlockCommentRegularNode, TokenTreePatternParenNode, TokenTreePatternBracketNode, TokenTreePatternBraceNode, TokenTreeParenNode, TokenTreeBracketNode, TokenTreeBraceNode, DelimTokenTreeParenNode, DelimTokenTreeBracketNode, DelimTokenTreeBraceNode, FieldPatternShorthandNode, FieldPatternNamedNode, MacroDefinitionParenNode, MacroDefinitionBracketNode, MacroDefinitionBraceNode, RangePatternUpperBoundedNode, RangePatternBoundedNode, RangePatternLowerBoundedNode, StructItemBraceNode, StructItemTupleNode, StructItemUnitNode, AttributedFieldDeclarationNode, AttributedEnumVariantNode, AttributedParameterNode, ArgumentNode, AttributedOrderedFieldNode, TypeArgumentNode, MatchBlockArmsNode, ParenthesizedTraitBoundNode, WildcardPatternNode, ParenthesizedPatternNode, OrPatternListNode, OrPatternPrefixNode, TuplePatternElementsNode, ArrayExpressionSemiNode, ArrayExpressionListNode, AttributedTypeParameterNode, FloatLiteralNode, StringContentNode, RawStringLiteralContentNode, OuterDocCommentMarkerNode, InnerDocCommentMarkerNode, RawStringLiteralStartNode, RawStringLiteralEndNode, DocCommentNode, BlockCommentContentNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, TraitInterfaceDeclarationBodyNode, ExtensionDeclarationBodyNode, ReceiverParameterDeclarationNode, AttributedParameterReceiverNode, ParametersElementsReceiverNode, ParametersElementsReceiverGroupNode, ErrorSentinelNode, QualifiedIdentifierNode, ClosureParameterNode, SemiNode, EqGtNode, ColonNode, DollarNode, LparenNode, RparenNode, PlusNode, StarNode, QmarkNode, BlockKeywordNode, ExprKeywordNode, Expr2021KeywordNode, IdentKeywordNode, ItemKeywordNode, LifetimeKeywordNode, LiteralKeywordNode, MetaKeywordNode, PatKeywordNode, PatParamKeywordNode, PathKeywordNode, StmtKeywordNode, TtKeywordNode, TyKeywordNode, VisKeywordNode, PoundNode, LbrackNode, RbrackNode, BangNode, LbraceNode, RbraceNode, UnionKeywordNode, EnumKeywordNode, EqNode, ExternKeywordNode, AsKeywordNode, ConstKeywordNode, StaticKeywordNode, RefKeywordNode, TypeKeywordNode, DefaultKeywordNode, AsyncKeywordNode, UnsafeKeywordNode, FnKeywordNode, DashGtNode, WhereKeywordNode, ForKeywordNode, ImplKeywordNode, TraitKeywordNode, LtNode, GtNode, LetKeywordNode, ElseKeywordNode, UseKeywordNode, ColonColonNode, AmpNode, DotDotDotNode, SquoteNode, DynKeywordNode, DashNode, AmpAmpNode, PipePipeNode, PipeNode, CaretNode, EqEqNode, BangEqNode, LtEqNode, GtEqNode, LtLtNode, GtGtNode, SlashNode, PercentNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, PercentEqNode, AmpEqNode, PipeEqNode, CaretEqNode, LtLtEqNode, GtGtEqNode, ReturnKeywordNode, YieldKeywordNode, DotDotNode, IfKeywordNode, MatchKeywordNode, CommaNode, WhileKeywordNode, LoopKeywordNode, InKeywordNode, BreakKeywordNode, ContinueKeywordNode, DotNode, AwaitKeywordNode, MoveKeywordNode, GenKeywordNode, TryKeywordNode, AtNode, StringCloseNode, TrueKeywordNode, FalseKeywordNode, SlashSlashNode, SlashStarNode, StarSlashNode, U8KeywordNode, I8KeywordNode, U16KeywordNode, I16KeywordNode, U32KeywordNode, I32KeywordNode, U64KeywordNode, I64KeywordNode, U128KeywordNode, I128KeywordNode, IsizeKeywordNode, UsizeKeywordNode, F32KeywordNode, F64KeywordNode, BoolKeywordNode, StrKeywordNode, CharKeywordNode, UnderscoreNode, DotDotEqNode, ModKeywordNode, PubKeywordNode, StructKeywordNode, RawKeywordNode, MacroRulesBangNode, TriviaNode);
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AbstractTypeElementsNode>() == 48, "AbstractTypeElementsNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -53424,13 +53424,13 @@ const _: () = assert!(::core::mem::size_of::<GenericFunctionNode>() == 120, "Gen
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<GenericPatternNode>() == 120, "GenericPatternNode is not the 120 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<GenericTypeNameNodeSlot>() == 104, "GenericTypeNameNodeSlot is not the 104 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<GenericTypeNode>() == 120, "GenericTypeNode is not the 120 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<GenericTypeWithTurbofishNameNodeSlot>() == 104, "GenericTypeWithTurbofishNameNodeSlot is not the 104 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<GenericTypeTypeNodeSlot>() == 104, "GenericTypeTypeNodeSlot is not the 104 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<GenericTypeWithTurbofishNode>() == 120, "GenericTypeWithTurbofishNode is not the 120 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<GenericTypeWithTurbofishTypeNodeSlot>() == 104, "GenericTypeWithTurbofishTypeNodeSlot is not the 104 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<GtEqNode>() == 0, "GtEqNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

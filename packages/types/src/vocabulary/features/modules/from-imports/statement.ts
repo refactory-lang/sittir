@@ -3,10 +3,10 @@ import type { SubKindOf, Under } from '../../../utils.ts';
 import type * as V from '../../../index.ts';
 export namespace Statement {
 	export namespace Import {
-		export interface From<G extends GrammarMap, K extends Under<'statement.import.from'> = 'statement.import.from'> extends SubKindOf<V.Statement.Import<G, K>> {
+		export interface From<G extends GrammarMap, K extends Under<'statement.import.from'> = 'statement.import.from'> extends SubKindOf<V.Statement.Import<G, K>, 'module'> {
 			// claimed by p
 			readonly $path: K;
-			readonly moduleName: Slot<G, K, 'moduleName', V.Clause.Import.Relative<G> | V.Identifier.Qualified<G>>;
+			readonly module: Slot<G, K, 'module', V.Clause.Import.Relative<G> | V.Identifier.Qualified<G>>;
 		}
 		export interface Future<G extends GrammarMap, K extends Under<'statement.import.future'> = 'statement.import.future'> extends SubKindOf<V.Statement.Import<G, K>> {
 			// claimed by p

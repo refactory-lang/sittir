@@ -175,11 +175,11 @@ export const querySlots: QuerySlots = Object.freeze({
 	137: [['dots', 0, '.', '_dot', 3]],
 	138: [
 		['level', 0, undefined, '_level'],
-		['name', 1, undefined, '_name']
+		['module', 1, undefined, '_module']
 	],
 	139: [['content', 0, undefined, '_content']],
 	140: [
-		['moduleName', 0, undefined, '_module_name'],
+		['module', 0, undefined, '_module'],
 		['content', 1, undefined, '_content']
 	],
 	141: [['names', 0, undefined, '_name']],
@@ -403,7 +403,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	230: [['content', 0, undefined, '_content']],
 	231: [['type', 0, undefined, '_type']],
 	232: [
-		['name', 0, undefined, '_name'],
+		['type', 0, undefined, '_type'],
 		['typeParameter', 1, undefined, '_type_parameter']
 	],
 	233: [['types', 0, undefined, '_types']],
@@ -831,13 +831,13 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_level', 'level']],
 		single: [
 			['_level', 'RelativeImport.level'],
-			['_name', 'RelativeImport.name']
+			['_module', 'RelativeImport.module']
 		],
 		nodeOnly: [
 			['_level', 'RelativeImport.level', 'a built ImportPrefix', [137]],
-			['_name', 'RelativeImport.name', 'a built DottedName', [187]]
+			['_module', 'RelativeImport.module', 'a built DottedName', [187]]
 		],
-		config: ['level', 'name']
+		config: ['level', 'module']
 	},
 	139: {
 		kind: 'future_import_statement',
@@ -851,18 +851,18 @@ export const structure: StructureTable = Object.freeze({
 	140: {
 		kind: 'import_from_statement',
 		required: [
-			['_module_name', 'moduleName'],
+			['_module', 'module'],
 			['_content', 'content']
 		],
 		single: [
-			['_module_name', 'ImportFromStatement.moduleName'],
+			['_module', 'ImportFromStatement.module'],
 			['_content', 'ImportFromStatement.content']
 		],
 		nodeOnly: [
-			['_module_name', 'ImportFromStatement.moduleName', 'a built RelativeImport / DottedName', [138, 187]],
+			['_module', 'ImportFromStatement.module', 'a built RelativeImport / DottedName', [138, 187]],
 			['_content', 'ImportFromStatement.content', 'a built ImportList / ParenthesizedImportList', [141, 143, 301]]
 		],
-		config: ['moduleName', 'content']
+		config: ['module', 'content']
 	},
 	141: {
 		kind: 'import_list',
@@ -1960,15 +1960,15 @@ export const structure: StructureTable = Object.freeze({
 	232: {
 		kind: 'generic_type',
 		required: [
-			['_name', 'name'],
+			['_type', 'type'],
 			['_type_parameter', 'typeParameter']
 		],
 		single: [
-			['_name', 'GenericType.name'],
+			['_type', 'GenericType.type'],
 			['_type_parameter', 'GenericType.typeParameter']
 		],
 		nodeOnly: [
-			['_name', 'GenericType.name', 'buildIdentifier(\u2026)', [1]],
+			['_type', 'GenericType.type', 'buildIdentifier(\u2026)', [1]],
 			['_type_parameter', 'GenericType.typeParameter', 'a built TypeParameter', [180]]
 		],
 		hoisted: [
@@ -1979,7 +1979,7 @@ export const structure: StructureTable = Object.freeze({
 				[180, 230, 231, 232, 233, 234, 235, 267, 318]
 			]
 		],
-		config: ['name', 'typeParameter']
+		config: ['type', 'typeParameter']
 	},
 	233: {
 		kind: 'union_type',

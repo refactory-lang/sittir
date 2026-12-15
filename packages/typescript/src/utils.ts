@@ -411,7 +411,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	313: [
 		['name', 0, undefined, '_name'],
-		['value', 1, undefined, '_value'],
+		['path', 1, undefined, '_path'],
 		['terminator', 2, undefined, '_terminator']
 	],
 	314: [
@@ -491,11 +491,11 @@ export const querySlots: QuerySlots = Object.freeze({
 		['alternative', 3, undefined, '_alternative']
 	],
 	341: [
-		['name', 0, undefined, '_name'],
+		['type', 0, undefined, '_type'],
 		['typeArguments', 1, undefined, '_type_arguments']
 	],
 	342: [
-		['name', 0, undefined, '_name'],
+		['parameter', 0, undefined, '_parameter'],
 		['type', 1, undefined, '_type']
 	],
 	343: [['typePredicate', 0, undefined, '_type_predicate']],
@@ -2322,18 +2322,18 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'import_alias',
 		required: [
 			['_name', 'name'],
-			['_value', 'value']
+			['_path', 'path']
 		],
 		single: [
 			['_name', 'ImportAlias.name'],
-			['_value', 'ImportAlias.value']
+			['_path', 'ImportAlias.path']
 		],
 		nodeOnly: [
 			['_name', 'ImportAlias.name', 'buildIdentifier(\u2026)', [1]],
-			['_value', 'ImportAlias.value', 'buildIdentifier(\u2026)', [1, 240]]
+			['_path', 'ImportAlias.path', 'buildIdentifier(\u2026)', [1, 240]]
 		],
 		kindIds: [['_terminator', 'ImportAlias.terminator', [19, 171]]],
-		config: ['name', 'value', 'terminator'],
+		config: ['name', 'path', 'terminator'],
 		options: ['terminator']
 	},
 	315: {
@@ -2622,35 +2622,35 @@ export const structure: StructureTable = Object.freeze({
 	341: {
 		kind: 'generic_type',
 		required: [
-			['_name', 'name'],
+			['_type', 'type'],
 			['_type_arguments', 'typeArguments']
 		],
 		single: [
-			['_name', 'GenericType.name'],
+			['_type', 'GenericType.type'],
 			['_type_arguments', 'GenericType.typeArguments']
 		],
 		nodeOnly: [
-			['_name', 'GenericType.name', 'buildIdentifier(\u2026)', [1, 240]],
+			['_type', 'GenericType.type', 'buildIdentifier(\u2026)', [1, 240]],
 			['_type_arguments', 'GenericType.typeArguments', 'a built TypeArguments', [354]]
 		],
 		hoisted: [['typeArguments', 'GenericType.typeArguments', 'a built TypeArguments', [329, 354, 377]]],
-		config: ['name', 'typeArguments']
+		config: ['type', 'typeArguments']
 	},
 	342: {
 		kind: 'type_predicate',
 		required: [
-			['_name', 'name'],
+			['_parameter', 'parameter'],
 			['_type', 'type']
 		],
 		single: [
-			['_name', 'TypePredicate.name'],
+			['_parameter', 'TypePredicate.parameter'],
 			['_type', 'TypePredicate.type']
 		],
 		nodeOnly: [
-			['_name', 'TypePredicate.name', 'buildIdentifier(\u2026)', [1, 275, 353]],
+			['_parameter', 'TypePredicate.parameter', 'buildIdentifier(\u2026)', [1, 275, 353]],
 			['_type', 'TypePredicate.type', 'a built Type', [329]]
 		],
-		config: ['name', 'type']
+		config: ['parameter', 'type']
 	},
 	343: {
 		kind: 'type_predicate_annotation',

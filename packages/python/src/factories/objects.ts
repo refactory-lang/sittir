@@ -577,22 +577,22 @@ export function objectImportPrefix$with$dots(this: WithMembers, ...args: unknown
 
 export function buildRelativeImport<
 	LevelSlot extends T.RelativeImport.Config['level'],
-	NameSlot extends T.RelativeImport.Config['name']
->(config: RefusingConfig<T.RelativeImport.Config, { level: LevelSlot; name: NameSlot }>): T.RelativeImport.Bound;
+	ModuleSlot extends T.RelativeImport.Config['module']
+>(config: RefusingConfig<T.RelativeImport.Config, { level: LevelSlot; module: ModuleSlot }>): T.RelativeImport.Bound;
 export function buildRelativeImport(config: T.RelativeImport.Config): T.RelativeImport.Bound {
 	currentHandle()?.admit?.(TSKindId.RelativeImport, [config]);
 	const _level = config.level;
-	const _name = config.name;
+	const _module = config.module;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'relative_import', { level: _level, name: _name });
+	if (handle !== undefined) admitChildren(handle, 'relative_import', { level: _level, module: _module });
 	const node = {
 		$type: TSKindId.RelativeImport as const,
 		_level,
-		_name,
+		_module,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		level: objectRelativeImport$level,
-		name: objectRelativeImport$name,
+		module: objectRelativeImport$module,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -605,7 +605,7 @@ export function buildRelativeImport(config: T.RelativeImport.Config): T.Relative
 		[WITH]: buildRelativeImport$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { level: objectRelativeImport$with$level, name: objectRelativeImport$with$name, [RECEIVER]: node };
+	node.$with = { level: objectRelativeImport$with$level, module: objectRelativeImport$with$module, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.RelativeImport.Bound;
 }
@@ -618,9 +618,9 @@ function buildRelativeImport$with(node: Held, setter: string, args: readonly unk
 			return applySetter(args, (value: Admit<T.ImportPrefix>) =>
 				rebuilt(node, handle, () => buildRelativeImport({ ...config, level: value }))
 			);
-		case 'name':
+		case 'module':
 			return applySetter(args, (value?: Admit<T.DottedName>) =>
-				rebuilt(node, handle, () => buildRelativeImport({ ...config, name: value }))
+				rebuilt(node, handle, () => buildRelativeImport({ ...config, module: value }))
 			);
 	}
 	throw new Error(`relative_import has no $with.${setter}`);
@@ -628,14 +628,14 @@ function buildRelativeImport$with(node: Held, setter: string, args: readonly unk
 export function objectRelativeImport$level(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_level');
 }
-export function objectRelativeImport$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
+export function objectRelativeImport$module(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_module');
 }
 export function objectRelativeImport$with$level(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'level', args);
 }
-export function objectRelativeImport$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
+export function objectRelativeImport$with$module(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'module', args);
 }
 
 export function buildFutureImportStatement<V extends Admit<T.ImportList | T.ParenthesizedImportList>>(
@@ -687,25 +687,24 @@ export function objectFutureImportStatement$with$content(this: WithMembers, ...a
 }
 
 export function buildImportFromStatement<
-	ModuleNameSlot extends T.ImportFromStatement.Config['moduleName'],
+	ModuleSlot extends T.ImportFromStatement.Config['module'],
 	ContentSlot extends T.ImportFromStatement.Config['content']
 >(
-	config: RefusingConfig<T.ImportFromStatement.Config, { moduleName: ModuleNameSlot; content: ContentSlot }>
+	config: RefusingConfig<T.ImportFromStatement.Config, { module: ModuleSlot; content: ContentSlot }>
 ): T.ImportFromStatement.Bound;
 export function buildImportFromStatement(config: T.ImportFromStatement.Config): T.ImportFromStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportFromStatement, [config]);
-	const _module_name = config.moduleName;
+	const _module = config.module;
 	const _content = kindIdStorage<NonNullable<T.ImportFromStatement['_content']>>(config.content);
 	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'import_from_statement', { moduleName: _module_name, content: _content });
+	if (handle !== undefined) admitChildren(handle, 'import_from_statement', { module: _module, content: _content });
 	const node = {
 		$type: TSKindId.ImportFromStatement as const,
-		_module_name,
+		_module,
 		_content,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		moduleName: objectImportFromStatement$moduleName,
+		module: objectImportFromStatement$module,
 		content: objectImportFromStatement$content,
 		$render: objectRender,
 		toString: handleToString,
@@ -720,7 +719,7 @@ export function buildImportFromStatement(config: T.ImportFromStatement.Config): 
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		moduleName: objectImportFromStatement$with$moduleName,
+		module: objectImportFromStatement$with$module,
 		content: objectImportFromStatement$with$content,
 		[RECEIVER]: node
 	};
@@ -732,9 +731,9 @@ function buildImportFromStatement$with(node: Held, setter: string, args: readonl
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.ImportFromStatement.Config;
 	switch (setter) {
-		case 'moduleName':
+		case 'module':
 			return applySetter(args, (value: Admit<T.RelativeImport | T.DottedName>) =>
-				rebuilt(node, handle, () => buildImportFromStatement({ ...config, moduleName: value }))
+				rebuilt(node, handle, () => buildImportFromStatement({ ...config, module: value }))
 			);
 		case 'content':
 			return applySetter(args, (value: Admit<NonNullable<T.ImportFromStatement.Config>['content']>) =>
@@ -743,14 +742,14 @@ function buildImportFromStatement$with(node: Held, setter: string, args: readonl
 	}
 	throw new Error(`import_from_statement has no $with.${setter}`);
 }
-export function objectImportFromStatement$moduleName(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_module_name');
+export function objectImportFromStatement$module(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_module');
 }
 export function objectImportFromStatement$content(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_content');
 }
-export function objectImportFromStatement$with$moduleName(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'moduleName', args);
+export function objectImportFromStatement$with$module(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'module', args);
 }
 export function objectImportFromStatement$with$content(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'content', args);
@@ -6978,14 +6977,14 @@ export function objectSplatType$with$type(this: WithMembers, ...args: unknown[])
 }
 
 export function buildGenericType<
-	NameSlot extends T.GenericType.Config['name'],
+	TypeSlot extends T.GenericType.Config['type'],
 	TypeParameterSlot extends T.GenericType.Config['typeParameter']
 >(
-	config: RefusingConfig<T.GenericType.Config, { name: NameSlot; typeParameter: TypeParameterSlot }>
+	config: RefusingConfig<T.GenericType.Config, { type: TypeSlot; typeParameter: TypeParameterSlot }>
 ): T.GenericType.Bound;
 export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericType, [config]);
-	const _name = config.name;
+	const _type = config.type;
 	const _type_parameter = wrapHoisted(
 		config.typeParameter,
 		(v: readonly never[]) =>
@@ -6997,14 +6996,14 @@ export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bo
 		TSKindId.TypeParameter
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'generic_type', { name: _name, typeParameter: _type_parameter });
+	if (handle !== undefined) admitChildren(handle, 'generic_type', { type: _type, typeParameter: _type_parameter });
 	const node = {
 		$type: TSKindId.GenericType as const,
-		_name,
+		_type,
 		_type_parameter,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		name: objectGenericType$name,
+		type: objectGenericType$type,
 		typeParameter: objectGenericType$typeParameter,
 		$render: objectRender,
 		toString: handleToString,
@@ -7019,7 +7018,7 @@ export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bo
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		name: objectGenericType$with$name,
+		type: objectGenericType$with$type,
 		typeParameter: objectGenericType$with$typeParameter,
 		[RECEIVER]: node
 	};
@@ -7031,9 +7030,9 @@ function buildGenericType$with(node: Held, setter: string, args: readonly unknow
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.GenericType.Config;
 	switch (setter) {
-		case 'name':
+		case 'type':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildGenericType({ ...config, name: value }))
+				rebuilt(node, handle, () => buildGenericType({ ...config, type: value }))
 			);
 		case 'typeParameter':
 			return hoistedWith(
@@ -7063,8 +7062,8 @@ function buildGenericType$with(node: Held, setter: string, args: readonly unknow
 	}
 	throw new Error(`generic_type has no $with.${setter}`);
 }
-export function objectGenericType$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
+export function objectGenericType$type(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_type');
 }
 const objectGenericType$typeParameter$hops: readonly HoistHop[] = [
 	objectHop('types', '_types', false),
@@ -7074,8 +7073,8 @@ const objectGenericType$typeParameter$hops: readonly HoistHop[] = [
 export function objectGenericType$typeParameter(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return hoistRead(objectSlot(this, '_type_parameter'), objectGenericType$typeParameter$hops, true);
 }
-export function objectGenericType$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
+export function objectGenericType$with$type(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'type', args);
 }
 export function objectGenericType$with$typeParameter(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'typeParameter', args);

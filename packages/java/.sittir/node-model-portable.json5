@@ -3194,7 +3194,7 @@
       ],
       "slots": [
         {
-          "name": "content",
+          "name": "type",
           "route": "slot",
           "slot": "content",
           "path": [

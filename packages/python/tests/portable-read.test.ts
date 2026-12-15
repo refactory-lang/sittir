@@ -216,7 +216,7 @@ describe('the portable read', () => {
 		expect(typeOf('x: Optional[int] = 1')).toEqual({ $path: 'type.nullable', type: 'int' });
 		expect(roundTrip('x: Optional[int] = 1')).toBe('x: Optional[int] = 1\n');
 		expect(String(runtime.engine.render(runtime.build({ $path: 'type.nullable', type: 'int' }) as never))).toBe('Optional[int]');
-		expect(typeOf('x: List[int] = 1')).toEqual({ $path: 'type.generic', name: 'List', typeArguments: ['int'] });
+		expect(typeOf('x: List[int] = 1')).toEqual({ $path: 'type.generic', type: 'List', typeArguments: ['int'] });
 	});
 
 	it('reads an unpacked generic type argument as the rest type of the generic, and an unpacked name as the rest type of the name', () => {
@@ -224,12 +224,12 @@ describe('the portable read', () => {
 		const unpacked = (type: unknown) => ({ $path: 'type.rest', type });
 		expect(typeOf('x: tuple[int, *tuple[str, ...]]')).toEqual({
 			$path: 'type.generic',
-			name: 'tuple',
-			typeArguments: ['int', unpacked({ $path: 'type.generic', name: 'tuple', typeArguments: ['str', { $path: 'literal.ellipsis' }] })]
+			type: 'tuple',
+			typeArguments: ['int', unpacked({ $path: 'type.generic', type: 'tuple', typeArguments: ['str', { $path: 'literal.ellipsis' }] })]
 		});
-		expect(typeOf('x: tuple[str, *Ts]')).toEqual({ $path: 'type.generic', name: 'tuple', typeArguments: ['str', unpacked('Ts')] });
+		expect(typeOf('x: tuple[str, *Ts]')).toEqual({ $path: 'type.generic', type: 'tuple', typeArguments: ['str', unpacked('Ts')] });
 		const parameter = (((firstOf('def f(*args: *tuple[int, ...]):\n    pass\n') as Read).parameters as readonly Read[])[0] as Read).type;
-		expect(parameter).toEqual(unpacked({ $path: 'type.generic', name: 'tuple', typeArguments: ['int', { $path: 'literal.ellipsis' }] }));
+		expect(parameter).toEqual(unpacked({ $path: 'type.generic', type: 'tuple', typeArguments: ['int', { $path: 'literal.ellipsis' }] }));
 		for (const source of ['x: tuple[int, *tuple[str, ...]]\n', 'x: tuple[str, *Ts]\n', 'def f(*args: *tuple[int, ...]):\n    pass\n', 'def f(*args: *Ts):\n    pass\n'])
 			expect(roundTrip(source)).toBe(source);
 	});

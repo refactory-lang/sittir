@@ -9,7 +9,7 @@ export function rebuildPython4spaceGenerated() {
 	}, {
 		quote: "\"\"\"",
 	}))), py.build.simpleStatements(py.build.importFromStatement({
-		moduleName: py.build.dottedName({
+		module: py.build.dottedName({
 			name: py.build.identifier("typing"),
 		}),
 		content: py.build.importList(py.build.dottedName({
@@ -63,7 +63,7 @@ export function rebuildPython4spaceGenerated() {
 			type: py.build.type(py.build.identifier("int")),
 		})),
 		returnType: py.build.type(py.build.genericType({
-			name: py.build.identifier("Optional"),
+			type: py.build.identifier("Optional"),
 			typeParameter: py.build.typeParameter(py.build.type(py.build.identifier("User"))),
 		})),
 		body: py.build.suiteBlock(py.build.forStatement({

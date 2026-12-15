@@ -73,15 +73,15 @@ describe('emitPortableTyped', () => {
 	});
 
 	it("reads an entry's node through its claim's guarantee, narrowing each wrapper it stores at the slot that holds it", () => {
-		const name = /function (ConstItemAsDeclarationConstantPublicRestricted\d+)\$module/.exec(typed.source)?.[1];
+		const name = /function (ConstItemAsDeclarationConstantPublicRestricted\d+)\$path/.exec(typed.source)?.[1];
 		expect(typed.source).toContain(
-			`function ${name}$module(this: Held<T.ConstItem.Parsed>) {\n\treturn read(of(stored<Present<T.VisibilityModifierPubScope.Parsed, { readonly content: [TSKindId.VisibilityModifierPubScopeInPath, {}]; }>>(of(stored<Present<T.VisibilityModifier.Parsed, { readonly content: [TSKindId.VisibilityModifierPub, {}]; }>>(this[low], "_visibility_modifier").content(), TSKindId.VisibilityModifierPub), "_visibility_modifier_pub_scope").content(), TSKindId.VisibilityModifierPubScopeInPath).path());\n}`
+			`function ${name}$path(this: Held<T.ConstItem.Parsed>) {\n\treturn read(of(stored<Present<T.VisibilityModifierPubScope.Parsed, { readonly content: [TSKindId.VisibilityModifierPubScopeInPath, {}]; }>>(of(stored<Present<T.VisibilityModifier.Parsed, { readonly content: [TSKindId.VisibilityModifierPub, {}]; }>>(this[low], "_visibility_modifier").content(), TSKindId.VisibilityModifierPub), "_visibility_modifier_pub_scope").content(), TSKindId.VisibilityModifierPubScopeInPath).path());\n}`
 		);
 	});
 
-	it("writes no route through a kind the claim rules out: a restricted visibility's module reads through the in-path form only", () => {
+	it("writes no route through a kind the claim rules out: a restricted visibility's path reads through the in-path form only", () => {
 		expect(typed.source).toMatch(
-			/function VisibilityModifierPubAsModifierVisibilityPublicRestricted(\d+)\$module\(this: Held<T\.VisibilityModifierPub\.Parsed>\) \{\n\treturn read\(of\(stored<Present<T\.VisibilityModifierPubScope\.Parsed, \{ readonly content: \[TSKindId\.VisibilityModifierPubScopeInPath, \{\}\]; \}>>\(this\[low\], "_visibility_modifier_pub_scope"\)\.content\(\), TSKindId\.VisibilityModifierPubScopeInPath\)\.path\(\)\);\n\}/
+			/function VisibilityModifierPubAsModifierVisibilityPublicRestricted(\d+)\$path\(this: Held<T\.VisibilityModifierPub\.Parsed>\) \{\n\treturn read\(of\(stored<Present<T\.VisibilityModifierPubScope\.Parsed, \{ readonly content: \[TSKindId\.VisibilityModifierPubScopeInPath, \{\}\]; \}>>\(this\[low\], "_visibility_modifier_pub_scope"\)\.content\(\), TSKindId\.VisibilityModifierPubScopeInPath\)\.path\(\)\);\n\}/
 		);
 	});
 

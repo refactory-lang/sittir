@@ -2299,13 +2299,13 @@
       ],
       "slots": [
         {
-          "name": "name",
+          "name": "type",
           "route": "slot",
-          "slot": "name",
+          "slot": "type",
           "path": [
             {
               "owner": "generic_type",
-              "slot": "name"
+              "slot": "type"
             }
           ]
         },

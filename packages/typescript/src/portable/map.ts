@@ -476,6 +476,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -589,7 +590,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.debugger'>
 				| V.Text<TypeScriptMap, 'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.if'>
-				| V.Read<TypeScriptMap, 'statement.import.alias'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -654,6 +654,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -1101,6 +1102,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -1350,6 +1352,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly typeParameters: V.Read<TypeScriptMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
 		};
+		readonly 'declaration.import.alias': {
+			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
+			readonly path:
+				| V.Read<TypeScriptMap, 'identifier'>
+				| V.Text<TypeScriptMap, 'identifier'>
+				| V.Read<TypeScriptMap, 'identifier.qualified'>;
+			readonly $forms: V.Form<'name' | 'path'>;
+		};
 		readonly 'declaration.member.constructor': {
 			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
 			readonly parameters:
@@ -1363,6 +1373,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -1548,6 +1559,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -1733,6 +1745,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -1918,6 +1931,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -5251,6 +5265,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -5629,6 +5644,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -6007,6 +6023,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -6385,6 +6402,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -8655,6 +8673,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -9022,6 +9041,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -9389,6 +9409,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -9756,6 +9777,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -11091,6 +11113,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -11406,6 +11429,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -11721,6 +11745,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -12036,6 +12061,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -15466,6 +15492,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -15649,6 +15676,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -15833,6 +15861,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -16011,6 +16040,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -30527,6 +30557,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -31230,6 +31261,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -34003,6 +34035,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -34638,6 +34671,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -34824,6 +34858,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly declaration:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -34834,11 +34869,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.type_alias'>
 				| V.Read<TypeScriptMap, 'declaration.variable.constant'>
 				| V.Read<TypeScriptMap, 'declaration.variable.reassignable'>
-				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
-				| V.Read<TypeScriptMap, 'statement.import.alias'>;
+				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>;
 			readonly exportClause: V.Read<TypeScriptMap, 'clause.export'> | V.Read<TypeScriptMap, 'clause.export.namespace'>;
+			readonly module: V.Read<TypeScriptMap, 'literal.string'> | T.StringDouble.Parsed | T.StringSingle.Parsed;
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
-			readonly source: V.Read<TypeScriptMap, 'literal.string'> | T.StringDouble.Parsed | T.StringSingle.Parsed;
 			readonly value:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -34970,19 +35004,19 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.UpdateExpressionPrefix.Parsed
 				| T.YieldExpression.Parsed;
 			readonly $forms:
-				| V.Form<'value', 'attributes' | 'declaration' | 'exportClause' | 'name' | 'source'>
-				| V.Form<'name', 'attributes' | 'declaration' | 'exportClause' | 'source' | 'value'>
-				| V.Form<'declaration', 'exportClause' | 'name' | 'source' | 'value'>
+				| V.Form<'value', 'attributes' | 'declaration' | 'exportClause' | 'module' | 'name'>
+				| V.Form<'name', 'attributes' | 'declaration' | 'exportClause' | 'module' | 'value'>
+				| V.Form<'declaration', 'exportClause' | 'module' | 'name' | 'value'>
 				| V.Form<'exportClause', 'attributes' | 'declaration' | 'name' | 'value'>;
 		};
 		readonly 'statement.export.all': {
 			readonly attributes: never;
 			readonly declaration: never;
 			readonly exportClause: V.Read<TypeScriptMap, 'clause.export'> | V.Read<TypeScriptMap, 'clause.export.namespace'>;
+			readonly module: V.Read<TypeScriptMap, 'literal.string'> | T.StringDouble.Parsed | T.StringSingle.Parsed;
 			readonly name: never;
-			readonly source: V.Read<TypeScriptMap, 'literal.string'> | T.StringDouble.Parsed | T.StringSingle.Parsed;
 			readonly value: never;
-			readonly $forms: V.Form<'source'>;
+			readonly $forms: V.Form<'module'>;
 		};
 		readonly 'statement.export.default': {
 			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
@@ -34992,8 +35026,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>;
 			readonly exportClause: never;
+			readonly module: never;
 			readonly name: never;
-			readonly source: never;
 			readonly value:
 				| V.Read<TypeScriptMap, 'expression.assignment'>
 				| V.Read<TypeScriptMap, 'expression.assignment.compound.add'>
@@ -35129,6 +35163,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly alternative:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -35304,6 +35339,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -35482,21 +35518,17 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'clause.import.attributes'>
 				| V.Read<TypeScriptMap, 'clause.import.attributes.legacy'>;
 			readonly importClause: V.Read<TypeScriptMap, 'clause.import.names'>;
-			readonly source: V.Read<TypeScriptMap, 'literal.string'> | T.StringDouble.Parsed | T.StringSingle.Parsed;
-			readonly $forms: V.Form<'source'>;
+			readonly module: V.Read<TypeScriptMap, 'literal.string'> | T.StringDouble.Parsed | T.StringSingle.Parsed;
+			readonly $forms: V.Form<'module'>;
 		};
 		readonly 'statement.import.alias': {
 			readonly attributes:
 				| V.Read<TypeScriptMap, 'clause.import.attributes'>
 				| V.Read<TypeScriptMap, 'clause.import.attributes.legacy'>;
 			readonly importClause: V.Read<TypeScriptMap, 'clause.import.names'>;
+			readonly module: V.Read<TypeScriptMap, 'literal.string'> | T.StringDouble.Parsed | T.StringSingle.Parsed;
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
-			readonly source: V.Read<TypeScriptMap, 'literal.string'> | T.StringDouble.Parsed | T.StringSingle.Parsed;
-			readonly value:
-				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>;
-			readonly $forms: V.Form<'name' | 'value', 'attributes' | 'source'> | V.Form<'source', 'value'>;
+			readonly $forms: V.Form<'module'>;
 		};
 		readonly 'statement.labeled': {
 			readonly body:
@@ -36065,6 +36097,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -36244,6 +36277,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -36554,6 +36588,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -36882,6 +36917,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -37079,6 +37115,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -37693,6 +37730,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly finalizer:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -37868,6 +37906,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<TypeScriptMap, 'declaration.function'>
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
+				| V.Read<TypeScriptMap, 'declaration.import.alias'>
 				| V.Read<TypeScriptMap, 'declaration.module'>
 				| V.Read<TypeScriptMap, 'declaration.module.external'>
 				| V.Read<TypeScriptMap, 'declaration.module.global'>
@@ -38535,7 +38574,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'type.generic': {
-			readonly name:
+			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>;
@@ -38596,7 +38635,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
 				| T.TemplateLiteralType.Parsed;
-			readonly $forms: V.Form<'name', never, {}, 'typeArguments'>;
+			readonly $forms: V.Form<'type', never, {}, 'typeArguments'>;
 		};
 		readonly 'type.import': {
 			readonly attributes: V.Read<TypeScriptMap, 'clause.import.attributes'>;
@@ -40262,7 +40301,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'type.predicate': {
-			readonly name:
+			readonly parameter:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier.receiver'>
@@ -40344,7 +40383,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.LiteralType.Parsed
 				| T.MappedType.Parsed
 				| T.TemplateLiteralType.Parsed;
-			readonly $forms: V.Form<'name'> | V.Form<'name' | 'type'>;
+			readonly $forms: V.Form<'parameter'> | V.Form<'parameter' | 'type'>;
 		};
 		readonly 'type.primitive': {
 			readonly $text: PortableTexts['type.primitive'];
@@ -40626,6 +40665,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly 'comment.line': TSKindId.CommentLine;
 			readonly 'declaration.function': TSKindId.FunctionDeclaration | TSKindId.GeneratorFunctionDeclaration;
 			readonly 'declaration.function.signature': TSKindId.FunctionSignature;
+			readonly 'declaration.import.alias': TSKindId.ImportAlias;
 			readonly 'declaration.member.constructor': TSKindId.ConstructorDeclaration;
 			readonly 'declaration.member.constructor.private': TSKindId.ConstructorDeclaration;
 			readonly 'declaration.member.constructor.protected': TSKindId.ConstructorDeclaration;
@@ -40872,7 +40912,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly 'statement.export.default': TSKindId.ExportStatementDefaultDeclaration;
 			readonly 'statement.if': TSKindId.IfStatement;
 			readonly 'statement.import': TSKindId.ImportStatement;
-			readonly 'statement.import.alias': TSKindId.ImportAlias | TSKindId.ImportStatement;
+			readonly 'statement.import.alias': TSKindId.ImportStatement;
 			readonly 'statement.labeled': TSKindId.LabeledStatement;
 			readonly 'statement.loop.counted': TSKindId.ForStatement;
 			readonly 'statement.loop.do_while': TSKindId.DoStatement;
@@ -40952,6 +40992,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'comment.line': never;
 		readonly 'declaration.function': 'ambient' | 'async' | 'generator';
 		readonly 'declaration.function.signature': 'ambient' | 'async';
+		readonly 'declaration.import.alias': 'ambient';
 		readonly 'declaration.member.constructor': never;
 		readonly 'declaration.member.constructor.private': never;
 		readonly 'declaration.member.constructor.protected': never;
@@ -41323,7 +41364,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'statement.export.default': never;
 		readonly 'statement.if': never;
 		readonly 'statement.import': 'typeOnly';
-		readonly 'statement.import.alias': 'ambient' | 'typeOnly';
+		readonly 'statement.import.alias': 'typeOnly';
 		readonly 'statement.labeled': never;
 		readonly 'statement.loop.counted': never;
 		readonly 'statement.loop.do_while': never;
@@ -41396,6 +41437,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly receiver: 'declaration.parameter.receiver';
 			readonly typeParameters: 'declaration.type_parameter';
 		};
+		readonly 'declaration.import.alias': { readonly path: 'identifier.qualified' };
 		readonly 'declaration.member.constructor': { readonly attributes: 'attribute' };
 		readonly 'declaration.member.constructor.private': { readonly attributes: 'attribute' };
 		readonly 'declaration.member.constructor.protected': { readonly attributes: 'attribute' };
@@ -41504,15 +41546,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'expression.lambda': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'identifier.qualified': { readonly qualifier: 'identifier.qualified' };
 		readonly 'literal.string.interpolated': { readonly elements: 'expression.interpolation' };
-		readonly 'statement.export': { readonly attributes: 'attribute'; readonly source: 'literal.string' };
-		readonly 'statement.export.all': { readonly source: 'literal.string' };
+		readonly 'statement.export': { readonly attributes: 'attribute'; readonly module: 'literal.string' };
+		readonly 'statement.export.all': { readonly module: 'literal.string' };
 		readonly 'statement.export.default': { readonly attributes: 'attribute' };
 		readonly 'statement.if': { readonly condition: 'expression.parenthesized' };
-		readonly 'statement.import': { readonly importClause: 'clause.import.names'; readonly source: 'literal.string' };
+		readonly 'statement.import': { readonly importClause: 'clause.import.names'; readonly module: 'literal.string' };
 		readonly 'statement.import.alias': {
 			readonly importClause: 'clause.import.names';
-			readonly source: 'literal.string';
-			readonly value: 'identifier.qualified';
+			readonly module: 'literal.string';
 		};
 		readonly 'statement.loop.do_while': { readonly condition: 'expression.parenthesized' };
 		readonly 'statement.loop.while': { readonly condition: 'expression.parenthesized' };
@@ -41527,7 +41568,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly receiver: 'declaration.parameter.receiver';
 			readonly typeParameters: 'declaration.type_parameter';
 		};
-		readonly 'type.generic': { readonly name: 'identifier.qualified' };
+		readonly 'type.generic': { readonly type: 'identifier.qualified' };
 		readonly 'type.import': {
 			readonly attributes: 'clause.import.attributes';
 			readonly qualifier: 'identifier.qualified';
@@ -41878,6 +41919,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly statements: {
 				readonly 'declaration.function.signature': 'signature';
+				readonly 'declaration.import.alias': 'alias';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
@@ -41986,7 +42028,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.debugger': 'debugger';
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -42117,7 +42158,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -42392,7 +42432,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -42456,6 +42495,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.union': 'union';
 			};
 		};
+		readonly 'declaration.import.alias': { readonly path: { readonly 'identifier.qualified': 'qualified' } };
 		readonly 'declaration.member.constructor': {
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
@@ -42579,7 +42619,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -42716,7 +42755,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -42853,7 +42891,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -42990,7 +43027,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -45376,7 +45412,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -45648,7 +45683,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -45920,7 +45954,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -46192,7 +46225,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -47798,7 +47830,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -48063,7 +48094,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -48328,7 +48358,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -48593,7 +48622,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -49554,7 +49582,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -49784,7 +49811,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -50014,7 +50040,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -50244,7 +50269,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -52697,7 +52721,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -52828,7 +52851,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -52959,7 +52981,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -53089,7 +53110,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -63409,7 +63429,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -63915,7 +63934,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -65814,7 +65832,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -66212,7 +66229,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -66230,6 +66246,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly declaration: {
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.signature': 'signature';
+				readonly 'declaration.import.alias': 'alias';
 				readonly 'declaration.module': 'module';
 				readonly 'declaration.module.external': 'external';
 				readonly 'declaration.module.global': 'global';
@@ -66241,7 +66258,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.variable.constant': 'constant';
 				readonly 'declaration.variable.reassignable': 'reassignable';
 				readonly 'declaration.variable.reassignable.function_scoped': 'function_scoped';
-				readonly 'statement.import.alias': 'alias';
 			};
 			readonly exportClause: { readonly 'clause.export': 'export'; readonly 'clause.export.namespace': 'namespace' };
 			readonly value: {
@@ -66560,7 +66576,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -66688,7 +66703,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -66713,7 +66727,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'clause.import.attributes': 'attributes';
 				readonly 'clause.import.attributes.legacy': 'legacy';
 			};
-			readonly value: { readonly 'identifier.qualified': 'qualified' };
 		};
 		readonly 'statement.labeled': {
 			readonly body: {
@@ -67236,7 +67249,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -67366,7 +67378,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -67591,7 +67602,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -67829,7 +67839,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -67972,7 +67981,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -68412,7 +68420,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -68540,7 +68547,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.export.default': 'default';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -68896,7 +68902,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 		};
 		readonly 'type.generic': {
-			readonly name: { readonly 'identifier.qualified': 'qualified' };
+			readonly type: { readonly 'identifier.qualified': 'qualified' };
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
@@ -70095,7 +70101,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 		};
 		readonly 'type.predicate': {
-			readonly name: {
+			readonly parameter: {
 				readonly 'identifier.receiver': 'receiver';
 				readonly 'type.operator.unique': 'unique';
 				readonly 'type.primitive.boolean': 'boolean';

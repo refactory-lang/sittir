@@ -19053,7 +19053,7 @@
                     "$type": 230,
                     "_content": {
                       "$type": 232,
-                      "_name": {
+                      "_type": {
                         "$text": "List",
                         "$type": 1
                       },
@@ -19091,7 +19091,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_typed name: (identifier) type: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) value: (list)))) (newline)))",
+    "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_typed name: (identifier) type: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) value: (list)))) (newline)))",
     "expectedSourceOut": "\ntail_leaves: List[Leaf] = []\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -19121,7 +19121,7 @@
                 "$type": 230,
                 "_content": {
                   "$type": 232,
-                  "_name": {
+                  "_type": {
                     "$text": "List",
                     "$type": 1
                   },
@@ -19157,7 +19157,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_typed name: (identifier) type: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) value: (list)))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_typed name: (identifier) type: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) value: (list)))) (newline))",
     "expectedSourceOut": "tail_leaves: List[Leaf] = []\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -19185,7 +19185,7 @@
               "$type": 230,
               "_content": {
                 "$type": 232,
-                "_name": {
+                "_type": {
                   "$text": "List",
                   "$type": 1
                 },
@@ -19220,7 +19220,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (assignment_typed name: (identifier) type: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) value: (list))))",
+    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (assignment_typed name: (identifier) type: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) value: (list))))",
     "expectedSourceOut": "tail_leaves: List[Leaf] = []",
     "grammar": "python",
     "kind": "roundtrip",
@@ -19244,7 +19244,7 @@
           "$type": 230,
           "_content": {
             "$type": 232,
-            "_name": {
+            "_type": {
               "$text": "List",
               "$type": 1
             },
@@ -19277,7 +19277,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement (assignment_typed name: (identifier) type: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) value: (list)))",
+    "expectedReparseTree": "(expression_statement (assignment_typed name: (identifier) type: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) value: (list)))",
     "expectedSourceOut": "tail_leaves: List[Leaf] = []",
     "grammar": "python",
     "kind": "roundtrip",
@@ -19299,7 +19299,7 @@
         "$type": 230,
         "_content": {
           "$type": 232,
-          "_name": {
+          "_type": {
             "$text": "List",
             "$type": 1
           },
@@ -19331,7 +19331,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(assignment_typed name: (identifier) type: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) value: (list))",
+    "expectedReparseTree": "(assignment_typed name: (identifier) type: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) value: (list))",
     "expectedSourceOut": "tail_leaves: List[Leaf] = []",
     "grammar": "python",
     "kind": "roundtrip",
@@ -19347,7 +19347,7 @@
       "$type": 230,
       "_content": {
         "$type": 232,
-        "_name": {
+        "_type": {
           "$text": "List",
           "$type": 1
         },
@@ -19375,7 +19375,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))))",
+    "expectedReparseTree": "(type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))))",
     "expectedSourceOut": "List[Leaf]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -19414,7 +19414,7 @@
     "grammar": "python",
     "input": {
       "$type": 232,
-      "_name": {
+      "_type": {
         "$text": "List",
         "$type": 1
       },
@@ -19441,7 +19441,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))",
     "expectedSourceOut": "List[Leaf]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -35850,7 +35850,7 @@
                           "$type": 230,
                           "_content": {
                             "$type": 232,
-                            "_name": {
+                            "_type": {
                               "$text": "A",
                               "$type": 1
                             },
@@ -35905,7 +35905,7 @@
                     "$type": 230,
                     "_content": {
                       "$type": 232,
-                      "_name": {
+                      "_type": {
                         "$text": "type",
                         "$type": 1
                       },
@@ -35944,7 +35944,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_type name: (identifier) type: (type (union_type types: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) types: (type (identifier))))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_typed name: (identifier) type: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) value: (identifier)))) (newline)))",
+    "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_type name: (identifier) type: (type (union_type types: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) types: (type (identifier))))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_typed name: (identifier) type: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) value: (identifier)))) (newline)))",
     "expectedSourceOut": "\na: A[T] | B\ny: type[int] = int\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -35979,7 +35979,7 @@
                       "$type": 230,
                       "_content": {
                         "$type": 232,
-                        "_name": {
+                        "_type": {
                           "$text": "A",
                           "$type": 1
                         },
@@ -36022,7 +36022,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_type name: (identifier) type: (type (union_type types: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) types: (type (identifier))))))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_type name: (identifier) type: (type (union_type types: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) types: (type (identifier))))))) (newline))",
     "expectedSourceOut": "a: A[T] | B\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -36052,7 +36052,7 @@
                 "$type": 230,
                 "_content": {
                   "$type": 232,
-                  "_name": {
+                  "_type": {
                     "$text": "type",
                     "$type": 1
                   },
@@ -36089,7 +36089,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_typed name: (identifier) type: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) value: (identifier)))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_typed name: (identifier) type: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) value: (identifier)))) (newline))",
     "expectedSourceOut": "y: type[int] = int\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -36122,7 +36122,7 @@
                     "$type": 230,
                     "_content": {
                       "$type": 232,
-                      "_name": {
+                      "_type": {
                         "$text": "A",
                         "$type": 1
                       },
@@ -36164,7 +36164,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (assignment_type name: (identifier) type: (type (union_type types: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) types: (type (identifier)))))))",
+    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (assignment_type name: (identifier) type: (type (union_type types: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) types: (type (identifier)))))))",
     "expectedSourceOut": "a: A[T] | B",
     "grammar": "python",
     "kind": "roundtrip",
@@ -36192,7 +36192,7 @@
               "$type": 230,
               "_content": {
                 "$type": 232,
-                "_name": {
+                "_type": {
                   "$text": "type",
                   "$type": 1
                 },
@@ -36228,7 +36228,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (assignment_typed name: (identifier) type: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) value: (identifier))))",
+    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (assignment_typed name: (identifier) type: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) value: (identifier))))",
     "expectedSourceOut": "y: type[int] = int",
     "grammar": "python",
     "kind": "roundtrip",
@@ -36257,7 +36257,7 @@
                 "$type": 230,
                 "_content": {
                   "$type": 232,
-                  "_name": {
+                  "_type": {
                     "$text": "A",
                     "$type": 1
                   },
@@ -36297,7 +36297,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement (assignment_type name: (identifier) type: (type (union_type types: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) types: (type (identifier))))))",
+    "expectedReparseTree": "(expression_statement (assignment_type name: (identifier) type: (type (union_type types: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) types: (type (identifier))))))",
     "expectedSourceOut": "a: A[T] | B",
     "grammar": "python",
     "kind": "roundtrip",
@@ -36321,7 +36321,7 @@
           "$type": 230,
           "_content": {
             "$type": 232,
-            "_name": {
+            "_type": {
               "$text": "type",
               "$type": 1
             },
@@ -36355,7 +36355,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement (assignment_typed name: (identifier) type: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) value: (identifier)))",
+    "expectedReparseTree": "(expression_statement (assignment_typed name: (identifier) type: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) value: (identifier)))",
     "expectedSourceOut": "y: type[int] = int",
     "grammar": "python",
     "kind": "roundtrip",
@@ -36382,7 +36382,7 @@
               "$type": 230,
               "_content": {
                 "$type": 232,
-                "_name": {
+                "_type": {
                   "$text": "A",
                   "$type": 1
                 },
@@ -36421,7 +36421,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(assignment_type name: (identifier) type: (type (union_type types: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) types: (type (identifier)))))",
+    "expectedReparseTree": "(assignment_type name: (identifier) type: (type (union_type types: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) types: (type (identifier)))))",
     "expectedSourceOut": "a: A[T] | B",
     "grammar": "python",
     "kind": "roundtrip",
@@ -36442,7 +36442,7 @@
             "$type": 230,
             "_content": {
               "$type": 232,
-              "_name": {
+              "_type": {
                 "$text": "A",
                 "$type": 1
               },
@@ -36480,7 +36480,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type (union_type types: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) types: (type (identifier))))",
+    "expectedReparseTree": "(type (union_type types: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) types: (type (identifier))))",
     "expectedSourceOut": "A[T] | B",
     "grammar": "python",
     "kind": "roundtrip",
@@ -36496,7 +36496,7 @@
       "$type": 230,
       "_content": {
         "$type": 232,
-        "_name": {
+        "_type": {
           "$text": "A",
           "$type": 1
         },
@@ -36524,7 +36524,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))))",
+    "expectedReparseTree": "(type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))))",
     "expectedSourceOut": "A[T]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -36590,7 +36590,7 @@
       "$type": 230,
       "_content": {
         "$type": 232,
-        "_name": {
+        "_type": {
           "$text": "type",
           "$type": 1
         },
@@ -36618,7 +36618,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))))",
+    "expectedReparseTree": "(type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))))",
     "expectedSourceOut": "type[int]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -36662,7 +36662,7 @@
           "$type": 230,
           "_content": {
             "$type": 232,
-            "_name": {
+            "_type": {
               "$text": "A",
               "$type": 1
             },
@@ -36699,7 +36699,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(union_type types: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) types: (type (identifier)))",
+    "expectedReparseTree": "(union_type types: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) types: (type (identifier)))",
     "expectedSourceOut": "A[T] | B",
     "grammar": "python",
     "kind": "roundtrip",
@@ -36713,7 +36713,7 @@
     "grammar": "python",
     "input": {
       "$type": 232,
-      "_name": {
+      "_type": {
         "$text": "A",
         "$type": 1
       },
@@ -36740,7 +36740,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))",
     "expectedSourceOut": "A[T]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -36754,7 +36754,7 @@
     "grammar": "python",
     "input": {
       "$type": 232,
-      "_name": {
+      "_type": {
         "$text": "type",
         "$type": 1
       },
@@ -36781,7 +36781,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))",
     "expectedSourceOut": "type[int]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -36933,7 +36933,7 @@
         "$type": 230,
         "_content": {
           "$type": 232,
-          "_name": {
+          "_type": {
             "$text": "type",
             "$type": 1
           },
@@ -36966,7 +36966,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(assignment_typed name: (identifier) type: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) value: (identifier))",
+    "expectedReparseTree": "(assignment_typed name: (identifier) type: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) value: (identifier))",
     "expectedSourceOut": "y: type[int] = int",
     "grammar": "python",
     "kind": "roundtrip",
@@ -155471,7 +155471,7 @@
                     }
                   ]
                 },
-                "_module_name": {
+                "_module": {
                   "$type": 187,
                   "_name": {
                     "$text": "a",
@@ -155491,7 +155491,7 @@
               {
                 "$type": 140,
                 "_content": 143,
-                "_module_name": {
+                "_module": {
                   "$type": 187,
                   "_name": {
                     "$text": "a",
@@ -155533,7 +155533,7 @@
                     ]
                   }
                 },
-                "_module_name": {
+                "_module": {
                   "$type": 187,
                   "_name": {
                     "$text": "a",
@@ -155565,7 +155565,7 @@
                     }
                   ]
                 },
-                "_module_name": {
+                "_module": {
                   "$type": 187,
                   "_name": {
                     "$text": "b",
@@ -155604,7 +155604,7 @@
                     }
                   ]
                 },
-                "_module_name": {
+                "_module": {
                   "$type": 138,
                   "_level": {
                     "$type": 137,
@@ -155636,7 +155636,7 @@
                     }
                   ]
                 },
-                "_module_name": {
+                "_module": {
                   "$type": 138,
                   "_level": {
                     "$type": 137,
@@ -155668,13 +155668,13 @@
                     }
                   ]
                 },
-                "_module_name": {
+                "_module": {
                   "$type": 138,
                   "_level": {
                     "$type": 137,
                     "_dot": 1
                   },
-                  "_name": {
+                  "_module": {
                     "$type": 187,
                     "_name": {
                       "$text": "a",
@@ -155707,13 +155707,13 @@
                     }
                   ]
                 },
-                "_module_name": {
+                "_module": {
                   "$type": 138,
                   "_level": {
                     "$type": 137,
                     "_dot": 2
                   },
-                  "_name": {
+                  "_module": {
                     "$type": 187,
                     "_name": {
                       "$text": "a",
@@ -155733,7 +155733,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (dotted_name name: (identifier)) (import_list name: (dotted_name name: (identifier))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (dotted_name name: (identifier)) (wildcard_import))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (dotted_name name: (identifier)) (parenthesized_import_list (import_list name: (dotted_name name: (identifier)) name: (dotted_name name: (identifier)))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (dotted_name qualifier: (dotted_name name: (identifier)) name: (identifier)) (import_list name: (dotted_name name: (identifier))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (relative_import level: (import_prefix)) (import_list name: (dotted_name name: (identifier))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (relative_import level: (import_prefix)) (import_list name: (dotted_name name: (identifier))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (relative_import level: (import_prefix) name: (dotted_name name: (identifier))) (import_list name: (dotted_name name: (identifier))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (relative_import level: (import_prefix) name: (dotted_name name: (identifier))) (import_list name: (dotted_name name: (identifier))))) (newline)))",
+    "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module: (dotted_name name: (identifier)) (import_list name: (dotted_name name: (identifier))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module: (dotted_name name: (identifier)) (wildcard_import))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module: (dotted_name name: (identifier)) (parenthesized_import_list (import_list name: (dotted_name name: (identifier)) name: (dotted_name name: (identifier)))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module: (dotted_name qualifier: (dotted_name name: (identifier)) name: (identifier)) (import_list name: (dotted_name name: (identifier))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module: (relative_import level: (import_prefix)) (import_list name: (dotted_name name: (identifier))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module: (relative_import level: (import_prefix)) (import_list name: (dotted_name name: (identifier))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module: (relative_import level: (import_prefix) module: (dotted_name name: (identifier))) (import_list name: (dotted_name name: (identifier))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (import_from_statement module: (relative_import level: (import_prefix) module: (dotted_name name: (identifier))) (import_list name: (dotted_name name: (identifier))))) (newline)))",
     "expectedSourceOut": "\nfrom a import b\nfrom a import *\nfrom a import (b, c)\nfrom a.b import c\nfrom . import b\nfrom .. import b\nfrom . a import b\nfrom .. a import b\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -155766,7 +155766,7 @@
                 }
               ]
             },
-            "_module_name": {
+            "_module": {
               "$type": 187,
               "_name": {
                 "$text": "a",
@@ -155783,7 +155783,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (dotted_name name: (identifier)) (import_list name: (dotted_name name: (identifier))))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (import_from_statement module: (dotted_name name: (identifier)) (import_list name: (dotted_name name: (identifier))))) (newline))",
     "expectedSourceOut": "from a import b\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -155804,7 +155804,7 @@
           {
             "$type": 140,
             "_content": 143,
-            "_module_name": {
+            "_module": {
               "$type": 187,
               "_name": {
                 "$text": "a",
@@ -155821,7 +155821,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (dotted_name name: (identifier)) (wildcard_import))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (import_from_statement module: (dotted_name name: (identifier)) (wildcard_import))) (newline))",
     "expectedSourceOut": "from a import *\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -155864,7 +155864,7 @@
                 ]
               }
             },
-            "_module_name": {
+            "_module": {
               "$type": 187,
               "_name": {
                 "$text": "a",
@@ -155881,7 +155881,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (dotted_name name: (identifier)) (parenthesized_import_list (import_list name: (dotted_name name: (identifier)) name: (dotted_name name: (identifier)))))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (import_from_statement module: (dotted_name name: (identifier)) (parenthesized_import_list (import_list name: (dotted_name name: (identifier)) name: (dotted_name name: (identifier)))))) (newline))",
     "expectedSourceOut": "from a import (b, c)\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -155914,7 +155914,7 @@
                 }
               ]
             },
-            "_module_name": {
+            "_module": {
               "$type": 187,
               "_name": {
                 "$text": "b",
@@ -155938,7 +155938,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (dotted_name qualifier: (dotted_name name: (identifier)) name: (identifier)) (import_list name: (dotted_name name: (identifier))))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (import_from_statement module: (dotted_name qualifier: (dotted_name name: (identifier)) name: (identifier)) (import_list name: (dotted_name name: (identifier))))) (newline))",
     "expectedSourceOut": "from a.b import c\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -155971,7 +155971,7 @@
                 }
               ]
             },
-            "_module_name": {
+            "_module": {
               "$type": 138,
               "_level": {
                 "$type": 137,
@@ -155988,7 +155988,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (relative_import level: (import_prefix)) (import_list name: (dotted_name name: (identifier))))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (import_from_statement module: (relative_import level: (import_prefix)) (import_list name: (dotted_name name: (identifier))))) (newline))",
     "expectedSourceOut": "from . import b\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -156021,7 +156021,7 @@
                 }
               ]
             },
-            "_module_name": {
+            "_module": {
               "$type": 138,
               "_level": {
                 "$type": 137,
@@ -156038,7 +156038,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (relative_import level: (import_prefix)) (import_list name: (dotted_name name: (identifier))))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (import_from_statement module: (relative_import level: (import_prefix)) (import_list name: (dotted_name name: (identifier))))) (newline))",
     "expectedSourceOut": "from .. import b\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -156071,13 +156071,13 @@
                 }
               ]
             },
-            "_module_name": {
+            "_module": {
               "$type": 138,
               "_level": {
                 "$type": 137,
                 "_dot": 1
               },
-              "_name": {
+              "_module": {
                 "$type": 187,
                 "_name": {
                   "$text": "a",
@@ -156095,7 +156095,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (relative_import level: (import_prefix) name: (dotted_name name: (identifier))) (import_list name: (dotted_name name: (identifier))))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (import_from_statement module: (relative_import level: (import_prefix) module: (dotted_name name: (identifier))) (import_list name: (dotted_name name: (identifier))))) (newline))",
     "expectedSourceOut": "from . a import b\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -156128,13 +156128,13 @@
                 }
               ]
             },
-            "_module_name": {
+            "_module": {
               "$type": 138,
               "_level": {
                 "$type": 137,
                 "_dot": 2
               },
-              "_name": {
+              "_module": {
                 "$type": 187,
                 "_name": {
                   "$text": "a",
@@ -156152,7 +156152,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (import_from_statement module_name: (relative_import level: (import_prefix) name: (dotted_name name: (identifier))) (import_list name: (dotted_name name: (identifier))))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (import_from_statement module: (relative_import level: (import_prefix) module: (dotted_name name: (identifier))) (import_list name: (dotted_name name: (identifier))))) (newline))",
     "expectedSourceOut": "from .. a import b\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -156183,7 +156183,7 @@
               }
             ]
           },
-          "_module_name": {
+          "_module": {
             "$type": 187,
             "_name": {
               "$text": "a",
@@ -156199,7 +156199,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (import_from_statement module_name: (dotted_name name: (identifier)) (import_list name: (dotted_name name: (identifier)))))",
+    "expectedReparseTree": "(simple_statements_elements item: (import_from_statement module: (dotted_name name: (identifier)) (import_list name: (dotted_name name: (identifier)))))",
     "expectedSourceOut": "from a import b",
     "grammar": "python",
     "kind": "roundtrip",
@@ -156218,7 +156218,7 @@
         {
           "$type": 140,
           "_content": 143,
-          "_module_name": {
+          "_module": {
             "$type": 187,
             "_name": {
               "$text": "a",
@@ -156234,7 +156234,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (import_from_statement module_name: (dotted_name name: (identifier)) (wildcard_import)))",
+    "expectedReparseTree": "(simple_statements_elements item: (import_from_statement module: (dotted_name name: (identifier)) (wildcard_import)))",
     "expectedSourceOut": "from a import *",
     "grammar": "python",
     "kind": "roundtrip",
@@ -156275,7 +156275,7 @@
               ]
             }
           },
-          "_module_name": {
+          "_module": {
             "$type": 187,
             "_name": {
               "$text": "a",
@@ -156291,7 +156291,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (import_from_statement module_name: (dotted_name name: (identifier)) (parenthesized_import_list (import_list name: (dotted_name name: (identifier)) name: (dotted_name name: (identifier))))))",
+    "expectedReparseTree": "(simple_statements_elements item: (import_from_statement module: (dotted_name name: (identifier)) (parenthesized_import_list (import_list name: (dotted_name name: (identifier)) name: (dotted_name name: (identifier))))))",
     "expectedSourceOut": "from a import (b, c)",
     "grammar": "python",
     "kind": "roundtrip",
@@ -156322,7 +156322,7 @@
               }
             ]
           },
-          "_module_name": {
+          "_module": {
             "$type": 187,
             "_name": {
               "$text": "b",
@@ -156345,7 +156345,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (import_from_statement module_name: (dotted_name qualifier: (dotted_name name: (identifier)) name: (identifier)) (import_list name: (dotted_name name: (identifier)))))",
+    "expectedReparseTree": "(simple_statements_elements item: (import_from_statement module: (dotted_name qualifier: (dotted_name name: (identifier)) name: (identifier)) (import_list name: (dotted_name name: (identifier)))))",
     "expectedSourceOut": "from a.b import c",
     "grammar": "python",
     "kind": "roundtrip",
@@ -156376,7 +156376,7 @@
               }
             ]
           },
-          "_module_name": {
+          "_module": {
             "$type": 138,
             "_level": {
               "$type": 137,
@@ -156392,7 +156392,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (import_from_statement module_name: (relative_import level: (import_prefix)) (import_list name: (dotted_name name: (identifier)))))",
+    "expectedReparseTree": "(simple_statements_elements item: (import_from_statement module: (relative_import level: (import_prefix)) (import_list name: (dotted_name name: (identifier)))))",
     "expectedSourceOut": "from . import b",
     "grammar": "python",
     "kind": "roundtrip",
@@ -156423,7 +156423,7 @@
               }
             ]
           },
-          "_module_name": {
+          "_module": {
             "$type": 138,
             "_level": {
               "$type": 137,
@@ -156439,7 +156439,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (import_from_statement module_name: (relative_import level: (import_prefix)) (import_list name: (dotted_name name: (identifier)))))",
+    "expectedReparseTree": "(simple_statements_elements item: (import_from_statement module: (relative_import level: (import_prefix)) (import_list name: (dotted_name name: (identifier)))))",
     "expectedSourceOut": "from .. import b",
     "grammar": "python",
     "kind": "roundtrip",
@@ -156470,13 +156470,13 @@
               }
             ]
           },
-          "_module_name": {
+          "_module": {
             "$type": 138,
             "_level": {
               "$type": 137,
               "_dot": 1
             },
-            "_name": {
+            "_module": {
               "$type": 187,
               "_name": {
                 "$text": "a",
@@ -156493,7 +156493,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (import_from_statement module_name: (relative_import level: (import_prefix) name: (dotted_name name: (identifier))) (import_list name: (dotted_name name: (identifier)))))",
+    "expectedReparseTree": "(simple_statements_elements item: (import_from_statement module: (relative_import level: (import_prefix) module: (dotted_name name: (identifier))) (import_list name: (dotted_name name: (identifier)))))",
     "expectedSourceOut": "from . a import b",
     "grammar": "python",
     "kind": "roundtrip",
@@ -156524,13 +156524,13 @@
               }
             ]
           },
-          "_module_name": {
+          "_module": {
             "$type": 138,
             "_level": {
               "$type": 137,
               "_dot": 2
             },
-            "_name": {
+            "_module": {
               "$type": 187,
               "_name": {
                 "$text": "a",
@@ -156547,7 +156547,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (import_from_statement module_name: (relative_import level: (import_prefix) name: (dotted_name name: (identifier))) (import_list name: (dotted_name name: (identifier)))))",
+    "expectedReparseTree": "(simple_statements_elements item: (import_from_statement module: (relative_import level: (import_prefix) module: (dotted_name name: (identifier))) (import_list name: (dotted_name name: (identifier)))))",
     "expectedSourceOut": "from .. a import b",
     "grammar": "python",
     "kind": "roundtrip",
@@ -156574,7 +156574,7 @@
           }
         ]
       },
-      "_module_name": {
+      "_module": {
         "$type": 187,
         "_name": {
           "$text": "a",
@@ -156588,7 +156588,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_from_statement module_name: (dotted_name name: (identifier)) (import_list name: (dotted_name name: (identifier))))",
+    "expectedReparseTree": "(import_from_statement module: (dotted_name name: (identifier)) (import_list name: (dotted_name name: (identifier))))",
     "expectedSourceOut": "from a import b",
     "grammar": "python",
     "kind": "roundtrip",
@@ -156603,7 +156603,7 @@
     "input": {
       "$type": 140,
       "_content": 143,
-      "_module_name": {
+      "_module": {
         "$type": 187,
         "_name": {
           "$text": "a",
@@ -156617,7 +156617,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_from_statement module_name: (dotted_name name: (identifier)) (wildcard_import))",
+    "expectedReparseTree": "(import_from_statement module: (dotted_name name: (identifier)) (wildcard_import))",
     "expectedSourceOut": "from a import *",
     "grammar": "python",
     "kind": "roundtrip",
@@ -156654,7 +156654,7 @@
           ]
         }
       },
-      "_module_name": {
+      "_module": {
         "$type": 187,
         "_name": {
           "$text": "a",
@@ -156668,7 +156668,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_from_statement module_name: (dotted_name name: (identifier)) (parenthesized_import_list (import_list name: (dotted_name name: (identifier)) name: (dotted_name name: (identifier)))))",
+    "expectedReparseTree": "(import_from_statement module: (dotted_name name: (identifier)) (parenthesized_import_list (import_list name: (dotted_name name: (identifier)) name: (dotted_name name: (identifier)))))",
     "expectedSourceOut": "from a import (b, c)",
     "grammar": "python",
     "kind": "roundtrip",
@@ -156695,7 +156695,7 @@
           }
         ]
       },
-      "_module_name": {
+      "_module": {
         "$type": 187,
         "_name": {
           "$text": "b",
@@ -156716,7 +156716,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_from_statement module_name: (dotted_name qualifier: (dotted_name name: (identifier)) name: (identifier)) (import_list name: (dotted_name name: (identifier))))",
+    "expectedReparseTree": "(import_from_statement module: (dotted_name qualifier: (dotted_name name: (identifier)) name: (identifier)) (import_list name: (dotted_name name: (identifier))))",
     "expectedSourceOut": "from a.b import c",
     "grammar": "python",
     "kind": "roundtrip",
@@ -156743,7 +156743,7 @@
           }
         ]
       },
-      "_module_name": {
+      "_module": {
         "$type": 138,
         "_level": {
           "$type": 137,
@@ -156757,7 +156757,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_from_statement module_name: (relative_import level: (import_prefix)) (import_list name: (dotted_name name: (identifier))))",
+    "expectedReparseTree": "(import_from_statement module: (relative_import level: (import_prefix)) (import_list name: (dotted_name name: (identifier))))",
     "expectedSourceOut": "from . import b",
     "grammar": "python",
     "kind": "roundtrip",
@@ -156784,7 +156784,7 @@
           }
         ]
       },
-      "_module_name": {
+      "_module": {
         "$type": 138,
         "_level": {
           "$type": 137,
@@ -156798,7 +156798,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_from_statement module_name: (relative_import level: (import_prefix)) (import_list name: (dotted_name name: (identifier))))",
+    "expectedReparseTree": "(import_from_statement module: (relative_import level: (import_prefix)) (import_list name: (dotted_name name: (identifier))))",
     "expectedSourceOut": "from .. import b",
     "grammar": "python",
     "kind": "roundtrip",
@@ -156825,13 +156825,13 @@
           }
         ]
       },
-      "_module_name": {
+      "_module": {
         "$type": 138,
         "_level": {
           "$type": 137,
           "_dot": 1
         },
-        "_name": {
+        "_module": {
           "$type": 187,
           "_name": {
             "$text": "a",
@@ -156846,7 +156846,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_from_statement module_name: (relative_import level: (import_prefix) name: (dotted_name name: (identifier))) (import_list name: (dotted_name name: (identifier))))",
+    "expectedReparseTree": "(import_from_statement module: (relative_import level: (import_prefix) module: (dotted_name name: (identifier))) (import_list name: (dotted_name name: (identifier))))",
     "expectedSourceOut": "from . a import b",
     "grammar": "python",
     "kind": "roundtrip",
@@ -156873,13 +156873,13 @@
           }
         ]
       },
-      "_module_name": {
+      "_module": {
         "$type": 138,
         "_level": {
           "$type": 137,
           "_dot": 2
         },
-        "_name": {
+        "_module": {
           "$type": 187,
           "_name": {
             "$text": "a",
@@ -156894,7 +156894,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_from_statement module_name: (relative_import level: (import_prefix) name: (dotted_name name: (identifier))) (import_list name: (dotted_name name: (identifier))))",
+    "expectedReparseTree": "(import_from_statement module: (relative_import level: (import_prefix) module: (dotted_name name: (identifier))) (import_list name: (dotted_name name: (identifier))))",
     "expectedSourceOut": "from .. a import b",
     "grammar": "python",
     "kind": "roundtrip",
@@ -157609,7 +157609,7 @@
         "$type": 137,
         "_dot": 1
       },
-      "_name": {
+      "_module": {
         "$type": 187,
         "_name": {
           "$text": "a",
@@ -157623,7 +157623,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(relative_import level: (import_prefix) name: (dotted_name name: (identifier)))",
+    "expectedReparseTree": "(relative_import level: (import_prefix) module: (dotted_name name: (identifier)))",
     "expectedSourceOut": ". a",
     "grammar": "python",
     "kind": "roundtrip",
@@ -157641,7 +157641,7 @@
         "$type": 137,
         "_dot": 2
       },
-      "_name": {
+      "_module": {
         "$type": 187,
         "_name": {
           "$text": "a",
@@ -157655,7 +157655,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(relative_import level: (import_prefix) name: (dotted_name name: (identifier)))",
+    "expectedReparseTree": "(relative_import level: (import_prefix) module: (dotted_name name: (identifier)))",
     "expectedSourceOut": ".. a",
     "grammar": "python",
     "kind": "roundtrip",
@@ -176877,7 +176877,7 @@
                     "$type": 230,
                     "_content": {
                       "$type": 232,
-                      "_name": {
+                      "_type": {
                         "$text": "Sequence",
                         "$type": 1
                       },
@@ -177149,7 +177149,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module statements: (function_definition name: (identifier) parameters: (parameters) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier) item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_parameter name: (identifier) type: (type (identifier))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_parameter name: (identifier) type: (type (attribute object: (identifier) property: (identifier)))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_parameter name: (identifier) type: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))))))) return_type: (type (identifier)) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier) item: (default_parameter name: (identifier) default: (identifier)) item: (rest_pattern pattern: (identifier)) item: (map_rest_pattern pattern: (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_parameter name: (identifier) type: (type (identifier))))) return_type: (type (none)) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (return_statement (none))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_default_parameter name: (identifier) type: (type (identifier)) default: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end))) item: (default_parameter name: (identifier) default: (identifier)))) return_type: (type (none)) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (return_statement (none))) (newline)) (dedent)))))",
+    "expectedReparseTree": "(module statements: (function_definition name: (identifier) parameters: (parameters) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier) item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_parameter name: (identifier) type: (type (identifier))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_parameter name: (identifier) type: (type (attribute object: (identifier) property: (identifier)))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_parameter name: (identifier) type: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))))))) return_type: (type (identifier)) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier) item: (default_parameter name: (identifier) default: (identifier)) item: (rest_pattern pattern: (identifier)) item: (map_rest_pattern pattern: (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_parameter name: (identifier) type: (type (identifier))))) return_type: (type (none)) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (return_statement (none))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_default_parameter name: (identifier) type: (type (identifier)) default: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end))) item: (default_parameter name: (identifier) default: (identifier)))) return_type: (type (none)) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (return_statement (none))) (newline)) (dedent)))))",
     "expectedSourceOut": "\nasync def a():\n  b\n\n\nasync def c(d):\n  e\n\n\nasync def g(g, h,):\n  i\n\n\nasync def c(a: str):\n  a\n\n\nasync def c(a: b.c):\n  a\n\n\nasync def d(a: Sequence[T]) -> T:\n  a\n\n\nasync def i(a, b=c, *c, **d):\n  a\n\n\nasync def d(a: str) -> None:\n  return None\n\n\nasync def d(a: str = \"default\", b=c) -> None:\n  return None\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -177544,7 +177544,7 @@
                 "$type": 230,
                 "_content": {
                   "$type": 232,
-                  "_name": {
+                  "_type": {
                     "$text": "Sequence",
                     "$type": 1
                   },
@@ -177584,7 +177584,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_parameter name: (identifier) type: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))))))) return_type: (type (identifier)) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent))))",
+    "expectedReparseTree": "(function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_parameter name: (identifier) type: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))))))) return_type: (type (identifier)) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent))))",
     "expectedSourceOut": "async def d(a: Sequence[T]) -> T:\n  a\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -178058,7 +178058,7 @@
               "$type": 230,
               "_content": {
                 "$type": 232,
-                "_name": {
+                "_type": {
                   "$text": "Sequence",
                   "$type": 1
                 },
@@ -178090,7 +178090,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameters elements: (parameters_elements item: (typed_parameter name: (identifier) type: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))))))",
+    "expectedReparseTree": "(parameters elements: (parameters_elements item: (typed_parameter name: (identifier) type: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))))))",
     "expectedSourceOut": "(a: Sequence[T])",
     "grammar": "python",
     "kind": "roundtrip",
@@ -179896,7 +179896,7 @@
             "$type": 230,
             "_content": {
               "$type": 232,
-              "_name": {
+              "_type": {
                 "$text": "Sequence",
                 "$type": 1
               },
@@ -179927,7 +179927,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameters_elements item: (typed_parameter name: (identifier) type: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))))))",
+    "expectedReparseTree": "(parameters_elements item: (typed_parameter name: (identifier) type: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))))))",
     "expectedSourceOut": "a: Sequence[T]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -180183,7 +180183,7 @@
         "$type": 230,
         "_content": {
           "$type": 232,
-          "_name": {
+          "_type": {
             "$text": "Sequence",
             "$type": 1
           },
@@ -180212,7 +180212,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(typed_parameter name: (identifier) type: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))))",
+    "expectedReparseTree": "(typed_parameter name: (identifier) type: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))))",
     "expectedSourceOut": "a: Sequence[T]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -180317,7 +180317,7 @@
       "$type": 230,
       "_content": {
         "$type": 232,
-        "_name": {
+        "_type": {
           "$text": "Sequence",
           "$type": 1
         },
@@ -180345,7 +180345,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))))",
+    "expectedReparseTree": "(type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))))",
     "expectedSourceOut": "Sequence[T]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -180532,7 +180532,7 @@
     "grammar": "python",
     "input": {
       "$type": 232,
-      "_name": {
+      "_type": {
         "$text": "Sequence",
         "$type": 1
       },
@@ -180559,7 +180559,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))",
     "expectedSourceOut": "Sequence[T]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -199911,7 +199911,7 @@
                   "$type": 230,
                   "_content": {
                     "$type": 232,
-                    "_name": {
+                    "_type": {
                       "$text": "tuple",
                       "$type": 1
                     },
@@ -199976,7 +199976,7 @@
                   "$type": 230,
                   "_content": {
                     "$type": 232,
-                    "_name": {
+                    "_type": {
                       "$text": "tuple",
                       "$type": 1
                     },
@@ -200051,7 +200051,7 @@
                   "$type": 230,
                   "_content": {
                     "$type": 232,
-                    "_name": {
+                    "_type": {
                       "$text": "Callable",
                       "$type": 1
                     },
@@ -200126,7 +200126,7 @@
                   "$type": 230,
                   "_content": {
                     "$type": 232,
-                    "_name": {
+                    "_type": {
                       "$text": "tuple",
                       "$type": 1
                     },
@@ -200211,7 +200211,7 @@
                   "$type": 230,
                   "_content": {
                     "$type": 232,
-                    "_name": {
+                    "_type": {
                       "$text": "Sequence",
                       "$type": 1
                     },
@@ -200299,7 +200299,7 @@
                   "$type": 230,
                   "_content": {
                     "$type": 232,
-                    "_name": {
+                    "_type": {
                       "$text": "Sequence",
                       "$type": 1
                     },
@@ -200333,7 +200333,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier)))))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier)))) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier)))))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_param_spec name: (identifier)))) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier)))))))) (comment) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var_tuple name: (identifier)))) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))) (comment) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier) bounds: (type (identifier))))) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))))) (comment) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier) bounds: (type (tuple elements: (tuple_elements item: (identifier) item: (identifier))))))) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))))) (comment) (newline)))",
+    "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier)))))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier)))) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier)))))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_param_spec name: (identifier)))) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier)))))))) (comment) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var_tuple name: (identifier)))) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))) (comment) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier) bounds: (type (identifier))))) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))))) (comment) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier) bounds: (type (tuple elements: (tuple_elements item: (identifier) item: (identifier))))))) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))))) (comment) (newline)))",
     "expectedSourceOut": "\ntype Point = tuple[float, float]\ntype Point[T] = tuple[T, T]\ntype IntFunc[**P] = Callable[P, int] # ParamSpec\ntype LabeledTuple[*Ts] = tuple[str, *Ts] # TypeVarTuple\ntype HashableSequence[T: Hashable] = Sequence[T] # TypeVar with bound\ntype IntOrStrSequence[T: (int, str)] = Sequence[T] # TypeVar with constraints\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -200361,7 +200361,7 @@
               "$type": 230,
               "_content": {
                 "$type": 232,
-                "_name": {
+                "_type": {
                   "$text": "tuple",
                   "$type": 1
                 },
@@ -200400,7 +200400,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier)))))))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier)))))))) (newline))",
     "expectedSourceOut": "type Point = tuple[float, float]\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -200444,7 +200444,7 @@
               "$type": 230,
               "_content": {
                 "$type": 232,
-                "_name": {
+                "_type": {
                   "$text": "tuple",
                   "$type": 1
                 },
@@ -200483,7 +200483,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier)))) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier)))))))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier)))) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier)))))))) (newline))",
     "expectedSourceOut": "type Point[T] = tuple[T, T]\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -200537,7 +200537,7 @@
               "$type": 230,
               "_content": {
                 "$type": 232,
-                "_name": {
+                "_type": {
                   "$text": "Callable",
                   "$type": 1
                 },
@@ -200576,7 +200576,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_param_spec name: (identifier)))) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier)))))))) (comment) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_param_spec name: (identifier)))) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier)))))))) (comment) (newline))",
     "expectedSourceOut": "type IntFunc[**P] = Callable[P, int] # ParamSpec\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -200630,7 +200630,7 @@
               "$type": 230,
               "_content": {
                 "$type": 232,
-                "_name": {
+                "_type": {
                   "$text": "tuple",
                   "$type": 1
                 },
@@ -200672,7 +200672,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var_tuple name: (identifier)))) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))) (comment) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var_tuple name: (identifier)))) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))) (comment) (newline))",
     "expectedSourceOut": "type LabeledTuple[*Ts] = tuple[str, *Ts] # TypeVarTuple\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -200733,7 +200733,7 @@
               "$type": 230,
               "_content": {
                 "$type": 232,
-                "_name": {
+                "_type": {
                   "$text": "Sequence",
                   "$type": 1
                 },
@@ -200765,7 +200765,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier) bounds: (type (identifier))))) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))))) (comment) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier) bounds: (type (identifier))))) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))))) (comment) (newline))",
     "expectedSourceOut": "type HashableSequence[T: Hashable] = Sequence[T] # TypeVar with bound\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -200839,7 +200839,7 @@
               "$type": 230,
               "_content": {
                 "$type": 232,
-                "_name": {
+                "_type": {
                   "$text": "Sequence",
                   "$type": 1
                 },
@@ -200871,7 +200871,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier) bounds: (type (tuple elements: (tuple_elements item: (identifier) item: (identifier))))))) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))))) (comment) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier) bounds: (type (tuple elements: (tuple_elements item: (identifier) item: (identifier))))))) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))))) (comment) (newline))",
     "expectedSourceOut": "type IntOrStrSequence[T: (int, str)] = Sequence[T] # TypeVar with constraints\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -200897,7 +200897,7 @@
             "$type": 230,
             "_content": {
               "$type": 232,
-              "_name": {
+              "_type": {
                 "$text": "tuple",
                 "$type": 1
               },
@@ -200935,7 +200935,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (type_alias_statement name: (identifier) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier))))))))",
+    "expectedReparseTree": "(simple_statements_elements item: (type_alias_statement name: (identifier) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier))))))))",
     "expectedSourceOut": "type Point = tuple[float, float]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -200977,7 +200977,7 @@
             "$type": 230,
             "_content": {
               "$type": 232,
-              "_name": {
+              "_type": {
                 "$text": "tuple",
                 "$type": 1
               },
@@ -201015,7 +201015,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier)))) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier))))))))",
+    "expectedReparseTree": "(simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier)))) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier))))))))",
     "expectedSourceOut": "type Point[T] = tuple[T, T]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -201067,7 +201067,7 @@
             "$type": 230,
             "_content": {
               "$type": 232,
-              "_name": {
+              "_type": {
                 "$text": "Callable",
                 "$type": 1
               },
@@ -201105,7 +201105,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_param_spec name: (identifier)))) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier))))))))",
+    "expectedReparseTree": "(simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_param_spec name: (identifier)))) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier))))))))",
     "expectedSourceOut": "type IntFunc[**P] = Callable[P, int] # ParamSpec\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -201157,7 +201157,7 @@
             "$type": 230,
             "_content": {
               "$type": 232,
-              "_name": {
+              "_type": {
                 "$text": "tuple",
                 "$type": 1
               },
@@ -201198,7 +201198,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var_tuple name: (identifier)))) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier)))))))))",
+    "expectedReparseTree": "(simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var_tuple name: (identifier)))) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier)))))))))",
     "expectedSourceOut": "type LabeledTuple[*Ts] = tuple[str, *Ts] # TypeVarTuple\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -201257,7 +201257,7 @@
             "$type": 230,
             "_content": {
               "$type": 232,
-              "_name": {
+              "_type": {
                 "$text": "Sequence",
                 "$type": 1
               },
@@ -201288,7 +201288,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier) bounds: (type (identifier))))) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))))))",
+    "expectedReparseTree": "(simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier) bounds: (type (identifier))))) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))))))",
     "expectedSourceOut": "type HashableSequence[T: Hashable] = Sequence[T] # TypeVar with bound\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -201360,7 +201360,7 @@
             "$type": 230,
             "_content": {
               "$type": 232,
-              "_name": {
+              "_type": {
                 "$text": "Sequence",
                 "$type": 1
               },
@@ -201391,7 +201391,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier) bounds: (type (tuple elements: (tuple_elements item: (identifier) item: (identifier))))))) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))))))",
+    "expectedReparseTree": "(simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier) bounds: (type (tuple elements: (tuple_elements item: (identifier) item: (identifier))))))) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))))))",
     "expectedSourceOut": "type IntOrStrSequence[T: (int, str)] = Sequence[T] # TypeVar with constraints\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -201413,7 +201413,7 @@
         "$type": 230,
         "_content": {
           "$type": 232,
-          "_name": {
+          "_type": {
             "$text": "tuple",
             "$type": 1
           },
@@ -201449,7 +201449,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_statement name: (identifier) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier)))))))",
+    "expectedReparseTree": "(type_alias_statement name: (identifier) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier)))))))",
     "expectedSourceOut": "type Point = tuple[float, float]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -201487,7 +201487,7 @@
         "$type": 230,
         "_content": {
           "$type": 232,
-          "_name": {
+          "_type": {
             "$text": "tuple",
             "$type": 1
           },
@@ -201523,7 +201523,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier)))) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier)))))))",
+    "expectedReparseTree": "(type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier)))) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier)))))))",
     "expectedSourceOut": "type Point[T] = tuple[T, T]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -201561,7 +201561,7 @@
         "$type": 230,
         "_content": {
           "$type": 232,
-          "_name": {
+          "_type": {
             "$text": "Callable",
             "$type": 1
           },
@@ -201597,7 +201597,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_param_spec name: (identifier)))) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier)))))))",
+    "expectedReparseTree": "(type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_param_spec name: (identifier)))) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier)))))))",
     "expectedSourceOut": "type IntFunc[**P] = Callable[P, int]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -201635,7 +201635,7 @@
         "$type": 230,
         "_content": {
           "$type": 232,
-          "_name": {
+          "_type": {
             "$text": "tuple",
             "$type": 1
           },
@@ -201674,7 +201674,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var_tuple name: (identifier)))) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))",
+    "expectedReparseTree": "(type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var_tuple name: (identifier)))) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))",
     "expectedSourceOut": "type LabeledTuple[*Ts] = tuple[str, *Ts]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -201719,7 +201719,7 @@
         "$type": 230,
         "_content": {
           "$type": 232,
-          "_name": {
+          "_type": {
             "$text": "Sequence",
             "$type": 1
           },
@@ -201748,7 +201748,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier) bounds: (type (identifier))))) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))))",
+    "expectedReparseTree": "(type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier) bounds: (type (identifier))))) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))))",
     "expectedSourceOut": "type HashableSequence[T: Hashable] = Sequence[T]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -201806,7 +201806,7 @@
         "$type": 230,
         "_content": {
           "$type": 232,
-          "_name": {
+          "_type": {
             "$text": "Sequence",
             "$type": 1
           },
@@ -201835,7 +201835,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier) bounds: (type (tuple elements: (tuple_elements item: (identifier) item: (identifier))))))) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))))",
+    "expectedReparseTree": "(type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier) bounds: (type (tuple elements: (tuple_elements item: (identifier) item: (identifier))))))) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))))",
     "expectedSourceOut": "type IntOrStrSequence[T: (int, str)] = Sequence[T]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -201851,7 +201851,7 @@
       "$type": 230,
       "_content": {
         "$type": 232,
-        "_name": {
+        "_type": {
           "$text": "tuple",
           "$type": 1
         },
@@ -201886,7 +201886,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier))))))",
+    "expectedReparseTree": "(type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier))))))",
     "expectedSourceOut": "tuple[float, float]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -201952,7 +201952,7 @@
       "$type": 230,
       "_content": {
         "$type": 232,
-        "_name": {
+        "_type": {
           "$text": "tuple",
           "$type": 1
         },
@@ -201987,7 +201987,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier))))))",
+    "expectedReparseTree": "(type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier))))))",
     "expectedSourceOut": "tuple[T, T]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -202053,7 +202053,7 @@
       "$type": 230,
       "_content": {
         "$type": 232,
-        "_name": {
+        "_type": {
           "$text": "Callable",
           "$type": 1
         },
@@ -202088,7 +202088,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier))))))",
+    "expectedReparseTree": "(type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier))))))",
     "expectedSourceOut": "Callable[P, int]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -202154,7 +202154,7 @@
       "$type": 230,
       "_content": {
         "$type": 232,
-        "_name": {
+        "_type": {
           "$text": "tuple",
           "$type": 1
         },
@@ -202192,7 +202192,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier)))))))",
+    "expectedReparseTree": "(type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier)))))))",
     "expectedSourceOut": "tuple[str, *Ts]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -202286,7 +202286,7 @@
       "$type": 230,
       "_content": {
         "$type": 232,
-        "_name": {
+        "_type": {
           "$text": "Sequence",
           "$type": 1
         },
@@ -202314,7 +202314,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))))",
+    "expectedReparseTree": "(type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))))",
     "expectedSourceOut": "Sequence[T]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -202393,7 +202393,7 @@
       "$type": 230,
       "_content": {
         "$type": 232,
-        "_name": {
+        "_type": {
           "$text": "Sequence",
           "$type": 1
         },
@@ -202421,7 +202421,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))))",
+    "expectedReparseTree": "(type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))))",
     "expectedSourceOut": "Sequence[T]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -202460,7 +202460,7 @@
     "grammar": "python",
     "input": {
       "$type": 232,
-      "_name": {
+      "_type": {
         "$text": "tuple",
         "$type": 1
       },
@@ -202494,7 +202494,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier)))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier)))))",
     "expectedSourceOut": "tuple[float, float]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -202508,7 +202508,7 @@
     "grammar": "python",
     "input": {
       "$type": 232,
-      "_name": {
+      "_type": {
         "$text": "tuple",
         "$type": 1
       },
@@ -202542,7 +202542,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier)))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier)))))",
     "expectedSourceOut": "tuple[T, T]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -202556,7 +202556,7 @@
     "grammar": "python",
     "input": {
       "$type": 232,
-      "_name": {
+      "_type": {
         "$text": "Callable",
         "$type": 1
       },
@@ -202590,7 +202590,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier)))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (identifier)))))",
     "expectedSourceOut": "Callable[P, int]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -202604,7 +202604,7 @@
     "grammar": "python",
     "input": {
       "$type": 232,
-      "_name": {
+      "_type": {
         "$text": "tuple",
         "$type": 1
       },
@@ -202641,7 +202641,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))",
     "expectedSourceOut": "tuple[str, *Ts]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -202655,7 +202655,7 @@
     "grammar": "python",
     "input": {
       "$type": 232,
-      "_name": {
+      "_type": {
         "$text": "Sequence",
         "$type": 1
       },
@@ -202682,7 +202682,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))",
     "expectedSourceOut": "Sequence[T]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -202696,7 +202696,7 @@
     "grammar": "python",
     "input": {
       "$type": 232,
-      "_name": {
+      "_type": {
         "$text": "Sequence",
         "$type": 1
       },
@@ -202723,7 +202723,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))",
     "expectedSourceOut": "Sequence[T]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -203868,7 +203868,7 @@
                           "$type": 230,
                           "_content": {
                             "$type": 232,
-                            "_name": {
+                            "_type": {
                               "$text": "tuple",
                               "$type": 1
                             },
@@ -203882,7 +203882,7 @@
                                     "$type": 230,
                                     "_content": {
                                       "$type": 232,
-                                      "_name": {
+                                      "_type": {
                                         "$text": "Callable",
                                         "$type": 1
                                       },
@@ -203903,7 +203903,7 @@
                                               "$type": 230,
                                               "_content": {
                                                 "$type": 232,
-                                                "_name": {
+                                                "_type": {
                                                   "$text": "tuple",
                                                   "$type": 1
                                                 },
@@ -203944,7 +203944,7 @@
                                     "$type": 230,
                                     "_content": {
                                       "$type": 232,
-                                      "_name": {
+                                      "_type": {
                                         "$text": "Callable",
                                         "$type": 1
                                       },
@@ -203965,7 +203965,7 @@
                                               "$type": 230,
                                               "_content": {
                                                 "$type": 232,
-                                                "_name": {
+                                                "_type": {
                                                   "$text": "tuple",
                                                   "$type": 1
                                                 },
@@ -204076,7 +204076,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module statements: (function_definition name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier)) item: (type_param_type_var_tuple name: (identifier)) item: (type_param_param_spec name: (identifier)))) parameters: (parameters) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier)) item: (type_param_type_var_tuple name: (identifier)) item: (type_param_param_spec name: (identifier)))) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))))))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (return_statement (identifier))) (newline)) (dedent)))))",
+    "expectedReparseTree": "(module statements: (function_definition name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier)) item: (type_param_type_var_tuple name: (identifier)) item: (type_param_param_spec name: (identifier)))) parameters: (parameters) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier)) item: (type_param_type_var_tuple name: (identifier)) item: (type_param_param_spec name: (identifier)))) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))))))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (return_statement (identifier))) (newline)) (dedent)))))",
     "expectedSourceOut": "\ndef more_generic[T, *Ts, **P]():\n    type TA[T2, *Ts2, **P2] = tuple[Callable[P, tuple[T, *Ts]], Callable[P2, tuple[T2, *Ts2]]]\n    return TA\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -204142,7 +204142,7 @@
                       "$type": 230,
                       "_content": {
                         "$type": 232,
-                        "_name": {
+                        "_type": {
                           "$text": "tuple",
                           "$type": 1
                         },
@@ -204156,7 +204156,7 @@
                                 "$type": 230,
                                 "_content": {
                                   "$type": 232,
-                                  "_name": {
+                                  "_type": {
                                     "$text": "Callable",
                                     "$type": 1
                                   },
@@ -204177,7 +204177,7 @@
                                           "$type": 230,
                                           "_content": {
                                             "$type": 232,
-                                            "_name": {
+                                            "_type": {
                                               "$text": "tuple",
                                               "$type": 1
                                             },
@@ -204218,7 +204218,7 @@
                                 "$type": 230,
                                 "_content": {
                                   "$type": 232,
-                                  "_name": {
+                                  "_type": {
                                     "$text": "Callable",
                                     "$type": 1
                                   },
@@ -204239,7 +204239,7 @@
                                           "$type": 230,
                                           "_content": {
                                             "$type": 232,
-                                            "_name": {
+                                            "_type": {
                                               "$text": "tuple",
                                               "$type": 1
                                             },
@@ -204348,7 +204348,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_definition name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier)) item: (type_param_type_var_tuple name: (identifier)) item: (type_param_param_spec name: (identifier)))) parameters: (parameters) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier)) item: (type_param_type_var_tuple name: (identifier)) item: (type_param_param_spec name: (identifier)))) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))))))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (return_statement (identifier))) (newline)) (dedent))))",
+    "expectedReparseTree": "(function_definition name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier)) item: (type_param_type_var_tuple name: (identifier)) item: (type_param_param_spec name: (identifier)))) parameters: (parameters) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier)) item: (type_param_type_var_tuple name: (identifier)) item: (type_param_param_spec name: (identifier)))) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))))))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (return_statement (identifier))) (newline)) (dedent))))",
     "expectedSourceOut": "def more_generic[T, *Ts, **P]():\n    type TA[T2, *Ts2, **P2] = tuple[Callable[P, tuple[T, *Ts]], Callable[P2, tuple[T2, *Ts2]]]\n    return TA\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -204768,7 +204768,7 @@
                     "$type": 230,
                     "_content": {
                       "$type": 232,
-                      "_name": {
+                      "_type": {
                         "$text": "tuple",
                         "$type": 1
                       },
@@ -204782,7 +204782,7 @@
                               "$type": 230,
                               "_content": {
                                 "$type": 232,
-                                "_name": {
+                                "_type": {
                                   "$text": "Callable",
                                   "$type": 1
                                 },
@@ -204803,7 +204803,7 @@
                                         "$type": 230,
                                         "_content": {
                                           "$type": 232,
-                                          "_name": {
+                                          "_type": {
                                             "$text": "tuple",
                                             "$type": 1
                                           },
@@ -204844,7 +204844,7 @@
                               "$type": 230,
                               "_content": {
                                 "$type": 232,
-                                "_name": {
+                                "_type": {
                                   "$text": "Callable",
                                   "$type": 1
                                 },
@@ -204865,7 +204865,7 @@
                                         "$type": 230,
                                         "_content": {
                                           "$type": 232,
-                                          "_name": {
+                                          "_type": {
                                             "$text": "tuple",
                                             "$type": 1
                                           },
@@ -204936,7 +204936,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier)) item: (type_param_type_var_tuple name: (identifier)) item: (type_param_param_spec name: (identifier)))) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))))))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (return_statement (identifier))) (newline)) (dedent)))",
+    "expectedReparseTree": "(suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier)) item: (type_param_type_var_tuple name: (identifier)) item: (type_param_param_spec name: (identifier)))) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))))))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (return_statement (identifier))) (newline)) (dedent)))",
     "expectedSourceOut": "type TA[T2, *Ts2, **P2] = tuple[Callable[P, tuple[T, *Ts]], Callable[P2, tuple[T2, *Ts2]]]\n    return TA\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -204997,7 +204997,7 @@
                   "$type": 230,
                   "_content": {
                     "$type": 232,
-                    "_name": {
+                    "_type": {
                       "$text": "tuple",
                       "$type": 1
                     },
@@ -205011,7 +205011,7 @@
                             "$type": 230,
                             "_content": {
                               "$type": 232,
-                              "_name": {
+                              "_type": {
                                 "$text": "Callable",
                                 "$type": 1
                               },
@@ -205032,7 +205032,7 @@
                                       "$type": 230,
                                       "_content": {
                                         "$type": 232,
-                                        "_name": {
+                                        "_type": {
                                           "$text": "tuple",
                                           "$type": 1
                                         },
@@ -205073,7 +205073,7 @@
                             "$type": 230,
                             "_content": {
                               "$type": 232,
-                              "_name": {
+                              "_type": {
                                 "$text": "Callable",
                                 "$type": 1
                               },
@@ -205094,7 +205094,7 @@
                                       "$type": 230,
                                       "_content": {
                                         "$type": 232,
-                                        "_name": {
+                                        "_type": {
                                           "$text": "tuple",
                                           "$type": 1
                                         },
@@ -205164,7 +205164,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(block statements: (simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier)) item: (type_param_type_var_tuple name: (identifier)) item: (type_param_param_spec name: (identifier)))) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))))))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (return_statement (identifier))) (newline)) (dedent))",
+    "expectedReparseTree": "(block statements: (simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier)) item: (type_param_type_var_tuple name: (identifier)) item: (type_param_param_spec name: (identifier)))) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))))))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (return_statement (identifier))) (newline)) (dedent))",
     "expectedSourceOut": "type TA[T2, *Ts2, **P2] = tuple[Callable[P, tuple[T, *Ts]], Callable[P2, tuple[T2, *Ts2]]]\nreturn TA\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -205222,7 +205222,7 @@
               "$type": 230,
               "_content": {
                 "$type": 232,
-                "_name": {
+                "_type": {
                   "$text": "tuple",
                   "$type": 1
                 },
@@ -205236,7 +205236,7 @@
                         "$type": 230,
                         "_content": {
                           "$type": 232,
-                          "_name": {
+                          "_type": {
                             "$text": "Callable",
                             "$type": 1
                           },
@@ -205257,7 +205257,7 @@
                                   "$type": 230,
                                   "_content": {
                                     "$type": 232,
-                                    "_name": {
+                                    "_type": {
                                       "$text": "tuple",
                                       "$type": 1
                                     },
@@ -205298,7 +205298,7 @@
                         "$type": 230,
                         "_content": {
                           "$type": 232,
-                          "_name": {
+                          "_type": {
                             "$text": "Callable",
                             "$type": 1
                           },
@@ -205319,7 +205319,7 @@
                                   "$type": 230,
                                   "_content": {
                                     "$type": 232,
-                                    "_name": {
+                                    "_type": {
                                       "$text": "tuple",
                                       "$type": 1
                                     },
@@ -205371,7 +205371,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier)) item: (type_param_type_var_tuple name: (identifier)) item: (type_param_param_spec name: (identifier)))) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))))))))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier)) item: (type_param_type_var_tuple name: (identifier)) item: (type_param_param_spec name: (identifier)))) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))))))))) (newline))",
     "expectedSourceOut": "type TA[T2, *Ts2, **P2] = tuple[Callable[P, tuple[T, *Ts]], Callable[P2, tuple[T2, *Ts2]]]\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -205461,7 +205461,7 @@
             "$type": 230,
             "_content": {
               "$type": 232,
-              "_name": {
+              "_type": {
                 "$text": "tuple",
                 "$type": 1
               },
@@ -205475,7 +205475,7 @@
                       "$type": 230,
                       "_content": {
                         "$type": 232,
-                        "_name": {
+                        "_type": {
                           "$text": "Callable",
                           "$type": 1
                         },
@@ -205496,7 +205496,7 @@
                                 "$type": 230,
                                 "_content": {
                                   "$type": 232,
-                                  "_name": {
+                                  "_type": {
                                     "$text": "tuple",
                                     "$type": 1
                                   },
@@ -205537,7 +205537,7 @@
                       "$type": 230,
                       "_content": {
                         "$type": 232,
-                        "_name": {
+                        "_type": {
                           "$text": "Callable",
                           "$type": 1
                         },
@@ -205558,7 +205558,7 @@
                                 "$type": 230,
                                 "_content": {
                                   "$type": 232,
-                                  "_name": {
+                                  "_type": {
                                     "$text": "tuple",
                                     "$type": 1
                                   },
@@ -205609,7 +205609,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier)) item: (type_param_type_var_tuple name: (identifier)) item: (type_param_param_spec name: (identifier)))) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier)))))))))))))))))",
+    "expectedReparseTree": "(simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier)) item: (type_param_type_var_tuple name: (identifier)) item: (type_param_param_spec name: (identifier)))) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier)))))))))))))))))",
     "expectedSourceOut": "type TA[T2, *Ts2, **P2] = tuple[Callable[P, tuple[T, *Ts]], Callable[P2, tuple[T2, *Ts2]]]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -205692,7 +205692,7 @@
         "$type": 230,
         "_content": {
           "$type": 232,
-          "_name": {
+          "_type": {
             "$text": "tuple",
             "$type": 1
           },
@@ -205706,7 +205706,7 @@
                   "$type": 230,
                   "_content": {
                     "$type": 232,
-                    "_name": {
+                    "_type": {
                       "$text": "Callable",
                       "$type": 1
                     },
@@ -205727,7 +205727,7 @@
                             "$type": 230,
                             "_content": {
                               "$type": 232,
-                              "_name": {
+                              "_type": {
                                 "$text": "tuple",
                                 "$type": 1
                               },
@@ -205768,7 +205768,7 @@
                   "$type": 230,
                   "_content": {
                     "$type": 232,
-                    "_name": {
+                    "_type": {
                       "$text": "Callable",
                       "$type": 1
                     },
@@ -205789,7 +205789,7 @@
                             "$type": 230,
                             "_content": {
                               "$type": 232,
-                              "_name": {
+                              "_type": {
                                 "$text": "tuple",
                                 "$type": 1
                               },
@@ -205838,7 +205838,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier)) item: (type_param_type_var_tuple name: (identifier)) item: (type_param_param_spec name: (identifier)))) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))))))))",
+    "expectedReparseTree": "(type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier)) item: (type_param_type_var_tuple name: (identifier)) item: (type_param_param_spec name: (identifier)))) value: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))))))))",
     "expectedSourceOut": "type TA[T2, *Ts2, **P2] = tuple[Callable[P, tuple[T, *Ts]], Callable[P2, tuple[T2, *Ts2]]]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -205854,7 +205854,7 @@
       "$type": 230,
       "_content": {
         "$type": 232,
-        "_name": {
+        "_type": {
           "$text": "tuple",
           "$type": 1
         },
@@ -205868,7 +205868,7 @@
                 "$type": 230,
                 "_content": {
                   "$type": 232,
-                  "_name": {
+                  "_type": {
                     "$text": "Callable",
                     "$type": 1
                   },
@@ -205889,7 +205889,7 @@
                           "$type": 230,
                           "_content": {
                             "$type": 232,
-                            "_name": {
+                            "_type": {
                               "$text": "tuple",
                               "$type": 1
                             },
@@ -205930,7 +205930,7 @@
                 "$type": 230,
                 "_content": {
                   "$type": 232,
-                  "_name": {
+                  "_type": {
                     "$text": "Callable",
                     "$type": 1
                   },
@@ -205951,7 +205951,7 @@
                           "$type": 230,
                           "_content": {
                             "$type": 232,
-                            "_name": {
+                            "_type": {
                               "$text": "tuple",
                               "$type": 1
                             },
@@ -205999,7 +205999,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier)))))))))))))))",
+    "expectedReparseTree": "(type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier)))))))))))))))",
     "expectedSourceOut": "tuple[Callable[P, tuple[T, *Ts]], Callable[P2, tuple[T2, *Ts2]]]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -206015,7 +206015,7 @@
       "$type": 230,
       "_content": {
         "$type": 232,
-        "_name": {
+        "_type": {
           "$text": "Callable",
           "$type": 1
         },
@@ -206036,7 +206036,7 @@
                 "$type": 230,
                 "_content": {
                   "$type": 232,
-                  "_name": {
+                  "_type": {
                     "$text": "tuple",
                     "$type": 1
                   },
@@ -206079,7 +206079,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier)))))))))))",
+    "expectedReparseTree": "(type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier)))))))))))",
     "expectedSourceOut": "Callable[P, tuple[T, *Ts]]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -206120,7 +206120,7 @@
       "$type": 230,
       "_content": {
         "$type": 232,
-        "_name": {
+        "_type": {
           "$text": "tuple",
           "$type": 1
         },
@@ -206158,7 +206158,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier)))))))",
+    "expectedReparseTree": "(type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier)))))))",
     "expectedSourceOut": "tuple[T, *Ts]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -206227,7 +206227,7 @@
       "$type": 230,
       "_content": {
         "$type": 232,
-        "_name": {
+        "_type": {
           "$text": "Callable",
           "$type": 1
         },
@@ -206248,7 +206248,7 @@
                 "$type": 230,
                 "_content": {
                   "$type": 232,
-                  "_name": {
+                  "_type": {
                     "$text": "tuple",
                     "$type": 1
                   },
@@ -206291,7 +206291,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier)))))))))))",
+    "expectedReparseTree": "(type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier)))))))))))",
     "expectedSourceOut": "Callable[P2, tuple[T2, *Ts2]]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -206332,7 +206332,7 @@
       "$type": 230,
       "_content": {
         "$type": 232,
-        "_name": {
+        "_type": {
           "$text": "tuple",
           "$type": 1
         },
@@ -206370,7 +206370,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier)))))))",
+    "expectedReparseTree": "(type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier)))))))",
     "expectedSourceOut": "tuple[T2, *Ts2]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -206437,7 +206437,7 @@
     "grammar": "python",
     "input": {
       "$type": 232,
-      "_name": {
+      "_type": {
         "$text": "tuple",
         "$type": 1
       },
@@ -206451,7 +206451,7 @@
               "$type": 230,
               "_content": {
                 "$type": 232,
-                "_name": {
+                "_type": {
                   "$text": "Callable",
                   "$type": 1
                 },
@@ -206472,7 +206472,7 @@
                         "$type": 230,
                         "_content": {
                           "$type": 232,
-                          "_name": {
+                          "_type": {
                             "$text": "tuple",
                             "$type": 1
                           },
@@ -206513,7 +206513,7 @@
               "$type": 230,
               "_content": {
                 "$type": 232,
-                "_name": {
+                "_type": {
                   "$text": "Callable",
                   "$type": 1
                 },
@@ -206534,7 +206534,7 @@
                         "$type": 230,
                         "_content": {
                           "$type": 232,
-                          "_name": {
+                          "_type": {
                             "$text": "tuple",
                             "$type": 1
                           },
@@ -206581,7 +206581,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))))))",
     "expectedSourceOut": "tuple[Callable[P, tuple[T, *Ts]], Callable[P2, tuple[T2, *Ts2]]]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -206595,7 +206595,7 @@
     "grammar": "python",
     "input": {
       "$type": 232,
-      "_name": {
+      "_type": {
         "$text": "Callable",
         "$type": 1
       },
@@ -206616,7 +206616,7 @@
               "$type": 230,
               "_content": {
                 "$type": 232,
-                "_name": {
+                "_type": {
                   "$text": "tuple",
                   "$type": 1
                 },
@@ -206658,7 +206658,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))",
     "expectedSourceOut": "Callable[P, tuple[T, *Ts]]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -206672,7 +206672,7 @@
     "grammar": "python",
     "input": {
       "$type": 232,
-      "_name": {
+      "_type": {
         "$text": "tuple",
         "$type": 1
       },
@@ -206709,7 +206709,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))",
     "expectedSourceOut": "tuple[T, *Ts]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -206723,7 +206723,7 @@
     "grammar": "python",
     "input": {
       "$type": 232,
-      "_name": {
+      "_type": {
         "$text": "Callable",
         "$type": 1
       },
@@ -206744,7 +206744,7 @@
               "$type": 230,
               "_content": {
                 "$type": 232,
-                "_name": {
+                "_type": {
                   "$text": "tuple",
                   "$type": 1
                 },
@@ -206786,7 +206786,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))",
     "expectedSourceOut": "Callable[P2, tuple[T2, *Ts2]]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -206800,7 +206800,7 @@
     "grammar": "python",
     "input": {
       "$type": 232,
-      "_name": {
+      "_type": {
         "$text": "tuple",
         "$type": 1
       },
@@ -206837,7 +206837,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))",
     "expectedSourceOut": "tuple[T2, *Ts2]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -206859,7 +206859,7 @@
             "$type": 230,
             "_content": {
               "$type": 232,
-              "_name": {
+              "_type": {
                 "$text": "Callable",
                 "$type": 1
               },
@@ -206880,7 +206880,7 @@
                       "$type": 230,
                       "_content": {
                         "$type": 232,
-                        "_name": {
+                        "_type": {
                           "$text": "tuple",
                           "$type": 1
                         },
@@ -206921,7 +206921,7 @@
             "$type": 230,
             "_content": {
               "$type": 232,
-              "_name": {
+              "_type": {
                 "$text": "Callable",
                 "$type": 1
               },
@@ -206942,7 +206942,7 @@
                       "$type": 230,
                       "_content": {
                         "$type": 232,
-                        "_name": {
+                        "_type": {
                           "$text": "tuple",
                           "$type": 1
                         },
@@ -206988,7 +206988,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_parameter (types item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier)))))))))))))",
+    "expectedReparseTree": "(type_parameter (types item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier)))))))))))))",
     "expectedSourceOut": "[Callable[P, tuple[T, *Ts]], Callable[P2, tuple[T2, *Ts2]]]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -207017,7 +207017,7 @@
             "$type": 230,
             "_content": {
               "$type": 232,
-              "_name": {
+              "_type": {
                 "$text": "tuple",
                 "$type": 1
               },
@@ -207058,7 +207058,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_parameter (types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier)))))))))",
+    "expectedReparseTree": "(type_parameter (types item: (type (identifier)) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier)))))))))",
     "expectedSourceOut": "[P, tuple[T, *Ts]]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -207131,7 +207131,7 @@
             "$type": 230,
             "_content": {
               "$type": 232,
-              "_name": {
+              "_type": {
                 "$text": "tuple",
                 "$type": 1
               },
@@ -207172,7 +207172,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_parameter (types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier)))))))))",
+    "expectedReparseTree": "(type_parameter (types item: (type (identifier)) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier)))))))))",
     "expectedSourceOut": "[P2, tuple[T2, *Ts2]]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -207236,7 +207236,7 @@
           "$type": 230,
           "_content": {
             "$type": 232,
-            "_name": {
+            "_type": {
               "$text": "Callable",
               "$type": 1
             },
@@ -207257,7 +207257,7 @@
                     "$type": 230,
                     "_content": {
                       "$type": 232,
-                      "_name": {
+                      "_type": {
                         "$text": "tuple",
                         "$type": 1
                       },
@@ -207298,7 +207298,7 @@
           "$type": 230,
           "_content": {
             "$type": 232,
-            "_name": {
+            "_type": {
               "$text": "Callable",
               "$type": 1
             },
@@ -207319,7 +207319,7 @@
                     "$type": 230,
                     "_content": {
                       "$type": 232,
-                      "_name": {
+                      "_type": {
                         "$text": "tuple",
                         "$type": 1
                       },
@@ -207364,7 +207364,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(types item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))))",
+    "expectedReparseTree": "(types item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))))",
     "expectedSourceOut": "Callable[P, tuple[T, *Ts]], Callable[P2, tuple[T2, *Ts2]]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -207391,7 +207391,7 @@
           "$type": 230,
           "_content": {
             "$type": 232,
-            "_name": {
+            "_type": {
               "$text": "tuple",
               "$type": 1
             },
@@ -207431,7 +207431,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))",
+    "expectedReparseTree": "(types item: (type (identifier)) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))",
     "expectedSourceOut": "P, tuple[T, *Ts]",
     "grammar": "python",
     "kind": "roundtrip",
@@ -207499,7 +207499,7 @@
           "$type": 230,
           "_content": {
             "$type": 232,
-            "_name": {
+            "_type": {
               "$text": "tuple",
               "$type": 1
             },
@@ -207539,7 +207539,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))",
+    "expectedReparseTree": "(types item: (type (identifier)) item: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))",
     "expectedSourceOut": "P2, tuple[T2, *Ts2]",
     "grammar": "python",
     "kind": "roundtrip",

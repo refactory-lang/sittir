@@ -61,19 +61,19 @@ describe('the portable build through the strict table', () => {
 	});
 
 	it('takes the export form whose slot seats the clause given: a namespace export through the namespace form', () => {
-		const source = { $path: 'literal.string', elements: ['m'] };
-		expect(render(runtime.build({ $path: 'statement.export', exportClause: { $path: 'clause.export.namespace', name: 'ns' }, source }))).toBe('export * as ns from "m";');
+		const module = { $path: 'literal.string', elements: ['m'] };
+		expect(render(runtime.build({ $path: 'statement.export', exportClause: { $path: 'clause.export.namespace', name: 'ns' }, module }))).toBe('export * as ns from "m";');
 	});
 
-	it('builds an export from a module through the form that takes the clause and the source together, in either order, and refuses the source alone', () => {
-		const source = { $path: 'literal.string', elements: ['m'] };
+	it('builds an export from a module through the form that takes the clause and the module together, in either order, and refuses the module alone', () => {
+		const module = { $path: 'literal.string', elements: ['m'] };
 		const exportClause = { $path: 'clause.export', specifiers: [{ $path: 'clause.export.specifier', name: 'a' }] };
-		for (const structure of [{ $path: 'statement.export', source, exportClause }, { $path: 'statement.export', exportClause, source }]) {
+		for (const structure of [{ $path: 'statement.export', module, exportClause }, { $path: 'statement.export', exportClause, module }]) {
 			const built = runtime.build(structure);
 			expect(render(built)).toBe('export { a } from "m";');
-			expect(runtime.read(built as never)).toEqual({ $path: 'statement.export', exportClause, source });
+			expect(runtime.read(built as never)).toEqual({ $path: 'statement.export', exportClause, module });
 		}
-		expect(() => runtime.build({ $path: 'statement.export', source })).toThrow('statement.export builds this structure (slots source); it needs exportClause');
+		expect(() => runtime.build({ $path: 'statement.export', module })).toThrow('statement.export builds this structure (slots module); it needs exportClause');
 	});
 
 	it('builds an exported declaration in the plain form at statement.export and through the default keyword at statement.export.default, each reading back as its path', () => {

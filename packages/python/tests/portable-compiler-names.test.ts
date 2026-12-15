@@ -45,18 +45,18 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['C16', 'try:\n    pass\nexcept* E:\n    pass\n', 'clause.catch', { type: 'E', $modifiers: ['group'] }, ['$flags']],
 	['Y14', 'match x:\n    case A | B | C:\n        pass\n', 'pattern.or', { patterns: [expect.objectContaining({ name: 'A' }), expect.objectContaining({ name: 'B' }), expect.objectContaining({ name: 'C' })] }, ['left', 'right']],
 	['Y31', 'x: int | None\n', 'type.union', { types: ['int', { $path: 'literal.null' }] }, ['left', 'right']],
-	['Y31', 'x: None | list[str]\n', 'type.union', { types: [{ $path: 'literal.null' }, { $path: 'type.generic', name: 'list', typeArguments: ['str'] }] }, ['left', 'right']],
-	['Y31', 'x: int | list[str] | None\n', 'type.union', { types: ['int', { $path: 'type.generic', name: 'list', typeArguments: ['str'] }, { $path: 'literal.null' }] }, ['left', 'right']],
+	['Y31', 'x: None | list[str]\n', 'type.union', { types: [{ $path: 'literal.null' }, { $path: 'type.generic', type: 'list', typeArguments: ['str'] }] }, ['left', 'right']],
+	['Y31', 'x: int | list[str] | None\n', 'type.union', { types: ['int', { $path: 'type.generic', type: 'list', typeArguments: ['str'] }, { $path: 'literal.null' }] }, ['left', 'right']],
 	['Y31', 'def f(a: int | None = None) -> str | None:\n    pass\n', 'declaration.function', { returnType: { $path: 'type.union', types: ['str', { $path: 'literal.null' }] } }, []],
 	['Y31', 'type X = int | str\n', 'type.union', { types: ['int', 'str'] }, []],
 	['Y31', 'x: (A | B) | C\n', 'type.union', { types: [{ $path: 'expression.parenthesized', expression: { $path: 'expression.binary.bitwise.or', left: 'A', right: 'B' } }, 'C'] }, []],
 	['Y31', 'x: t.List[int | None]\n', 'expression.binary.bitwise.or', { left: 'int', right: { $path: 'literal.null' } }, []],
 	['Y31', 'x: Callable[[int | None], str]\n', 'expression.binary.bitwise.or', { left: 'int', right: { $path: 'literal.null' } }, []],
 	['Y31', 'X = int | str\n', 'expression.binary.bitwise.or', { left: 'int', right: 'str' }, []],
-	['Y32', 'x: A[int]\n', 'type.generic', { name: 'A', typeArguments: ['int'] }, []],
-	['Y32', 'x: A[int] | None\n', 'type.union', { types: [{ $path: 'type.generic', name: 'A', typeArguments: ['int'] }, { $path: 'literal.null' }] }, []],
+	['Y32', 'x: A[int]\n', 'type.generic', { type: 'A', typeArguments: ['int'] }, ['name']],
+	['Y32', 'x: A[int] | None\n', 'type.union', { types: [{ $path: 'type.generic', type: 'A', typeArguments: ['int'] }, { $path: 'literal.null' }] }, []],
 	['Y32', 'x: A[int][str]\n', 'expression.subscript', { object: { $path: 'expression.subscript', object: 'A', index: 'int' }, index: 'str' }, []],
-	['Y32', 'x: A[int](3)\n', 'expression.call', { function: { $path: 'expression.subscript', object: 'A', index: 'int' }, arguments: [{ $path: 'literal.number.integer', $value: 3 }] }, []],
+	['Y32', 'x: A[int](3)\n', 'expression.call', { callee: { $path: 'expression.subscript', object: 'A', index: 'int' }, arguments: [{ $path: 'literal.number.integer', $value: 3 }] }, []],
 	['Y32', 'x: A[int] + B\n', 'expression.binary.arithmetic.add', { left: { $path: 'expression.subscript', object: 'A', index: 'int' }, right: 'B' }, []],
 	['Y32', 'x: A[int].B[str]\n', 'expression.subscript', { object: { $path: 'expression.member', object: { $path: 'expression.subscript', object: 'A', index: 'int' }, property: 'B' }, index: 'str' }, []],
 	['Y32', 'x: A[int] if B else C\n', 'expression.conditional', { consequence: { $path: 'expression.subscript', object: 'A', index: 'int' }, condition: 'B', alternative: 'C' }, []],
@@ -87,7 +87,9 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['D1', 'f(x)\n', 'expression.call', { callee: 'f', arguments: ['x'] }, ['function']],
 	['D1', 'o.m(x)\n', 'expression.call.member', { callee: { $path: 'expression.member', object: 'o', property: 'm' } }, ['function']],
 	['D4', 'f(key=1)\n', 'argument.named', { parameter: 'key' }, ['name']],
-	['D9', 'match p:\n    case Point(x=px):\n        pass\n', 'pattern.struct.field', { member: 'x' }, ['name', 'field']]
+	['D9', 'match p:\n    case Point(x=px):\n        pass\n', 'pattern.struct.field', { member: 'x' }, ['name', 'field']],
+	['D16', 'from a.b import c\n', 'statement.import.from', { module: { $path: 'identifier.qualified' } }, ['moduleName']],
+	['D16', 'from .. import x\n', 'clause.import.relative', { level: 2 }, ['name', 'module']]
 ];
 
 const refused: ReadonlyArray<readonly [row: string, source: string]> = [
@@ -110,6 +112,14 @@ const normalized: ReadonlyArray<readonly [row: string, source: string, path: str
 
 describe.each(Object.entries(engines))('python reads take the compiler names, and build back, in %s storage', (_, engine) => {
 	const runtime = portableRuntime(engine);
+
+	it('D16: a relative import reads its module, and builds it after the dots with a space, which no option reaches yet', async () => {
+		const { read: readOf, build } = await runtime;
+		const [relative] = readsAt(readOf(engine.parse('from .m import x\n') as never), 'clause.import.relative');
+		expect(relative).toMatchObject({ level: 1, module: { $path: 'identifier.qualified', name: 'm' } });
+		expect(relative).not.toHaveProperty('name');
+		expect(String(engine.render(build(readOf(engine.parse('from .m import x\n') as never) as never) as never))).toBe('from . m import x\n');
+	});
 
 	it.each(rows)('%s: %j reads %s', async (_row, source, path, read, gone) => {
 		const parsed = engine.parse(source) as { $errors: readonly unknown[] };

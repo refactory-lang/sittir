@@ -6,11 +6,18 @@ export namespace Statement {
 		// claimed by t
 		readonly $path: K;
 		readonly attributes?: Slot<G, K, 'attributes', V.Attribute.Any<G>>[];
-		readonly declaration?: Slot<G, K, 'declaration', V.Declaration.Any<G> | V.Statement.Import.Alias<G>>;
+		readonly declaration?: Slot<G, K, 'declaration', V.Declaration.Any<G> | V.Declaration.Import.Alias<G>>;
 		readonly exportClause?: Slot<G, K, 'exportClause', V.Clause.Export<G> | V.Clause.Export.Namespace<G>>;
+		readonly module?: Slot<G, K, 'module', V.Literal.String<G>>;
 		readonly name?: Slot<G, K, 'name', V.Identifier.Any<G>>;
-		readonly source?: Slot<G, K, 'source', V.Literal.String<G>>;
 		readonly value?: Slot<G, K, 'value', V.Expression.Any<G>>;
+	}
+	export namespace Import {
+		export interface Alias<G extends GrammarMap, K extends Under<'statement.import.alias'> = 'statement.import.alias'> extends SubKindOf<V.Statement.Import<G, K>> {
+			// claimed by t
+			readonly $path: K;
+			readonly name: Slot<G, K, 'name', V.Identifier.Any<G>>;
+		}
 	}
 	export namespace Export {
 		export interface All<G extends GrammarMap, K extends Under<'statement.export.all'> = 'statement.export.all'> extends SubKindOf<V.Statement.Export<G, K>> {
@@ -20,14 +27,6 @@ export namespace Statement {
 		export interface Default<G extends GrammarMap, K extends Under<'statement.export.default'> = 'statement.export.default'> extends SubKindOf<V.Statement.Export<G, K>> {
 			// claimed by t
 			readonly $path: K;
-		}
-	}
-	export namespace Import {
-		export interface Alias<G extends GrammarMap, K extends Under<'statement.import.alias'> = 'statement.import.alias'> extends SubKindOf<V.Statement.Import<G, K>> {
-			// claimed by t
-			readonly $path: K;
-			readonly name: Slot<G, K, 'name', V.Identifier.Any<G>>;
-			readonly value?: Slot<G, K, 'value', V.Identifier.Any<G>>;
 		}
 	}
 }

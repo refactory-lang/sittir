@@ -7397,6 +7397,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly $forms: V.Form<'dimensions' | 'element'>;
 		};
 		readonly 'type.generic': {
+			readonly type: V.Read<JavaMap, 'identifier'> | V.Read<JavaMap, 'identifier.qualified'>;
 			readonly typeArguments:
 				| V.Read<JavaMap, 'identifier'>
 				| V.Read<JavaMap, 'identifier.qualified'>
@@ -7420,7 +7421,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short'
 				| V.Unmapped<'java:annotated_type'>
 				| V.Unmapped<'java:wildcard'>;
-			readonly $forms: V.Form<'content' | 'typeArguments'>;
+			readonly $forms: V.Form<'type' | 'typeArguments'>;
 		};
 		readonly 'type.primitive.boolean': {
 			readonly $text: PortableTexts['type.primitive.boolean'];
@@ -7850,6 +7851,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'statement.loop.do_while': { readonly condition: 'expression.parenthesized' };
 		readonly 'statement.loop.while': { readonly condition: 'expression.parenthesized' };
 		readonly 'statement.resource': { readonly resources: 'expression.member' };
+		readonly 'type.generic': { readonly type: 'identifier.qualified' };
 	};
 	readonly narrowings: {};
 	readonly tails: {
@@ -12850,6 +12852,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 		readonly 'type.generic': {
+			readonly type: { readonly 'identifier.qualified': 'qualified' };
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';

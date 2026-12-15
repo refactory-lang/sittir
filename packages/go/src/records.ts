@@ -99,7 +99,7 @@ export const records = {
 	GenericTypeNode: {
 		words: 4,
 		builtWords: 4,
-		name: { word: 2, width: 1, forms: 1, built: 2 },
+		type_: { word: 2, width: 1, forms: 1, built: 2 },
 		type_arguments: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	TypeArgumentsNode: { words: 3, builtWords: 3, type_elems: { word: 2, width: 1, forms: 1, built: 2 } },

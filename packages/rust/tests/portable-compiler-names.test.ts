@@ -25,7 +25,7 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['N10', "type F = for<'a> fn(&'a u8);\n", 'type.function', { typeParameters: [{ $path: 'declaration.type_parameter.lifetime', name: { $path: 'identifier.lifetime', name: 'a' } }] }, ['forLifetimes']],
 	['N14', 'use a::{b, c};\n', 'clause.import.list', { items: ['b', 'c'] }, ['useClauses']],
 	['N15', 'union U {\n    a: u8,\n}\n', 'declaration.type.union', { fields: [{ $path: 'declaration.member.field', name: 'a', type: 'u8' }] }, ['body']],
-	['U2', 'type A = Vec<u8>;\n', 'type.generic', { name: 'Vec' }, ['type']],
+	['U2', 'type A = Vec<u8>;\n', 'type.generic', { type: 'Vec' }, ['name']],
 	['U3', 'type A = (u8, i32);\n', 'type.tuple', { elements: ['u8', 'i32'] }, ['types']],
 	['C11', 'fn g() {\n    <T>::f();\n}\n', 'identifier.qualified', { qualifier: { $path: 'type.qualified', type: 'T' } }, []],
 	['C11', 'fn g() {\n    <T as Tr>::f();\n}\n', 'identifier.qualified', { qualifier: { $path: 'type.qualified', type: 'T', trait: 'Tr' } }, []],
@@ -42,7 +42,7 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['Y16', 'type A = &?Sized;\n', 'type.dynamic.bare', { bounds: [{ $path: 'clause.bounds.removed', type: 'Sized' }] }, []],
 	['Y17', 'type F = for<T> fn(T);\n', 'type.function', { typeParameters: [{ $path: 'declaration.type_parameter', name: 'T' }] }, ['forLifetimes']],
 	['Y17', "type F = for<'a: 'b> fn(&'a u8);\n", 'type.function', { typeParameters: [{ $path: 'declaration.type_parameter.lifetime', bounds: [{ $path: 'identifier.lifetime', name: 'b' }] }] }, []],
-	['Y17', "type A = for<'a> Tr<'a>;\n", 'type.dynamic.bare', { bounds: [{ $path: 'clause.bounds.higher_ranked', type: { $path: 'type.generic', name: 'Tr' } }] }, []],
+	['Y17', "type A = for<'a> Tr<'a>;\n", 'type.dynamic.bare', { bounds: [{ $path: 'clause.bounds.higher_ranked', type: { $path: 'type.generic', type: 'Tr' } }] }, []],
 	['Y17', "type A = for<'a> Tr<'a> + Send;\n", 'type.dynamic.bare', { bounds: [{ $path: 'clause.bounds.higher_ranked' }, 'Send'] }, []],
 	['Y17', "type F = for<'a> Fn(&'a u8);\n", 'type.dynamic.bare', { bounds: [{ $path: 'clause.bounds.higher_ranked', type: { $path: 'type.function', trait: 'Fn' } }] }, []],
 	['Y17', "fn f() where for<'a> F: Fn(&'a u8) {}\n", 'clause.where.predicate', { typeParameters: [{ $path: 'declaration.type_parameter.lifetime' }], left: 'F' }, []],
@@ -79,7 +79,7 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['D9', 'fn f() {\n    let Point { x: px, y } = p;\n}\n', 'pattern.struct.field', { member: 'x', pattern: 'px' }, ['name', 'field']],
 	['D10', 'fn f(a: impl Iterator<Item = T>) {}\n', 'element.type_binding', { associatedType: 'Item', type: 'T' }, ['name']],
 	['D11', 'fn f() {\n    match x {\n        None::<u8> => {}\n    }\n}\n', 'pattern.generic', { type: 'None' }, ['name']],
-	['D20', 'pub(in crate::a) fn f() {}\n', 'declaration.function.public.restricted', { module: { $path: 'identifier.qualified', qualifier: 'crate', name: 'a' } }, ['scope']]
+	['D20', 'pub(in crate::a) fn f() {}\n', 'declaration.function.public.restricted', { path: { $path: 'identifier.qualified', qualifier: 'crate', name: 'a' } }, ['scope', 'module']]
 ];
 
 const refused: ReadonlyArray<readonly [row: string, source: string]> = [

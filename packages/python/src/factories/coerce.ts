@@ -2171,9 +2171,9 @@ export function resolveRelativeImport_level(
 	return _resolveOneBranch<T.ImportPrefix>(value, 'import_prefix');
 }
 
-export function resolveRelativeImport_name(
-	value: T.RelativeImport.LooseConfig['name']
-): Admit<T.RelativeImport['_name']> {
+export function resolveRelativeImport_module(
+	value: T.RelativeImport.LooseConfig['module']
+): Admit<T.RelativeImport['_module']> {
 	return _resolveOneBranch<T.DottedName>(value, 'dotted_name', undefined, true);
 }
 
@@ -2186,7 +2186,7 @@ export function coerceToRelativeImport(input: T.RelativeImport.Loose): ReturnTyp
 	currentHandle()?.admit?.(TSKindId.RelativeImport, [input]);
 	return F.buildRelativeImport({
 		level: resolveRelativeImport_level(input.level),
-		name: resolveRelativeImport_name(input.name)
+		module: resolveRelativeImport_module(input.module)
 	});
 }
 
@@ -2215,9 +2215,9 @@ export function coerceToFutureImportStatement(
 	);
 }
 
-export function resolveImportFromStatement_moduleName(
-	value: T.ImportFromStatement.LooseConfig['moduleName']
-): Admit<T.ImportFromStatement['_module_name']> {
+export function resolveImportFromStatement_module(
+	value: T.ImportFromStatement.LooseConfig['module']
+): Admit<T.ImportFromStatement['_module']> {
 	return _resolveOne<T.RelativeImport | T.DottedName>(value, _K0, _K3);
 }
 
@@ -2242,7 +2242,7 @@ export function coerceToImportFromStatement(
 		return input as unknown as ReturnType<typeof F.buildImportFromStatement>;
 	currentHandle()?.admit?.(TSKindId.ImportFromStatement, [input]);
 	return F.buildImportFromStatement({
-		moduleName: resolveImportFromStatement_moduleName(input.moduleName),
+		module: resolveImportFromStatement_module(input.module),
 		content: resolveImportFromStatement_content(input.content)
 	});
 }
@@ -4797,7 +4797,7 @@ export function coerceToSplatType(input: T.SplatType.Loose): ReturnType<typeof F
 	);
 }
 
-export function resolveGenericType_name(value: T.GenericType.LooseConfig['name']): Admit<T.GenericType['_name']> {
+export function resolveGenericType_type(value: T.GenericType.LooseConfig['type']): Admit<T.GenericType['_type']> {
 	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
 }
 
@@ -4818,7 +4818,7 @@ export function coerceToGenericType(input: T.GenericType.Loose): ReturnType<type
 		return input as unknown as ReturnType<typeof F.buildGenericType>;
 	currentHandle()?.admit?.(TSKindId.GenericType, [input]);
 	return F.buildGenericType({
-		name: resolveGenericType_name(input.name),
+		type: resolveGenericType_type(input.type),
 		typeParameter: resolveGenericType_typeParameter(input.typeParameter)
 	});
 }
@@ -9672,9 +9672,9 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		_simple_statements: ['statements'],
 		import_statement: ['names'],
 		import_prefix: ['dots'],
-		relative_import: ['level', 'name'],
+		relative_import: ['level', 'module'],
 		future_import_statement: ['content'],
-		import_from_statement: ['moduleName', 'content'],
+		import_from_statement: ['module', 'content'],
 		import_list: ['names'],
 		aliased_import: ['name', 'rename'],
 		print_statement: ['content'],
@@ -9746,7 +9746,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		typed_parameter: ['name', 'type'],
 		type: ['content'],
 		splat_type: ['type'],
-		generic_type: ['name', 'typeParameter'],
+		generic_type: ['type', 'typeParameter'],
 		union_type: ['types'],
 		constrained_type: ['baseType', 'constraint'],
 		member_type: ['qualifier', 'name'],

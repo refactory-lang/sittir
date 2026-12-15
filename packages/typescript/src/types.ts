@@ -6009,11 +6009,11 @@ export interface InternalModule {
 export interface ImportAlias {
 	readonly $type: TSKindId.ImportAlias;
 	readonly _name: Identifier;
-	readonly _value: Identifier | QualifiedIdentifier;
+	readonly _path: Identifier | QualifiedIdentifier;
 	readonly _terminator: TSKindId.AutomaticSemicolon | TSKindId.Semi;
 	readonly __slotNames__?: {
 		readonly _name: 'name';
-		readonly _value: 'value';
+		readonly _path: 'path';
 		readonly _terminator: 'terminator';
 	};
 	readonly __inputHints__?: {
@@ -6021,11 +6021,11 @@ export interface ImportAlias {
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
-		readonly value: SlotHint<T.Identifier | T.QualifiedIdentifier>;
+		readonly path: SlotHint<T.Identifier | T.QualifiedIdentifier>;
 		readonly terminator: SlotHint<NonNullable<T.ImportAlias.Options>['terminator']>;
 	};
 	readonly name: () => Identifier;
-	readonly value: () => Identifier | QualifiedIdentifier;
+	readonly path: () => Identifier | QualifiedIdentifier;
 	readonly terminator: () => TSKindId.AutomaticSemicolon | TSKindId.Semi;
 }
 
@@ -6927,10 +6927,10 @@ export interface ConditionalType {
 
 export interface GenericType {
 	readonly $type: TSKindId.GenericType;
-	readonly _name: Identifier | QualifiedIdentifier;
+	readonly _type: Identifier | QualifiedIdentifier;
 	readonly _type_arguments: TypeArguments;
 	readonly __slotNames__?: {
-		readonly _name: 'name';
+		readonly _type: 'type';
 		readonly _type_arguments: 'typeArguments';
 	};
 	readonly __inputHints__?: {
@@ -6943,19 +6943,19 @@ export interface GenericType {
 		readonly type_arguments: NonEmptyArray<Type> | Types;
 	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<T.Identifier | T.QualifiedIdentifier>;
+		readonly type: SlotHint<T.Identifier | T.QualifiedIdentifier>;
 		readonly typeArguments: SlotHint<NonNullable<T.GenericType.Config>['typeArguments']>;
 		readonly $listSlots: {
 			readonly typeArguments: ListSlotHint<T.Type, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
 		};
 	};
-	readonly name: () => Identifier | QualifiedIdentifier;
+	readonly type: () => Identifier | QualifiedIdentifier;
 	readonly typeArguments: () => NonEmptyArray<Type>;
 }
 
 export interface TypePredicate {
 	readonly $type: TSKindId.TypePredicate;
-	readonly _name:
+	readonly _parameter:
 		| Identifier
 		| TSKindId.This
 		| TSKindId.AnyKeyword
@@ -6970,11 +6970,11 @@ export interface TypePredicate {
 		| TSKindId.ObjectKeyword;
 	readonly _type: Type;
 	readonly __slotNames__?: {
-		readonly _name: 'name';
+		readonly _parameter: 'parameter';
 		readonly _type: 'type';
 	};
 	readonly __inputHints__?: {
-		readonly name:
+		readonly parameter:
 			| KindEnum<
 					| 'this'
 					| 'any'
@@ -7031,10 +7031,10 @@ export interface TypePredicate {
 			| Type;
 	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<NonNullable<T.TypePredicate.Config>['name']>;
+		readonly parameter: SlotHint<NonNullable<T.TypePredicate.Config>['parameter']>;
 		readonly type: SlotHint<NonNullable<T.TypePredicate.Config>['type']>;
 	};
-	readonly name: () =>
+	readonly parameter: () =>
 		| Identifier
 		| TSKindId.This
 		| TSKindId.AnyKeyword

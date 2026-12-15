@@ -2681,7 +2681,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "type"
 		},
 		{
 			"kind": "slot",
@@ -2803,7 +2803,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "module_name"
+			"name": "module"
 		},
 		{
 			"kind": "seam",
@@ -4060,11 +4060,11 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "name",
+					"test": "module",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "name"
+							"name": "module"
 						}
 					]
 				}

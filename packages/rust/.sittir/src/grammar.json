@@ -4039,7 +4039,7 @@
         "members": [
           {
             "type": "FIELD",
-            "name": "name",
+            "name": "type",
             "content": {
               "type": "CHOICE",
               "members": [
@@ -4093,9 +4093,6 @@
                   "value": "qualified_identifier"
                 }
               ]
-            },
-            "annotations": {
-              "fieldSource": "override"
             }
           },
           {
@@ -4114,7 +4111,7 @@
       "members": [
         {
           "type": "FIELD",
-          "name": "name",
+          "name": "type",
           "content": {
             "type": "CHOICE",
             "members": [
@@ -4132,9 +4129,6 @@
                 "value": "qualified_identifier"
               }
             ]
-          },
-          "annotations": {
-            "fieldSource": "override"
           }
         },
         {

@@ -256,10 +256,10 @@
 (import_statement) @statement.import
 (import_statement type_keyword: "type" @typeOnly)
 (import_statement import_attribute: (_) @attributes)
-(import_statement module_specifier: (import_statement_clause_from source: (_) @source))
+(import_statement module_specifier: (import_statement_clause_from source: (_) @module))
 (import_statement module_specifier: (import_statement_clause_from (import_clause) @importClause))
-(import_statement module_specifier: (import_require_clause name: (_) @name source: (_) @source)) @statement.import.alias
-(import_statement module_specifier: (string) @source)
+(import_statement module_specifier: (import_require_clause name: (_) @name source: (_) @module)) @statement.import.alias
+(import_statement module_specifier: (string) @module)
 (export_statement) @statement.export
 (export_statement_default_declaration (export_statement_default_declaration_default_kw)) @statement.export.default
 (export_statement_default_from (export_statement_default_from_star_from)) @statement.export.all
@@ -270,9 +270,9 @@
 (export_statement_default_from type: _ @typeOnly)
 (export_statement_default_from (export_statement_default_from_clause_from (export_clause) @exportClause))
 (export_statement_default_from (export_statement_default_from_ns_from (namespace_export) @exportClause))
-(export_statement_default_from (export_statement_default_from_clause_from source: (_) @source))
-(export_statement_default_from (export_statement_default_from_ns_from source: (_) @source))
-(export_statement_default_from (export_statement_default_from_star_from source: (_) @source))
+(export_statement_default_from (export_statement_default_from_clause_from source: (_) @module))
+(export_statement_default_from (export_statement_default_from_ns_from source: (_) @module))
+(export_statement_default_from (export_statement_default_from_star_from source: (_) @module))
 (expression_statement expression: (_) @element)
 (break_statement) @statement.break
 (continue_statement) @statement.continue
@@ -314,7 +314,8 @@
 (import_attribute) @clause.import.attributes
 (import_attribute "assert") @clause.import.attributes.legacy
 (import_attribute (import_attribute_elements item: (_) @elements))
-(import_alias) @statement.import.alias
+(import_alias) @declaration.import.alias
+(import_alias value: (_) @path)
 (namespace_export) @clause.export.namespace
 (namespace_export (_) @name)
 (export_specifier) @clause.export.specifier
@@ -467,6 +468,7 @@
 ((predefined_type) @type.primitive.never (#eq? @type.primitive.never "never"))
 ((predefined_type) @type.primitive.object (#eq? @type.primitive.object "object"))
 (generic_type) @type.generic
+(generic_type name: (_) @type)
 (union_type_list) @type.union
 (union_type_list type: (_) @types)
 (union_type_prefix) @type.union
@@ -513,6 +515,7 @@
 (type_query_member_expression object: (_) @qualifier property: (_) @name)
 (type_query_instantiation_expression function: [(identifier) (type_query_member_expression) (type_query_subscript_expression)]) @expression.instantiation
 (type_predicate) @type.predicate
+(type_predicate name: (_) @parameter)
 (readonly_type) @type.operator.readonly
 (optional_type) @type.optional
 (rest_type) @type.rest
@@ -521,9 +524,9 @@
 (index_type_query) @type.operator.keyof
 (asserts) @type.predicate
 (asserts "asserts" @asserts)
-(asserts (type_predicate name: (_) @name))
+(asserts (type_predicate name: (_) @parameter))
 (asserts (type_predicate type: (_) @type))
-(asserts [(identifier) (this)] @name)
+(asserts [(identifier) (this)] @parameter)
 
 ; ── literal ────────────────────────────────────────────────────────────────────
 (string) @literal.string

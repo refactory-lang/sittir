@@ -3338,7 +3338,7 @@ export const build: PortableBuildTable = {
 							}
 						},
 						{
-							name: 'module',
+							name: 'path',
 							steps: [
 								{
 									key: 'visibilityModifier',
@@ -3440,7 +3440,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['module', 'name', 'type']
+							required: ['name', 'path', 'type']
 						}
 					]
 				}
@@ -7453,7 +7453,7 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'module',
+							name: 'path',
 							steps: [
 								{
 									key: 'visibilityModifier',
@@ -8032,7 +8032,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['module', 'name']
+							required: ['name', 'path']
 						}
 					]
 				}
@@ -11046,7 +11046,7 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'module',
+							name: 'path',
 							steps: [
 								{
 									key: 'visibilityModifier',
@@ -11484,7 +11484,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['module', 'name']
+							required: ['name', 'path']
 						}
 					]
 				}
@@ -12498,7 +12498,7 @@ export const build: PortableBuildTable = {
 							}
 						},
 						{
-							name: 'module',
+							name: 'path',
 							steps: [
 								{
 									key: 'visibilityModifier',
@@ -12600,7 +12600,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['module', 'name']
+							required: ['name', 'path']
 						}
 					]
 				}
@@ -13621,7 +13621,7 @@ export const build: PortableBuildTable = {
 							}
 						},
 						{
-							name: 'module',
+							name: 'path',
 							steps: [
 								{
 									key: 'visibilityModifier',
@@ -13809,7 +13809,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['module', 'name']
+							required: ['name', 'path']
 						}
 					]
 				}
@@ -14615,7 +14615,7 @@ export const build: PortableBuildTable = {
 							}
 						},
 						{
-							name: 'module',
+							name: 'path',
 							steps: [
 								{
 									key: 'visibilityModifier',
@@ -14760,7 +14760,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['module', 'name']
+							required: ['name', 'path']
 						}
 					]
 				}
@@ -15969,7 +15969,7 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'module',
+							name: 'path',
 							steps: [
 								{
 									key: 'visibilityModifier',
@@ -16071,7 +16071,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: ['attributes'],
-							required: ['module', 'name', 'type']
+							required: ['name', 'path', 'type']
 						}
 					],
 					holders: [[425, 'fieldDeclaration']]
@@ -16155,7 +16155,7 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'module',
+							name: 'path',
 							steps: [
 								{
 									key: 'visibilityModifier',
@@ -16257,7 +16257,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: ['name'],
-							required: ['module', 'type']
+							required: ['path', 'type']
 						}
 					],
 					holders: [[342, 'items']]
@@ -20037,7 +20037,7 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'module',
+							name: 'path',
 							steps: [
 								{
 									key: 'visibilityModifier',
@@ -20549,7 +20549,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['module', 'name']
+							required: ['name', 'path']
 						}
 					]
 				}
@@ -23563,7 +23563,7 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'module',
+							name: 'path',
 							steps: [
 								{
 									key: 'visibilityModifier',
@@ -24001,7 +24001,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['module', 'name']
+							required: ['name', 'path']
 						}
 					]
 				}
@@ -25177,7 +25177,7 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'module',
+							name: 'path',
 							steps: [
 								{
 									key: 'visibilityModifier',
@@ -25279,7 +25279,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: ['statements'],
-							required: ['module', 'name']
+							required: ['name', 'path']
 						}
 					]
 				},
@@ -25379,7 +25379,7 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'module',
+							name: 'path',
 							steps: [
 								{
 									key: 'visibilityModifier',
@@ -25481,7 +25481,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['module', 'name', 'statements']
+							required: ['name', 'path', 'statements']
 						}
 					]
 				}
@@ -27400,7 +27400,7 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'module',
+							name: 'path',
 							steps: [
 								{
 									key: 'visibilityModifier',
@@ -27502,7 +27502,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['members', 'module', 'name']
+							required: ['members', 'name', 'path']
 						}
 					]
 				}
@@ -29295,7 +29295,7 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'module',
+							name: 'path',
 							steps: [
 								{
 									key: 'visibilityModifier',
@@ -29412,7 +29412,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['members', 'module', 'name']
+							required: ['members', 'name', 'path']
 						}
 					]
 				}
@@ -31133,7 +31133,7 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'module',
+							name: 'path',
 							steps: [
 								{
 									key: 'visibilityModifier',
@@ -31235,7 +31235,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['fields', 'module', 'name']
+							required: ['fields', 'name', 'path']
 						}
 					]
 				}
@@ -32377,7 +32377,7 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'module',
+							name: 'path',
 							steps: [
 								{
 									key: 'visibilityModifier',
@@ -32479,7 +32479,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['fields', 'module', 'name']
+							required: ['fields', 'name', 'path']
 						}
 					]
 				}
@@ -33321,7 +33321,7 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'module',
+							name: 'path',
 							steps: [
 								{
 									key: 'visibilityModifier',
@@ -33423,7 +33423,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['module', 'name']
+							required: ['name', 'path']
 						}
 					]
 				}
@@ -34942,7 +34942,7 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'module',
+							name: 'path',
 							steps: [
 								{
 									key: 'visibilityModifier',
@@ -35044,7 +35044,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['module', 'name', 'value']
+							required: ['name', 'path', 'value']
 						}
 					]
 				}
@@ -36474,7 +36474,7 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'module',
+							name: 'path',
 							steps: [
 								{
 									key: 'visibilityModifier',
@@ -36576,7 +36576,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['fields', 'module', 'name']
+							required: ['fields', 'name', 'path']
 						}
 					]
 				}
@@ -38152,7 +38152,7 @@ export const build: PortableBuildTable = {
 							}
 						},
 						{
-							name: 'module',
+							name: 'path',
 							steps: [
 								{
 									key: 'visibilityModifier',
@@ -38283,7 +38283,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['module', 'name', 'type']
+							required: ['name', 'path', 'type']
 						}
 					]
 				}
@@ -48898,7 +48898,7 @@ export const build: PortableBuildTable = {
 						[232, 'name'],
 						[238, 'length'],
 						[242, 'function'],
-						[244, 'name'],
+						[244, 'type'],
 						[256, 'callee'],
 						[260, 'qualifier'],
 						[261, 'qualifier'],
@@ -49063,7 +49063,7 @@ export const build: PortableBuildTable = {
 						[236, 'type'],
 						[236, 'trait'],
 						[238, 'element'],
-						[243, 'name'],
+						[243, 'type'],
 						[248, 'type'],
 						[249, 'type'],
 						[270, 'type'],
@@ -50318,7 +50318,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [
 						{
-							name: 'module',
+							name: 'path',
 							steps: [
 								{
 									key: 'visibilityModifierPubScope',
@@ -50391,7 +50391,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['module']
+							required: ['path']
 						}
 					]
 				}
@@ -54025,7 +54025,7 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'module',
+							name: 'path',
 							steps: [
 								{
 									key: 'visibilityModifier',
@@ -54127,7 +54127,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['module', 'name']
+							required: ['name', 'path']
 						}
 					]
 				}
@@ -54473,7 +54473,7 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'module',
+							name: 'path',
 							steps: [
 								{
 									key: 'visibilityModifier',
@@ -54575,7 +54575,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['argument', 'module']
+							required: ['argument', 'path']
 						}
 					]
 				}
@@ -56127,17 +56127,17 @@ export const build: PortableBuildTable = {
 					builder: 'genericType',
 					slots: [
 						{
-							name: 'name',
+							name: 'type',
 							steps: [
 								{
-									key: 'name'
+									key: 'type'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [243, 'name'],
+									at: [243, 'type'],
 									kinds: [1, 262],
 									leaf: 'identifier',
 									texts: [1],
@@ -56187,7 +56187,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['name', 'typeArguments']
+							required: ['type', 'typeArguments']
 						}
 					]
 				}
@@ -56201,17 +56201,17 @@ export const build: PortableBuildTable = {
 					builder: 'genericTypeWithTurbofish',
 					slots: [
 						{
-							name: 'name',
+							name: 'type',
 							steps: [
 								{
-									key: 'name'
+									key: 'type'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [244, 'name'],
+									at: [244, 'type'],
 									kinds: [1, 260],
 									leaf: 'identifier',
 									texts: [1],
@@ -56261,7 +56261,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['name', 'typeArguments']
+							required: ['type', 'typeArguments']
 						}
 					]
 				}

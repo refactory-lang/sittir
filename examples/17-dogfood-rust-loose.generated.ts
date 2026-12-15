@@ -68,7 +68,7 @@ export function rebuildSpliceLoose() {
 						type: rs.build.referenceType({
 							exclusive: true,
 							type: rs.build.genericType({
-								name: rs.build.qualifiedIdentifier({
+								type: rs.build.qualifiedIdentifier({
 									qualifier: rs.build.qualifiedIdentifier({
 										qualifier: "std",
 										name: "fmt",
@@ -177,12 +177,12 @@ export function rebuildSpliceLoose() {
 				mutable: true,
 				name: "edits",
 				type: rs.build.genericType({
-					name: "Vec",
+					type: "Vec",
 					typeArguments: "Edit",
 				}),
 			})),
 			returnType: rs.build.genericType({
-				name: "Result",
+				type: "Result",
 				typeArguments: ["String", "SpliceError"],
 			}),
 			body: rs.build.block({

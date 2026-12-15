@@ -391,7 +391,7 @@ export function rebuildFormatLoose() {
 			parameters: ts.build.formalParametersElements(ts.build.requiredParameter({
 				name: "kinds",
 				type: ts.build.unionTypeList(ts.build.genericType({
-					name: "Record",
+					type: "Record",
 					typeArguments: [ts.kinds.StringKeyword, "FormatRecord"],
 				}), ts.build.literalType(ts.kinds.Undefined)),
 			}), ts.build.requiredParameter({
@@ -402,7 +402,7 @@ export function rebuildFormatLoose() {
 				type: ts.kinds.NumberKeyword,
 			})),
 			returnType: ts.build.unionTypeList(ts.build.genericType({
-				name: "Record",
+				type: "Record",
 				typeArguments: [ts.kinds.StringKeyword, "FormatRecord"],
 			}), ts.build.literalType(ts.kinds.Undefined)),
 			body: [ts.build.ifStatement({
@@ -418,7 +418,7 @@ export function rebuildFormatLoose() {
 				declarators: [ts.build.variableDeclaratorPlain({
 					name: "result",
 					type: ts.build.genericType({
-						name: "Record",
+						type: "Record",
 						typeArguments: [ts.kinds.StringKeyword, "FormatRecord"],
 					}),
 					value: ts.build.object(),

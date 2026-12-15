@@ -2638,14 +2638,14 @@ function withParenthesizedType(node: object, setter: string, args: readonly unkn
 }
 
 export function buildGenericType<
-	NameSlot extends T.GenericType.Config['name'],
+	TypeSlot extends T.GenericType.Config['type'],
 	TypeArgumentsSlot extends T.GenericType.Config['typeArguments']
 >(
-	config: RefusingConfig<T.GenericType.Config, { name: NameSlot; typeArguments: TypeArgumentsSlot }>
+	config: RefusingConfig<T.GenericType.Config, { type: TypeSlot; typeArguments: TypeArgumentsSlot }>
 ): T.GenericType.Bound;
 export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericType, [config]);
-	const _name = config.name;
+	const _type = config.type;
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -2653,12 +2653,12 @@ export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bo
 		TSKindId.TypeArguments
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'generic_type', { name: _name, typeArguments: _type_arguments });
+	if (handle !== undefined) admitChildren(handle, 'generic_type', { type: _type, typeArguments: _type_arguments });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.GenericType as const, { _name, _type_arguments });
+	handle?.verifyStored?.(TSKindId.GenericType as const, { _type, _type_arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.GenericType as const);
-		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 2, _type);
 		storeCell(arena, record, 3, _type_arguments);
 		const node = arena.view(record);
 		return node as unknown as T.GenericType.Bound;
@@ -2667,7 +2667,7 @@ export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bo
 
 function buildGenericType$patch(source: object, config: T.GenericType.Config): T.GenericType.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericType, [config]);
-	const _name = config.name;
+	const _type = config.type;
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -2675,12 +2675,12 @@ function buildGenericType$patch(source: object, config: T.GenericType.Config): T
 		TSKindId.TypeArguments
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'generic_type', { name: _name, typeArguments: _type_arguments });
+	if (handle !== undefined) admitChildren(handle, 'generic_type', { type: _type, typeArguments: _type_arguments });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.GenericType as const, { _name, _type_arguments });
+	handle?.verifyStored?.(TSKindId.GenericType as const, { _type, _type_arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.GenericType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeArguments', _type_arguments));
 		const node = arena.view(record);
 		return node as unknown as T.GenericType.Bound;
@@ -2688,27 +2688,27 @@ function buildGenericType$patch(source: object, config: T.GenericType.Config): T
 }
 function buildGenericType$set(
 	source: object,
-	...[slot, input]: ['name', Partial<T.GenericType.Config>] | ['typeArguments', Partial<T.GenericType.Config>]
+	...[slot, input]: ['type', Partial<T.GenericType.Config>] | ['typeArguments', Partial<T.GenericType.Config>]
 ): T.GenericType.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'name':
+			case 'type':
 			case 'typeArguments':
 				return buildGenericType$patch(source, { ...(inputs.config as T.GenericType.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'name': {
+		case 'type': {
 			const config = input;
-			const _name = config.name;
+			const _type = config.type;
 			return setSlot(
 				source,
 				TSKindId.GenericType as const,
 				'generic_type',
 				0,
-				'name',
-				_name
+				'type',
+				_type
 			) as unknown as T.GenericType.Bound;
 		}
 		case 'typeArguments': {
@@ -2733,9 +2733,9 @@ function buildGenericType$set(
 function withGenericType(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'name':
+		case 'type':
 			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedType>) =>
-				rebuilt(node, handle, () => buildGenericType$set(node, 'name', { name: value }))
+				rebuilt(node, handle, () => buildGenericType$set(node, 'type', { type: value }))
 			);
 		case 'typeArguments':
 			return hoistedWith(
@@ -16049,7 +16049,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		154: [[2, 2, 1, 3, 1, '_expression']],
 		155: [[2, 2, 1, 1, 0, '_type']],
 		157: [
-			[2, 2, 1, 1, 0, '_name'],
+			[2, 2, 1, 1, 0, '_type'],
 			[3, 3, 1, 1, 0, '_type_arguments']
 		],
 		158: [[2, 2, 1, 1, 0, '_type_elems']],

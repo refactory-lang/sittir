@@ -427,6 +427,14 @@ export declare namespace Literal.String.Raw {
 	}
 }
 
+export declare namespace Statement.Import.From {
+	type Child = V.Statement.Import.From<PythonMap>;
+	type Parent = V.Statement.Import<PythonMap, 'statement.import.from'>;
+	interface Restated {
+		readonly module: Fit<Child['module'], Parent['module']>;
+	}
+}
+
 export declare namespace Statement.Loop.ForEach {
 	type Child = V.Statement.Loop.ForEach<PythonMap>;
 	type Parent = V.Statement.Loop<PythonMap, 'statement.loop.for_each'>;

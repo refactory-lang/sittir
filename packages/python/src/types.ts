@@ -2138,17 +2138,17 @@ export interface ImportPrefix {
 export interface RelativeImport {
 	readonly $type: TSKindId.RelativeImport;
 	readonly _level: ImportPrefix;
-	readonly _name?: DottedName;
+	readonly _module?: DottedName;
 	readonly __slotNames__?: {
 		readonly _level: 'level';
-		readonly _name: 'name';
+		readonly _module: 'module';
 	};
 	readonly __slotHints__?: {
 		readonly level: SlotHint<T.ImportPrefix>;
-		readonly name: SlotHint<T.DottedName, true>;
+		readonly module: SlotHint<T.DottedName, true>;
 	};
 	readonly level: () => ImportPrefix;
-	readonly name: () => DottedName | undefined;
+	readonly module: () => DottedName | undefined;
 }
 
 export interface FutureImportStatement {
@@ -2165,20 +2165,20 @@ export interface FutureImportStatement {
 
 export interface ImportFromStatement {
 	readonly $type: TSKindId.ImportFromStatement;
-	readonly _module_name: RelativeImport | DottedName;
+	readonly _module: RelativeImport | DottedName;
 	readonly _content: TSKindId.WildcardImport | ImportList | ParenthesizedImportList;
 	readonly __slotNames__?: {
-		readonly _module_name: 'moduleName';
+		readonly _module: 'module';
 		readonly _content: 'content';
 	};
 	readonly __inputHints__?: {
 		readonly content: KindEnum<'*', TSKindId.WildcardImport | TSKindId.Star> | ImportList | ParenthesizedImportList;
 	};
 	readonly __slotHints__?: {
-		readonly moduleName: SlotHint<T.RelativeImport | T.DottedName>;
+		readonly module: SlotHint<T.RelativeImport | T.DottedName>;
 		readonly content: SlotHint<NonNullable<T.ImportFromStatement.Config>['content']>;
 	};
-	readonly moduleName: () => RelativeImport | DottedName;
+	readonly module: () => RelativeImport | DottedName;
 	readonly content: () => TSKindId.WildcardImport | ImportList | ParenthesizedImportList;
 }
 
@@ -4156,10 +4156,10 @@ export interface SplatType {
 
 export interface GenericType {
 	readonly $type: TSKindId.GenericType;
-	readonly _name: Identifier;
+	readonly _type: Identifier;
 	readonly _type_parameter: TypeParameter;
 	readonly __slotNames__?: {
-		readonly _name: 'name';
+		readonly _type: 'type';
 		readonly _type_parameter: 'typeParameter';
 	};
 	readonly __inputHints__?: {
@@ -4179,10 +4179,10 @@ export interface GenericType {
 		readonly type_parameter: NonEmptyArray<Type> | Types;
 	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<T.Identifier>;
+		readonly type: SlotHint<T.Identifier>;
 		readonly typeParameter: SlotHint<NonNullable<T.GenericType.Config>['typeParameter']>;
 	};
-	readonly name: () => Identifier;
+	readonly type: () => Identifier;
 	readonly typeParameter: () => readonly (
 		| Expression
 		| SplatType

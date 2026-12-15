@@ -44,10 +44,8 @@ export namespace Declaration {
 	export interface Variable<G extends GrammarMap, K extends Under<'declaration.variable'> = 'declaration.variable'> {
 		readonly ambient?: Flag;
 	}
-}
-export namespace Statement {
 	export namespace Import {
-		export interface Alias<G extends GrammarMap, K extends Under<'statement.import.alias'> = 'statement.import.alias'> {
+		export interface Alias<G extends GrammarMap, K extends Under<'declaration.import.alias'> = 'declaration.import.alias'> {
 			readonly ambient?: Flag;
 		}
 	}

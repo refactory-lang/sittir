@@ -1301,10 +1301,10 @@ export const build: PortableBuildTable = {
 					builder: 'relativeImport',
 					slots: [
 						{
-							name: 'name',
+							name: 'module',
 							steps: [
 								{
-									key: 'name',
+									key: 'module',
 									optional: true
 								}
 							],
@@ -1312,7 +1312,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [138, 'name'],
+									at: [138, 'module'],
 									kinds: [187]
 								}
 							]
@@ -13421,8 +13421,8 @@ export const build: PortableBuildTable = {
 						}
 					],
 					holders: [
-						[138, 'name'],
-						[140, 'moduleName'],
+						[138, 'module'],
+						[140, 'module'],
 						[141, 'names'],
 						[142, 'name'],
 						[187, 'qualifier'],
@@ -19058,17 +19058,17 @@ export const build: PortableBuildTable = {
 					builder: 'importFromStatement',
 					slots: [
 						{
-							name: 'moduleName',
+							name: 'module',
 							steps: [
 								{
-									key: 'moduleName'
+									key: 'module'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [140, 'moduleName'],
+									at: [140, 'module'],
 									kinds: [138, 187]
 								}
 							]
@@ -19130,7 +19130,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['moduleName', 'names']
+							required: ['module', 'names']
 						}
 					]
 				}
@@ -22026,17 +22026,17 @@ export const build: PortableBuildTable = {
 					builder: 'genericType',
 					slots: [
 						{
-							name: 'name',
+							name: 'type',
 							steps: [
 								{
-									key: 'name'
+									key: 'type'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [232, 'name'],
+									at: [232, 'type'],
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
@@ -22118,7 +22118,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							absent: [],
-							required: ['name', 'typeArguments']
+							required: ['type', 'typeArguments']
 						}
 					]
 				}
@@ -22207,7 +22207,7 @@ export const build: PortableBuildTable = {
 						{
 							steps: [
 								{
-									key: 'name'
+									key: 'type'
 								}
 							],
 							text: 'Optional',

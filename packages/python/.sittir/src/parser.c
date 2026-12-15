@@ -2663,7 +2663,7 @@ enum ts_field_identifiers {
   field_locals = 43,
   field_member = 44,
   field_message = 45,
-  field_module_name = 46,
+  field_module = 46,
   field_name = 47,
   field_names = 48,
   field_negative = 49,
@@ -2746,7 +2746,7 @@ static const char * const ts_field_names[] = {
   [field_locals] = "locals",
   [field_member] = "member",
   [field_message] = "message",
-  [field_module_name] = "module_name",
+  [field_module] = "module",
   [field_name] = "name",
   [field_names] = "names",
   [field_negative] = "negative",
@@ -3028,7 +3028,7 @@ static const TSFieldMapEntry ts_field_map_entries[] = {
     {field_name, 1, .inherited = true},
   [37] =
     {field_level, 0},
-    {field_name, 1},
+    {field_module, 1},
   [39] =
     {field_condition, 1},
     {field_message, 2, .inherited = true},
@@ -3094,10 +3094,10 @@ static const TSFieldMapEntry ts_field_map_entries[] = {
   [79] =
     {field_name, 3, .inherited = true},
   [80] =
-    {field_module_name, 1},
+    {field_module, 1},
     {field_name, 3, .inherited = true},
   [82] =
-    {field_module_name, 1},
+    {field_module, 1},
   [83] =
     {field_message, 1},
   [84] =
@@ -3162,7 +3162,7 @@ static const TSFieldMapEntry ts_field_map_entries[] = {
   [123] =
     {field_type, 1},
   [124] =
-    {field_name, 0},
+    {field_type, 0},
     {field_type_parameter, 1},
   [126] =
     {field_types, 0},

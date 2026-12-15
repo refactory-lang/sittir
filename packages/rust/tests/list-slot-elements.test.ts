@@ -17,9 +17,9 @@ const strictField = () => rsStrict.build.fieldDeclaration({ name: rsStrict.build
 
 describe('a list slot takes its elements bare, one or many', () => {
 	it('builds the same envelope from one bare element, an array, and the built envelope', () => {
-		const bare = rs.build.genericType({ name: 'Vec', typeArguments: 'Edit' });
-		const array = rs.build.genericType({ name: 'Vec', typeArguments: ['Edit'] });
-		const built = rs.build.genericType({ name: 'Vec', typeArguments: rs.build.typeArguments(rs.build.identifier('Edit')) });
+		const bare = rs.build.genericType({ type: 'Vec', typeArguments: 'Edit' });
+		const array = rs.build.genericType({ type: 'Vec', typeArguments: ['Edit'] });
+		const built = rs.build.genericType({ type: 'Vec', typeArguments: rs.build.typeArguments(rs.build.identifier('Edit')) });
 		expect(bare.$render()).toBe('Vec<Edit>');
 		expect(array.$render()).toBe('Vec<Edit>');
 		expect(built.$render()).toBe('Vec<Edit>');

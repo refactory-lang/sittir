@@ -1797,14 +1797,6 @@
   {
     "scope": "grammar",
     "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.generic.content: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
     "code": "portable-value-unshaped",
     "severity": "warning",
     "canProceed": true,
@@ -2784,13 +2776,5 @@
     "severity": "warning",
     "canProceed": true,
     "message": "type.array: dimensions has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.generic: content has no exact set"
   }
 ]

@@ -1457,7 +1457,7 @@
       ],
       "slots": [
         {
-          "name": "name",
+          "name": "parameter",
           "route": "slot",
           "slot": "content",
           "except": [
@@ -1480,7 +1480,7 @@
           "spelled": true
         },
         {
-          "name": "name",
+          "name": "parameter",
           "route": "nested",
           "via": [
             {
@@ -1491,7 +1491,7 @@
             }
           ],
           "parent": "type_predicate",
-          "slot": "name",
+          "slot": "parameter",
           "multiple": false,
           "path": [
             {
@@ -1500,7 +1500,7 @@
             },
             {
               "owner": "type_predicate",
-              "slot": "name"
+              "slot": "parameter"
             }
           ]
         },
@@ -5176,7 +5176,7 @@
           ]
         },
         {
-          "name": "source",
+          "name": "module",
           "route": "nested",
           "via": [
             {
@@ -5201,7 +5201,7 @@
           ]
         },
         {
-          "name": "source",
+          "name": "module",
           "route": "nested",
           "via": [
             {
@@ -5226,7 +5226,7 @@
           ]
         },
         {
-          "name": "source",
+          "name": "module",
           "route": "nested",
           "via": [
             {
@@ -7248,13 +7248,13 @@
       ],
       "slots": [
         {
-          "name": "name",
+          "name": "type",
           "route": "slot",
-          "slot": "name",
+          "slot": "type",
           "path": [
             {
               "owner": "generic_type",
-              "slot": "name"
+              "slot": "type"
             }
           ]
         },
@@ -7493,10 +7493,10 @@
       "slots": []
     },
     "import_alias": {
-      "vocab": "statement.import.alias",
+      "vocab": "declaration.import.alias",
       "read": [
         {
-          "vocab": "statement.import.alias",
+          "vocab": "declaration.import.alias",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -7516,13 +7516,13 @@
           ]
         },
         {
-          "name": "value",
+          "name": "path",
           "route": "slot",
-          "slot": "value",
+          "slot": "path",
           "path": [
             {
               "owner": "import_alias",
-              "slot": "value"
+              "slot": "path"
             }
           ]
         }
@@ -7853,7 +7853,7 @@
       ],
       "slots": [
         {
-          "name": "source",
+          "name": "module",
           "route": "slot",
           "slot": "module_specifier",
           "except": [
@@ -7892,7 +7892,7 @@
           "flag": true
         },
         {
-          "name": "source",
+          "name": "module",
           "route": "nested",
           "via": [
             {
@@ -7967,7 +7967,7 @@
           ]
         },
         {
-          "name": "source",
+          "name": "module",
           "route": "nested",
           "via": [
             {
@@ -14993,13 +14993,13 @@
       ],
       "slots": [
         {
-          "name": "name",
+          "name": "parameter",
           "route": "slot",
-          "slot": "name",
+          "slot": "parameter",
           "path": [
             {
               "owner": "type_predicate",
-              "slot": "name"
+              "slot": "parameter"
             }
           ]
         },
@@ -16079,13 +16079,13 @@
       },
       {
         "depth": 2,
-        "paths": 92,
+        "paths": 93,
         "kinds": 130,
         "refinements": 3
       },
       {
         "depth": 3,
-        "paths": 101,
+        "paths": 102,
         "kinds": 93,
         "refinements": 67
       },

@@ -1993,7 +1993,7 @@ export function coerceToParenthesizedType(
 	);
 }
 
-export function resolveGenericType_name(value: T.GenericType.LooseConfig['name']): Admit<T.GenericType['_name']> {
+export function resolveGenericType_type(value: T.GenericType.LooseConfig['type']): Admit<T.GenericType['_type']> {
 	return _resolveOne<T.Identifier | T.QualifiedType>(value, _K9, _K15);
 }
 
@@ -2013,7 +2013,7 @@ export function coerceToGenericType(input: T.GenericType.Loose): ReturnType<type
 		return input as unknown as ReturnType<typeof F.buildGenericType>;
 	currentHandle()?.admit?.(TSKindId.GenericType, [input]);
 	return F.buildGenericType({
-		name: resolveGenericType_name(input.name),
+		type: resolveGenericType_type(input.type),
 		typeArguments: resolveGenericType_typeArguments(input.typeArguments)
 	});
 }
@@ -6519,7 +6519,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		type_spec: ['name', 'typeParameters', 'type'],
 		expression_list: ['expressions'],
 		parenthesized_type: ['type'],
-		generic_type: ['name', 'typeArguments'],
+		generic_type: ['type', 'typeArguments'],
 		type_arguments: ['typeElems'],
 		pointer_type: ['type'],
 		array_type: ['length', 'element'],

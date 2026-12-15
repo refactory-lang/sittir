@@ -7303,14 +7303,14 @@ export function objectGenericFunction$with$typeArguments(this: WithMembers, ...a
 }
 
 export function buildGenericType<
-	NameSlot extends T.GenericType.Config['name'],
+	TypeSlot extends T.GenericType.Config['type'],
 	TypeArgumentsSlot extends T.GenericType.Config['typeArguments']
 >(
-	config: RefusingConfig<T.GenericType.Config, { name: NameSlot; typeArguments: TypeArgumentsSlot }>
+	config: RefusingConfig<T.GenericType.Config, { type: TypeSlot; typeArguments: TypeArgumentsSlot }>
 ): T.GenericType.Bound;
 export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericType, [config]);
-	const _name = rejectReservedText(config.name, 'GenericType.name', TSKindId.Identifier, _reservedWordset_global);
+	const _type = rejectReservedText(config.type, 'GenericType.type', TSKindId.Identifier, _reservedWordset_global);
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -7318,14 +7318,14 @@ export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bo
 		TSKindId.TypeArguments
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'generic_type', { name: _name, typeArguments: _type_arguments });
+	if (handle !== undefined) admitChildren(handle, 'generic_type', { type: _type, typeArguments: _type_arguments });
 	const node = {
 		$type: TSKindId.GenericType as const,
-		_name,
+		_type,
 		_type_arguments,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		name: objectGenericType$name,
+		type: objectGenericType$type,
 		typeArguments: objectGenericType$typeArguments,
 		$render: objectRender,
 		toString: handleToString,
@@ -7340,7 +7340,7 @@ export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bo
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		name: objectGenericType$with$name,
+		type: objectGenericType$with$type,
 		typeArguments: objectGenericType$with$typeArguments,
 		[RECEIVER]: node
 	};
@@ -7352,9 +7352,9 @@ function buildGenericType$with(node: Held, setter: string, args: readonly unknow
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.GenericType.Config;
 	switch (setter) {
-		case 'name':
+		case 'type':
 			return applySetter(args, (value: Admit<T.Identifier | T.ScopedTypeIdentifier>) =>
-				rebuilt(node, handle, () => buildGenericType({ ...config, name: value }))
+				rebuilt(node, handle, () => buildGenericType({ ...config, type: value }))
 			);
 		case 'typeArguments':
 			return hoistedWith(
@@ -7398,33 +7398,33 @@ function buildGenericType$with(node: Held, setter: string, args: readonly unknow
 	}
 	throw new Error(`generic_type has no $with.${setter}`);
 }
-export function objectGenericType$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
+export function objectGenericType$type(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_type');
 }
 const objectGenericType$typeArguments$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
 export function objectGenericType$typeArguments(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return hoistRead(objectSlot(this, '_type_arguments'), objectGenericType$typeArguments$hops, true);
 }
-export function objectGenericType$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
+export function objectGenericType$with$type(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'type', args);
 }
 export function objectGenericType$with$typeArguments(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'typeArguments', args);
 }
 
 export function buildGenericTypeWithTurbofish<
-	NameSlot extends T.GenericTypeWithTurbofish.Config['name'],
+	TypeSlot extends T.GenericTypeWithTurbofish.Config['type'],
 	TypeArgumentsSlot extends T.GenericTypeWithTurbofish.Config['typeArguments']
 >(
-	config: RefusingConfig<T.GenericTypeWithTurbofish.Config, { name: NameSlot; typeArguments: TypeArgumentsSlot }>
+	config: RefusingConfig<T.GenericTypeWithTurbofish.Config, { type: TypeSlot; typeArguments: TypeArgumentsSlot }>
 ): T.GenericTypeWithTurbofish.Bound;
 export function buildGenericTypeWithTurbofish(
 	config: T.GenericTypeWithTurbofish.Config
 ): T.GenericTypeWithTurbofish.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericTypeWithTurbofish, [config]);
-	const _name = rejectReservedText(
-		config.name,
-		'GenericTypeWithTurbofish.name',
+	const _type = rejectReservedText(
+		config.type,
+		'GenericTypeWithTurbofish.type',
 		TSKindId.Identifier,
 		_reservedWordset_global
 	);
@@ -7436,14 +7436,14 @@ export function buildGenericTypeWithTurbofish(
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'generic_type_with_turbofish', { name: _name, typeArguments: _type_arguments });
+		admitChildren(handle, 'generic_type_with_turbofish', { type: _type, typeArguments: _type_arguments });
 	const node = {
 		$type: TSKindId.GenericTypeWithTurbofish as const,
-		_name,
+		_type,
 		_type_arguments,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		name: objectGenericTypeWithTurbofish$name,
+		type: objectGenericTypeWithTurbofish$type,
 		typeArguments: objectGenericTypeWithTurbofish$typeArguments,
 		$render: objectRender,
 		toString: handleToString,
@@ -7458,7 +7458,7 @@ export function buildGenericTypeWithTurbofish(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		name: objectGenericTypeWithTurbofish$with$name,
+		type: objectGenericTypeWithTurbofish$with$type,
 		typeArguments: objectGenericTypeWithTurbofish$with$typeArguments,
 		[RECEIVER]: node
 	};
@@ -7470,9 +7470,9 @@ function buildGenericTypeWithTurbofish$with(node: Held, setter: string, args: re
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.GenericTypeWithTurbofish.Config;
 	switch (setter) {
-		case 'name':
+		case 'type':
 			return applySetter(args, (value: Admit<T.Identifier | T.ScopedIdentifier>) =>
-				rebuilt(node, handle, () => buildGenericTypeWithTurbofish({ ...config, name: value }))
+				rebuilt(node, handle, () => buildGenericTypeWithTurbofish({ ...config, type: value }))
 			);
 		case 'typeArguments':
 			return hoistedWith(
@@ -7516,15 +7516,15 @@ function buildGenericTypeWithTurbofish$with(node: Held, setter: string, args: re
 	}
 	throw new Error(`generic_type_with_turbofish has no $with.${setter}`);
 }
-export function objectGenericTypeWithTurbofish$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
+export function objectGenericTypeWithTurbofish$type(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_type');
 }
 const objectGenericTypeWithTurbofish$typeArguments$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
 export function objectGenericTypeWithTurbofish$typeArguments(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return hoistRead(objectSlot(this, '_type_arguments'), objectGenericTypeWithTurbofish$typeArguments$hops, true);
 }
-export function objectGenericTypeWithTurbofish$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
+export function objectGenericTypeWithTurbofish$with$type(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'type', args);
 }
 export function objectGenericTypeWithTurbofish$with$typeArguments(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'typeArguments', args);

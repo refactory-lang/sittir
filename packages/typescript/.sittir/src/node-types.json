@@ -4911,7 +4911,7 @@
     "type": "generic_type",
     "named": true,
     "fields": {
-      "name": {
+      "type": {
         "multiple": false,
         "required": true,
         "types": [
@@ -5008,6 +5008,20 @@
           }
         ]
       },
+      "path": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "qualified_identifier",
+            "named": true
+          }
+        ]
+      },
       "terminator": {
         "multiple": false,
         "required": true,
@@ -5018,20 +5032,6 @@
           },
           {
             "type": "automatic_semicolon",
-            "named": true
-          }
-        ]
-      },
-      "value": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "qualified_identifier",
             "named": true
           }
         ]
@@ -8909,7 +8909,7 @@
     "type": "type_predicate",
     "named": true,
     "fields": {
-      "name": {
+      "parameter": {
         "multiple": false,
         "required": true,
         "types": [

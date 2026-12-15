@@ -504,7 +504,7 @@ describe('portable is: typescript', async () => {
 		expect(at('type.rest')(restType)).toBe(true);
 	});
 
-	it('reads both assertions as the assertion, the angle-bracket one by its refinement, and import-equals as the import alias statement', () => {
+	it('reads both assertions as the assertion, the angle-bracket one by its refinement, and import-equals as the import alias declaration', () => {
 		const SOURCE = 'let a = x as T;\nlet b = <T>x;\nlet c = x satisfies T;\nimport A = N.B;\n';
 		const as = find(SOURCE, 'as_expression');
 		const angle = find(SOURCE, 'type_assertion');
@@ -514,7 +514,8 @@ describe('portable is: typescript', async () => {
 		expect(at('expression.cast.assertion.angle_bracket')(as)).toBe(false);
 		expect(at('expression.cast.assertion.angle_bracket')(angle)).toBe(true);
 		expect(at('expression.cast.satisfies')(satisfies)).toBe(true);
-		expect(at('statement.import.alias')(alias)).toBe(true);
+		expect(at('declaration.import.alias')(alias)).toBe(true);
+		expect(at('statement.import.alias')(alias)).toBe(false);
 	});
 
 	it('reads a type parameter\'s constraint through the parameter, with no bounds clause of its own', () => {

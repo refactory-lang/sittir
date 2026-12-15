@@ -4649,7 +4649,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file elements: (source_file_arm2 (package_clause (identifier)) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list) body: (block)) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (identifier)) item: (parameter_declaration name: (identifier) name: (identifier) name: (identifier) type: (identifier)))) return_type: (identifier) body: (block)) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list) return_type: (parameter_list elements: (parameter_list_elements item: (parameter_declaration type: (identifier)) item: (parameter_declaration type: (identifier)))) body: (block)) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list) return_type: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (identifier)) item: (parameter_declaration name: (identifier) type: (identifier)))) body: (block)) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list elements: (parameter_list_elements item: (variadic_parameter_declaration name: (identifier) type: (identifier)) item: (variadic_parameter_declaration name: (identifier) type: (identifier))))) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))))) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))) body: (block)) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))))) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))) body: (block)) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (generic_type name: (qualified_type package: (identifier) name: (identifier)) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))) body: (block)) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (identifier) type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (negated_type type: (identifier)))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (negated_type type: (identifier)) type: (negated_type type: (identifier)))))) parameters: (parameter_list)) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (identifier)) item: (parameter_declaration name: (identifier) name: (identifier) name: (identifier) type: (identifier)))) return_type: (identifier) body: (block)) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration type: (slice_type element: (identifier))) item: (parameter_declaration type: (identifier)) item: (parameter_declaration type: (map_type key: (identifier) value: (identifier))) item: (parameter_declaration type: (identifier)))) body: (block)) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list) return_type: (parameter_list elements: (parameter_list_elements item: (parameter_declaration type: (slice_type element: (identifier))) item: (parameter_declaration type: (identifier)) item: (parameter_declaration type: (map_type key: (identifier) value: (identifier))) item: (parameter_declaration type: (identifier)))) body: (block)) terminator: (source_file_text)))",
+    "expectedReparseTree": "(source_file elements: (source_file_arm2 (package_clause (identifier)) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list) body: (block)) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (identifier)) item: (parameter_declaration name: (identifier) name: (identifier) name: (identifier) type: (identifier)))) return_type: (identifier) body: (block)) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list) return_type: (parameter_list elements: (parameter_list_elements item: (parameter_declaration type: (identifier)) item: (parameter_declaration type: (identifier)))) body: (block)) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list) return_type: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (identifier)) item: (parameter_declaration name: (identifier) type: (identifier)))) body: (block)) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list elements: (parameter_list_elements item: (variadic_parameter_declaration name: (identifier) type: (identifier)) item: (variadic_parameter_declaration name: (identifier) type: (identifier))))) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))))) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))) body: (block)) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))))) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))) body: (block)) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (generic_type type: (qualified_type package: (identifier) name: (identifier)) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))) body: (block)) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (identifier) type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (negated_type type: (identifier)))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (negated_type type: (identifier)) type: (negated_type type: (identifier)))))) parameters: (parameter_list)) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (identifier)) item: (parameter_declaration name: (identifier) name: (identifier) name: (identifier) type: (identifier)))) return_type: (identifier) body: (block)) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration type: (slice_type element: (identifier))) item: (parameter_declaration type: (identifier)) item: (parameter_declaration type: (map_type key: (identifier) value: (identifier))) item: (parameter_declaration type: (identifier)))) body: (block)) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list) return_type: (parameter_list elements: (parameter_list_elements item: (parameter_declaration type: (slice_type element: (identifier))) item: (parameter_declaration type: (identifier)) item: (parameter_declaration type: (map_type key: (identifier) value: (identifier))) item: (parameter_declaration type: (identifier)))) body: (block)) terminator: (source_file_text)))",
     "expectedSourceOut": "\npackage main\n\nfunc f1 () {}\nfunc f2 ( a File , b , c , d Thing ) int {}\nfunc f2 () ( File , Thing ) {}\nfunc f2 () ( result int , err error ) {}\nfunc f ( x ... int , y ... int )\nfunc g1 [ T , U any , V interface{} , W Foo [ Bar [ T ] ] ] ( a Foo [ T ] ) {}\nfunc g1 [ T , U any , V interface{} , W Foo [ Bar [ T ] ] ] ( a Foo [ T ] ) {}\nfunc g2 ( a foo . bar [ int ] ) {}\nfunc f [ A int | string , B ~ int , C ~ int | ~ string ] ()\nfunc f2 ( a File , b , c , d Thing ) int {}\nfunc f3 ( [ ] string , int , map [ int ] int , error ) {}\nfunc f4 () ( [ ] string , int , map [ int ] int , error ) {}\n",
     "grammar": "go",
     "kind": "roundtrip",
@@ -4799,7 +4799,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file_arm2 (function_declaration name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))))) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))) body: (block)) terminator: (source_file_text))",
+    "expectedReparseTree": "(source_file_arm2 (function_declaration name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))))) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))) body: (block)) terminator: (source_file_text))",
     "expectedSourceOut": "func g1 [ T , U any , V interface{} , W Foo [ Bar [ T ] ] ] ( a Foo [ T ] ) {}\n",
     "grammar": "go",
     "kind": "roundtrip",
@@ -4810,7 +4810,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file_arm2 (function_declaration name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))))) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))) body: (block)) terminator: (source_file_text))",
+    "expectedReparseTree": "(source_file_arm2 (function_declaration name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))))) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))) body: (block)) terminator: (source_file_text))",
     "expectedSourceOut": "func g1 [ T , U any , V interface{} , W Foo [ Bar [ T ] ] ] ( a Foo [ T ] ) {}\n",
     "grammar": "go",
     "kind": "roundtrip",
@@ -4821,7 +4821,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (generic_type name: (qualified_type package: (identifier) name: (identifier)) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))) body: (block)) terminator: (source_file_text))",
+    "expectedReparseTree": "(source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (generic_type type: (qualified_type package: (identifier) name: (identifier)) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))) body: (block)) terminator: (source_file_text))",
     "expectedSourceOut": "func g2 ( a foo . bar [ int ] ) {}\n",
     "grammar": "go",
     "kind": "roundtrip",
@@ -5001,7 +5001,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_declaration name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))))) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))) body: (block))",
+    "expectedReparseTree": "(function_declaration name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))))) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))) body: (block))",
     "expectedSourceOut": "func g1 [ T , U any , V interface{} , W Foo [ Bar [ T ] ] ] ( a Foo [ T ] ) {}",
     "grammar": "go",
     "kind": "roundtrip",
@@ -5012,7 +5012,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_declaration name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))))) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))) body: (block))",
+    "expectedReparseTree": "(function_declaration name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))))) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))) body: (block))",
     "expectedSourceOut": "func g1 [ T , U any , V interface{} , W Foo [ Bar [ T ] ] ] ( a Foo [ T ] ) {}",
     "grammar": "go",
     "kind": "roundtrip",
@@ -5023,7 +5023,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_declaration name: (identifier) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (generic_type name: (qualified_type package: (identifier) name: (identifier)) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))) body: (block))",
+    "expectedReparseTree": "(function_declaration name: (identifier) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (generic_type type: (qualified_type package: (identifier) name: (identifier)) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))) body: (block))",
     "expectedSourceOut": "func g2 ( a foo . bar [ int ] ) {}",
     "grammar": "go",
     "kind": "roundtrip",
@@ -5334,7 +5334,7 @@
             ],
             "_type": {
               "$type": 157,
-              "_name": {
+              "_type": {
                 "$text": "Foo",
                 "$type": 1
               },
@@ -5367,7 +5367,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))",
+    "expectedReparseTree": "(parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))",
     "expectedSourceOut": "( a Foo [ T ] )",
     "grammar": "go",
     "kind": "roundtrip",
@@ -5395,7 +5395,7 @@
             ],
             "_type": {
               "$type": 157,
-              "_name": {
+              "_type": {
                 "$text": "Foo",
                 "$type": 1
               },
@@ -5428,7 +5428,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))",
+    "expectedReparseTree": "(parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))",
     "expectedSourceOut": "( a Foo [ T ] )",
     "grammar": "go",
     "kind": "roundtrip",
@@ -5456,7 +5456,7 @@
             ],
             "_type": {
               "$type": 157,
-              "_name": {
+              "_type": {
                 "$type": 225,
                 "_name": {
                   "$text": "bar",
@@ -5496,7 +5496,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (generic_type name: (qualified_type package: (identifier) name: (identifier)) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))",
+    "expectedReparseTree": "(parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (generic_type type: (qualified_type package: (identifier) name: (identifier)) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))",
     "expectedSourceOut": "( a foo . bar [ int ] )",
     "grammar": "go",
     "kind": "roundtrip",
@@ -6047,7 +6047,7 @@
           ],
           "_type": {
             "$type": 157,
-            "_name": {
+            "_type": {
               "$text": "Foo",
               "$type": 1
             },
@@ -6079,7 +6079,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameter_list_elements item: (parameter_declaration name: (identifier) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))",
+    "expectedReparseTree": "(parameter_list_elements item: (parameter_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))",
     "expectedSourceOut": "a Foo [ T ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -6105,7 +6105,7 @@
           ],
           "_type": {
             "$type": 157,
-            "_name": {
+            "_type": {
               "$text": "Foo",
               "$type": 1
             },
@@ -6137,7 +6137,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameter_list_elements item: (parameter_declaration name: (identifier) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))",
+    "expectedReparseTree": "(parameter_list_elements item: (parameter_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))",
     "expectedSourceOut": "a Foo [ T ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -6163,7 +6163,7 @@
           ],
           "_type": {
             "$type": 157,
-            "_name": {
+            "_type": {
               "$type": 225,
               "_name": {
                 "$text": "bar",
@@ -6202,7 +6202,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameter_list_elements item: (parameter_declaration name: (identifier) type: (generic_type name: (qualified_type package: (identifier) name: (identifier)) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))",
+    "expectedReparseTree": "(parameter_list_elements item: (parameter_declaration name: (identifier) type: (generic_type type: (qualified_type package: (identifier) name: (identifier)) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))",
     "expectedSourceOut": "a foo . bar [ int ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -6598,7 +6598,7 @@
       ],
       "_type": {
         "$type": 157,
-        "_name": {
+        "_type": {
           "$text": "Foo",
           "$type": 1
         },
@@ -6628,7 +6628,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameter_declaration name: (identifier) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))",
+    "expectedReparseTree": "(parameter_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))",
     "expectedSourceOut": "a Foo [ T ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -6650,7 +6650,7 @@
       ],
       "_type": {
         "$type": 157,
-        "_name": {
+        "_type": {
           "$text": "Foo",
           "$type": 1
         },
@@ -6680,7 +6680,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameter_declaration name: (identifier) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))",
+    "expectedReparseTree": "(parameter_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))",
     "expectedSourceOut": "a Foo [ T ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -6702,7 +6702,7 @@
       ],
       "_type": {
         "$type": 157,
-        "_name": {
+        "_type": {
           "$type": 225,
           "_name": {
             "$text": "bar",
@@ -6739,7 +6739,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parameter_declaration name: (identifier) type: (generic_type name: (qualified_type package: (identifier) name: (identifier)) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))",
+    "expectedReparseTree": "(parameter_declaration name: (identifier) type: (generic_type type: (qualified_type package: (identifier) name: (identifier)) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))",
     "expectedSourceOut": "a foo . bar [ int ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -7106,7 +7106,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))))))))",
+    "expectedReparseTree": "(type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))))))))",
     "expectedSourceOut": "[ T , U any , V interface{} , W Foo [ Bar [ T ] ] ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -7117,7 +7117,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))))))))",
+    "expectedReparseTree": "(type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))))))))",
     "expectedSourceOut": "[ T , U any , V interface{} , W Foo [ Bar [ T ] ] ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -7226,7 +7226,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))))",
+    "expectedReparseTree": "(type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))))",
     "expectedSourceOut": "T , U any , V interface{} , W Foo [ Bar [ T ] ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -7237,7 +7237,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))))",
+    "expectedReparseTree": "(type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))))",
     "expectedSourceOut": "T , U any , V interface{} , W Foo [ Bar [ T ] ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -7402,7 +7402,7 @@
         "_type": [
           {
             "$type": 157,
-            "_name": {
+            "_type": {
               "$text": "Foo",
               "$type": 1
             },
@@ -7417,7 +7417,7 @@
                     "_type": [
                       {
                         "$type": 157,
-                        "_name": {
+                        "_type": {
                           "$text": "Bar",
                           "$type": 1
                         },
@@ -7461,7 +7461,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))))))",
+    "expectedReparseTree": "(type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))))))",
     "expectedSourceOut": "W Foo [ Bar [ T ] ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -7531,7 +7531,7 @@
         "_type": [
           {
             "$type": 157,
-            "_name": {
+            "_type": {
               "$text": "Foo",
               "$type": 1
             },
@@ -7546,7 +7546,7 @@
                     "_type": [
                       {
                         "$type": 157,
-                        "_name": {
+                        "_type": {
                           "$text": "Bar",
                           "$type": 1
                         },
@@ -7590,7 +7590,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))))))",
+    "expectedReparseTree": "(type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))))))",
     "expectedSourceOut": "W Foo [ Bar [ T ] ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -7770,7 +7770,7 @@
       "_type": [
         {
           "$type": 157,
-          "_name": {
+          "_type": {
             "$text": "Foo",
             "$type": 1
           },
@@ -7785,7 +7785,7 @@
                   "_type": [
                     {
                       "$type": 157,
-                      "_name": {
+                      "_type": {
                         "$text": "Bar",
                         "$type": 1
                       },
@@ -7822,7 +7822,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_constraint type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))",
+    "expectedReparseTree": "(type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))",
     "expectedSourceOut": "Foo [ Bar [ T ] ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -7877,7 +7877,7 @@
       "_type": [
         {
           "$type": 157,
-          "_name": {
+          "_type": {
             "$text": "Foo",
             "$type": 1
           },
@@ -7892,7 +7892,7 @@
                   "_type": [
                     {
                       "$type": 157,
-                      "_name": {
+                      "_type": {
                         "$text": "Bar",
                         "$type": 1
                       },
@@ -7929,7 +7929,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_constraint type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))",
+    "expectedReparseTree": "(type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))",
     "expectedSourceOut": "Foo [ Bar [ T ] ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -8063,7 +8063,7 @@
     "grammar": "go",
     "input": {
       "$type": 157,
-      "_name": {
+      "_type": {
         "$text": "Foo",
         "$type": 1
       },
@@ -8078,7 +8078,7 @@
               "_type": [
                 {
                   "$type": 157,
-                  "_name": {
+                  "_type": {
                     "$text": "Bar",
                     "$type": 1
                   },
@@ -8113,7 +8113,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))))",
     "expectedSourceOut": "Foo [ Bar [ T ] ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -8127,7 +8127,7 @@
     "grammar": "go",
     "input": {
       "$type": 157,
-      "_name": {
+      "_type": {
         "$text": "Bar",
         "$type": 1
       },
@@ -8156,7 +8156,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))",
     "expectedSourceOut": "Bar [ T ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -8170,7 +8170,7 @@
     "grammar": "go",
     "input": {
       "$type": 157,
-      "_name": {
+      "_type": {
         "$text": "Foo",
         "$type": 1
       },
@@ -8199,7 +8199,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))",
     "expectedSourceOut": "Foo [ T ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -8213,7 +8213,7 @@
     "grammar": "go",
     "input": {
       "$type": 157,
-      "_name": {
+      "_type": {
         "$text": "Foo",
         "$type": 1
       },
@@ -8228,7 +8228,7 @@
               "_type": [
                 {
                   "$type": 157,
-                  "_name": {
+                  "_type": {
                     "$text": "Bar",
                     "$type": 1
                   },
@@ -8263,7 +8263,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))))",
     "expectedSourceOut": "Foo [ Bar [ T ] ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -8277,7 +8277,7 @@
     "grammar": "go",
     "input": {
       "$type": 157,
-      "_name": {
+      "_type": {
         "$text": "Bar",
         "$type": 1
       },
@@ -8306,7 +8306,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))",
     "expectedSourceOut": "Bar [ T ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -8320,7 +8320,7 @@
     "grammar": "go",
     "input": {
       "$type": 157,
-      "_name": {
+      "_type": {
         "$text": "Foo",
         "$type": 1
       },
@@ -8349,7 +8349,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))",
     "expectedSourceOut": "Foo [ T ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -8363,7 +8363,7 @@
     "grammar": "go",
     "input": {
       "$type": 157,
-      "_name": {
+      "_type": {
         "$type": 225,
         "_name": {
           "$text": "bar",
@@ -8399,7 +8399,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (qualified_type package: (identifier) name: (identifier)) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))",
+    "expectedReparseTree": "(generic_type type: (qualified_type package: (identifier) name: (identifier)) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))",
     "expectedSourceOut": "foo . bar [ int ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -8422,7 +8422,7 @@
             "_type": [
               {
                 "$type": 157,
-                "_name": {
+                "_type": {
                   "$text": "Bar",
                   "$type": 1
                 },
@@ -8456,7 +8456,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))",
+    "expectedReparseTree": "(type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))",
     "expectedSourceOut": "[ Bar [ T ] ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -8551,7 +8551,7 @@
             "_type": [
               {
                 "$type": 157,
-                "_name": {
+                "_type": {
                   "$text": "Bar",
                   "$type": 1
                 },
@@ -8585,7 +8585,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))",
+    "expectedReparseTree": "(type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))",
     "expectedSourceOut": "[ Bar [ T ] ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -8714,7 +8714,7 @@
           "_type": [
             {
               "$type": 157,
-              "_name": {
+              "_type": {
                 "$text": "Bar",
                 "$type": 1
               },
@@ -8747,7 +8747,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))",
+    "expectedReparseTree": "(type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))",
     "expectedSourceOut": "Bar [ T ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -8834,7 +8834,7 @@
           "_type": [
             {
               "$type": 157,
-              "_name": {
+              "_type": {
                 "$text": "Bar",
                 "$type": 1
               },
@@ -8867,7 +8867,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))",
+    "expectedReparseTree": "(type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))",
     "expectedSourceOut": "Bar [ T ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -8983,7 +8983,7 @@
       "_type": [
         {
           "$type": 157,
-          "_name": {
+          "_type": {
             "$text": "Bar",
             "$type": 1
           },
@@ -9014,7 +9014,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_constraint type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))",
+    "expectedReparseTree": "(type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))",
     "expectedSourceOut": "Bar [ T ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -9085,7 +9085,7 @@
       "_type": [
         {
           "$type": 157,
-          "_name": {
+          "_type": {
             "$text": "Bar",
             "$type": 1
           },
@@ -9116,7 +9116,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_constraint type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))",
+    "expectedReparseTree": "(type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))",
     "expectedSourceOut": "Bar [ T ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -14482,7 +14482,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file elements: (source_file_arm2 (package_clause (identifier)) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list) body: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (type_conversion_expression type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) item: (type_elem type: (identifier))))) operand: (index_expression operand: (identifier) index: (identifier))))) (statement_list_group (source_file_text)))))) terminator: (source_file_text)))",
+    "expectedReparseTree": "(source_file elements: (source_file_arm2 (package_clause (identifier)) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list) body: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) item: (type_elem type: (identifier))))) operand: (index_expression operand: (identifier) index: (identifier))))) (statement_list_group (source_file_text)))))) terminator: (source_file_text)))",
     "expectedSourceOut": "\npackage main\n\nfunc main () { a [ b ] ( c )\na [ b , c ] ( d )\na [ b [ c ] , d ] ( e [ f ] )\n}\n",
     "grammar": "go",
     "kind": "roundtrip",
@@ -14525,7 +14525,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list) body: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (type_conversion_expression type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) item: (type_elem type: (identifier))))) operand: (index_expression operand: (identifier) index: (identifier))))) (statement_list_group (source_file_text)))))) terminator: (source_file_text))",
+    "expectedReparseTree": "(source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list) body: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) item: (type_elem type: (identifier))))) operand: (index_expression operand: (identifier) index: (identifier))))) (statement_list_group (source_file_text)))))) terminator: (source_file_text))",
     "expectedSourceOut": "func main () { a [ b ] ( c )\na [ b , c ] ( d )\na [ b [ c ] , d ] ( e [ f ] )\n}\n",
     "grammar": "go",
     "kind": "roundtrip",
@@ -14561,7 +14561,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_declaration name: (identifier) parameters: (parameter_list) body: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (type_conversion_expression type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) item: (type_elem type: (identifier))))) operand: (index_expression operand: (identifier) index: (identifier))))) (statement_list_group (source_file_text))))))",
+    "expectedReparseTree": "(function_declaration name: (identifier) parameters: (parameter_list) body: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) item: (type_elem type: (identifier))))) operand: (index_expression operand: (identifier) index: (identifier))))) (statement_list_group (source_file_text))))))",
     "expectedSourceOut": "func main () { a [ b ] ( c )\na [ b , c ] ( d )\na [ b [ c ] , d ] ( e [ f ] )\n}",
     "grammar": "go",
     "kind": "roundtrip",
@@ -14611,7 +14611,7 @@
                   "_trailing_comma": 0,
                   "_type": {
                     "$type": 157,
-                    "_name": {
+                    "_type": {
                       "$text": "a",
                       "$type": 1
                     },
@@ -14647,7 +14647,7 @@
                   "_trailing_comma": 0,
                   "_type": {
                     "$type": 157,
-                    "_name": {
+                    "_type": {
                       "$text": "a",
                       "$type": 1
                     },
@@ -14699,7 +14699,7 @@
                   "_trailing_comma": 0,
                   "_type": {
                     "$type": 157,
-                    "_name": {
+                    "_type": {
                       "$text": "a",
                       "$type": 1
                     },
@@ -14714,7 +14714,7 @@
                             "_type": [
                               {
                                 "$type": 157,
-                                "_name": {
+                                "_type": {
                                   "$text": "b",
                                   "$type": 1
                                 },
@@ -14765,7 +14765,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (type_conversion_expression type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) item: (type_elem type: (identifier))))) operand: (index_expression operand: (identifier) index: (identifier))))) (statement_list_group (source_file_text)))))",
+    "expectedReparseTree": "(block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) item: (type_elem type: (identifier))))) operand: (index_expression operand: (identifier) index: (identifier))))) (statement_list_group (source_file_text)))))",
     "expectedSourceOut": "{ a [ b ] ( c )\na [ b , c ] ( d )\na [ b [ c ] , d ] ( e [ f ] )\n}",
     "grammar": "go",
     "kind": "roundtrip",
@@ -14802,7 +14802,7 @@
                 "_trailing_comma": 0,
                 "_type": {
                   "$type": 157,
-                  "_name": {
+                  "_type": {
                     "$text": "a",
                     "$type": 1
                   },
@@ -14838,7 +14838,7 @@
                 "_trailing_comma": 0,
                 "_type": {
                   "$type": 157,
-                  "_name": {
+                  "_type": {
                     "$text": "a",
                     "$type": 1
                   },
@@ -14890,7 +14890,7 @@
                 "_trailing_comma": 0,
                 "_type": {
                   "$type": 157,
-                  "_name": {
+                  "_type": {
                     "$text": "a",
                     "$type": 1
                   },
@@ -14905,7 +14905,7 @@
                           "_type": [
                             {
                               "$type": 157,
-                              "_name": {
+                              "_type": {
                                 "$text": "b",
                                 "$type": 1
                               },
@@ -14955,7 +14955,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (expression_statement (type_conversion_expression type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) item: (type_elem type: (identifier))))) operand: (index_expression operand: (identifier) index: (identifier))))) (statement_list_group (source_file_text))))",
+    "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) item: (type_elem type: (identifier))))) operand: (index_expression operand: (identifier) index: (identifier))))) (statement_list_group (source_file_text))))",
     "expectedSourceOut": "a [ b ] ( c )\na [ b , c ] ( d )\na [ b [ c ] , d ] ( e [ f ] )\n",
     "grammar": "go",
     "kind": "roundtrip",
@@ -14990,7 +14990,7 @@
               "_trailing_comma": 0,
               "_type": {
                 "$type": 157,
-                "_name": {
+                "_type": {
                   "$text": "a",
                   "$type": 1
                 },
@@ -15026,7 +15026,7 @@
               "_trailing_comma": 0,
               "_type": {
                 "$type": 157,
-                "_name": {
+                "_type": {
                   "$text": "a",
                   "$type": 1
                 },
@@ -15078,7 +15078,7 @@
               "_trailing_comma": 0,
               "_type": {
                 "$type": 157,
-                "_name": {
+                "_type": {
                   "$text": "a",
                   "$type": 1
                 },
@@ -15093,7 +15093,7 @@
                         "_type": [
                           {
                             "$type": 157,
-                            "_name": {
+                            "_type": {
                               "$text": "b",
                               "$type": 1
                             },
@@ -15142,7 +15142,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(statement_list_arm (statements item: (expression_statement (type_conversion_expression type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) item: (type_elem type: (identifier))))) operand: (index_expression operand: (identifier) index: (identifier))))) (statement_list_group (source_file_text)))",
+    "expectedReparseTree": "(statement_list_arm (statements item: (expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) item: (type_elem type: (identifier))))) operand: (index_expression operand: (identifier) index: (identifier))))) (statement_list_group (source_file_text)))",
     "expectedSourceOut": "a [ b ] ( c )\na [ b , c ] ( d )\na [ b [ c ] , d ] ( e [ f ] )\n",
     "grammar": "go",
     "kind": "roundtrip",
@@ -15168,7 +15168,7 @@
             "_trailing_comma": 0,
             "_type": {
               "$type": 157,
-              "_name": {
+              "_type": {
                 "$text": "a",
                 "$type": 1
               },
@@ -15204,7 +15204,7 @@
             "_trailing_comma": 0,
             "_type": {
               "$type": 157,
-              "_name": {
+              "_type": {
                 "$text": "a",
                 "$type": 1
               },
@@ -15256,7 +15256,7 @@
             "_trailing_comma": 0,
             "_type": {
               "$type": 157,
-              "_name": {
+              "_type": {
                 "$text": "a",
                 "$type": 1
               },
@@ -15271,7 +15271,7 @@
                       "_type": [
                         {
                           "$type": 157,
-                          "_name": {
+                          "_type": {
                             "$text": "b",
                             "$type": 1
                           },
@@ -15319,7 +15319,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(statements item: (expression_statement (type_conversion_expression type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) item: (type_elem type: (identifier))))) operand: (index_expression operand: (identifier) index: (identifier)))))",
+    "expectedReparseTree": "(statements item: (expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) item: (type_elem type: (identifier))))) operand: (index_expression operand: (identifier) index: (identifier)))))",
     "expectedSourceOut": "a [ b ] ( c )\na [ b , c ] ( d )\na [ b [ c ] , d ] ( e [ f ] )",
     "grammar": "go",
     "kind": "roundtrip",
@@ -15342,7 +15342,7 @@
         "_trailing_comma": 0,
         "_type": {
           "$type": 157,
-          "_name": {
+          "_type": {
             "$text": "a",
             "$type": 1
           },
@@ -15373,7 +15373,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement (type_conversion_expression type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))) operand: (identifier)))",
+    "expectedReparseTree": "(expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))) operand: (identifier)))",
     "expectedSourceOut": "a [ b ] ( c )",
     "grammar": "go",
     "kind": "roundtrip",
@@ -15396,7 +15396,7 @@
         "_trailing_comma": 0,
         "_type": {
           "$type": 157,
-          "_name": {
+          "_type": {
             "$text": "a",
             "$type": 1
           },
@@ -15436,7 +15436,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement (type_conversion_expression type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier))))) operand: (identifier)))",
+    "expectedReparseTree": "(expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier))))) operand: (identifier)))",
     "expectedSourceOut": "a [ b , c ] ( d )",
     "grammar": "go",
     "kind": "roundtrip",
@@ -15466,7 +15466,7 @@
         "_trailing_comma": 0,
         "_type": {
           "$type": 157,
-          "_name": {
+          "_type": {
             "$text": "a",
             "$type": 1
           },
@@ -15481,7 +15481,7 @@
                   "_type": [
                     {
                       "$type": 157,
-                      "_name": {
+                      "_type": {
                         "$text": "b",
                         "$type": 1
                       },
@@ -15527,7 +15527,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement (type_conversion_expression type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) item: (type_elem type: (identifier))))) operand: (index_expression operand: (identifier) index: (identifier))))",
+    "expectedReparseTree": "(expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) item: (type_elem type: (identifier))))) operand: (index_expression operand: (identifier) index: (identifier))))",
     "expectedSourceOut": "a [ b [ c ] , d ] ( e [ f ] )",
     "grammar": "go",
     "kind": "roundtrip",
@@ -15548,7 +15548,7 @@
       "_trailing_comma": 0,
       "_type": {
         "$type": 157,
-        "_name": {
+        "_type": {
           "$text": "a",
           "$type": 1
         },
@@ -15578,7 +15578,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_conversion_expression type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))) operand: (identifier))",
+    "expectedReparseTree": "(type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))) operand: (identifier))",
     "expectedSourceOut": "a [ b ] ( c )",
     "grammar": "go",
     "kind": "roundtrip",
@@ -15599,7 +15599,7 @@
       "_trailing_comma": 0,
       "_type": {
         "$type": 157,
-        "_name": {
+        "_type": {
           "$text": "a",
           "$type": 1
         },
@@ -15638,7 +15638,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_conversion_expression type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier))))) operand: (identifier))",
+    "expectedReparseTree": "(type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier))))) operand: (identifier))",
     "expectedSourceOut": "a [ b , c ] ( d )",
     "grammar": "go",
     "kind": "roundtrip",
@@ -15666,7 +15666,7 @@
       "_trailing_comma": 0,
       "_type": {
         "$type": 157,
-        "_name": {
+        "_type": {
           "$text": "a",
           "$type": 1
         },
@@ -15681,7 +15681,7 @@
                 "_type": [
                   {
                     "$type": 157,
-                    "_name": {
+                    "_type": {
                       "$text": "b",
                       "$type": 1
                     },
@@ -15726,7 +15726,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_conversion_expression type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) item: (type_elem type: (identifier))))) operand: (index_expression operand: (identifier) index: (identifier)))",
+    "expectedReparseTree": "(type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) item: (type_elem type: (identifier))))) operand: (index_expression operand: (identifier) index: (identifier)))",
     "expectedSourceOut": "a [ b [ c ] , d ] ( e [ f ] )",
     "grammar": "go",
     "kind": "roundtrip",
@@ -15740,7 +15740,7 @@
     "grammar": "go",
     "input": {
       "$type": 157,
-      "_name": {
+      "_type": {
         "$text": "a",
         "$type": 1
       },
@@ -15769,7 +15769,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))",
     "expectedSourceOut": "a [ b ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -15783,7 +15783,7 @@
     "grammar": "go",
     "input": {
       "$type": 157,
-      "_name": {
+      "_type": {
         "$text": "a",
         "$type": 1
       },
@@ -15821,7 +15821,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier)))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier)))))",
     "expectedSourceOut": "a [ b , c ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -15835,7 +15835,7 @@
     "grammar": "go",
     "input": {
       "$type": 157,
-      "_name": {
+      "_type": {
         "$text": "a",
         "$type": 1
       },
@@ -15850,7 +15850,7 @@
               "_type": [
                 {
                   "$type": 157,
-                  "_name": {
+                  "_type": {
                     "$text": "b",
                     "$type": 1
                   },
@@ -15894,7 +15894,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) item: (type_elem type: (identifier)))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) item: (type_elem type: (identifier)))))",
     "expectedSourceOut": "a [ b [ c ] , d ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -15908,7 +15908,7 @@
     "grammar": "go",
     "input": {
       "$type": 157,
-      "_name": {
+      "_type": {
         "$text": "b",
         "$type": 1
       },
@@ -15937,7 +15937,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))",
     "expectedSourceOut": "b [ c ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -16041,7 +16041,7 @@
             "_type": [
               {
                 "$type": 157,
-                "_name": {
+                "_type": {
                   "$text": "b",
                   "$type": 1
                 },
@@ -16084,7 +16084,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) item: (type_elem type: (identifier))))",
+    "expectedReparseTree": "(type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) item: (type_elem type: (identifier))))",
     "expectedSourceOut": "[ b [ c ] , d ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -16216,7 +16216,7 @@
           "_type": [
             {
               "$type": 157,
-              "_name": {
+              "_type": {
                 "$text": "b",
                 "$type": 1
               },
@@ -16258,7 +16258,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) item: (type_elem type: (identifier)))",
+    "expectedReparseTree": "(type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) item: (type_elem type: (identifier)))",
     "expectedSourceOut": "b [ c ] , d",
     "grammar": "go",
     "kind": "roundtrip",
@@ -16389,7 +16389,7 @@
       "_type": [
         {
           "$type": 157,
-          "_name": {
+          "_type": {
             "$text": "b",
             "$type": 1
           },
@@ -16420,7 +16420,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_constraint type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))",
+    "expectedReparseTree": "(type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))",
     "expectedSourceOut": "b [ c ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -38424,7 +38424,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file elements: (source_file_arm2 (package_clause (identifier)) terminator: (source_file_text)) elements: (source_file_arm1 (const_declaration (const_spec name: (identifier) (const_spec_group value: (expression_list expression: (composite_literal type: (identifier) body: (literal_value elements: (literal_value_elements item: (keyed_element key: (literal_element (identifier)) value: (literal_element (interpreted_string_literal elements: (interpreted_string_literal_content)))) item: (keyed_element key: (literal_element (identifier)) value: (literal_element (interpreted_string_literal elements: (interpreted_string_literal_content))))))))))) terminator: (source_file_text)) elements: (source_file_arm1 (const_declaration (const_spec name: (identifier) (const_spec_group value: (expression_list expression: (composite_literal type: (struct_type field_declaration_list: (field_declaration_list (field_declaration_list_group (field_declarations item: (field_declaration name: (identifier) type: (identifier))) (import_spec_list_arm)))) body: (literal_value elements: (literal_value_elements item: (keyed_element key: (literal_element (identifier)) value: (literal_element (int_literal_arm3)))))))))) terminator: (source_file_text)) elements: (source_file_arm1 (const_declaration (const_spec name: (identifier) (const_spec_group value: (expression_list expression: (composite_literal type: (qualified_type package: (identifier) name: (identifier)) body: (literal_value)))))) terminator: (source_file_text)) elements: (source_file_arm1 (const_declaration (const_spec name: (identifier) (const_spec_group value: (expression_list expression: (composite_literal type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))) body: (literal_value)))))) terminator: (source_file_text)))",
+    "expectedReparseTree": "(source_file elements: (source_file_arm2 (package_clause (identifier)) terminator: (source_file_text)) elements: (source_file_arm1 (const_declaration (const_spec name: (identifier) (const_spec_group value: (expression_list expression: (composite_literal type: (identifier) body: (literal_value elements: (literal_value_elements item: (keyed_element key: (literal_element (identifier)) value: (literal_element (interpreted_string_literal elements: (interpreted_string_literal_content)))) item: (keyed_element key: (literal_element (identifier)) value: (literal_element (interpreted_string_literal elements: (interpreted_string_literal_content))))))))))) terminator: (source_file_text)) elements: (source_file_arm1 (const_declaration (const_spec name: (identifier) (const_spec_group value: (expression_list expression: (composite_literal type: (struct_type field_declaration_list: (field_declaration_list (field_declaration_list_group (field_declarations item: (field_declaration name: (identifier) type: (identifier))) (import_spec_list_arm)))) body: (literal_value elements: (literal_value_elements item: (keyed_element key: (literal_element (identifier)) value: (literal_element (int_literal_arm3)))))))))) terminator: (source_file_text)) elements: (source_file_arm1 (const_declaration (const_spec name: (identifier) (const_spec_group value: (expression_list expression: (composite_literal type: (qualified_type package: (identifier) name: (identifier)) body: (literal_value)))))) terminator: (source_file_text)) elements: (source_file_arm1 (const_declaration (const_spec name: (identifier) (const_spec_group value: (expression_list expression: (composite_literal type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))) body: (literal_value)))))) terminator: (source_file_text)))",
     "expectedSourceOut": "\npackage main\n\nconst s1 = Person { name : \"Frank\" , Age : \"5 months\" , }\n\nconst s2 = struct { i int ; } { i : 5 }\n\nconst s3 = time . Time {}\n\nconst g1 = Foo [ float64 , Bar [ int ] ] { }\n",
     "grammar": "go",
     "kind": "roundtrip",
@@ -38732,7 +38732,7 @@
                   },
                   "_type": {
                     "$type": 157,
-                    "_name": {
+                    "_type": {
                       "$text": "Foo",
                       "$type": 1
                     },
@@ -38756,7 +38756,7 @@
                             "_type": [
                               {
                                 "$type": 157,
-                                "_name": {
+                                "_type": {
                                   "$text": "Bar",
                                   "$type": 1
                                 },
@@ -38808,7 +38808,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file_arm1 (const_declaration (const_spec name: (identifier) (const_spec_group value: (expression_list expression: (composite_literal type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))) body: (literal_value)))))) terminator: (source_file_text))",
+    "expectedReparseTree": "(source_file_arm1 (const_declaration (const_spec name: (identifier) (const_spec_group value: (expression_list expression: (composite_literal type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))) body: (literal_value)))))) terminator: (source_file_text))",
     "expectedSourceOut": "const g1 = Foo [ float64 , Bar [ int ] ] { }\n",
     "grammar": "go",
     "kind": "roundtrip",
@@ -39043,7 +39043,7 @@
                 },
                 "_type": {
                   "$type": 157,
-                  "_name": {
+                  "_type": {
                     "$text": "Foo",
                     "$type": 1
                   },
@@ -39067,7 +39067,7 @@
                           "_type": [
                             {
                               "$type": 157,
-                              "_name": {
+                              "_type": {
                                 "$text": "Bar",
                                 "$type": 1
                               },
@@ -39114,7 +39114,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(const_declaration (const_spec name: (identifier) (const_spec_group value: (expression_list expression: (composite_literal type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))) body: (literal_value))))))",
+    "expectedReparseTree": "(const_declaration (const_spec name: (identifier) (const_spec_group value: (expression_list expression: (composite_literal type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))) body: (literal_value))))))",
     "expectedSourceOut": "const g1 = Foo [ float64 , Bar [ int ] ] { }",
     "grammar": "go",
     "kind": "roundtrip",
@@ -39341,7 +39341,7 @@
               },
               "_type": {
                 "$type": 157,
-                "_name": {
+                "_type": {
                   "$text": "Foo",
                   "$type": 1
                 },
@@ -39365,7 +39365,7 @@
                         "_type": [
                           {
                             "$type": 157,
-                            "_name": {
+                            "_type": {
                               "$text": "Bar",
                               "$type": 1
                             },
@@ -39411,7 +39411,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(const_spec name: (identifier) (const_spec_group value: (expression_list expression: (composite_literal type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))) body: (literal_value)))))",
+    "expectedReparseTree": "(const_spec name: (identifier) (const_spec_group value: (expression_list expression: (composite_literal type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))) body: (literal_value)))))",
     "expectedSourceOut": "g1 = Foo [ float64 , Bar [ int ] ] { }",
     "grammar": "go",
     "kind": "roundtrip",
@@ -39618,7 +39618,7 @@
             },
             "_type": {
               "$type": 157,
-              "_name": {
+              "_type": {
                 "$text": "Foo",
                 "$type": 1
               },
@@ -39642,7 +39642,7 @@
                       "_type": [
                         {
                           "$type": 157,
-                          "_name": {
+                          "_type": {
                             "$text": "Bar",
                             "$type": 1
                           },
@@ -39681,7 +39681,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(const_spec_group value: (expression_list expression: (composite_literal type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))) body: (literal_value))))",
+    "expectedReparseTree": "(const_spec_group value: (expression_list expression: (composite_literal type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))) body: (literal_value))))",
     "expectedSourceOut": "= Foo [ float64 , Bar [ int ] ] { }",
     "grammar": "go",
     "kind": "roundtrip",
@@ -39880,7 +39880,7 @@
           },
           "_type": {
             "$type": 157,
-            "_name": {
+            "_type": {
               "$text": "Foo",
               "$type": 1
             },
@@ -39904,7 +39904,7 @@
                     "_type": [
                       {
                         "$type": 157,
-                        "_name": {
+                        "_type": {
                           "$text": "Bar",
                           "$type": 1
                         },
@@ -39942,7 +39942,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_list expression: (composite_literal type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))) body: (literal_value)))",
+    "expectedReparseTree": "(expression_list expression: (composite_literal type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))) body: (literal_value)))",
     "expectedSourceOut": "Foo [ float64 , Bar [ int ] ] { }",
     "grammar": "go",
     "kind": "roundtrip",
@@ -40128,7 +40128,7 @@
       },
       "_type": {
         "$type": 157,
-        "_name": {
+        "_type": {
           "$text": "Foo",
           "$type": 1
         },
@@ -40152,7 +40152,7 @@
                 "_type": [
                   {
                     "$type": 157,
-                    "_name": {
+                    "_type": {
                       "$text": "Bar",
                       "$type": 1
                     },
@@ -40188,7 +40188,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(composite_literal type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))) body: (literal_value))",
+    "expectedReparseTree": "(composite_literal type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))) body: (literal_value))",
     "expectedSourceOut": "Foo [ float64 , Bar [ int ] ] { }",
     "grammar": "go",
     "kind": "roundtrip",
@@ -41021,7 +41021,7 @@
     "grammar": "go",
     "input": {
       "$type": 157,
-      "_name": {
+      "_type": {
         "$text": "Foo",
         "$type": 1
       },
@@ -41045,7 +41045,7 @@
               "_type": [
                 {
                   "$type": 157,
-                  "_name": {
+                  "_type": {
                     "$text": "Bar",
                     "$type": 1
                   },
@@ -41080,7 +41080,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))))",
     "expectedSourceOut": "Foo [ float64 , Bar [ int ] ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -41094,7 +41094,7 @@
     "grammar": "go",
     "input": {
       "$type": 157,
-      "_name": {
+      "_type": {
         "$text": "Bar",
         "$type": 1
       },
@@ -41123,7 +41123,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))",
     "expectedSourceOut": "Bar [ int ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -41155,7 +41155,7 @@
             "_type": [
               {
                 "$type": 157,
-                "_name": {
+                "_type": {
                   "$text": "Bar",
                   "$type": 1
                 },
@@ -41189,7 +41189,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))",
+    "expectedReparseTree": "(type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))",
     "expectedSourceOut": "[ float64 , Bar [ int ] ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -41255,7 +41255,7 @@
           "_type": [
             {
               "$type": 157,
-              "_name": {
+              "_type": {
                 "$text": "Bar",
                 "$type": 1
               },
@@ -41288,7 +41288,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_elems item: (type_elem type: (identifier)) item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))",
+    "expectedReparseTree": "(type_elems item: (type_elem type: (identifier)) item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))",
     "expectedSourceOut": "float64 , Bar [ int ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -41365,7 +41365,7 @@
       "_type": [
         {
           "$type": 157,
-          "_name": {
+          "_type": {
             "$text": "Bar",
             "$type": 1
           },
@@ -41396,7 +41396,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_constraint type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))",
+    "expectedReparseTree": "(type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))",
     "expectedSourceOut": "Bar [ int ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -67199,7 +67199,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file elements: (source_file_arm2 (package_clause (identifier)) terminator: (source_file_text)) elements: (source_file_arm1 (type_declaration (type_spec name: (identifier) type: (struct_type field_declaration_list: (field_declaration_list)))) terminator: (source_file_text)) elements: (source_file_arm1 (type_declaration (type_spec name: (identifier) type: (struct_type field_declaration_list: (field_declaration_list (field_declaration_list_group (field_declarations item: (field_declaration (field_declaration_arm type: (identifier))))))))) terminator: (source_file_text)) elements: (source_file_arm1 (type_declaration (type_spec name: (identifier) type: (struct_type field_declaration_list: (field_declaration_list (field_declaration_list_group (field_declarations item: (field_declaration name: (identifier) name: (identifier) type: (identifier))) (import_spec_list_arm (source_file_text))))))) terminator: (source_file_text)) elements: (source_file_arm1 (type_declaration (type_spec name: (identifier) type: (struct_type field_declaration_list: (field_declaration_list (comment_arm1) (field_declaration_list_group (field_declarations item: (field_declaration (field_declaration_arm type: (qualified_type package: (identifier) name: (identifier)))) (source_file_text) (comment_arm1) item: (field_declaration name: (identifier) type: (identifier) tag: (raw_string_literal (raw_string_literal_content)))) (import_spec_list_arm (source_file_text))))))) terminator: (source_file_text)) elements: (source_file_arm1 (type_declaration (type_spec name: (identifier) type: (struct_type field_declaration_list: (field_declaration_list (field_declaration_list_group (field_declarations item: (field_declaration name: (identifier) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) (source_file_text) item: (field_declaration name: (identifier) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))) (import_spec_list_arm (source_file_text))))))) terminator: (source_file_text)) elements: (source_file_arm1 (type_declaration (type_spec name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))))) type: (struct_type field_declaration_list: (field_declaration_list)))) terminator: (source_file_text)))",
+    "expectedReparseTree": "(source_file elements: (source_file_arm2 (package_clause (identifier)) terminator: (source_file_text)) elements: (source_file_arm1 (type_declaration (type_spec name: (identifier) type: (struct_type field_declaration_list: (field_declaration_list)))) terminator: (source_file_text)) elements: (source_file_arm1 (type_declaration (type_spec name: (identifier) type: (struct_type field_declaration_list: (field_declaration_list (field_declaration_list_group (field_declarations item: (field_declaration (field_declaration_arm type: (identifier))))))))) terminator: (source_file_text)) elements: (source_file_arm1 (type_declaration (type_spec name: (identifier) type: (struct_type field_declaration_list: (field_declaration_list (field_declaration_list_group (field_declarations item: (field_declaration name: (identifier) name: (identifier) type: (identifier))) (import_spec_list_arm (source_file_text))))))) terminator: (source_file_text)) elements: (source_file_arm1 (type_declaration (type_spec name: (identifier) type: (struct_type field_declaration_list: (field_declaration_list (comment_arm1) (field_declaration_list_group (field_declarations item: (field_declaration (field_declaration_arm type: (qualified_type package: (identifier) name: (identifier)))) (source_file_text) (comment_arm1) item: (field_declaration name: (identifier) type: (identifier) tag: (raw_string_literal (raw_string_literal_content)))) (import_spec_list_arm (source_file_text))))))) terminator: (source_file_text)) elements: (source_file_arm1 (type_declaration (type_spec name: (identifier) type: (struct_type field_declaration_list: (field_declaration_list (field_declaration_list_group (field_declarations item: (field_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) (source_file_text) item: (field_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))) (import_spec_list_arm (source_file_text))))))) terminator: (source_file_text)) elements: (source_file_arm1 (type_declaration (type_spec name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))))) type: (struct_type field_declaration_list: (field_declaration_list)))) terminator: (source_file_text)))",
     "expectedSourceOut": "\npackage main\n\ntype s1 struct {}\n\ntype s2 struct { Person }\n\ntype s2 struct { f , g int\n}\n\ntype s3 struct { // an embedded struct\np . s1\n// a tag\nh int `json:\"h\"`\n}\n\ntype g1 struct { normal Array [ T ]\nnested Array [ Array [ T ] ]\n}\n\ntype g2 [ T , U any , V interface{} , W Foo [ Bar [ T ] ] ] struct {}\n",
     "grammar": "go",
     "kind": "roundtrip",
@@ -67556,7 +67556,7 @@
                       ],
                       "_type": {
                         "$type": 157,
-                        "_name": {
+                        "_type": {
                           "$text": "Array",
                           "$type": 1
                         },
@@ -67590,7 +67590,7 @@
                       ],
                       "_type": {
                         "$type": 157,
-                        "_name": {
+                        "_type": {
                           "$text": "Array",
                           "$type": 1
                         },
@@ -67605,7 +67605,7 @@
                                 "_type": [
                                   {
                                     "$type": 157,
-                                    "_name": {
+                                    "_type": {
                                       "$text": "Array",
                                       "$type": 1
                                     },
@@ -67657,7 +67657,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file_arm1 (type_declaration (type_spec name: (identifier) type: (struct_type field_declaration_list: (field_declaration_list (field_declaration_list_group (field_declarations item: (field_declaration name: (identifier) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) (source_file_text) item: (field_declaration name: (identifier) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))) (import_spec_list_arm (source_file_text))))))) terminator: (source_file_text))",
+    "expectedReparseTree": "(source_file_arm1 (type_declaration (type_spec name: (identifier) type: (struct_type field_declaration_list: (field_declaration_list (field_declaration_list_group (field_declarations item: (field_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) (source_file_text) item: (field_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))) (import_spec_list_arm (source_file_text))))))) terminator: (source_file_text))",
     "expectedSourceOut": "type g1 struct { normal Array [ T ]\nnested Array [ Array [ T ] ]\n}\n\n",
     "grammar": "go",
     "kind": "roundtrip",
@@ -67668,7 +67668,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file_arm1 (type_declaration (type_spec name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))))) type: (struct_type field_declaration_list: (field_declaration_list)))) terminator: (source_file_text))",
+    "expectedReparseTree": "(source_file_arm1 (type_declaration (type_spec name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))))) type: (struct_type field_declaration_list: (field_declaration_list)))) terminator: (source_file_text))",
     "expectedSourceOut": "type g2 [ T , U any , V interface{} , W Foo [ Bar [ T ] ] ] struct {}\n",
     "grammar": "go",
     "kind": "roundtrip",
@@ -67945,7 +67945,7 @@
                     ],
                     "_type": {
                       "$type": 157,
-                      "_name": {
+                      "_type": {
                         "$text": "Array",
                         "$type": 1
                       },
@@ -67979,7 +67979,7 @@
                     ],
                     "_type": {
                       "$type": 157,
-                      "_name": {
+                      "_type": {
                         "$text": "Array",
                         "$type": 1
                       },
@@ -67994,7 +67994,7 @@
                               "_type": [
                                 {
                                   "$type": 157,
-                                  "_name": {
+                                  "_type": {
                                     "$text": "Array",
                                     "$type": 1
                                   },
@@ -68041,7 +68041,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_declaration (type_spec name: (identifier) type: (struct_type field_declaration_list: (field_declaration_list (field_declaration_list_group (field_declarations item: (field_declaration name: (identifier) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) (source_file_text) item: (field_declaration name: (identifier) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))) (import_spec_list_arm (source_file_text)))))))",
+    "expectedReparseTree": "(type_declaration (type_spec name: (identifier) type: (struct_type field_declaration_list: (field_declaration_list (field_declaration_list_group (field_declarations item: (field_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) (source_file_text) item: (field_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))) (import_spec_list_arm (source_file_text)))))))",
     "expectedSourceOut": "type g1 struct { normal Array [ T ]\nnested Array [ Array [ T ] ]\n}",
     "grammar": "go",
     "kind": "roundtrip",
@@ -68052,7 +68052,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_declaration (type_spec name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))))) type: (struct_type field_declaration_list: (field_declaration_list))))",
+    "expectedReparseTree": "(type_declaration (type_spec name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))))) type: (struct_type field_declaration_list: (field_declaration_list))))",
     "expectedSourceOut": "type g2 [ T , U any , V interface{} , W Foo [ Bar [ T ] ] ] struct {}",
     "grammar": "go",
     "kind": "roundtrip",
@@ -68318,7 +68318,7 @@
                   ],
                   "_type": {
                     "$type": 157,
-                    "_name": {
+                    "_type": {
                       "$text": "Array",
                       "$type": 1
                     },
@@ -68352,7 +68352,7 @@
                   ],
                   "_type": {
                     "$type": 157,
-                    "_name": {
+                    "_type": {
                       "$text": "Array",
                       "$type": 1
                     },
@@ -68367,7 +68367,7 @@
                             "_type": [
                               {
                                 "$type": 157,
-                                "_name": {
+                                "_type": {
                                   "$text": "Array",
                                   "$type": 1
                                 },
@@ -68413,7 +68413,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_spec name: (identifier) type: (struct_type field_declaration_list: (field_declaration_list (field_declaration_list_group (field_declarations item: (field_declaration name: (identifier) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) (source_file_text) item: (field_declaration name: (identifier) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))) (import_spec_list_arm (source_file_text))))))",
+    "expectedReparseTree": "(type_spec name: (identifier) type: (struct_type field_declaration_list: (field_declaration_list (field_declaration_list_group (field_declarations item: (field_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) (source_file_text) item: (field_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))) (import_spec_list_arm (source_file_text))))))",
     "expectedSourceOut": "g1 struct { normal Array [ T ]\nnested Array [ Array [ T ] ]\n}",
     "grammar": "go",
     "kind": "roundtrip",
@@ -68424,7 +68424,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_spec name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))))) type: (struct_type field_declaration_list: (field_declaration_list)))",
+    "expectedReparseTree": "(type_spec name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))))) type: (struct_type field_declaration_list: (field_declaration_list)))",
     "expectedSourceOut": "g2 [ T , U any , V interface{} , W Foo [ Bar [ T ] ] ] struct {}",
     "grammar": "go",
     "kind": "roundtrip",
@@ -68663,7 +68663,7 @@
                 ],
                 "_type": {
                   "$type": 157,
-                  "_name": {
+                  "_type": {
                     "$text": "Array",
                     "$type": 1
                   },
@@ -68697,7 +68697,7 @@
                 ],
                 "_type": {
                   "$type": 157,
-                  "_name": {
+                  "_type": {
                     "$text": "Array",
                     "$type": 1
                   },
@@ -68712,7 +68712,7 @@
                           "_type": [
                             {
                               "$type": 157,
-                              "_name": {
+                              "_type": {
                                 "$text": "Array",
                                 "$type": 1
                               },
@@ -68757,7 +68757,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(struct_type field_declaration_list: (field_declaration_list (field_declaration_list_group (field_declarations item: (field_declaration name: (identifier) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) (source_file_text) item: (field_declaration name: (identifier) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))) (import_spec_list_arm (source_file_text)))))",
+    "expectedReparseTree": "(struct_type field_declaration_list: (field_declaration_list (field_declaration_list_group (field_declarations item: (field_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) (source_file_text) item: (field_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))) (import_spec_list_arm (source_file_text)))))",
     "expectedSourceOut": "struct { normal Array [ T ]\nnested Array [ Array [ T ] ]\n}",
     "grammar": "go",
     "kind": "roundtrip",
@@ -68996,7 +68996,7 @@
               ],
               "_type": {
                 "$type": 157,
-                "_name": {
+                "_type": {
                   "$text": "Array",
                   "$type": 1
                 },
@@ -69030,7 +69030,7 @@
               ],
               "_type": {
                 "$type": 157,
-                "_name": {
+                "_type": {
                   "$text": "Array",
                   "$type": 1
                 },
@@ -69045,7 +69045,7 @@
                         "_type": [
                           {
                             "$type": 157,
-                            "_name": {
+                            "_type": {
                               "$text": "Array",
                               "$type": 1
                             },
@@ -69089,7 +69089,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(field_declaration_list (field_declaration_list_group (field_declarations item: (field_declaration name: (identifier) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) (source_file_text) item: (field_declaration name: (identifier) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))) (import_spec_list_arm (source_file_text))))",
+    "expectedReparseTree": "(field_declaration_list (field_declaration_list_group (field_declarations item: (field_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) (source_file_text) item: (field_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))) (import_spec_list_arm (source_file_text))))",
     "expectedSourceOut": "{ normal Array [ T ]\nnested Array [ Array [ T ] ]\n}",
     "grammar": "go",
     "kind": "roundtrip",
@@ -69296,7 +69296,7 @@
             ],
             "_type": {
               "$type": 157,
-              "_name": {
+              "_type": {
                 "$text": "Array",
                 "$type": 1
               },
@@ -69330,7 +69330,7 @@
             ],
             "_type": {
               "$type": 157,
-              "_name": {
+              "_type": {
                 "$text": "Array",
                 "$type": 1
               },
@@ -69345,7 +69345,7 @@
                       "_type": [
                         {
                           "$type": 157,
-                          "_name": {
+                          "_type": {
                             "$text": "Array",
                             "$type": 1
                           },
@@ -69388,7 +69388,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(field_declaration_list_group (field_declarations item: (field_declaration name: (identifier) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) (source_file_text) item: (field_declaration name: (identifier) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))) (import_spec_list_arm (source_file_text)))",
+    "expectedReparseTree": "(field_declaration_list_group (field_declarations item: (field_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) (source_file_text) item: (field_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))) (import_spec_list_arm (source_file_text)))",
     "expectedSourceOut": "normal Array [ T ]\nnested Array [ Array [ T ] ]\n",
     "grammar": "go",
     "kind": "roundtrip",
@@ -69565,7 +69565,7 @@
           ],
           "_type": {
             "$type": 157,
-            "_name": {
+            "_type": {
               "$text": "Array",
               "$type": 1
             },
@@ -69599,7 +69599,7 @@
           ],
           "_type": {
             "$type": 157,
-            "_name": {
+            "_type": {
               "$text": "Array",
               "$type": 1
             },
@@ -69614,7 +69614,7 @@
                     "_type": [
                       {
                         "$type": 157,
-                        "_name": {
+                        "_type": {
                           "$text": "Array",
                           "$type": 1
                         },
@@ -69652,7 +69652,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(field_declarations item: (field_declaration name: (identifier) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) (source_file_text) item: (field_declaration name: (identifier) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))))))",
+    "expectedReparseTree": "(field_declarations item: (field_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) (source_file_text) item: (field_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))))))",
     "expectedSourceOut": "normal Array [ T ]\nnested Array [ Array [ T ] ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -69812,7 +69812,7 @@
       ],
       "_type": {
         "$type": 157,
-        "_name": {
+        "_type": {
           "$text": "Array",
           "$type": 1
         },
@@ -69842,7 +69842,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(field_declaration name: (identifier) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))",
+    "expectedReparseTree": "(field_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))",
     "expectedSourceOut": "normal Array [ T ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -69864,7 +69864,7 @@
       ],
       "_type": {
         "$type": 157,
-        "_name": {
+        "_type": {
           "$text": "Array",
           "$type": 1
         },
@@ -69879,7 +69879,7 @@
                 "_type": [
                   {
                     "$type": 157,
-                    "_name": {
+                    "_type": {
                       "$text": "Array",
                       "$type": 1
                     },
@@ -69915,7 +69915,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(field_declaration name: (identifier) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))",
+    "expectedReparseTree": "(field_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))",
     "expectedSourceOut": "nested Array [ Array [ T ] ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -70040,7 +70040,7 @@
     "grammar": "go",
     "input": {
       "$type": 157,
-      "_name": {
+      "_type": {
         "$text": "Array",
         "$type": 1
       },
@@ -70069,7 +70069,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))",
     "expectedSourceOut": "Array [ T ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -70083,7 +70083,7 @@
     "grammar": "go",
     "input": {
       "$type": 157,
-      "_name": {
+      "_type": {
         "$text": "Array",
         "$type": 1
       },
@@ -70098,7 +70098,7 @@
               "_type": [
                 {
                   "$type": 157,
-                  "_name": {
+                  "_type": {
                     "$text": "Array",
                     "$type": 1
                   },
@@ -70133,7 +70133,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))))",
     "expectedSourceOut": "Array [ Array [ T ] ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -70147,7 +70147,7 @@
     "grammar": "go",
     "input": {
       "$type": 157,
-      "_name": {
+      "_type": {
         "$text": "Array",
         "$type": 1
       },
@@ -70176,7 +70176,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))",
     "expectedSourceOut": "Array [ T ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -70190,7 +70190,7 @@
     "grammar": "go",
     "input": {
       "$type": 157,
-      "_name": {
+      "_type": {
         "$text": "Foo",
         "$type": 1
       },
@@ -70205,7 +70205,7 @@
               "_type": [
                 {
                   "$type": 157,
-                  "_name": {
+                  "_type": {
                     "$text": "Bar",
                     "$type": 1
                   },
@@ -70240,7 +70240,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))))",
     "expectedSourceOut": "Foo [ Bar [ T ] ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -70254,7 +70254,7 @@
     "grammar": "go",
     "input": {
       "$type": 157,
-      "_name": {
+      "_type": {
         "$text": "Bar",
         "$type": 1
       },
@@ -70283,7 +70283,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))",
     "expectedSourceOut": "Bar [ T ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -70342,7 +70342,7 @@
             "_type": [
               {
                 "$type": 157,
-                "_name": {
+                "_type": {
                   "$text": "Array",
                   "$type": 1
                 },
@@ -70376,7 +70376,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))",
+    "expectedReparseTree": "(type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))",
     "expectedSourceOut": "[ Array [ T ] ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -70435,7 +70435,7 @@
             "_type": [
               {
                 "$type": 157,
-                "_name": {
+                "_type": {
                   "$text": "Bar",
                   "$type": 1
                 },
@@ -70469,7 +70469,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))",
+    "expectedReparseTree": "(type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))",
     "expectedSourceOut": "[ Bar [ T ] ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -70559,7 +70559,7 @@
           "_type": [
             {
               "$type": 157,
-              "_name": {
+              "_type": {
                 "$text": "Array",
                 "$type": 1
               },
@@ -70592,7 +70592,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))",
+    "expectedReparseTree": "(type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))",
     "expectedSourceOut": "Array [ T ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -70646,7 +70646,7 @@
           "_type": [
             {
               "$type": 157,
-              "_name": {
+              "_type": {
                 "$text": "Bar",
                 "$type": 1
               },
@@ -70679,7 +70679,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))",
+    "expectedReparseTree": "(type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))",
     "expectedSourceOut": "Bar [ T ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -70756,7 +70756,7 @@
       "_type": [
         {
           "$type": 157,
-          "_name": {
+          "_type": {
             "$text": "Array",
             "$type": 1
           },
@@ -70787,7 +70787,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_constraint type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))",
+    "expectedReparseTree": "(type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))",
     "expectedSourceOut": "Array [ T ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -70831,7 +70831,7 @@
       "_type": [
         {
           "$type": 157,
-          "_name": {
+          "_type": {
             "$text": "Bar",
             "$type": 1
           },
@@ -70862,7 +70862,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_constraint type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))",
+    "expectedReparseTree": "(type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))",
     "expectedSourceOut": "Bar [ T ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -70900,7 +70900,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))))))))",
+    "expectedReparseTree": "(type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))))))))",
     "expectedSourceOut": "[ T , U any , V interface{} , W Foo [ Bar [ T ] ] ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -70911,7 +70911,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))))",
+    "expectedReparseTree": "(type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))))",
     "expectedSourceOut": "T , U any , V interface{} , W Foo [ Bar [ T ] ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -70981,7 +70981,7 @@
         "_type": [
           {
             "$type": 157,
-            "_name": {
+            "_type": {
               "$text": "Foo",
               "$type": 1
             },
@@ -70996,7 +70996,7 @@
                     "_type": [
                       {
                         "$type": 157,
-                        "_name": {
+                        "_type": {
                           "$text": "Bar",
                           "$type": 1
                         },
@@ -71040,7 +71040,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))))))",
+    "expectedReparseTree": "(type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))))))",
     "expectedSourceOut": "W Foo [ Bar [ T ] ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -71095,7 +71095,7 @@
       "_type": [
         {
           "$type": 157,
-          "_name": {
+          "_type": {
             "$text": "Foo",
             "$type": 1
           },
@@ -71110,7 +71110,7 @@
                   "_type": [
                     {
                       "$type": 157,
-                      "_name": {
+                      "_type": {
                         "$text": "Bar",
                         "$type": 1
                       },
@@ -71147,7 +71147,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_constraint type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))",
+    "expectedReparseTree": "(type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))",
     "expectedSourceOut": "Foo [ Bar [ T ] ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -79922,7 +79922,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file elements: (source_file_arm2 (package_clause (identifier)) terminator: (source_file_text)) elements: (source_file_arm1 (type_declaration (type_alias name: (identifier) type: (identifier))) terminator: (source_file_text)) elements: (source_file_arm1 (type_declaration (type_alias name: (identifier) type: (identifier))) terminator: (source_file_text)) elements: (source_file_arm1 (type_declaration (type_alias name: (identifier) type: (struct_type field_declaration_list: (field_declaration_list)))) terminator: (source_file_text)) elements: (source_file_arm1 (type_declaration (type_declaration_arm (type_declaration_group elements: (type_declaration_elements item: (type_alias name: (identifier) type: (identifier)) (source_file_text) item: (type_alias name: (identifier) type: (identifier)) (source_file_text) item: (type_alias name: (identifier) type: (struct_type field_declaration_list: (field_declaration_list))) (source_file_text) item: (type_alias name: (identifier) type: (qualified_type package: (identifier) name: (identifier))) (source_file_text) item: (type_alias name: (identifier) type: (identifier)) (source_file_text) item: (type_alias name: (identifier) type: (identifier))) (import_spec_list_arm (source_file_text))))) terminator: (source_file_text)) elements: (source_file_arm1 (type_declaration (type_alias name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (identifier))))) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier)) item: (type_elem type: (identifier))))))) terminator: (source_file_text)))",
+    "expectedReparseTree": "(source_file elements: (source_file_arm2 (package_clause (identifier)) terminator: (source_file_text)) elements: (source_file_arm1 (type_declaration (type_alias name: (identifier) type: (identifier))) terminator: (source_file_text)) elements: (source_file_arm1 (type_declaration (type_alias name: (identifier) type: (identifier))) terminator: (source_file_text)) elements: (source_file_arm1 (type_declaration (type_alias name: (identifier) type: (struct_type field_declaration_list: (field_declaration_list)))) terminator: (source_file_text)) elements: (source_file_arm1 (type_declaration (type_declaration_arm (type_declaration_group elements: (type_declaration_elements item: (type_alias name: (identifier) type: (identifier)) (source_file_text) item: (type_alias name: (identifier) type: (identifier)) (source_file_text) item: (type_alias name: (identifier) type: (struct_type field_declaration_list: (field_declaration_list))) (source_file_text) item: (type_alias name: (identifier) type: (qualified_type package: (identifier) name: (identifier))) (source_file_text) item: (type_alias name: (identifier) type: (identifier)) (source_file_text) item: (type_alias name: (identifier) type: (identifier))) (import_spec_list_arm (source_file_text))))) terminator: (source_file_text)) elements: (source_file_arm1 (type_declaration (type_alias name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (identifier))))) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier)) item: (type_elem type: (identifier))))))) terminator: (source_file_text)))",
     "expectedSourceOut": "\npackage main\n\ntype H1 = G1\ntype _ = G2\ntype _ = struct {}\ntype ( A0 = T0\nA1 = int\nA2 = struct {}\nA3 = reflect . Value\nA4 = Value\nA5 = Value\n)\ntype G3 [ T any , C Constraint ] = G4 [ T , string , C ]\n",
     "grammar": "go",
     "kind": "roundtrip",
@@ -80103,7 +80103,7 @@
           },
           "_type": {
             "$type": 157,
-            "_name": {
+            "_type": {
               "$text": "G4",
               "$type": 1
             },
@@ -80202,7 +80202,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file_arm1 (type_declaration (type_alias name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (identifier))))) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier)) item: (type_elem type: (identifier))))))) terminator: (source_file_text))",
+    "expectedReparseTree": "(source_file_arm1 (type_declaration (type_alias name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (identifier))))) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier)) item: (type_elem type: (identifier))))))) terminator: (source_file_text))",
     "expectedSourceOut": "type G3 [ T any , C Constraint ] = G4 [ T , string , C ]\n",
     "grammar": "go",
     "kind": "roundtrip",
@@ -80310,7 +80310,7 @@
         },
         "_type": {
           "$type": 157,
-          "_name": {
+          "_type": {
             "$text": "G4",
             "$type": 1
           },
@@ -80404,7 +80404,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_declaration (type_alias name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (identifier))))) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier)) item: (type_elem type: (identifier)))))))",
+    "expectedReparseTree": "(type_declaration (type_alias name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (identifier))))) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier)) item: (type_elem type: (identifier)))))))",
     "expectedSourceOut": "type G3 [ T any , C Constraint ] = G4 [ T , string , C ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -80656,7 +80656,7 @@
       },
       "_type": {
         "$type": 157,
-        "_name": {
+        "_type": {
           "$text": "G4",
           "$type": 1
         },
@@ -80749,7 +80749,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (identifier))))) type: (generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier)) item: (type_elem type: (identifier))))))",
+    "expectedReparseTree": "(type_alias name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (identifier))))) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier)) item: (type_elem type: (identifier))))))",
     "expectedSourceOut": "G3 [ T any , C Constraint ] = G4 [ T , string , C ]",
     "grammar": "go",
     "kind": "roundtrip",
@@ -81118,7 +81118,7 @@
     "grammar": "go",
     "input": {
       "$type": 157,
-      "_name": {
+      "_type": {
         "$text": "G4",
         "$type": 1
       },
@@ -81165,7 +81165,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(generic_type name: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier)) item: (type_elem type: (identifier)))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier)) item: (type_elem type: (identifier)))))",
     "expectedSourceOut": "G4 [ T , string , C ]",
     "grammar": "go",
     "kind": "roundtrip",

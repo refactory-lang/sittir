@@ -5,7 +5,7 @@ export namespace Modifier {
 	export namespace Visibility {
 		export namespace Public {
 			export interface Restricted<G extends GrammarMap, K extends Under<'modifier.visibility.public.restricted'> = 'modifier.visibility.public.restricted'> {
-				readonly module: Slot<G, K, 'module', V.Identifier.Any<G>>;
+				readonly path: Slot<G, K, 'path', V.Identifier.Any<G>>;
 				// r only
 			}
 		}

@@ -4979,7 +4979,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.export.all: source's step at content is mounted, not a plain slot"
+    "message": "statement.export.all: module's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -4995,7 +4995,15 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.import: arm 194 builds source through more than one form"
+    "message": "statement.import: arm 194 builds module through more than one form"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "statement.import.alias: arm 194 builds module through more than one form"
   },
   {
     "scope": "grammar",

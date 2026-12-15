@@ -184,6 +184,7 @@
 (void_type) @type.primitive.void
 (array_type) @type.array
 (generic_type) @type.generic
+(generic_type (_) @type type_arguments: (type_arguments (_) @typeArguments))
 (modifiers) @modifier
 
 ; ── literal ────────────────────────────────────────────────────────────────────

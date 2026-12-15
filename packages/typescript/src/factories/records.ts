@@ -11881,28 +11881,28 @@ function withInternalModule(node: object, setter: string, args: readonly unknown
 
 export function buildImportAlias<
 	NameSlot extends T.ImportAlias.Config['name'],
-	ValueSlot extends T.ImportAlias.Config['value']
+	PathSlot extends T.ImportAlias.Config['path']
 >(
-	config: RefusingConfig<T.ImportAlias.Config, { name: NameSlot; value: ValueSlot }>,
+	config: RefusingConfig<T.ImportAlias.Config, { name: NameSlot; path: PathSlot }>,
 	options?: T.ImportAlias.Options
 ): T.ImportAlias.Bound;
 export function buildImportAlias(config: T.ImportAlias.Config, options?: T.ImportAlias.Options): T.ImportAlias.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportAlias, [config]);
 	const _name = rejectReservedText(config.name, 'ImportAlias.name', TSKindId.Identifier, _reservedWordset_global);
-	const _value = rejectReservedText(config.value, 'ImportAlias.value', TSKindId.Identifier, _reservedWordset_global);
+	const _path = rejectReservedText(config.path, 'ImportAlias.path', TSKindId.Identifier, _reservedWordset_global);
 	const _terminator = coerceKindEnumStorage<NonNullable<T.ImportAlias['_terminator']>>(options?.terminator, [
 		['\n', TSKindId.AutomaticSemicolon] as const,
 		[';', TSKindId.Semi] as const
 	]);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'import_alias', { name: _name, value: _value, terminator: _terminator });
+		admitChildren(handle, 'import_alias', { name: _name, path: _path, terminator: _terminator });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImportAlias as const, { _name, _value, _terminator });
+	handle?.verifyStored?.(TSKindId.ImportAlias as const, { _name, _path, _terminator });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ImportAlias as const);
 		storeCell(arena, record, 2, _name);
-		storeCell(arena, record, 3, _value);
+		storeCell(arena, record, 3, _path);
 		storeCell(arena, record, 4, _terminator);
 		const node = arena.view(record);
 		return node as unknown as T.ImportAlias.Bound;
@@ -11916,20 +11916,20 @@ function buildImportAlias$patch(
 ): T.ImportAlias.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportAlias, [config]);
 	const _name = rejectReservedText(config.name, 'ImportAlias.name', TSKindId.Identifier, _reservedWordset_global);
-	const _value = rejectReservedText(config.value, 'ImportAlias.value', TSKindId.Identifier, _reservedWordset_global);
+	const _path = rejectReservedText(config.path, 'ImportAlias.path', TSKindId.Identifier, _reservedWordset_global);
 	const _terminator = coerceKindEnumStorage<NonNullable<T.ImportAlias['_terminator']>>(options?.terminator, [
 		['\n', TSKindId.AutomaticSemicolon] as const,
 		[';', TSKindId.Semi] as const
 	]);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'import_alias', { name: _name, value: _value, terminator: _terminator });
+		admitChildren(handle, 'import_alias', { name: _name, path: _path, terminator: _terminator });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImportAlias as const, { _name, _value, _terminator });
+	handle?.verifyStored?.(TSKindId.ImportAlias as const, { _name, _path, _terminator });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ImportAlias as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'path', _path));
 		patchCell(arena, record, 4, 4, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.ImportAlias.Bound;
@@ -11939,14 +11939,14 @@ function buildImportAlias$set(
 	source: object,
 	...[slot, input]:
 		| ['name', Partial<T.ImportAlias.Config>]
-		| ['value', Partial<T.ImportAlias.Config>]
+		| ['path', Partial<T.ImportAlias.Config>]
 		| ['terminator', T.ImportAlias.Options]
 ): T.ImportAlias.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'name':
-			case 'value':
+			case 'path':
 				return buildImportAlias$patch(
 					source,
 					{ ...(inputs.config as T.ImportAlias.Config), ...input },
@@ -11972,21 +11972,16 @@ function buildImportAlias$set(
 				_name
 			) as unknown as T.ImportAlias.Bound;
 		}
-		case 'value': {
+		case 'path': {
 			const config = input;
-			const _value = rejectReservedText(
-				config.value,
-				'ImportAlias.value',
-				TSKindId.Identifier,
-				_reservedWordset_global
-			);
+			const _path = rejectReservedText(config.path, 'ImportAlias.path', TSKindId.Identifier, _reservedWordset_global);
 			return setSlot(
 				source,
 				TSKindId.ImportAlias as const,
 				'import_alias',
 				1,
-				'value',
-				_value
+				'path',
+				_path
 			) as unknown as T.ImportAlias.Bound;
 		}
 		case 'terminator': {
@@ -12013,9 +12008,9 @@ function withImportAlias(node: object, setter: string, args: readonly unknown[])
 			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildImportAlias$set(node, 'name', { name: value }))
 			);
-		case 'value':
+		case 'path':
 			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier>) =>
-				rebuilt(node, handle, () => buildImportAlias$set(node, 'value', { value: value }))
+				rebuilt(node, handle, () => buildImportAlias$set(node, 'path', { path: value }))
 			);
 		case 'terminator':
 			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
@@ -14872,14 +14867,14 @@ function withConditionalType(node: object, setter: string, args: readonly unknow
 }
 
 export function buildGenericType<
-	NameSlot extends T.GenericType.Config['name'],
+	TypeSlot extends T.GenericType.Config['type'],
 	TypeArgumentsSlot extends T.GenericType.Config['typeArguments']
 >(
-	config: RefusingConfig<T.GenericType.Config, { name: NameSlot; typeArguments: TypeArgumentsSlot }>
+	config: RefusingConfig<T.GenericType.Config, { type: TypeSlot; typeArguments: TypeArgumentsSlot }>
 ): T.GenericType.Bound;
 export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericType, [config]);
-	const _name = rejectReservedText(config.name, 'GenericType.name', TSKindId.Identifier, _reservedWordset_global);
+	const _type = rejectReservedText(config.type, 'GenericType.type', TSKindId.Identifier, _reservedWordset_global);
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -14887,12 +14882,12 @@ export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bo
 		TSKindId.TypeArguments
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'generic_type', { name: _name, typeArguments: _type_arguments });
+	if (handle !== undefined) admitChildren(handle, 'generic_type', { type: _type, typeArguments: _type_arguments });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.GenericType as const, { _name, _type_arguments });
+	handle?.verifyStored?.(TSKindId.GenericType as const, { _type, _type_arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.GenericType as const);
-		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 2, _type);
 		storeCell(arena, record, 3, _type_arguments);
 		const node = arena.view(record);
 		return node as unknown as T.GenericType.Bound;
@@ -14901,7 +14896,7 @@ export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bo
 
 function buildGenericType$patch(source: object, config: T.GenericType.Config): T.GenericType.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericType, [config]);
-	const _name = rejectReservedText(config.name, 'GenericType.name', TSKindId.Identifier, _reservedWordset_global);
+	const _type = rejectReservedText(config.type, 'GenericType.type', TSKindId.Identifier, _reservedWordset_global);
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -14909,12 +14904,12 @@ function buildGenericType$patch(source: object, config: T.GenericType.Config): T
 		TSKindId.TypeArguments
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'generic_type', { name: _name, typeArguments: _type_arguments });
+	if (handle !== undefined) admitChildren(handle, 'generic_type', { type: _type, typeArguments: _type_arguments });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.GenericType as const, { _name, _type_arguments });
+	handle?.verifyStored?.(TSKindId.GenericType as const, { _type, _type_arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.GenericType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeArguments', _type_arguments));
 		const node = arena.view(record);
 		return node as unknown as T.GenericType.Bound;
@@ -14922,27 +14917,27 @@ function buildGenericType$patch(source: object, config: T.GenericType.Config): T
 }
 function buildGenericType$set(
 	source: object,
-	...[slot, input]: ['name', Partial<T.GenericType.Config>] | ['typeArguments', Partial<T.GenericType.Config>]
+	...[slot, input]: ['type', Partial<T.GenericType.Config>] | ['typeArguments', Partial<T.GenericType.Config>]
 ): T.GenericType.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'name':
+			case 'type':
 			case 'typeArguments':
 				return buildGenericType$patch(source, { ...(inputs.config as T.GenericType.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'name': {
+		case 'type': {
 			const config = input;
-			const _name = rejectReservedText(config.name, 'GenericType.name', TSKindId.Identifier, _reservedWordset_global);
+			const _type = rejectReservedText(config.type, 'GenericType.type', TSKindId.Identifier, _reservedWordset_global);
 			return setSlot(
 				source,
 				TSKindId.GenericType as const,
 				'generic_type',
 				0,
-				'name',
-				_name
+				'type',
+				_type
 			) as unknown as T.GenericType.Bound;
 		}
 		case 'typeArguments': {
@@ -14967,9 +14962,9 @@ function buildGenericType$set(
 function withGenericType(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'name':
+		case 'type':
 			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier>) =>
-				rebuilt(node, handle, () => buildGenericType$set(node, 'name', { name: value }))
+				rebuilt(node, handle, () => buildGenericType$set(node, 'type', { type: value }))
 			);
 		case 'typeArguments':
 			return hoistedWith(
@@ -15004,19 +14999,19 @@ function withGenericType(node: object, setter: string, args: readonly unknown[])
 }
 
 export function buildTypePredicate<
-	NameSlot extends T.TypePredicate.Config['name'],
+	ParameterSlot extends T.TypePredicate.Config['parameter'],
 	TypeSlot extends T.TypePredicate.Config['type']
->(config: RefusingConfig<T.TypePredicate.Config, { name: NameSlot; type: TypeSlot }>): T.TypePredicate.Bound;
+>(config: RefusingConfig<T.TypePredicate.Config, { parameter: ParameterSlot; type: TypeSlot }>): T.TypePredicate.Bound;
 export function buildTypePredicate(config: T.TypePredicate.Config): T.TypePredicate.Bound {
 	currentHandle()?.admit?.(TSKindId.TypePredicate, [config]);
-	const _name = rejectReservedText(
+	const _parameter = rejectReservedText(
 		rejectKeywordText(
-			kindIdStorage<NonNullable<T.TypePredicate['_name']>>(config.name),
-			'TypePredicate.name',
+			kindIdStorage<NonNullable<T.TypePredicate['_parameter']>>(config.parameter),
+			'TypePredicate.parameter',
 			TSKindId.Identifier,
 			['this', 'any', 'number', 'boolean', 'string', 'symbol', 'void', 'unknown', 'never', 'object']
 		),
-		'TypePredicate.name',
+		'TypePredicate.parameter',
 		TSKindId.Identifier,
 		_reservedWordset_global
 	);
@@ -15027,12 +15022,12 @@ export function buildTypePredicate(config: T.TypePredicate.Config): T.TypePredic
 		_reservedWordset_global
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'type_predicate', { name: _name, type: _type });
+	if (handle !== undefined) admitChildren(handle, 'type_predicate', { parameter: _parameter, type: _type });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TypePredicate as const, { _name, _type });
+	handle?.verifyStored?.(TSKindId.TypePredicate as const, { _parameter, _type });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypePredicate as const);
-		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 2, _parameter);
 		storeCell(arena, record, 3, _type);
 		const node = arena.view(record);
 		return node as unknown as T.TypePredicate.Bound;
@@ -15041,14 +15036,14 @@ export function buildTypePredicate(config: T.TypePredicate.Config): T.TypePredic
 
 function buildTypePredicate$patch(source: object, config: T.TypePredicate.Config): T.TypePredicate.Bound {
 	currentHandle()?.admit?.(TSKindId.TypePredicate, [config]);
-	const _name = rejectReservedText(
+	const _parameter = rejectReservedText(
 		rejectKeywordText(
-			kindIdStorage<NonNullable<T.TypePredicate['_name']>>(config.name),
-			'TypePredicate.name',
+			kindIdStorage<NonNullable<T.TypePredicate['_parameter']>>(config.parameter),
+			'TypePredicate.parameter',
 			TSKindId.Identifier,
 			['this', 'any', 'number', 'boolean', 'string', 'symbol', 'void', 'unknown', 'never', 'object']
 		),
-		'TypePredicate.name',
+		'TypePredicate.parameter',
 		TSKindId.Identifier,
 		_reservedWordset_global
 	);
@@ -15059,12 +15054,12 @@ function buildTypePredicate$patch(source: object, config: T.TypePredicate.Config
 		_reservedWordset_global
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'type_predicate', { name: _name, type: _type });
+	if (handle !== undefined) admitChildren(handle, 'type_predicate', { parameter: _parameter, type: _type });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TypePredicate as const, { _name, _type });
+	handle?.verifyStored?.(TSKindId.TypePredicate as const, { _parameter, _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypePredicate as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'parameter', _parameter));
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.TypePredicate.Bound;
@@ -15072,27 +15067,27 @@ function buildTypePredicate$patch(source: object, config: T.TypePredicate.Config
 }
 function buildTypePredicate$set(
 	source: object,
-	...[slot, input]: ['name', Partial<T.TypePredicate.Config>] | ['type', Partial<T.TypePredicate.Config>]
+	...[slot, input]: ['parameter', Partial<T.TypePredicate.Config>] | ['type', Partial<T.TypePredicate.Config>]
 ): T.TypePredicate.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'name':
+			case 'parameter':
 			case 'type':
 				return buildTypePredicate$patch(source, { ...(inputs.config as T.TypePredicate.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'name': {
+		case 'parameter': {
 			const config = input;
-			const _name = rejectReservedText(
+			const _parameter = rejectReservedText(
 				rejectKeywordText(
-					kindIdStorage<NonNullable<T.TypePredicate['_name']>>(config.name),
-					'TypePredicate.name',
+					kindIdStorage<NonNullable<T.TypePredicate['_parameter']>>(config.parameter),
+					'TypePredicate.parameter',
 					TSKindId.Identifier,
 					['this', 'any', 'number', 'boolean', 'string', 'symbol', 'void', 'unknown', 'never', 'object']
 				),
-				'TypePredicate.name',
+				'TypePredicate.parameter',
 				TSKindId.Identifier,
 				_reservedWordset_global
 			);
@@ -15101,8 +15096,8 @@ function buildTypePredicate$set(
 				TSKindId.TypePredicate as const,
 				'type_predicate',
 				0,
-				'name',
-				_name
+				'parameter',
+				_parameter
 			) as unknown as T.TypePredicate.Bound;
 		}
 		case 'type': {
@@ -15127,9 +15122,9 @@ function buildTypePredicate$set(
 function withTypePredicate(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'name':
-			return applySetter(args, (value: Admit<NonNullable<T.TypePredicate.Config>['name']>) =>
-				rebuilt(node, handle, () => buildTypePredicate$set(node, 'name', { name: value }))
+		case 'parameter':
+			return applySetter(args, (value: Admit<NonNullable<T.TypePredicate.Config>['parameter']>) =>
+				rebuilt(node, handle, () => buildTypePredicate$set(node, 'parameter', { parameter: value }))
 			);
 		case 'type':
 			return applySetter(args, (value: Admit<NonNullable<T.TypePredicate.Config>['type']>) =>
@@ -15143,10 +15138,10 @@ export function buildTypePredicateAnnotation<V extends Admit<T.TypePredicate>>(
 	value: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildTypePredicateAnnotation>;
 export function buildTypePredicateAnnotation<
-	NameSlot extends T.TypePredicate.Config['name'],
+	ParameterSlot extends T.TypePredicate.Config['parameter'],
 	TypeSlot extends T.TypePredicate.Config['type']
 >(
-	config: RefusingConfig<T.TypePredicate.Config, { name: NameSlot; type: TypeSlot }>
+	config: RefusingConfig<T.TypePredicate.Config, { parameter: ParameterSlot; type: TypeSlot }>
 ): ReturnType<typeof _buildTypePredicateAnnotation>;
 export function buildTypePredicateAnnotation(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -34824,7 +34819,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		313: [
 			[2, 2, 1, 1, 0, '_name'],
-			[3, 3, 1, 1, 0, '_value'],
+			[3, 3, 1, 1, 0, '_path'],
 			[4, 4, 1, 2, 0, '_terminator']
 		],
 		315: [
@@ -34900,11 +34895,11 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, 5, 1, 3, 0, '_alternative']
 		],
 		341: [
-			[2, 2, 1, 1, 0, '_name'],
+			[2, 2, 1, 1, 0, '_type'],
 			[3, 3, 1, 1, 0, '_type_arguments']
 		],
 		342: [
-			[2, 2, 1, 3, 0, '_name'],
+			[2, 2, 1, 3, 0, '_parameter'],
 			[3, 3, 1, 3, 0, '_type']
 		],
 		343: [[2, 2, 1, 1, 0, '_type_predicate']],

@@ -59,13 +59,13 @@ describe('the portable read', () => {
 		['declaration.member.field', (v: string) => `struct S {\n    ${v} a: u8,\n}`],
 		['statement.import', (v: string) => `${v} use a::b;`]
 	] as const;
-	it.each(holders.flatMap(([path, source]) => visibilities.map(([v, refinement, module]) => [source(v), `${path}.${refinement}`, module] as const)))(
+	it.each(holders.flatMap(([path, source]) => visibilities.map(([v, refinement, restriction]) => [source(v), `${path}.${refinement}`, restriction] as const)))(
 		'reads the visibility of %j as %s, and builds it back as written',
-		(source, path, module) => {
+		(source, path, restriction) => {
 			const read = (runtime.read(runtime.engine.parse(source)) as Read).statements as readonly Read[];
 			const holder = path.startsWith('declaration.member.field') ? ((read[0]!.fields as readonly Read[])[0] as Read) : read[0]!;
 			expect(holder.$path).toBe(path);
-			expect(holder.module).toEqual(module);
+			expect(holder.path).toEqual(restriction);
 			expect(roundTrip(source)).toBe(`${source}\n`);
 		}
 	);
@@ -134,7 +134,7 @@ describe('the portable read', () => {
 		expect(readFirst('fn f(&self, a: u8) {}')).toMatchObject({ parameters: [{ $path: 'declaration.parameter', name: 'a' }], receiver: { $path: 'declaration.parameter.receiver' } });
 	});
 
-	it("reads a receiver and the parameters after it, and a restricted visibility's module through the containers its mount stands in for", () => {
+	it("reads a receiver and the parameters after it, and a restricted visibility's path through the containers its mount stands in for", () => {
 		expect(roundTrip('impl S { fn f(&self, a: u8) {} }')).toBe('impl S {\n    fn f(&self, a: u8) {}\n}\n');
 		expect(roundTrip('pub(in a::b) struct S {}')).toBe('pub(in a::b) struct S {}\n');
 	});
@@ -142,7 +142,7 @@ describe('the portable read', () => {
 	it('reads a `self` parameter with a type as the receiver with no name, and builds the `self` back', () => {
 		const source = 'fn f(self: Box<Self>, x: u8) {}\n';
 		const receiver = readFirst(source).receiver;
-		expect(receiver).toMatchObject({ $path: 'declaration.parameter.receiver', type: { $path: 'type.generic', name: 'Box' } });
+		expect(receiver).toMatchObject({ $path: 'declaration.parameter.receiver', type: { $path: 'type.generic', type: 'Box' } });
 		expect(receiver).not.toHaveProperty('name');
 		expect(roundTrip(source)).toBe(source);
 	});

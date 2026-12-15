@@ -4071,7 +4071,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "type"
 		},
 		{
 			"kind": "slot",
@@ -4200,7 +4200,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "value"
+			"name": "path"
 		},
 		{
 			"kind": "slot",
@@ -9670,7 +9670,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "parameter"
 		},
 		{
 			"kind": "seam",

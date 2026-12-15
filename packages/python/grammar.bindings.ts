@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "79be1c7aaf101ccadbded727ea29af80f746ce18c94454cefdb95ccb7af52f4e";
+export const hash = "d0a1a28ce65dce3362b4fdfae99b3f9364637ab9588ca13e0be3637fea62c936";
 
 export const renames = {
 	module: "file",
@@ -109,6 +109,8 @@ export default grammar(
 			expression_statement_tuple: { "0": field("elements"), "1/0/1": field("elements") },
 			for_in_clause: { "2": field("target"), "4": field("iterables") },
 			for_statement: { "2": field("target"), "4": field("iterable") },
+			generic_type: { "0": field("type") },
+			import_from_statement: { "1": field("module") },
 			interpolation: { "3/0": field("conversion"), "4/0": field("format_spec") },
 			keyword_argument: { "0": field("parameter") },
 			keyword_pattern: { "0": field("member"), "2": field("pattern") },
@@ -122,6 +124,7 @@ export default grammar(
 			pattern_list: [{ "0": field("elements"), "1/1/0/0/1": field("elements") }, { ".": merge("bare_tuple_pattern", ["pattern_list", "case_pattern_list"]) }],
 			print_statement_chevron: { "2/0": field("arguments") },
 			print_statement_plain: { "1": field("arguments") },
+			relative_import: { "1/0": field("module") },
 			set: { "1": field("elements") },
 			splat_pattern_dictionary: { "1": field("pattern") },
 			splat_pattern_list: { "1": field("pattern") },

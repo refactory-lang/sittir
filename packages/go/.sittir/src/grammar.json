@@ -1223,7 +1223,7 @@
         "members": [
           {
             "type": "FIELD",
-            "name": "name",
+            "name": "type",
             "content": {
               "type": "CHOICE",
               "members": [

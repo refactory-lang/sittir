@@ -401,7 +401,7 @@ export function rebuildFormatGenerated() {
 			parameters: ts.build.formalParameters(ts.build.formalParametersElements(ts.build.requiredParameter({
 				name: ts.build.lhsExpression(ts.build.identifier("kinds")),
 				type: ts.build.typeAnnotation(ts.build.unionTypeList(ts.build.genericType({
-					name: ts.build.identifier("Record"),
+					type: ts.build.identifier("Record"),
 					typeArguments: ts.build.typeArguments(ts.kinds.StringKeyword, ts.build.identifier("FormatRecord")),
 				}), ts.build.literalType(ts.kinds.Undefined))),
 			}), ts.build.requiredParameter({
@@ -412,7 +412,7 @@ export function rebuildFormatGenerated() {
 				type: ts.build.typeAnnotation(ts.kinds.NumberKeyword),
 			}))),
 			returnType: ts.build.typeAnnotation(ts.build.unionTypeList(ts.build.genericType({
-				name: ts.build.identifier("Record"),
+				type: ts.build.identifier("Record"),
 				typeArguments: ts.build.typeArguments(ts.kinds.StringKeyword, ts.build.identifier("FormatRecord")),
 			}), ts.build.literalType(ts.kinds.Undefined))),
 			body: ts.build.statementBlock({
@@ -430,7 +430,7 @@ export function rebuildFormatGenerated() {
 				declarators: [ts.build.variableDeclaratorPlain({
 					name: ts.build.identifier("result"),
 					type: ts.build.typeAnnotation(ts.build.genericType({
-						name: ts.build.identifier("Record"),
+						type: ts.build.identifier("Record"),
 						typeArguments: ts.build.typeArguments(ts.kinds.StringKeyword, ts.build.identifier("FormatRecord")),
 					})),
 					value: ts.build.object(),

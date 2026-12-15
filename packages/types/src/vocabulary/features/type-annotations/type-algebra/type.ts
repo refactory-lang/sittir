@@ -136,7 +136,7 @@ export namespace Type {
 	export interface Predicate<G extends GrammarMap, K extends Under<'type.predicate'> = 'type.predicate'> extends SubKindOf<V.Type<G, K>> {
 		// claimed by t
 		readonly $path: K;
-		readonly name?: Slot<G, K, 'name', V.Identifier.Any<G> | V.Type.Primitive<G>>;
+		readonly parameter?: Slot<G, K, 'parameter', V.Identifier.Any<G> | V.Type.Primitive<G>>;
 		readonly asserts?: Flag;
 		readonly type?: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
 	}

@@ -54,10 +54,10 @@ describe('the portable build through the strict table', () => {
 		expect(render(runtime.build({ ...fn, $path: 'declaration.function.public' }))).toBe('pub fn f() {}');
 	});
 
-	it("builds a visibility refinement through its holder's mount, a module's token or path through the module's", () => {
+	it("builds a visibility refinement through its holder's mount, a path's token or path through the path's", () => {
 		expect(render(runtime.build({ ...fn, $path: 'declaration.function.private' }))).toBe('pub(self) fn f() {}');
 		expect(render(runtime.build({ ...fn, $path: 'declaration.function.public.internal' }))).toBe('pub(crate) fn f() {}');
-		expect(render(runtime.build({ $path: 'declaration.type.struct.public.restricted', name: 'S', module: 'a', fields: [] }))).toBe('pub(in a) struct S {}');
+		expect(render(runtime.build({ $path: 'declaration.type.struct.public.restricted', name: 'S', path: 'a', fields: [] }))).toBe('pub(in a) struct S {}');
 	});
 
 	it('builds a block comment from its content text, through the one form its content seat holds', () => {
@@ -117,10 +117,10 @@ describe('the portable build through the strict table', () => {
 		}
 	});
 
-	it("builds parent visibility as `pub(super)`, and a restricted visibility's module through the module's path form, a keyword module included", () => {
+	it("builds parent visibility as `pub(super)`, and a restricted visibility's path through its path form, a keyword path included", () => {
 		expect(render(runtime.build({ $path: 'modifier.visibility.public.parent' }))).toBe('pub(super)');
-		expect(render(runtime.build({ $path: 'modifier.visibility.public.restricted', module: 'super' }))).toBe('pub(in super)');
-		expect(render(runtime.build({ $path: 'modifier.visibility.public.restricted', module: 'a' }))).toBe('pub(in a)');
+		expect(render(runtime.build({ $path: 'modifier.visibility.public.restricted', path: 'super' }))).toBe('pub(in super)');
+		expect(render(runtime.build({ $path: 'modifier.visibility.public.restricted', path: 'a' }))).toBe('pub(in a)');
 	});
 
 	it("seats an attribute's delimited token tree as its tokens, and refuses a token tree the slot does not hold", () => {

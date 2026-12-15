@@ -1167,7 +1167,7 @@ const declaration_variable$205_type = (value: declaration_variable$205_type$Item
 			return unbuilt('declaration.variable.type', value);
 		case 'generic':
 		case 'type.generic':
-			return unbuilt('declaration.variable.type', value);
+			return type_generic$292(value);
 		default:
 			return unbuilt('declaration.variable.type', value);
 	}
@@ -1268,7 +1268,7 @@ const declaration_variable_constant$205_type = (value: declaration_variable_cons
 			return unbuilt('declaration.variable.constant.type', value);
 		case 'generic':
 		case 'type.generic':
-			return unbuilt('declaration.variable.constant.type', value);
+			return type_generic$292(value);
 		default:
 			return unbuilt('declaration.variable.constant.type', value);
 	}
@@ -20884,7 +20884,7 @@ const expression_binary_membership_instanceof$176_right = (
 			return unbuilt('expression.binary.membership.instanceof.right', value);
 		case 'generic':
 		case 'type.generic':
-			return unbuilt('expression.binary.membership.instanceof.right', value);
+			return type_generic$292(value);
 		default:
 			return unbuilt('expression.binary.membership.instanceof.right', value);
 	}
@@ -22734,7 +22734,7 @@ const expression_call_member$192_typeArguments$item = (value: expression_call_me
 			return unbuilt('expression.call.member.typeArguments', value);
 		case 'generic':
 		case 'type.generic':
-			return unbuilt('expression.call.member.typeArguments', value);
+			return type_generic$292(value);
 		default:
 			return unbuilt('expression.call.member.typeArguments', value);
 	}
@@ -25902,7 +25902,7 @@ const expression_member_reference$194_object = (value: expression_member_referen
 			return unbuilt('expression.member_reference.object', value);
 		case 'generic':
 		case 'type.generic':
-			return unbuilt('expression.member_reference.object', value);
+			return type_generic$292(value);
 		default:
 			return unbuilt('expression.member_reference.object', value);
 	}
@@ -25983,7 +25983,7 @@ const expression_member_reference$194_typeArguments$item = (
 			return unbuilt('expression.member_reference.typeArguments', value);
 		case 'generic':
 		case 'type.generic':
-			return unbuilt('expression.member_reference.typeArguments', value);
+			return type_generic$292(value);
 		default:
 			return unbuilt('expression.member_reference.typeArguments', value);
 	}
@@ -26507,7 +26507,7 @@ const literal_class$186_type = (value: literal_class$186_type$Item) => {
 			return unbuilt('literal.class.type', value);
 		case 'generic':
 		case 'type.generic':
-			return unbuilt('literal.class.type', value);
+			return type_generic$292(value);
 		default:
 			return unbuilt('literal.class.type', value);
 	}
@@ -28237,6 +28237,115 @@ const statement_throw$221_expression = (value: statement_throw$221_expression$It
 			return unbuilt('statement.throw.expression', value);
 	}
 };
+type type_generic$292_type$Item =
+	| Text<JavaMap, 'identifier'>
+	| BuildInput<JavaMap, 'identifier'>
+	| JavaMap['nodes']['identifier']
+	| PathInput<JavaMap, 'identifier.qualified'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
+	| JavaMap['nodes']['identifier.qualified'];
+const type_generic$292_type = (value: type_generic$292_type$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
+		return b.identifier(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('type.generic.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 291])) return value;
+		return unseated('type.generic.type', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		case undefined:
+		case 'qualified':
+		case 'identifier.qualified':
+			return unbuilt('type.generic.type', value);
+		default:
+			return unbuilt('type.generic.type', value);
+	}
+};
+type type_generic$292_typeArguments$item$Item =
+	| 'boolean'
+	| 'byte'
+	| 'char'
+	| 'double'
+	| 'float'
+	| 'int'
+	| 'long'
+	| 'short'
+	| Text<JavaMap, 'identifier'>
+	| Text<JavaMap, 'type.primitive.boolean'>
+	| Text<JavaMap, 'type.primitive.character'>
+	| Text<JavaMap, 'type.primitive.floating.float32'>
+	| Text<JavaMap, 'type.primitive.floating.float64'>
+	| Text<JavaMap, 'type.primitive.integral.int16'>
+	| Text<JavaMap, 'type.primitive.integral.int32'>
+	| Text<JavaMap, 'type.primitive.integral.int64'>
+	| Text<JavaMap, 'type.primitive.integral.int8'>
+	| BuildInput<JavaMap, 'identifier'>
+	| JavaMap['nodes']['identifier']
+	| BuildInput<JavaMap, 'identifier.qualified'>
+	| TailInput<JavaMap, 'identifier.qualified', 'qualified'>
+	| JavaMap['nodes']['identifier.qualified']
+	| BuildInput<JavaMap, 'type.array'>
+	| TailInput<JavaMap, 'type.array', 'array'>
+	| JavaMap['nodes']['type.array']
+	| BuildInput<JavaMap, 'type.generic'>
+	| TailInput<JavaMap, 'type.generic', 'generic'>
+	| JavaMap['nodes']['type.generic']
+	| Unmapped<'java:annotated_type'>
+	| Unmapped<'java:wildcard'>;
+const type_generic$292_typeArguments$item = (value: type_generic$292_typeArguments$item$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'boolean':
+				return 109;
+			case 'byte':
+				return 102;
+			case 'char':
+				return 106;
+			case 'double':
+				return 108;
+			case 'float':
+				return 107;
+			case 'int':
+				return 104;
+			case 'long':
+				return 105;
+			case 'short':
+				return 103;
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('type.generic.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 196, 288, 289, 290, 291, 292, 293, 294, 295]))
+			return value;
+		return unseated('type.generic.typeArguments', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return unbuilt('type.generic.typeArguments', value);
+		case 'array':
+		case 'type.array':
+			return unbuilt('type.generic.typeArguments', value);
+		case 'generic':
+		case 'type.generic':
+			return type_generic$292(value);
+		default:
+			return unbuilt('type.generic.typeArguments', value);
+	}
+};
 const argument_named$238 = (
 	input: PathInput<JavaMap, 'argument.named', 'named'>
 ): ReturnType<typeof b.elementValuePair> => {
@@ -29102,6 +29211,22 @@ const statement_try$333 = (
 	if (unroutedSlot !== undefined) return unrouted('statement.try', unroutedSlot);
 	return b.tryStatementFinally({});
 };
+const type_generic$292 = (input: PathInput<JavaMap, 'type.generic', 'generic'>): ReturnType<typeof b.genericType> => {
+	const unroutedSlot = unroutedIn(input, ['type', 'typeArguments']);
+	if (unroutedSlot !== undefined) return unrouted('type.generic', unroutedSlot);
+	const typeArguments$first = (input.typeArguments ?? [])[0];
+	const typeArguments$rest = (input.typeArguments ?? []).slice(1);
+	return b.genericType({
+		content: input.type === undefined ? missing('type.generic.type') : type_generic$292_type(input.type),
+		typeArguments:
+			typeArguments$first === undefined
+				? b.typeArguments()
+				: b.typeArguments(
+						type_generic$292_typeArguments$item(typeArguments$first),
+						...typeArguments$rest.map(type_generic$292_typeArguments$item)
+					)
+	});
+};
 const type_primitive_boolean$109 = (input: PathInput<JavaMap, 'type.primitive.boolean', 'boolean'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.boolean', unroutedSlot);
@@ -29427,6 +29552,9 @@ const statement_throw = (input: PathInput<JavaMap, 'statement.throw'>) => {
 const statement_try = (input: PathInput<JavaMap, 'statement.try'>) => {
 	return statement_try$333(input);
 };
+const type_generic = (input: PathInput<JavaMap, 'type.generic'>) => {
+	return type_generic$292(input);
+};
 const type_primitive_boolean = (input: PathInput<JavaMap, 'type.primitive.boolean'>) => {
 	return type_primitive_boolean$109(input);
 };
@@ -29545,6 +29673,7 @@ export const portableBuild = {
 		try: statement_try
 	},
 	type: {
+		generic: type_generic,
 		primitive: {
 			boolean: type_primitive_boolean,
 			character: type_primitive_character,

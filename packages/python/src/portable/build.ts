@@ -3704,19 +3704,19 @@ const clause_import_relative$138_level = (value: clause_import_relative$138_leve
 	if (typeof value === 'number') return b.importPrefix({ dots: value });
 	return unbuilt('clause.import.relative.level', value);
 };
-type clause_import_relative$138_name$Item =
+type clause_import_relative$138_module$Item =
 	| PathInput<PythonMap, 'identifier.qualified'>
 	| PythonMap['nodes']['identifier.qualified'];
-const clause_import_relative$138_name = (value: clause_import_relative$138_name$Item) => {
+const clause_import_relative$138_module = (value: clause_import_relative$138_module$Item) => {
 	if (typeof value === 'string') {
-		return untexted('clause.import.relative.name', value);
+		return untexted('clause.import.relative.module', value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('clause.import.relative.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('clause.import.relative.module', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [187])) return value;
-		return unseated('clause.import.relative.name', value);
+		return unseated('clause.import.relative.module', value);
 	}
 	return identifier_qualified$187(value);
 };
@@ -88408,27 +88408,27 @@ const type_constrained$234_constraint = (value: type_constrained$234_constraint$
 			return unbuilt('type.constrained.constraint', value);
 	}
 };
-type type_generic$232_name$Item =
+type type_generic$232_type$Item =
 	| Text<PythonMap, 'identifier'>
 	| BuildInput<PythonMap, 'identifier'>
 	| PythonMap['nodes']['identifier'];
-const type_generic$232_name = (value: type_generic$232_name$Item) => {
+const type_generic$232_type = (value: type_generic$232_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.generic.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.generic.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1])) return value;
-		return unseated('type.generic.name', value);
+		return unseated('type.generic.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(value);
 		default:
-			return unbuilt('type.generic.name', value);
+			return unbuilt('type.generic.type', value);
 	}
 };
 type type_generic$232_typeArguments$item$Item =
@@ -89686,10 +89686,10 @@ const clause_import_alias$142 = (
 const clause_import_relative$138 = (
 	input: PathInput<PythonMap, 'clause.import.relative', 'relative'>
 ): ReturnType<typeof b.relativeImport> => {
-	const unroutedSlot = unroutedIn(input, ['level', 'name']);
+	const unroutedSlot = unroutedIn(input, ['level', 'module']);
 	if (unroutedSlot !== undefined) return unrouted('clause.import.relative', unroutedSlot);
 	return b.relativeImport({
-		name: input.name === undefined ? undefined : clause_import_relative$138_name(input.name),
+		module: input.module === undefined ? undefined : clause_import_relative$138_module(input.module),
 		level: clause_import_relative$138_level(input.level)
 	});
 };
@@ -91886,10 +91886,10 @@ const type_constrained$234 = (
 	});
 };
 const type_generic$232 = (input: PathInput<PythonMap, 'type.generic', 'generic'>): ReturnType<typeof b.genericType> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'typeArguments']);
+	const unroutedSlot = unroutedIn(input, ['type', 'typeArguments']);
 	if (unroutedSlot !== undefined) return unrouted('type.generic', unroutedSlot);
 	return b.genericType({
-		name: input.name === undefined ? missing('type.generic.name') : type_generic$232_name(input.name),
+		type: input.type === undefined ? missing('type.generic.type') : type_generic$232_type(input.type),
 		typeParameter: b.typeParameter(
 			b.types(
 				...nonEmpty('type.generic.typeArguments', (input.typeArguments ?? []).map(type_generic$232_typeArguments$item))

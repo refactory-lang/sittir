@@ -5482,7 +5482,7 @@ export function coerceToGenericFunction(input: T.GenericFunction.Loose): ReturnT
 	});
 }
 
-export function resolveGenericType_name(value: T.GenericType.LooseConfig['name']): Admit<T.GenericType['_name']> {
+export function resolveGenericType_type(value: T.GenericType.LooseConfig['type']): Admit<T.GenericType['_type']> {
 	return _resolveOne<T.Identifier | T.ScopedTypeIdentifier>(value, _K21, _K9);
 }
 
@@ -5504,14 +5504,14 @@ export function coerceToGenericType(input: T.GenericType.Loose): ReturnType<type
 		return input as unknown as ReturnType<typeof F.buildGenericType>;
 	currentHandle()?.admit?.(TSKindId.GenericType, [input]);
 	return F.buildGenericType({
-		name: resolveGenericType_name(input.name),
+		type: resolveGenericType_type(input.type),
 		typeArguments: resolveGenericType_typeArguments(input.typeArguments)
 	});
 }
 
-export function resolveGenericTypeWithTurbofish_name(
-	value: T.GenericTypeWithTurbofish.LooseConfig['name']
-): Admit<T.GenericTypeWithTurbofish['_name']> {
+export function resolveGenericTypeWithTurbofish_type(
+	value: T.GenericTypeWithTurbofish.LooseConfig['type']
+): Admit<T.GenericTypeWithTurbofish['_type']> {
 	return _resolveOne<T.Identifier | T.ScopedIdentifier>(value, _K21, _K9);
 }
 
@@ -5538,7 +5538,7 @@ export function coerceToGenericTypeWithTurbofish(
 		return input as unknown as ReturnType<typeof F.buildGenericTypeWithTurbofish>;
 	currentHandle()?.admit?.(TSKindId.GenericTypeWithTurbofish, [input]);
 	return F.buildGenericTypeWithTurbofish({
-		name: resolveGenericTypeWithTurbofish_name(input.name),
+		type: resolveGenericTypeWithTurbofish_type(input.type),
 		typeArguments: resolveGenericTypeWithTurbofish_typeArguments(input.typeArguments)
 	});
 }
@@ -13306,8 +13306,8 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		array_type: ['element', 'length'],
 		tuple_type: ['elements'],
 		generic_function: ['function', 'typeArguments'],
-		generic_type: ['name', 'typeArguments'],
-		generic_type_with_turbofish: ['name', 'typeArguments'],
+		generic_type: ['type', 'typeArguments'],
+		generic_type_with_turbofish: ['type', 'typeArguments'],
 		bounded_type: ['elements'],
 		use_bounds: ['bounds'],
 		type_arguments: ['elements'],

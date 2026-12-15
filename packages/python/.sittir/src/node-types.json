@@ -2711,7 +2711,7 @@
     "type": "generic_type",
     "named": true,
     "fields": {
-      "name": {
+      "type": {
         "multiple": false,
         "required": true,
         "types": [
@@ -2817,7 +2817,7 @@
     "type": "import_from_statement",
     "named": true,
     "fields": {
-      "module_name": {
+      "module": {
         "multiple": false,
         "required": true,
         "types": [
@@ -3853,7 +3853,7 @@
           }
         ]
       },
-      "name": {
+      "module": {
         "multiple": false,
         "required": false,
         "types": [

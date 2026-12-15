@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "7604b4dfe9d48b76a30ce689d736971f52a8c91a36248347ba86b798bbccda97";
+export const hash = "db45ee47898fc04ea364a926f98c5ee4a759fa8c1c0eee988acaf44d15a45202";
 
 export const renames = {
 	source_file: "file",
@@ -130,8 +130,6 @@ export default grammar(
 			field_pattern_shorthand: { "0/0": field("by_reference"), "2": field("member") },
 			for_expression: { "2": field("target"), "4": field("iterable") },
 			generic_pattern: { "0": field("type") },
-			generic_type: { "0": field("name") },
-			generic_type_with_turbofish: { "0": field("name") },
 			last_match_arm: { "3": field("body") },
 			let_declaration: { "2": field("name") },
 			macro_invocation: { "0": field("callee") },

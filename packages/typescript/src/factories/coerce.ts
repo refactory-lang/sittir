@@ -5976,7 +5976,7 @@ export function resolveImportAlias_name(value: T.ImportAlias.LooseConfig['name']
 	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
 }
 
-export function resolveImportAlias_value(value: T.ImportAlias.LooseConfig['value']): Admit<T.ImportAlias['_value']> {
+export function resolveImportAlias_path(value: T.ImportAlias.LooseConfig['path']): Admit<T.ImportAlias['_path']> {
 	return _resolveOne<T.Identifier | T.QualifiedIdentifier>(value, _K3, _K36);
 }
 
@@ -6005,7 +6005,7 @@ export function coerceToImportAlias(
 	return F.buildImportAlias(
 		{
 			name: resolveImportAlias_name(input.name),
-			value: resolveImportAlias_value(input.value)
+			path: resolveImportAlias_path(input.path)
 		},
 		options
 	);
@@ -6832,7 +6832,7 @@ export function coerceToConditionalType(input: T.ConditionalType.Loose): ReturnT
 	});
 }
 
-export function resolveGenericType_name(value: T.GenericType.LooseConfig['name']): Admit<T.GenericType['_name']> {
+export function resolveGenericType_type(value: T.GenericType.LooseConfig['type']): Admit<T.GenericType['_type']> {
 	return _resolveOne<T.Identifier | T.QualifiedIdentifier>(value, _K3, _K36);
 }
 
@@ -6852,12 +6852,14 @@ export function coerceToGenericType(input: T.GenericType.Loose): ReturnType<type
 		return input as unknown as ReturnType<typeof F.buildGenericType>;
 	currentHandle()?.admit?.(TSKindId.GenericType, [input]);
 	return F.buildGenericType({
-		name: resolveGenericType_name(input.name),
+		type: resolveGenericType_type(input.type),
 		typeArguments: resolveGenericType_typeArguments(input.typeArguments)
 	});
 }
 
-export function resolveTypePredicate_name(value: T.TypePredicate.LooseConfig['name']): Admit<T.TypePredicate['_name']> {
+export function resolveTypePredicate_parameter(
+	value: T.TypePredicate.LooseConfig['parameter']
+): Admit<T.TypePredicate['_parameter']> {
 	return _keywordOr(
 		value,
 		[
@@ -6937,7 +6939,7 @@ export function coerceToTypePredicate(input: T.TypePredicate.Loose): ReturnType<
 		return input as unknown as ReturnType<typeof F.buildTypePredicate>;
 	currentHandle()?.admit?.(TSKindId.TypePredicate, [input]);
 	return F.buildTypePredicate({
-		name: resolveTypePredicate_name(input.name),
+		parameter: resolveTypePredicate_parameter(input.parameter),
 		type: resolveTypePredicate_type(input.type)
 	});
 }
@@ -13318,7 +13320,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		abstract_class_declaration: ['attributes', 'name', 'typeParameters', 'heritage', 'body'],
 		module: ['name', 'body'],
 		internal_module: ['name', 'body'],
-		import_alias: ['name', 'value', 'terminator'],
+		import_alias: ['name', 'path', 'terminator'],
 		interface_declaration: ['name', 'typeParameters', 'extendsTypeClause', 'body'],
 		extends_type_clause: ['types'],
 		enum_declaration: ['const', 'name', 'body'],
@@ -13339,8 +13341,8 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		template_literal_type: ['elements'],
 		infer_type: ['name', 'type'],
 		conditional_type: ['checkType', 'extendsType', 'consequence', 'alternative'],
-		generic_type: ['name', 'typeArguments'],
-		type_predicate: ['name', 'type'],
+		generic_type: ['type', 'typeArguments'],
+		type_predicate: ['parameter', 'type'],
 		type_predicate_annotation: ['typePredicate'],
 		type_query_member_expression: ['object', 'operator', 'property'],
 		type_query_subscript_expression: ['object', 'optionalChain', 'index'],

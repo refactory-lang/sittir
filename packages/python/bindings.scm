@@ -89,6 +89,7 @@
 (raise_statement (_)? @expression) @statement.raise
 (import_statement) @statement.import
 (import_from_statement) @statement.import.from
+(import_from_statement module_name: (_) @module)
 (import_from_statement [(wildcard_import) (import_list) (parenthesized_import_list)] @names)
 (match_statement (subjects) @subject) @statement.match
 (match_statement body: (match_block alternative: (_) @arms))
@@ -151,6 +152,7 @@
 (for_in_clause left: (_) @target right: (_) @iterables) @clause.comprehension.for
 (if_clause) @clause.comprehension.if
 (relative_import) @clause.import.relative
+(relative_import name: (_) @module)
 (relative_import level: (import_prefix "." @level))
 (aliased_import) @clause.import.alias
 (aliased_import alias: (_) @rename)
@@ -311,6 +313,7 @@
 ; ── type ───────────────────────────────────────────────────────────────────────
 (type (_) @element)
 (generic_type) @type.generic
+(generic_type name: (_) @type)
 (generic_type (type_parameter (_) @typeArguments))
 ((generic_type (identifier) @_n (type_parameter (types . (type) @type .))) @type.nullable (#eq? @_n "Optional"))
 (union_type) @type.union

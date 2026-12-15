@@ -730,7 +730,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('generic_type', () => {
 		it('factory produces correct type', () => {
 			const node = ir.genericType({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				type: { $type: TSKindId.Identifier, text: 'test' } as never,
 				typeArguments: [
 					{ $type: TSKindId.TypeElem, types: [{ $type: TSKindId.Identifier, text: 'test' } as never] } as never
 				]
@@ -740,7 +740,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.genericType({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				type: { $type: TSKindId.Identifier, text: 'test' } as never,
 				typeArguments: [
 					{ $type: TSKindId.TypeElem, types: [{ $type: TSKindId.Identifier, text: 'test' } as never] } as never
 				]

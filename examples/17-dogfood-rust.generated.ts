@@ -68,7 +68,7 @@ export function rebuildSpliceGenerated() {
 						type: rs.build.referenceType({
 							exclusive: true,
 							type: rs.build.genericType({
-								name: rs.build.qualifiedIdentifier({
+								type: rs.build.qualifiedIdentifier({
 									qualifier: rs.build.qualifiedIdentifier({
 										qualifier: rs.build.identifier("std"),
 										name: rs.build.identifier("fmt"),
@@ -177,12 +177,12 @@ export function rebuildSpliceGenerated() {
 				mutable: true,
 				name: rs.build.identifier("edits"),
 				type: rs.build.genericType({
-					name: rs.build.identifier("Vec"),
+					type: rs.build.identifier("Vec"),
 					typeArguments: rs.build.typeArguments(rs.build.identifier("Edit")),
 				}),
 			}))),
 			returnType: rs.build.genericType({
-				name: rs.build.identifier("Result"),
+				type: rs.build.identifier("Result"),
 				typeArguments: rs.build.typeArguments(rs.build.identifier("String"), rs.build.identifier("SpliceError")),
 			}),
 			body: rs.build.block({

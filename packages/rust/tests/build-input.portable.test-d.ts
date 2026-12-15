@@ -89,4 +89,4 @@ export const sizeKindId: LetType = TSKindId.UsizeKeyword;
 // @ts-expect-error a fixed word builds from its text, never from a bare kind id
 export const unitKindId: LetType = TSKindId.UnitType;
 // @ts-expect-error a fixed word reads as its text, never as a bare kind id
-export const crateName: V.Read<RustMap, 'type.generic'>['name'] = TSKindId.Crate;
+export const crateName: V.Read<RustMap, 'type.generic'>['type'] = TSKindId.Crate;

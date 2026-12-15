@@ -6745,7 +6745,7 @@ export function wrapImportAlias(data: T.ImportAlias, tree: TreeHandle): T.Import
 		$type: TSKindId.ImportAlias as const,
 		$with: undefined as unknown as object,
 		name: O.objectImportAlias$name,
-		value: O.objectImportAlias$value,
+		path: O.objectImportAlias$path,
 		terminator: O.objectImportAlias$terminator,
 		$render: objectRender,
 		toString: handleToString,
@@ -6765,7 +6765,7 @@ export function wrapImportAlias(data: T.ImportAlias, tree: TreeHandle): T.Import
 	};
 	node.$with = {
 		name: O.objectImportAlias$with$name,
-		value: O.objectImportAlias$with$value,
+		path: O.objectImportAlias$with$path,
 		terminator: O.objectImportAlias$with$terminator,
 		[RECEIVER]: node
 	};
@@ -6783,10 +6783,10 @@ function wrapImportAlias$with(node: Held, setter: string, args: readonly unknown
 					wrapImportAlias({ ...$edited(data), _name: admitSlot(handle, TSKindId.ImportAlias, 'name', v) }, tree)
 				)
 			);
-		case 'value':
-			return applySetter(args, (v: NonNullable<T.ImportAlias['_value']>) =>
+		case 'path':
+			return applySetter(args, (v: NonNullable<T.ImportAlias['_path']>) =>
 				rebuilt(node, handle, () =>
-					wrapImportAlias({ ...$edited(data), _value: admitSlot(handle, TSKindId.ImportAlias, 'value', v) }, tree)
+					wrapImportAlias({ ...$edited(data), _path: admitSlot(handle, TSKindId.ImportAlias, 'path', v) }, tree)
 				)
 			);
 		case 'terminator':
@@ -8455,7 +8455,7 @@ export function wrapGenericType(data: T.GenericType, tree: TreeHandle): T.Generi
 		...data,
 		$type: TSKindId.GenericType as const,
 		$with: undefined as unknown as object,
-		name: O.objectGenericType$name,
+		type: O.objectGenericType$type,
 		typeArguments: O.objectGenericType$typeArguments,
 		$render: objectRender,
 		toString: handleToString,
@@ -8474,7 +8474,7 @@ export function wrapGenericType(data: T.GenericType, tree: TreeHandle): T.Generi
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		name: O.objectGenericType$with$name,
+		type: O.objectGenericType$with$type,
 		typeArguments: O.objectGenericType$with$typeArguments,
 		[RECEIVER]: node
 	};
@@ -8486,10 +8486,10 @@ function wrapGenericType$with(node: Held, setter: string, args: readonly unknown
 	const data = node[INPUT] as T.GenericType;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'name':
-			return applySetter(args, (v: NonNullable<T.GenericType['_name']>) =>
+		case 'type':
+			return applySetter(args, (v: NonNullable<T.GenericType['_type']>) =>
 				rebuilt(node, handle, () =>
-					wrapGenericType({ ...$edited(data), _name: admitSlot(handle, TSKindId.GenericType, 'name', v) }, tree)
+					wrapGenericType({ ...$edited(data), _type: admitSlot(handle, TSKindId.GenericType, 'type', v) }, tree)
 				)
 			);
 		case 'typeArguments':
@@ -8540,7 +8540,7 @@ export function wrapTypePredicate(data: T.TypePredicate, tree: TreeHandle): T.Ty
 		...data,
 		$type: TSKindId.TypePredicate as const,
 		$with: undefined as unknown as object,
-		name: O.objectTypePredicate$name,
+		parameter: O.objectTypePredicate$parameter,
 		type: O.objectTypePredicate$type,
 		$render: objectRender,
 		toString: handleToString,
@@ -8558,7 +8558,11 @@ export function wrapTypePredicate(data: T.TypePredicate, tree: TreeHandle): T.Ty
 		[WITH]: wrapTypePredicate$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { name: O.objectTypePredicate$with$name, type: O.objectTypePredicate$with$type, [RECEIVER]: node };
+	node.$with = {
+		parameter: O.objectTypePredicate$with$parameter,
+		type: O.objectTypePredicate$with$type,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.TypePredicate.Parsed;
 }
@@ -8567,10 +8571,13 @@ function wrapTypePredicate$with(node: Held, setter: string, args: readonly unkno
 	const data = node[INPUT] as T.TypePredicate;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'name':
-			return applySetter(args, (v: NonNullable<T.TypePredicate['_name']>) =>
+		case 'parameter':
+			return applySetter(args, (v: NonNullable<T.TypePredicate['_parameter']>) =>
 				rebuilt(node, handle, () =>
-					wrapTypePredicate({ ...$edited(data), _name: admitSlot(handle, TSKindId.TypePredicate, 'name', v) }, tree)
+					wrapTypePredicate(
+						{ ...$edited(data), _parameter: admitSlot(handle, TSKindId.TypePredicate, 'parameter', v) },
+						tree
+					)
 				)
 			);
 		case 'type':
@@ -22693,7 +22700,7 @@ function viewInternalModule(data: RecordPosition, tree: TreeHandle): T.InternalM
 function viewImportAlias$name(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 2, 1, 1, 2);
 }
-function viewImportAlias$value(this: RecordHandle) {
+function viewImportAlias$path(this: RecordHandle) {
 	return viewSlot<T.Identifier | T.QualifiedIdentifier>(this, 3, 1, 1, 3);
 }
 function viewImportAlias$terminator(this: RecordHandle) {
@@ -22708,7 +22715,7 @@ function viewImportAlias(data: RecordPosition, tree: TreeHandle): T.ImportAlias.
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		name: viewImportAlias$name,
-		value: viewImportAlias$value,
+		path: viewImportAlias$path,
 		terminator: viewImportAlias$terminator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -22721,7 +22728,7 @@ function viewImportAlias(data: RecordPosition, tree: TreeHandle): T.ImportAlias.
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: $with$name, value: $with$value, terminator: $with$terminator, [RECEIVER]: node };
+	node.$with = { name: $with$name, path: $with$path, terminator: $with$terminator, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ImportAlias.Parsed;
 }
@@ -23616,7 +23623,7 @@ function viewConditionalType(data: RecordPosition, tree: TreeHandle): T.Conditio
 	return node as unknown as T.ConditionalType.Parsed;
 }
 
-function viewGenericType$name(this: RecordHandle) {
+function viewGenericType$type(this: RecordHandle) {
 	return viewSlot<T.Identifier | T.QualifiedIdentifier>(this, 2, 1, 1, 2);
 }
 function viewGenericType$typeArguments(this: RecordHandle) {
@@ -23633,7 +23640,7 @@ function viewGenericType(data: RecordPosition, tree: TreeHandle): T.GenericType.
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		name: viewGenericType$name,
+		type: viewGenericType$type,
 		typeArguments: viewGenericType$typeArguments,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -23646,12 +23653,12 @@ function viewGenericType(data: RecordPosition, tree: TreeHandle): T.GenericType.
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: $with$name, typeArguments: $with$typeArguments, [RECEIVER]: node };
+	node.$with = { type: $with$type, typeArguments: $with$typeArguments, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.GenericType.Parsed;
 }
 
-function viewTypePredicate$name(this: RecordHandle) {
+function viewTypePredicate$parameter(this: RecordHandle) {
 	return viewSlot<
 		| T.Identifier
 		| TSKindId.This
@@ -23678,7 +23685,7 @@ function viewTypePredicate(data: RecordPosition, tree: TreeHandle): T.TypePredic
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		name: viewTypePredicate$name,
+		parameter: viewTypePredicate$parameter,
 		type: viewTypePredicate$type,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -23691,7 +23698,7 @@ function viewTypePredicate(data: RecordPosition, tree: TreeHandle): T.TypePredic
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: $with$name, type: $with$type, [RECEIVER]: node };
+	node.$with = { parameter: $with$parameter, type: $with$type, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.TypePredicate.Parsed;
 }
@@ -29632,6 +29639,9 @@ function $with$parameter(this: Received<RecordPosition>, ...args: unknown[]): un
 }
 function $with$parameters(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.parameters'), _wrap, 'parameters', args);
+}
+function $with$path(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.path'), _wrap, 'path', args);
 }
 function $with$pattern(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.pattern'), _wrap, 'pattern', args);

@@ -8929,31 +8929,31 @@ export function objectInternalModule$with$body(this: WithMembers, ...args: unkno
 
 export function buildImportAlias<
 	NameSlot extends T.ImportAlias.Config['name'],
-	ValueSlot extends T.ImportAlias.Config['value']
+	PathSlot extends T.ImportAlias.Config['path']
 >(
-	config: RefusingConfig<T.ImportAlias.Config, { name: NameSlot; value: ValueSlot }>,
+	config: RefusingConfig<T.ImportAlias.Config, { name: NameSlot; path: PathSlot }>,
 	options?: T.ImportAlias.Options
 ): T.ImportAlias.Bound;
 export function buildImportAlias(config: T.ImportAlias.Config, options?: T.ImportAlias.Options): T.ImportAlias.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportAlias, [config]);
 	const _name = rejectReservedText(config.name, 'ImportAlias.name', TSKindId.Identifier, _reservedWordset_global);
-	const _value = rejectReservedText(config.value, 'ImportAlias.value', TSKindId.Identifier, _reservedWordset_global);
+	const _path = rejectReservedText(config.path, 'ImportAlias.path', TSKindId.Identifier, _reservedWordset_global);
 	const _terminator = coerceKindEnumStorage<NonNullable<T.ImportAlias['_terminator']>>(options?.terminator, [
 		['\n', TSKindId.AutomaticSemicolon] as const,
 		[';', TSKindId.Semi] as const
 	]);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'import_alias', { name: _name, value: _value, terminator: _terminator });
+		admitChildren(handle, 'import_alias', { name: _name, path: _path, terminator: _terminator });
 	const node = {
 		$type: TSKindId.ImportAlias as const,
 		_name,
-		_value,
+		_path,
 		_terminator,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		name: objectImportAlias$name,
-		value: objectImportAlias$value,
+		path: objectImportAlias$path,
 		terminator: objectImportAlias$terminator,
 		$render: objectRender,
 		toString: handleToString,
@@ -8970,7 +8970,7 @@ export function buildImportAlias(config: T.ImportAlias.Config, options?: T.Impor
 	};
 	node.$with = {
 		name: objectImportAlias$with$name,
-		value: objectImportAlias$with$value,
+		path: objectImportAlias$with$path,
 		terminator: objectImportAlias$with$terminator,
 		[RECEIVER]: node
 	};
@@ -8987,9 +8987,9 @@ function buildImportAlias$with(node: Held, setter: string, args: readonly unknow
 			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildImportAlias({ ...config, name: value }, options))
 			);
-		case 'value':
+		case 'path':
 			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier>) =>
-				rebuilt(node, handle, () => buildImportAlias({ ...config, value: value }, options))
+				rebuilt(node, handle, () => buildImportAlias({ ...config, path: value }, options))
 			);
 		case 'terminator':
 			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
@@ -9001,8 +9001,8 @@ function buildImportAlias$with(node: Held, setter: string, args: readonly unknow
 export function objectImportAlias$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-export function objectImportAlias$value(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_value');
+export function objectImportAlias$path(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_path');
 }
 export function objectImportAlias$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._terminator;
@@ -9010,8 +9010,8 @@ export function objectImportAlias$terminator(this: Held & Readonly<Record<string
 export function objectImportAlias$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
 }
-export function objectImportAlias$with$value(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'value', args);
+export function objectImportAlias$with$path(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'path', args);
 }
 export function objectImportAlias$with$terminator(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'terminator', args);
@@ -11100,14 +11100,14 @@ export function objectConditionalType$with$alternative(this: WithMembers, ...arg
 }
 
 export function buildGenericType<
-	NameSlot extends T.GenericType.Config['name'],
+	TypeSlot extends T.GenericType.Config['type'],
 	TypeArgumentsSlot extends T.GenericType.Config['typeArguments']
 >(
-	config: RefusingConfig<T.GenericType.Config, { name: NameSlot; typeArguments: TypeArgumentsSlot }>
+	config: RefusingConfig<T.GenericType.Config, { type: TypeSlot; typeArguments: TypeArgumentsSlot }>
 ): T.GenericType.Bound;
 export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericType, [config]);
-	const _name = rejectReservedText(config.name, 'GenericType.name', TSKindId.Identifier, _reservedWordset_global);
+	const _type = rejectReservedText(config.type, 'GenericType.type', TSKindId.Identifier, _reservedWordset_global);
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -11115,14 +11115,14 @@ export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bo
 		TSKindId.TypeArguments
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'generic_type', { name: _name, typeArguments: _type_arguments });
+	if (handle !== undefined) admitChildren(handle, 'generic_type', { type: _type, typeArguments: _type_arguments });
 	const node = {
 		$type: TSKindId.GenericType as const,
-		_name,
+		_type,
 		_type_arguments,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		name: objectGenericType$name,
+		type: objectGenericType$type,
 		typeArguments: objectGenericType$typeArguments,
 		$render: objectRender,
 		toString: handleToString,
@@ -11137,7 +11137,7 @@ export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bo
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		name: objectGenericType$with$name,
+		type: objectGenericType$with$type,
 		typeArguments: objectGenericType$with$typeArguments,
 		[RECEIVER]: node
 	};
@@ -11149,9 +11149,9 @@ function buildGenericType$with(node: Held, setter: string, args: readonly unknow
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.GenericType.Config;
 	switch (setter) {
-		case 'name':
+		case 'type':
 			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier>) =>
-				rebuilt(node, handle, () => buildGenericType({ ...config, name: value }))
+				rebuilt(node, handle, () => buildGenericType({ ...config, type: value }))
 			);
 		case 'typeArguments':
 			return hoistedWith(
@@ -11184,34 +11184,34 @@ function buildGenericType$with(node: Held, setter: string, args: readonly unknow
 	}
 	throw new Error(`generic_type has no $with.${setter}`);
 }
-export function objectGenericType$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
+export function objectGenericType$type(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_type');
 }
 const objectGenericType$typeArguments$hops: readonly HoistHop[] = [listElementsHop('types', 'items')];
 export function objectGenericType$typeArguments(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return hoistRead(objectSlot(this, '_type_arguments'), objectGenericType$typeArguments$hops, true);
 }
-export function objectGenericType$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
+export function objectGenericType$with$type(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'type', args);
 }
 export function objectGenericType$with$typeArguments(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'typeArguments', args);
 }
 
 export function buildTypePredicate<
-	NameSlot extends T.TypePredicate.Config['name'],
+	ParameterSlot extends T.TypePredicate.Config['parameter'],
 	TypeSlot extends T.TypePredicate.Config['type']
->(config: RefusingConfig<T.TypePredicate.Config, { name: NameSlot; type: TypeSlot }>): T.TypePredicate.Bound;
+>(config: RefusingConfig<T.TypePredicate.Config, { parameter: ParameterSlot; type: TypeSlot }>): T.TypePredicate.Bound;
 export function buildTypePredicate(config: T.TypePredicate.Config): T.TypePredicate.Bound {
 	currentHandle()?.admit?.(TSKindId.TypePredicate, [config]);
-	const _name = rejectReservedText(
+	const _parameter = rejectReservedText(
 		rejectKeywordText(
-			kindIdStorage<NonNullable<T.TypePredicate['_name']>>(config.name),
-			'TypePredicate.name',
+			kindIdStorage<NonNullable<T.TypePredicate['_parameter']>>(config.parameter),
+			'TypePredicate.parameter',
 			TSKindId.Identifier,
 			['this', 'any', 'number', 'boolean', 'string', 'symbol', 'void', 'unknown', 'never', 'object']
 		),
-		'TypePredicate.name',
+		'TypePredicate.parameter',
 		TSKindId.Identifier,
 		_reservedWordset_global
 	);
@@ -11222,14 +11222,14 @@ export function buildTypePredicate(config: T.TypePredicate.Config): T.TypePredic
 		_reservedWordset_global
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'type_predicate', { name: _name, type: _type });
+	if (handle !== undefined) admitChildren(handle, 'type_predicate', { parameter: _parameter, type: _type });
 	const node = {
 		$type: TSKindId.TypePredicate as const,
-		_name,
+		_parameter,
 		_type,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		name: objectTypePredicate$name,
+		parameter: objectTypePredicate$parameter,
 		type: objectTypePredicate$type,
 		$render: objectRender,
 		toString: handleToString,
@@ -11243,7 +11243,7 @@ export function buildTypePredicate(config: T.TypePredicate.Config): T.TypePredic
 		[WITH]: buildTypePredicate$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { name: objectTypePredicate$with$name, type: objectTypePredicate$with$type, [RECEIVER]: node };
+	node.$with = { parameter: objectTypePredicate$with$parameter, type: objectTypePredicate$with$type, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.TypePredicate.Bound;
 }
@@ -11252,9 +11252,9 @@ function buildTypePredicate$with(node: Held, setter: string, args: readonly unkn
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.TypePredicate.Config;
 	switch (setter) {
-		case 'name':
-			return applySetter(args, (value: Admit<NonNullable<T.TypePredicate.Config>['name']>) =>
-				rebuilt(node, handle, () => buildTypePredicate({ ...config, name: value }))
+		case 'parameter':
+			return applySetter(args, (value: Admit<NonNullable<T.TypePredicate.Config>['parameter']>) =>
+				rebuilt(node, handle, () => buildTypePredicate({ ...config, parameter: value }))
 			);
 		case 'type':
 			return applySetter(args, (value: Admit<NonNullable<T.TypePredicate.Config>['type']>) =>
@@ -11263,14 +11263,14 @@ function buildTypePredicate$with(node: Held, setter: string, args: readonly unkn
 	}
 	throw new Error(`type_predicate has no $with.${setter}`);
 }
-export function objectTypePredicate$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
+export function objectTypePredicate$parameter(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_parameter');
 }
 export function objectTypePredicate$type(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_type');
 }
-export function objectTypePredicate$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
+export function objectTypePredicate$with$parameter(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'parameter', args);
 }
 export function objectTypePredicate$with$type(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'type', args);
@@ -11280,10 +11280,10 @@ export function buildTypePredicateAnnotation<V extends Admit<T.TypePredicate>>(
 	value: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildTypePredicateAnnotation>;
 export function buildTypePredicateAnnotation<
-	NameSlot extends T.TypePredicate.Config['name'],
+	ParameterSlot extends T.TypePredicate.Config['parameter'],
 	TypeSlot extends T.TypePredicate.Config['type']
 >(
-	config: RefusingConfig<T.TypePredicate.Config, { name: NameSlot; type: TypeSlot }>
+	config: RefusingConfig<T.TypePredicate.Config, { parameter: ParameterSlot; type: TypeSlot }>
 ): ReturnType<typeof _buildTypePredicateAnnotation>;
 export function buildTypePredicateAnnotation(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {

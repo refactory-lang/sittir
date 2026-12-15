@@ -14,13 +14,13 @@ export const records = {
 		words: 4,
 		builtWords: 4,
 		level: { word: 2, width: 1, forms: 1, built: 2 },
-		name: { word: 3, width: 1, forms: 1, built: 3 }
+		module: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	FutureImportStatementNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 1, built: 2 } },
 	ImportFromStatementNode: {
 		words: 4,
 		builtWords: 4,
-		module_name: { word: 2, width: 1, forms: 1, built: 2 },
+		module: { word: 2, width: 1, forms: 1, built: 2 },
 		content: { word: 3, width: 1, forms: 3, built: 3 }
 	},
 	ImportListNode: { words: 3, builtWords: 3, name: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
@@ -309,7 +309,7 @@ export const records = {
 	GenericTypeNode: {
 		words: 4,
 		builtWords: 4,
-		name: { word: 2, width: 1, forms: 1, built: 2 },
+		type_: { word: 2, width: 1, forms: 1, built: 2 },
 		type_parameter: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	UnionTypeNode: { words: 3, builtWords: 3, types: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },

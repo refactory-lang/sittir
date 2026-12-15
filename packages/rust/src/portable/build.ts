@@ -108805,24 +108805,24 @@ const type_dynamic_bare$245_bounds$item = (value: type_dynamic_bare$245_bounds$i
 			return unbuilt('type.dynamic.bare.bounds', value);
 	}
 };
-type type_generic$243_name$Item =
+type type_generic$243_type$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| PathInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['narrowings']['type.generic']['name']['identifier.qualified'];
-const type_generic$243_name = (value: type_generic$243_name$Item) => {
+	| RustMap['narrowings']['type.generic']['type']['identifier.qualified'];
+const type_generic$243_type = (value: type_generic$243_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.generic.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.generic.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 262])) return value;
-		return unseated('type.generic.name', value);
+		return unseated('type.generic.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
@@ -108832,7 +108832,7 @@ const type_generic$243_name = (value: type_generic$243_name$Item) => {
 		case 'identifier.qualified':
 			return identifier_qualified$262(value);
 		default:
-			return unbuilt('type.generic.name', value);
+			return unbuilt('type.generic.type', value);
 	}
 };
 type type_generic$243_typeArguments$item$Item =
@@ -108851,24 +108851,24 @@ const type_generic$243_typeArguments$item = (value: type_generic$243_typeArgumen
 	}
 	return unbuilt('type.generic.typeArguments', value);
 };
-type type_generic_turbofish$244_name$Item =
+type type_generic_turbofish$244_type$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| PathInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
-	| RustMap['narrowings']['type.generic.turbofish']['name']['identifier.qualified'];
-const type_generic_turbofish$244_name = (value: type_generic_turbofish$244_name$Item) => {
+	| RustMap['narrowings']['type.generic.turbofish']['type']['identifier.qualified'];
+const type_generic_turbofish$244_type = (value: type_generic_turbofish$244_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('type.generic.turbofish.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('type.generic.turbofish.type', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 260])) return value;
-		return unseated('type.generic.turbofish.name', value);
+		return unseated('type.generic.turbofish.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
@@ -108878,7 +108878,7 @@ const type_generic_turbofish$244_name = (value: type_generic_turbofish$244_name$
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		default:
-			return unbuilt('type.generic.turbofish.name', value);
+			return unbuilt('type.generic.turbofish.type', value);
 	}
 };
 type type_generic_turbofish$244_typeArguments$item$Item =
@@ -112691,10 +112691,10 @@ const type_dynamic_bare$245 = (
 	);
 };
 const type_generic$243 = (input: PathInput<RustMap, 'type.generic', 'generic'>): ReturnType<typeof b.genericType> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'typeArguments']);
+	const unroutedSlot = unroutedIn(input, ['type', 'typeArguments']);
 	if (unroutedSlot !== undefined) return unrouted('type.generic', unroutedSlot);
 	return b.genericType({
-		name: input.name === undefined ? missing('type.generic.name') : type_generic$243_name(input.name),
+		type: input.type === undefined ? missing('type.generic.type') : type_generic$243_type(input.type),
 		typeArguments: b.typeArguments(
 			b.typeArgumentsElements(
 				...nonEmpty('type.generic.typeArguments', (input.typeArguments ?? []).map(type_generic$243_typeArguments$item))
@@ -112705,10 +112705,10 @@ const type_generic$243 = (input: PathInput<RustMap, 'type.generic', 'generic'>):
 const type_generic_turbofish$244 = (
 	input: PathInput<RustMap, 'type.generic.turbofish', 'turbofish'>
 ): ReturnType<typeof b.genericTypeWithTurbofish> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'typeArguments']);
+	const unroutedSlot = unroutedIn(input, ['type', 'typeArguments']);
 	if (unroutedSlot !== undefined) return unrouted('type.generic.turbofish', unroutedSlot);
 	return b.genericTypeWithTurbofish({
-		name: type_generic_turbofish$244_name(input.name),
+		type: type_generic_turbofish$244_type(input.type),
 		typeArguments: b.typeArguments(
 			b.typeArgumentsElements(
 				...nonEmpty(

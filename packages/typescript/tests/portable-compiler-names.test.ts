@@ -49,12 +49,12 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['C6', 'type M = {\n  [K in keyof T]: T[K];\n};\n', 'type.mapped', { typeParameter: mappedK, type: { $path: 'type.indexed_access' } }, ['mappedTypeClause', 'members', '$flags']],
 	['C6', 'type M = {\n  -readonly [K in keyof T as N]-?: T[K];\n};\n', 'type.mapped.mutable.required', { typeParameter: mappedK, nameType: 'N', type: { $path: 'type.indexed_access' } }, ['mappedTypeClause', 'sign', '$flags']],
 	['C6', 'type M = {\n  readonly [K in keyof T]?: T[K];\n};\n', 'type.mapped.readonly.optional', { typeParameter: mappedK, type: { $path: 'type.indexed_access' } }, ['mappedTypeClause', '$flags']],
-	['C8', 'import x = require("y");\n', 'statement.import.alias', { name: 'x', source: { $path: 'literal.string' } }, ['moduleSpecifier', 'value']],
-	['C8', 'import "y";\n', 'statement.import', { source: { $path: 'literal.string' } }, ['moduleSpecifier']],
+	['C8', 'import x = require("y");\n', 'statement.import.alias', { name: 'x', module: { $path: 'literal.string' } }, ['moduleSpecifier', 'value', 'source']],
+	['C8', 'import "y";\n', 'statement.import', { module: { $path: 'literal.string' } }, ['moduleSpecifier', 'source']],
 	['C9', 'import j from "a" with { type: "json" };\n', 'clause.import.attributes', { elements: [{ $path: 'element.pair', key: 'type' }] }, ['object']],
-	['C12', 'function f(x): asserts x is string {}\n', 'type.predicate', { name: 'x', type: 'string', $modifiers: ['asserts'] }, ['content', '$flags']],
-	['C12', 'function f(x): asserts x {}\n', 'type.predicate', { name: 'x', $modifiers: ['asserts'] }, ['content', 'type', '$flags']],
-	['C12', 'function f(x): x is string {}\n', 'type.predicate', { name: 'x', type: 'string' }, ['$modifiers', '$flags']],
+	['C12', 'function f(x): asserts x is string {}\n', 'type.predicate', { parameter: 'x', type: 'string', $modifiers: ['asserts'] }, ['content', '$flags', 'name']],
+	['C12', 'function f(x): asserts x {}\n', 'type.predicate', { parameter: 'x', $modifiers: ['asserts'] }, ['content', 'type', '$flags', 'name']],
+	['C12', 'function f(x): x is string {}\n', 'type.predicate', { parameter: 'x', type: 'string' }, ['$modifiers', '$flags', 'name']],
 	['C13', 'declare function f(): void;\n', 'file', { statements: [{ $path: 'declaration.function.signature', name: 'f', $modifiers: ['ambient'] }] }, []],
 	['Y27', 'let y = <A>x;\n', 'expression.cast.assertion.angle_bracket', { type: 'A', expression: 'x' }, ['typeArguments']],
 	['Y24', 'x.enum = 1;\n', 'expression.member', { object: 'x', property: 'enum' }, []],
@@ -82,7 +82,7 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['Y12', 'type T = typeof import("m").x["k"];\n', 'type.indexed_access', { objectType: { $path: 'type.query', expression: { $path: 'type.import', qualifier: 'x' } } }, []],
 	['Y33', 'let a: A.default;\n', 'identifier.qualified', { qualifier: 'A', name: 'default' }, []],
 	['Y33', 'let a: A.in.T;\n', 'identifier.qualified', { qualifier: { $path: 'identifier.qualified', qualifier: 'A', name: 'in' }, name: 'T' }, []],
-	['Y33', 'let a: A.default<B>;\n', 'type.generic', { name: { $path: 'identifier.qualified', qualifier: 'A', name: 'default' }, typeArguments: ['B'] }, []],
+	['Y33', 'let a: A.default<B>;\n', 'type.generic', { type: { $path: 'identifier.qualified', qualifier: 'A', name: 'default' }, typeArguments: ['B'] }, ['name']],
 	['Y33', 'let a: typeof b.default;\n', 'type.query', { expression: { $path: 'identifier.qualified', qualifier: 'b', name: 'default' } }, []],
 	['Y33', 'namespace a.default {}\n', 'declaration.module', { name: { $path: 'identifier.qualified', qualifier: 'a', name: 'default' } }, []],
 	['Y33', 'class C implements A.default {}\n', 'declaration.type.class', { implements: [{ $path: 'identifier.qualified', qualifier: 'A', name: 'default' }] }, []],
@@ -107,7 +107,11 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['D1', 'f(x);\n', 'expression.call', { callee: 'f', arguments: ['x'] }, ['function']],
 	['D1', 'o.m(x);\n', 'expression.call.member', { callee: { $path: 'expression.member', object: 'o', property: 'm' } }, ['function']],
 	['D1', 'new A(x);\n', 'expression.call.construct', { callee: 'A' }, ['function']],
-	['D1', 'f`a`;\n', 'expression.call.template', { callee: 'f' }, ['function']]
+	['D1', 'f`a`;\n', 'expression.call.template', { callee: 'f' }, ['function']],
+	['D7', 'let m: Map<K, V>;\n', 'type.generic', { type: 'Map', typeArguments: ['K', 'V'] }, ['name']],
+	['D16', 'import { a } from "m";\n', 'statement.import', { module: { $path: 'literal.string' } }, ['source']],
+	['D16', 'export { a } from "m";\n', 'statement.export', { module: { $path: 'literal.string' } }, ['source']],
+	['D17', 'import x = A.B;\n', 'declaration.import.alias', { name: 'x', path: { $path: 'identifier.qualified' } }, ['value']]
 ];
 
 const refused: ReadonlyArray<readonly [row: string, source: string]> = [

@@ -2346,11 +2346,11 @@ The members a form names in `N`, each required and typed `NonEmptyOf` its type: 
 
 ### `packages/types/src/vocabulary/features/visibility/scoped-visibility/index.ts::ScopedVisibility`
 
-The scoped-visibility feature's marker: the `scoped-visibility` flag on a type that extends `Visibility`. The module it is limited to lives in the `Restricted` modifier's `module` slot, not on this marker.
+The scoped-visibility feature's marker: the `scoped-visibility` flag on a type that extends `Visibility`. The path it is limited to lives in the `Restricted` modifier's `path` slot, not on this marker.
 
 ### `packages/types/src/vocabulary/features/visibility/scoped-visibility/modifier.ts::Modifier`
 
-The namespace of the scoped-visibility modifier. It holds `Visibility.Public.Restricted`, the one restricted form, whose `module` slot names the module the visibility is limited to.
+The namespace of the scoped-visibility modifier. It holds `Visibility.Public.Restricted`, the one restricted form, whose `path` slot names the module the visibility is limited to.
 
 ### `packages/types/src/vocabulary/features/visibility/scoped-visibility/modifier.ts::Modifier::Visibility`
 
@@ -3196,6 +3196,14 @@ The `pattern.object.pair` node: one entry of a pattern that matches by key, bind
 
 The `clause.import.attributes.legacy` node: an import attribute clause written with `assert` where the current form writes `with`, as in `import j from './a.json' assert { type: 'json' };`. It holds the same `elements` as `clause.import.attributes`. tsc still parses the older keyword, keeps which one was written, and reports that `with` replaced it (TS2880), so a reread source keeps its keyword.
 
+### `packages/types/src/vocabulary/features/modules/javascript-modules/declaration.ts::Declaration::Import::Alias`
+
+Typescript's `import x = A.B`, tsc's `ImportEqualsDeclaration`: it declares `name` in the file, and `path` holds what `A.B` reaches, a namespace, a class, an enum or a value, so its kind varies. The require form, `import x = require('m')`, is the import statement's refinement `statement.import.alias{name, module}`.
+
+### `packages/types/src/vocabulary/features/type-annotations/ambient-declarations/declaration.ts::Declaration::Import::Alias`
+
+Import aliases under ambient declarations: the `ambient` flag says an alias was written after `declare`, as in `declare import A = N.B;`. Typescript's grammar parses that form, while tsc refuses it (TS1079, a `declare` modifier on an import declaration); the flag keeps what the source wrote so a reread source renders unchanged.
+
 ### `packages/types/src/vocabulary/features/type-annotations/ambient-declarations/declaration.ts::Declaration::Module`
 
 Module declarations under ambient declarations: the `ambient` flag says a module was declared with `declare`, as typescript's `declare namespace N {}` is, stating its shape without emitting it. Its `Global` refinement is `declare global { … }`.
@@ -3223,10 +3231,6 @@ Type alias declarations under ambient declarations: the `ambient` flag says an a
 ### `packages/types/src/vocabulary/features/type-annotations/ambient-declarations/declaration.ts::Declaration::Variable`
 
 Variable declarations under ambient declarations: the `ambient` flag says a variable was declared with `declare`, as in typescript's `declare const x: number;`, which states that it exists without giving it a value.
-
-### `packages/types/src/vocabulary/features/type-annotations/ambient-declarations/declaration.ts::Statement::Import::Alias`
-
-Import aliases under ambient declarations: the `ambient` flag says an alias was written after `declare`, as in `declare import A = N.B;`. Typescript's grammar parses that form, while tsc refuses it (TS1079, a `declare` modifier on an import declaration); the flag keeps what the source wrote so a reread source renders unchanged.
 
 ### `packages/types/src/vocabulary/features/type-annotations/non-null-assertions/declaration.ts::Declaration::Member::Field::Definite`
 

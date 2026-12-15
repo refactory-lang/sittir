@@ -839,6 +839,19 @@ declare module './declaration.ts' {
 				| V.Declaration.Function.Signature.Public.Parent<G>
 				| V.Declaration.Function.Signature.Public.Restricted<G>;
 		}
+		namespace Import {
+			interface Alias<
+				G extends GrammarMap,
+				K extends gate.Under<'declaration.import.alias'> = 'declaration.import.alias'
+			> extends javascriptModules.Declaration.Import.Alias<G, K> {
+				readonly ambient?: gate.In<
+					G,
+					features.AmbientDeclarations,
+					ambientDeclarations.Declaration.Import.Alias<G, K>['ambient']
+				>;
+			}
+			type Any<G extends GrammarMap> = V.Declaration.Import.Alias<G>;
+		}
 		interface Macro<
 			G extends GrammarMap,
 			K extends gate.Under<'declaration.macro'> = 'declaration.macro'
@@ -2922,6 +2935,7 @@ declare module './declaration.ts' {
 			| V.Declaration.Function.Signature.Public.Internal<G>
 			| V.Declaration.Function.Signature.Public.Parent<G>
 			| V.Declaration.Function.Signature.Public.Restricted<G>
+			| V.Declaration.Import.Alias<G>
 			| V.Declaration.Macro<G>
 			| V.Declaration.Macro.Brace<G>
 			| V.Declaration.Macro.Bracket<G>
@@ -4747,10 +4761,10 @@ declare module './modifier.ts' {
 					G extends GrammarMap,
 					K extends gate.Under<'modifier.visibility.public.restricted'> = 'modifier.visibility.public.restricted'
 				> extends moduleVisibility.Modifier.Visibility.Public.Restricted<G, K> {
-					readonly module: gate.In<
+					readonly path: gate.In<
 						G,
 						features.ScopedVisibility,
-						scopedVisibility.Modifier.Visibility.Public.Restricted<G, K>['module']
+						scopedVisibility.Modifier.Visibility.Public.Restricted<G, K>['path']
 					>;
 				}
 				type Any<G extends GrammarMap> =
@@ -5116,13 +5130,7 @@ declare module './statement.ts' {
 			interface Alias<
 				G extends GrammarMap,
 				K extends gate.Under<'statement.import.alias'> = 'statement.import.alias'
-			> extends javascriptModules.Statement.Import.Alias<G, K> {
-				readonly ambient?: gate.In<
-					G,
-					features.AmbientDeclarations,
-					ambientDeclarations.Statement.Import.Alias<G, K>['ambient']
-				>;
-			}
+			> extends javascriptModules.Statement.Import.Alias<G, K> {}
 			interface From<
 				G extends GrammarMap,
 				K extends gate.Under<'statement.import.from'> = 'statement.import.from'
@@ -5961,6 +5969,7 @@ declare module './map.ts' {
 			features.ModuleVisibility,
 			V.Declaration.Function.Signature.Public.Restricted<G>
 		>;
+		readonly 'declaration.import.alias': gate.In<G, features.JavaScriptModules, V.Declaration.Import.Alias<G>>;
 		readonly 'declaration.macro': gate.In<G, features.SyntacticMetaprogramming, V.Declaration.Macro<G>>;
 		readonly 'declaration.macro.brace': gate.In<G, features.SyntacticMetaprogramming, V.Declaration.Macro.Brace<G>>;
 		readonly 'declaration.macro.bracket': gate.In<G, features.SyntacticMetaprogramming, V.Declaration.Macro.Bracket<G>>;
@@ -7540,6 +7549,7 @@ declare module './utils.ts' {
 			readonly generator: features.GeneratorFunctions;
 			readonly unsafe: features.UnsafeCode;
 		};
+		readonly 'declaration.import.alias': { readonly ambient: features.AmbientDeclarations };
 		readonly 'declaration.member.constructor': { readonly async: features.AsyncContexts };
 		readonly 'declaration.member.constructor.compact': { readonly async: features.AsyncContexts };
 		readonly 'declaration.member.constructor.private': { readonly async: features.AsyncContexts };
@@ -8497,7 +8507,6 @@ declare module './utils.ts' {
 			readonly typeOnly: features.TypeOnlyImports;
 		};
 		readonly 'statement.import.alias': {
-			readonly ambient: features.AmbientDeclarations;
 			readonly static: features.StaticImports;
 			readonly typeOnly: features.TypeOnlyImports;
 		};

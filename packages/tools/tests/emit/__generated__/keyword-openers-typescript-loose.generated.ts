@@ -13,7 +13,7 @@ export function rebuildKeywordOpenersTypescriptLoose() {
 			parameters: ts.build.formalParametersElements(ts.build.requiredParameter({
 				name: "a",
 				type: ts.build.genericType({
-					name: "Array",
+					type: "Array",
 					typeArguments: "T",
 				}),
 			}), ts.build.requiredParameter({

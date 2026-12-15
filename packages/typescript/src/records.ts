@@ -452,7 +452,7 @@ export const records = {
 		words: 5,
 		builtWords: 5,
 		name: { word: 2, width: 1, forms: 1, built: 2 },
-		value: { word: 3, width: 1, forms: 1, built: 3 },
+		path: { word: 3, width: 1, forms: 1, built: 3 },
 		terminator: { word: 4, width: 1, forms: 2, built: 4 }
 	},
 	InterfaceDeclarationNode: {
@@ -552,13 +552,13 @@ export const records = {
 	GenericTypeNode: {
 		words: 4,
 		builtWords: 4,
-		name: { word: 2, width: 1, forms: 1, built: 2 },
+		type_: { word: 2, width: 1, forms: 1, built: 2 },
 		type_arguments: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	TypePredicateNode: {
 		words: 4,
 		builtWords: 4,
-		name: { word: 2, width: 1, forms: 3, built: 2 },
+		parameter: { word: 2, width: 1, forms: 3, built: 2 },
 		type_: { word: 3, width: 1, forms: 3, built: 3 }
 	},
 	TypePredicateAnnotationNode: { words: 3, builtWords: 3, type_predicate: { word: 2, width: 1, forms: 1, built: 2 } },

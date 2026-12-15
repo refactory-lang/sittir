@@ -441,20 +441,20 @@ function withImportPrefix(node: object, setter: string, args: readonly unknown[]
 
 export function buildRelativeImport<
 	LevelSlot extends T.RelativeImport.Config['level'],
-	NameSlot extends T.RelativeImport.Config['name']
->(config: RefusingConfig<T.RelativeImport.Config, { level: LevelSlot; name: NameSlot }>): T.RelativeImport.Bound;
+	ModuleSlot extends T.RelativeImport.Config['module']
+>(config: RefusingConfig<T.RelativeImport.Config, { level: LevelSlot; module: ModuleSlot }>): T.RelativeImport.Bound;
 export function buildRelativeImport(config: T.RelativeImport.Config): T.RelativeImport.Bound {
 	currentHandle()?.admit?.(TSKindId.RelativeImport, [config]);
 	const _level = config.level;
-	const _name = config.name;
+	const _module = config.module;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'relative_import', { level: _level, name: _name });
+	if (handle !== undefined) admitChildren(handle, 'relative_import', { level: _level, module: _module });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.RelativeImport as const, { _level, _name });
+	handle?.verifyStored?.(TSKindId.RelativeImport as const, { _level, _module });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.RelativeImport as const);
 		storeCell(arena, record, 2, _level);
-		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 3, _module);
 		const node = arena.view(record);
 		return node as unknown as T.RelativeImport.Bound;
 	});
@@ -463,28 +463,28 @@ export function buildRelativeImport(config: T.RelativeImport.Config): T.Relative
 function buildRelativeImport$patch(source: object, config: T.RelativeImport.Config): T.RelativeImport.Bound {
 	currentHandle()?.admit?.(TSKindId.RelativeImport, [config]);
 	const _level = config.level;
-	const _name = config.name;
+	const _module = config.module;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'relative_import', { level: _level, name: _name });
+	if (handle !== undefined) admitChildren(handle, 'relative_import', { level: _level, module: _module });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.RelativeImport as const, { _level, _name });
+	handle?.verifyStored?.(TSKindId.RelativeImport as const, { _level, _module });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.RelativeImport as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'level', _level));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'module', _module));
 		const node = arena.view(record);
 		return node as unknown as T.RelativeImport.Bound;
 	});
 }
 function buildRelativeImport$set(
 	source: object,
-	...[slot, input]: ['level', Partial<T.RelativeImport.Config>] | ['name', Partial<T.RelativeImport.Config>]
+	...[slot, input]: ['level', Partial<T.RelativeImport.Config>] | ['module', Partial<T.RelativeImport.Config>]
 ): T.RelativeImport.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'level':
-			case 'name':
+			case 'module':
 				return buildRelativeImport$patch(source, { ...(inputs.config as T.RelativeImport.Config), ...input });
 		}
 	}
@@ -501,16 +501,16 @@ function buildRelativeImport$set(
 				_level
 			) as unknown as T.RelativeImport.Bound;
 		}
-		case 'name': {
+		case 'module': {
 			const config = input;
-			const _name = config.name;
+			const _module = config.module;
 			return setSlot(
 				source,
 				TSKindId.RelativeImport as const,
 				'relative_import',
 				1,
-				'name',
-				_name
+				'module',
+				_module
 			) as unknown as T.RelativeImport.Bound;
 		}
 	}
@@ -522,9 +522,9 @@ function withRelativeImport(node: object, setter: string, args: readonly unknown
 			return applySetter(args, (value: Admit<T.ImportPrefix>) =>
 				rebuilt(node, handle, () => buildRelativeImport$set(node, 'level', { level: value }))
 			);
-		case 'name':
+		case 'module':
 			return applySetter(args, (value?: Admit<T.DottedName>) =>
-				rebuilt(node, handle, () => buildRelativeImport$set(node, 'name', { name: value }))
+				rebuilt(node, handle, () => buildRelativeImport$set(node, 'module', { module: value }))
 			);
 	}
 	throw new Error(`relative_import has no $with.${setter}`);
@@ -577,23 +577,22 @@ function withFutureImportStatement(node: object, setter: string, args: readonly 
 }
 
 export function buildImportFromStatement<
-	ModuleNameSlot extends T.ImportFromStatement.Config['moduleName'],
+	ModuleSlot extends T.ImportFromStatement.Config['module'],
 	ContentSlot extends T.ImportFromStatement.Config['content']
 >(
-	config: RefusingConfig<T.ImportFromStatement.Config, { moduleName: ModuleNameSlot; content: ContentSlot }>
+	config: RefusingConfig<T.ImportFromStatement.Config, { module: ModuleSlot; content: ContentSlot }>
 ): T.ImportFromStatement.Bound;
 export function buildImportFromStatement(config: T.ImportFromStatement.Config): T.ImportFromStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportFromStatement, [config]);
-	const _module_name = config.moduleName;
+	const _module = config.module;
 	const _content = kindIdStorage<NonNullable<T.ImportFromStatement['_content']>>(config.content);
 	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'import_from_statement', { moduleName: _module_name, content: _content });
+	if (handle !== undefined) admitChildren(handle, 'import_from_statement', { module: _module, content: _content });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImportFromStatement as const, { _module_name, _content });
+	handle?.verifyStored?.(TSKindId.ImportFromStatement as const, { _module, _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ImportFromStatement as const);
-		storeCell(arena, record, 2, _module_name);
+		storeCell(arena, record, 2, _module);
 		storeCell(arena, record, 3, _content);
 		const node = arena.view(record);
 		return node as unknown as T.ImportFromStatement.Bound;
@@ -605,16 +604,15 @@ function buildImportFromStatement$patch(
 	config: T.ImportFromStatement.Config
 ): T.ImportFromStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportFromStatement, [config]);
-	const _module_name = config.moduleName;
+	const _module = config.module;
 	const _content = kindIdStorage<NonNullable<T.ImportFromStatement['_content']>>(config.content);
 	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'import_from_statement', { moduleName: _module_name, content: _content });
+	if (handle !== undefined) admitChildren(handle, 'import_from_statement', { module: _module, content: _content });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImportFromStatement as const, { _module_name, _content });
+	handle?.verifyStored?.(TSKindId.ImportFromStatement as const, { _module, _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ImportFromStatement as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'moduleName', _module_name));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'module', _module));
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.ImportFromStatement.Bound;
@@ -623,28 +621,28 @@ function buildImportFromStatement$patch(
 function buildImportFromStatement$set(
 	source: object,
 	...[slot, input]:
-		| ['moduleName', Partial<T.ImportFromStatement.Config>]
+		| ['module', Partial<T.ImportFromStatement.Config>]
 		| ['content', Partial<T.ImportFromStatement.Config>]
 ): T.ImportFromStatement.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'moduleName':
+			case 'module':
 			case 'content':
 				return buildImportFromStatement$patch(source, { ...(inputs.config as T.ImportFromStatement.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'moduleName': {
+		case 'module': {
 			const config = input;
-			const _module_name = config.moduleName;
+			const _module = config.module;
 			return setSlot(
 				source,
 				TSKindId.ImportFromStatement as const,
 				'import_from_statement',
 				0,
-				'moduleName',
-				_module_name
+				'module',
+				_module
 			) as unknown as T.ImportFromStatement.Bound;
 		}
 		case 'content': {
@@ -664,9 +662,9 @@ function buildImportFromStatement$set(
 function withImportFromStatement(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'moduleName':
+		case 'module':
 			return applySetter(args, (value: Admit<T.RelativeImport | T.DottedName>) =>
-				rebuilt(node, handle, () => buildImportFromStatement$set(node, 'moduleName', { moduleName: value }))
+				rebuilt(node, handle, () => buildImportFromStatement$set(node, 'module', { module: value }))
 			);
 		case 'content':
 			return applySetter(args, (value: Admit<NonNullable<T.ImportFromStatement.Config>['content']>) =>
@@ -8001,14 +7999,14 @@ function withSplatType(node: object, setter: string, args: readonly unknown[]): 
 }
 
 export function buildGenericType<
-	NameSlot extends T.GenericType.Config['name'],
+	TypeSlot extends T.GenericType.Config['type'],
 	TypeParameterSlot extends T.GenericType.Config['typeParameter']
 >(
-	config: RefusingConfig<T.GenericType.Config, { name: NameSlot; typeParameter: TypeParameterSlot }>
+	config: RefusingConfig<T.GenericType.Config, { type: TypeSlot; typeParameter: TypeParameterSlot }>
 ): T.GenericType.Bound;
 export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericType, [config]);
-	const _name = config.name;
+	const _type = config.type;
 	const _type_parameter = wrapHoisted(
 		config.typeParameter,
 		(v: readonly never[]) =>
@@ -8020,12 +8018,12 @@ export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bo
 		TSKindId.TypeParameter
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'generic_type', { name: _name, typeParameter: _type_parameter });
+	if (handle !== undefined) admitChildren(handle, 'generic_type', { type: _type, typeParameter: _type_parameter });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.GenericType as const, { _name, _type_parameter });
+	handle?.verifyStored?.(TSKindId.GenericType as const, { _type, _type_parameter });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.GenericType as const);
-		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 2, _type);
 		storeCell(arena, record, 3, _type_parameter);
 		const node = arena.view(record);
 		return node as unknown as T.GenericType.Bound;
@@ -8034,7 +8032,7 @@ export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bo
 
 function buildGenericType$patch(source: object, config: T.GenericType.Config): T.GenericType.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericType, [config]);
-	const _name = config.name;
+	const _type = config.type;
 	const _type_parameter = wrapHoisted(
 		config.typeParameter,
 		(v: readonly never[]) =>
@@ -8046,12 +8044,12 @@ function buildGenericType$patch(source: object, config: T.GenericType.Config): T
 		TSKindId.TypeParameter
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'generic_type', { name: _name, typeParameter: _type_parameter });
+	if (handle !== undefined) admitChildren(handle, 'generic_type', { type: _type, typeParameter: _type_parameter });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.GenericType as const, { _name, _type_parameter });
+	handle?.verifyStored?.(TSKindId.GenericType as const, { _type, _type_parameter });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.GenericType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeParameter', _type_parameter));
 		const node = arena.view(record);
 		return node as unknown as T.GenericType.Bound;
@@ -8059,27 +8057,27 @@ function buildGenericType$patch(source: object, config: T.GenericType.Config): T
 }
 function buildGenericType$set(
 	source: object,
-	...[slot, input]: ['name', Partial<T.GenericType.Config>] | ['typeParameter', Partial<T.GenericType.Config>]
+	...[slot, input]: ['type', Partial<T.GenericType.Config>] | ['typeParameter', Partial<T.GenericType.Config>]
 ): T.GenericType.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'name':
+			case 'type':
 			case 'typeParameter':
 				return buildGenericType$patch(source, { ...(inputs.config as T.GenericType.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'name': {
+		case 'type': {
 			const config = input;
-			const _name = config.name;
+			const _type = config.type;
 			return setSlot(
 				source,
 				TSKindId.GenericType as const,
 				'generic_type',
 				0,
-				'name',
-				_name
+				'type',
+				_type
 			) as unknown as T.GenericType.Bound;
 		}
 		case 'typeParameter': {
@@ -8108,9 +8106,9 @@ function buildGenericType$set(
 function withGenericType(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'name':
+		case 'type':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildGenericType$set(node, 'name', { name: value }))
+				rebuilt(node, handle, () => buildGenericType$set(node, 'type', { type: value }))
 			);
 		case 'typeParameter':
 			return hoistedWith(
@@ -20692,11 +20690,11 @@ export const builtViews: BuiltViews = Object.freeze({
 		137: [[2]],
 		138: [
 			[2, 2, 1, 1, 0, '_level'],
-			[3, 3, 1, 1, 0, '_name']
+			[3, 3, 1, 1, 0, '_module']
 		],
 		139: [[2, 2, 1, 1, 0, '_content']],
 		140: [
-			[2, 2, 1, 1, 0, '_module_name'],
+			[2, 2, 1, 1, 0, '_module'],
 			[3, 3, 1, 3, 0, '_content']
 		],
 		141: [
@@ -20931,7 +20929,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		230: [[2, 2, 1, 3, 0, '_content']],
 		231: [[2, 2, 1, 1, 0, '_type']],
 		232: [
-			[2, 2, 1, 1, 0, '_name'],
+			[2, 2, 1, 1, 0, '_type'],
 			[3, 3, 1, 1, 0, '_type_parameter']
 		],
 		233: [[2, 2, 1, 1, 1, '_types']],

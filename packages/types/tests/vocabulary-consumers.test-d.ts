@@ -102,12 +102,12 @@ export function privateFn(name: Identifier.Any<Composed>): Declaration.Function.
 		visibility: 'private'
 	};
 }
-// The restricted level adds the module it names, and every owner's restricted refinement has it.
-export function superFn(name: Identifier.Any<Composed>, module: Identifier.Any<Composed>): Declaration.Function.Public.Restricted<Composed> {
-	return { $path: 'declaration.function.public.restricted', name, parameters: [], module };
+// The restricted level adds the path it names, and every owner's restricted refinement has it.
+export function superFn(name: Identifier.Any<Composed>, path: Identifier.Any<Composed>): Declaration.Function.Public.Restricted<Composed> {
+	return { $path: 'declaration.function.public.restricted', name, parameters: [], path };
 }
-// @ts-expect-error a context without scoped visibility has no module
-export const noModule: Declaration.Function.Public.Restricted<Bare>['module'] = { $path: 'identifier', $value: 'crate' };
+// @ts-expect-error a context without scoped visibility has no path
+export const noPath: Declaration.Function.Public.Restricted<Bare>['path'] = { $path: 'identifier', $value: 'crate' };
 
 // A slot the contract's features lack holds no value: code over the core reads it as the feature it needs or
 // undefined, and a contract without the feature refuses a value for it.

@@ -273,7 +273,7 @@
           "members": [
             {
               "type": "FIELD",
-              "name": "name",
+              "name": "module",
               "content": {
                 "type": "SYMBOL",
                 "name": "dotted_name"
@@ -351,7 +351,7 @@
         },
         {
           "type": "FIELD",
-          "name": "module_name",
+          "name": "module",
           "content": {
             "type": "CHOICE",
             "members": [
@@ -364,6 +364,9 @@
                 "name": "dotted_name"
               }
             ]
+          },
+          "annotations": {
+            "fieldSource": "override"
           }
         },
         {
@@ -5150,7 +5153,7 @@
         "members": [
           {
             "type": "FIELD",
-            "name": "name",
+            "name": "type",
             "content": {
               "type": "CHOICE",
               "members": [

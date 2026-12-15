@@ -1166,7 +1166,7 @@
           ]
         },
         {
-          "name": "module",
+          "name": "path",
           "route": "nested",
           "via": [
             {
@@ -3875,7 +3875,7 @@
           ]
         },
         {
-          "name": "module",
+          "name": "path",
           "route": "nested",
           "via": [
             {
@@ -4848,7 +4848,7 @@
           ]
         },
         {
-          "name": "module",
+          "name": "path",
           "route": "nested",
           "via": [
             {
@@ -6493,7 +6493,7 @@
           ]
         },
         {
-          "name": "module",
+          "name": "path",
           "route": "nested",
           "via": [
             {
@@ -7231,7 +7231,7 @@
           ]
         },
         {
-          "name": "module",
+          "name": "path",
           "route": "nested",
           "via": [
             {
@@ -7867,7 +7867,7 @@
           ]
         },
         {
-          "name": "module",
+          "name": "path",
           "route": "nested",
           "via": [
             {
@@ -8928,7 +8928,7 @@
           ]
         },
         {
-          "name": "module",
+          "name": "path",
           "route": "nested",
           "via": [
             {
@@ -9731,7 +9731,7 @@
           ]
         },
         {
-          "name": "module",
+          "name": "path",
           "route": "nested",
           "via": [
             {
@@ -10349,13 +10349,13 @@
       ],
       "slots": [
         {
-          "name": "name",
+          "name": "type",
           "route": "slot",
-          "slot": "name",
+          "slot": "type",
           "path": [
             {
               "owner": "generic_type",
-              "slot": "name"
+              "slot": "type"
             }
           ]
         },
@@ -10385,13 +10385,13 @@
       ],
       "slots": [
         {
-          "name": "name",
+          "name": "type",
           "route": "slot",
-          "slot": "name",
+          "slot": "type",
           "path": [
             {
               "owner": "generic_type_with_turbofish",
-              "slot": "name"
+              "slot": "type"
             }
           ]
         },
@@ -12712,7 +12712,7 @@
           ]
         },
         {
-          "name": "module",
+          "name": "path",
           "route": "nested",
           "via": [
             {
@@ -13384,7 +13384,7 @@
           ]
         },
         {
-          "name": "module",
+          "name": "path",
           "route": "nested",
           "via": [
             {
@@ -13927,7 +13927,7 @@
           ]
         },
         {
-          "name": "module",
+          "name": "path",
           "route": "nested",
           "via": [
             {
@@ -16268,7 +16268,7 @@
           ]
         },
         {
-          "name": "module",
+          "name": "path",
           "route": "nested",
           "via": [
             {
@@ -17054,7 +17054,7 @@
           "spelled": true
         },
         {
-          "name": "module",
+          "name": "path",
           "route": "nested",
           "via": [
             {
@@ -17783,7 +17783,7 @@
           ]
         },
         {
-          "name": "module",
+          "name": "path",
           "route": "nested",
           "via": [
             {
@@ -18355,7 +18355,7 @@
           ]
         },
         {
-          "name": "module",
+          "name": "path",
           "route": "nested",
           "via": [
             {
@@ -18905,7 +18905,7 @@
           ]
         },
         {
-          "name": "module",
+          "name": "path",
           "route": "nested",
           "via": [
             {
@@ -19967,7 +19967,7 @@
           ]
         },
         {
-          "name": "module",
+          "name": "path",
           "route": "nested",
           "via": [
             {
@@ -21027,7 +21027,7 @@
           ]
         },
         {
-          "name": "module",
+          "name": "path",
           "route": "nested",
           "via": [
             {
@@ -21870,7 +21870,7 @@
           ]
         },
         {
-          "name": "module",
+          "name": "path",
           "route": "nested",
           "via": [
             {
@@ -22598,7 +22598,7 @@
           ]
         },
         {
-          "name": "module",
+          "name": "path",
           "route": "nested",
           "via": [
             {
@@ -23002,7 +23002,7 @@
       ],
       "slots": [
         {
-          "name": "module",
+          "name": "path",
           "route": "nested",
           "via": [
             {

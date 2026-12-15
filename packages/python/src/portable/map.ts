@@ -1059,7 +1059,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name' | 'rename'>;
 		};
 		readonly 'clause.import.relative': {
-			readonly name: V.Read<PythonMap, 'identifier.qualified'>;
+			readonly module: V.Read<PythonMap, 'identifier.qualified'>;
 			readonly $forms: V.Form<'level'>;
 		};
 		readonly 'clause.import.wildcard': {
@@ -19320,13 +19320,13 @@ export interface PythonMap extends V.GrammarMap {
 			readonly $forms: V.Form<never, never, {}, 'names'>;
 		};
 		readonly 'statement.import.from': {
-			readonly moduleName: V.Read<PythonMap, 'clause.import.relative'> | V.Read<PythonMap, 'identifier.qualified'>;
+			readonly module: V.Read<PythonMap, 'clause.import.relative'> | V.Read<PythonMap, 'identifier.qualified'>;
 			readonly names:
 				| V.Read<PythonMap, 'clause.import.alias'>
 				| V.Text<PythonMap, 'clause.import.wildcard'>
 				| V.Read<PythonMap, 'identifier.qualified'>
 				| '*';
-			readonly $forms: V.Form<'moduleName', never, {}, 'names'>;
+			readonly $forms: V.Form<'module', never, {}, 'names'>;
 		};
 		readonly 'statement.import.future': {
 			readonly names: V.Read<PythonMap, 'clause.import.alias'> | V.Read<PythonMap, 'identifier.qualified'>;
@@ -21740,7 +21740,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly $forms: V.Form<'baseType' | 'constraint'>;
 		};
 		readonly 'type.generic': {
-			readonly name: V.Read<PythonMap, 'identifier'>;
+			readonly type: V.Read<PythonMap, 'identifier'>;
 			readonly typeArguments:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -21852,7 +21852,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed
 				| T.Subscript.Parsed
 				| T.UnaryOperator.Parsed;
-			readonly $forms: V.Form<'name', never, {}, 'typeArguments'>;
+			readonly $forms: V.Form<'type', never, {}, 'typeArguments'>;
 		};
 		readonly 'type.nullable': {
 			readonly type:
@@ -22535,7 +22535,7 @@ export interface PythonMap extends V.GrammarMap {
 	};
 	readonly decided: {
 		readonly 'clause.import.alias': { readonly name: 'identifier.qualified' };
-		readonly 'clause.import.relative': { readonly name: 'identifier.qualified' };
+		readonly 'clause.import.relative': { readonly module: 'identifier.qualified' };
 		readonly 'expression.call.member': { readonly callee: 'expression.member' };
 		readonly 'expression.comprehension.map': { readonly body: 'element.pair' };
 		readonly 'expression.interpolation': { readonly formatSpec: 'expression.interpolation.format' };
@@ -39435,10 +39435,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly names: { readonly 'clause.import.alias': 'alias'; readonly 'identifier.qualified': 'qualified' };
 		};
 		readonly 'statement.import.from': {
-			readonly moduleName: {
-				readonly 'clause.import.relative': 'relative';
-				readonly 'identifier.qualified': 'qualified';
-			};
+			readonly module: { readonly 'clause.import.relative': 'relative'; readonly 'identifier.qualified': 'qualified' };
 			readonly names: {
 				readonly 'clause.import.alias': 'alias';
 				readonly 'clause.import.wildcard': 'wildcard';

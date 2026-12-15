@@ -13,7 +13,7 @@ export function rebuildKeywordOpenersTypescriptGenerated() {
 			parameters: ts.build.formalParameters(ts.build.formalParametersElements(ts.build.requiredParameter({
 				name: ts.build.lhsExpression(ts.build.identifier("a")),
 				type: ts.build.typeAnnotation(ts.build.genericType({
-					name: ts.build.identifier("Array"),
+					type: ts.build.identifier("Array"),
 					typeArguments: ts.build.typeArguments(ts.build.identifier("T")),
 				})),
 			}), ts.build.requiredParameter({

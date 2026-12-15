@@ -2199,7 +2199,7 @@ export const exportStatementDefaultDeclaration$importAlias =
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'name' || key === 'value' || key === 'terminator') inner[key] = value;
+			if (key === 'name' || key === 'path' || key === 'terminator') inner[key] = value;
 			else rest[key] = value;
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
