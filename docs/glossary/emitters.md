@@ -13,31 +13,6 @@ See [AGENTS.md § Wave-style decomposition before commits](../../AGENTS.md).
 
 
 
-### `packages/codegen/src/emitters/consts.ts::emitBitflagConstEnums`
-
-```text
-/**
- * Walk the NodeMap and emit a `const enum` declaration per bitflag-
- * classified field. Deduplicates by `constName`: when two fields
- * collapse to the same name and carry the same keyword set, a single
- * declaration serves both.
- */
-```
-
-#### body
-
-```text
-// Sort alphabetically by constName for deterministic diffs.
-```
-
-#### body
-
-```text
-// Zero-flag member only when the repeat allows zero (plain repeat,
-// not repeat1). For repeat1-backed bitflags, None would be a
-// type-system lie — at least one flag must be present.
-```
-
 ### `packages/codegen/src/emitters/consts.ts::collectBitflagBindings`
 
 ```text
@@ -121,6 +96,51 @@ emitter's seam-stamping dry run (`stampStaticSpacing`) marks every static
 seam on the members; `seamRenderRules` reads those stamps to inject the
 token seam choices. The template, render-module and options emitters all
 read the third pass's rules.
+
+### `packages/codegen/src/emitters/consts.ts::constsEmitInput`
+
+What `src/consts.ts` depends on: each lexed kind's interior (`TOKEN_INTERIORS`, sorted by kind), the kinds with an inner side (`INNER_SITES`, sorted: `$trivia.inner` writes only to a node of one of them), and one enum per bitflag field (`bitflagEnumsOf`), read by the generated `wrap.ts`, `factories/coerce.ts`, `utils.ts` and, through the imports `types.ts` builds with `resolveBitflagConstName`, the types. Kind names and ids are not repeated: `KIND_NAMES` and `TSKindId` in `types.ts` are their one source.
+
+
+### `packages/codegen/src/emitters/consts.ts::constsText`
+
+`consts.ts` written from its emit input: `TOKEN_INTERIORS` typed by `TokenInterior`, `INNER_SITES`, and the bitflag enums, each with a `None` member only when the field's repeat may be empty (a non-empty repeat holding none would lie to the type system).
+
+
+### `packages/codegen/src/emitters/consts.ts::BitflagBinding`
+
+A bitflag field of a kind, with the const name it takes (the bare name, or the kind-prefixed one when two fields share it) and its keyword values, in order.
+
+
+### `packages/codegen/src/emitters/consts.ts::bitflagEnumsOf`
+
+The enums of the bindings: sorted by const name, one per name when two fields collapse to the same name and carry the same keyword set, each member numbered by its place in the values and named by its punctuation mnemonic or its pascal case.
+
+
+### `packages/codegen/src/emitters/inputs/consts-options.ts::TokenInteriorSlotInput`
+
+One slot of a token interior: the capture's name, the property it reads as and whether it is a flag.
+
+
+### `packages/codegen/src/emitters/inputs/consts-options.ts::TokenInteriorInput`
+
+The interior of one lexed kind: its anchored regex and its slots.
+
+
+### `packages/codegen/src/emitters/inputs/consts-options.ts::BitflagMemberInput`
+
+A member of a bitflag enum: its name and the bit it sets (`1 << shift`).
+
+
+### `packages/codegen/src/emitters/inputs/consts-options.ts::BitflagEnumInput`
+
+A bitflag enum: its name, the kind and field it is for, whether it has a `None` member, and its members.
+
+
+### `packages/codegen/src/emitters/inputs/consts-options.ts::ConstsEmitInput`
+
+The emit input of `src/consts.ts`: the token interiors and the inner kinds, both sorted, and the bitflag enums, sorted and deduplicated by name.
+
 
 ### `packages/codegen/src/emitters/pinned/engine-modules.ts::emitRenderEngine`
 
@@ -8360,14 +8380,6 @@ site, including the kind-derived literals the list then drops.
 Emits `consts.ts`: the runtime tables generated code reads from the grammar
 package itself. Consumes the NodeMap directly.
 
-### `packages/codegen/src/emitters/consts.ts::emitConsts`
-
-Prints `TOKEN_INTERIORS` (read by the generated `wrap.ts` and
-`factories/coerce.ts`), `INNER_SITES` (read by the generated `utils.ts`) and,
-when a grammar has bitflag fields, their enums (read through the imports
-`types.ts` builds with `resolveBitflagConstName`). Kind names and ids are not
-repeated here: `KIND_NAMES` and `TSKindId` in `types.ts` are their one source.
-
 ### `packages/codegen/src/emitters/consts.ts::bitflagMemberName`
 
 #### body
@@ -12191,16 +12203,6 @@ Puts the zero-argument overload `head(): T.Empty<TypeName>` in front of a functi
 ### `packages/codegen/src/emitters/interior.ts::interiorSlotGuards`
 
 The anchored regex literal of each pattern and enum slot in a lexed kind's interior, by slot name, with the name of the constant that holds it (`_slotRe_<factory>_<slot>`): a pattern slot's own pattern, an enum slot's arms longest first (`interiorEnumArms`), each through `anchoredLeafRegexLiteral`. An enum slot also carries its `values`. A slot whose pattern yields no literal is left out. `buildLeafReConsts` exports one constant per entry from the raw factories module, and the raw builder's per-slot guard reads it there; the loose coercer imports the content slot's constant as `spelledInterior`'s `accepts`, so the strip and the guard test the same object.
-
-### `packages/codegen/src/emitters/consts.ts::emitTokenInteriors`
-
-```text
-Emits `TOKEN_INTERIORS`, the runtime table (`regex`, `slots`) of every lexed kind, typed by `TokenInterior`.
-```
-
-### `packages/codegen/src/emitters/consts.ts::emitInnerKinds`
-
-Emits `INNER_SITES`: the kinds with an inner side (`innerKinds`), sorted. `$trivia.inner` writes only to a node of one of them; a kind with none has no inner side.
 
 ### `packages/codegen/src/emitters/shared.ts::holdsOwnKind`
 

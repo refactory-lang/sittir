@@ -17,7 +17,7 @@ import { FactoryEmitter } from './factories.ts';
 import { FromEmitter } from './from.ts';
 import { WrapEmitter } from './wrap.ts';
 import { emitTypesModules } from './types.ts';
-import { emitConsts } from './consts.ts';
+import { constsEmitInput, constsText } from './consts.ts';
 import { addressTablesFor, emitOptions } from './options.ts';
 import { collectSitePreferences } from '../compiler/model/site-preferences.ts';
 import { emitIs } from './is.ts';
@@ -213,7 +213,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 						entryRows: namespaceFiles.entryRows
 					})
 				);
-	const consts = collector.guard(() => emitConsts({ grammar, nodeMap, tight }));
+	const consts = collector.guard(() => constsText(constsEmitInput({ grammar, nodeMap, tight })));
 	const options = collector.guard(() => emitOptions({ nodeMap, kindEntries, renderRules, options: optionsBlock, layout, sites: sitePreferences, addresses: addressTables }));
 	const is = collector.guard(() => emitIs({ grammar, nodeMap, generatedIdTables }));
 	const tests = templates === undefined ? undefined : collector.guard(() => emitTests({ grammar, nodeMap, generatedIdTables, expectTestFailures, renderBodies: templates.bodies }));
