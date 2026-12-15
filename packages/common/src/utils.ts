@@ -8,7 +8,7 @@ import { engineArenaOf as handleArena, currentHandle, engineOf, hydrateOn, hydra
 import { Delimiter } from './delimiter.ts';
 import { isCoordinate, readNode, type TreeHandle, type TriviaSideName } from './read.ts';
 import { undoIfFillFails } from './list-fills.ts';
-import { hydrateSlotBy, hydrateSlotsBy, hydrateSlotWith, hydrateSlotsWith, hydrateStoredSlot, hydrateStoredSlots, hydrateWith, isTypedNode, objectSlot, objectSlots, storedSlotRead, type WrapNode } from './stored-slot.ts';
+import { hydrateSlotWith, hydrateSlotsWith, hydrateStoredSlot, hydrateStoredSlots, hydrateWith, isTypedNode, objectSlot, objectSlots, storedSlotRead, type WrapNode } from './stored-slot.ts';
 export { hydrateSlotWith, hydrateSlotsWith, hydrateWith, isTypedNode, objectSlot, objectSlots, type WrapNode } from './stored-slot.ts';
 import { treeOf, treeOfToken, treeTokenOf } from './tree-token.ts';
 import { sourceOf } from './source-stamp.ts';

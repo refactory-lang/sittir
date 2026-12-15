@@ -180,6 +180,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 		const { text, diagnostics } = emitThroughPin('src/portable/project.ts', input);
 		if (text === undefined) throw new Error(JSON.stringify(diagnostics.slice(0, 3)));
 		writeFileSync(join(dir, 'python-reader.ts'), text);
+		if (process.env.KEEP_EMITTED !== undefined) writeFileSync(join(process.env.KEEP_EMITTED, 'python-project.ts'), text);
 		const { project } = (await import(join(dir, 'python-reader.ts'))) as { project: (value: unknown, carried?: (node: { $type: number }, carry: unknown) => void) => unknown };
 		const sources = [...GETTER_CASES, ...loadCorpusEntries('python').map((entry) => entry.source)];
 		const report = { files: 0, same: 0, kinds: new Map<string, number>() };

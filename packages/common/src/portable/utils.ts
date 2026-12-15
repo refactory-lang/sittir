@@ -2,4 +2,4 @@ export { decimalSpelling, integerSpelling, integerValue, type DecimalSpelling, t
 export { entriesHolding, literalValueIs, spelledValueIs } from './facts.ts';
 export { noFormBuildsError } from './build.ts';
 export type { PlanItems } from '../query-holds.ts';
-export { blockedBy, erredIn, accessedValues, anchoredValues, asList, closerTexts, decimalFrom, delimitersOf, erred, factAt, floatFrom, integerFrom, joinedText, isNode, keywordItems, kept, leafText, mapped, nodeText, oneOf, opened, PresentKeyword, presentItems, presentValue, sameText, slotValue, spelledText, spelledToken, storedRead, storedValues, templated, textsOf, unclaimed, valueKinds, valueText, withHeld } from './project-values.ts';
+export { blockedBy, erredIn, markErred, takeErred, accessedValues, anchoredValues, asList, closerTexts, decimalFrom, delimitersOf, erred, factAt, floatFrom, integerFrom, joinedText, isNode, keywordItems, kept, leafText, mapped, nodeText, oneOf, opened, PresentKeyword, presentItems, presentValue, sameText, slotValue, spelledText, spelledToken, storedRead, storedValues, templated, textsOf, unclaimed, valueKinds, valueText, withHeld } from './project-values.ts';

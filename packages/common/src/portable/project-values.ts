@@ -142,6 +142,19 @@ export const erred = (node: { readonly $type: number }): boolean => {
 	return holdsError(sidesOf(node) ?? {}) || (unitSidesOf(node) ?? []).some(holdsError) || (errors !== undefined && holdsMissing(node, errors));
 };
 
+let erredTouch = false;
+
+export const markErred = <T>(held: T): T => {
+	erredTouch = true;
+	return held;
+};
+
+export const takeErred = (): boolean => {
+	const held = erredTouch;
+	erredTouch = false;
+	return held;
+};
+
 export const erredIn = (touched: readonly unknown[]): boolean => touched.some((item) => (Array.isArray(item) ? erredIn(item) : hasKind(item) && erred(item)));
 
 export const withHeld = (

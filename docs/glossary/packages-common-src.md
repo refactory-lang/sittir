@@ -2286,3 +2286,11 @@ Why a node cannot be read at all: it, or a token it holds, carries verbatim text
 ### `packages/common/src/portable/project-values.ts::closerTexts`
 
 The texts of the content tokens among a node's items, in order, as spelled by each token kind's content facet; empty text is left out and a token with no readable facet gives `undefined`.
+
+### `packages/common/src/portable/project-values.ts::markErred`
+
+Records that a read touched an erred node, and returns the value it was given. The flag lives until `takeErred` reads it, which an arm does right after its route reads and before it reads any child.
+
+### `packages/common/src/portable/project-values.ts::takeErred`
+
+Whether a node was marked erred since the last take; the flag is cleared.

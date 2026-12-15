@@ -52,9 +52,19 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 	};
 
 	const rowsByKind = Object.entries(input.querySlots).map(([kind, rows]) => [Number(kind), rows] as const);
-	const rowOf = (kind: number, accessor: string) => input.querySlots[kind]?.find(([name]) => name === accessor);
+	let rootFacts: string[] | undefined;
+	let rootKindNow = -1;
+	const rowOf = (kind: number, accessor: string) => {
+		const found = input.querySlots[kind]?.find(([name]) => name === accessor);
+		if (rootFacts !== undefined && kind === rootKindNow) rootFacts.push(`row:${accessor}:${found?.[3]}:${input.hoisted[kind]?.includes(accessor)}`);
+		return found;
+	};
 	const kindsReading = (accessor: string): readonly number[] => rowsByKind.flatMap(([kind, rows]) => (rows.some(([name]) => name === accessor) ? [kind] : [])).sort((a, b) => a - b);
-	const single = (kind: number, accessor: string): boolean => input.single[kind]?.includes(accessor) === true;
+	const single = (kind: number, accessor: string): boolean => {
+		const held = input.single[kind]?.includes(accessor) === true;
+		if (rootFacts !== undefined && kind === rootKindNow) rootFacts.push(`single:${accessor}:${held}`);
+		return held;
+	};
 
 	let natives = false;
 	const directRead = (at: string, kind: number, accessor: string): Primary => {
@@ -435,6 +445,8 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 	};
 	const readItem = (held: Expression, mode: number, route?: PortableSlotRoute) => call(id('read'), held, id('carried'), num(mode), ...(route === undefined ? [] : foldOf(route)));
 
+	const routeFunctions = new Map<string, string>();
+	const routeStatements: Statement[] = [];
 	const diagnostics: EmitDiagnostic[] = [];
 	const readFacts = ({ arm, ...rest }: ProjectionArm): string => {
 		const { builder: _builder, mounted: _mounted, holders: _holders, ...read } = arm;
@@ -565,82 +577,132 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 				return;
 			}
 		}
-		const touched: string[] = [];
-		const opening: (readonly [string, readonly number[]])[] = [];
-		const lasts = new Map<string, string>();
+		const allNames = [...new Set(routes.map((route) => route.name))];
 		const routeMembers: Parameters<B['object']> = [];
 		const absent: Operand[] = [];
-		const names = [...new Set(routes.map((route) => route.name))];
-		const owned = new Map(names.map((name) => [name, routes.filter((route) => route.name === name).sort((a, b) => b.steps.length - a.steps.length)] as const));
-		const gated = names.filter((name) => owned.get(name)!.some((route) => route.requires !== undefined));
-		const candidateOf = (name: string, i: number): Expression => {
-			const route = owned.get(name)![i]!;
-			const { statements, last, through } = hopsOf(route, 'node', arm.kind, `${name}${i}`);
-			body.push(...statements);
-			touched.push(...through);
-			lasts.set(`${name}${i}`, last);
-			const reads = route.reads;
-			const admits = (held: Expression) => some(call(value('valueKinds'), held), kindIn(id('kind'), reads!), 'kind');
-			const filtered = reads === undefined ? id(last) : call(dot(call(value('asList'), id(last)), 'filter'), lambda(or([admits(id('at')), admits(call(seatOf(route), id('at')))]), 'at'));
-			const present = call(value('presentValue'), filtered);
-			return route.emptyContainer === true ? ternary(and([call(dot(id('Array'), 'isArray'), filtered), binary(dot(filtered, 'length'), '===', num(0))]), t.array(), present) : present;
-		};
-		const defined = (id_: string) => binary(id(id_), '!==', id('undefined'));
-		const candidates = new Map(names.map((name) => [name, owned.get(name)!.map((_, i) => candidateOf(name, i))] as const));
-		for (const name of names)
-			owned.get(name)!.forEach((route, i) => {
-				const { direct, chains, refined } = openingOf(route);
-				const heads = chains.length === 0 ? [] : openedBy(chains, direct, refined).map(([kind]) => kind);
-				if (heads.length > 0) opening.push([`${name}${i}`, heads]);
-			});
-		const choosers = new Map<string, (held: (i: number) => string) => Expression>();
-		const several = names.filter((name) => owned.get(name)!.length > 1);
-		if (gated.length > 0 || several.length > 0) {
-			const heldAt = (name: string, round: number): Operand => (candidates.has(name) ? id(gated.includes(name) ? `${name}_has${round}` : `${name}_has0`) : t.false);
-			const met = (name: string, i: number, round: number): Operand => and((owned.get(name)![i]!.requires ?? []).map((group) => paren(or(group.map((member) => heldAt(member, round))))));
-			names.forEach((name) => candidates.get(name)!.forEach((expression, i) => body.push(constant(`${name}_c${i}`, expression))));
-			names.forEach((name) => body.push(constant(`${name}_has0`, or(candidates.get(name)!.map((_, i) => defined(`${name}_c${i}`))))));
-			for (const name of several) {
-				owned.get(name)!.forEach((route, i) => {
-					const kinds = [...new Set(route.seats.flatMap((seat) => seat.kinds))];
-					const leafed = route.seats.some((seat) => seat.kinds.length === 0 && seat.leaf !== undefined);
-					const fits = [call(dot(id('Array'), 'isArray'), id(`${name}_c${i}`)), ...(kinds.length === 0 ? [] : [some(call(value('valueKinds'), call(seatOf(route), id(`${name}_c${i}`))), kindIn(id('kind'), kinds), 'kind')]), ...(leafed ? [binary(call(value('nodeText'), id(`${name}_c${i}`)), '!==', id('undefined'))] : [])];
-					body.push(constant(`${name}_f${i}`, and([defined(`${name}_c${i}`), paren(or(fits))])));
-				});
-			}
-			for (let round = 1; round <= gated.length; round++)
-				for (const name of gated) body.push(constant(`${name}_has${round}`, or(candidates.get(name)!.map((_, i) => paren(and([defined(`${name}_c${i}`), met(name, i, round - 1)]))))));
-			for (const name of names) {
-				const count = candidates.get(name)!.length;
-				const passes = [...(several.includes(name) ? [true] : []), false].flatMap((fitted) => Array.from({ length: count }, (_, i) => [fitted, i] as const));
-				const choose = (held: (i: number) => string) =>
-					passes.reduceRight<Expression>(
-						(otherwise, [fitted, i]) => ternary(and([defined(`${name}_c${i}`), ...(fitted ? [id(`${name}_f${i}`)] : []), ...(owned.get(name)![i]!.requires === undefined ? [] : [met(name, i, gated.length)])]), id(held(i)), otherwise),
-						id('undefined')
-					);
-				choosers.set(name, choose);
-				body.push(constant(`${name}_value`, choose((i) => `${name}_c${i}`)));
-			}
-		} else for (const name of names) body.push(constant(`${name}_value`, candidates.get(name)![0]!));
-		for (const name of names) {
-			const own = owned.get(name)!;
-			const mode = modeOf(own[0]!);
-			absent.push(binary(id(`${name}_value`), '===', id('undefined')));
-			const listed = own[0]!.list ?? own[0]!.multiple;
-			const apart = own.some((route) => route.emptyContainer === true);
-			const seatedOf = (route: PortableSlotRoute, from: string): Expression => {
-				const wholly = call(value('slotValue'), id(from), seatOf(route), (route.list ?? route.multiple) ? t.true : t.false, route.list === false ? t.false : t.true, route.seats.some((held) => held.many === true && held.within === undefined) ? t.true : t.false);
-				return ternary(binary(id(from), '===', id('undefined')), id('undefined'), apart ? ternary(and([call(dot(id('Array'), 'isArray'), id(from)), binary(dot(id(from), 'length'), '===', num(0))]), id(from), wholly) : wholly);
+		const section = (names: readonly string[], body: Statement[], routeMembers: Parameters<B['object']>, absent: Operand[], inlined: boolean) => {
+			const touched: string[] = [];
+			const opening: (readonly [string, readonly number[]])[] = [];
+			const lasts = new Map<string, string>();
+			const owned = new Map(names.map((name) => [name, routes.filter((route) => route.name === name).sort((a, b) => b.steps.length - a.steps.length)] as const));
+			const gated = names.filter((name) => owned.get(name)!.some((route) => route.requires !== undefined));
+			const candidateOf = (name: string, i: number): Expression => {
+				const route = owned.get(name)![i]!;
+				const { statements, last, through } = hopsOf(route, 'node', arm.kind, `${name}${i}`);
+				body.push(...statements);
+				touched.push(...through);
+				lasts.set(`${name}${i}`, last);
+				const reads = route.reads;
+				const admits = (held: Expression) => some(call(value('valueKinds'), held), kindIn(id('kind'), reads!), 'kind');
+				const filtered = reads === undefined ? id(last) : call(dot(call(value('asList'), id(last)), 'filter'), lambda(or([admits(id('at')), admits(call(seatOf(route), id('at')))]), 'at'));
+				const present = call(value('presentValue'), filtered);
+				return route.emptyContainer === true ? ternary(and([call(dot(id('Array'), 'isArray'), filtered), binary(dot(filtered, 'length'), '===', num(0))]), t.array(), present) : present;
 			};
-			if (own.length > 1) {
-				own.forEach((route, i) => body.push(constant(`${name}_s${i}`, seatedOf(route, `${name}_c${i}`))));
-				body.push(constant(`${name}_seated`, choosers.get(name)!((i) => `${name}_s${i}`)));
-			} else body.push(constant(`${name}_seated`, seatedOf(own[0]!, `${name}_value`)));
-			routeMembers.push(
-				listed && !apart
-					? pair(name, ternary(binary(id(`${name}_seated`), '===', id('undefined')), t.array(), readItem(id(`${name}_seated`), mode, own[0])))
-					: optional(name, `${name}_seated`, readItem(id(`${name}_seated`), mode, own[0]))
-			);
+			const defined = (id_: string) => binary(id(id_), '!==', id('undefined'));
+			const candidates = new Map(names.map((name) => [name, owned.get(name)!.map((_, i) => candidateOf(name, i))] as const));
+			for (const name of names)
+				owned.get(name)!.forEach((route, i) => {
+					const { direct, chains, refined } = openingOf(route);
+					const heads = chains.length === 0 ? [] : openedBy(chains, direct, refined).map(([kind]) => kind);
+					if (heads.length > 0) opening.push([`${name}${i}`, heads]);
+				});
+			const choosers = new Map<string, (held: (i: number) => string) => Expression>();
+			const several = names.filter((name) => owned.get(name)!.length > 1);
+			if (gated.length > 0 || several.length > 0) {
+				const heldAt = (name: string, round: number): Operand => (candidates.has(name) ? id(gated.includes(name) ? `${name}_has${round}` : `${name}_has0`) : t.false);
+				const met = (name: string, i: number, round: number): Operand => and((owned.get(name)![i]!.requires ?? []).map((group) => paren(or(group.map((member) => heldAt(member, round))))));
+				names.forEach((name) => candidates.get(name)!.forEach((expression, i) => body.push(constant(`${name}_c${i}`, expression))));
+				names.forEach((name) => body.push(constant(`${name}_has0`, or(candidates.get(name)!.map((_, i) => defined(`${name}_c${i}`))))));
+				for (const name of several) {
+					owned.get(name)!.forEach((route, i) => {
+						const kinds = [...new Set(route.seats.flatMap((seat) => seat.kinds))];
+						const leafed = route.seats.some((seat) => seat.kinds.length === 0 && seat.leaf !== undefined);
+						const fits = [call(dot(id('Array'), 'isArray'), id(`${name}_c${i}`)), ...(kinds.length === 0 ? [] : [some(call(value('valueKinds'), call(seatOf(route), id(`${name}_c${i}`))), kindIn(id('kind'), kinds), 'kind')]), ...(leafed ? [binary(call(value('nodeText'), id(`${name}_c${i}`)), '!==', id('undefined'))] : [])];
+						body.push(constant(`${name}_f${i}`, and([defined(`${name}_c${i}`), paren(or(fits))])));
+					});
+				}
+				for (let round = 1; round <= gated.length; round++)
+					for (const name of gated) body.push(constant(`${name}_has${round}`, or(candidates.get(name)!.map((_, i) => paren(and([defined(`${name}_c${i}`), met(name, i, round - 1)]))))));
+				for (const name of names) {
+					const count = candidates.get(name)!.length;
+					const passes = [...(several.includes(name) ? [true] : []), false].flatMap((fitted) => Array.from({ length: count }, (_, i) => [fitted, i] as const));
+					const choose = (held: (i: number) => Expression) =>
+						passes.reduceRight<Expression>(
+							(otherwise, [fitted, i]) => ternary(and([defined(`${name}_c${i}`), ...(fitted ? [id(`${name}_f${i}`)] : []), ...(owned.get(name)![i]!.requires === undefined ? [] : [met(name, i, gated.length)])]), held(i), otherwise),
+							id('undefined')
+						);
+					choosers.set(name, choose);
+					if (inlined || owned.get(name)!.length === 1) body.push(constant(`${name}_value`, choose((i) => id(`${name}_c${i}`))));
+				}
+			} else for (const name of names) body.push(constant(`${name}_value`, candidates.get(name)![0]!));
+			for (const name of names) {
+				const own = owned.get(name)!;
+				const mode = modeOf(own[0]!);
+				if (inlined || own.length === 1) absent.push(binary(id(`${name}_value`), '===', id('undefined')));
+				const listed = own[0]!.list ?? own[0]!.multiple;
+				const apart = own.some((route) => route.emptyContainer === true);
+				const seatedOf = (route: PortableSlotRoute, from: string): Expression => {
+					const wholly = call(value('slotValue'), id(from), seatOf(route), (route.list ?? route.multiple) ? t.true : t.false, route.list === false ? t.false : t.true, route.seats.some((held) => held.many === true && held.within === undefined) ? t.true : t.false);
+					return ternary(binary(id(from), '===', id('undefined')), id('undefined'), apart ? ternary(and([call(dot(id('Array'), 'isArray'), id(from)), binary(dot(id(from), 'length'), '===', num(0))]), id(from), wholly) : wholly);
+				};
+				if (own.length > 1) {
+					if (inlined) {
+						own.forEach((route, i) => body.push(constant(`${name}_s${i}`, seatedOf(route, `${name}_c${i}`))));
+						body.push(constant(`${name}_seated`, choosers.get(name)!((i) => id(`${name}_s${i}`))));
+					} else {
+						body.push(constant(`${name}_at`, choosers.get(name)!((i) => num(i))));
+						body.push(constant(`${name}_seated`, own.reduceRight<Expression>((otherwise, route, i) => ternary(binary(id(`${name}_at`), '===', num(i)), seatedOf(route, `${name}_c${i}`), otherwise), id('undefined'))));
+					}
+				} else body.push(constant(`${name}_seated`, seatedOf(own[0]!, `${name}_value`)));
+				routeMembers.push(
+					listed && !apart
+						? pair(name, ternary(binary(id(`${name}_seated`), '===', id('undefined')), t.array(), readItem(id(`${name}_seated`), mode, own[0])))
+						: optional(name, `${name}_seated`, readItem(id(`${name}_seated`), mode, own[0]))
+				);
+			}
+			return { touched, opening, lasts };
+		};
+		const heldOwners = (name: string) => routes.filter((route) => route.name === name);
+		const erredCheck = (found: { readonly touched: readonly string[]; readonly opening: readonly (readonly [string, readonly number[]])[]; readonly lasts: ReadonlyMap<string, string> }, extra: readonly Expression[] = []): Expression => {
+			const heads = found.opening.map(([key, kinds]) => call(dot(call(value('asList'), id(found.lasts.get(key)!)), 'filter'), lambda(some(call(value('valueKinds'), id('at')), kindIn(id('kind'), kinds), 'kind'), 'at')));
+			return call(value('erredIn'), t.array(...extra, ...found.touched.map(id), ...heads));
+		};
+		const inline = built.scalar !== undefined || routes.some((route) => route.requires !== undefined);
+		let touchedBy: ReturnType<typeof section> | undefined;
+		let erredHere = false;
+		if (inline) touchedBy = section(allNames, body, routeMembers, absent, true);
+		else {
+			for (const name of allNames) {
+				rootFacts = [];
+				rootKindNow = arm.kind;
+				const fnBody: Statement[] = [];
+				scoped(fnBody, () => {
+					const unit = section([name], fnBody, [], [], false);
+					if (unit.touched.length > 0 || unit.opening.length > 0) fnBody.push(when(erredCheck(unit), ret(call(value('markErred'), id(`${name}_seated`)))));
+					fnBody.push(ret(id(`${name}_seated`)));
+				});
+				const key = JSON.stringify([heldOwners(name), rootFacts]);
+				rootFacts = undefined;
+				let fn = routeFunctions.get(key);
+				if (fn === undefined) {
+					fn = `route${routeFunctions.size}`;
+					routeFunctions.set(key, fn);
+					routeStatements.push(constant(fn, lambda(block(...fnBody), 'node')));
+				}
+				body.push(constant(`${name}_seated`, call(id(fn), id('node'))));
+				const own = heldOwners(name).sort((a, b) => b.steps.length - a.steps.length);
+				const listed = own[0]!.list ?? own[0]!.multiple;
+				const apart = own.some((route) => route.emptyContainer === true);
+				routeMembers.push(
+					listed && !apart
+						? pair(name, ternary(binary(id(`${name}_seated`), '===', id('undefined')), t.array(), readItem(id(`${name}_seated`), modeOf(own[0]!), own[0])))
+						: optional(name, `${name}_seated`, readItem(id(`${name}_seated`), modeOf(own[0]!), own[0]))
+				);
+			}
+			if (allNames.length > 0) {
+				body.push(constant('erredHere', call(value('takeErred'))));
+				erredHere = true;
+			}
 		}
 		if (built.scalar !== undefined) {
 			const digits = built.digits;
@@ -675,9 +737,10 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			body.push(constant('unreadable', t.array(...unbuilt.map((flag) => spread(paren(ternary(setBy(flag), strings([flag]), t.array())))))));
 			body.push(when(binary(dot(id('unreadable'), 'length'), '>', num(0)), ret(keep(object(pair('reason', str('flags')), pair('flags', id('unreadable')))))));
 		}
-		body.push(constant('flags', t.array(...arm.readable.filter((flag) => flagNames.includes(flag)).map((flag) => spread(paren(ternary(setBy(flag), strings([flag]), t.array())))))));
+		const flagged = arm.readable.filter((flag) => flagNames.includes(flag));
+		if (flagged.length > 0) body.push(constant('flags', t.array(...flagged.map((flag) => spread(paren(ternary(setBy(flag), strings([flag]), t.array())))))));
 		const members: Parameters<B['object']> = [pair('$path', str(arm.path))];
-		members.push(spread(paren(ternary(binary(dot(id('flags'), 'length'), '===', num(0)), object(), object(pair('$flags', id('flags')))))));
+		if (flagged.length > 0) members.push(spread(paren(ternary(binary(dot(id('flags'), 'length'), '===', num(0)), object(), object(pair('$flags', id('flags')))))));
 		if (arm.facts.length > 0) members.push(spread(paren(ternary(placedFlags, object(), object(pair('$at', dot(id('placed'), 'at')))))));
 		if (built.scalar !== undefined) members.push(pair('$value', id('scalar')));
 		for (const name of built.when.flatMap((test) => ('empty' in test ? test.empty : []))) members.push(pair(name, t.array()));
@@ -696,8 +759,11 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 				)
 			)
 		);
-		const heads = opening.map(([key, kinds]) => call(dot(call(value('asList'), id(lasts.get(key)!)), 'filter'), lambda(some(call(value('valueKinds'), id('at')), kindIn(id('kind'), kinds), 'kind'), 'at')));
-		body.push(when(call(value('erredIn'), t.array(id('node'), ...touched.map(id), ...heads)), ret(keep(reason('error')))));
+		if (erredHere || touchedBy !== undefined) body.push(when(erredHere ? id('erredHere') : erredCheck(touchedBy!), ret(keep(reason('error')))));
+		if (!input.containers.some((container) => container.held.length > 0 && container.kinds.includes(arm.kind))) {
+			body.push(ret(id(`structure${templates.length}`)));
+			return;
+		}
 		body.push(ret(call(value('withHeld'), id(`structure${templates.length}`), id('held'), ternary(placedFlags, id('undefined'), dot(id('placed'), 'taken')), lambda(readItem(id('item'), 1), 'item'))));
 	}
 
@@ -718,7 +784,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 				ret(
 					ternary(
 						and([call(value('isNode'), element), kindIn(dot(element, '$type'), container.kinds)]),
-						call(id('readNode'), element, id('node'), t.array(...held), id('carried'), num(1)),
+						ternary(call(value('erred'), element), call(value('kept'), element, reason('error'), id('carried')), call(id('readNode'), element, id('node'), t.array(...held), id('carried'), num(1))),
 						call(value('unclaimed'), id('node'), id('carried'), binary(id('mode'), '===', num(2)))
 					)
 				)
@@ -865,5 +931,5 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		source: str(input.imports.values)
 	});
 	const importNatives = natives ? [t.importStatement.clauseFrom({ importClause: t.importClause(t.namedImports(t.importSpecifier.name({ name: 'nativeSlots' }))), source: str(input.imports.natives) })] : [];
-	return { root: t.program({ statements: [importValues.$trivia.leading(header), ...importNatives, fixedTextFunction, ...kindSetFunctions, ...foldFunctions, readOnlyTokens, ...readerFunctions, ...openerFunctions, ...seatStatements, ...pathFunctions, pathOf, ...placedFunctions, ...armFunctions, ...kindFunctions, ...containerFunctions, readNode, readId, readAny, project] }), diagnostics };
+	return { root: t.program({ statements: [importValues.$trivia.leading(header), ...importNatives, fixedTextFunction, ...kindSetFunctions, ...foldFunctions, readOnlyTokens, ...routeStatements, ...readerFunctions, ...openerFunctions, ...seatStatements, ...pathFunctions, pathOf, ...placedFunctions, ...armFunctions, ...kindFunctions, ...containerFunctions, readNode, readId, readAny, project] }), diagnostics };
 }
