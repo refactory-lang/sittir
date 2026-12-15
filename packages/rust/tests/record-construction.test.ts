@@ -359,6 +359,29 @@ describe('record construction', () => {
 		]);
 	});
 
+	it("reads a holder's facts once for a list of its leaves placed in one record", async () => {
+		using rs = await rust.createEngine();
+		const root = rs.parse('const A: [u8; 3] = [/* c */ a, /* d */ b, e];\n');
+		const items = [...(root.statements()[0] as unknown as { value(): { elements(): Iterable<object> } }).value().elements()];
+		const { arena } = arenaRefOf(rs.build.block())!;
+		const holder = (coordinateOf(items[0] as never) as unknown as { readonly $node: number }).$node;
+		const kindAt = vi.spyOn(arena, 'kindAt');
+		const list = rs.build.arrayExpressionList({ elements: [...items].reverse() as never });
+		expect(kindAt.mock.calls.filter(([at]) => at === holder)).toHaveLength(1);
+		kindAt.mockRestore();
+		expect((list as unknown as { $render(): string }).$render().replace(/\s/g, '')).toBe('[e,/*d*/b,/*c*/a]');
+	});
+
+	it('places leaves of two holders interleaved in one list with each leaf its own sides', async () => {
+		using rs = await rust.createEngine();
+		const elements = (source: string) =>
+			[...(rs.parse(source).statements()[0] as unknown as { value(): { elements(): Iterable<object> } }).value().elements()];
+		const [a, b, c] = elements('const A: [u8; 3] = [/* a */ a, b, /* c */ c];\n');
+		const [x, y, z] = elements('const B: [u8; 3] = [x, /* y */ y, /* z */ z];\n');
+		const list = rs.build.arrayExpressionList({ elements: [z, a, y, b, x, c] as never });
+		expect((list as unknown as { $render(): string }).$render().replace(/\s/g, '')).toBe('[/*z*/z,/*a*/a,/*y*/y,b,x,/*c*/c]');
+	});
+
 	it("keeps the read's source a TextRef of another kind names alive after the read's release", async () => {
 		using rs = await rust.createEngine();
 		const root = rs.parse('fn f() {}\n');

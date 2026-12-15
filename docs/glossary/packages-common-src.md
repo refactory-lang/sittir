@@ -1531,6 +1531,10 @@ Claims `size` units for one entry. A shared entry goes in the open chunk while i
 
 Places a list's run: its length word, then one cell per item, held by the one list cell that names it. A run of `CellFormat.longRunWords` words or more takes a chunk of its own (`Chunks.alloc` with `own`). Rebuilding a list writes a whole new run while the items it names live on, so a long run sharing a chunk with them would keep that chunk, and every superseded run in it, until each of them was rebuilt. Native's writer applies the same rule to the runs it builds (`BuiltWriter::run`). A read's runs stay in its read chunks.
 
+### `packages/common/src/built-arena.ts::Arena::placingLeaves`
+
+Runs `place`, and while it runs, `leafTextRef` keeps what it read of the last holder it placed a leaf from: its side-rows head, own site, read, kind, replaced ranges, the place and list run of the cell it read, and the index of the site row it last found. A leaf of the same holder reads them from there, and a leaf of another holder replaces them. `storeList` places a list's items inside it. Nothing it runs writes to a read's record, so what it keeps can't go stale. A call to `leafTextRef` outside it reads everything afresh, so a side written between two separate calls is seen. Nested calls keep the facts until the outermost returns.
+
 ### `packages/common/src/built-arena.ts::Arena::leafTextRef`
 
 Names a read's node placed in a built record by a `TextRef`, the one its holder's cell names: the leaf at the node's site, or, for a record named with no site at a kind not its own, the record's own node at the site its side record gives it (`#ownSite`). Placed at a kind other than that `TextRef`'s, the node gets a `TextRef` of the placed kind over the same slice: the cell's words with the head's kind replaced (`#retypedTextRef`), written beside the builders' `TextRef`s. That `TextRef` chunk takes one count of the read's source string chunk the first time it names an entry there (`#countEntry`), as native's `write_text_ref` does and native's chunk free gives back (`named_strings`), so the source outlives the read. It takes one count of the `TextRef` chunk for the built cell, as any built cell naming a `TextRef` does, and nothing keeps the read's holder record. It refuses an item a node's name cannot give (`leafItemPastNames`; `storeList` refuses one before it writes the list), a record named with no site whose side record names no own node, and a site whose cell names no text.
@@ -2119,9 +2123,13 @@ The row the side record at an address holds for one site, found by the site's ke
 
 The fields of a side record of rows before its sites (`next`, the record under the rows, and its own node's leading, trailing and inner rows) and where its sites start and how many it keeps; `undefined` for no side record, or one that holds no rows. Decoding the head reads only those words, so a caller that needs several of a record's facts (the record under its rows, a site's row) decodes it once and reads each from the head.
 
+### `packages/common/src/record-cell.ts::siteIndexIn`
+
+The index of the site whose key is `key` among a decoded head's sites, which it keeps in key order; −1 for none. Given `near`, an index found before, it first tries that site and the sites on either side of it, then binary-searches. A run of leaves placed from one holder in order, forwards or backwards, finds each leaf's rows next to the last one's, so `Arena.leafTextRef` passes the index it last found during `placingLeaves`.
+
 ### `packages/common/src/record-cell.ts::siteRowIn`
 
-The row for the site whose key is `key`, by binary search over the sites of a decoded head (`sideRowsHead`); `undefined` for none. `sideSiteRow` is the same search over the head it decodes. `Arena.leafTextRef` decodes a holder's head once per leaf and finds both of the leaf's sides with it.
+The row for the site whose key is `key` among the sites of a decoded head (`sideRowsHead`), found by `siteIndexIn`; `undefined` for none. `sideSiteRow` is the same search over the head it decodes.
 
 ### `packages/common/src/record-cell.ts::SideRowsHead`
 
