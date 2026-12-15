@@ -270,6 +270,10 @@ export const carry = (found: unknown, item: unknown, setsOf: (item: unknown, ele
 	return Array.isArray(found) ? found.map(one) : found === undefined ? undefined : one(found);
 };
 
+export const refused = (path: string, kind: number, missing: string): never => {
+	throw new Error(`portable projection: ${path} at kind ${kind} has no generated read (${missing})`);
+};
+
 export const closerTexts = (items: readonly unknown[], closers: Readonly<Record<number, string>>): readonly (string | undefined)[] =>
 	items.flatMap((item) => {
 		if (!hasKind(item)) return [];

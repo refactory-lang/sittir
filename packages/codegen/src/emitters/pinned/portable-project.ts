@@ -602,7 +602,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		const body: Statement[] = [];
 		if (missing.length > 0) {
 			diagnostics.push({ code: 'portable-emit-ungenerated-read', module: 'src/portable/project.ts', path: arm.path, message: `${arm.path} at kind ${arm.kind} has ${missing.join(', ')}, which the reader doesn't generate yet` });
-			body.push(ret(keep(reason('unclaimed'))));
+			body.push(ret(call(value('refused'), str(arm.path), num(arm.kind), str(missing.join(', ')))));
 		} else scoped(body, () => compileArm(arm, body));
 		armFunctions.push(constant(armNameOf(arm), lambda(block(...body), 'node', 'held', 'placed', 'carried', 'mode', 'extra')));
 	}

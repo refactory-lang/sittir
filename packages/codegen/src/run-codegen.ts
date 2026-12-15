@@ -6,7 +6,8 @@ import { OXFMT_EFFECTIVE_CONFIG } from './oxfmt-config.ts';
 
 import { validateRenderableFromNodeMap, formatRenderableReport } from './validate/renderable.ts';
 
-import { compileForGeneration, generate } from './generate.ts';
+import { compileForGeneration, emitGenerated, generate } from './generate.ts';
+import { projectionInputOf } from './emitters/projection-input.ts';
 import { surfaceCompilation, surfaceDiagnosis } from './emitters/surface/diagnostics.ts';
 import { JOIN_SEAMS_FILE } from './compiler/model/join-seams/file.ts';
 import type { Compilation } from './compiler/compile.ts';
@@ -22,8 +23,8 @@ import { generateWithDerivedConflicts } from './transpile/conflict-driver.ts';
 import { assertGrammarRuntimeFloor } from './transpile/tree-sitter-cli.ts';
 import { renderModuleSrcDir } from './emitters/render-module-paths.ts';
 import { manifestPath, recordNativeBuild, recordedGeneration, sourceFingerprint, writeManifestForGrammar, type SourceFingerprint } from './scripts/generated-manifest.ts';
-import { REPO_ROOT, PORTABLE_FITS_TEST, PORTABLE_SURFACE_FILE, grammarPackage, isGrammar, nativeCrateDir, parserNameOf, sittirDirOf, type GrammarPackage } from './grammars.ts';
-import { GRAMMAR_ENTRY, NODE_MODEL_FILE, PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE, PORTABLE_TABLE_FILE, PORTABLE_NODE_MODEL_FILE, nativeCrateRelDir } from '@sittir/model/grammars';
+import { REPO_ROOT, PORTABLE_FITS_TEST, PORTABLE_SURFACE_FILE, grammarPackage, moduleSpecifier, isGrammar, nativeCrateDir, parserNameOf, sittirDirOf, type GrammarPackage } from './grammars.ts';
+import { GRAMMAR_ENTRY, NODE_MODEL_FILE, PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE, PORTABLE_PROJECT_FILE, PORTABLE_TABLE_FILE, PORTABLE_NODE_MODEL_FILE, nativeCrateRelDir } from '@sittir/model/grammars';
 import { conflictResolutionsPath } from './transpile/conflict-resolutions-file.ts';
 import { nativeCrateFiles } from './emitters/native-crate.ts';
 import type { NodeMap } from './compiler/types.ts';
@@ -393,9 +394,22 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 	else await writeFile(join(outDir, PORTABLE_TABLE_FILE), result.portableTable);
 	if (result.portableBuild === undefined) rmSync(join(outDir, PORTABLE_BUILD_FILE), { force: true });
 	else await writeFile(join(outDir, PORTABLE_BUILD_FILE), result.portableBuild);
+	const projectFile = join(outDir, PORTABLE_PROJECT_FILE);
+	const projectionDiagnostics: GrammarDiagnostic[] = [];
+	if (result.portableTable === undefined || result.portable === undefined) rmSync(projectFile, { force: true });
+	else {
+		const projection = await emitGenerated(grammar, {
+			module: 'src/portable/project.ts',
+			file: relative(REPO_ROOT, projectFile),
+			input: await projectionInputOf(grammar, outDir, sittirDir, moduleSpecifier(PORTABLE_PROJECT_FILE, 'wrap.ts'))
+		});
+		await writeFile(projectFile, projection.text);
+		for (const diagnostic of projection.diagnostics)
+			projectionDiagnostics.push({ scope: 'grammar', grammar, code: diagnostic.code, severity: 'warning', canProceed: true, message: `${diagnostic.path ?? diagnostic.module}: ${diagnostic.message}` });
+	}
 	await writePortableTyped(sittirDir, result.portableTyped);
 	if (result.portableBuild === undefined) rmSync(join(sittirDir, PORTABLE_BUILD_TSCONFIG), { force: true });
-	const emitDiagnostics = [...result.emitDiagnostics, ...(result.portableBuild === undefined ? [] : await portableBuildTypeDiagnostics(grammar, sittirDir, join(outDir, PORTABLE_BUILD_FILE)))];
+	const emitDiagnostics = [...result.emitDiagnostics, ...projectionDiagnostics, ...(result.portableBuild === undefined ? [] : await portableBuildTypeDiagnostics(grammar, sittirDir, join(outDir, PORTABLE_BUILD_FILE)))];
 	if (emitDiagnostics.length > 0) {
 		writeDiagnostics(emitDiagnostics, formatGrammarDiagnostics);
 		recordEmitDiagnostics(emitDiagnostics);

@@ -3011,5 +3011,13 @@
     "severity": "warning",
     "canProceed": true,
     "message": "type.object: fieldDeclarationList has no exact set"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "go",
+    "code": "portable-emit-ungenerated-read",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "literal.character: literal.character at kind 108 has a carried node, which the reader doesn't generate yet"
   }
 ]
