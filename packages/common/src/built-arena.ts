@@ -1276,13 +1276,34 @@ export class Arena {
 			if (old !== 0 && old !== row) this.drop(old >>> 2, this.format.held.run);
 			return;
 		}
+		const room = (count: number): number => 2 ** Math.ceil(Math.log2(Math.max(count, 1)));
+		if (at < 0 && len > 0 && len < room(len) && this.#countOf(list >>> 2) === 1) {
+			const row = this.#placeRowOver(undefined, cells);
+			const data = this.#chunk(run, room(len) * entryWords);
+			let low = 0;
+			let high = len;
+			while (low < high) {
+				const middle = (low + high) >>> 1;
+				const word = first + middle * entryWords;
+				if (offset < data[word + 2]! || (offset === data[word + 2]! && (node < data[word]! || (node === data[word]! && keyWord < data[word + 1]!)))) high = middle;
+				else low = middle + 1;
+			}
+			const word = first + low * entryWords;
+			data.copyWithin(word + entryWords, word, first + len * entryWords);
+			data[word] = node;
+			data[word + 1] = keyWord;
+			data[word + 2] = offset;
+			data[word + 3] = row;
+			data[first - 1] = len + 1;
+			return;
+		}
 		for (let n = 0, data = ranges(); n < len; n++) {
 			const row = data[first + n * entryWords + 3]!;
 			if (n !== at && row !== 0) this.hold(row >>> 2);
 		}
 		const row = this.#placeRowOver(undefined, cells);
 		const count = len - (at >= 0 ? 1 : 0) + 1;
-		const place = this.#place(1 + count * entryWords, 1);
+		const place = this.#place(1 + room(count) * entryWords, 1);
 		const out = place.data;
 		const data = ranges();
 		let to = place.base;
