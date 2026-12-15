@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { inspect, isDeepStrictEqual } from 'node:util';
@@ -10,6 +10,8 @@ import { accessedValues, storedValues, valueText } from '@sittir/common/portable
 import { REPO_ROOT } from '@sittir/codegen/grammars';
 import { loadCorpusEntries } from '@sittir/codegen/corpus';
 import type { PortableBuildTable, PortableRows } from '@sittir/types';
+import type { NodeModelRecord } from '@sittir/model/node-model';
+import { resolvedModelNodes } from '../../codegen/src/bindings/input.ts';
 import { bootstrapDir, isBootstrapped } from '../../codegen/src/bootstrap/bootstrap.ts';
 import type { ProjectionEmitInput } from '../../codegen/src/emitters/inputs/portable-project.ts';
 import { emitThroughPin } from '../../codegen/src/emitters/pinned/__tests__/support.ts';
@@ -49,10 +51,24 @@ const armOf = (rows: PortableRows, table: PortableBuildTable): ProjectionEmitInp
 	};
 };
 
-const inputOf = (grammar: string, rows: PortableRows, arms: ProjectionEmitInput['arms'] = []): ProjectionEmitInput => ({
+const slotFactsOf = async (grammar: string, rows: PortableRows): Promise<Pick<ProjectionEmitInput, 'hoisted' | 'single'>> => {
+	using engine = await createEngine(await languageByName(grammar), { api: 'strict' });
+	const { nativeSlots } = (await import(join(REPO_ROOT, 'packages', grammar, 'src/wrap.ts'))) as { nativeSlots: Readonly<Record<number, object>> };
+	const record = JSON.parse(readFileSync(join(REPO_ROOT, 'packages', grammar, '.sittir/node-model.json5'), 'utf8')) as NodeModelRecord;
+	const nodes = new Map(resolvedModelNodes(record.nodes).map((node) => [node.kind, node]));
+	const single = Object.keys(rows.querySlots).map((kind) => {
+		const node = nodes.get(engine.trivia.kindName(Number(kind))!);
+		const slots = node !== undefined && 'slots' in node ? node.slots : [];
+		return [Number(kind), slots.flatMap((slot) => (slot.multiple ? [] : [slot.propertyName]))] as const;
+	});
+	return { hoisted: Object.fromEntries(Object.entries(nativeSlots).map(([kind, reads]) => [Number(kind), Object.keys(reads)])), single: Object.fromEntries(single) };
+};
+
+const inputOf = async (grammar: string, rows: PortableRows, arms: ProjectionEmitInput['arms'] = []): Promise<ProjectionEmitInput> => ({
+	...(await slotFactsOf(grammar, rows)),
 	arms,
 	grammar,
-	imports: { values: '@sittir/common/portable/utils' },
+	imports: { values: '@sittir/common/portable/utils', natives: join(REPO_ROOT, 'packages', grammar, 'src/wrap.ts') },
 	querySlots: rows.querySlots,
 	fixedText: rows.table.fixedText,
 	entries: Object.fromEntries(
@@ -101,7 +117,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 	for (const grammar of GRAMMARS)
 		it(`names the path the table's classifier names for every record of the ${grammar} corpus, walked through each slot's stored values`, async () => {
 			const rows = await rowsOf(grammar);
-			const { pathOf } = (await import(emitted(grammar, inputOf(grammar, rows)))) as { pathOf: (node: unknown) => string | undefined };
+			const { pathOf } = (await import(emitted(grammar, await inputOf(grammar, rows)))) as { pathOf: (node: unknown) => string | undefined };
 			const classify = classifierOf(rows);
 			for (const nodeStorage of ['object', 'arena'] as const) {
 				using engine = await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
@@ -125,7 +141,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 	it('reads the python getter as today, from the method and the definition that decorates it', async () => {
 		const rows = await rowsOf('python');
 		const arm = armOf(rows, await tableOf('python'));
-		const generated = (await import(emitted('python-getter', inputOf('python', rows, [arm])))) as Record<string, Getter>;
+		const generated = (await import(emitted('python-getter', await inputOf('python', rows, [arm])))) as Record<string, Getter>;
 		const getter = generated[`declaration_member_property_getter$${GETTER.kind}`]!;
 		for (const nodeStorage of ['object', 'arena'] as const) {
 			using engine = await createEngine(await languageByName('python'), { api: 'strict', nodeStorage });

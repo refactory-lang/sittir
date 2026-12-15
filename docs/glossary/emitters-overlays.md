@@ -556,3 +556,11 @@ The container's own slots beside the node it wraps, read into the node's structu
 ### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEmitInput::arms`
 
 The arms to write a read function for.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEmitInput::hoisted`
+
+By kind id, the accessors whose slot is hoisted, so that its stored read is the generated one and not the accessor.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEmitInput::single`
+
+By kind id, the accessors whose slot holds one value.

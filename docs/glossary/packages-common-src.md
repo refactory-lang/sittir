@@ -1793,10 +1793,6 @@ A slot's values read through its public accessor, without nulls. The generated r
 
 A slot's values read from its storage key the way a stored-slot read hydrates them, without nulls. The generated reader reads every other slot this way, so it sees a list slot's wrapper records that the public accessor reads past.
 
-### `packages/common/src/portable/project-values.ts::keywordValues`
-
-A keyword slot's values: one `PresentKeyword` for each item that reads `true`.
-
 ### `packages/common/src/portable/project-values.ts::valueText`
 
 A value's text: a keyword's text, a string, a kind's fixed text, or a node's source text, else its rendered text when the node was built and its engine is live.
@@ -2163,10 +2159,6 @@ The words a TextRef takes, from its head: 2 for a whole string, 4 for an extende
 
 The TextRef at word `at` of `words`, by the head split and reserved lengths the addon exports (`TextRefFormat`). It reads what the Rust codec (`arena::text_ref::TextRef::write`) writes; the two read the same shared fixture, `text-ref-forms.json`.
 
-### `packages/common/src/portable/project-values.ts::stepped`
-
-One step of a slot route: the node's slot by accessor, or by its storage key the way a stored-slot read hydrates it. `undefined` when the value stepped from is not a node.
-
 ### `packages/common/src/portable/project-values.ts::asList`
 
 A slot value as a list: the list itself, one item, or nothing.
@@ -2178,14 +2170,6 @@ The one value of a slot that holds one: a list's first item, else the value.
 ### `packages/common/src/portable/project-values.ts::presentValue`
 
 A slot value, or `undefined` for a null or an empty list, which a read leaves out.
-
-### `packages/common/src/portable/project-values.ts::through`
-
-The values a container holds, reached along the first key path whose head the node reads. A list on the way is walked item by item, and an item without the next key is kept as it is. It asks by reading the key, not by testing for a property: a list node's slots are registered readers, so `in` answers false for a slot that reads.
-
-### `packages/common/src/portable/project-values.ts::leafText`
-
-A node of one of the leaf kinds as its text, where the text matches the leaf's pattern; anything else unchanged.
 
 ### `packages/common/src/portable/project-values.ts::spelledToken`
 
@@ -2199,6 +2183,30 @@ The texts of the values that have one.
 
 Whether two text lists each hold one text and it is the same.
 
+### `packages/common/src/portable/project-values.ts::storedRead`
+
+A hoisted slot as the tree stores it, through the read the grammar generated for it, which the caller names by kind and accessor. That read takes a parsed node's or a built arena's tree for granted, so a node with no tree is read as a stored-slot read reads it.
+
+### `packages/common/src/portable/project-values.ts::presentItems`
+
+A slot value as its items, without nulls.
+
+### `packages/common/src/portable/project-values.ts::keywordItems`
+
+A keyword slot's values: one `PresentKeyword` for each item that reads `true`.
+
+### `packages/common/src/portable/project-values.ts::opened`
+
+The values a container holds, given what its first accessor read: each further accessor is applied to what was reached, item by item over a list, keeping an item that does not have it. A container that read nothing is returned as it is.
+
+### `packages/common/src/portable/project-values.ts::leafText`
+
+A node of one of the leaf kinds as its text; anything else unchanged.
+
 ### `packages/common/src/portable/project-values.ts::factAt`
 
 A held fact as the structure records it: the index of the container item that spells it, with its spelling when exactly one text spells it. `undefined` when no item does.
+
+### `packages/common/src/record-view.ts::treeOfNode`
+
+The tree a node was read from or built into, `undefined` for a node with neither.

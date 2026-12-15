@@ -50,38 +50,124 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		return call(id(name), kind);
 	};
 
-	const slotValues = (node: Primary, kind: number, slot: number): Expression => {
+	const rowsByKind = Object.entries(input.querySlots).map(([kind, rows]) => [Number(kind), rows] as const);
+	const rowOf = (kind: number, accessor: string) => input.querySlots[kind]?.find(([name]) => name === accessor);
+	const kindsReading = (accessor: string): readonly number[] => rowsByKind.flatMap(([kind, rows]) => (rows.some(([name]) => name === accessor) ? [kind] : [])).sort((a, b) => a - b);
+	const single = (kind: number, accessor: string): boolean => input.single[kind]?.includes(accessor) === true;
+
+	let natives = false;
+	const directRead = (at: string, kind: number, accessor: string): Primary => {
+		const row = rowOf(kind, accessor)!;
+		if (input.hoisted[kind]?.includes(accessor) !== true) return call(dot(id(at), accessor));
+		natives = true;
+		const native = dot(t.subscriptExpression({ object: id('nativeSlots'), index: num(kind) }), accessor);
+		return call(value('storedRead'), id(at), native, str(accessor), str(row[3]));
+	};
+
+	interface Scope {
+		readonly body: Statement[];
+		readonly bound: Set<string>;
+		list?: string;
+	}
+	let scope: Scope | undefined;
+	const scoped = <T>(body: Statement[], compile: () => T): T => {
+		const outer = scope;
+		scope = { body, bound: new Set() };
+		try {
+			return compile();
+		} finally {
+			scope = outer;
+		}
+	};
+	const bind = (name: string, held: () => Expression): Primary => {
+		if (!scope!.bound.has(name)) {
+			scope!.bound.add(name);
+			scope!.body.push(constant(name, held()));
+		}
+		return id(name);
+	};
+	const slotRead = (at: string, kind: number, accessor: string): Primary =>
+		scope !== undefined && (at === 'node' || at === 'container') ? bind(`${at}_${accessor}`, () => directRead(at, kind, accessor)) : directRead(at, kind, accessor);
+
+	const readers = new Map<string, string>();
+	const readerFunctions: Statement[] = [];
+	const readerOf = (accessor: string): Primary => {
+		let name = readers.get(accessor);
+		if (name === undefined) {
+			name = `read_${accessor}`;
+			readers.set(accessor, name);
+			const cases = kindsReading(accessor).map((kind) => t.switchCase({ labels: num(kind), statements: [ret(directRead('node', kind, accessor))] }));
+			readerFunctions.push(
+				constant(name, lambda(block(when(not(call(value('isNode'), id('node'))), ret(id('undefined'))), t.switchStatement({ value: paren(dot(id('node'), '$type')), body: t.switchBody(...cases, t.switchDefault({ statements: [ret(id('undefined'))] })) })), 'node'))
+			);
+		}
+		return id(name);
+	};
+
+	const slotValues = (at: string, kind: number, slot: number): Expression => {
 		const entry = input.querySlots[kind]?.find(([, n]) => n === slot);
 		if (entry === undefined) return t.array();
-		const [accessor, , keywordRead, storage, keywordKindRead, blankRead, spellingsRead] = entry;
-		const [keyword, keywordKind, blank, spellings] = [keywordRead ?? undefined, keywordKindRead ?? undefined, blankRead ?? undefined, spellingsRead ?? undefined];
-		if (keyword !== undefined) return call(value('keywordValues'), node, str(accessor), str(keyword), keywordKind === undefined ? id('undefined') : num(keywordKind));
-		if (blank !== undefined || spellings !== undefined) return call(value('accessedValues'), node, str(accessor));
-		return call(value('storedValues'), node, str(accessor), str(storage));
+		const [accessor, , keywordRead, , keywordKindRead] = entry;
+		const [keyword, keywordKind] = [keywordRead ?? undefined, keywordKindRead ?? undefined];
+		const read = slotRead(at, kind, accessor);
+		return keyword !== undefined ? call(value('keywordItems'), read, str(keyword), keywordKind === undefined ? id('undefined') : num(keywordKind)) : call(value('presentItems'), read);
 	};
-	const itemsIn = (node: Primary, subject: SlotSubject, known?: number): Expression => {
-		const kinds = Object.keys(subject.slots).map(Number);
-		if (known !== undefined) return subject.slots[known] === undefined ? t.array() : slotValues(node, known, subject.slots[known]!);
-		return kinds.reduceRight<Expression>((otherwise, kind) => ternary(binary(dot(node, '$type'), '===', num(kind)), slotValues(node, kind, subject.slots[kind]!), otherwise), t.array());
+	const itemsByKind = (at: string, subject: SlotSubject, known?: number): Expression => {
+		if (known !== undefined) return subject.slots[known] === undefined ? t.array() : slotValues(at, known, subject.slots[known]!);
+		return Object.keys(subject.slots)
+			.map(Number)
+			.reduceRight<Expression>((otherwise, kind) => ternary(binary(dot(id(at), '$type'), '===', num(kind)), slotValues(at, kind, subject.slots[kind]!), otherwise), t.array());
+	};
+	const itemsIn = (at: string, subject: SlotSubject, known?: number): Expression => {
+		const list = scope?.list;
+		if (at !== 'decoration' || list === undefined) return itemsByKind(at, subject, known);
+		const accessors = Object.entries(subject.slots).flatMap(([kind, slot]) => input.querySlots[Number(kind)]?.find(([, n]) => n === slot)?.[0] ?? []);
+		const name = `${list}_${[...new Set(accessors)].join('_')}`;
+		bind(name, () => call(dot(id(list), 'map'), lambda(itemsByKind('decoration', subject, known), 'decoration')));
+		return t.subscriptExpression({ object: id(name), index: id('position') });
 	};
 
 	interface Reached {
 		readonly list?: Primary;
-		readonly node?: Primary;
+		readonly node?: string;
 		readonly kind?: number;
 	}
-	const listOf = (reached: Reached): Primary => reached.list ?? t.array(reached.node!);
+	const listOf = (reached: Reached): Primary => reached.list ?? t.array(id(reached.node!));
 	const subjectsOf = (reached: Reached, subject: QuerySubject): Primary => {
 		if ('self' in subject) return listOf(reached);
 		if (reached.node !== undefined) return paren(itemsIn(reached.node, subject, reached.kind));
-		return call(dot(reached.list!, 'flatMap'), lambda(ternary(call(value('isNode'), id('item')), itemsIn(id('item'), subject), t.array()), 'item'));
+		return call(dot(reached.list!, 'flatMap'), lambda(ternary(call(value('isNode'), id('item')), itemsIn('item', subject), t.array()), 'item'));
 	};
 	const textOf = (item: Primary) => call(value('valueText'), item, id('fixedText'));
 	let depth = 0;
 	const fresh = (base: string) => `${base}${depth}`;
 	const anchored = (list: Primary, anchor: StepAnchor | undefined): Primary => (anchor === undefined ? list : call(value('anchoredValues'), list, str(anchor)));
 
-	const planOf = (plan: QueryPlan<QuerySubject>, reached: Reached): Operand => {
+	type Plan = QueryPlan<QuerySubject>;
+	const merged = (parts: readonly Plan[]): readonly Plan[] => {
+		const out: Plan[] = [];
+		const groups = new Map<string, number>();
+		for (const part of parts.flatMap((held) => (held.op === 'and' ? held.of : [held]))) {
+			const one =
+				part.op === 'child' && (part.anchor !== undefined || Object.entries(part.slots).every(([kind, slot]) => single(Number(kind), input.querySlots[Number(kind)]?.find(([, n]) => n === slot)?.[0] ?? '')));
+			if (part.op !== 'child' || !one) {
+				out.push(part);
+				continue;
+			}
+			const key = JSON.stringify([part.slots, part.anchor]);
+			const at = groups.get(key);
+			if (at === undefined) {
+				groups.set(key, out.length);
+				out.push(part);
+				continue;
+			}
+			const held = out[at] as typeof part;
+			out[at] = { ...held, of: { op: 'and', of: [held.of, part.of] } };
+		}
+		return out;
+	};
+
+	const planOf = (plan: Plan, reached: Reached): Operand => {
 		switch (plan.op) {
 			case 'eq': {
 				const item = fresh('item');
@@ -117,7 +203,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 				const children = call(dot(subjectsOf(reached, plan), 'filter'), value('isNode'));
 				depth++;
 				try {
-					return some(anchored(children, plan.anchor), planOf(plan.of, { node: id(child) }), child);
+					return some(anchored(children, plan.anchor), planOf(plan.of, { node: child }), child);
 				} finally {
 					depth--;
 				}
@@ -125,19 +211,19 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			case 'not':
 				return not(paren(planOf(plan.of, reached)));
 			case 'and':
-				return and(plan.of.map((part) => paren(planOf(part, reached))));
+				return and(merged(plan.of).map((part) => paren(planOf(part, reached))));
 			case 'or':
 				return or(plan.of.map((part) => paren(planOf(part, reached))));
 		}
 	};
 
 	const reachedBy = (steps: readonly PortableStep[], kind: number | undefined, root = 'node'): Reached => {
-		let reached: Reached = { node: id(root), ...(kind === undefined ? {} : { kind }) };
+		let reached: Reached = { node: root, ...(kind === undefined ? {} : { kind }) };
 		for (const step of steps) {
 			const list: Primary =
 				reached.node !== undefined
 					? anchored(paren(itemsIn(reached.node, step, reached.kind)), step.anchor)
-					: call(dot(call(dot(reached.list!, 'filter'), value('isNode')), 'flatMap'), lambda(anchored(paren(itemsIn(id('held'), step)), step.anchor), 'held'));
+					: call(dot(call(dot(reached.list!, 'filter'), value('isNode')), 'flatMap'), lambda(anchored(paren(itemsIn('held', step)), step.anchor), 'held'));
 			reached = { list };
 		}
 		return reached;
@@ -150,9 +236,15 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		.sort(([a], [b]) => a - b)
 		.map(([kind, entries]) => {
 			const name = `pathOf${kind}`;
-			const holds = entries.map((entry, i) => constant(`held${i}`, and(entry.test.map((condition) => paren(planOf(condition.plan, reachedBy(condition.via, kind)))))));
+			const body: Statement[] = [];
+			scoped(body, () => {
+				for (const [i, entry] of entries.entries()) {
+					const holds = and(entry.test.map((condition) => paren(planOf(condition.plan, reachedBy(condition.via, kind)))));
+					body.push(constant(`held${i}`, holds));
+				}
+			});
 			const picks = entries.map((entry, i) => when(and([id(`held${i}`), ...entry.refinedBy.map((j) => not(id(`held${j}`)))]), ret(str(entry.path))));
-			pathFunctions.push(constant(name, lambda(block(...holds, ...picks, ret(id('undefined'))), 'node')));
+			pathFunctions.push(constant(name, lambda(block(...body, ...picks, ret(id('undefined'))), 'node')));
 			return t.switchCase({ labels: num(kind), statements: [ret(call(id(name), id('node')))] });
 		});
 
@@ -171,32 +263,59 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		return within[0]!.builder === undefined || chain.length === 1 ? [chain] : [chain, chain.slice(1)];
 	};
 
-	const seatedBy = (route: PortableSlotRoute): Expression => {
-		let unwrapped: Primary = id('item');
-		const direct = [...new Set(route.seats.flatMap((seat) => (seat.within === undefined ? seat.kinds : [])))];
-		const chains = [...new Map(route.seats.flatMap(chainsOf).map((chain) => [chain.join('.'), chain])).values()].sort((a, b) => b.length - a.length);
-		if (chains.length > 0) {
-			const opened = call(value('through'), id('item'), ...chains.map(strings));
-			unwrapped = direct.length === 0 ? opened : paren(ternary(binary(call(value('isNode'), id('item')), '&&', paren(kindIn(dot(id('item'), '$type'), direct))), id('item'), opened));
+	const openers = new Map<string, string>();
+	const openerFunctions: Statement[] = [];
+	const openerOf = (chains: readonly (readonly string[])[], direct: readonly number[]): Primary => {
+		const key = JSON.stringify([chains, direct]);
+		let name = openers.get(key);
+		if (name === undefined) {
+			name = `open${openers.size}`;
+			openers.set(key, name);
+			const cases = rowsByKind
+				.flatMap(([kind, rows]) => {
+					const chain = direct.includes(kind) ? undefined : chains.find(([head]) => rows.some(([accessor]) => accessor === head));
+					return chain === undefined ? [] : [[kind, chain] as const];
+				})
+				.sort(([a], [b]) => a - b)
+				.map(([kind, [head, ...rest]]) => t.switchCase({ labels: num(kind), statements: [ret(call(value('opened'), id('item'), directRead('item', kind, head!), ...rest.map(readerOf)))] }));
+			openerFunctions.push(
+				constant(name, lambda(block(when(not(call(value('isNode'), id('item'))), ret(id('item'))), t.switchStatement({ value: paren(dot(id('item'), '$type')), body: t.switchBody(...cases, t.switchDefault({ statements: [ret(id('item'))] })) })), 'item'))
+			);
 		}
+		return id(name);
+	};
+
+	const seatedBy = (route: PortableSlotRoute): Expression => {
+		const direct = [...new Set(route.seats.flatMap((seat) => (seat.within === undefined ? seat.kinds : [])))].sort((a, b) => a - b);
+		const chains = [...new Map(route.seats.flatMap(chainsOf).map((chain) => [chain.join('.'), chain])).values()].sort((a, b) => b.length - a.length);
 		let spelled: Primary = id('held');
 		const tokens = new Map(route.seats.flatMap((seat) => Object.entries(seat.tokens ?? {}).map(([text, kind]) => [kind, text] as const)));
 		for (const [kind, text] of tokens) spelled = call(value('spelledToken'), spelled, num(kind), str(text));
-		const leaves = new Map(route.seats.flatMap((seat) => (seat.pattern === undefined || (seat.texts ?? []).length === 0 ? [] : [[`${seat.texts!.join(',')}:${seat.pattern.source}`, seat] as const])));
-		for (const seat of leaves.values()) spelled = call(value('leafText'), spelled, numbers(seat.texts!), regexOf(t, seat.pattern!));
-		const items = call(value('asList'), unwrapped);
-		return tokens.size === 0 && leaves.size === 0 ? items : call(dot(items, 'map'), lambda(spelled, 'held'));
+		const leaves = [...new Set(route.seats.flatMap((seat) => (seat.pattern === undefined || (seat.texts ?? []).length === 0 ? [] : [seat.texts!.join(',')])))];
+		if (leaves.length > 1) throw new Error(`portable projection: slot ${route.name} takes two different text leaves (${leaves.join(' and ')}), which the reader doesn't generate yet`);
+		if (leaves.length === 1) spelled = call(value('leafText'), spelled, numbers(leaves[0]!.split(',').map(Number)));
+		const items = call(value('asList'), chains.length === 0 ? id('item') : call(openerOf(chains, direct), id('item')));
+		return tokens.size === 0 && leaves.length === 0 ? items : call(dot(items, 'map'), lambda(spelled, 'held'));
 	};
 
-	const hopsOf = (route: PortableSlotRoute, root: string, prefix: string): { readonly statements: readonly Statement[]; readonly last: string } => {
+	const hopsOf = (route: PortableSlotRoute, root: string, rootKind: number, prefix: string): { readonly statements: readonly Statement[]; readonly last: string } => {
 		const statements: Statement[] = [];
 		let last = root;
+		let lastKind: number | undefined = rootKind;
 		let list = false;
 		for (let i = 0; i < route.steps.length; i++) {
 			const step = route.steps[i]!;
 			const name = `${prefix}_${i}`;
-			const read = (at: Primary) => call(value('stepped'), at, str(step.key), ...(step.stored === undefined ? [] : [str(step.stored)]));
-			let reached: Expression = list ? call(dot(id(last), 'flatMap'), lambda(call(value('asList'), read(id('at'))), 'at')) : read(id(last));
+			if (kindsReading(step.key).length === 0) throw new Error(`portable projection: no kind reads the slot ${step.key} on the route of ${route.name || 'a preset'}, which the reader doesn't generate yet`);
+			const known = !list && lastKind !== undefined && rowOf(lastKind, step.key) !== undefined;
+			let reached: Expression = list
+				? call(dot(id(last), 'flatMap'), lambda(call(value('asList'), call(readerOf(step.key), id('at'))), 'at'))
+				: !known
+					? call(readerOf(step.key), id(last))
+					: last === root
+						? slotRead(root, lastKind!, step.key)
+						: ternary(call(value('isNode'), id(last)), directRead(last, lastKind!, step.key), id('undefined'));
+			lastKind = step.kinds?.length === 1 ? step.kinds[0] : undefined;
 			if (step.kinds !== undefined) {
 				const admits = (held: string) => some(call(value('valueKinds'), id(held)), kindIn(id('kind'), step.kinds!), 'kind');
 				const whole = paren(reached);
@@ -229,6 +348,12 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 	const armFunction = (arm: ProjectionArm): Statement => {
 		unsupported(arm);
 		const body: Statement[] = [];
+		scoped(body, () => compileArm(arm, body));
+		const name = `${arm.path.replaceAll('.', '_')}$${arm.kind}`;
+		return t.exportStatementDefaultDeclaration({ content: constant(name, lambda(block(...body), 'node', 'container', 'read')) });
+	};
+
+	const compileArm = (arm: ProjectionArm, body: Statement[]): void => {
 		const factIndexes = arm.facts.map((_, i) => `index${i}`);
 		const itemLists = new Map<string, string>();
 		arm.facts.forEach((fact, i) => {
@@ -237,19 +362,21 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			if (items === undefined) {
 				items = `${fact.slot}_items`;
 				itemLists.set(slot, items);
-				body.push(constant(items, itemsIn(id('container'), fact.items, fact.container)));
+				body.push(constant(items, itemsIn('container', fact.items, fact.container)));
 			}
+			scope!.list = items;
 			const item = id('decoration');
 			const free = factIndexes.slice(0, i).map((index) => binary(id('position'), '!==', id(index)));
 			const same = fact.same === undefined ? [] : [call(value('sameText'), call(value('textsOf'), listOf(reachedBy(fact.same.item, undefined, 'decoration')), fixed()), call(value('textsOf'), listOf(reachedBy(fact.same.node, arm.kind)), fixed()))];
-			const holds = and([call(value('isNode'), item), ...free, paren(planOf(fact.test, { node: item })), ...same]);
+			const holds = and([call(value('isNode'), item), ...free, paren(planOf(fact.test, { node: 'decoration' })), ...same]);
 			const found = call(dot(id(items), 'findIndex'), lambda(holds, 'decoration', 'position'));
 			const earlier = arm.facts.flatMap((other, j) => (j < i && other.name === fact.name ? [binary(id(`index${j}`), '>=', num(0))] : []));
-			const gates = [...(fact.own === undefined ? [] : [paren(planOf(fact.own, { node: id('node'), kind: arm.kind }))]), ...(earlier.length === 0 ? [] : [not(paren(or(earlier)))])];
+			const gates = [...(fact.own === undefined ? [] : [paren(planOf(fact.own, { node: 'node', kind: arm.kind }))]), ...(earlier.length === 0 ? [] : [not(paren(or(earlier)))])];
 			body.push(constant(`index${i}`, gates.length === 0 ? found : ternary(and(gates), found, t.unaryExpression({ operator: '-', argument: num(1) }))));
 			const spelled = fact.spelled === undefined || fact.same !== undefined ? t.array() : call(value('textsOf'), listOf(reachedBy([fact.spelled], undefined, 'decoration')), fixed());
-			body.push(constant(`fact${i}`, call(value('factAt'), id(`index${i}`), id(items), lambda(spelled, 'decoration'))));
+			body.push(constant(`fact${i}`, call(value('factAt'), id(`index${i}`), lambda(spelled, 'position'))));
 		});
+		scope!.list = undefined;
 		const held = (predicate: (fact: (typeof arm.facts)[number]) => boolean): readonly Operand[] => arm.facts.flatMap((fact, i) => (predicate(fact) ? [binary(id(`index${i}`), '>=', num(0))] : []));
 		const pathFact = arm.facts.findIndex((fact) => fact.path === arm.path);
 		if (pathFact >= 0) {
@@ -257,8 +384,10 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			body.push(when(or([binary(id(`index${pathFact}`), '<', num(0)), ...before]), ret(id('undefined'))));
 		}
 		arm.arm.presets.forEach((preset, i) => {
-			if ((preset.text === undefined && preset.kind === undefined) || preset.steps.at(-1)?.mounted !== undefined) return;
-			const { statements, last } = hopsOf({ name: '', steps: preset.steps, multiple: false, seats: [] }, 'node', `preset${i}`);
+			const end = preset.steps.at(-1)!;
+			const holders = kindsReading(end.key);
+			if ((preset.text === undefined && preset.kind === undefined) || end.mounted !== undefined || (holders.length > 0 && !holders.some((kind) => single(kind, end.key)))) return;
+			const { statements, last } = hopsOf({ name: '', steps: preset.steps, multiple: false, seats: [] }, 'node', arm.kind, `preset${i}`);
 			const text = `preset${i}_text`;
 			const contradicts =
 				preset.text === undefined
@@ -271,7 +400,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		const flagNames = [...new Set([...Object.keys(arm.flags), ...arm.facts.flatMap((fact) => (fact.flag === undefined ? [] : [fact.flag]))])];
 		const setBy = (flag: string): readonly Operand[] => {
 			const plan = arm.flags[flag];
-			return [...(plan === undefined ? [] : [paren(planOf(plan, { node: id('node'), kind: arm.kind }))]), ...held((fact) => fact.flag === flag)];
+			return [...(plan === undefined ? [] : [paren(planOf(plan, { node: 'node', kind: arm.kind }))]), ...held((fact) => fact.flag === flag)];
 		};
 		const unbuilt = flagNames.filter((flag) => !arm.readable.includes(flag)).flatMap(setBy);
 		if (unbuilt.length > 0) body.push(when(or(unbuilt), ret(id('undefined'))));
@@ -292,7 +421,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			const own = routes.filter((route) => route.name === name).sort((a, b) => b.steps.length - a.steps.length);
 			const values = own.map((route, i) => {
 				const prefix = `${name}${i}`;
-				const { statements, last } = hopsOf(route, 'node', prefix);
+				const { statements, last } = hopsOf(route, 'node', arm.kind, prefix);
 				body.push(...statements);
 				const reads = route.reads;
 				const kept = reads === undefined ? id(last) : call(dot(call(value('asList'), id(last)), 'filter'), lambda(some(call(value('valueKinds'), id('at')), kindIn(id('kind'), reads), 'kind'), 'at'));
@@ -307,7 +436,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		for (const route of arm.held) {
 			if (routes.some((own) => own.name === route.name)) continue;
 			const prefix = `held_${route.name}`;
-			const { statements, last } = hopsOf(route, 'container', prefix);
+			const { statements, last } = hopsOf(route, 'container', arm.facts[0]?.container ?? arm.kind, prefix);
 			const taken = arm.facts.flatMap((fact, i) => (fact.slot === route.name ? [binary(id('position'), '!==', id(`index${i}`))] : []));
 			const seat = `seat_${route.name}`;
 			body.push(...statements, constant(`${route.name}_value`, call(value('presentValue'), id(last))), constant(seat, lambda(seatedBy(route), 'item')));
@@ -316,8 +445,6 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			members.push(optional(route.name, `${route.name}_value`, call(dot(call(dot(rest, 'flatMap'), id(seat)), 'map'), lambda(read(id('item')), 'item'))));
 		}
 		body.push(ret(object(...members)));
-		const name = `${arm.path.replaceAll('.', '_')}$${arm.kind}`;
-		return t.exportStatementDefaultDeclaration({ content: constant(name, lambda(block(...body), 'node', 'container', 'read')) });
 	};
 
 	const optionalFact = (name: string, arm: ProjectionArm) => {
@@ -357,5 +484,6 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		importClause: t.importClause(t.namedImports(...names.map((name) => t.importSpecifier.name({ name })) as [never, ...never[]])),
 		source: str(input.imports.values)
 	});
-	return { root: t.program({ statements: [importValues.$trivia.leading(header), fixedTextFunction, ...kindSetFunctions, ...pathFunctions, pathOf, ...armFunctions] }), diagnostics: [] };
+	const importNatives = natives ? [t.importStatement.clauseFrom({ importClause: t.importClause(t.namedImports(t.importSpecifier.name({ name: 'nativeSlots' }))), source: str(input.imports.natives) })] : [];
+	return { root: t.program({ statements: [importValues.$trivia.leading(header), ...importNatives, fixedTextFunction, ...kindSetFunctions, ...readerFunctions, ...openerFunctions, ...pathFunctions, pathOf, ...armFunctions] }), diagnostics: [] };
 }

@@ -20,7 +20,9 @@ export interface ProjectionArm {
 export interface ProjectionEmitInput {
 	readonly arms: readonly ProjectionArm[];
 	readonly grammar: string;
-	readonly imports: { readonly values: string };
+	readonly imports: { readonly values: string; readonly natives: string };
+	readonly hoisted: Readonly<Record<number, readonly string[]>>;
+	readonly single: Readonly<Record<number, readonly string[]>>;
 	readonly querySlots: Readonly<Record<number, readonly QuerySlotEntry[]>>;
 	readonly fixedText: Readonly<Record<number, string>>;
 	readonly entries: Readonly<Record<number, readonly ProjectionEntry[]>>;
