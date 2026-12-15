@@ -7,7 +7,7 @@ import type { ChunkWords, TreeHandle, TriviaSideName } from './read.ts';
 import type { NamedLeaf, TreeQuery } from './query.ts';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import { checkedKindId } from './kind-id.ts';
-import { addressOf, chunkOf, decodeCell, decodeListCell, decodeSideAtSite, unpackedSite, decodeSideRead, decodeSideRows, decodeSideSpan, headerGapKinds, headerKind, leafItemPastNames, packedSite, sideRowsHead, sideSiteRow, sideUnderRows, siteKey, siteRowIn, siteOfKey, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
+import { addressOf, chunkOf, decodeCell, decodeListCell, decodeSideAtSite, unpackedSite, decodeSideRead, decodeSideRows, decodeSideSpan, headerGapKinds, headerKind, leafItemPastNames, packedSite, sideRowsHead, sideSiteRow, sideUnderRows, siteKey, siteRowIn, type SideRowsHead, siteOfKey, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
 import { decodeTextRef, textRefWords, type TextRefFields } from './text-ref.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { byteIndexTable, indexAt, type ByteIndexTable } from './span.ts';
@@ -1164,7 +1164,7 @@ export class Arena {
 		const replaced = this.#replacedOf(this.#readUnder(holder, under));
 		for (const side of SITE_SIDE_NAMES) {
 			const written = this.#writtenRow(replaced, holder, packed, side);
-			const held = ownNode ? this.#heldRow(holder, packed, side, written) : this.#siteRow(written ?? (rows === undefined ? undefined : siteRowIn(rows, siteKey(at[0], at[1], side, this.format)!, this.format)));
+			const held = ownNode ? this.#ownRow(holder, rows, side, written) : this.#siteRow(written ?? (rows === undefined ? undefined : siteRowIn(rows, siteKey(at[0], at[1], side, this.format)!, this.format)));
 			if (held === undefined) continue;
 			const row = this.#rowCells(held.row);
 			const cells = held.gaps.map((gap) => unitCell(gap, this.format));
@@ -1177,6 +1177,13 @@ export class Arena {
 
 	#siteRow(row: number | undefined): { readonly gaps: number[]; readonly row: number } | undefined {
 		return row === undefined ? undefined : { gaps: [], row };
+	}
+
+	#ownRow(holder: number, rows: SideRowsHead | undefined, side: TriviaSideName, written: number | undefined): { readonly gaps: number[]; readonly row: number } | undefined {
+		const gaps = written === undefined ? headerGapKinds(this.words(holder, 1)[wordOf(holder, this.format)]!, this.format, side) : [];
+		const row = written ?? rows?.[side];
+		if (row === undefined) return gaps.length === 0 ? undefined : { gaps, row: 0 };
+		return { gaps, row };
 	}
 
 	/** A TextRef of `kind` over what the TextRef at `textRef` names, written beside the builders' TextRefs: its words, its head's kind replaced. Its TextRef chunk counts the string chunk of its entry once (`#countEntry`). */
