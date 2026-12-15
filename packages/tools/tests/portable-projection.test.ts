@@ -105,6 +105,14 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 			}
 		}, 300_000);
 
+	it.each(READ_GRAMMARS)('keeps the erred flag within one reader: no %s route runs a kind reader, and the entry point clears it first', async (grammar) => {
+		const { text } = emitThroughPin('src/portable/project.ts', await inputFor(grammar));
+		const routes = [...text!.matchAll(/^const route\d+ = [\s\S]*?^\};$/gm)].map((found) => found[0]);
+		expect(routes.length).toBeGreaterThan(0);
+		for (const route of routes) expect(route).not.toMatch(/\b(?:read|readNode|read\d+|readContainer\d+)\(/);
+		expect(text).toMatch(/export const project = \(node: any, carried: any\): any => \{\s*takeErred\(\);\s*return read\(/);
+	});
+
 	it('refuses a grammar whose root kind has no file arm', async () => {
 		const input = await inputFor('python');
 		expect(emitThroughPin('src/portable/project.ts', input).diagnostics).toEqual([]);

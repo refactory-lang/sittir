@@ -8,10 +8,25 @@ import { codeKit, pinnedGapsOf, regexOf, type B, type Built, type Expression, ty
 
 export function emitPortableProjection(builders: B, input: ProjectionEmitInput, pin: string): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
-	const { id, dot, call, str, num, binary, paren, ternary, ret, block, when, constant } = codeKit(t);
-	const parameterOf = (name: string) => t.requiredParameter({ name });
+	const { id, dot, call, str, num, binary, paren, ternary, ret, block: plainBlock, when, constant } = codeKit(t);
+	const blocks = new WeakSet<object>();
+	const block = (...statements: Statement[]) => {
+		const built = plainBlock(...statements);
+		blocks.add(built);
+		return built;
+	};
+	const PARAMETER_TYPES: Readonly<Record<string, string>> = { kind: 'number', mode: 'number', position: 'number', index: 'number', flag: 'string' };
+	const OPTIONAL_PARAMETERS = new Set(['fold', 'extra']);
+	const parameterOf = (name: string) => {
+		const type = t.typeAnnotation(PARAMETER_TYPES[name] ?? 'any');
+		return OPTIONAL_PARAMETERS.has(name) ? t.optionalParameter({ name, type }) : t.requiredParameter({ name, type });
+	};
 	const lambda = (body: Expression | Built<B['statementBlock']>, first: string, ...rest: readonly string[]) =>
-		t.arrowFunction.callSignature({ parameters: t.formalParameters(t.formalParametersElements(parameterOf(first), ...rest.map(parameterOf))), body });
+		t.arrowFunction.callSignature({
+			parameters: t.formalParameters(t.formalParametersElements(parameterOf(first), ...rest.map(parameterOf))),
+			...(blocks.has(body) || rest.includes('fold') ? { returnType: t.typeAnnotation('any') } : {}),
+			body
+		});
 	const not = (value: Operand) => t.unaryExpression({ operator: '!', argument: value });
 	const or = (parts: readonly Operand[]): Operand => (parts.length === 0 ? t.false : parts.reduce((left, right) => binary(left, '||', right)));
 	const and = (parts: readonly Operand[]): Operand => (parts.length === 0 ? t.true : parts.reduce((left, right) => binary(left, '&&', right)));
@@ -77,7 +92,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		if (input.hoisted[kind]?.includes(accessor) !== true) return call(dot(id(at), accessor));
 		natives = true;
 		if (rootFacts !== undefined && kind === rootKindNow) rootFacts.push(`native:${kind}:${accessor}`);
-		const native = dot(t.subscriptExpression({ object: id('nativeSlots'), index: num(kind) }), accessor);
+		const native = t.nonNullExpression(dot(t.nonNullExpression(t.subscriptExpression({ object: id('nativeSlots'), index: num(kind) })), accessor));
 		return call(value('storedRead'), id(at), native, str(accessor), str(row[3]));
 	};
 
@@ -160,7 +175,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		const accessors = Object.entries(subject.slots).flatMap(([kind, slot]) => input.querySlots[Number(kind)]?.find(([, n]) => n === slot)?.[0] ?? []);
 		const name = `${list}_${[...new Set(accessors)].join('_')}`;
 		bind(name, () => call(dot(id(list), 'map'), lambda(itemsByKind('decoration', subject, known), 'decoration')));
-		return t.subscriptExpression({ object: id(name), index: id('position') });
+		return t.nonNullExpression(t.subscriptExpression({ object: id(name), index: id('position') }));
 	};
 
 	interface Reached {
@@ -791,7 +806,12 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 							: call(value('integerFrom'), text, num(digits.base), str(digits.affix), big ? t.true : t.false);
 			body.push(constant('scalar', scalar));
 			body.push(when(binary(id('scalar'), '===', id('undefined')), ret(keep(reason('scalar')))));
-			body.push(when(and(absent), ret(object(pair('$path', str(arm.path)), pair('$value', id('scalar'))))));
+			const scalarStructure = ret(object(pair('$path', str(arm.path)), pair('$value', id('scalar'))));
+			if (absent.length === 0) {
+				body.push(scalarStructure);
+				return;
+			}
+			body.push(when(and(absent), scalarStructure));
 		}
 		const placedFlags = binary(id('placed'), '===', id('undefined'));
 		const spelledFlags = (flag: string) => call(dot(paren(ternary(placedFlags, t.array(), dot(id('placed'), 'flags'))), 'includes'), str(flag));
@@ -916,7 +936,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 						...guards,
 						constant('placed', placed),
 						t.switchStatement({
-							value: paren(ternary(binary(id('placed'), '===', id('undefined')), own, binary(dot(id('placed'), 'path'), '??', own))),
+							value: paren(containers.length === 0 ? own : ternary(binary(id('placed'), '===', id('undefined')), own, binary(dot(id('placed'), 'path'), '??', own))),
 							body: t.switchBody(...cases, t.switchDefault({ statements: [ret(containerKinds.has(kind) ? call(id(`readContainer${kind}`), id('node'), id('carried'), id('mode')) : call(value('unclaimed'), id('node'), id('carried'), binary(id('mode'), '===', num(2))))] }))
 						})
 					),
@@ -989,7 +1009,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			'fold'
 		)
 	);
-	const project = t.exportStatementDefaultDeclaration({ content: constant('project', lambda(call(id('read'), id('node'), id('carried'), num(0)), 'node', 'carried')) });
+	const project = t.exportStatementDefaultDeclaration({ content: constant('project', lambda(block(t.expressionStatement(call(value('takeErred'))), ret(call(id('read'), id('node'), id('carried'), num(0)))), 'node', 'carried')) });
 
 	const fixedTextFunction = constant(
 		'fixedText',
@@ -1015,12 +1035,11 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		)
 	});
 	const header = t.comment.line(` ${GENERATED_HEADER_TEXT}`);
-	const unchecked = t.comment.line(' @ts-nocheck');
 	const names = [...used].sort();
 	const importValues = t.importStatement.clauseFrom({
 		importClause: t.importClause(t.namedImports(...names.map((name) => t.importSpecifier.name({ name })) as [never, ...never[]])),
 		source: str(input.imports.values)
 	});
 	const importNatives = natives ? [t.importStatement.clauseFrom({ importClause: t.importClause(t.namedImports(t.importSpecifier.name({ name: 'nativeSlots' }))), source: str(input.imports.natives) })] : [];
-	return { root: t.program({ statements: [importValues.$trivia.leading(header, unchecked), ...importNatives, fixedTextFunction, ...kindSetFunctions, ...foldFunctions, readOnlyTokens, meaningFacets, ...setsStatements, ...routeStatements, ...readerFunctions, ...openerFunctions, ...seatStatements, ...pathFunctions, pathOf, ...placedFunctions, ...armFunctions, ...kindFunctions, ...containerFunctions, readNode, readId, readAny, project] }), diagnostics };
+	return { root: t.program({ statements: [importValues.$trivia.leading(header), ...importNatives, fixedTextFunction, ...kindSetFunctions, ...foldFunctions, readOnlyTokens, meaningFacets, ...setsStatements, ...routeStatements, ...readerFunctions, ...openerFunctions, ...seatStatements, ...pathFunctions, pathOf, ...placedFunctions, ...armFunctions, ...kindFunctions, ...containerFunctions, readNode, readId, readAny, project] }), diagnostics };
 }

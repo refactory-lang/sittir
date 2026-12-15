@@ -2310,3 +2310,11 @@ The nodes among `found` wrapped as `Carrying` with the flags `setsOf` gives for 
 ### `packages/common/src/portable/project-values.ts::contentText`
 
 A node of a lexed kind that only a flag builds, read as the text of its content slot; any other value is left as it is.
+
+### `packages/common/src/portable/project-values.ts::ReadNode`
+
+A node as a generated reader sees it: its kind id and any accessor, each typed `any` because the accessors are the kind's own and the reader reaches them by a name its table fixed.
+
+### `packages/common/src/portable/project-values.ts::isNode`
+
+Whether a value is a node, narrowing it to `ReadNode`, so that a generated reader calls a node's accessors after it. It is `hasKind` itself, at run time one function.

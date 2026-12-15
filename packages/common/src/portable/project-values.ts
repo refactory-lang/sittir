@@ -11,7 +11,12 @@ import { treeOf } from '../tree-token.ts';
 import { hasKind } from './classify.ts';
 import { spelledMember } from '../spelled.ts';
 
-export { hasKind as isNode };
+export interface ReadNode {
+	readonly $type: number;
+	readonly [accessor: string]: any;
+}
+
+export const isNode = hasKind as (value: unknown) => value is ReadNode;
 
 export class PresentKeyword {
 	constructor(

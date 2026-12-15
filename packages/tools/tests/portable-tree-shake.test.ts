@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { build } from 'esbuild';
 import { describe, expect, it } from 'vitest';
@@ -36,14 +35,5 @@ describe.each(['python', 'typescript', 'rust', 'java', 'go'])('the generated %s 
 		expect(text).toMatch(/\$\d+ = \(node, held, placed/);
 		expect(text).toContain('takeErred');
 		expect(text).toContain('readNode');
-	});
-});
-
-const UNCHECKED_CEILING = 5;
-
-describe('the generated readers without type checking', () => {
-	it('are no more than the ceiling, which may only fall', () => {
-		const unchecked = ['python', 'typescript', 'rust', 'java', 'go'].filter((grammar) => readFileSync(join(REPO_ROOT, 'packages', grammar, 'src/portable/project.ts'), 'utf8').includes('// @ts-nocheck'));
-		expect(unchecked.length).toBeLessThanOrEqual(UNCHECKED_CEILING);
 	});
 });
