@@ -24,6 +24,7 @@ function raw(close: Rule<'evaluate'>, renderAs?: Record<string, Rule<'evaluate'>
 		conflicts: [],
 		precedences: [],
 		word: null,
+		wordMatcher: undefined,
 		references: [],
 		...(renderAs === undefined ? {} : { renderAs })
 	};

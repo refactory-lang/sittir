@@ -25,6 +25,7 @@ function rawOf(rules: Record<string, Rule<'evaluate'>>, supertypes: string[]): R
 		conflicts: [],
 		precedences: [],
 		word: null,
+		wordMatcher: undefined,
 		references: []
 	};
 }

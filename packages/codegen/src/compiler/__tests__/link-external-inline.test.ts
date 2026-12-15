@@ -20,6 +20,7 @@ function raw(rules: Record<string, Rule<'evaluate'>>, externals: string[]): RawG
 		conflicts: [],
 		precedences: [],
 		word: null,
+		wordMatcher: undefined,
 		references: []
 	};
 }

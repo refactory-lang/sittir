@@ -439,7 +439,7 @@ and feed the phantom-kind ratchet; they are not grammar diagnostics.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::UNEXPECTABLE_CODES`
 
-The codes no `expectDiagnostics` entry may name: a grammar tree-sitter rejects (`dangling-internal-ref`, `unpredictable-symbol-table`) a config declaration that does not fit the grammar (`groups-config-invalid`, `refine-config-invalid`), a `rules:` or `renderAs:` declaration that contradicts the grammar (`rule-cause-missing`, `rule-cause-mismatch`, `render-only-not-external`, `vocabulary-replaces-upstream`, `vocabulary-serves-unwitnessed`, `vocabulary-serves-unrelated`), a definition of a name enrich mints for the whitespace vocabulary (`whitespace-mint-collision`), and a conflict the grammar authors or the derivation cannot settle (`conflict-authored`, `conflict-unresolvable`, `conflict-resolutions-stale`), dynamic precedence reshaping lost (`conflict-dynamic-precedence-lost`), a receiver claim the lead derivation refuses (`lead-refused`), an `eof()` anywhere but last in the start rule or inside a token (`eof-not-last`, `eof-in-token`), an `expectDiagnostics` entry that matches no raised record (`expect-diagnostics-stale`), a kind with two slots of one storage name (`storagename-collision`, which a `field()` patch names apart; only an explicit `--allow-diagnostic` run keeps the last of them), an empty choice, which tree-sitter and sittir read differently (`empty-choice`), a portable table entry no read or build can apply (every code in `REFUSED_PORTABLE_CODES`), and a shape enrich rewrites that reaches the model as written (every code in `dsl/enrich-shapes.ts::ENRICH_SHAPES`). Each is fixed at its cause, never accepted. The debt codes `rule-reauthored-without-cause` and `patch-without-cause` stay floorable.
+The codes no `expectDiagnostics` entry may name: a grammar tree-sitter rejects (`dangling-internal-ref`, `unpredictable-symbol-table`) a config declaration that does not fit the grammar (`groups-config-invalid`, `refine-config-invalid`), a `rules:` or `renderAs:` declaration that contradicts the grammar (`rule-cause-missing`, `rule-cause-mismatch`, `render-only-not-external`, `vocabulary-replaces-upstream`, `vocabulary-serves-unwitnessed`, `vocabulary-serves-unrelated`), a definition of a name enrich mints for the whitespace vocabulary (`whitespace-mint-collision`), and a conflict the grammar authors or the derivation cannot settle (`conflict-authored`, `conflict-unresolvable`, `conflict-resolutions-stale`), dynamic precedence reshaping lost (`conflict-dynamic-precedence-lost`), a receiver claim the lead derivation refuses (`lead-refused`), an `eof()` anywhere but last in the start rule or inside a token (`eof-not-last`, `eof-in-token`), an `expectDiagnostics` entry that matches no raised record (`expect-diagnostics-stale`), a kind with two slots of one storage name (`storagename-collision`, which a `field()` patch names apart; only an explicit `--allow-diagnostic` run keeps the last of them), an empty choice, which tree-sitter and sittir read differently (`empty-choice`), a portable table entry no read or build can apply (every code in `REFUSED_PORTABLE_CODES`), and a shape enrich rewrites that reaches the model as written (every code in `dsl/enrich-shapes.ts::ENRICH_SHAPES`). Each is fixed at its cause, never accepted. The debt codes `rule-reauthored-without-cause` and `patch-without-cause` stay floorable, and so does `rule-cause-witness-derived`, a verdict upstream's parser may overturn.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::unexpectableExpectEntries`
 
@@ -545,7 +545,9 @@ reason: no diagnostic provokes them, their witnesses are their justification
 The loop every witnessed cause shares. A declaration without witnesses, or with
 an empty array, is a `rule-cause-mismatch`: grammar files are not type-checked,
 so the non-empty tuple type alone does not hold it; otherwise each witness is judged in order, and the first
-that fails is the `rule-cause-mismatch`, naming its index and text. The
+that fails is the `rule-cause-mismatch`, naming its index and text. A judgement
+may name its own code instead (`WitnessVerdict`): a rejected-syntax witness
+whose form upstream's rules derive is `rule-cause-witness-derived`. The
 mismatch message ends with the cause's own requirement, which the caller states,
 and opens with the config section the declaration sits in (`Section`).
 
@@ -571,10 +573,14 @@ Whether a rule can produce a sequence of literal tokens and symbols. A string
 matches its literal; a symbol matches an item naming it, and a symbol the caller
 expands is also followed into its own body. By default only hidden symbols
 (leading underscore) expand, since they leave no node of its own. The grammar's
-word symbol also matches a string item its pattern accepts, so a form can spell
-the text a word reads (`let fn = 1;`), unless that text is in the reserved set
-of the word's context. The context is the innermost `reserved()` wrapper around
-the word in the rule being followed, else the global set; a symbol's body starts
+word symbol also matches a string item its word matcher accepts
+(`RawGrammar::wordMatcher`), so a form can spell the text a word reads
+(`let fn = 1;`), unless that text is in the reserved set of the word's context.
+The matcher reads the word's whole text, which a walk of its body cannot do
+where the word is a token of one-character patterns, as upstream typescript's is. The context is the innermost `reserved()` around
+the word in the rule being followed, else the global set. The canonical rules
+carry it as a `reservedWordsets` annotation on whatever node it wrapped, and it
+applies from that node down; a symbol's body starts
 again in the global set, as tree-sitter's lexer does: a wrapper reaches only the
 words written inside it, never one inside a rule it references. The caller names
 the judged rule rather than passing its body, so a witness whose kind is the
@@ -599,13 +605,13 @@ body no longer derives the excluded form.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::WordGrammar`
 
-What a derivation reads from a grammar: its rules, its word rule and its reserved sets. The upstream side is the raw
+What a derivation reads from a grammar: its rules, its word rule, its word matcher (`RawGrammar::wordMatcher`) and its reserved sets. The upstream side is the raw
 stage, with upstream's own sets; the authored side is the evaluated grammar, whose sets are the ones its config
 declares, or its base's when it declares none.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::derivationOf`
 
-One side's `Derivation`: the grammar's rules, which symbols expand, the word, and each reserved set's words. A set's
+One side's `Derivation`: the grammar's rules, which symbols expand, the word and its matcher, and each reserved set's words. A set's
 words are its string members and the members naming a rule whose body is a string (`dsl/symbol-table.ts::reservedWordset`);
 a member with no literal text refuses nothing here, and `reserved-member-not-literal` reports it.
 
@@ -621,7 +627,7 @@ derives the form, with upstream's sets. The authored rule of that name must deri
 must not once this one set is applied over them, so a form another set or the rule itself refuses proves nothing about
 this one. A set
 declared `vocabulary`, or with a cause that does not narrow, is `rule-cause-mismatch`; one declared reauthored with no
-cause is `rule-cause-missing`, as a bare set is (`RawGrammar::undeclaredReserved`).
+cause is `rule-cause-missing`, as a bare set that does not restate upstream's is (`restatesUpstreamSet`).
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::judgeNarrowingWitnesses`
 
@@ -676,7 +682,8 @@ the declaration or deletion that resolves it:
   both, so the tree-sitter build still completes; this record stops the
   compile. Judged without the enriched stage.
 - `rule-cause-missing`: a `rules:` entry with a bare body, judged without the
-  enriched stage, or a `reauthored` entry that declares no cause.
+  enriched stage, a `reauthored` entry that declares no cause, or a bare
+  reserved set that does not restate upstream's (`restatesUpstreamSet`).
 - `render-only-not-external`: a `renderAs:` key that names none of the
   grammar's externals, as its evaluated externals list spells them: an
   upstream external and one a grammar layer appends both pass, and a
@@ -687,8 +694,14 @@ the declaration or deletion that resolves it:
   its own) that is not a cause, on a
   name upstream does not declare, or whose upstream provocations all belong to
   other causes.
+- `rule-cause-witness-derived`: a `rejects-valid-syntax` witness whose form
+  upstream's rules derive. Upstream's parser can still reject the text for
+  reasons a derivation from rules cannot see (tree-sitter's keyword extraction,
+  the reserved set a parse state takes), so this one verdict may be floored in
+  `expectDiagnostics`. The check that parses a witness's text with upstream's
+  own parser retires the floor.
 - `rule-reauthored-without-cause`: a `reauthored` entry no `PROVOKING_CODES`
-  code provokes. The one floorable code; the floor applies at the gate.
+  code provokes. Floorable, as `rule-cause-witness-derived` is; the floor applies at the gate.
 - `vocabulary-serves-unwitnessed`: a helper serving a rule that is not a
   `reauthored` rule every cause of which is witnessed (`servingVerdicts`).
 - `vocabulary-serves-unrelated`: a helper serving a rule its body does not
@@ -943,6 +956,13 @@ What `servingVerdicts` reads from the evaluated grammar: the rule causes, plus t
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::servingVerdicts`
 
 One `ServingVerdict` per `vocabulary` declaration that names the rule it serves. The link is followed from the helper only, down the grammar's references: a minted rule or a copy is walked through by its own references, until an authored or upstream rule is reached. A copy does not stand for its source, since its body may no longer reach what its source reaches. A helper is linked when that set holds the served rule, or holds another helper already linked to the same rule (a fixed point, so a chain of serving helpers links in any order). A served rule that references the helper does not link it; the reverse edge would let any helper a witnessed rule mentions claim its witness. Empty when no helper serves.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::restatesUpstreamSet`
+
+Whether a bare reserved set restates upstream's: its words equal upstream's set of that name, in any order, or it is
+empty and upstream declares no set of that name. Such a set changes nothing the word reads, so it needs no
+declaration; `diagnoseRuleCauses` reports any other bare set as `rule-cause-missing`, and a set that narrows what the
+word reads is declared `reauthored('accepts-invalid-syntax', witnesses, list)`.
 
 ### `packages/codegen/src/compiler/diagnostics/placement.ts::placementRecords`
 
