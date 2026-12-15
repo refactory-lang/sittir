@@ -291,11 +291,11 @@ The list-rebuild probe (`docs/superpowers/probes/2026-12-10-list-rebuild-growth/
 
 ### Task 16: A side written on a parsed unit reparses nothing
 
-**Status:** not started. Step 1 comes after the deduplication PR merges.
+**Status:** Step 1 is reframed by the user (2026-12-15). Neither of the audit's two options is taken. One parse kept per source is out: "I want to drop the tree-sitters tree as soon as we are done reading". A stamp at read isn't asked for either. A unit's sides are keyed by its address, as a text leaf's and a flag's are: "We have a common approach for units and leaves - I think it's that the comments are associated with their address - we litigated this previously" (ruling 9; the arena-trees spec, "A flag holds sides as a unit does"). Template tokens take no new comments, as ruled on 2026-12-10 and 2026-12-11. So Step 1 first names what consumes a parsed unit's span on a side write, and whether the write can take a flag's path, by its site, with no span, no parse and no stamp. A stamp comes back only for a byte position the site can't give, shown by an example. Rewriting the list of replaced ranges in place, so a write no longer copies the list, is measured and lands either way.
 
 An arena audit (2026-12-10) found that writing a side on a unit of a parsed node reparses its whole source. `Arena.#siteSpan` asks `readUnitSpan` for a unit's cell, and `Engine::unit_span` (`arena/built.rs`) builds a new `Parser`, parses the source and walks down from the root to find the unit's bytes. So 1,000 comment writes on operators cost 1,000 parses. That re-derives a fact the read had, against working standard 3. A flag's sides never take this path: they are found by the flag's site (the arena-trees spec, "A comment beside a flag is the flag's side").
 
-- [ ] **Step 1: A costed proposal, before any code.** Weigh the audit's two options with numbers: one parse cached per source across a batch of writes, or the unit's span stamped at read, which every parse pays. Measure the stamp's cost on the paired parse rows, and the cache's on a write-heavy edit row. The user picks.
+- [ ] **Step 1: The span's consumer, before any code.** Name what reads a parsed unit's span when a side is written on it, and show how a flag's side write in a parsed holder does without one. Then measure a unit's write by its site, as a flag's, on the unit-sides row beside object storage. A byte position the site can't give is shown by an example, and only then does a stamp at read come back to the user, with its cost on the paired parse rows.
 - [ ] **Step 2 onward** follow the pick, red first: 1,000 side writes on the units of one parsed source run no parse after the first, or none.
 
 ## Follow-up: list render
