@@ -1781,9 +1781,30 @@ export class Arena {
 		return decodeCell(this, this.words(list.run, list.len)[wordOf(list.run, this.format) + item]!);
 	}
 
-	/** Whether a read wrote the record at `at`, as against a builder. */
+	/** Whether the record at `at` still belongs to a read. A surviving capture can shed its read in place. */
 	parsed(at: number): boolean {
-		return this.#parsedWords(chunkOf(at, this.format)) !== undefined;
+		const chunk = chunkOf(at, this.format);
+		const words = this.#parsedWords(chunk);
+		if (words === undefined) return false;
+		const start = wordOf(at, this.format);
+		if ((words[start]! & this.#releasedBit) !== 0) return true;
+		const side = words[start + 1];
+		if (side !== undefined && side !== 0 && chunkOf(side, this.format) === chunk && (words[wordOf(side, this.format)]! & this.format.sideRead.bit) !== 0) return true;
+		if (side === undefined || sideUnderRows(this, side) !== 0) return true;
+		const kind = headerKind(words[start]!, this.format);
+		if (this.#views.words[kind] !== 3 || this.#views.cells[kind] !== 2) return true;
+		const cell = decodeCell(this, words[start + 2]!);
+		if (cell.form !== 'leaf' && cell.form !== 'text') return true;
+		return decodeTextRef(this.textRefs(cell.text)!, wordOf(cell.text, this.format), this.format).length !== undefined;
+	}
+
+	/** The leaf of a captured comment that shed its read after the caller obtained its key. */
+	detachedLeaf(key: number): object | undefined {
+		const { node, site } = keyName(key, this.format.nodeId);
+		if (site === 0 || this.parsed(node)) return undefined;
+		const [word, item] = unpackedSite(site, this.format.nodeId);
+		const cell = this.#cellAt(node, this.#cellPlace(this.kindAt(node), word), item);
+		return cell?.form === 'leaf' ? this.leafAt(cell.kind, cell.text, node, word, item, this.liveWords(node)) : undefined;
 	}
 
 	#parsedWords(chunk: number): WritableWords | undefined {

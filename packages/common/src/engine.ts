@@ -696,8 +696,11 @@ export function createNativeEngine<
 		function readRendered(node: object, options: object | undefined, templates: boolean): string {
 			const { arenaRenderAt } = engine;
 			if (arenaRenderAt === undefined) throw new Error(ARENA_FEATURE_REFUSED);
+			const key = indexOf(node)!;
+			const leaf = key < 0 ? treeOf(node)?.arena?.detachedLeaf(key) : undefined;
+			if (leaf !== undefined) return String(renderNativeNode(leaf as AnyUntypedNode, { options: options as O }));
 			const changed = rootEdges(node);
-			return arenaRenderAt.call(engine, indexOf(node)!, changed.leading, changed.trailing, options, templates);
+			return arenaRenderAt.call(engine, key, changed.leading, changed.trailing, options, templates);
 		}
 
 		function renderTemplates(node: AnyUntypedNode): string {

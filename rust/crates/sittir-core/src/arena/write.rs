@@ -300,22 +300,28 @@ impl<T: Clone + HeapBytes> WriteCell<T> for TriviaText {
 
 /// Only the parse's coordinates may be dropped from this record. Any
 /// additional layout, site, side or child needs its original representation.
-fn side_capture(arena: &ArenaChunks, kind: KindId, at: Address) -> Result<Option<(super::TextRef, ChangedEdges)>, ArenaError> {
+pub(super) fn side_capture(arena: &ArenaChunks, kind: KindId, at: Address) -> Result<Option<(super::TextRef, ChangedEdges)>, ArenaError> {
     use super::side::field;
     use super::ArenaRead;
     const METADATA: u32 = field::AT | field::PARENT | field::NODE | field::DEPTH | field::RUN | field::READ | field::SOURCE;
     if kind == KindId::ERROR || !arena.read_entry(at) {
         return Ok(None);
     }
+    let (header, side, _) = super::header_side_mask(arena, at)?;
+    if header != super::header(kind, 0) || (side != Address::NONE && arena.word(side)? & !METADATA != 0) {
+        return Ok(None);
+    }
+    capture_text(arena, kind, at)
+}
+
+pub(super) fn capture_text(arena: &ArenaChunks, kind: KindId, at: Address) -> Result<Option<(super::TextRef, ChangedEdges)>, ArenaError> {
+    use super::ArenaRead;
     let Some(shape) = (arena.shape)(kind) else { return Ok(None) };
     let [cell] = shape.cells else { return Ok(None) };
     if shape.words != HEADER_WORDS + 1 || cell.word != HEADER_WORDS || cell.run {
         return Ok(None);
     }
-    let (_, side, words) = super::record_words(arena, at, shape.words)?;
-    if super::header_word(words) != super::header(kind, 0) || (side != Address::NONE && arena.word(side)? & !METADATA != 0) {
-        return Ok(None);
-    }
+    let words = arena.words(at, shape.words)?;
     match Cell::decode(CellWord(words[cell.word as usize]), arena)? {
         Cell::Leaf { text, changed, .. } => Ok(Some((arena.text_ref_at(text)?, changed))),
         Cell::Text { text } => Ok(Some((arena.text_ref_at(text)?, ChangedEdges::default()))),

@@ -140,9 +140,8 @@ pub trait ArenaRead {
         false
     }
 
-    /// Whether `at` lies in a chunk a read wrote (`parsed_chunk`): where a
-    /// record a read left is, its own entry or one embedded in its
-    /// holder's.
+    /// Whether the record at `at` belongs to a read. A captured comment
+    /// may have shed the read even though it still lies in its chunk.
     fn read_record(&self, at: Address) -> bool {
         self.parsed_chunk(at.chunk())
     }

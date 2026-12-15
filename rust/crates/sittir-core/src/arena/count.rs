@@ -244,6 +244,7 @@ pub mod held {
 #[derive(Default)]
 struct Releasing {
     stack: Vec<Held>,
+    survivors: Vec<Address>,
     cells: Vec<(bool, CellWord)>,
     items: Vec<CellWord>,
 }
@@ -471,6 +472,7 @@ impl ArenaChunks {
         for (held, dropped) in batch {
             let released = self.release_one(held, false, dropped, &mut walk);
             walk.stack.clear();
+            walk.survivors.clear();
             if refused.is_ok() {
                 refused = released;
             }
@@ -670,10 +672,46 @@ impl ArenaChunks {
     /// Releases what each entry on the release stack, whose count reached
     /// zero, holds, until none is left.
     fn release_dead(&mut self, walk: &mut Releasing) -> Result<(), ArenaError> {
-        while let Some(dead) = walk.stack.pop() {
-            self.release_held(dead, walk)?;
+        loop {
+            while let Some(dead) = walk.stack.pop() {
+                self.release_held(dead, walk)?;
+            }
+            let Some(at) = walk.survivors.pop() else { return Ok(()) };
+            self.detach_capture(at, walk)?;
         }
-        Ok(())
+    }
+
+    /// A comment placed explicitly keeps its record identity. Once its parent
+    /// and the read's own trivia rows have dropped their counts, a surviving
+    /// capture can keep just its spelling at the same address.
+    fn detach_capture(&mut self, at: Address, walk: &mut Releasing) -> Result<(), ArenaError> {
+        use crate::record::HEADER_WORDS;
+        if !self.read_entry(at) {
+            return Ok(());
+        }
+        let side = super::side_of(self, at)?;
+        let facts = SideFacts::read(self, side)?;
+        if !facts.node.is_some_and(|node| node.extra) || !facts.parent.is_some_and(|parent| self.released(parent) || self.freed(parent.chunk())) {
+            return Ok(());
+        }
+        let kind = self.header_kind(at)?;
+        let Some((text, changed)) = super::write::side_capture(self, kind, at)? else { return Ok(()) };
+        if let Some(run) = facts.run {
+            for entry in run.in_place(self)? {
+                if matches!(entry?, RunEntry::Record { .. }) {
+                    return Ok(());
+                }
+            }
+        }
+        let held = self.placed_text_ref(text.kind(), text)?;
+        let replaced = CellWord::of(held, changed).and_then(|cell| {
+            self.words_mut(at, HEADER_WORDS + 1)?.copy_from_slice(&[super::header(kind, 0), 0, cell.0]);
+            Ok(())
+        });
+        replaced.inspect_err(|_| {
+            let _first_refusal_answered = self.drop_chunk_count(held.chunk());
+        })?;
+        self.drop_count(Held::Side(side), walk)
     }
 
     fn drop_items(&mut self, at: Address, walk: &mut Releasing) -> Result<(), ArenaError> {
@@ -694,7 +732,7 @@ impl ArenaChunks {
             Held::Record(at) => {
                 let header = self.word(at)?;
                 match header_of(header) {
-                    (kind, 0) if self.parsed_chunk(at.chunk()) => self.release_parsed(at, kind, walk)?,
+                    (kind, 0) if self.read_record(at) => self.release_parsed(at, kind, walk)?,
                     (kind, 0) => self.release_record(at, kind, walk)?,
                     (_, flags) => return Err(malformed("record flags", flags)),
                 }
@@ -816,7 +854,11 @@ impl ArenaChunks {
             self.retire(run)?;
         }
         for child in named.into_iter().chain(unnamed) {
-            self.drop_count(Held::Record(child), walk)?;
+            if self.drop_one(child)? {
+                self.dies(Held::Record(child), walk)?;
+            } else {
+                walk.survivors.push(child);
+            }
         }
         if side != Address::NONE {
             self.drop_count(Held::Side(side), walk)?;
@@ -1268,6 +1310,49 @@ mod tests {
         arena.release(Held::Text(short), false).expect("the short text's caller's count");
         assert!(arena.freed(short.chunk()));
         assert_ne!(arena.intern("alpha"), Ok(short), "the pool dropped the entry with its chunk");
+    }
+
+    #[test]
+    fn an_extra_keeps_its_address_and_releases_its_read_when_its_parent_dies() {
+        use crate::arena::side::NodeFacts;
+        use crate::arena::{set_side_of, ParsedWriter, RecordSpace, TextRef};
+        use crate::slot::ChangedEdges;
+        use crate::types::Span;
+        const COMMENT: KindId = KindId(10);
+        const CONTENT: &[CellShape] = &[CellShape { word: 2, key: "_content", ..CellShape::BARE }];
+        let mut arena = ArenaChunks::new(|kind| match kind {
+            COMMENT => Some(RecordShape { words: 3, cells: CONTENT, ..RecordShape::BARE }),
+            _ => shape(kind),
+        });
+        let source = arena.read_source("/*λ*/").expect("input");
+        let mut writer = ParsedWriter::new(&mut arena);
+        let read = writer.open_read(source, true).expect("read");
+        let root = writer.push(&[header(LEAF, 0), 0]).expect("root");
+        let text = writer.read_text_ref(LEAF, Span { start: 2, end: 4 }).expect("content");
+        let cell = CellWord::of(text, ChangedEdges::default()).expect("cell");
+        let side = SideRecord {
+            read: Some(read),
+            parent: Some(root),
+            node: Some(NodeFacts { kind: COMMENT, field: None, alias: None, named: true, extra: true, missing: false, holds_error: false, abuts_next: false }),
+            ..SideRecord::default()
+        }.write_in(&mut writer).expect("comment side");
+        writer.names_read();
+        let comment = writer.push(&[header(COMMENT, 0), side.0, cell.0]).expect("comment");
+        let parent = SideRecord { read: Some(read), run: vec![RunEntry::Record { at: comment }], ..SideRecord::default() }
+            .write_in(&mut writer).expect("parent side");
+        writer.names_read();
+        set_side_of(&mut writer, root, parent).expect("attach extra");
+        writer.finish(source, Some(root)).expect("finish");
+        arena.hold(comment).expect("external holder");
+        assert!(arena.read_entry(comment));
+        arena.release(Held::Record(root), true).expect("release parent");
+        assert!(arena.freed(source.chunk()) && arena.freed(text.chunk()));
+        assert!(!arena.read_record(comment) && !arena.released(comment));
+        let (held, _) = crate::arena::write::capture_text(&arena, COMMENT, comment).expect("cell").expect("spelling");
+        assert!(matches!(held, TextRef::Whole { kind: LEAF, .. }));
+        assert_eq!(arena.text_of(held), Ok("λ".as_bytes()));
+        arena.release(Held::Record(comment), false).expect("release comment");
+        assert!(arena.freed(held.entry().chunk()));
     }
 
     #[test]

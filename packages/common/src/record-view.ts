@@ -166,6 +166,10 @@ export function parsedLeaf(arena: Arena, holder: number, kind: number, span: Byt
 			arena.refuseReleasedRead(holder, words);
 			at[RELEASE_COUNT] = count;
 		}
+		if (kept === undefined && checked !== count && site !== undefined && !arena.parsed(holder)) {
+			const cell = decodeCell(arena, words[wordOf(holder, arena.format) + site[0]]!);
+			if (cell.form === 'leaf' || cell.form === 'text') kept = arena.textOf(cell.text);
+		}
 		return (kept ??= arena.spanText(arena.sourceText(source ?? arena.sourceOf(holder, words), holder), holder, span));
 	};
 	const leaf = asReadOutput({ $type: kind, $text: text, $_layout: { at: at as unknown as NodeCoordinate }, $words: words });

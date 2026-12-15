@@ -331,6 +331,10 @@ impl super::ArenaRead for BuiltWriter<'_> {
         super::ArenaRead::parsed_chunk(&*self.chunks, n)
     }
 
+    fn read_record(&self, at: Address) -> bool {
+        super::ArenaRead::read_record(&*self.chunks, at)
+    }
+
     fn read_entry(&self, at: Address) -> bool {
         super::ArenaRead::read_entry(&*self.chunks, at)
     }

@@ -10,9 +10,9 @@
 //! prepare fills is in its overlay (`Prepared`). An engine's built records
 //! are in its `ArenaChunks`, which JavaScript's builders write.
 //!
-//! An arena only appends records: no record is freed or moved, so an address
-//! names one record for as long as the arena lives, and nothing in a
-//! written record changes.
+//! An address names one record while its count lives. A captured comment
+//! that outlives its read can change its spelling from a slice to a whole
+//! entry without moving the record.
 
 mod admit;
 mod borrowed;
@@ -1044,9 +1044,20 @@ impl ArenaRead for ArenaChunks {
         matches!(self.chunks.get(n as usize), Some(Some(ArenaChunk::Words { parsed: true, .. })))
     }
 
+    fn read_record(&self, at: Address) -> bool {
+        if !self.parsed_chunk(at.chunk()) {
+            return false;
+        }
+        let Ok((header, side, mask)) = header_side_mask(self, at) else { return true };
+        if mask.is_some_and(|bits| bits & side::field::READ != 0) || !matches!(side::SideFacts::read_at(self, side), Ok(None)) {
+            return true;
+        }
+        !matches!(write::capture_text(self, kind_field(header), at), Ok(Some((TextRef::Whole { .. }, _))))
+    }
+
     fn read_entry(&self, at: Address) -> bool {
         match self.chunks.get(at.chunk() as usize) {
-            Some(Some(ArenaChunk::Words { counts, parsed: true, .. })) => counts.peek(at.word()).is_ok_and(|byte| byte != 0),
+            Some(Some(ArenaChunk::Words { counts, parsed: true, .. })) => counts.peek(at.word()).is_ok_and(|byte| byte != 0) && self.read_record(at),
             _ => false,
         }
     }
