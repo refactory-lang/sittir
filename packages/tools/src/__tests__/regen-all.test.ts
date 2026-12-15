@@ -36,7 +36,7 @@ vi.mock('../codegen-surface.ts', () => {
 		treeSitterCli: { ensureWasmToolchain: () => surfaceCalls.push('ensureWasmToolchain') },
 		vocabularyPaths: { writeVocabularyPaths: async () => void surfaceCalls.push('writeVocabularyPaths') },
 		generatedManifest: {
-			verifyManifestForGrammar: (grammar: string) => (surfaceCalls.push('verifyManifestForGrammar'), { ok: fresh.has(grammar), sourceChanged: !fresh.has(grammar), missing: [], modified: [], extra: [], differs: [], stale: [] }),
+			verifyManifestForGrammar: (grammar: string) => (surfaceCalls.push('verifyManifestForGrammar'), { ok: fresh.has(grammar), sourceChanged: !fresh.has(grammar), changedInputs: [], missing: [], modified: [], extra: [], differs: [], stale: [] }),
 			computeSourceHash: (grammar: string) => (surfaceCalls.push('computeSourceHash'), sources.get(grammar) ?? `source of ${grammar}`)
 		},
 		nativeBinaryFreshness: {

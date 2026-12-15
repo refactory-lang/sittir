@@ -335,7 +335,7 @@ The rest is Task 19, the next PR from master (the user, 2026-12-12: "Land the ga
 
 ### Task 19: The commented list's build, continued
 
-**Status:** Step 1 is done and Step 2 is in work on `perf/commented-list-build`. The user picked "B + C, keep the ruling" on 2026-12-14, knowing that neither reaches object storage's time and that "the 1× placement" is designed separately (Steps 3 and 4). The task follows the deduplication PR (the user, 2026-12-12: "Land the gain, continue next"). Arena storage slower than object storage on any workflow is a defect (the user, 2026-11-09).
+**Status:** Steps 1 to 3 are done. Step 2 landed B alone (the user, 2026-12-14: "Land B alone"), measured by paired run 49429299812. The user picked "B + C, keep the ruling" on 2026-12-14, knowing that neither reaches object storage's time and that "the 1× placement" is designed separately (Steps 3 and 4). Step 3's pick is the floor (the user, 2026-12-15: "Build the floor (×2.9)"), and Step 4 is built on `perf/commented-list-floor`, measured by paired run 49442123317. The task follows the deduplication PR (the user, 2026-12-12: "Land the gain, continue next"). Arena storage slower than object storage on any workflow is a defect (the user, 2026-11-09); for this row the user accepted, with the floor, that it stays above 1× (2026-12-15).
 
 After Task 18, arena's build of Task 17's list is about 6× object storage's at every N, as on master (×5.8 to ×6.6 at 800 to 6,400 items on the PR's paired session at `c0164ff7d`). A profile of 120 such builds before Task 18's Step 4 (882 ms with the coercion both storages share) names what is left past that step's 154 ms:
 
@@ -356,28 +356,79 @@ One site of Task 18 Step 4's second fill stays, outside this list's build (not m
   | option | estimate |
   |---|---|
   | A. items filled lazily | ×5.0 |
-  | B. the holder's own site and the head of its side rows read once per build, not once per leaf | ×5.5 |
+  | B. the head of the holder's side rows read once per leaf, not about five times (as built: Step 2) | ×5.5 estimated; ×4.8 to ×5.2 measured |
   | C. site rows written and held in one pass | ×5.7 |
   | D. the rebuild's owner view seeded | none on this row |
-  | B + C (picked) | ×5.0 |
+  | B + C (picked; B lands alone) | ×5.0 estimated; B alone ×4.8 to ×5.2 measured |
   | A + B + C | **×3.8** |
 
   ×5.0 is the sum of B's and C's savings; the question the user answered said ×4.6. A stays out, so the 2026-10-29 ruling on a list's own elements stands.
-- [ ] **Step 2: B and C,** red first, with no cost on any path that has no comments. The paired session shows the commented list's build faster than master's arena and no other row worse. This step doesn't have to reach 1×.
-- [ ] **Step 3: A design note for the 1× placement,** right after Step 2 and before Task 16, because the row is still a defect. Arena writes a cell and copies each leaf's comment sides where object storage keeps a reference. The option to cost first is a placement that reads the sides through from the read's holder at render (not checked). The user picks.
-- [ ] **Step 4:** follow the pick, red first, on Task 17's row: arena's build at most 1× object storage's within the A/A floor at every N.
+- [x] **Step 2: B,** red first, with no cost on any path that has no comments. The paired session shows the commented list's build faster than master's arena and no other row worse. This step doesn't have to reach 1×. B reads the head of the holder's side rows once per leaf, not once per build, so that a side written between two leaves is seen. C stays out. Written literally it saves about 1–2%. Its sharing form, C′, holds the read's row run in the built record instead of copying it, and so keeps the read's chunk alive. With one built leaf taken from a parse of 6,400 commented rust items, held after the parse's release: 449,632 bytes of chunks with B, 525,928 with B and C′. Both come back to 4,776 bytes once the built leaf is released too.
+
+  On paired run 49429299812 (ARM64, B at 735e1954b against master `2da1cb8c7`), arena's build is ×0.839, ×0.803, ×0.747 and ×0.786 master's arena at 800, 1,600, 3,200 and 6,400 items: faster at the first three, and equal at 6,400 within that row's A/A floor of 0.401. The render is equal at every N, and object storage's rows are equal or inconclusive. Arena's build is now ×5.1, ×4.8, ×5.1 and ×5.2 object storage's (2.28 against 0.46 ms at 800 items, 17.37 against 3.25 ms at 6,400). A test pins a side written between two leaves of the same holder in one record; it is red under a per-record cache of the read's replaced ranges.
+- [x] **Step 3: A design note for the 1× placement,** right after Step 2 and before Task 16, because the row is still a defect. Arena writes a cell and copies each leaf's comment sides where object storage keeps a reference. The note works within the deduplication spec's rulings 9 and 10 and its per-chunk ownership: a placement copies its sides into the built holder's site rows, with no link record and no dependency on the read's holder.
+  1. The floor those rulings allow: each part of a leaf's placement costed (its TextRef shared and its chunk counted, its cell, its side cells copied and held, the site rows written, the owner's item fill), and the ratio the cheapest form of each reaches.
+  2. What reopening a ruling would buy, each option with its ratio and what it keeps alive: sides read through from the read's holder at render (ruling 9), or ownership per record in place of per chunk.
+  3. Retention: one built leaf with a comment keeps 449,632 bytes of the read's chunks after the read's release, on master and with B alike, because its copied comment cell is a record in the read's chunk, as per-chunk ownership has it. C′'s row sharing adds about one more chunk per retaining record (525,928 bytes).
+
+  The user picks between the floor and reopening a ruling.
+
+  The note, on B's code: 61 builds of 6,400 commented rust items profiled per storage, counted only under the build. Unprofiled, object storage's build is 1.60 ms and arena's 7.86 ms (×4.91); profiled, 102.7 ms against 528.2 ms, all of it accounted for below.
+
+  | part | ms | floor estimate (not built) |
+  |---|---|---|
+  | coercion | 77 (object 74) | 77 |
+  | finding each leaf: head, own site, read, kind, cell, checks | ~174 | ~40, one forward walk over the holder for a run of its leaves |
+  | finding and copying its side rows | ~45 | ~25, the same walk |
+  | holding the copied comment records | 47.5 | ~25, counts per chunk in one pass |
+  | writing the site rows | 37 | ~20, one pass |
+  | the owner's item fill (99 of it making 6,400 item handles; the 2026-10-29 ruling) | 114 | 114 |
+
+  | option | estimate (not built) |
+  |---|---|
+  | the floor, every ruling kept (picked) | ×2.9 |
+  | the floor and items filled lazily (the 2026-10-29 ruling reversed) | ×1.8 |
+  | ruling 9 reopened: sides read through from the read at render, so a later write to the read shows in earlier placements | ×2.3 |
+  | both reopened | **×1.1–1.2** |
+
+  1× isn't reachable even with both reopened. The user picked the floor on 2026-12-15 ("Build the floor (×2.9)"), whose terms are to keep every ruling, measure on the paired runner, and "accept that the row stays above 1×". Retention under per-chunk ownership stays a separate question, which the user didn't take up.
+- [ ] **Step 4: The floor,** red first, on Task 17's row: walk a holder's cells and rows once for a run of its leaves, hold counts per chunk in one pass, and write the site rows in one pass. Arena's build is faster than B's on the paired runner at every N, no other row is worse, and no ruling's test changes. The row stays above 1× object storage's, as the pick accepts.
 
 ### Task 20: The read's finish
 
-**Status:** not started; first in the next PR from master, before Task 19 (the user, 2026-12-14: "Merge; parse next"). The deduplication PR merged with the parse, the whole read and the pipeline ×1.07–1.16 of master's arena in both storages (Task 14's final-head session). A row worse than master's on the same run does not land, and arena storage slower than object storage on any workflow is a defect (the user, 2026-11-09).
+**Status:** Steps 1 to 3 are done on `perf/read-finish`. Step 3's sessions are paired runs 49428255949 and 49471331460. Measured locally on rust (800 passes of the corpus parse, instructions retired, which vary ±0.1% where this host's wall time varies ±4%), against master before the merge (`dc6ee908d`): master ×1.090; the ranks stamped per kind with the shape table ×1.075 (×0.986 of master); the top entries at `meet` with `named` sorted in place, the boxed runs and the fused passes ×1.0335; the room an engine keeps for its next read ×0.979 at 64 items, ×0.978 at 256, so 64 stays. The shape table was a `LazyLock`, which the lock-free census holds at 0, so a choice now finds a kind's shape by a `match` on the kinds its variants claim (equal to the search on all 2,803 kind ids of the eight grammars), and the runs stay in place in one vector instead of boxed (the user, 2026-12-14): parse ×0.975 and render ×0.926 of `dc6ee908d`. Stamping the ranks alone made the rust render ×2.3 and the parse ×1.25: the shape lookup is a chained search over every payload type, and a wider `RecordShape` stopped it inlining; finding the shape by kind removes that. `TreeCursor::field_id` is not tried: master before the merge calls it the same way in the same `meet`, so its gain is the bytes per node `Beside` and `RunEntry::Row` gained, not a call. Step 2 (run 49311053323, the N2, arena alone, master after the merge against before it): python's non-ASCII reread is ×1.009, inconclusive, its pairs ×0.70–×1.52, so the earlier ×1.56 was the row's noise; regex's is ×1.000 on a 0.001 ms row; the literal's text again is ×1.071 for typescript, ×1.043 for rust and ×1.018 for python, 1–3 µs on rows of 11–20 µs. Its cause is not the merge's change to `leafText`: in a probe, the new body against the old is ×1.028 on literals alone and ×0.978 with placed leaves through the same function, both optimized. Sharing `leafText` with placed leaves costs a literal-only loop 10–14% in both, and a literal with its own `$text` halves it (×0.48), but the glossary keeps one `$text` for literals and views so a site meeting both calls one function; that trade is not taken here, and Step 3's session repeats the row. Before the merge and after it, the arena parity tests fail 35 tests under `read-debug-checks`, every one from three rust sources (`range_expression_unbounded` has no route for its child `..`), the same 35 on this branch; CI runs only `typed_read` with that feature (issue 1400).
 
 The parse's profile on the N2 (run 49081263061) names the cause. Rust's `Hydration::finish` gains 7.27 of the 12.8 samples a batch the parse gains, 4.92 of them in `OpenRun::leave_named_out`: walking a record's top entries, sorting them, sizing and filling `ranks`, and the check over every entry. `Hydration::meet`'s `TreeCursor::field_id` gains 1.23. Typescript's `finish` gains 5.9 of 7.2.
 
-- [ ] **Step 1: Each candidate measured before its commit,** locally interleaved against master's tree, with its success-path cost stated. None has been tried:
+- [x] **Step 1: Each candidate measured before its commit,** locally interleaved against master's tree, with its success-path cost stated. None has been tried:
   - a kind's body-order ranks stamped once per kind, where `leave_named_out` sizes and fills `ranks` for each record;
   - a record's top entries recorded as its nodes are numbered, where `finish` walks them;
   - the sort kept only where entries can arrive out of order, with a test that pins a case needing it or shows there is none;
   - the field id taken from the cursor step that reaches the node, where `meet` asks `TreeCursor::field_id`;
   - the rest Task 14 named: the order check and numbering, the copy of the run's entries, vectors grown from empty, and the shape lookup's search over every payload type.
-- [ ] **Step 2: Three built text rows, each cause found:** python's non-ASCII reread ×1.56, regex's ×1.27 and typescript's ×1.04 of master's arena. Each is fixed here, or named with its cause and a measured repeat.
-- [ ] **Step 3: The paired session** on the N2, against master before the deduplication merge (`865b0032a^1`), whose parse the merge left ×1.07–1.16 behind: the corpus parse, the hydration parse and the pipeline at most its arena's within the A/A floor, in both storages, and the arena-over-object parse ratio no wider than its. Memory a read keeps on the engine for the next read is bounded, and no held memory row is worse than that master's outside the floor; a row that is goes to the user as a trade, with its numbers. Report to brainstorm with the table.
+- [x] **Step 2: Three built text rows, each cause found:** python's non-ASCII reread ×1.56, regex's ×1.27 and typescript's ×1.04 of master's arena. Each is fixed here, or named with its cause and a measured repeat.
+- [x] **Step 3: The paired session** on the N2, against master before the deduplication merge (`865b0032a^1`), whose parse the merge left ×1.07–1.16 behind: the corpus parse, the hydration parse and the pipeline at most its arena's within the A/A floor, in both storages, and the arena-over-object parse ratio no wider than its. Memory a read keeps on the engine for the next read is bounded, and no held memory row is worse than that master's outside the floor; a row that is goes to the user as a trade, with its numbers. Report to brainstorm with the table.
+
+  The sessions are paired runs 49428255949 and 49471331460, both on the N2 against `dc6ee908d`, with the deduplication merge (`865b0032a`) as a third tree. Each is decided over every pair; the first was decided again with `paired-decide`, since its summary had kept 3 pairs on 64 rows.
+  - 49428255949 ran the corpus, list, construction and built kinds at b0e5033e5.
+  - 49471331460 ran the held, rebuilt and memory kinds at 8db88eedc, with master merged.
+
+  - **Parse.**
+    - Arena, against master's arena across the five grammars: the corpus parse is ×0.950–1.020, the whole read ×0.954–1.010 and the pipeline ×0.953–1.017. None is worse; the merge alone was ×1.06–1.15.
+    - Object storage: ×0.98–1.02, none worse.
+    - Arena over object: the parse is 1.626, 1.145, 1.454, 1.421 and 1.447 (python, regex, rust, scm, typescript), against master's 1.668, 1.178, 1.498, 1.404 and 1.533. None is wider except scm's, by 1.2%, whose rows are within the floor.
+  - **Against the merge's tree, this branch makes nothing worse.**
+    - Timing: no worse row in either storage. Object storage has 221 equal and 35 inconclusive; arena has 229 equal, 19 inconclusive and 8 faster.
+    - Memory: on no held row does it hold more heap, external memory or chunks.
+  - **The rows worse than master are the merge's.** Each is as much worse against `865b0032a` as against this branch, and equal between those two.
+    - regex's `built.editedAcquireMs`, ×1.54 (×1.52 at the merge): the user's accepted trade of 2026-12-13.
+    - **The literal's text rows.** Typescript's and rust's `literalTextAgainMs` are ×1.04 and ×1.03, python's `nonAsciiLiteralTextAgainMs` ×1.05, and regex's `nonAsciiLiteralFirstTextMs` ×1.44 (inconclusive): 0.5–1.0 µs on loops of 17–20 µs.
+      - What grew in the merge is not pinned. The literal's path is unchanged. The merge now sends edited leaves through `leafText` before the literal loop, but skipping them changes nothing locally.
+      - A literal with its own `$text` recovers more than the merge cost. Locally, on the rust corpus, text again is ×0.88 and first text ×0.65.
+      - But it makes a read site that meets both literals and views ×2.0: one call site over alternating literals and placed views. So it goes to the user as a trade (issue 1403).
+    - **Object storage's rows:** rust `list.renderMs` ×1.047, `construction.longList.renderMs` ×1.053, scm `corpus.queryMs` ×1.030 and regex `corpus.renderMs` ×1.044 (inconclusive). Two candidates, neither checked: native text crossing as bytes (`cc632c294`), and the commented list's linear render (`d2787251d`).
+  - **Held memory.**
+    - Object storage holds no more than master on any row.
+    - Arena's held trees hold 3–11% more heap (7–15 KB), against 27–60% less external memory (42–154 KB) and 26–56% smaller count tables, so less in all. These too are the merge's.
+    - **rust's `rebuilt-flat`** holds ×1.90 the heap (2.27 → 4.30 MB) and ×0.036 the chunks (27.36 → 0.98 MB). Its RSS is ×1.079 (90.25 → 97.25 MB, 3 pairs), the same at the merge's tree. So RSS grows by 7.0 MB while the heap and chunks it measures shrink by 24 MB together. What holds the difference is not checked. This row goes to the user as a trade, with these numbers.
+    - The room an engine keeps for its next read is bounded at 64 runs of at most 64 items, about 1.02 MiB, and a released engine frees it (`a_released_engine_frees_the_room_its_reads_kept`). No memory row against the merge's tree is larger.

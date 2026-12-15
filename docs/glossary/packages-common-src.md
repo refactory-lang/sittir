@@ -2115,6 +2115,18 @@ The words one field of a side record takes at `at`: a fixed field its format's c
 
 The row the side record at an address holds for one site, found by the site's key (`siteKey`); `undefined` for none. It binary-searches the sites over the record's words, since native keeps them in key order (`RowFields::set_site_row`), and decodes no other site. A placement that copies the sides of many leaves of one wide read's record so reads each leaf's row in logarithmic time, where decoding every site per leaf (`decodeSideRows`) made it quadratic. `Arena`'s `#placedRow` reads a site's row through it.
 
+### `packages/common/src/record-cell.ts::sideRowsHead`
+
+The fields of a side record of rows before its sites (`next`, the record under the rows, and its own node's leading, trailing and inner rows) and where its sites start and how many it keeps; `undefined` for no side record, or one that holds no rows. Decoding the head reads only those words, so a caller that needs several of a record's facts (the record under its rows, a site's row) decodes it once and reads each from the head.
+
+### `packages/common/src/record-cell.ts::siteRowIn`
+
+The row for the site whose key is `key`, by binary search over the sites of a decoded head (`sideRowsHead`); `undefined` for none. `sideSiteRow` is the same search over the head it decodes. `Arena.leafTextRef` decodes a holder's head once per leaf and finds both of the leaf's sides with it.
+
+### `packages/common/src/record-cell.ts::SideRowsHead`
+
+A decoded side-rows head: the rows' fields as `SideRows` has them without the sites, the `count` of sites, and the words `table` holding them from word `at`.
+
 ### `packages/common/src/text-ref.ts::TextRefFields`
 
 A TextRef as JavaScript reads it: its kind, its pool entry's address, the offset of its first byte in the entry (0 for a whole string), and its length, `undefined` for a whole string, whose length is the entry's.

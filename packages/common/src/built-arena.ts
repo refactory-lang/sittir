@@ -7,7 +7,7 @@ import type { ChunkWords, TreeHandle, TriviaSideName } from './read.ts';
 import type { NamedLeaf, TreeQuery } from './query.ts';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import { checkedKindId } from './kind-id.ts';
-import { addressOf, chunkOf, decodeCell, decodeListCell, decodeSideAtSite, unpackedSite, decodeSideRead, decodeSideRows, decodeSideSpan, headerGapKinds, headerKind, leafItemPastNames, packedSite, sideSiteRow, sideUnderRows, siteKey, siteOfKey, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
+import { addressOf, chunkOf, decodeCell, decodeListCell, decodeSideAtSite, unpackedSite, decodeSideRead, decodeSideRows, decodeSideSpan, headerGapKinds, headerKind, leafItemPastNames, packedSite, sideRowsHead, sideSiteRow, sideUnderRows, siteKey, siteRowIn, type SideRowsHead, siteOfKey, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
 import { decodeTextRef, textRefWords, type TextRefFields } from './text-ref.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { byteIndexTable, indexAt, type ByteIndexTable } from './span.ts';
@@ -1136,7 +1136,10 @@ export class Arena {
 
 	/** The site of the cell that names the read's record at `holder`'s own node, as its side record says; `undefined` when no cell names it. */
 	#ownSite(holder: number): CellSite | undefined {
-		const side = sideUnderRows(this, this.words(holder, 2)[wordOf(holder, this.format) + 1]!);
+		return this.#ownSiteUnder(sideUnderRows(this, this.#sideWordOf(holder)));
+	}
+
+	#ownSiteUnder(side: number): CellSite | undefined {
 		return side === 0 ? undefined : decodeSideAtSite(this.words(side, 1), wordOf(side, this.format), this.format);
 	}
 
@@ -1147,7 +1150,10 @@ export class Arena {
 	 */
 	leafTextRef(record: BuiltDraft, word: number, item: number, holder: number, site: CellSite | undefined, kind: number): number {
 		if (item >= 2 ** this.format.nodeId.itemBits) throw new Error(leafItemPastNames(item, this.format.nodeId));
-		const own = this.#ownSite(holder);
+		const sideWord = this.#sideWordOf(holder);
+		const rows = sideRowsHead(this, sideWord);
+		const under = rows?.next ?? sideWord;
+		const own = this.#ownSiteUnder(under);
 		const at = site ?? own;
 		if (at === undefined) throw new Error(`the read's record at ${holder}, named at kind ${kind} and not its own, names no own node at a site`);
 		const cell = this.#cellAt(holder, this.#cellPlace(this.kindAt(holder), at[0]), at[1]);
@@ -1155,9 +1161,10 @@ export class Arena {
 		const text = cell.kind === kind ? cell.text : this.#retypedTextRef(cell.text, kind);
 		const ownNode = own !== undefined && own[0] === at[0] && own[1] === at[1];
 		const packed = packedSite(ownNode ? undefined : at, this.format.nodeId);
-		const replaced = this.#replacedOf(this.readOf(holder));
+		const replaced = this.#replacedOf(this.#readUnder(holder, under));
 		for (const side of SITE_SIDE_NAMES) {
-			const held = this.#heldRow(holder, packed, side, this.#writtenRow(replaced, holder, packed, side));
+			const written = this.#writtenRow(replaced, holder, packed, side);
+			const held = ownNode ? this.#ownRow(holder, rows, side, written) : this.#siteRow(written ?? (rows === undefined ? undefined : siteRowIn(rows, siteKey(at[0], at[1], side, this.format)!, this.format)));
 			if (held === undefined) continue;
 			const row = this.#rowCells(held.row);
 			const cells = held.gaps.map((gap) => unitCell(gap, this.format));
@@ -1166,6 +1173,17 @@ export class Arena {
 		}
 		this.holdText(text);
 		return text;
+	}
+
+	#siteRow(row: number | undefined): { readonly gaps: number[]; readonly row: number } | undefined {
+		return row === undefined ? undefined : { gaps: [], row };
+	}
+
+	#ownRow(holder: number, rows: SideRowsHead | undefined, side: TriviaSideName, written: number | undefined): { readonly gaps: number[]; readonly row: number } | undefined {
+		const gaps = written === undefined ? headerGapKinds(this.words(holder, 1)[wordOf(holder, this.format)]!, this.format, side) : [];
+		const row = written ?? rows?.[side];
+		if (row === undefined) return gaps.length === 0 ? undefined : { gaps, row: 0 };
+		return { gaps, row };
 	}
 
 	/** A TextRef of `kind` over what the TextRef at `textRef` names, written beside the builders' TextRefs: its words, its head's kind replaced. Its TextRef chunk counts the string chunk of its entry once (`#countEntry`). */
@@ -1921,7 +1939,10 @@ export class Arena {
 
 	/** The address of the own side record of the read that left the record at `at`, which every record that read left names, `words` the chunk that holds the record when its caller already has it. */
 	readOf(at: number, words: ArrayLike<number> = this.words(at, 2)): number {
-		const side = sideUnderRows(this, words[wordOf(at, this.format) + 1]!);
+		return this.#readUnder(at, sideUnderRows(this, words[wordOf(at, this.format) + 1]!));
+	}
+
+	#readUnder(at: number, side: number): number {
 		const read = side === 0 ? undefined : decodeSideRead(this.words(side, 1), wordOf(side, this.format), this.format);
 		if (read === undefined) throw new Error(`the record at ${at} names no read, so no read wrote it`);
 		return read;
