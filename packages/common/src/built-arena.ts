@@ -1,6 +1,6 @@
 import type { ByteSpan, CommitScope, EngineIdentity, NodeCoordinate, ParseOptions, UnitSidesWire, WireNode } from '@sittir/types';
 import { bindTree, engineOf, isLive, sameLanguage, treeArena, type TreeEngineHandle } from './engine-scope.ts';
-import { asReadOutput, coordinateIndex, coordinateOf, holdParsedCoordinate, holdParsedTree, isParsed, type KindView, keyName, type ReadOutput } from './node-data.ts';
+import { asReadOutput, coordinateIndex, coordinateOf, holdParsedCoordinate, holdParsedTree, isParsed, type KindView, keyName, type ReadOutput, refuseReleasedCoordinate } from './node-data.ts';
 import { decodeTree, isCoordinate } from './read.ts';
 import { carryTree, mintTreeToken, registerTree, treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
 import type { ChunkWords, TreeHandle, TriviaSideName } from './read.ts';
@@ -409,6 +409,7 @@ export class Arena {
 		this.#bump = bump;
 		this.#release = (at, held, movesCount) => {
 			if (movesCount) this.#releaseCount++;
+			this.#leafHolder = undefined;
 			release(at, held);
 		};
 		this.#cross = cross;
@@ -906,6 +907,7 @@ export class Arena {
 
 	engineDisposed(): void {
 		this.#releaseCount++;
+		this.#leafHolder = undefined;
 	}
 
 	refuseReleasedRead(at: number, words: ChunkWords): void {
@@ -1313,6 +1315,7 @@ export class Arena {
 			return;
 		}
 		if (side === 'inner' && !this.tree.isEmpty!(node)) throw new Error(NOT_EMPTY);
+		this.#leafHolder = undefined;
 		const offset = this.#sideOffset(key, node, site, side);
 		const cells = this.#keptEntries(entries).map((entry) => entry.cell);
 		const read = this.readOf(node);
@@ -2490,24 +2493,26 @@ export function storeFlag(data: WritableWords, at: number, mask: number): void {
  * has one of its kind; else its leaf's TextRef, its sides held at that site (`Arena.leafTextRef`); else its link
  * record, which names its holder, its site and its span, and holds its holder.
  *
- * @throws For a node no read produced, or one read through an engine that does not read trees as records.
+ * @throws For a node no read produced, one read through an engine that does not read trees as records, and one whose
+ * read is released (`refuseReleasedCoordinate`).
  */
 function parsedCell(arena: Arena, value: object, record: BuiltDraft, word: number, item: number): number {
 	const named = placedCoordinateOf(value);
 	if (named === undefined) throw new Error(`a built record holds only nodes its own engine built or parsed, not ${foreignValue(value)}`);
 	if (treeOf(value)?.arena !== arena) throw new Error(otherEngineRefusal(BUILT_RECORD, value, 'parsed'));
 	const kind = (value as { readonly $type?: unknown }).$type;
+	refuseReleasedCoordinate(value, named, arena);
 	if (placesReadRecord(arena, named, kind)) {
 		arena.hold(named.$node);
 		return builtCell(named.$node);
 	}
-	return builtCell(arena.leafTextRef(record, word, item, named.$node, named.$site, typeof kind === 'number' ? kind : named.$type!));
+	return builtCell(arena.leafTextRef(record, word, item, named.$node, named.$site, typeof kind === 'number' ? kind : named.$type));
 }
 
-/** The holder, the site and the kind of the node a read left that `value` is or holds the coordinate of; `undefined` for none. */
-function placedCoordinateOf(value: object): { readonly $node: number; readonly $site?: CellSite; readonly $type?: number } | undefined {
-	const coordinate = (isCoordinate(value) ? value : coordinateOf(value)) as { readonly $node?: number; readonly $site?: CellSite; readonly $type?: number } | undefined;
-	return coordinate?.$node === undefined ? undefined : (coordinate as { readonly $node: number; readonly $site?: CellSite; readonly $type?: number });
+/** The coordinate of the node a read left that `value` is or holds the coordinate of, with its holder and its site; `undefined` for none. */
+function placedCoordinateOf(value: object): (NodeCoordinate & { readonly $node: number; readonly $site?: CellSite }) | undefined {
+	const coordinate = (isCoordinate(value) ? value : coordinateOf(value)) as (NodeCoordinate & { readonly $node?: number; readonly $site?: CellSite }) | undefined;
+	return coordinate?.$node === undefined ? undefined : (coordinate as NodeCoordinate & { readonly $node: number; readonly $site?: CellSite });
 }
 
 /** Whether the node a read left that `named` names, placed as a value of kind `kind`, is its record: named by no site, at its record's kind or at none. */

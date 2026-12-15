@@ -29,6 +29,22 @@ function build(engine: typeof objects) {
 
 const SKIP = new Set(['$with', '$trivia', '$render', 'toString', 'toJSON', '$engine', '$query', '$snapshot', '$text', ...Object.getOwnPropertyNames(Array.prototype)]);
 
+function actOnceAfterFirstPlacement(arena: Arena, value: object, act: () => void): void {
+	const kind = (value as { readonly $type: number }).$type;
+	const place = vi.spyOn(arena, 'leafTextRef');
+	let acted = false;
+	Object.defineProperty(value, '$type', {
+		configurable: true,
+		get() {
+			if (!acted && place.mock.calls.length === 1) {
+				acted = true;
+				act();
+			}
+			return kind;
+		}
+	});
+}
+
 function accessorsOf(node: Built): string[] {
 	return Object.keys(node).filter((key) => !key.startsWith('$') && !SKIP.has(key) && typeof node[key] === 'function' && (node[key] as () => unknown).length === 0);
 }
@@ -380,6 +396,44 @@ describe('record construction', () => {
 		const [x, y, z] = elements('const B: [u8; 3] = [x, /* y */ y, /* z */ z];\n');
 		const list = rs.build.arrayExpressionList({ elements: [z, a, y, b, x, c] as never });
 		expect((list as unknown as { $render(): string }).$render().replace(/\s/g, '')).toBe('[/*z*/z,/*a*/a,/*y*/y,b,x,/*c*/c]');
+	});
+
+	it("places a list's leaf with the side written while an earlier leaf of its holder was being placed", async () => {
+		using rs = await rust.createEngine();
+		const root = rs.parse('const A: [u8; 2] = [/* c */ a, b];\n');
+		const [a, b] = [...(root.statements()[0] as unknown as { value(): { elements(): Iterable<{ readonly $type: number; readonly $trivia: { leading(text: string): unknown } }> } }).value().elements()];
+		actOnceAfterFirstPlacement(arenaRefOf(rs.build.block())!.arena, b!, () => b!.$trivia.leading('/* w */'));
+		const list = rs.build.arrayExpressionList({ elements: [a, b] as never });
+		expect((list as unknown as { $render(): string }).$render().replace(/\s/g, '')).toBe('[/*c*/a,/*w*/b]');
+	});
+
+	it("refuses a list's leaf whose read was released while an earlier leaf of its holder was being placed", async () => {
+		using rs = await rust.createEngine();
+		const root = rs.parse('const A: [u8; 2] = [a, b];\n');
+		const [a, b] = [...(root.statements()[0] as unknown as { value(): { elements(): Iterable<object> } }).value().elements()];
+		actOnceAfterFirstPlacement(arenaRefOf(rs.build.block())!.arena, b!, () => rs.release(root));
+		expect(() => rs.build.arrayExpressionList({ elements: [a, b] as never })).toThrow(/released/);
+	});
+
+	it('refuses a list item from a read released before the build, its chunk kept by an earlier built record', async () => {
+		using rs = await rust.createEngine();
+		const root = rs.parse('const A: [u8; 2] = [/* c */ a, b];\n');
+		const [a, b] = [...(root.statements()[0] as unknown as { value(): { elements(): Iterable<object> } }).value().elements()];
+		const keeper = rs.build.arrayExpressionList({ elements: [a] as never }) as unknown as { $render(): string };
+		rs.release(root);
+		expect(() => rs.build.arrayExpressionList({ elements: [b] as never })).toThrow(/released/);
+		expect(keeper.$render()).toBe('[/* c */ a]');
+	});
+
+	it("refuses a slot's leaf from a read released before the build, its chunk kept by an earlier built record", async () => {
+		using rs = await rust.createEngine();
+		const root = rs.parse('const A: [u8; 1] = [/* c */ a];\nfn f() {}\n');
+		const [a] = [...(root.statements()[0] as unknown as { value(): { elements(): Iterable<object> } }).value().elements()];
+		const name = (root.statements()[1] as unknown as { name(): object }).name();
+		const keeper = rs.build.arrayExpressionList({ elements: [a] as never }) as unknown as { $render(): string };
+		rs.release(root);
+		expect(() => rs.build.functionItem({ name: name as never, parameters: rs.build.parameters(), body: rs.build.block() })).toThrow(/released/);
+		expect(keeper.$render()).toBe('[/* c */ a]');
 	});
 
 	it("keeps the read's source a TextRef of another kind names alive after the read's release", async () => {
