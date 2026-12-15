@@ -770,12 +770,11 @@ the list would be split across two nodes.
 #### body
 
 ```text
-// Entering a PREC wrapper appends it to the ambient wrappers for
-// everything beneath it — a mint under here carries every enclosing
-// wrapper, outermost first, as the inline rule had them. Tree-sitter
-// lets the innermost wrapper of each kind win, so a `prec.dynamic`
-// inside a `prec` keeps the outer static value; carrying only the
-// innermost wrapper would drop it. `rule` itself is reused as the
+// Entering a PREC or RESERVED wrapper appends the wrapper itself to
+// the ambient list for everything beneath it, outermost first. The list
+// holds the wrapper objects, so a mint can tell wrappers that sit
+// directly inside one another, which tree-sitter merges, from wrappers
+// a sequence or choice separates. `rule` itself is reused as the
 // wrapper shape; its own `content` gets swapped out wherever it's
 // applied later.
 ```
@@ -868,14 +867,28 @@ Records the parent as an owner of the name, whether the name is minted or reused
 #### body
 
 ```text
-// The PREC wrappers (if any), outermost first, enclosing the CHOICE
-// this content was extracted from — see `applyClauseHoist`'s
-// `ambientPrecs`. Applied to the
-// registered hidden rule's OWN body so extracting an arm out of a
-// deliberately low/high-precedence choice (e.g. rust's `or_pattern: $
-// => prec.left(-2, choice)`) doesn't strip that precedence from the
-// extracted piece and create a NEW ambiguity that didn't exist in the
-// un-extracted grammar.
+// The PREC and RESERVED wrappers (if any), outermost first, enclosing
+// the content in its owner — see `applyClauseHoist`'s `ambientPrecs`.
+// The registered body carries one static wrapper with the precedence
+// and associativity tree-sitter gives those steps in place, so
+// extracting an arm out of a deliberately low/high-precedence choice
+// (e.g. rust's `or_pattern: $ => prec.left(-2, choice)`) neither strips
+// nor changes that precedence. Tree-sitter merges wrappers that sit
+// directly inside one another (FIELD and ALIAS between them included)
+// into one, the outer value winning; wrappers a sequence or choice
+// separates apply inner-first, per parameter. The grouping counts the
+// content's own leading wrappers, and the wrapper is added only when
+// those don't already give the values. The innermost RESERVED goes
+// outside it, so the static wrapper merges with the content's own. No
+// dynamic wrapper: tree-sitter sums dynamic precedence over a node and
+// its children, so the owner's value stays on the owner's production
+// through the reference.
+//
+// Limit: when more steps follow a region in its owner, tree-sitter
+// gives the region's last step the outer precedence back; a minted
+// production's last step keeps the region's value, and the reference
+// step takes the outer one. Wrappers alone cannot reproduce that
+// position.
 ```
 
 #### body
