@@ -46,7 +46,7 @@ const readsItself = (plan: QueryPlan<QuerySubject>): boolean => {
 	}
 };
 
-const decidesKindId = (entry: PortableReadEntry): boolean =>
+export const decidesKindId = (entry: PortableReadEntry): boolean =>
 	entry.test.every((condition) => condition.via.length === 0 && readsItself(condition.plan));
 
 /** A fact a node's container spells that holds for the node: the fact, the index of its item among the container's items, and the item's spelling as read. */

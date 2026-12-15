@@ -116,11 +116,11 @@ The one write-back for a single slot: the slot's value hydrated by `hydrateOne`,
 
 `hydrateSlotBy` for a list slot: every item hydrated once, the slot then holding the frozen items (`hydratedLists`). A slot that holds one element rather than an array goes through `hydrateSlotBy`.
 
-### `packages/common/src/utils.ts::hydrateSlotWith`
+### `packages/common/src/stored-slot.ts::hydrateSlotWith`
 
 A wrapped node's single-slot accessor: `hydrateSlotBy` with `hydrateWith`.
 
-### `packages/common/src/utils.ts::hydrateSlotsWith`
+### `packages/common/src/stored-slot.ts::hydrateSlotsWith`
 
 A wrapped node's list-slot accessor: `hydrateSlotsBy` with `hydrateWith`.
 
@@ -1809,19 +1809,19 @@ The delimiter a list item is stamped with, as a one-item list, else none.
 
 The values a step's anchor admits: the first, the last, the only one (none when there are several), or all of them.
 
-### `packages/common/src/portable/read.ts::PortableCarry`
+### `packages/common/src/portable/project-values.ts::PortableCarry`
 
 What a read carries past the structure: unclaimed, a scalar or text, or a set of flags.
 
-### `packages/common/src/portable/read.ts::PortableCarry::reason`
+### `packages/common/src/portable/project-values.ts::PortableCarry::reason`
 
 Why the read carries the node.
 
-### `packages/common/src/portable/read.ts::PortableCarry::flags`
+### `packages/common/src/portable/project-values.ts::PortableCarry::flags`
 
 The flags a flag carry names.
 
-### `packages/common/src/portable/read.ts::PortableCarried`
+### `packages/common/src/portable/project-values.ts::PortableCarried`
 
 The callback that receives each carried node and what it carries.
 
@@ -1995,11 +1995,11 @@ The sides a source holder's leaf view holds, when the copy took that view's lite
 
 `$text` of an object leaf. A built leaf's view answers its literal's text (`LEAF_TEXT`). A parsed leaf answers the text of the data it was read from (`[INPUT]`, `textOf`); it reads the held data because `textOf` of the node itself calls `$text`.
 
-### `packages/common/src/utils.ts::objectSlot`
+### `packages/common/src/stored-slot.ts::objectSlot`
 
-Slot `key` of an object node as its kind's shared accessor reads it, tested on each call by whether the node holds the tree it was read from (`[READ_TREE]`). A parsed node hydrates the slot through the generated `hydrate` of the engine its tree is bound to (`hydrateOn`, looked up only when a value is wrapped); a built node hydrates its stored value (`hydrateStoredSlot`). Either way the result is written back into the slot. It lives here, not in a grammar's modules, so the objects module that holds the shared members imports nothing from its wrap module.
+Slot `key` of an object node as its kind's shared accessor reads it, tested on each call by whether the node holds the tree it was read from (`[READ_TREE]`). A parsed node hydrates the slot through the generated `hydrate` of the engine its tree is bound to (`hydrateOn`, looked up only when a value is wrapped); a built node hydrates its stored value (`hydrateStoredSlot`). Either way the result is written back into the slot. It lives with the stored-slot read, not in a grammar's modules, so the objects module that holds the shared members imports nothing from its wrap module and a descriptor loads none of the utilities.
 
-### `packages/common/src/utils.ts::objectSlots`
+### `packages/common/src/stored-slot.ts::objectSlots`
 
 `objectSlot` for a slot that holds a list: each stored item hydrated the same way, parsed or built.
 
@@ -2210,3 +2210,79 @@ A held fact as the structure records it: the index of the container item that sp
 ### `packages/common/src/record-view.ts::treeOfNode`
 
 The tree a node was read from or built into, `undefined` for a node with neither.
+
+### `packages/common/src/stored-slot.ts::WrapNode`
+
+How a hydrate turns a native node into its kind's node: the grammar's `wrapNode`.
+
+### `packages/common/src/stored-slot.ts::isTypedNode`
+
+Whether a node is typed: it carries the methods `withMethods` attaches, so a wrap or a builder produced it.
+
+### `packages/common/src/stored-slot.ts::hydrateWith`
+
+One stored value as an accessor returns it: a coordinate read `depth` levels down (one when absent) and hydrated as the node it reads as, a native node wrapped, and anything else (a wrapped node, a kind id such as a unit variant's, a boolean, text) as it is.
+
+### `packages/common/src/portable/project-values.ts::erred`
+
+Whether a parsed node is an error or holds one: its own kind is the error kind, a side of its trivia holds an error node, or the parse recorded a missing node at its span.
+
+### `packages/common/src/portable/project-values.ts::erredIn`
+
+Whether any of the nodes a read touched, lists flattened, is erred. A read that touched one keeps the node it was reading as an error, as the interpreting read does for the nodes it accessed.
+
+### `packages/common/src/portable/project-values.ts::kept`
+
+A node a read leaves as the node, with the reason it did, told to the carried callback when the caller gave one.
+
+### `packages/common/src/portable/project-values.ts::unclaimed`
+
+The read of a node no arm claims: its text when the position spells text and the node has some, else the node itself, kept as unclaimed.
+
+### `packages/common/src/portable/project-values.ts::spelledText`
+
+A node whose text spells its value: the text where the position takes text, the path with that value where the arm builds from text, else the node kept as text.
+
+### `packages/common/src/portable/project-values.ts::floatFrom`
+
+The number a float's text reads as, or `undefined` when the text is not one.
+
+### `packages/common/src/portable/project-values.ts::integerFrom`
+
+The integer a digit string reads as in `base` after `affix`, a bigint when `big`, or `undefined` when the text is not one.
+
+### `packages/common/src/portable/project-values.ts::decimalFrom`
+
+The number a decimal's integer, fraction and exponent parts read as; a missing integer or fraction reads as zero.
+
+### `packages/common/src/portable/project-values.ts::joinedText`
+
+The texts joined, or `undefined` when any is missing.
+
+### `packages/common/src/portable/project-values.ts::slotValue`
+
+A route's value as the slot holds it: each item seated by the route's seat function, the results flattened, then one value or a list by whether the slot lists, whether the seats flatten and whether a seat holds many.
+
+### `packages/common/src/portable/project-values.ts::mapped`
+
+A seated value spelled item by item. An erred node is left as it is, so the read of it keeps it as an error rather than spelling it.
+
+### `packages/common/src/portable/project-values.ts::templated`
+
+A structure with the holes of a flag's template filled from the text a slot holds, matched against the template's pattern; text that spells no such flag throws.
+
+### `packages/common/src/portable/project-values.ts::withHeld`
+
+A structure with the slots a container holds for its element added: each held list read item by item, the positions a placed fact took left out.
+
+### `packages/common/src/portable/project-values.ts::ReadOnlyToken`
+
+One facet of a delimiter token a build cannot write: the facet, the canonical spellings it cannot, and the spellings table that canonicalises its text.
+
+### `packages/common/src/portable/project-values.ts::blockedBy`
+
+Why a node cannot be read at all: it, or a token it holds, carries verbatim text that was never parsed (`opaque`), or a held token spells a facet the build cannot write (`readOnly`).
+
+### `packages/common/src/portable/project-values.ts::closerTexts`
+
+The texts of the content tokens among a node's items, in order, as spelled by each token kind's content facet; empty text is left out and a token with no readable facet gives `undefined`.

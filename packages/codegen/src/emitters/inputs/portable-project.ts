@@ -5,6 +5,7 @@ export interface ProjectionEntry {
 	readonly path: string;
 	readonly test: readonly { readonly via: readonly PortableStep[]; readonly plan: QueryPlan<QuerySubject> }[];
 	readonly refinedBy: readonly number[];
+	readonly kindId: boolean;
 }
 
 export interface ProjectionArm {
@@ -14,16 +15,28 @@ export interface ProjectionArm {
 	readonly readable: readonly string[];
 	readonly flags: Readonly<Record<string, QueryPlan<QuerySubject>>>;
 	readonly facts: readonly PortableFact[];
+	readonly textBuilt: boolean;
+}
+
+export interface ProjectionContainer {
+	readonly kind: number;
+	readonly key: string;
+	readonly kinds: readonly number[];
 	readonly held: readonly PortableSlotRoute[];
 }
 
 export interface ProjectionEmitInput {
 	readonly arms: readonly ProjectionArm[];
+	readonly containers: readonly ProjectionContainer[];
 	readonly grammar: string;
 	readonly imports: { readonly values: string; readonly natives: string };
 	readonly hoisted: Readonly<Record<number, readonly string[]>>;
 	readonly single: Readonly<Record<number, readonly string[]>>;
 	readonly querySlots: Readonly<Record<number, readonly QuerySlotEntry[]>>;
 	readonly fixedText: Readonly<Record<number, string>>;
+	readonly tokens: Readonly<Record<number, readonly string[]>>;
+	readonly readOnly: Readonly<Record<number, readonly { readonly facet: string; readonly slots: readonly string[]; readonly spellings?: Readonly<Record<string, string>> }[]>>;
+	readonly folds: Readonly<Record<number, readonly number[]>>;
+	readonly contentTokens: Readonly<Record<number, { readonly facet: string; readonly reads: number }>>;
 	readonly entries: Readonly<Record<number, readonly ProjectionEntry[]>>;
 }

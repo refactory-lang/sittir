@@ -549,13 +549,45 @@ The kind's flag plans, by flag.
 
 The facts the container spells for the node, in the order the bindings declare them.
 
-### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionArm::held`
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionContainer::held`
 
 The container's own slots beside the node it wraps, read into the node's structure.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionContainer`
+
+A kind whose node wraps the element it stands for: the container's kind, the slot that holds the element, the kinds the element may have, and the slots the container holds beside it.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionContainer::kind`
+
+The container's kind id.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionContainer::key`
+
+The slot that holds the wrapped element.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionContainer::kinds`
+
+The kinds the wrapped element may have.
 
 ### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEmitInput::arms`
 
 The arms to write a read function for.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEmitInput::folds`
+
+By a fold's kind id, the ids of the kinds it folds. A node of the fold's kind reads through the arm of the member its holder's seat admits.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEmitInput::tokens`
+
+By kind id, the slots that hold delimiter tokens; a node holding a verbatim or unwritable token is kept before it is read.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEmitInput::readOnly`
+
+By delimiter token kind id, the facets whose spellings a build cannot write.
+
+### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEmitInput::contentTokens`
+
+By delimiter token kind id, the facet that spells the token's content and the kind that content reads as. The closers of a content arm are the tokens of these kinds a node holds.
 
 ### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEmitInput::hoisted`
 

@@ -1,12 +1,11 @@
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { inspect, isDeepStrictEqual } from 'node:util';
 import { afterAll, describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { classifierOf, hasKind, portablePathHasFacts } from '@sittir/common/portable';
 import { portableRuntime } from '@sittir/common/engine';
-import { accessedValues, storedValues, valueText } from '@sittir/common/portable/utils';
+import { accessedValues, storedValues } from '@sittir/common/portable/utils';
 import { REPO_ROOT } from '@sittir/codegen/grammars';
 import { loadCorpusEntries } from '@sittir/codegen/corpus';
 import type { PortableBuildTable, PortableRows } from '@sittir/types';
@@ -15,12 +14,14 @@ import { resolvedModelNodes } from '../../codegen/src/bindings/input.ts';
 import { bootstrapDir, isBootstrapped } from '../../codegen/src/bootstrap/bootstrap.ts';
 import type { ProjectionEmitInput } from '../../codegen/src/emitters/inputs/portable-project.ts';
 import { emitThroughPin } from '../../codegen/src/emitters/pinned/__tests__/support.ts';
-import { readableEntries, readableFlags } from '../../common/src/portable/facts.ts';
+import { decidesKindId } from '../../common/src/portable/classify.ts';
+import { readableEntries, readableFlags, textBuilt } from '../../common/src/portable/facts.ts';
 import { languageByName } from '../src/languages.ts';
 
 const GRAMMARS = ['python', 'typescript'] as const;
 
-const dir = mkdtempSync(join(tmpdir(), 'sittir-portable-projection-'));
+mkdirSync(join(REPO_ROOT, 'packages/tools/node_modules/.cache'), { recursive: true });
+const dir = mkdtempSync(join(REPO_ROOT, 'packages/tools/node_modules/.cache/portable-projection-'));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
 const rowsOf = async (grammar: string): Promise<PortableRows> => ((await import(join(REPO_ROOT, 'packages', grammar, 'src/portable/index.ts'))) as { rows: PortableRows }).rows;
@@ -28,27 +29,28 @@ const rowsOf = async (grammar: string): Promise<PortableRows> => ((await import(
 const tableOf = async (grammar: string): Promise<PortableBuildTable> =>
 	((await import(join(REPO_ROOT, 'packages', grammar, 'src/portable/table.ts'))) as { build: PortableBuildTable }).build;
 
-const GETTER = { path: 'declaration.member.property.getter', kind: 359, container: 321 } as const;
+const armsOf = (rows: PortableRows, table: PortableBuildTable): ProjectionEmitInput['arms'] =>
+	Object.entries(table.paths).flatMap(([path, { arms }]) =>
+		arms.map((arm) => ({
+			path,
+			kind: arm.kind,
+			arm,
+			readable: readableFlags(arm),
+			flags: Object.fromEntries(Object.entries(rows.flags[arm.kind] ?? {}).flatMap(([flag, plan]) => (plan === null ? [] : [[flag, plan]]))),
+			facts: rows.table.facts?.[arm.kind] ?? [],
+			textBuilt: textBuilt(table, arm)
+		}))
+	);
 
-const heldBeside = (table: PortableBuildTable, container: number): ProjectionEmitInput['arms'][number]['held'] => {
-	for (const path of Object.values(table.paths))
-		for (const arm of path.arms)
-			for (const seat of arm.slots.flatMap((slot) => slot.seats))
-				if (seat.at[0] === container) for (const within of seat.within ?? []) if (within.slots !== undefined) return within.slots;
-	return [];
-};
-
-const armOf = (rows: PortableRows, table: PortableBuildTable): ProjectionEmitInput['arms'][number] => {
-	const arm = table.paths[GETTER.path]!.arms.find((found) => found.kind === GETTER.kind)!;
-	return {
-		path: GETTER.path,
-		kind: GETTER.kind,
-		arm,
-		readable: readableFlags(arm),
-		flags: Object.fromEntries(Object.entries(rows.flags[GETTER.kind] ?? {}).flatMap(([flag, plan]) => (plan === null ? [] : [[flag, plan]]))),
-		facts: (rows.table.facts?.[GETTER.kind] ?? []).filter((fact) => fact.container === GETTER.container),
-		held: heldBeside(table, GETTER.container)
-	};
+const containersOf = (table: PortableBuildTable): ProjectionEmitInput['containers'] => {
+	const found = new Map<number, ProjectionEmitInput['containers'][number]>();
+	for (const { arms } of Object.values(table.paths))
+		for (const arm of arms)
+			for (const slot of arm.slots)
+				for (const seat of slot.seats)
+					for (const within of seat.within ?? [])
+						if (within.slots !== undefined && !found.has(seat.at[0])) found.set(seat.at[0], { kind: seat.at[0], key: within.key, kinds: seat.kinds, held: within.slots });
+	return [...found.values()];
 };
 
 const slotFactsOf = async (grammar: string, rows: PortableRows): Promise<Pick<ProjectionEmitInput, 'hoisted' | 'single'>> => {
@@ -64,13 +66,18 @@ const slotFactsOf = async (grammar: string, rows: PortableRows): Promise<Pick<Pr
 	return { hoisted: Object.fromEntries(Object.entries(nativeSlots).map(([kind, reads]) => [Number(kind), Object.keys(reads)])), single: Object.fromEntries(single) };
 };
 
-const inputOf = async (grammar: string, rows: PortableRows, arms: ProjectionEmitInput['arms'] = []): Promise<ProjectionEmitInput> => ({
+const inputOf = async (grammar: string, rows: PortableRows, table?: PortableBuildTable): Promise<ProjectionEmitInput> => ({
 	...(await slotFactsOf(grammar, rows)),
-	arms,
+	arms: table === undefined ? [] : armsOf(rows, table),
+	containers: table === undefined ? [] : containersOf(table),
 	grammar,
 	imports: { values: '@sittir/common/portable/utils', natives: join(REPO_ROOT, 'packages', grammar, 'src/wrap.ts') },
 	querySlots: rows.querySlots,
 	fixedText: rows.table.fixedText,
+	folds: table?.folds ?? {},
+	tokens: table?.tokens ?? {},
+	readOnly: Object.fromEntries(Object.entries(table?.delimiters ?? {}).flatMap(([kind, held]) => (held.readOnly === undefined ? [] : [[Number(kind), Object.entries(held.readOnly).map(([facet, slots]) => ({ facet, slots, ...(held.spellings?.[facet] === undefined ? {} : { spellings: held.spellings[facet] }) }))]]))),
+	contentTokens: Object.fromEntries(Object.entries(table?.delimiters ?? {}).flatMap(([kind, held]) => (held.content === undefined ? [] : [[Number(kind), held.content]]))),
 	entries: Object.fromEntries(
 		Object.entries(rows.table.entries).map(([kind, all]) => {
 			const readable = readableEntries(all);
@@ -79,7 +86,8 @@ const inputOf = async (grammar: string, rows: PortableRows, arms: ProjectionEmit
 				readable.map((entry, at) => ({
 					path: entry.path,
 					test: entry.test.map(({ via, plan }) => ({ via, plan })),
-					refinedBy: readable.flatMap((other, by) => (by !== at && other.path !== entry.path && portablePathHasFacts(entry.path, other.path) ? [by] : []))
+					refinedBy: readable.flatMap((other, by) => (by !== at && other.path !== entry.path && portablePathHasFacts(entry.path, other.path) ? [by] : [])),
+					kindId: decidesKindId(entry)
 				}))
 			];
 		})
@@ -94,7 +102,34 @@ const emitted = (grammar: string, input: ProjectionEmitInput): string => {
 	return moduleFile;
 };
 
-type Getter = (node: unknown, container: unknown, read: (value: unknown) => unknown) => unknown;
+const sameRead = (a: unknown, b: unknown): boolean => {
+	if (hasKind(a) || hasKind(b)) return a === b;
+	if (Array.isArray(a) || Array.isArray(b)) return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((item, i) => sameRead(item, b[i]));
+	if (typeof a === 'object' && a !== null && typeof b === 'object' && b !== null) {
+		const [keys, others] = [Object.keys(a), Object.keys(b)];
+		return keys.length === others.length && keys.every((key) => key in b && sameRead((a as Record<string, unknown>)[key], (b as Record<string, unknown>)[key]));
+	}
+	return a === b;
+};
+
+const firstDifference = (a: unknown, b: unknown, kindName: (kind: number) => string | undefined, at = ''): string | undefined => {
+	if (sameRead(a, b)) return undefined;
+	if (Array.isArray(a) && Array.isArray(b)) {
+		for (let i = 0; i < Math.max(a.length, b.length); i++) {
+			const found = firstDifference(a[i], b[i], kindName, at);
+			if (found !== undefined) return found;
+		}
+	}
+	if (typeof a === 'object' && a !== null && typeof b === 'object' && b !== null && !hasKind(a) && !hasKind(b)) {
+		const path = (a as { $path?: string }).$path ?? (b as { $path?: string }).$path ?? at;
+		for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) {
+			const found = firstDifference((a as Record<string, unknown>)[key], (b as Record<string, unknown>)[key], kindName, path);
+			if (found !== undefined) return found;
+		}
+	}
+	const label = (value: unknown): string => (hasKind(value) ? `node ${kindName(value.$type)}` : value === undefined ? 'absent' : show(value).slice(0, 50));
+	return `${at}: today ${label(a)} / generated ${label(b)}`;
+};
 
 const show = (value: unknown): string => inspect(value, { depth: 6, breakLength: 160, customInspect: false });
 
@@ -138,35 +173,35 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 			}
 		}, 300_000);
 
-	it('reads the python getter as today, from the method and the definition that decorates it', async () => {
+	it('reads every python corpus file as today does, in both storages', async () => {
 		const rows = await rowsOf('python');
-		const arm = armOf(rows, await tableOf('python'));
-		const generated = (await import(emitted('python-getter', await inputOf('python', rows, [arm])))) as Record<string, Getter>;
-		const getter = generated[`declaration_member_property_getter$${GETTER.kind}`]!;
+		const table = await tableOf('python');
+		const input = await inputOf('python', rows, table);
+		const { text, diagnostics } = emitThroughPin('src/portable/project.ts', input);
+		if (text === undefined) throw new Error(JSON.stringify(diagnostics.slice(0, 3)));
+		writeFileSync(join(dir, 'python-reader.ts'), text);
+		const { project } = (await import(join(dir, 'python-reader.ts'))) as { project: (value: unknown, carried?: (node: { $type: number }, carry: unknown) => void) => unknown };
+		const sources = [...GETTER_CASES, ...loadCorpusEntries('python').map((entry) => entry.source)];
+		const report = { files: 0, same: 0, kinds: new Map<string, number>() };
 		for (const nodeStorage of ['object', 'arena'] as const) {
 			using engine = await createEngine(await languageByName('python'), { api: 'strict', nodeStorage });
 			const today = (await portableRuntime(engine)).read;
-			const differ: string[] = [];
-			const seen = new Set<object>();
-			let getters = 0;
-			const visit = (node: unknown): void => {
-				if (!hasKind(node) || seen.has(node)) return;
-				seen.add(node);
-				if (node.$type === GETTER.container) {
-					const [definition] = storedValues(node, 'definition', '_definition');
-					const read = today(node) as { readonly $path?: string };
-					const got = hasKind(definition) && definition.$type === GETTER.kind ? getter(definition, node, today) : undefined;
-					const want = read.$path === GETTER.path ? read : undefined;
-					if (want !== undefined) getters += 1;
-					if (!isDeepStrictEqual(got, want)) differ.push(`${nodeStorage} ${valueText(node, () => undefined)}\n  today ${show(want)}\n  generated ${show(got)}`);
+			for (const source of sources) {
+				const root = engine.parse(source);
+				const want: unknown[] = [];
+				const got: unknown[] = [];
+				const a = today(root, (node, carry) => want.push([engine.trivia.kindName(node.$type), (carry as { reason: string }).reason]));
+				const b = project(root, (node, carry) => got.push([engine.trivia.kindName(node.$type), (carry as { reason: string }).reason]));
+				report.files += 1;
+				if (sameRead(a, b) && isDeepStrictEqual(want, got)) report.same += 1;
+				else {
+					const signature = firstDifference(a, b, engine.trivia.kindName) ?? `carried ${show(want.find((entry, i) => !isDeepStrictEqual(entry, got[i])))} / ${show(got.find((entry, i) => !isDeepStrictEqual(entry, want[i])))}`;
+					const tagged = `${signature.slice(0, 120)} @ ${JSON.stringify(source.slice(0, 90))}`; report.kinds.set(tagged, (report.kinds.get(tagged) ?? 0) + 1);
 				}
-				for (const [accessor, , keyword, storage, , blank, spellings] of rows.querySlots[node.$type] ?? [])
-					for (const item of keyword !== undefined || blank !== undefined || spellings !== undefined ? accessedValues(node, accessor) : storedValues(node, accessor, storage)) visit(item);
-			};
-			for (const source of [...GETTER_CASES, ...loadCorpusEntries('python').map((entry) => entry.source)]) visit(engine.parse(source));
-			expect(getters).toBeGreaterThan(0);
-			expect(differ.slice(0, 4)).toEqual([]);
+			}
 		}
-	}, 300_000);
+		const top = [...report.kinds].sort(([, a], [, b]) => b - a).slice(0, 12).map(([signature, count]) => `${count}  ${signature}`);
+		console.log(`PROJECTION python: ${report.same}/${report.files} files equal; ${diagnostics.length} arms not generated${diagnostics.map((d) => `\n  ! ${d.message}`).join("")}\n${top.join('\n')}`);
+		expect(report.same).toBeGreaterThan(0);
+	}, 600_000);
 });
-

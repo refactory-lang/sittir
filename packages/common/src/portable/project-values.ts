@@ -1,10 +1,15 @@
 import { engineOf, isLive } from '../engine-scope.ts';
 import { slotItems } from '../query-holds.ts';
+import { integerValue } from '../number.ts';
 import { treeOfNode } from '../record-view.ts';
-import { nodeText, sourceTextOf } from '../node-data.ts';
+import type { ErrorRegion, NodeTrivia, UnitSidesWire } from '@sittir/types';
+import { nodeText, parseErrorsOf, sidesOf, sourceTextOf, spanOf, unitSidesOf } from '../node-data.ts';
+import { TRIVIA_SIDES } from '../trivia.ts';
+import { isErrorNode } from '../utils.ts';
 import { storedSlotRead } from '../stored-slot.ts';
 import { treeOf } from '../tree-token.ts';
 import { hasKind } from './classify.ts';
+import { spelledMember } from '../spelled.ts';
 
 export { hasKind as isNode };
 
@@ -74,8 +79,16 @@ export const keywordItems = (value: unknown, keyword: string, kind: number | und
 
 const followed = (at: unknown, read: (node: unknown) => unknown): unknown => (Array.isArray(at) ? at.flatMap((each) => asList(read(each) ?? each)) : (read(at) ?? at));
 
-export const opened = (item: unknown, first: unknown, ...reads: readonly ((node: unknown) => unknown)[]): unknown =>
-	first === undefined || first === null ? item : reads.reduce(followed, first);
+export const opened = (item: unknown, first: unknown, many: boolean, ...reads: readonly ((node: unknown) => unknown)[]): unknown =>
+	first === undefined || first === null ? (many ? [] : undefined) : reads.reduce(followed, first);
+
+export const templated = (structure: Readonly<Record<string, unknown>>, slot: string, pattern: RegExp, holes: readonly string[], label: string): Readonly<Record<string, unknown>> => {
+	const text = structure[slot];
+	if (typeof text !== 'string') return structure;
+	const groups = pattern.exec(text)?.groups;
+	if (groups === undefined) throw new Error(`portable read: ${label}'s ${slot} ${JSON.stringify(text)} spells no ${label}`);
+	return { ...structure, ...Object.fromEntries(holes.map((hole) => [hole, groups[hole]])) };
+};
 
 export const leafText = (item: unknown, kinds: readonly number[]): unknown => (hasKind(item) && kinds.includes(item.$type) ? (nodeText(item) ?? item) : item);
 
@@ -90,3 +103,131 @@ export const factAt = (index: number, spelled: (position: number) => readonly st
 };
 
 export const spelledToken = (item: unknown, kind: number, text: string): unknown => (item === kind || (hasKind(item) && item.$type === kind) ? text : item);
+
+export type PortableCarry =
+	| { readonly reason: 'unclaimed' | 'scalar' | 'text' | 'preset' | 'opaque' | 'readOnly' }
+	| { readonly reason: 'error' }
+	| { readonly reason: 'flags'; readonly flags: readonly string[] }
+	| { readonly reason: 'unread'; readonly slot: string };
+
+export type PortableCarried = (node: { readonly $type: number }, carry: PortableCarry) => void;
+
+export const kept = <T extends { readonly $type: number }>(node: T, carry: PortableCarry, carried: PortableCarried | undefined): T => {
+	carried?.(node, carry);
+	return node;
+};
+
+const holders = new WeakMap<readonly ErrorRegion[], ReadonlySet<string>>();
+
+const holderKey = (kind: number, span: { readonly start: number; readonly end: number }): string => `${kind}:${span.start}:${span.end}`;
+
+const holdersOf = (errors: readonly ErrorRegion[]): ReadonlySet<string> => {
+	const known = holders.get(errors);
+	if (known !== undefined) return known;
+	const found = new Set(errors.flatMap((region) => (region.kind === 'missing' ? [holderKey(region.holder.kind, region.holder.span)] : [])));
+	holders.set(errors, found);
+	return found;
+};
+
+const holdsMissing = (node: { readonly $type: number }, errors: readonly ErrorRegion[]): boolean => {
+	const span = spanOf(node);
+	return span !== undefined && holdersOf(errors).has(holderKey(node.$type, span));
+};
+
+export const erred = (node: { readonly $type: number }): boolean => {
+	if (isErrorNode(node)) return true;
+	const errors = parseErrorsOf(node);
+	if (errors?.length === 0) return false;
+	const holdsError = (sides: NodeTrivia | UnitSidesWire): boolean => TRIVIA_SIDES.some((side) => sides[side]?.some(isErrorNode) === true);
+	return holdsError(sidesOf(node) ?? {}) || (unitSidesOf(node) ?? []).some(holdsError) || (errors !== undefined && holdsMissing(node, errors));
+};
+
+export const erredIn = (touched: readonly unknown[]): boolean => touched.some((item) => (Array.isArray(item) ? erredIn(item) : hasKind(item) && erred(item)));
+
+export const withHeld = (
+	structure: Readonly<Record<string, unknown>>,
+	held: readonly (readonly [name: string, value: unknown])[] | undefined,
+	taken: Readonly<Record<string, readonly number[]>> | undefined,
+	read: (item: unknown) => unknown
+): Readonly<Record<string, unknown>> => {
+	if (held === undefined) return structure;
+	const added = held.flatMap(([name, value]) =>
+		name in structure || value === undefined ? [] : [[name, asList(value).filter((_, position) => taken?.[name]?.includes(position) !== true).map(read)] as const]
+	);
+	return added.length === 0 ? structure : { ...structure, ...Object.fromEntries(added) };
+};
+
+export const unclaimed = <T extends { readonly $type: number }>(node: T, carried: PortableCarried | undefined, spellsText: boolean): unknown =>
+	(spellsText ? nodeText(node) : undefined) ?? kept(node, { reason: 'unclaimed' }, carried);
+
+export const spelledText = <T extends { readonly $type: number }>(node: T, text: string | undefined, mode: number, built: boolean, path: string, carried: PortableCarried | undefined): unknown =>
+	text === undefined ? kept(node, { reason: 'text' }, carried) : mode !== 1 ? text : built ? { $path: path, $value: text } : kept(node, { reason: 'text' }, carried);
+
+export { nodeText };
+
+export const floatFrom = (text: string | undefined): number | undefined => {
+	if (text === undefined) return undefined;
+	const digits = text.replace(/(?<=\d)_(?=\d)/g, '');
+	if (!/^(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(digits)) return undefined;
+	const value = Number(digits);
+	return Number.isFinite(value) ? value : undefined;
+};
+
+export const integerFrom = (text: string | undefined, base: 2 | 8 | 10 | 16, affix: string, big: boolean): number | bigint | undefined => {
+	const value = text === undefined ? undefined : integerValue(base, affix, text);
+	return value === undefined || big || value > BigInt(Number.MAX_SAFE_INTEGER) ? value : Number(value);
+};
+
+export const decimalFrom = (integer: string | undefined, fraction: string | undefined, exponent: string | undefined, sign: string | undefined): number | undefined =>
+	floatFrom(`${integer ?? '0'}.${fraction ?? '0'}${exponent === undefined ? '' : `e${sign ?? ''}${exponent}`}`);
+
+export const joinedText = (texts: readonly (string | undefined)[]): string | undefined => (texts.every((text) => text !== undefined) ? texts.join('') : undefined);
+
+export const slotValue = (value: unknown, seat: (item: unknown) => unknown, listed: boolean, flat: boolean, seatMany: boolean): unknown => {
+	const one = (item: unknown): { readonly found: unknown; readonly many: boolean } => {
+		const found = seat(item);
+		return { found, many: seatMany || Array.isArray(found) };
+	};
+	const parts = Array.isArray(value) ? value.map(one) : [one(value)];
+	const found = Array.isArray(value) ? parts.flatMap((part) => asList(part.found)) : parts[0]!.found;
+	const many = parts.some((part) => part.many);
+	if (found === undefined) return undefined;
+	if (!flat && Array.isArray(found)) return found.length === 0 ? undefined : found[0];
+	return !Array.isArray(found) ? (listed ? [found] : found) : found.length === 0 || listed || many || Array.isArray(value) && value.length > 1 ? found : found[0];
+};
+
+export const mapped = (found: unknown, spell: (item: unknown) => unknown): unknown => {
+	const each = (item: unknown): unknown => (hasKind(item) && erred(item) ? item : spell(item));
+	return Array.isArray(found) ? found.map(each) : found === undefined ? undefined : each(found);
+};
+
+export interface ReadOnlyToken {
+	readonly facet: string;
+	readonly slots: readonly string[];
+	readonly spellings?: Readonly<Record<string, string>>;
+}
+
+export const blockedBy = (node: object, held: readonly unknown[], readOnly: Readonly<Record<number, readonly ReadOnlyToken[]>>): 'opaque' | 'readOnly' | undefined => {
+	const opaque = (item: unknown): boolean => hasKind(item) && typeof (item as { readonly $verbatim?: unknown }).$verbatim === 'string';
+	if (opaque(node) || held.some(opaque)) return 'opaque';
+	return held.some(
+		(item) =>
+			hasKind(item) &&
+			readOnly[item.$type]?.some(({ facet, slots, spellings }) => {
+				const text = valueText(accessedValues(item, facet)[0], () => undefined);
+				return text !== undefined && slots.includes(spelledMember(text, spellings));
+			})
+	)
+		? 'readOnly'
+		: undefined;
+};
+
+export const closerTexts = (items: readonly unknown[], closers: Readonly<Record<number, string>>): readonly (string | undefined)[] =>
+	items.flatMap((item) => {
+		if (!hasKind(item)) return [];
+		const facet = closers[item.$type];
+		if (facet === undefined) return [];
+		const held = accessedValues(item, facet)[0];
+		const text = typeof held === 'string' ? held : valueText(held, () => undefined);
+		return text === '' ? [] : [text];
+	});
