@@ -36,8 +36,8 @@ async function censusRows(ruleCauses: Record<string, unknown>): Promise<string> 
 
 describe('override-census cause column', () => {
 	it('shows the one cause of a single-cause rule', async () => {
-		const out = await censusRows({ tuple: { kind: 'reauthored', causes: [{ cause: 'ambiguity' }] } });
-		expect(out).toContain(`  ${'reauthored'.padEnd(11)} ${'ambiguity'.padEnd(17)} tuple\n`);
+		const out = await censusRows({ tuple: { kind: 'reauthored', causes: [{ cause: 'alias-shape' }] } });
+		expect(out).toContain(`  ${'reauthored'.padEnd(11)} ${'alias-shape'.padEnd(17)} tuple\n`);
 	});
 
 	it('joins the causes of a multi-cause rule with +, in declaration order', async () => {

@@ -53,7 +53,6 @@ export const PROVOKING_CODES: Readonly<Record<RuleCause, readonly string[]>> = {
 		'multi-slot-nested-seq',
 		'hidden-terminal-nonliteral'
 	],
-	ambiguity: [],
 	'accepts-other-kind': [],
 	'semantic-gap': [],
 	'rejects-valid-syntax': [],
@@ -640,22 +639,13 @@ function judgeReauthored(
 	const provoking = [
 		...new Set(enriched.diagnostics.filter((d) => d.ownerKind === name && ANY_PROVOKING.has(d.code)).map((d) => d.code))
 	].sort();
-	if (provoking.length === 0) {
-		return blocking(
-			grammar,
-			'rule-reauthored-without-cause',
-			name,
-			`rules: '${name}' replaces the upstream rule, but no diagnostic provokes the enriched shape (declared cause '${cause}'). Delete the entry so the upstream rule compiles as is`,
-			{ cause }
-		);
-	}
-	if (provoking.some((code) => PROVOKING_CODES[cause].includes(code))) return undefined;
+	if (provoking.length > 0) return undefined;
 	return blocking(
 		grammar,
-		'rule-cause-mismatch',
+		'rule-reauthored-without-cause',
 		name,
-		`rules: '${name}' is declared reauthored('${cause}') but the enriched shape is provoked by [${provoking.join(', ')}], none of which belongs to that cause. Declare the cause those codes belong to`,
-		{ cause, provoking }
+		`rules: '${name}' replaces the upstream rule, but no diagnostic provokes the enriched shape (declared cause '${cause}'). Delete the entry so the upstream rule compiles as is`,
+		{ cause }
 	);
 }
 

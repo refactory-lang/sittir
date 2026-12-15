@@ -1022,7 +1022,7 @@ export default grammar(enrich(base), wire({
 				)
 			)
 		),
-		object_type: reauthored('ambiguity', ($) =>
+		object_type: reauthored('alias-shape', ($) =>
 			refine(
 				seq(
 					field('opening', choice('{', '{|')),

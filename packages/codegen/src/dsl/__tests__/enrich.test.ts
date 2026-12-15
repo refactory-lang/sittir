@@ -763,6 +763,105 @@ describe('enrich()', () => {
 			});
 		});
 
+		describe('a minted body carries the static precedence its steps had in place, and no dynamic precedence', () => {
+			const namedArgument = (outer: Rule<'evaluate'>['type'], outerValue: number): Rule<'evaluate'> =>
+				({
+					type: outer,
+					value: outerValue,
+					content: {
+						type: SEQ,
+						members: [
+							{
+								type: CHOICE,
+								members: [
+									{
+										type: 'PREC',
+										value: 2,
+										content: {
+											type: SEQ,
+											members: [
+												{ type: FIELD, name: 'name', content: { type: SYMBOL, name: 'identifier' } },
+												{ type: CHOICE, members: [{ type: STRING, value: ':' }, { type: STRING, value: '=' }] }
+											]
+										}
+									},
+									{ type: 'BLANK' }
+								]
+							},
+							{ type: SYMBOL, name: 'expression' }
+						]
+					}
+				}) as unknown as Rule<'evaluate'>;
+			const listUnder = (wrap: (content: Rule<'evaluate'>) => Rule<'evaluate'>): Rule<'evaluate'> =>
+				wrap({
+					type: SEQ,
+					members: [
+						{ type: SYMBOL, name: 'a' },
+						{
+							type: REPEAT,
+							content: {
+								type: SEQ,
+								members: [
+									{ type: STRING, value: ',' },
+									{ type: FIELD, name: 'x', content: { type: SYMBOL, name: 'b' } },
+									{ type: FIELD, name: 'y', content: { type: SYMBOL, name: 'c' } }
+								]
+							}
+						}
+					]
+				} as Rule<'evaluate'>);
+			const prec = (type: string, value: number) => (content: Rule<'evaluate'>) => ({ type, value, content }) as unknown as Rule<'evaluate'>;
+
+			it('gives a stacked arm its static precedence and leaves the dynamic one on the reference', () => {
+				const arm = (keyword: string): Rule<'evaluate'> =>
+					({
+						type: SEQ,
+						members: [
+							{ type: OPTIONAL, content: { type: STRING, value: keyword } },
+							{ type: SYMBOL, name: 'binding' }
+						]
+					}) as Rule<'evaluate'>;
+				const out = runEnrich(
+					mkGrammar({
+						stmt: {
+							type: CHOICE,
+							members: [
+								{ type: 'PREC', value: 1, content: arm('let') },
+								{ type: 'PREC', value: -3, content: { type: 'PREC_DYNAMIC', value: -1, content: arm('const') } }
+							]
+						} as unknown as Rule<'evaluate'>
+					})
+				);
+				expect(out.grammar.rules.stmt_arm1).toMatchObject({ type: 'PREC', value: 1, content: { type: 'SEQ' } });
+				expect(out.grammar.rules.stmt_arm2).toMatchObject({ type: 'PREC', value: -3, content: { type: 'SEQ' } });
+				expect((out.grammar.rules.stmt as unknown as { members: Rule[] }).members[1]).toMatchObject({
+					type: 'PREC',
+					value: -3,
+					content: { type: 'PREC_DYNAMIC', value: -1, content: { type: 'SYMBOL', name: 'stmt_arm2' } }
+				});
+			});
+
+			it("gives an arm the innermost number when the owner's precedence is separated from it by a sequence", () => {
+				const out = runEnrich(mkGrammar({ argument: namedArgument('PREC', -1) }));
+				expect(out.grammar.rules.argument_arm).toMatchObject({ type: 'PREC', value: 2, content: { type: 'SEQ' } });
+			});
+
+			it("keeps an outer associativity under an inner precedence that sets none", () => {
+				const out = runEnrich(mkGrammar({ argument: namedArgument('PREC_LEFT', -1) }));
+				expect(out.grammar.rules.argument_arm).toMatchObject({ type: 'PREC_LEFT', value: 2, content: { type: 'SEQ' } });
+			});
+
+			it('leaves a group minted under a dynamic precedence alone bare', () => {
+				const out = runEnrich(mkGrammar({ list: listUnder(prec('PREC_DYNAMIC', 2)) }));
+				expect(out.grammar.rules.list_group).toMatchObject({ type: 'SEQ' });
+			});
+
+			it('gives a group minted under a static and a dynamic precedence the static one alone', () => {
+				const out = runEnrich(mkGrammar({ list: listUnder((content) => prec('PREC', 1)(prec('PREC_DYNAMIC', 2)(content))) }));
+				expect(out.grammar.rules.list_group).toMatchObject({ type: 'PREC', value: 1, content: { type: 'SEQ' } });
+			});
+		});
+
 		it('respects pre-existing field-name claims on the inner seq of a prec wrapper', () => {
 			// prec-wrapped seq with an existing `field('async', ...)`
 			// on a sibling position — the optional('async') below MUST be

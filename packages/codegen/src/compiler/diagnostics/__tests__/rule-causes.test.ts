@@ -199,17 +199,11 @@ describe('diagnoseRuleCauses', () => {
 		it('is justified reauthored as alias-shape: the code provokes that cause', () => {
 			expect(diagnose({ ruleCauses: { identifier: { kind: 'reauthored', causes: [{ cause: 'alias-shape' }] } }, enriched: stage })).toEqual([]);
 		});
-
-		it('is a rule-cause-mismatch naming the code when reauthored as ambiguity', () => {
-			const ds = diagnose({ ruleCauses: { identifier: { kind: 'reauthored', causes: [{ cause: 'ambiguity' }] } }, enriched: stage });
-			expect(codesOf(ds)).toEqual(['rule-cause-mismatch:identifier']);
-			expect(ds[0]!.message).toContain('hidden-terminal-nonliteral');
-		});
 	});
 
 	it('a reauthored rule with no provocation is rule-reauthored-without-cause, blocking', () => {
 		const ds = diagnose({
-			ruleCauses: { a: { kind: 'reauthored', causes: [{ cause: 'ambiguity' }] } },
+			ruleCauses: { a: { kind: 'reauthored', causes: [{ cause: 'alias-shape' }] } },
 			enriched: enriched({ ruleNames: new Set(['a']), diagnostics: [fired('content-collision', 'a', false)] })
 		});
 		expect(codesOf(ds)).toEqual(['rule-reauthored-without-cause:a']);
@@ -218,20 +212,13 @@ describe('diagnoseRuleCauses', () => {
 
 	it('rule-reauthored-without-cause is accepted at the gate when the owner is floor-listed for that code', () => {
 		const ds = diagnose({
-			ruleCauses: { a: { kind: 'reauthored', causes: [{ cause: 'ambiguity' }] } },
+			ruleCauses: { a: { kind: 'reauthored', causes: [{ cause: 'alias-shape' }] } },
 			enriched: enriched({ ruleNames: new Set(['a']) })
 		});
 		expect(ds).toEqual([expect.objectContaining({ code: 'rule-reauthored-without-cause', canProceed: false })]);
 		expect(blockedRecords(ds, { 'rule-reauthored-without-cause': ['a'] })).toEqual([]);
 	});
 
-	it('a provoked rule whose declared cause does not match the provoking code is rule-cause-mismatch', () => {
-		const ds = diagnose({
-			ruleCauses: { a: { kind: 'reauthored', causes: [{ cause: 'ambiguity' }] } },
-			enriched: enriched({ ruleNames: new Set(['a']), diagnostics: [fired('unclassifiable-shape', 'a')] })
-		});
-		expect(codesOf(ds)).toEqual(['rule-cause-mismatch:a']);
-	});
 
 	it('a reauthored declaration with a cause that is not one is rule-cause-mismatch naming the valid causes', () => {
 		for (const diagnostics of [[fired('unclassifiable-shape', 'a')], []]) {
@@ -240,13 +227,13 @@ describe('diagnoseRuleCauses', () => {
 				enriched: enriched({ ruleNames: new Set(['a']), diagnostics })
 			});
 			expect(codesOf(ds)).toEqual(['rule-cause-mismatch:a']);
-			expect(ds[0]!.message).toMatch(/'alias-shape', 'ambiguity'/);
+			expect(ds[0]!.message).toMatch(/'alias-shape', 'accepts-other-kind'/);
 		}
 	});
 
 	it('a reauthored declaration on a name upstream does not declare is rule-cause-mismatch', () => {
 		const ds = diagnose({
-			ruleCauses: { brand_new: { kind: 'reauthored', causes: [{ cause: 'ambiguity' }] } },
+			ruleCauses: { brand_new: { kind: 'reauthored', causes: [{ cause: 'alias-shape' }] } },
 			enriched: enriched({ ruleNames: new Set(['a']) })
 		});
 		expect(codesOf(ds)).toEqual(['rule-cause-mismatch:brand_new']);

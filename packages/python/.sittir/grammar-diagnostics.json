@@ -4,11 +4,11 @@
     "grammar": "python",
     "code": "rule-reauthored-without-cause",
     "severity": "error",
-    "ownerKind": "primary_expression",
-    "message": "rules: 'primary_expression' replaces the upstream rule, but no diagnostic provokes the enriched shape (declared cause 'ambiguity'). Delete the entry so the upstream rule compiles as is",
+    "ownerKind": "list_splat_pattern",
+    "message": "rules: 'list_splat_pattern' replaces the upstream rule, but no diagnostic provokes the enriched shape (declared cause 'alias-shape'). Delete the entry so the upstream rule compiles as is",
     "canProceed": false,
     "details": {
-      "cause": "ambiguity"
+      "cause": "alias-shape"
     }
   },
   {
@@ -349,6 +349,43 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "python",
+    "message": "conflict between primary_expression, print_statement_plain on '*' resolved by AddConflict (upstream-declared)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "primary_expression",
+          "print_statement_plain"
+        ]
+      },
+      "step": "upstream-declared",
+      "sourceChains": [
+        [
+          "primary_expression"
+        ],
+        [
+          "print_statement_plain",
+          "print_statement"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'print'"
+        ],
+        "lookahead": "'*'",
+        "interpretations": [
+          "primary_expression",
+          "print_statement_plain"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "python",
     "message": "conflict between tuple_pattern, tuple on ',' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -447,20 +484,6 @@
     "code": "conflict-unnecessary-upstream",
     "severity": "info",
     "grammar": "python",
-    "message": "upstream declares the conflict print_statement, primary_expression, which the reshaped grammar never reports",
-    "canProceed": true,
-    "details": {
-      "symbols": [
-        "print_statement",
-        "primary_expression"
-      ]
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-unnecessary-upstream",
-    "severity": "info",
-    "grammar": "python",
     "message": "upstream declares the conflict type_alias_statement, primary_expression, which the reshaped grammar never reports",
     "canProceed": true,
     "details": {
@@ -475,17 +498,17 @@
     "code": "conflict-dynamic-precedence-authored",
     "severity": "info",
     "grammar": "python",
-    "ownerKind": "primary_expression",
-    "message": "the authored 'primary_expression' changes its dynamic precedence from [] upstream to [-1]",
+    "ownerKind": "list_splat_pattern",
+    "message": "the authored 'list_splat_pattern' changes its dynamic precedence from [] upstream to [-1]",
     "canProceed": true,
     "details": {
-      "rule": "primary_expression",
+      "rule": "list_splat_pattern",
       "upstream": [],
       "landed": [
         -1
       ],
       "landedIn": [
-        "primary_expression"
+        "list_splat_pattern"
       ]
     }
   },

@@ -15,7 +15,7 @@ export const REPARSE_HOSTS = {
 		argument_list: '_f$r',
 		dotted_name: 'import $r',
 		list_splat: '_f($r)',
-		list_splat_pattern: '$r = (1,)',
+		list_splat_pattern: 'a, $r = (1,)',
 		attribute: '[$r]',
 		subscript: '[$r]',
 		parenthesized_expression: 'f($r)'

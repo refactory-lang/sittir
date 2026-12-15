@@ -90,7 +90,7 @@ export function visibleGroupSynthName(
 	parentKind: string,
 	ctx: AutomaticGroupContext,
 	counter: AutomaticGroupCounter,
-	ambientPrec?: Rule,
+	ambientPrecs: readonly Rule[] = [],
 	enclosingFieldName?: string,
 	flavor: 'group' | 'arm' = 'group'
 ): string | null {
@@ -104,7 +104,15 @@ export function visibleGroupSynthName(
 			}\n`
 		);
 	}
-	const registeredBody = ambientPrec ? withContent(ambientPrec, content) : content;
+	const innermost = (...types: string[]): Rule | undefined => ambientPrecs.findLast((wrapper) => types.includes(wrapper.type));
+	const numbered = innermost('PREC', 'PREC_LEFT', 'PREC_RIGHT');
+	const associated = innermost('PREC_LEFT', 'PREC_RIGHT');
+	const reserved = innermost('RESERVED');
+	const underAmbientPrecs = (body: Rule): Rule => {
+		const inner = reserved === undefined ? body : withContent(reserved, body);
+		return numbered === undefined ? inner : ({ ...withContent(numbered, inner), type: (associated ?? numbered).type } as Rule);
+	};
+	const registeredBody = underAmbientPrecs(content);
 	if (coveredByAuthoredGroup(registeredBody, ctx)) return null;
 	const key = ruleKey(registeredBody as RuntimeRule);
 	const existing = groupDedupeMap[key];
@@ -135,7 +143,7 @@ export function visibleGroupSynthName(
 			);
 		}
 		const flatBody = { ...content, members: listInfo.flatMembers } as Rule;
-		const registeredFlat = ambientPrec ? withContent(ambientPrec, flatBody) : flatBody;
+		const registeredFlat = underAmbientPrecs(flatBody);
 		for (const { name, ownerSlot } of candidates) {
 			if (!nameFree(name)) continue;
 			if (ownerSlot !== undefined) ctx.hoist?.ownerPrefixedListSlots.set(name, ownerSlot);
