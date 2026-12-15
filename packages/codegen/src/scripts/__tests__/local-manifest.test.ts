@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+	assertGeneratedManifestsClean,
 	checkoutSource,
 	computeSourceHash,
 	manifestPath,
@@ -598,5 +599,23 @@ describe('the staged tree', () => {
 		regenerate();
 		git('add', '-A');
 		expect(await verifyStaged()).toMatchObject({ ok: true, sourceChanged: false });
+	});
+});
+
+describe('what a changed source says', () => {
+	const SHARED = 'packages/common/src/shared.ts';
+
+	it('names the shared modules codegen imports, and the ones that differ from the committed tree', async () => {
+		write(CODEGEN_SOURCE, "import '../../common/src/shared.ts';\n");
+		write(SHARED, 'export const a = 1;\n');
+		regenerate();
+		commitAll('imports a shared module');
+		write(SHARED, 'export const a = 2;\n');
+		expect(verify()).toMatchObject({ ok: false, sourceChanged: true, changedInputs: [SHARED] });
+		const refused = (): void => assertGeneratedManifestsClean([GRAMMAR], checkoutSource(repo));
+		expect(refused).toThrow('the packages/common and packages/model modules codegen imports');
+		expect(refused).toThrow(`differing from HEAD: ${SHARED}`);
+		git('add', '-A');
+		expect(await verifyStaged()).toMatchObject({ changedInputs: [SHARED] });
 	});
 });

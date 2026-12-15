@@ -133,14 +133,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always() && inputs.candidates == ''
         with:
-          name: probe-bundles-${{ github.run_id }}-${{ github.run_attempt }}-base
+          name: probe-bundles-${{ github.run_id }}-base
+          overwrite: true
           path: ${{ runner.temp }}/outbox/base/
           retention-days: 1
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         if: always() && inputs.candidates == ''
         with:
-          name: probe-bundles-${{ github.run_id }}-${{ github.run_attempt }}-feature
+          name: probe-bundles-${{ github.run_id }}-feature
+          overwrite: true
           path: ${{ runner.temp }}/outbox/feature/
           retention-days: 1
           if-no-files-found: ignore
@@ -187,5 +189,5 @@ jobs:
       contents: write
     uses: ./.github/workflows/benchmark-store.yml
     with:
-      prefix: probe-bundles-${{ github.run_id }}-${{ github.run_attempt }}-
+      prefix: probe-bundles-${{ github.run_id }}-
       trees: base feature
