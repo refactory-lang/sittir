@@ -1787,7 +1787,7 @@ are not rule names: a kind rename leaves them as they are.
 
 ### `packages/codegen/src/compiler/types.ts::RawGrammar::undeclaredReserved`
 
-The reserved sets the grammar's config declares as a bare list, sorted. Each is `rule-cause-missing`.
+The reserved sets the grammar's config declares as a bare list, sorted. One that restates upstream's set of that name passes (`restatesUpstreamSet`); any other is `rule-cause-missing`.
 
 ### `packages/codegen/src/compiler/rule-catalog.ts::classifyIntrinsic`
 

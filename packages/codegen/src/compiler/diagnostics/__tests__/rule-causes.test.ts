@@ -1072,10 +1072,37 @@ describe('a reserved set reauthored because upstream accepts a word the language
 		expect(judge({ witnesses: [{ ...witness, form: ['fn'], kind: 'identifier' }] })).toEqual([]);
 	});
 
-	it('refuses a set declared with no cause', () => {
-		const ds = diagnose({ undeclaredReserved: ['global'], enriched: enriched({}) });
+	const bare = (authoredReserved: Record<string, readonly unknown[]>, upstreamReserved: Record<string, readonly unknown[]>) =>
+		diagnose({
+			undeclaredReserved: Object.keys(authoredReserved),
+			enriched: enriched({ ruleNames: new Set(Object.keys(rules)) }),
+			upstreamRules: rules,
+			upstreamWords: { word: 'identifier', reserved: upstreamReserved },
+			authoredRules: rules,
+			authoredWords: { word: 'identifier', reserved: authoredReserved }
+		});
+
+	it("passes python's global restated bare, its words as upstream's", () => {
+		const global = [str('print'), str('exec')];
+		expect(bare({ global }, { global })).toEqual([]);
+	});
+
+	it("passes typescript's properties restated bare beside the global set, its words as upstream's in another order", () => {
+		expect(bare({ properties: [str('get'), str('set')] }, { global: [str('class')], properties: [str('set'), str('get')] })).toEqual([]);
+	});
+
+	it("passes rust's tokens declared bare and empty, where upstream has no set of that name", () => {
+		expect(bare({ tokens: [] }, { global: [str('fn')] })).toEqual([]);
+	});
+
+	it('refuses a bare set with one word added to upstream’s', () => {
+		const ds = bare({ global: [str('print'), str('exec'), str('async')] }, { global: [str('print'), str('exec')] });
 		expect(codesOf(ds)).toEqual(['rule-cause-missing:global']);
 		expect(ds[0]!.message).toContain("reserved: 'global'");
+	});
+
+	it('refuses a bare set with words where upstream has no set of that name', () => {
+		expect(codesOf(bare({ tokens: [str('macro_rules')] }, { global: [str('fn')] }))).toEqual(['rule-cause-missing:tokens']);
 	});
 
 	it('refuses a cause that does not narrow the word', () => {
@@ -1088,5 +1115,41 @@ describe('a reserved set reauthored because upstream accepts a word the language
 		const ds = judge({ declaration: { kind: 'vocabulary' } });
 		expect(codesOf(ds)).toEqual(['rule-cause-mismatch:global']);
 		expect(ds[0]!.message).toContain("reserved: 'global'");
+	});
+});
+
+describe("python's `{**_}`: a reserved context the rules carry on the node it wraps", () => {
+	const str = (value: string) => ({ type: 'STRING', value });
+	const sym = (name: string) => ({ type: 'SYMBOL', name });
+	const seq = (...members: unknown[]) => ({ type: 'SEQ', members });
+	const rules = {
+		splat_pattern_dictionary: seq(str('**'), sym('identifier')),
+		identifier: { type: 'PATTERN', value: '[_a-z]+' }
+	};
+	const authoredRules = { ...rules, splat_pattern_dictionary: seq(str('**'), { ...sym('identifier'), reservedWordsets: ['pattern_capture_target'] }) };
+	const witness = {
+		text: 'match x:\n    case {**_}: pass\n',
+		form: ['**', '_'],
+		kind: 'splat_pattern_dictionary',
+		production: "CPython double_star_pattern: '**' pattern_capture_target, and a capture target is a NAME other than '_'"
+	};
+	const declared: RuleCauseDeclaration = { kind: 'reauthored', causes: [{ cause: 'accepts-invalid-syntax', witnesses: [witness] as never }] };
+	const judged = (on: { rule?: boolean; set?: boolean }) =>
+		diagnose({
+			...(on.rule ? { ruleCauses: { splat_pattern_dictionary: declared } } : {}),
+			...(on.set ? { reservedCauses: { pattern_capture_target: declared } } : {}),
+			enriched: enriched({ ruleNames: new Set(Object.keys(rules)) }),
+			upstreamRules: rules,
+			upstreamWords: { word: 'identifier', reserved: { global: [str('match')] } },
+			authoredRules,
+			authoredWords: { word: 'identifier', reserved: { global: [str('match')], pattern_capture_target: [str('_')] } }
+		});
+
+	it('verifies the rule: the identifier reads under its own context, which refuses `_`', () => {
+		expect(judged({ rule: true })).toEqual([]);
+	});
+
+	it('verifies the set: without it the authored rule derives `{**_}`, and with it the rule refuses it', () => {
+		expect(judged({ set: true })).toEqual([]);
 	});
 });

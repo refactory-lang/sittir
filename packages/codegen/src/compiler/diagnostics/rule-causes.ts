@@ -294,15 +294,17 @@ export function diagnoseRuleCauses(input: RuleCausesInput): GrammarDiagnostic[] 
 					: declaration.causes.map((declared) => judgeReauthored(grammar, enriched, name, declared, upstream, authored));
 		for (const diagnostic of diagnostics) if (diagnostic !== undefined) out.push(diagnostic);
 	}
-	for (const name of raw.undeclaredReserved ?? [])
+	for (const name of raw.undeclaredReserved ?? []) {
+		if (restatesUpstreamSet(authored.reserved.get(name), upstream.reserved.get(name))) continue;
 		out.push(
 			blocking(
 				grammar,
 				'rule-cause-missing',
 				name,
-				`reserved: '${name}' has a bare list. A reserved set narrows what the word reads: declare it with reauthored('accepts-invalid-syntax', witnesses, list)`
+				`reserved: '${name}' has a bare list that differs from upstream's. A reserved set that narrows what the word reads is declared with reauthored('accepts-invalid-syntax', witnesses, list)`
 			)
 		);
+	}
 	for (const [name, declaration] of Object.entries(raw.reservedCauses ?? {})) {
 		const others = input.upstream?.reserved ?? {};
 		const set = input.authored?.reserved?.[name];
@@ -334,6 +336,12 @@ export function diagnoseRuleCauses(input: RuleCausesInput): GrammarDiagnostic[] 
 	return out;
 }
 
+function restatesUpstreamSet(authored: ReadonlySet<string> | undefined, upstream: ReadonlySet<string> | undefined): boolean {
+	const words = authored ?? new Set<string>();
+	if (upstream === undefined) return words.size === 0;
+	return words.size === upstream.size && [...words].every((word) => upstream.has(word));
+}
+
 function judgeVocabulary(grammar: string, name: string, enriched: StageDiagnosis): GrammarDiagnostic | undefined {
 	if (!enriched.ruleNames.has(name)) return undefined;
 	return blocking(
@@ -360,8 +368,9 @@ function derivesForm({ rules, expands, word, reserved }: Derivation, kind: strin
 	let grew = false;
 	const refuses = (name: string, item: WitnessFormItem | undefined, wordset: string): boolean =>
 		name === word && typeof item === 'string' && reserved.get(wordset)?.has(item) === true;
-	const ends = (node: Rule<'evaluate'>, at: number, wordset: string): number[] => {
+	const ends = (node: Rule<'evaluate'>, at: number, inherited: string): number[] => {
 		const item = form[at];
+		const wordset = node.reservedWordsets?.[0] ?? inherited;
 		switch (node.type) {
 			case STRING:
 				return item === node.value ? [at + 1] : [];

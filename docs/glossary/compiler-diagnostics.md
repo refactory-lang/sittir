@@ -573,8 +573,10 @@ expands is also followed into its own body. By default only hidden symbols
 (leading underscore) expand, since they leave no node of its own. The grammar's
 word symbol also matches a string item its pattern accepts, so a form can spell
 the text a word reads (`let fn = 1;`), unless that text is in the reserved set
-of the word's context. The context is the innermost `reserved()` wrapper around
-the word in the rule being followed, else the global set; a symbol's body starts
+of the word's context. The context is the innermost `reserved()` around
+the word in the rule being followed, else the global set. The canonical rules
+carry it as a `reservedWordsets` annotation on whatever node it wrapped, and it
+applies from that node down; a symbol's body starts
 again in the global set, as tree-sitter's lexer does: a wrapper reaches only the
 words written inside it, never one inside a rule it references. The caller names
 the judged rule rather than passing its body, so a witness whose kind is the
@@ -621,7 +623,7 @@ derives the form, with upstream's sets. The authored rule of that name must deri
 must not once this one set is applied over them, so a form another set or the rule itself refuses proves nothing about
 this one. A set
 declared `vocabulary`, or with a cause that does not narrow, is `rule-cause-mismatch`; one declared reauthored with no
-cause is `rule-cause-missing`, as a bare set is (`RawGrammar::undeclaredReserved`).
+cause is `rule-cause-missing`, as a bare set that does not restate upstream's is (`restatesUpstreamSet`).
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::judgeNarrowingWitnesses`
 
@@ -676,7 +678,8 @@ the declaration or deletion that resolves it:
   both, so the tree-sitter build still completes; this record stops the
   compile. Judged without the enriched stage.
 - `rule-cause-missing`: a `rules:` entry with a bare body, judged without the
-  enriched stage, or a `reauthored` entry that declares no cause.
+  enriched stage, a `reauthored` entry that declares no cause, or a bare
+  reserved set that does not restate upstream's (`restatesUpstreamSet`).
 - `render-only-not-external`: a `renderAs:` key that names none of the
   grammar's externals, as its evaluated externals list spells them: an
   upstream external and one a grammar layer appends both pass, and a
@@ -943,6 +946,13 @@ What `servingVerdicts` reads from the evaluated grammar: the rule causes, plus t
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::servingVerdicts`
 
 One `ServingVerdict` per `vocabulary` declaration that names the rule it serves. The link is followed from the helper only, down the grammar's references: a minted rule or a copy is walked through by its own references, until an authored or upstream rule is reached. A copy does not stand for its source, since its body may no longer reach what its source reaches. A helper is linked when that set holds the served rule, or holds another helper already linked to the same rule (a fixed point, so a chain of serving helpers links in any order). A served rule that references the helper does not link it; the reverse edge would let any helper a witnessed rule mentions claim its witness. Empty when no helper serves.
+
+### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::restatesUpstreamSet`
+
+Whether a bare reserved set restates upstream's: its words equal upstream's set of that name, in any order, or it is
+empty and upstream declares no set of that name. Such a set changes nothing the word reads, so it needs no
+declaration; `diagnoseRuleCauses` reports any other bare set as `rule-cause-missing`, and a set that narrows what the
+word reads is declared `reauthored('accepts-invalid-syntax', witnesses, list)`.
 
 ### `packages/codegen/src/compiler/diagnostics/placement.ts::placementRecords`
 
