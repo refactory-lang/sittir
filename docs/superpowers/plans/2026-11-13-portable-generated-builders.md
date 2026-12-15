@@ -247,7 +247,7 @@ What the census checked, so the task needs no new probe:
 
 ### Task 5: The projection emitter
 
-**Status:** Step 1 is half done: sittir-prototype's `feat/portable-project` picks each node's path as today's classifier does on every stored record of the corpus, in typescript in both storages and in python in arena storage. Python in object storage throws, and its test is red, because of the low-level read and not the emitter: a walk that takes every step by `storedSlotRead` reaches an `import_statement` with no `READ_TREE`, and the generated native reader of `names` (`packages/codegen/src/emitters/wrap.ts`) asserts that it has one. Normal accessors and the classifier don't reach it (checked on the python, rust and typescript corpora, 2026-12-14). The reader's PR fixes it first, since the generated reader walks stored slots. The slots, the getter case and its size are left. Executor: sittir-tooling from here on, once its PR that decides a benchmark row on every pair is open and the two finished runs are re-read (the user, 2026-12-14: "Yes, after the runner PR"), so that sittir-prototype goes back to the arena. It starts from that branch. It covers every grammar with bindings, Go and Java included, where this task says three.
+**Status:** Steps 1 to 4 are done on `feat/portable-reader-emit`: `gen` writes `packages/<lang>/src/portable/project.ts` for python, typescript, rust, java and go, and the corpus test reads every file as today's interpreter does in both storages (python 256, typescript 238, rust 300, java 218, go 130, no listed rows and no refused arm). A bundle that never calls `project` drops the reader whole; one that calls it keeps every arm. The generated reader carries `// @ts-nocheck` until the pinned builders can write parameter types, bounded by a count ratchet at five. The ratios are in the PR body. Executor: sittir-tooling.
 
 Until Task 6 lands, `portable/table.ts` is still shipped and still walked at run time, which the spec rules out. So from here on:
 - A build fix goes into the generated build only, not into the interpreter. Where the generated build is ahead, the comparison test lists the structure, as it lists `INTERPRETER_REFUSES`.
@@ -258,12 +258,12 @@ Until Task 6 lands, `portable/table.ts` is still shipped and still walked at run
 - Generated: `packages/<lang>/src/portable/project.ts`
 - Test: `packages/tools/src/__tests__/portable-generated-project.test.ts`
 
-- [ ] **Step 1: Prototype first,** on the spec's eight paths, and bring brainstorm the generated getter case and its size beside today's read. The claim test `(#eq? @_self "self")` compiles to code.
-- [ ] **Step 2: The failing test.** For every corpus node in all three grammars, in both storages, the generated projection equals today's read, except for listed rows:
+- [x] **Step 1: Prototype first,** on the spec's eight paths, and bring brainstorm the generated getter case and its size beside today's read. The claim test `(#eq? @_self "self")` compiles to code.
+- [x] **Step 2: The failing test.** For every corpus node in all three grammars, in both storages, the generated projection equals today's read, except for listed rows:
   - the python getter has no `parameters`;
   - typescript `identifier.qualified`'s honest slots, moved here from the portable-grammar-map plan.
-- [ ] **Step 3: Implement,** regenerate, and run the test, validate history and the suite. Commit.
-- [ ] **Step 4: Measure** parse against parse-with-projection over the corpus, per grammar and storage, and put the ratios in the PR body. They don't gate.
+- [x] **Step 3: Implement,** regenerate, and run the test, validate history and the suite. Commit.
+- [x] **Step 4: Measure** parse against parse-with-projection over the corpus, per grammar and storage, and put the ratios in the PR body. They don't gate.
 
 ### Task 6: The portable engine and the removals
 
