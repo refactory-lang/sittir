@@ -1021,11 +1021,12 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		)
 	});
 	const header = t.comment.line(` ${GENERATED_HEADER_TEXT}`);
+	const unchecked = t.comment.line(' @ts-nocheck');
 	const names = [...used].sort();
 	const importValues = t.importStatement.clauseFrom({
 		importClause: t.importClause(t.namedImports(...names.map((name) => t.importSpecifier.name({ name })) as [never, ...never[]])),
 		source: str(input.imports.values)
 	});
 	const importNatives = natives ? [t.importStatement.clauseFrom({ importClause: t.importClause(t.namedImports(t.importSpecifier.name({ name: 'nativeSlots' }))), source: str(input.imports.natives) })] : [];
-	return { root: t.program({ statements: [importValues.$trivia.leading(header), ...importNatives, fixedTextFunction, ...kindSetFunctions, ...foldFunctions, readOnlyTokens, meaningFacets, ...setsStatements, ...routeStatements, ...readerFunctions, ...openerFunctions, ...seatStatements, ...pathFunctions, pathOf, ...placedFunctions, ...armFunctions, ...kindFunctions, ...containerFunctions, readNode, readId, readAny, project] }), diagnostics };
+	return { root: t.program({ statements: [importValues.$trivia.leading(header, unchecked), ...importNatives, fixedTextFunction, ...kindSetFunctions, ...foldFunctions, readOnlyTokens, meaningFacets, ...setsStatements, ...routeStatements, ...readerFunctions, ...openerFunctions, ...seatStatements, ...pathFunctions, pathOf, ...placedFunctions, ...armFunctions, ...kindFunctions, ...containerFunctions, readNode, readId, readAny, project] }), diagnostics };
 }
