@@ -271,7 +271,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			);
 		}
 
-		const [renderEngine, api, backend, consts] = await Promise.all([
+		const [renderEngine, api, backend, consts, options] = await Promise.all([
 			moduleText('src/render-engine.ts', 'render-engine.ts', renderEngineEmitInput({ grammar: cfg.grammar, rootTypeName, rootTreeTypeName })),
 			moduleText(
 				'src/api.ts',
@@ -287,7 +287,8 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 				})
 			),
 			moduleText('src/backend.ts', 'backend.ts', backendEmitInput({ grammar: cfg.grammar })),
-			moduleText('src/consts.ts', 'consts.ts', emitted.consts)
+			moduleText('src/consts.ts', 'consts.ts', emitted.consts),
+			moduleText('src/options.ts', 'options.ts', emitted.options)
 		]);
 
 		const result: GeneratedFiles = {
@@ -308,7 +309,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			reparseHosts,
 			from: emitted.from,
 			consts,
-			options: emitted.options,
+			options,
 			index,
 			tests: emitted.tests,
 			config,

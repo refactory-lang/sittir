@@ -11182,44 +11182,21 @@ A route to a kind with one surface (`hasOneSurface`) is the kind's raw entry its
 
 The return carries, beside the module text, `entryRows`: every `ir` path whose entry is a kind's own entry, mapped to that kind (`entryRowsByIrPath`), recorded at the one place a route is resolved (`variantRouteOf`) and for a parent's default call. `forwardingPaths` are the remaining routed paths: sub-factories that build the parent. Their argument type is spelled from the parent's and the child's builders (`paramFor(parent, child) => ReturnType<parent>`), so no kind's row declares them and nothing compares them.
 
-### `packages/codegen/src/emitters/options.ts::kindIdArmType`
+### `packages/codegen/src/emitters/options.ts::optionArmOf`
 
-```text
-/**
- * Types a preference arm by its kind id: `TSKindId.<member>` looked up in
- * the kind catalog, so an option value is always a kind the parser knows.
- * An arm without a kind (the delimiter bitflag members) is already type
- * text and passes through. A kind with no catalog entry is a build error,
- * never a string fallback.
- */
-```
+Resolves a preference arm to its `OptionArm`: a kind arm to the member of its catalog entry (or its numeric id when the entry has no name), the blank arm to `blank`, a delimiter bitflag member to `delimiter`, any other kindless arm to `text`. A kind with no catalog entry is a build error, never a string fallback.
 
-The blank arm is typed `null`.
+### `packages/codegen/src/emitters/options.ts::ArmResolver`
 
-### `packages/codegen/src/emitters/options.ts::renderOptionsModule`
+What `deriveAddressTables` resolves each preference arm with, so a caller can supply another catalog.
 
-Source text for `options.ts`: a re-export of `WhitespaceKindId` and `LayoutKindId`
-(declared in `types.ts`, where the hints that use them live), `LabelOptions`
-from the label roots, `IndentChar` (the `indentChars` texts as a union,
-`never` when there are none), `LineEnding` (the `newlineArms` as a union, `never`
-when the grammar admits no `_newline`; named `LineEnding` because `Newline` is
-the whitespace kind's own type), and `Options = DerivedOptions<T.OptionsHintMap,
-IndentChar, LineEnding> & LabelOptions`. There is no address table and no mapped type over one: every
-kind's sites are on its namespace as `X.Hints` (`emitOptionsHints`),
-`OptionsHintMap` points at them by key, and `DerivedOptions` in
-`@sittir/types` is a plain mapped type over that map, so each property
-resolves lazily. The `layout` group comes with `DerivedOptions`: `layout.indent`
-only where `IndentChar` is not `never`, `layout.newline` only where `LineEnding`
-is not `never`. Without the kind aliases (a
-grammar with no sites) the two aliases are declared `never` here instead of
-re-exported.
+### `packages/codegen/src/emitters/options.ts::optionArmText`
 
-### `packages/codegen/src/emitters/options.ts::OptionsModuleInputs`
+The single printer of an `OptionArm` as type text: `TSKindId.<member>`, the numeric id, `null` for blank, or the arm's own text. Every spelling of an option value, in `types.ts` and in the options module's input, goes through it.
 
-What the module is written from: the kind aliases (`layoutKindAliasesOf`), the
-hint emitter over the address tables (`hintEmitterOf`), whose label roots
-become `LabelOptions`, and the grammar's indent characters (`indentChars`),
-which become `IndentChar`, and its line-ending arms (`newlineArms`), which become `LineEnding`.
+### `packages/codegen/src/emitters/options.ts::optionArmsText`
+
+The arms of one site written as a union, in site order and without removing repeats; two sites at one address must print the same union.
 
 ### `packages/codegen/src/emitters/options.ts::addressTablesFor`
 
@@ -11236,13 +11213,9 @@ which become `IndentChar`, and its line-ending arms (`newlineArms`), which becom
 
 A label's entry reaches only the bound sites that admit the label's declared arm (`admitsArm`), the same test that decides which sites the declaration registers.
 
-### `packages/codegen/src/emitters/options.ts::emitOptions`
+### `packages/codegen/src/emitters/options.ts::optionsEmitInput`
 
-`options.ts` for one grammar package, from the site preferences
-(`collectSitePreferences`, unless the caller passes them), the kind catalog
-and the address tables (`config.addresses` when `emit.ts` already built them
-through `addressTablesFor`). The catalog is required: option values are typed
-by kind id and there is no fallback spelling.
+What `options.ts` is written from for one grammar package: the label roots with their hint bodies, the indent characters, the line-ending arms and whether lists may break, taken from the site preferences (`collectSitePreferences`, unless the caller passes them), the kind catalog and the address tables. Every fact the module needs, such as whether it imports `TSKindId` or `Delimiter`, is read off the arms' forms, never off printed text.
 
 ### `packages/codegen/src/emitters/options.ts::optionKey`
 
@@ -11284,10 +11257,9 @@ when some site admits depth; otherwise the same as `whitespaceType`).
 whether any site admits depth. `types.ts` declares the aliases from it and
 `options.ts` re-exports them, so there is one source.
 
-### `packages/codegen/src/emitters/options.ts::layoutKindAliasName`
+### `packages/codegen/src/emitters/options.ts::layoutKindAliasOf`
 
-Writes a leaf type as `WhitespaceKindId` or `LayoutKindId` when it is exactly one
-of the two unions, and as itself otherwise.
+The alias a leaf's arms stand for: `WhitespaceKindId` or `LayoutKindId` when their printed union is exactly one of the two, else none.
 
 ### `packages/codegen/src/emitters/options.ts::HintEmitter`
 
@@ -11296,13 +11268,15 @@ of the trie as a `HintRoot`, in the shared index's order.
 
 ### `packages/codegen/src/emitters/options.ts::HintRoot`
 
-One root of the address trie as the hint surfaces see it: its snake `name`
-(a kind's public name or a label), its `key` (`optionKey`), its printed
-`hint`, and whether it is a `label`.
+One root of the address trie as the hint surfaces see it: its snake `name` (a kind's public name or a label), its `key` (`optionKey`), its structured `body`, and whether it is a `label`.
+
+### `packages/codegen/src/emitters/options.ts::hintText`
+
+A hint body or leaf as type text: nested object types of optional readonly members, an alias by name, a leaf as its arms' union. The one printer `types.ts` reads.
 
 ### `packages/codegen/src/emitters/options.ts::hintEmitterOf`
 
-Prints each root's sites as one nested object type, from the same
+Builds each root's sites as one nested `HintBody`, from the same
 `ChildIndex` the Rust trie is printed from, so the two surfaces cannot
 disagree on which sites exist or how a key is spelled: a root's key is its
 index entry's `optionKey`, the same key the trie root carries. Every level
@@ -14627,3 +14601,35 @@ The emit input of `src/api.ts`. `portable` is present for a grammar with a porta
 ### `packages/codegen/src/emitters/inputs/engine-modules.ts::BackendEmitInput`
 
 The emit input of `src/backend.ts`.
+
+### `packages/codegen/src/emitters/inputs/consts-options.ts::OptionArm`
+
+One value an option may take, as a fact: a kind by its `member`, a kind with no name by its `id`, `blank`, a delimiter bitflag member, or other text. The form says which import the written module needs.
+
+### `packages/codegen/src/emitters/inputs/consts-options.ts::HintAlias`
+
+`WhitespaceKindId` or `LayoutKindId`, the two union aliases the options module re-exports.
+
+### `packages/codegen/src/emitters/inputs/consts-options.ts::HintLeaf`
+
+The end of a hint path: an alias, or the arms the site admits.
+
+### `packages/codegen/src/emitters/inputs/consts-options.ts::HintBody`
+
+The sites under one hint path, each a named member holding another body or a leaf.
+
+### `packages/codegen/src/emitters/inputs/consts-options.ts::HintMember`
+
+One optional member of a hint body: its camel-cased `key` and what it holds.
+
+### `packages/codegen/src/emitters/inputs/consts-options.ts::LabelInput`
+
+A label root of the options module: its key and its hint body.
+
+### `packages/codegen/src/emitters/inputs/consts-options.ts::OptionsEmitInput`
+
+Everything `src/options.ts` is written from: the label roots, the indent characters, the line-ending arms and whether lists may break (the width option).
+
+### `packages/codegen/src/emitters/pinned/options.ts::emitOptions`
+
+Writes the generated `options.ts` through the pinned builders: the `DerivedOptions` type import, a value import of `Delimiter` only when a label arm is a delimiter, the `./types.js` type imports (`TSKindId` only when a label arm is a kind), the alias re-export, `IndentChar` and `LineEnding` as unions (`never` when empty), `LabelOptions` as nested optional readonly members, and `Options` (with the width flag only when lists may break).

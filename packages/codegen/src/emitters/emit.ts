@@ -18,8 +18,8 @@ import { FromEmitter } from './from.ts';
 import { WrapEmitter } from './wrap.ts';
 import { emitTypesModules } from './types.ts';
 import { constsEmitInput } from './consts.ts';
-import type { ConstsEmitInput } from './inputs/consts-options.ts';
-import { addressTablesFor, emitOptions } from './options.ts';
+import type { ConstsEmitInput, OptionsEmitInput } from './inputs/consts-options.ts';
+import { addressTablesFor, optionsEmitInput } from './options.ts';
 import { collectSitePreferences } from '../compiler/model/site-preferences.ts';
 import { emitIs } from './is.ts';
 import { emitTests } from './test.ts';
@@ -67,7 +67,7 @@ export interface EmitAllResult {
 	typesInternal: string;
 	kinds: string | undefined;
 	consts: ConstsEmitInput;
-	options: string;
+	options: OptionsEmitInput;
 	is: string;
 	tests: string;
 	templates: EmittedTemplates;
@@ -215,7 +215,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 					})
 				);
 	const consts = collector.guard(() => constsEmitInput({ grammar, nodeMap, tight }));
-	const options = collector.guard(() => emitOptions({ nodeMap, kindEntries, renderRules, options: optionsBlock, layout, sites: sitePreferences, addresses: addressTables }));
+	const options = collector.guard(() => optionsEmitInput({ nodeMap, kindEntries, renderRules, options: optionsBlock, layout, sites: sitePreferences, addresses: addressTables }));
 	const is = collector.guard(() => emitIs({ grammar, nodeMap, generatedIdTables }));
 	const tests = templates === undefined ? undefined : collector.guard(() => emitTests({ grammar, nodeMap, generatedIdTables, expectTestFailures, renderBodies: templates.bodies }));
 	const utils = collector.guard(() => emitClientUtils({ grammar, nodeMap, tight, triviaKinds, structure: factoryEmitter.structure }));

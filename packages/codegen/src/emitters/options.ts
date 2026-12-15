@@ -1,4 +1,3 @@
-import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { snakeToCamel } from '../compiler/model/node-map.ts';
@@ -15,17 +14,21 @@ import {
 } from '../compiler/model/site-preferences.ts';
 import { kindIdRef } from './kind-discriminant.ts';
 import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
-import { DELIMITER_IMPORT } from './shared.ts';
+import { isDelimiterArm } from '../dsl/primitives/spacing.ts';
+import type { HintAlias, HintBody, HintLeaf, OptionArm, OptionsEmitInput } from './inputs/consts-options.ts';
 import { indentChars, newlineArms, whitespaceKindsOf, layoutKindsOf } from '../compiler/model/layout-kinds.ts';
 import { addressSegments, addressSites, matchAddress, optionSlotsOf, type AddressedSite } from '../compiler/model/site-addresses.ts';
 import { formatPreferencePath, parsePreferencePath, type PreferenceSegment } from '../dsl/primitives/preference-path.ts';
 import { readOptionsBlock, type OptionsConfig, type OptionsDeclarations, listsMayBreak } from '../dsl/wire/options-block.ts';
 
-export type ArmTypeResolver = (arm: PreferenceArm) => string;
+export type ArmResolver = (arm: PreferenceArm) => OptionArm;
 
-export function kindIdArmType(kindEntries: readonly KindEnumEntry[]): ArmTypeResolver {
+export function optionArmOf(kindEntries: readonly KindEnumEntry[]): ArmResolver {
 	return (arm) => {
-		if (arm.kind === undefined) return arm.value === BLANK_ARM ? 'null' : arm.value;
+		if (arm.kind === undefined) {
+			if (arm.value === BLANK_ARM) return { form: 'blank' };
+			return isDelimiterArm(arm.value) ? { form: 'delimiter', text: arm.value } : { form: 'text', text: arm.value };
+		}
 		const entry = findEntryForKindName(kindEntries, arm.kind);
 		if (entry === undefined)
 			throw emitShapeFailure({
@@ -33,12 +36,31 @@ export function kindIdArmType(kindEntries: readonly KindEnumEntry[]): ArmTypeRes
 				ownerKind: arm.kind,
 				message: `options: arm '${arm.value}' names kind '${arm.kind}', which has no kind id`
 			});
-		return kindIdRef(entry);
+		return entry.nameless === true ? { form: 'nameless', id: entry.id } : { form: 'kind', member: entry.member };
 	};
 }
 
-function unionOf(parts: Iterable<string>): string {
-	return [...new Set([...parts].flatMap((p) => p.split(' | ')))].join(' | ');
+export function optionArmText(arm: OptionArm): string {
+	switch (arm.form) {
+		case 'kind':
+			return `TSKindId.${arm.member}`;
+		case 'nameless':
+			return String(arm.id);
+		case 'blank':
+			return 'null';
+		default:
+			return arm.text;
+	}
+}
+
+export const optionArmsText = (arms: readonly OptionArm[]): string => arms.map(optionArmText).join(' | ');
+
+function distinctArms(arms: readonly OptionArm[]): OptionArm[] {
+	const seen = new Set<string>();
+	return arms.filter((arm) => {
+		const text = optionArmText(arm);
+		return !seen.has(text) && seen.add(text);
+	});
 }
 
 export interface AddressBranchEntry {
@@ -49,7 +71,7 @@ export interface AddressBranchEntry {
 
 export interface AddressLeafEntry {
 	readonly path: string;
-	readonly type: string;
+	readonly arms: readonly OptionArm[];
 	readonly canonical: readonly (readonly PreferenceSegment[])[];
 	readonly segments: readonly PreferenceSegment[];
 }
@@ -118,21 +140,22 @@ export interface LayoutKindAliases {
 }
 
 export function layoutKindAliasesOf(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], sites: readonly SitePreference[] | undefined): LayoutKindAliases {
-	const armType = kindIdArmType(kindEntries);
-	const typeOf = (arms: readonly string[]): string => arms.map((arm) => armType({ value: arm, kind: arm })).join(' | ');
+	const armOf = optionArmOf(kindEntries);
+	const typeOf = (arms: readonly string[]): string => optionArmsText(arms.map((arm) => armOf({ value: arm, kind: arm })));
 	const spacingType = typeOf(whitespaceKindsOf(nodeMap));
 	const depth = sites?.some((s) => admitsDepth({ arms: s.arms.map((arm) => arm.value) })) ?? false;
 	return { whitespaceType: spacingType, layoutType: depth ? typeOf(layoutKindsOf(nodeMap)) : spacingType };
 }
 
-export function layoutKindAliasName(aliases: LayoutKindAliases | undefined): (type: string) => string {
-	return (type) => (type === aliases?.whitespaceType ? 'WhitespaceKindId' : type === aliases?.layoutType ? 'LayoutKindId' : type);
+export function layoutKindAliasOf(aliases: LayoutKindAliases | undefined, arms: readonly OptionArm[]): HintAlias | undefined {
+	const text = optionArmsText(arms);
+	return text === aliases?.whitespaceType ? 'WhitespaceKindId' : text === aliases?.layoutType ? 'LayoutKindId' : undefined;
 }
 
 export interface HintRoot {
 	readonly name: string;
 	readonly key: string;
-	readonly hint: string;
+	readonly body: HintBody;
 	readonly label: boolean;
 }
 
@@ -141,15 +164,16 @@ export interface HintEmitter {
 }
 
 export function hintEmitterOf(addresses: AddressTables, kindEntries: readonly KindEntryLike[], aliases: LayoutKindAliases | undefined, kinds: ReadonlySet<string>): HintEmitter {
-	const alias = layoutKindAliasName(aliases);
 	const childIndex = childIndexOf(addresses, kindEntries);
-	const bodyOf = (prefix: readonly PreferenceSegment[]): string => {
-		const members = (childIndex.get(formatPreferencePath(prefix)) ?? []).map((child) =>
-			child.branch !== undefined
-				? `readonly ${child.key}?: ${bodyOf(child.branch.segments)}`
-				: `readonly ${child.key}?: ${alias(child.leaf!.type)}`
-		);
-		return `{ ${members.join('; ')} }`;
+	const bodyOf = (prefix: readonly PreferenceSegment[]): HintBody => ({
+		members: (childIndex.get(formatPreferencePath(prefix)) ?? []).map((child) => ({
+			key: child.key,
+			hint: child.branch !== undefined ? bodyOf(child.branch.segments) : leafOf(child.leaf!)
+		}))
+	});
+	const leafOf = (leaf: AddressLeafEntry): HintLeaf => {
+		const alias = layoutKindAliasOf(aliases, leaf.arms);
+		return alias === undefined ? { arms: leaf.arms } : { alias };
 	};
 	const roots = (childIndex.get(formatPreferencePath([])) ?? []).map((child) => {
 		if (child.branch === undefined)
@@ -158,22 +182,27 @@ export function hintEmitterOf(addresses: AddressTables, kindEntries: readonly Ki
 				message: `options: address '${child.leaf!.path}' is a site at the root, which has no hint home`,
 				details: { address: child.leaf!.path }
 			});
-		return { name: child.name, key: child.key, hint: bodyOf(child.branch.segments), label: !kinds.has(child.name) };
+		return { name: child.name, key: child.key, body: bodyOf(child.branch.segments), label: !kinds.has(child.name) };
 	});
 	return { roots };
+}
+
+export function hintText(hint: HintBody | HintLeaf): string {
+	if ('members' in hint) return `{ ${hint.members.map((member) => `readonly ${member.key}?: ${hintText(member.hint)}`).join('; ')} }`;
+	return 'alias' in hint ? hint.alias : optionArmsText(hint.arms);
 }
 
 export function deriveAddressTables(
 	sites: readonly SitePreference[],
 	kindEntries: readonly KindEntryLike[],
 	nodeMap: NodeMap,
-	armType: ArmTypeResolver,
+	armOf: ArmResolver,
 	membersOf: SupertypeMembers,
 	declared?: OptionsDeclarations
 ): AddressTables {
 	const branches = new Map<string, Set<string>>();
 	const branchSegments = new Map<string, readonly PreferenceSegment[]>();
-	const leaves = new Map<string, { type: string; canonical: (readonly PreferenceSegment[])[]; segments: readonly PreferenceSegment[] }>();
+	const leaves = new Map<string, { arms: readonly OptionArm[]; canonical: (readonly PreferenceSegment[])[]; segments: readonly PreferenceSegment[] }>();
 	const roots = new Set<string>();
 	let depth = 0;
 	const assertSameSegments = (path: string, segments: readonly PreferenceSegment[]): void => {
@@ -198,17 +227,17 @@ export function deriveAddressTables(
 			children.add(keys[i + 1]!);
 			branches.set(path, children);
 		}
-		const type = site.arms.map(armType).join(' | ');
+		const siteArms = site.arms.map(armOf);
 		const path = keys.join('/');
 		const prior = leaves.get(path);
-		if (prior !== undefined && prior.type !== type)
+		if (prior !== undefined && optionArmsText(prior.arms) !== optionArmsText(siteArms))
 			throw emitShapeFailure({
 				code: 'option-address-conflict',
 				message: `options: address '${path}' resolves to two types`,
 				details: { address: path }
 			});
 		assertSameSegments(path, site.path);
-		leaves.set(path, { type, canonical: [site.path], segments: site.path });
+		leaves.set(path, { arms: siteArms, canonical: [site.path], segments: site.path });
 	}
 	if (declared !== undefined) {
 		const addressed = addressSites(sites, kindEntries, nodeMap);
@@ -236,7 +265,7 @@ export function deriveAddressTables(
 			}
 			assertSameSegments(keys.join('/'), declaredSegments);
 			leaves.set(keys.join('/'), {
-				type: unionOf(bound.map((site) => site.arms.map(armType).join(' | '))),
+				arms: distinctArms(bound.flatMap((site) => site.arms.map(armOf))),
 				canonical: bound.map((site) => site.path),
 				segments: declaredSegments
 			});
@@ -255,46 +284,9 @@ export function deriveAddressTables(
 	return {
 		roots: [...roots].sort(),
 		branches: [...branches].map(([path, children]) => ({ path, segments: branchSegments.get(path)!, children: [...children].sort() })).sort(byPath),
-		leaves: [...leaves].map(([path, { type, canonical, segments }]) => ({ path, type, canonical, segments })).sort(byPath),
+		leaves: [...leaves].map(([path, { arms, canonical, segments }]) => ({ path, arms, canonical, segments })).sort(byPath),
 		depth
 	};
-}
-
-export interface OptionsModuleInputs {
-	readonly layoutKindAliases?: LayoutKindAliases;
-	readonly hints?: HintEmitter;
-	readonly indentChars?: readonly string[];
-	readonly newlineArms?: readonly string[];
-	readonly width?: boolean;
-}
-
-export function renderOptionsModule(inputs: OptionsModuleInputs = {}): string {
-	const labels = (inputs.hints?.roots ?? []).filter((root) => root.label);
-	const labelText = labels.map((l) => l.hint).join(' ');
-	const imports = /\bTSKindId\./.test(labelText) ? ['TSKindId'] : [];
-	const L: string[] = [GENERATED_HEADER, ''];
-	L.push("import type { DerivedOptions } from '@sittir/types';");
-	if (/\bDelimiter\./.test(labelText)) L.push(DELIMITER_IMPORT);
-	const kindImports = inputs.layoutKindAliases === undefined ? [] : ['WhitespaceKindId', 'LayoutKindId'];
-	if (imports.length + kindImports.length > 0) L.push(`import type { ${[...imports, ...kindImports].join(', ')} } from './types.js';`);
-	L.push("import type * as T from './types.js';", '');
-	if (inputs.layoutKindAliases === undefined) {
-		L.push('export type WhitespaceKindId = never;', '');
-		L.push('export type LayoutKindId = never;', '');
-	} else {
-		L.push('export type { WhitespaceKindId, LayoutKindId };', '');
-	}
-	const indentChars = inputs.indentChars ?? [];
-	L.push(`export type IndentChar = ${indentChars.length === 0 ? 'never' : indentChars.map((c) => asciiJson(c)).join(' | ')};`, '');
-	const arms = inputs.newlineArms ?? [];
-	L.push(`export type LineEnding = ${arms.length === 0 ? 'never' : arms.map((arm) => asciiJson(arm)).join(' | ')};`, '');
-	L.push('/// The virtual kinds the grammar declares beside its node kinds, by the sites bound to them.');
-	L.push('export interface LabelOptions {');
-	for (const l of labels) L.push(`\treadonly ${l.key}?: ${l.hint};`);
-	L.push('}', '');
-	const width = inputs.width === true ? ', true' : '';
-	L.push(`export type Options = DerivedOptions<T.OptionsHintMap, IndentChar, LineEnding${width}> & LabelOptions;`, '');
-	return L.join('\n');
 }
 
 export function addressTablesFor(
@@ -305,7 +297,7 @@ export function addressTablesFor(
 ): AddressTables {
 	const declared =
 		optionsBlock === undefined ? undefined : readOptionsBlock(optionsBlock, displayedKinds(nodeMap));
-	return deriveAddressTables(sites, kindEntries, nodeMap, kindIdArmType(kindEntries), supertypeMembersByDisplayName(nodeMap), declared);
+	return deriveAddressTables(sites, kindEntries, nodeMap, optionArmOf(kindEntries), supertypeMembersByDisplayName(nodeMap), declared);
 }
 
 export interface EmitOptionsConfig {
@@ -318,7 +310,7 @@ export interface EmitOptionsConfig {
 	readonly addresses?: AddressTables;
 }
 
-export function emitOptions(config: EmitOptionsConfig): string {
+export function optionsEmitInput(config: EmitOptionsConfig): OptionsEmitInput {
 	const sites =
 		config.sites ??
 		collectSitePreferences({
@@ -329,11 +321,11 @@ export function emitOptions(config: EmitOptionsConfig): string {
 		});
 	const aliases = layoutKindAliasesOf(config.nodeMap, config.kindEntries, sites);
 	const addresses = config.addresses ?? addressTablesFor(config.nodeMap, config.kindEntries, sites, config.options);
-	return renderOptionsModule({
-		layoutKindAliases: aliases,
-		hints: hintEmitterOf(addresses, config.kindEntries, aliases, displayedKinds(config.nodeMap)),
+	const hints = hintEmitterOf(addresses, config.kindEntries, aliases, displayedKinds(config.nodeMap));
+	return {
+		labels: hints.roots.filter((root) => root.label).map(({ key, body }) => ({ key, body })),
 		indentChars: indentChars(config.nodeMap),
 		newlineArms: newlineArms(config.nodeMap),
 		width: listsMayBreak(config.layout)
-	});
+	};
 }
