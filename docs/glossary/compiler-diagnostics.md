@@ -820,17 +820,13 @@ The blocking `conflict-unresolvable` for a derivation that stopped: its reason a
 
 The blocking `conflict-resolutions-stale` for saved resolutions that carry the current grammar hash but failed to generate, with the conflict report or the build error: the file was edited by hand or the hash misses an input of the derivation. The conflict driver writes it as the package's grammar diagnostics and stops the regen.
 
-### `packages/codegen/src/compiler/diagnostics/dynamic-precedence.ts::sortedValues`
-
-A rule's `prec.dynamic` values in ascending order, the form the records report and compare.
-
 ### `packages/codegen/src/compiler/diagnostics/dynamic-precedence.ts::contains`
 
 Whether every upstream value is among the landed values, counting repeats: a multiset inclusion, so extra landed values pass.
 
 ### `packages/codegen/src/compiler/diagnostics/dynamic-precedence.ts::dynamicPrecedenceRecords`
 
-Checks that upstream's `prec.dynamic`, its own tie-breaker between the parses its conflicts allow, survives reshaping. Every wired rule's values land on its upstream source (`dsl/conflict-resolutions.ts::sourceChain` over the reshaping edges), so a value that moved onto a variant or a split-out rule counts for the rule it came from: the comparison is by what the parse path carries, not by where the wrapper sits. Then, for every upstream rule that has values or received some:
+Checks that upstream's `prec.dynamic`, its own tie-breaker between the parses its conflicts allow, survives reshaping. It reads, for every upstream rule that has values or received some, upstream's values and the values that landed on it (`dsl/wire/derivation-records.ts::dynamicPrecedenceBySource`):
 
 - when the rule, or a rule its values landed on, is authored in `rules:` (`rule-causes.ts::authoredRuleNames`), any difference is an informational `conflict-dynamic-precedence-authored`: the author stated the rule, so the change is theirs, recorded with both values;
 - otherwise an upstream value missing from what landed is the blocking `conflict-dynamic-precedence-lost`, which cannot be expected away. Added values are never an error.
@@ -931,7 +927,7 @@ The cause code for a rule with a gap in its semantics.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::RuleCausesInput`
 
-The input the rule-causes diagnostics read. `raw` carries, when the caller has them, the references and stages the serving verdicts read (`servingVerdicts`), so the gate and the ratchet judge from one derivation, and the reserved sets' causes. `upstream` and `authored` are the two grammars the witnesses derive in (`WordGrammar`).
+The input the rule-causes diagnostics read. `raw` carries, when the caller has them, the references and stages the serving verdicts read (`servingVerdicts`), so the gate and the ratchet judge from one derivation, the reserved sets' causes, and the derivation records whose dynamic precedences tell a precedence-only reauthoring (`changesOnlyPrecedence`). `upstream` and `authored` are the two grammars the witnesses derive in (`WordGrammar`).
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::ServingVerdict`
 
@@ -947,11 +943,18 @@ One `ServingVerdict` per `vocabulary` declaration that names the rule it serves.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::judgeValidSyntaxWitnesses`
 
-The witness judgement of `'rejects-valid-syntax'` and `'misreads-valid-syntax'`. A rejected-syntax witness's form must be one the upstream rule it names does not derive, unless the rule being reauthored changes only its precedence (`changesOnlyPrecedence`): a form that upstream's rule derives and its precedence alone refuses is then admitted, since the witness test still requires upstream's parser to report an error on the text where the grammar's own parser reports none. A misread witness names `read`, a rule upstream declares other than its `kind`, and its form is not judged.
+The witness judgement of `'rejects-valid-syntax'` and `'misreads-valid-syntax'`. A rejected-syntax witness's form must be one the upstream rule it names does not derive, unless the rule being reauthored changes only its dynamic precedence (`changesOnlyPrecedence`): a form that upstream's rule derives and its precedence alone refuses is then admitted, since the witness test still requires upstream's parser to report an error on the text. A misread witness names `read`, a rule upstream declares other than its `kind`, and its form is not judged.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::changesOnlyPrecedence`
 
-Whether an authored rule differs from upstream's by precedence alone: the two are the same rule with precedence and field wrappers peeled at every depth (`sameRuleBeneath`), and not the same with field wrappers alone peeled. A field names a member and changes no text the rule derives, and the fields a final authored rule carries come from the grammar's edits and from enrich, not from the reauthoring, so they are ignored on both sides. An alias, or any other change, makes the rule differ. A rule that differs only by a field, with its precedence as upstream's, is not a precedence change.
+Whether an authored rule differs from upstream's by its dynamic precedence alone: the rule's dynamic precedence
+differs from upstream's (`dsl/wire/derivation-records.ts::dynamicPrecedenceBySource`), and the two bodies are the same
+rule with field wrappers peeled at every depth (`sameRuleBeneath`). The judge receives canonical rules, which carry no
+precedence wrapper, so the values come from the derivation records, read before canonicalization. A grammar without
+records gives no answer and the rule does not qualify: upstream's value is read, never assumed to be none. A field
+names a member and changes no text the rule derives, and the fields a final authored rule carries come from the
+grammar's edits and from enrich, not from the reauthoring, so they are ignored on both sides. An alias, or any other
+change, makes the rule differ. Static precedence is not compared.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::sameRuleBeneath`
 
