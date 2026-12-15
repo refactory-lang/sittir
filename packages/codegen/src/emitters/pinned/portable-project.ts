@@ -8,17 +8,30 @@ import { codeKit, pinnedGapsOf, regexOf, type B, type Built, type Expression, ty
 
 export function emitPortableProjection(builders: B, input: ProjectionEmitInput, pin: string): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
-	const { id, dot, call, str, num, binary, paren, ternary, ret, block: plainBlock, when, constant } = codeKit(t);
+	const { id, dot, call, str, num, binary, paren, ternary, ret, block: plainBlock, when, constant, union } = codeKit(t);
 	const blocks = new WeakSet<object>();
 	const block = (...statements: Statement[]) => {
 		const built = plainBlock(...statements);
 		blocks.add(built);
 		return built;
 	};
-	const PARAMETER_TYPES: Readonly<Record<string, string>> = { kind: 'number', mode: 'number', position: 'number', index: 'number', flag: 'string' };
+	const typed = (name: string, type: string) => t.requiredParameter({ name, type: t.typeAnnotation(type) });
+	const functionOf = (parameters: readonly ReturnType<typeof typed>[], returns: Parameters<typeof union>[0][number]) =>
+		t.parenthesizedType(t.functionType({ parameters: t.formalParameters(t.formalParametersElements(...(parameters as [ReturnType<typeof typed>, ...ReturnType<typeof typed>[]]))), returnType: returns }));
+	const orUndefined = (type: Parameters<typeof union>[0][number]) => union([type, 'undefined']);
+	const PARAMETER_TYPES: Readonly<Record<string, () => Parameters<typeof t.typeAnnotation>[0]>> = {
+		kind: () => 'number',
+		mode: () => 'number',
+		position: () => 'number',
+		index: () => 'number',
+		flag: () => 'string',
+		text: () => orUndefined('string'),
+		carried: () => orUndefined(functionOf([typed('node', 'any'), typed('carry', 'any')], 'unknown')),
+		fold: () => orUndefined(functionOf([typed('kind', 'number')], orUndefined('number')))
+	};
 	const OPTIONAL_PARAMETERS = new Set(['fold', 'extra']);
 	const parameterOf = (name: string) => {
-		const type = t.typeAnnotation(PARAMETER_TYPES[name] ?? 'any');
+		const type = t.typeAnnotation(PARAMETER_TYPES[name]?.() ?? 'any');
 		return OPTIONAL_PARAMETERS.has(name) ? t.optionalParameter({ name, type }) : t.requiredParameter({ name, type });
 	};
 	const lambda = (body: Expression | Built<B['statementBlock']>, first: string, ...rest: readonly string[]) =>

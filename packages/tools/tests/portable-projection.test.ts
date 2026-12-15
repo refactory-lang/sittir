@@ -110,7 +110,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 		const routes = [...text!.matchAll(/^const route\d+ = [\s\S]*?^\};$/gm)].map((found) => found[0]);
 		expect(routes.length).toBeGreaterThan(0);
 		for (const route of routes) expect(route).not.toMatch(/\b(?:read|readNode|read\d+|readContainer\d+)\(/);
-		expect(text).toMatch(/export const project = \(node: any, carried: any\): any => \{\s*takeErred\(\);\s*return read\(/);
+		expect(text).toMatch(/export const project = \([^{]*\): any => \{\s*takeErred\(\);\s*return read\(/);
 	});
 
 	it('refuses a grammar whose root kind has no file arm', async () => {
