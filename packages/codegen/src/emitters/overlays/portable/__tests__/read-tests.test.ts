@@ -23,6 +23,8 @@ const node = (kind: string, slots: readonly ModelSlot[] = []): ModelNode => ({
 	layout: false,
 	seated: false,
 	anon: false,
+	hidden: false,
+	clone: false,
 	slots,
 	subtypes: [],
 	defaultSubtype: null,
@@ -106,10 +108,10 @@ describe('readTestOf', () => {
 		expect(await testsOf('(boolean) @literal.boolean', 'boolean')).toEqual([['literal.boolean', []]]);
 	});
 
-	it('tests the clone a literal split named by its kind alone, though the clone has no slot for the literal', async () => {
-		const clone = { ...node('constructor_declaration', [slot('body', ['block'])]), splitFrom: 'function_definition' };
-		const model = new Map([...MODEL, [clone.kind, clone]]);
-		const bindings = await readBindings('((function_definition name: (identifier) @name) @declaration.constructor (#eq? @name "__init__"))');
+	it("tests a literal claim's split by its own claim alone, though the split has no slot for the literal", async () => {
+		const split = { ...node('constructor_declaration', [slot('body', ['block'])]), splitFrom: 'function_definition' };
+		const model = new Map([...MODEL, [split.kind, split]]);
+		const bindings = await readBindings(['((function_definition name: (identifier) @name) @declaration.constructor (#eq? @name "__init__"))', '(constructor_declaration) @declaration.constructor'].join('\n'));
 		const entries = resolveRoutes({ grammar: 'g', bindings, model, textTokens: new Set(), layoutSlots: [], vocabulary: EMPTY_VOCABULARY }).readEntries;
 		const testOf = (kind: string) =>
 			entries.get(kind)!.map((entry) => readTestOf(entry, model, (owner, name) => BY_KEY[`${owner}.${name}`], presenceKeywordOf, (k) => TYPES[k]));

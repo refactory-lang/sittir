@@ -128636,7 +128636,13 @@ const literal_number$140 = (
 		false
 	);
 	if (parts === undefined) return unspelled('literal.number', input.$value);
-	if (parts.exponent === undefined) return b.numberFloatPoint({ integer: parts.integer, fraction: parts.fraction });
+	if (parts.exponent === undefined)
+		return b.numberFloatPoint({
+			integer: parts.integer,
+			fraction: parts.fraction,
+			exponentSign: undefined,
+			exponent: undefined
+		});
 	return b.numberFloatPoint({
 		integer: parts.integer,
 		fraction: parts.fraction,
@@ -128669,7 +128675,13 @@ const literal_number_float$140 = (
 		false
 	);
 	if (parts === undefined) return unspelled('literal.number.float', input.$value);
-	if (parts.exponent === undefined) return b.numberFloatPoint({ integer: parts.integer, fraction: parts.fraction });
+	if (parts.exponent === undefined)
+		return b.numberFloatPoint({
+			integer: parts.integer,
+			fraction: parts.fraction,
+			exponentSign: undefined,
+			exponent: undefined
+		});
 	return b.numberFloatPoint({
 		integer: parts.integer,
 		fraction: parts.fraction,
@@ -128689,7 +128701,8 @@ const literal_number_float_leading_point$141 = (
 		false
 	);
 	if (parts === undefined) return unspelled('literal.number.float.leading_point', input.$value);
-	if (parts.exponent === undefined) return b.numberFloatLeadingPoint({ fraction: parts.fraction });
+	if (parts.exponent === undefined)
+		return b.numberFloatLeadingPoint({ fraction: parts.fraction, exponentSign: undefined, exponent: undefined });
 	return b.numberFloatLeadingPoint({
 		fraction: parts.fraction,
 		exponentSign: parts.exponentSign,

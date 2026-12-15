@@ -97,6 +97,7 @@ export const buildUnaryExpression = dispatched(() => backend().buildUnaryExpress
 export const buildBinaryExpression = dispatched(() => backend().buildBinaryExpression);
 export const buildQualifiedType = dispatched(() => backend().buildQualifiedType);
 export const buildIdentifier = dispatched(() => backend().buildIdentifier);
+export const buildIdentifier_unguarded = dispatched(() => backend().buildIdentifier_unguarded);
 export const buildRawStringLiteral = dispatched(() => backend().buildRawStringLiteral);
 export const buildInterpretedStringLiteral = dispatched(() => backend().buildInterpretedStringLiteral);
 export const buildNil = O.buildNil;
@@ -132,12 +133,6 @@ export const buildImaginaryLiteralArm8 = dispatched(() => backend().buildImagina
 export const buildImaginaryLiteralArm9Arm1 = dispatched(() => backend().buildImaginaryLiteralArm9Arm1);
 export const buildImaginaryLiteralArm9Arm2 = dispatched(() => backend().buildImaginaryLiteralArm9Arm2);
 export const buildImaginaryLiteralArm9Arm3 = dispatched(() => backend().buildImaginaryLiteralArm9Arm3);
-export const buildRuneLiteralArm1 = dispatched(() => backend().buildRuneLiteralArm1);
-export const buildRuneLiteralArm2Arm1 = dispatched(() => backend().buildRuneLiteralArm2Arm1);
-export const buildRuneLiteralArm2Arm2 = dispatched(() => backend().buildRuneLiteralArm2Arm2);
-export const buildRuneLiteralArm2Arm3 = dispatched(() => backend().buildRuneLiteralArm2Arm3);
-export const buildRuneLiteralArm2Arm4 = dispatched(() => backend().buildRuneLiteralArm2Arm4);
-export const buildRuneLiteralArm2Arm5 = dispatched(() => backend().buildRuneLiteralArm2Arm5);
 export const buildCommentArm1 = dispatched(() => backend().buildCommentArm1);
 export const buildCommentArm2 = dispatched(() => backend().buildCommentArm2);
 export const buildSourceFileArm1 = dispatched(() => backend().buildSourceFileArm1);
@@ -172,6 +167,12 @@ export const buildSpecialArgumentListGroup = dispatched(() => backend().buildSpe
 export const buildChannelTypeBidirectional = dispatched(() => backend().buildChannelTypeBidirectional);
 export const buildChannelTypeSendOnly = dispatched(() => backend().buildChannelTypeSendOnly);
 export const buildChannelTypeReceiveOnly = dispatched(() => backend().buildChannelTypeReceiveOnly);
+export const buildRuneLiteralPlain = dispatched(() => backend().buildRuneLiteralPlain);
+export const buildRuneLiteralEscapedHexByte = dispatched(() => backend().buildRuneLiteralEscapedHexByte);
+export const buildRuneLiteralEscapedOctalByte = dispatched(() => backend().buildRuneLiteralEscapedOctalByte);
+export const buildRuneLiteralEscapedLittleU = dispatched(() => backend().buildRuneLiteralEscapedLittleU);
+export const buildRuneLiteralEscapedBigU = dispatched(() => backend().buildRuneLiteralEscapedBigU);
+export const buildRuneLiteralEscapedChar = dispatched(() => backend().buildRuneLiteralEscapedChar);
 export const buildTight = O.buildTight;
 export const buildSpace = O.buildSpace;
 export const buildTab = O.buildTab;
@@ -308,12 +309,6 @@ export const _factoryMap = {
 	imaginary_literal_arm9_arm1: buildImaginaryLiteralArm9Arm1,
 	imaginary_literal_arm9_arm2: buildImaginaryLiteralArm9Arm2,
 	imaginary_literal_arm9_arm3: buildImaginaryLiteralArm9Arm3,
-	rune_literal_arm1: buildRuneLiteralArm1,
-	rune_literal_arm2_arm1: buildRuneLiteralArm2Arm1,
-	rune_literal_arm2_arm2: buildRuneLiteralArm2Arm2,
-	rune_literal_arm2_arm3: buildRuneLiteralArm2Arm3,
-	rune_literal_arm2_arm4: buildRuneLiteralArm2Arm4,
-	rune_literal_arm2_arm5: buildRuneLiteralArm2Arm5,
 	comment_arm1: buildCommentArm1,
 	comment_arm2: buildCommentArm2,
 	source_file_arm1: buildSourceFileArm1,
@@ -348,6 +343,12 @@ export const _factoryMap = {
 	channel_type_bidirectional: buildChannelTypeBidirectional,
 	channel_type_send_only: buildChannelTypeSendOnly,
 	channel_type_receive_only: buildChannelTypeReceiveOnly,
+	rune_literal_plain: buildRuneLiteralPlain,
+	rune_literal_escaped_hex_byte: buildRuneLiteralEscapedHexByte,
+	rune_literal_escaped_octal_byte: buildRuneLiteralEscapedOctalByte,
+	rune_literal_escaped_little_u: buildRuneLiteralEscapedLittleU,
+	rune_literal_escaped_big_u: buildRuneLiteralEscapedBigU,
+	rune_literal_escaped_char: buildRuneLiteralEscapedChar,
 	_tight: buildTight,
 	_space: buildSpace,
 	_tab: buildTab,

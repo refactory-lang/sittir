@@ -1,4 +1,5 @@
-import type { PortableBuildArm, PortableBuildTable, PortableCondition, PortableContainer, PortablePickTest, PortableSlotRoute, PortableSlotStep, PortableReadEntry, PortableSeat } from '@sittir/types';
+import type { PortableBuildArm, PortableBuildTable, PortableCondition, PortablePickTest, PortableSlotRoute, PortableSlotStep, PortableReadEntry, PortableSeat } from '@sittir/types';
+import { setsOn } from '@sittir/model/portable-seats';
 import { conditionHolds, type PlanItems } from '../query-holds.ts';
 import { vocabularyNamespaces } from './vocabulary-paths.ts';
 
@@ -6,6 +7,9 @@ const namespaces: ReadonlySet<string> = new Set(vocabularyNamespaces);
 
 export const literalValueIs = (value: unknown, literal: boolean | number): boolean =>
 	value === literal || (typeof value === 'bigint' && typeof literal === 'number' && Number.isInteger(literal) && value === BigInt(literal));
+
+export const partIs = (value: unknown, part: string): value is { readonly $path: string; readonly $value: string } =>
+	typeof value === 'object' && value !== null && (value as { readonly $path?: unknown }).$path === part && typeof (value as { readonly $value?: unknown }).$value === 'string';
 
 export const spelledValueOf = ({ value, list }: Extract<PortablePickTest, { readonly spelled: string }>): string | readonly [string] => (list === true ? [value] : value);
 
@@ -60,10 +64,6 @@ export const builtSteps = (steps: readonly PortableSlotStep[]): readonly Portabl
 
 export const builtSlots = (arm: Pick<PortableBuildArm, 'slots' | 'content'>): readonly PortableSlotRoute[] => (arm.content === undefined ? arm.slots : [...arm.slots, arm.content]);
 
-const holdsList = (route: PortableSlotRoute): boolean => route.multiple || route.seats.some((seat) => seat.many === true);
-
-export const buildsOnlyItem = (route: PortableSlotRoute): boolean => route.list === true && !holdsList(route);
-
 export const readsEmptyWhenAbsent = (arms: readonly Pick<PortableBuildArm, 'slots'>[], name: string): boolean =>
 	arms.every((arm) => arm.slots.some((route) => route.name === name) && arm.slots.every((route) => route.name !== name || (route.list === true && route.emptyContainer !== true)));
 
@@ -79,9 +79,6 @@ export const builtFlags = (arm: PortableBuildArm): readonly string[] => [
 ];
 
 export const readableFlags = (arm: PortableBuildArm): readonly string[] => builtFlags(arm).filter((flag) => arm.flags[flag]?.carriesNode !== true);
-
-export const setsOn = (container: PortableContainer, kind: number): readonly string[] =>
-	container.sets === undefined || (container.sets.elements !== undefined && !container.sets.elements.includes(kind)) ? [] : container.sets.flags;
 
 export const seatSets = (seat: PortableSeat, kind: number): readonly string[] => (seat.within ?? []).flatMap((container) => setsOn(container, kind));
 

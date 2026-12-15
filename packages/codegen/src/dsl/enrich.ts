@@ -79,6 +79,7 @@ import {
 	mapTerminatedListElements,
 	flattenedListBody,
 	separatedListBodyInfo,
+	choicesAreListPositions,
 	separatedListElementName,
 	armLeadingSymbolName,
 	armStartsWithSymbol,
@@ -2019,10 +2020,11 @@ function applyClauseHoist(
 		}
 	}
 
+	if (choicesAreListPositions(separatedListBodyInfo(rule, ctx.sourceSymbols))) return rule;
+
 	if (isSeqType(rule.type)) {
 		const rawMembers = (rule as unknown as { members?: Rule[] }).members;
 		if (!Array.isArray(rawMembers)) return rule;
-		if (separatedListBodyInfo(rule, ctx.sourceSymbols)?.form === 'terminated') return rule;
 		const absorbed = absorbTrailingListSeparators(rawMembers, ctx.sourceSymbols);
 		const members = absorbed ?? rawMembers;
 		let changed = absorbed !== null;

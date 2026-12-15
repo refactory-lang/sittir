@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import type { PortableBuildArm, PortableBuildTable } from '@sittir/types';
+import type { PortableBuildArm, PortableBuildTable, PortableSlotRoute } from '@sittir/types';
 import { createEngine } from '../src/create-engine.ts';
 import { portableBuilder } from '../src/portable/build.ts';
 import { isNumberSlots } from '../src/portable/facts.ts';
@@ -208,6 +208,7 @@ describe('the portable build table', () => {
 		const list = armsOf('python', 'clause.catch')[0]!.slots.flatMap((slot) => slot.seats.flatMap((seat) => seat.within ?? []));
 		expect(list).toContainEqual({
 			builder: 'exceptClause.exception.list',
+			kind: python.kinds.ExceptClauseExceptionList,
 			key: 'values',
 			mounted: { call: 'child', key: 'content', outer: { call: 'keyedArgs', key: 'exception', seats: 'spread' } }
 		});
@@ -386,6 +387,8 @@ describe('the portable build table', () => {
 
 	const expectedDiagnostics: Readonly<Record<keyof typeof languages, readonly string[]>> = {
 		python: [
+			'portable-kind-unclaimed argument.named.value',
+			'portable-kind-unclaimed pattern.map.elements',
 			'portable-narrowing-intersected pattern.list.elements',
 			'portable-narrowing-intersected pattern.tuple.bare.elements',
 			'portable-narrowing-intersected pattern.tuple.elements',
@@ -395,12 +398,14 @@ describe('the portable build table', () => {
 			'portable-integer-partial literal.number.integer.binary',
 			'portable-integer-partial literal.number.integer.hex',
 			'portable-integer-partial literal.number.integer.octal',
+			'portable-kind-unclaimed declaration.extension.traitClause',
+			'portable-kind-unclaimed declaration.extension.traitClause',
 			'portable-narrowing-intersected pattern.expression.call.construct.type'
 		],
-		typescript: []
+		typescript: ['portable-kind-unclaimed clause.extends.types', 'portable-kind-unclaimed expression.instantiation.function']
 	};
 
-	it.each(Object.keys(languages) as (keyof typeof languages)[])('%s: the pick leaves no codegen diagnostic but the integer reads and the intersected narrowings named here', (grammar) => {
+	it.each(Object.keys(languages) as (keyof typeof languages)[])('%s: the pick leaves no codegen diagnostic but the integer reads, the intersected narrowings and the floored unclaimed seat kinds named here', (grammar) => {
 		const diagnostics = JSON.parse(readFileSync(new URL(`../../${grammar}/.sittir/grammar-diagnostics.json`, import.meta.url), 'utf8')) as
 			| readonly { readonly code: string; readonly message: string }[]
 			| { readonly diagnostics: readonly { readonly code: string; readonly message: string }[] };
@@ -738,7 +743,89 @@ describe('the portable build of an element whose container sets a flag by its ow
 		expect(build([{ $path: 'element.thing', name: 'a' }, { $path: 'element.thing', $flags: ['marked'], name: 'b' }])).toEqual(['plainBox a', 'markedBox b', 'holder']);
 	});
 
-	it('refuses the flag on an element built where no container sets it', () => {
-		expect(() => portableBuilder({ language: 'test', table, builders: { thing: () => ({ $type: 4 }) }, kindName: () => undefined, readsAs: () => true })({ $path: 'element.thing', $flags: ['marked'], name: 'c' } as never)).toThrow('marked is not a flag of');
+	it('builds an element given on its own with the flag its container sets by wrapping it in that container, and one without the flag bare', () => {
+		const calls: string[] = [];
+		const builder = portableBuilder({
+			language: 'test',
+			table,
+			builders: {
+				markedBox: (input: { readonly element: { readonly name: string } }) => (calls.push(`markedBox ${input.element.name}`), { $type: 3 }),
+				thing: (input: { readonly name: string }) => ({ $type: 4, name: input.name })
+			},
+			kindName: () => undefined,
+			readsAs: () => true
+		});
+		expect(builder({ $path: 'element.thing', $flags: ['marked'], name: 'c' } as never)).toEqual({ $type: 3 });
+		expect(builder({ $path: 'element.thing', name: 'd' } as never)).toEqual({ $type: 4, name: 'd' });
+		expect(calls).toEqual(['markedBox c']);
+	});
+
+	it('refuses a flag on an element given on its own whose container builds only inside its holder', () => {
+		const seat = table.paths['statement.held']!.arms[0]!.slots[0]!.seats[2]!;
+		const keyed: PortableBuildTable = {
+			...table,
+			paths: {
+				...table.paths,
+				'statement.held': {
+					root: true,
+					arms: [{ ...table.paths['statement.held']!.arms[0]!, slots: [{ ...table.paths['statement.held']!.arms[0]!.slots[0]!, seats: [{ ...seat, within: [{ key: 'element', sets: { kind: 3, flags: ['marked'] } }] }] }] }]
+				}
+			}
+		};
+		expect(() => portableBuilder({ language: 'test', table: keyed, builders: { thing: () => ({ $type: 4 }) }, kindName: () => undefined, readsAs: () => true })({ $path: 'element.thing', $flags: ['marked'], name: 'c' } as never)).toThrow('marked is not a flag of');
+	});
+
+	it('refuses a flag on an element given on its own that no container of it sets', () => {
+		expect(() => portableBuilder({ language: 'test', table, builders: { thing: () => ({ $type: 4 }) }, kindName: () => undefined, readsAs: () => true })({ $path: 'element.thing', $flags: ['boxed'], name: 'c' } as never)).toThrow('boxed is not a flag of');
+	});
+});
+
+describe('the portable build of a slot two forms hold, one of them placed by a flag', () => {
+	const throughForm = (form: 'positive' | 'negative', kind: number): PortableSlotRoute => ({
+		name: 'implements',
+		steps: [{ key: 'trait', builder: `body.${form}`, optional: true, mounted: { call: 'keyed', key: 'trait', seats: 'direct' }, kinds: [kind] }, { key: 'trait' }],
+		multiple: false,
+		list: false,
+		seats: [{ at: [kind, 'trait'], kinds: [], text: true }]
+	});
+	const table: PortableBuildTable = {
+		builders: { body: 'config', 'body.positive': 'config', 'body.negative': 'config' },
+		paths: {
+			'declaration.extension': {
+				root: true,
+				flags: ['negative'],
+				arms: [
+					{
+						kind: 1,
+						builder: 'body',
+						slots: [{ name: 'type', steps: [{ key: 'type' }], multiple: false, seats: [{ at: [1, 'type'], kinds: [], text: true }] }, throughForm('positive', 2), throughForm('negative', 3)],
+						owners: [
+							[0, 1],
+							[0, 2]
+						],
+						presets: [],
+						flags: { negative: { presets: [{ steps: [{ key: 'trait', optional: true, builder: 'body.negative', mounted: { call: 'keyed', key: 'trait', seats: 'direct' } }] }] } },
+						when: []
+					}
+				]
+			}
+		}
+	};
+	const build = (structure: object): unknown => {
+		const record = (form: string) => (input: Readonly<Record<string, unknown>>) => ({ form, ...input });
+		const builder = portableBuilder({
+			language: 'test',
+			table,
+			builders: { body: Object.assign(record('body'), { positive: record('positive'), negative: record('negative') }) },
+			kindName: () => undefined,
+			readsAs: () => true
+		});
+		return builder({ $path: 'declaration.extension', ...structure } as never);
+	};
+
+	it('builds the slot through the form the flag places when the flag is set, and through the other form when it is not', () => {
+		expect(build({ type: 'X', implements: 'Send', $flags: ['negative'] })).toEqual({ form: 'negative', type: 'X', trait: 'Send' });
+		expect(build({ type: 'X', implements: 'Send' })).toEqual({ form: 'positive', type: 'X', trait: 'Send' });
+		expect(build({ type: 'X' })).toEqual({ form: 'body', type: 'X' });
 	});
 });

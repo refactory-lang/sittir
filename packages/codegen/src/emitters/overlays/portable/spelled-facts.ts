@@ -14,9 +14,9 @@ interface Spelled {
 
 const WORD = /[\p{L}\p{N}_]/u;
 
-function spelledPieces(spelled: Spelled, bodies: ReadonlyMap<string, Body>, refuse: (why: string) => never): readonly (string | null)[] {
+function spelledPieces(spelled: Spelled, bodyOf: (kind: string) => Body | undefined, refuse: (why: string) => never): readonly (string | null)[] {
 	if (spelled.slots.size === 0) return [spelled.value ?? refuse(`its item ${spelled.kind} states neither a text nor a slot`)];
-	const body = bodies.get(spelled.kind) ?? refuse(`${spelled.kind}, a kind its item holds, has no render body`);
+	const body = bodyOf(spelled.kind) ?? refuse(`${spelled.kind}, a kind its item holds, has no render body`);
 	const pieces: (string | null)[] = [];
 	const placed = new Set<string>();
 	for (const part of body) {
@@ -26,7 +26,7 @@ function spelledPieces(spelled: Spelled, bodies: ReadonlyMap<string, Body>, refu
 			const value = spelled.slots.get(part.name);
 			if (value === undefined) continue;
 			placed.add(part.name);
-			pieces.push(...(value !== null && typeof value === 'object' ? spelledPieces(value, bodies, refuse) : [value]));
+			pieces.push(...(value !== null && typeof value === 'object' ? spelledPieces(value, bodyOf, refuse) : [value]));
 		} else refuse(`${spelled.kind}'s render body has a ${part.kind} part, which spells no one text`);
 	}
 	const unplaced = [...spelled.slots.keys()].filter((name) => !placed.has(name));
@@ -34,8 +34,8 @@ function spelledPieces(spelled: Spelled, bodies: ReadonlyMap<string, Body>, refu
 	return pieces;
 }
 
-function spelledText(spelled: Spelled, bodies: ReadonlyMap<string, Body>, refuse: (why: string) => never): readonly string[] {
-	const pieces = spelledPieces(spelled, bodies, refuse).filter((piece) => piece !== '');
+function spelledText(spelled: Spelled, bodyOf: (kind: string) => Body | undefined, refuse: (why: string) => never): readonly string[] {
+	const pieces = spelledPieces(spelled, bodyOf, refuse).filter((piece) => piece !== '');
 	for (let i = 1; i < pieces.length; i++) {
 		const [before, after] = [pieces[i - 1]!, pieces[i]!];
 		if (before !== null && after !== null && WORD.test(before.at(-1)!) && WORD.test(after[0]!)) refuse(`${spelled.kind} spells ${JSON.stringify(before)} and ${JSON.stringify(after)} with no gap between them`);
@@ -43,7 +43,7 @@ function spelledText(spelled: Spelled, bodies: ReadonlyMap<string, Body>, refuse
 	return pieces.reduce<string[]>((parts, piece) => (piece === null ? [...parts, ''] : [...parts.slice(0, -1), parts.at(-1)! + piece]), ['']);
 }
 
-export function portableSpellingOf(entry: ReadEntry, model: SlotModel, routes: GrammarRoutes, bodies: ReadonlyMap<string, Body>): PortableSpelling {
+export function portableSpellingOf(entry: ReadEntry, model: SlotModel, routes: GrammarRoutes, bodyOf: (kind: string) => Body | undefined): PortableSpelling {
 	const refuse = (why: string): never => {
 		throw emitShapeFailure({ code: 'portable-vocabulary-mismatch', ownerKind: entry.kind, message: `${entry.kind} as ${entry.vocab} is a fact its container spells, but ${why}`, details: { vocab: entry.vocab } });
 	};
@@ -99,10 +99,10 @@ export function portableSpellingOf(entry: ReadEntry, model: SlotModel, routes: G
 			}
 		});
 	}
-	const text = spelledText(spelled, bodies, refuse);
+	const text = spelledText(spelled, bodyOf, refuse);
 	return { item: item as PortableSpelling['item'], ...(Object.keys(holes).length === 0 ? {} : { holes }), text };
 }
 
-export function portableSpelledFactOf(fact: PortableFactRecord, entries: readonly ReadEntry[], model: SlotModel, routes: GrammarRoutes, bodies: ReadonlyMap<string, Body>): PortableSpelledFact {
-	return { name: fact.name, ...(fact.flag === undefined ? {} : { flag: fact.flag }), slot: fact.slot, spellings: entries.map((entry) => portableSpellingOf(entry, model, routes, bodies)) };
+export function portableSpelledFactOf(fact: PortableFactRecord, entries: readonly ReadEntry[], model: SlotModel, routes: GrammarRoutes, bodyOf: (kind: string) => Body | undefined): PortableSpelledFact {
+	return { name: fact.name, ...(fact.flag === undefined ? {} : { flag: fact.flag }), slot: fact.slot, spellings: entries.map((entry) => portableSpellingOf(entry, model, routes, bodyOf)) };
 }

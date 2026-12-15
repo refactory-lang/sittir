@@ -11773,8 +11773,15 @@
                 "value": "\\"
               },
               {
-                "type": "PATTERN",
-                "value": "[^xu]"
+                "type": "FIELD",
+                "name": "content",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "[^xu]"
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
               }
             ]
           },
@@ -11825,8 +11832,15 @@
                 "value": "\\"
               },
               {
-                "type": "PATTERN",
-                "value": "u[0-9a-fA-F]{4}"
+                "type": "FIELD",
+                "name": "content",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "u[0-9a-fA-F]{4}"
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
               }
             ]
           },
@@ -11877,8 +11891,15 @@
                 "value": "\\"
               },
               {
-                "type": "PATTERN",
-                "value": "u\\{[0-9a-fA-F]+\\}"
+                "type": "FIELD",
+                "name": "content",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "u\\{[0-9a-fA-F]+\\}"
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
               }
             ]
           },
@@ -11929,8 +11950,15 @@
                 "value": "\\"
               },
               {
-                "type": "PATTERN",
-                "value": "x[0-9a-fA-F]{2}"
+                "type": "FIELD",
+                "name": "content",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "x[0-9a-fA-F]{2}"
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
               }
             ]
           },

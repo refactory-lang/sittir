@@ -111,3 +111,38 @@ export const pathless: V.PathInput<Decides, 'clause.catch'> = { name: 'e', state
 export const pathed: V.PathInput<Decides, 'clause.catch'> = { $path: 'clause.catch', name: 'e', statements: [{ statements: [] }] };
 // @ts-expect-error a path function's input names only its own path
 export const otherPath: V.PathInput<Decides, 'clause.catch'> = { $path: 'statement.return' };
+
+interface BlockNode {
+	readonly $type: 1;
+	readonly statements: () => readonly unknown[];
+}
+
+interface ReturnNode {
+	readonly $type: 2;
+	readonly value: () => unknown;
+}
+
+interface Parted extends V.GrammarMap {
+	readonly features: V.PythonFeatures;
+	readonly overrides: {
+		readonly 'clause.catch': {
+			readonly name: V.Read<Parted, 'identifier'>;
+			readonly statements: V.Read<Parted, 'statement.block'>;
+		};
+		readonly 'statement.block': { readonly statements: V.Read<Parted, 'statement.return'> | V.Read<Parted, 'statement.block'> };
+	};
+	readonly inputs: { readonly identifier: string };
+	readonly nodes: { readonly 'statement.block': BlockNode; readonly 'statement.return': ReturnNode };
+	readonly narrowings: { readonly 'statement.block': { readonly statements: { readonly 'statement.block': never } } };
+}
+
+type PartedBlock = V.InputOf<V.Statement.Block<Parted>, Parted>;
+
+declare const blockNode: BlockNode;
+declare const returnNode: ReturnNode;
+
+export const nestedStructure: PartedBlock = { $path: 'statement.block', statements: [{ $path: 'statement.block', statements: [] }] };
+export const otherNode: PartedBlock = { $path: 'statement.block', statements: [returnNode] };
+// @ts-expect-error a slot that takes a path as a structure only refuses a built node of it
+export const nestedNode: PartedBlock = { $path: 'statement.block', statements: [blockNode] };
+export const nodeElsewhere: V.InputOf<V.Clause.Catch<Parted>, Parted> = { $path: 'clause.catch', name: 'e', statements: [blockNode] };

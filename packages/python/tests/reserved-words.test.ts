@@ -79,3 +79,9 @@ describe('a relaxed keyword at a slot the grammar relaxes it in', () => {
 		expect(() => py.build.identifier('class' as never)).toThrow("identifier: 'class' is a reserved word");
 	});
 });
+
+describe('text a slot reserves', () => {
+	it.each(['class', 'yield'])('refuses %j where it becomes a word, naming the slot', (word) => {
+		expect(() => py.build.namedExpression({ left: word, right: py.build.integer('1') } as never)).toThrow(`NamedExpression.left: '${word}' is a reserved word`);
+	});
+});

@@ -1000,7 +1000,7 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  247
+                  246
                 ],
                 "slots": {
                   "208": 0
@@ -1022,7 +1022,7 @@
                   212
                 ],
                 "slots": {
-                  "247": 0
+                  "246": 0
                 }
               }
             }
@@ -3521,7 +3521,7 @@
         "list": false
       }
     },
-    "rune_literal_arm1": {
+    "rune_literal_escaped_big_u": {
       "vocab": "literal.character",
       "read": [
         {
@@ -3539,14 +3539,14 @@
           "slot": "content",
           "path": [
             {
-              "owner": "rune_literal_arm1",
+              "owner": "rune_literal_escaped_big_u",
               "slot": "content"
             }
           ]
         }
       ]
     },
-    "rune_literal_arm2_arm1": {
+    "rune_literal_escaped_char": {
       "vocab": "literal.character",
       "read": [
         {
@@ -3564,14 +3564,14 @@
           "slot": "content",
           "path": [
             {
-              "owner": "rune_literal_arm2_arm1",
+              "owner": "rune_literal_escaped_char",
               "slot": "content"
             }
           ]
         }
       ]
     },
-    "rune_literal_arm2_arm2": {
+    "rune_literal_escaped_hex_byte": {
       "vocab": "literal.character",
       "read": [
         {
@@ -3589,14 +3589,14 @@
           "slot": "content",
           "path": [
             {
-              "owner": "rune_literal_arm2_arm2",
+              "owner": "rune_literal_escaped_hex_byte",
               "slot": "content"
             }
           ]
         }
       ]
     },
-    "rune_literal_arm2_arm3": {
+    "rune_literal_escaped_little_u": {
       "vocab": "literal.character",
       "read": [
         {
@@ -3614,14 +3614,14 @@
           "slot": "content",
           "path": [
             {
-              "owner": "rune_literal_arm2_arm3",
+              "owner": "rune_literal_escaped_little_u",
               "slot": "content"
             }
           ]
         }
       ]
     },
-    "rune_literal_arm2_arm4": {
+    "rune_literal_escaped_octal_byte": {
       "vocab": "literal.character",
       "read": [
         {
@@ -3639,14 +3639,14 @@
           "slot": "content",
           "path": [
             {
-              "owner": "rune_literal_arm2_arm4",
+              "owner": "rune_literal_escaped_octal_byte",
               "slot": "content"
             }
           ]
         }
       ]
     },
-    "rune_literal_arm2_arm5": {
+    "rune_literal_plain": {
       "vocab": "literal.character",
       "read": [
         {
@@ -3664,7 +3664,7 @@
           "slot": "content",
           "path": [
             {
-              "owner": "rune_literal_arm2_arm5",
+              "owner": "rune_literal_plain",
               "slot": "content"
             }
           ]

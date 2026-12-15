@@ -663,3 +663,18 @@ describe('a copy carries its authored labels and labels the rest at its own site
 		expect(authored?.annotations).toEqual({ variant: 'ref', variantOf: 'owner' });
 	}, 60_000);
 });
+
+describe('a copy shown as the display its source is shown as', () => {
+	const SHOWN_LIST = {
+		extras: '',
+		rules: "x: ($) => seq('(', alias($._x_elements, $.x_elements), ')'), y: ($) => seq('[', alias($._x_elements, $.x_elements), ']'), _x_elements: ($) => seq($.item, repeat(seq('+', $.item))), item: () => /[0-9]+/"
+	};
+
+	it('joins the family of the hidden list it copies, keeps that display and is enrich\'s fixpoint', async () => {
+		const raw = await evaluateTempGrammar(SHOWN_LIST, '', { bindings: "edits: { y: { '1': ($) => alias(copy('_x_elements'), $.x_elements) } }" });
+		expect((raw.layerDiagnostics ?? []).map((diagnostic) => diagnostic.code)).toEqual([]);
+		expect(JSON.stringify(raw.rules.y)).toContain('"name":"_x_elements_y"');
+		expect(JSON.stringify(raw.rules.y)).toContain('"value":"x_elements"');
+		expect(JSON.stringify(raw.rules.x)).toContain('"value":"x_elements"');
+	}, 60_000);
+});

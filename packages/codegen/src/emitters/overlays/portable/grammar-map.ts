@@ -427,6 +427,10 @@ export function emitGrammarMap(typedInput: PortableTypedInput, exact: ExactSlots
 			...[...slots.values()].flatMap((sets) => [...sets.values()].flatMap((set) => set.raw.flatMap((arm) => (rawOf(arm.kind, set) ?? []).flat())))
 		])
 	].sort();
+	const narrowedNodes = (child: string, admitted: readonly (readonly string[])[]): string =>
+		admitted.length === 0
+			? 'never'
+			: [`Exclude<${map}['nodes'][${q(child)}], { readonly $type: ${admitted[0]![0]}['$type'] }>`, ...admitted.map(narrowingTypeOf).flatMap((type) => [`SupertypeSurface<${type}, T.BoundByKindId>`, `SupertypeSurface<${type}, T.ParsedByKindId>`])].join(' | ');
 	const tails = mapTailsOf(slots, new Set([...reads.readPaths, ...slots.keys(), ...[...slots.values()].flatMap((sets) => [...sets.values()].flatMap((set) => set.kinds))]));
 	lines.push(
 		'\t};',
@@ -448,7 +452,7 @@ export function emitGrammarMap(typedInput: PortableTypedInput, exact: ExactSlots
 		'\treadonly narrowings: {',
 		...narrowings.map(
 			([path, slotNarrowings]) =>
-				`\t\treadonly ${q(path)}: { ${slotNarrowings.map(([slot, at]) => `readonly ${slot}: { ${at.map(([child, admitted]) => `readonly ${q(child)}: ${[`Exclude<${map}['nodes'][${q(child)}], { readonly $type: ${admitted[0]![0]}['$type'] }>`, ...admitted.map(narrowingTypeOf).flatMap((type) => [`SupertypeSurface<${type}, T.BoundByKindId>`, `SupertypeSurface<${type}, T.ParsedByKindId>`])].join(' | ')};`).join(' ')} };`).join(' ')} };`
+				`\t\treadonly ${q(path)}: { ${slotNarrowings.map(([slot, at]) => `readonly ${slot}: { ${at.map(([child, admitted]) => `readonly ${q(child)}: ${narrowedNodes(child, admitted)};`).join(' ')} };`).join(' ')} };`
 		),
 		'\t};',
 		'\treadonly tails: {',

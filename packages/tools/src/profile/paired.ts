@@ -21,19 +21,9 @@ import {
 	type Version
 } from './paired-gate.ts';
 import { resolveReference } from './paired-reference.ts';
-import {
-	PAIRS_MAX,
-	PAIRS_START,
-	decideFinal,
-	decidePairs,
-	effectiveDelta,
-	morePairs,
-	noiseFloor,
-	bootstrapMedianRange,
-	type Decision,
-	type Range
-} from './paired-statistics.ts';
-import { appendNoiseHistory, noiseHistoryPath, readNoiseHistory, rowFloor, type NoiseEntry } from './paired-history.ts';
+import { PAIRS_START, effectiveDelta, morePairs, noiseFloor, settles, type Decision, type Range } from './paired-statistics.ts';
+import { appendNoiseHistory, noiseHistoryPath, readNoiseHistory, type NoiseEntry } from './paired-history.ts';
+import { PairTally, floorOf, ratioOf, rechecked, rowSummaries, valueTable, valuesOf, type RowValues } from './paired-rows.ts';
 import { judgeIdentity, type IdentityRun, type IdentityVerdict } from './paired-identity.ts';
 import { parsePerf, pinnedCpus, runCapped, thisHost, workerCommand, type Counters, type Host, type Launch } from './paired-launch.ts';
 import { hostAddonStamp, hostInstallSize } from '../native-pack.ts';
@@ -204,22 +194,6 @@ const spawnWorker = (request: WorkerRequest, launch: Launch): Promise<WorkerResu
 
 const spawnCalls = (request: CallsRequest, launch: Launch): Promise<CallsResult> => runWorker(CALLS_WORKER, request, launch);
 
-interface RowValues {
-	readonly base: number;
-	readonly other: number;
-}
-
-const valuesOf = (base: WorkerResult, other: WorkerResult, keep: (row: string) => boolean): Map<string, RowValues> =>
-	new Map(
-		Object.keys(base.rows)
-			.filter(keep)
-			.map((row) => [row, { base: median(base.rows[row]!), other: median(other.rows[row] ?? []) }])
-	);
-
-const ratioOf = ({ base, other }: RowValues): number | null => (base > 0 && other > 0 ? other / base : null);
-
-const medianOrNull = (values: readonly number[]): number | null => (values.length ? median(values) : null);
-
 interface Comparison {
 	readonly name: string;
 	readonly other: Version;
@@ -250,9 +224,6 @@ interface Slot {
 	readonly aa: boolean;
 	readonly versus: string | null;
 }
-
-const worded = (kind: WorkerKind, decision: Decision): RowDecision =>
-	KINDS[kind].unit === 'ms' ? decision : decision === 'slower' ? 'larger' : decision === 'faster' ? 'smaller' : decision;
 
 export async function run(options: PairedOptions, seams: PairedSeams = {}): Promise<number> {
 	(seams.harness ?? (() => measureBuilt('paired-refs', [])))();
@@ -383,13 +354,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	const historyPath = seams.history ?? noiseHistoryPath(out);
 	const earlier = readNoiseHistory(historyPath);
 	const measuredNoise: NoiseEntry[] = [];
-	const versionValues = new Map<string, { kind: WorkerKind; grammar: string; row: string; version: string; unit: RowSummary['unit']; values: number[] }>();
-	const addValues = (kind: WorkerKind, grammar: string, row: string, version: Version, values: readonly number[]) => {
-		const key = `${kind} ${grammar} ${row} ${version.name}`;
-		const entry = versionValues.get(key) ?? { kind, grammar, row, version: version.name, unit: KINDS[kind].unit, values: [] };
-		entry.values.push(...values);
-		versionValues.set(key, entry);
-	};
+	const values = valueTable();
 	const controlRatios = new Map<string, { version: string; kind: WorkerKind; grammar: string; row: string; ratios: number[]; contaminatedRatios: number[] }>();
 	const addControl = (version: Version, kind: WorkerKind, grammar: string, values: Map<string, RowValues>, dirty: boolean) => {
 		for (const [row, pairValues] of values) {
@@ -402,81 +367,27 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 			controlRatios.set(key, entry);
 		}
 	};
-	const floorOf = (kind: WorkerKind, grammar: string, row: string): number | null => {
-		const history = [...earlier, ...measuredNoise];
-		return rowFloor(history, grammar, row) ?? rowFloor(history, controls.find((entry) => entry.kind === kind)!.grammar, row);
-	};
-	const judged = (ratios: readonly number[], delta: number): Decision => {
-		const decision = decidePairs(ratios, delta);
-		return decision !== 'inconclusive' || ratios.length < PAIRS_MAX ? decision : decideFinal(ratios, delta, seed);
-	};
-	const recheck = (row: RowSummary): RowSummary => {
-		if (row.decision === 'inconclusive' || row.decision === 'contaminated') return row;
-		const floor = floorOf(row.kind, row.grammar, row.row);
-		const delta = effectiveDelta(floor);
-		return worded(row.kind, judged(row.ratios, delta)) === row.decision ? row : { ...row, floor, delta, decision: 'inconclusive', demoted: row.decision };
-	};
+	const floorFor = (kind: WorkerKind, grammar: string) => (row: string) => floorOf([...earlier, ...measuredNoise], controls.find((entry) => entry.kind === kind)!.grammar, grammar, row);
 	const series = async (kind: WorkerKind, grammar: string, comparison: Comparison, count: number): Promise<RowSummary[]> => {
-		const clean = new Map<string, { base: number[]; other: number[]; ratios: number[] }>();
-		const seenRows = new Set<string>();
-		const unrated = new Set<string>();
-		const decided = new Map<string, Decision>();
-		const floored = (row: string) => floorOf(kind, grammar, row) !== null;
-		const deltaOf = (row: string) => effectiveDelta(floorOf(kind, grammar, row));
-		let pairs = 0;
+		const tally = new PairTally();
+		const floors = floorFor(kind, grammar);
 		let target = PAIRS_START;
-		let dirty = 0;
-		let reasonsSeen: string[] = [];
 		let pair = 0;
-		while (pairs < target) {
-			const { values, reasons } = await pairOf(comparison.base, comparison.other, { kind, grammar, count, pair: pair++, aa: false, versus: comparison.name });
-			for (const row of values.keys()) seenRows.add(row);
-			if (reasons.length) {
-				reasonsSeen = [...new Set([...reasonsSeen, ...reasons])];
-				if (++dirty > 1) break;
+		while (tally.pairs < target) {
+			if (!tally.add(await pairOf(comparison.base, comparison.other, { kind, grammar, count, pair: pair++, aa: false, versus: comparison.name }))) {
+				if (tally.contaminated) break;
 				continue;
 			}
-			pairs++;
-			for (const [row, pairValues] of values) {
-				if (decided.has(row)) continue;
-				const entry = clean.get(row) ?? { base: [], other: [], ratios: [] };
-				entry.base.push(pairValues.base);
-				entry.other.push(pairValues.other);
-				const ratio = ratioOf(pairValues);
-				if (ratio === null) unrated.add(row);
-				else entry.ratios.push(ratio);
-				clean.set(row, entry);
-			}
-			if (pairs < target) continue;
-			const rated = [...clean].filter(([row]) => !unrated.has(row) && floored(row));
-			for (const [row, { ratios }] of rated) if (!decided.has(row) && decidePairs(ratios, deltaOf(row)) !== 'inconclusive') decided.set(row, decidePairs(ratios, deltaOf(row)));
-			target += rated.some(([row]) => !decided.has(row)) ? morePairs(pairs, 'inconclusive') : 0;
+			if (tally.pairs < target) continue;
+			const open = tally.rows().some((row) => {
+				const { floor, borrowed } = floors(row);
+				return floor !== null && tally.rated(row) && !settles(tally.ratios(row), effectiveDelta(floor), borrowed);
+			});
+			target += open ? morePairs(tally.pairs, 'inconclusive') : 0;
 		}
-		if (dirty > 1) contaminated.push({ kind, grammar, versus: comparison.name, reasons: reasonsSeen });
-		for (const [row, entry] of clean) {
-			addValues(kind, grammar, row, comparison.base, entry.base);
-			addValues(kind, grammar, row, comparison.other, entry.other);
-		}
-		return [...seenRows].map((row) => {
-			const entry = clean.get(row) ?? { base: [], other: [], ratios: [] };
-			const rated = !unrated.has(row) && entry.ratios.length > 0 && floored(row);
-			const final: Decision = rated ? judged(entry.ratios, deltaOf(row)) : 'inconclusive';
-			return {
-				kind,
-				grammar,
-				row,
-				versus: comparison.name,
-				unit: KINDS[kind].unit,
-				base: medianOrNull(entry.base),
-				other: medianOrNull(entry.other),
-				ratios: entry.ratios,
-				median: medianOrNull(entry.ratios),
-				range: entry.ratios.length ? bootstrapMedianRange(entry.ratios, seed) : null,
-				floor: floorOf(kind, grammar, row),
-				delta: deltaOf(row),
-				decision: worded(kind, dirty > 1 ? 'contaminated' : final)
-			};
-		});
+		if (tally.contaminated) contaminated.push({ kind, grammar, versus: comparison.name, reasons: tally.reasons });
+		values.add(kind, grammar, comparison, tally);
+		return rowSummaries(tally, { kind, grammar, versus: comparison.name }, floors, seed);
 	};
 	const diagnostics: Diagnostic[] = [];
 	const profiles: PairedSummary['profiles'][number][] = [];
@@ -552,7 +463,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 				const measured: RowSummary[] = [];
 				for (const { kind, grammar } of planned) measured.push(...(await series(kind, grammar, comparison, countOf(comparison.base, kind, grammar))));
 				await controlRun(comparison);
-				rows.push(...measured.map(recheck));
+				rows.push(...measured.map((row) => rechecked(row, floorFor(row.kind, row.grammar)(row.row), seed)));
 			}
 		}
 		const calibratedOn = (version: Version): Version => (bases.includes(version) ? version : comparisons.find((comparison) => comparison.other === version)!.base);
@@ -628,7 +539,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 		versions,
 		trees: installed.length ? fingerprints.map((entry) => ({ ...entry, installBytes: installBytes.get(entry.version)! })) : fingerprints,
 		rows,
-		values: [...versionValues.values()].map(({ values, ...at }) => ({ ...at, value: median(values) })),
+		values: values.medians(),
 		control,
 		contaminated,
 		identity: verdict,

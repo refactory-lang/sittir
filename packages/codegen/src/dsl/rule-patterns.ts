@@ -141,11 +141,25 @@ interface SeparatorFact {
 	readonly value: RuntimeRule;
 	readonly trailing?: DelimiterMode;
 	readonly leading?: DelimiterMode;
+	readonly terminated?: true;
+	readonly finalKinds?: readonly string[];
+	readonly singleElementNoTrailingKinds?: readonly string[];
+}
+
+function sameKinds(a: readonly string[] = [], b: readonly string[] = []): boolean {
+	return a.length === b.length && a.every((kind, i) => kind === b[i]);
 }
 
 export function separatorFactsEqual(a: SeparatorFact | undefined, b: SeparatorFact | undefined): boolean {
 	if (a === undefined || b === undefined) return a === b;
-	return a.trailing === b.trailing && a.leading === b.leading && rulesEqual(a.value, b.value);
+	return (
+		a.trailing === b.trailing &&
+		a.leading === b.leading &&
+		a.terminated === b.terminated &&
+		sameKinds(a.finalKinds, b.finalKinds) &&
+		sameKinds(a.singleElementNoTrailingKinds, b.singleElementNoTrailingKinds) &&
+		rulesEqual(a.value, b.value)
+	);
 }
 
 type RuleLike = { readonly type: string };
@@ -463,7 +477,7 @@ export function isInlineSafe(seqBody: unknown, symbols: SymbolSource): boolean {
 	const members = r.members;
 	if (!Array.isArray(members)) return false;
 
-	if (separatedListBodyInfo(seqBody as Rule, symbols)?.form === 'terminated') return false;
+	if (choicesAreListPositions(separatedListBodyInfo(seqBody as Rule, symbols))) return false;
 	if (seqHasTopLevelRepeat(members)) return !seqHasGenuineSeparatorVariability(members, symbols);
 
 	const slots = collectSlots(members, symbols.rules);
@@ -1276,11 +1290,54 @@ export interface SeparatedListBodyInfo<P extends PhaseName = 'normalize'> {
 	leading?: SeparatorFlank;
 	trailing?: SeparatorFlank;
 	carrier?: Rule<P>;
+	final?: Rule<P>;
+	finalKinds?: readonly string[];
+	singleElementNoTrailingKinds?: readonly string[];
 }
 
 export type SeparatorFlank = 'mandatory' | 'optional';
 
+function visibleSymbolOf(rule: unknown): string | undefined {
+	return isSymbolType((unwrapPrec(rule) as { type?: string }).type ?? '') ? refKind(rule) : undefined;
+}
+
+function admitsSymbol(rule: AnyRule, name: string, symbols: SymbolSource, seen: Set<string> = new Set()): boolean {
+	const root = unwrapPrec(rule) as AnyRule;
+	if (isFieldType(root.type)) return admitsSymbol((root as { content: AnyRule }).content, name, symbols, seen);
+	const arms = choiceArmsOf(root);
+	if (arms !== undefined) return arms.some((arm) => admitsSymbol(arm, name, symbols, seen));
+	if (!isSymbolType(root.type)) return false;
+	const ref = (root as { name: string }).name;
+	if (ref === name) return true;
+	if ((!isParserHiddenName(ref) && !symbols.isSupertype(ref)) || seen.has(ref)) return false;
+	seen.add(ref);
+	const body = symbols.rules[ref];
+	return body !== undefined && admitsSymbol(body, name, symbols, seen);
+}
+
+function finalKindsOf<P extends PhaseName>(last: Rule<P>, element: Rule<P>): readonly string[] | undefined {
+	const arms = choiceArmsOf(last as AnyRule) as readonly Rule<P>[] | undefined;
+	if (arms === undefined) return undefined;
+	const elementArms = (choiceArmsOf(element as AnyRule) as readonly Rule<P>[] | undefined) ?? [element];
+	if (!elementArms.every((e) => arms.some((arm) => sameElementRule(arm, e)))) return undefined;
+	const kinds = arms.filter((arm) => !elementArms.some((e) => sameElementRule(arm, e))).map(visibleSymbolOf);
+	return kinds.length > 0 && kinds.every((kind) => kind !== undefined) ? (kinds as string[]) : undefined;
+}
+
+function terminatedBesideLoneElements<P extends PhaseName>(body: Rule<P>, symbols: SymbolSource): SeparatedListBodyInfo<P> | null {
+	if (!isChoiceType((body as { type?: string }).type ?? '')) return null;
+	const arms = membersOf(body);
+	const listAt = arms.findIndex((arm) => terminatedListOf(arm, symbols) !== null);
+	if (listAt === -1 || arms.length < 2) return null;
+	const list = separatedListBodyInfo(arms[listAt]!, symbols)!;
+	const lone = arms.filter((_, i) => i !== listAt).map(visibleSymbolOf);
+	if (!lone.every((kind) => kind !== undefined && admitsSymbol(list.element as AnyRule, kind, symbols))) return null;
+	return { ...list, singleElementNoTrailingKinds: lone as string[] };
+}
+
 export function separatedListBodyInfo<P extends PhaseName>(body: Rule<P>, symbols: SymbolSource): SeparatedListBodyInfo<P> | null {
+	const besideLone = terminatedBesideLoneElements(body, symbols);
+	if (besideLone !== null) return besideLone;
 	if (!isSeqType((body as { type?: string }).type)) return null;
 	const members = (body as unknown as { members?: Rule<P>[] }).members;
 	if (!Array.isArray(members) || members.length === 0) return null;
@@ -1385,10 +1442,26 @@ export function separatedListBodyInfo<P extends PhaseName>(body: Rule<P>, symbol
 		};
 	}
 
-	if (repeatIdx !== 0 || members.length !== 2) return null;
+	if (repeatIdx !== 0 || members.length < 2) return null;
 	const tail = optionalContentOf(members[1]!);
-	if (tail === undefined) return null;
-	if (!sameElementRule(tail, detected.content as Rule<P>)) return null;
+	if (tail === undefined) {
+		const finalKinds = finalKindsOf(members[1]!, detected.content as Rule<P>);
+		const flank = members[2];
+		if (finalKinds === undefined || members.length > 3 || (flank !== undefined && !isSeparator(optionalContentOf(flank)))) return null;
+		return {
+			elementName,
+			flankCarrying: true,
+			form: 'tail' as const,
+			element: detected.content as Rule<P>,
+			separatorRule: detected.separator as Rule<P>,
+			flatMembers: members,
+			repeat: members[0]!,
+			...(flank === undefined ? {} : { trailing: 'optional' as const }),
+			final: members[1]!,
+			finalKinds
+		};
+	}
+	if (members.length !== 2 || !sameElementRule(tail, detected.content as Rule<P>)) return null;
 	return {
 		elementName,
 		flankCarrying: true,
@@ -1400,6 +1473,10 @@ export function separatedListBodyInfo<P extends PhaseName>(body: Rule<P>, symbol
 		repeat: members[0]!,
 		trailing: 'optional' as const
 	};
+}
+
+export function choicesAreListPositions<P extends PhaseName>(info: SeparatedListBodyInfo<P> | null): boolean {
+	return info !== null && (info.form === 'terminated' || info.final !== undefined);
 }
 
 export function fieldedHeadListOf<P extends PhaseName>(rule: Rule<P>, symbols: SymbolSource): (SeparatedListBodyInfo<P> & { readonly elementName: string }) | null {

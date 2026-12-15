@@ -20,6 +20,7 @@ import {
 	restItems,
 	kindIdStorage,
 	listStorage,
+	rejectBareText,
 	strictBooleanStorage,
 	unaffixed,
 	engineArenaOf,
@@ -57,7 +58,7 @@ export function buildProgram(): T.EmptyProgram;
 export function buildProgram<A extends Admit<T.Definition[]>>(...children: A & RefuseUndeclared<A>): T.Program.Bound;
 export function buildProgram(...children: Admit<T.Definition[]>): T.Program.Bound {
 	currentHandle()?.admit?.(TSKindId.Program, children);
-	const _definitions = children;
+	const _definitions = rejectBareText(children, 'Program.definitions', 'a built Definition');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'program', { definitions: _definitions });
 	const arena = engineArenaOf(handle);
@@ -72,7 +73,7 @@ export function buildProgram(...children: Admit<T.Definition[]>): T.Program.Boun
 
 function buildProgram$patch(source: object, ...children: Admit<T.Definition[]>): T.Program.Bound {
 	currentHandle()?.admit?.(TSKindId.Program, children);
-	const _definitions = children;
+	const _definitions = rejectBareText(children, 'Program.definitions', 'a built Definition');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'program', { definitions: _definitions });
 	const arena = engineArenaOf(handle);
@@ -455,7 +456,7 @@ export function buildStringContent(
 	...children: NonEmptyArray<Admit<T.StringContentText | T.EscapeSequence>>
 ): T.StringContent.Bound {
 	currentHandle()?.admit?.(TSKindId.StringContent, children);
-	const _content = children;
+	const _content = rejectBareText(children, 'StringContent.contents', 'buildStringContentText(\u2026)');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'string_content', { contents: _content });
 	const arena = engineArenaOf(handle);
@@ -473,7 +474,7 @@ function buildStringContent$patch(
 	...children: NonEmptyArray<Admit<T.StringContentText | T.EscapeSequence>>
 ): T.StringContent.Bound {
 	currentHandle()?.admit?.(TSKindId.StringContent, children);
-	const _content = children;
+	const _content = rejectBareText(children, 'StringContent.contents', 'buildStringContentText(\u2026)');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'string_content', { contents: _content });
 	const arena = engineArenaOf(handle);
@@ -543,7 +544,7 @@ export function buildParameters(
 	...children: NonEmptyArray<Admit<T.Capture | T.String | T.Identifier>>
 ): T.Parameters.Bound {
 	currentHandle()?.admit?.(TSKindId.Parameters, children);
-	const _elements = children;
+	const _elements = rejectBareText(children, 'Parameters.elements', 'buildIdentifier(\u2026)');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parameters', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -561,7 +562,7 @@ function buildParameters$patch(
 	...children: NonEmptyArray<Admit<T.Capture | T.String | T.Identifier>>
 ): T.Parameters.Bound {
 	currentHandle()?.admit?.(TSKindId.Parameters, children);
-	const _elements = children;
+	const _elements = rejectBareText(children, 'Parameters.elements', 'buildIdentifier(\u2026)');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parameters', { elements: _elements });
 	const arena = engineArenaOf(handle);

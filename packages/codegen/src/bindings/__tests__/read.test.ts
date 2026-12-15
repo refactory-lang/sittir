@@ -540,7 +540,17 @@ describe('bindingPatterns', () => {
 
 describe('a directive the bindings do not read', () => {
 	it('refuses it by name', async () => {
-		await expect(readBindings('((token_tree_paren) @element.macro.token_tree (#set! default))')).rejects.toThrow(/#set! default is not a bindings directive; the bindings read claim, reason and value/);
+		await expect(readBindings('((token_tree_paren) @element.macro.token_tree (#set! default))')).rejects.toThrow(/#set! default is not a bindings directive; the bindings read claim, part, reason and value/);
+	});
+});
+
+describe('the part directive', () => {
+	it("stamps a claim at the pattern's top with the path whose part it reads as", async () => {
+		const facts = await readBindings('((char_literal) @literal.character (#set! part "literal.string.escape"))');
+		expect(facts.claims.map((c) => [c.vocab, c.part])).toEqual([['literal.character', 'literal.string.escape']]);
+	});
+	it('refuses a part that names no path', async () => {
+		await expect(readBindings('((char_literal) @literal.character (#set! part))')).rejects.toThrow(/#set! part names the path whose part the capture reads as/);
 	});
 });
 

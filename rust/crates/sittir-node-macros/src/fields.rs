@@ -103,7 +103,7 @@ pub fn fields_trait(owner: &Ident, name: &Ident, fields: &[Field<'_>]) -> syn::R
                 quote!(&'a #ty),
                 quote!(&self.#ident),
             ),
-            Shape::Items => gat(quote!(::sittir_core::view::SlotItems), quote!(&'a #ty), quote!(&self.#ident)),
+            Shape::Items => gat(quote!(::sittir_core::view::SlotItems<Item: ::sittir_core::view::KindTest>), quote!(&'a #ty), quote!(&self.#ident)),
             Shape::Text => plain(quote!(::sittir_core::utf8::Text<'_>), quote!(::sittir_core::utf8::Text::Str(&self.#ident))),
             Shape::OptionalText => plain(quote!(::core::option::Option<::sittir_core::utf8::Text<'_>>), quote!(self.#ident.as_deref().map(::sittir_core::utf8::Text::Str))),
             Shape::Value => plain(quote!(#ty), quote!(self.#ident)),

@@ -17,6 +17,8 @@
 			"@sittir/model/node-model": ["./packages/model/src/node-model.ts"],
 			"@sittir/model/node-model-members": ["./packages/model/src/node-model-members.ts"],
 			"@sittir/model/node-model-portable": ["./packages/model/src/node-model-portable.ts"],
+			"@sittir/model/portable-forms": ["./packages/model/src/portable-forms.ts"],
+			"@sittir/model/portable-seats": ["./packages/model/src/portable-seats.ts"],
 			"@sittir/model/render-body": ["./packages/model/src/render-body.ts"],
 			"@sittir/model/rule": ["./packages/model/src/rule.ts"],
 			"@sittir/model/rule-annotations-brand": ["./packages/model/src/rule-annotations-brand.ts"],

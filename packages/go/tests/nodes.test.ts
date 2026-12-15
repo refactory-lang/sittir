@@ -2383,84 +2383,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('rune_literal_arm1', () => {
-		it('factory produces correct type', () => {
-			const node = ir.runeLiteralArm1('a');
-			expect(node.$type).toBe(TSKindId.RuneLiteralArm1);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.runeLiteralArm1('a');
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('rune_literal_arm2_arm1', () => {
-		it('factory produces correct type', () => {
-			const node = ir.runeLiteralArm2Arm1('\\x00');
-			expect(node.$type).toBe(TSKindId.RuneLiteralArm2Arm1);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.runeLiteralArm2Arm1('\\x00');
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('rune_literal_arm2_arm2', () => {
-		it('factory produces correct type', () => {
-			const node = ir.runeLiteralArm2Arm2('\\000');
-			expect(node.$type).toBe(TSKindId.RuneLiteralArm2Arm2);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.runeLiteralArm2Arm2('\\000');
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('rune_literal_arm2_arm3', () => {
-		it('factory produces correct type', () => {
-			const node = ir.runeLiteralArm2Arm3('\\u0000');
-			expect(node.$type).toBe(TSKindId.RuneLiteralArm2Arm3);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.runeLiteralArm2Arm3('\\u0000');
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('rune_literal_arm2_arm4', () => {
-		it('factory produces correct type', () => {
-			const node = ir.runeLiteralArm2Arm4('\\U00000000');
-			expect(node.$type).toBe(TSKindId.RuneLiteralArm2Arm4);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.runeLiteralArm2Arm4('\\U00000000');
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('rune_literal_arm2_arm5', () => {
-		it('factory produces correct type', () => {
-			const node = ir.runeLiteralArm2Arm5('a');
-			expect(node.$type).toBe(TSKindId.RuneLiteralArm2Arm5);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.runeLiteralArm2Arm5('a');
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
 	describe('comment_arm1', () => {
 		it('factory produces correct type', () => {
 			const node = ir.commentArm1('test');
@@ -2817,6 +2739,84 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 			expect(rendered).toContain('test');
+		});
+	});
+
+	describe('rune_literal_plain', () => {
+		it('factory produces correct type', () => {
+			const node = ir.runeLiteralPlain('a');
+			expect(node.$type).toBe(TSKindId.RuneLiteralPlain);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.runeLiteralPlain('a');
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('rune_literal_escaped_hex_byte', () => {
+		it('factory produces correct type', () => {
+			const node = ir.runeLiteralEscapedHexByte('x00');
+			expect(node.$type).toBe(TSKindId.RuneLiteralEscapedHexByte);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.runeLiteralEscapedHexByte('x00');
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('rune_literal_escaped_octal_byte', () => {
+		it('factory produces correct type', () => {
+			const node = ir.runeLiteralEscapedOctalByte('000');
+			expect(node.$type).toBe(TSKindId.RuneLiteralEscapedOctalByte);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.runeLiteralEscapedOctalByte('000');
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('rune_literal_escaped_little_u', () => {
+		it('factory produces correct type', () => {
+			const node = ir.runeLiteralEscapedLittleU('u0000');
+			expect(node.$type).toBe(TSKindId.RuneLiteralEscapedLittleU);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.runeLiteralEscapedLittleU('u0000');
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('rune_literal_escaped_big_u', () => {
+		it('factory produces correct type', () => {
+			const node = ir.runeLiteralEscapedBigU('U00000000');
+			expect(node.$type).toBe(TSKindId.RuneLiteralEscapedBigU);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.runeLiteralEscapedBigU('U00000000');
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('rune_literal_escaped_char', () => {
+		it('factory produces correct type', () => {
+			const node = ir.runeLiteralEscapedChar('a');
+			expect(node.$type).toBe(TSKindId.RuneLiteralEscapedChar);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.runeLiteralEscapedChar('a');
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
 		});
 	});
 
