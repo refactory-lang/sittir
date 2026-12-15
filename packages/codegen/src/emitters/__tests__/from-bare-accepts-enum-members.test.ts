@@ -41,7 +41,12 @@ const KIND_ENTRIES: KindEnumEntry[] = [
 	{ id: 5, kind: 'predefined_type', member: 'PredefinedType' }
 ];
 
-function makeNodeMap(kindEntries: readonly GeneratedKindEntry[]) {
+const DEFAULT_MEMBERS: ChoiceRule['members'] = [
+	{ type: STRING, value: 'string' },
+	{ type: STRING, value: 'number' }
+];
+
+function makeNodeMap(kindEntries: readonly GeneratedKindEntry[], members: ChoiceRule['members'] = DEFAULT_MEMBERS) {
 	const wrapperRule: SeqRule<'link'> = {
 		type: SEQ,
 		members: [
@@ -63,13 +68,7 @@ function makeNodeMap(kindEntries: readonly GeneratedKindEntry[]) {
 		'predefined_type',
 		new AssembledEnum(
 			'predefined_type',
-			{
-				type: CHOICE,
-				members: [
-					{ type: STRING, value: 'string' },
-					{ type: STRING, value: 'number' }
-				]
-			},
+			{ type: CHOICE, members },
 			{ kindEntries }
 		)
 	);
@@ -114,6 +113,20 @@ describe('a wrapper over an enum-bearing slot accepts the enum members bare (rul
 		expect(member).toBeGreaterThan(-1);
 		expect(emitted).toContain('if (member !== undefined) return member[1] as Admit<T>;');
 		expect(member).toBeLessThan(emitted.indexOf('const leaf = _resolveBareText(v, [...leafKinds, ...branchKinds], refused, where);'));
+	});
+
+	it("the _ENUM_MEMBER_BY_TEXT table reads each member's text from the enum's stamped member text, not from the catalog row of its id", () => {
+		const linked = withIdTables(
+			(entries) =>
+				makeNodeMap(entries, [
+					{ type: SYMBOL, name: 'string_keyword', literal: 'original' } as ChoiceRule['members'][number],
+					{ type: STRING, value: 'number' }
+				]),
+			kindIdTablesOf(KIND_ENTRIES)
+		);
+		const emitted = emitFrom({ grammar: 'synth', nodeMap: linked.nodeMap, generatedIdTables: linked.generatedIdTables });
+		expect(emitted).toContain('["original", [["predefined_type",1]]]');
+		expect(emitted).not.toContain('["string", [["predefined_type"');
 	});
 
 	it('a number at a kind-enum slot is the discriminant only when it is a kind id the slot stores', () => {

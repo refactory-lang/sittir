@@ -1433,12 +1433,8 @@ function emitBareRoutingTables(
 	for (const [kind, node] of nodeMap.nodes) {
 		const nodeStorage = storageNodeOf(node);
 		if (!(nodeStorage instanceof AssembledEnum)) continue;
-		for (const id of nodeStorage.resolvedKindIds) {
-			enumsOfMember.set(id, [...(enumsOfMember.get(id) ?? []), kind]);
-			const text = kindEntries.find((entry) => entry.id === id)?.literalText;
-			const held = membersByText.get(text ?? '') ?? [];
-			if (text !== undefined && !held.some(([enumKind, memberId]) => enumKind === kind && memberId === id)) membersByText.set(text, [...held, [kind, id]]);
-		}
+		for (const id of nodeStorage.resolvedKindIds) enumsOfMember.set(id, [...(enumsOfMember.get(id) ?? []), kind]);
+		for (const { text, kindId } of nodeStorage.members) membersByText.set(text, [...(membersByText.get(text) ?? []), [kind, kindId]]);
 	}
 	const accepts: [string, number[]][] = [];
 	for (const [kind, node] of nodeMap.nodes) {
