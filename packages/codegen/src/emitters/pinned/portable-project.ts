@@ -66,28 +66,41 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 
 	interface Scope {
 		readonly body: Statement[];
-		readonly bound: Set<string>;
+		readonly bound: Map<string, number>;
+		readonly standsFor: Map<string, string>;
 		list?: string;
 	}
 	let scope: Scope | undefined;
 	const scoped = <T>(body: Statement[], compile: () => T): T => {
 		const outer = scope;
-		scope = { body, bound: new Set() };
+		scope = { body, bound: new Map(), standsFor: new Map() };
 		try {
 			return compile();
 		} finally {
 			scope = outer;
 		}
 	};
-	const bind = (name: string, held: () => Expression): Primary => {
+	const bind = (name: string, held: () => Expression, kind = 0): Primary => {
 		if (!scope!.bound.has(name)) {
-			scope!.bound.add(name);
+			scope!.bound.set(name, kind);
 			scope!.body.push(constant(name, held()));
 		}
 		return id(name);
 	};
-	const slotRead = (at: string, kind: number, accessor: string): Primary =>
-		scope !== undefined && (at === 'node' || at === 'container') ? bind(`${at}_${accessor}`, () => directRead(at, kind, accessor)) : directRead(at, kind, accessor);
+	const rootNames = new Set(['node', 'container']);
+	const boundValue = (at: string): string | undefined => {
+		const value_ = scope?.standsFor.get(at) ?? at;
+		return scope !== undefined && (rootNames.has(value_) || scope.bound.has(value_)) ? value_ : undefined;
+	};
+	const slotRead = (at: string, kind: number, accessor: string): Primary => {
+		const held = boundValue(at);
+		if (held === undefined) return directRead(at, kind, accessor);
+		const plain = `${held}_${accessor}`;
+		const name = rootNames.has(held) || (scope!.bound.get(plain) ?? kind) === kind ? plain : `${plain}_${kind}`;
+		const read = (): Expression =>
+			rootNames.has(held) ? directRead(held, kind, accessor) : ternary(binary(call(value('isNode'), id(held)), '&&', binary(dot(id(held), '$type'), '===', num(kind))), directRead(held, kind, accessor), id('undefined'));
+		return bind(name, read, kind);
+	};
 
 	const readers = new Map<string, string>();
 	const readerFunctions: Statement[] = [];
@@ -167,6 +180,19 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		return out;
 	};
 
+	const onlyValue = (at: string, known: number | undefined, subject: SlotSubject): string | undefined => {
+		if (boundValue(at) === undefined) return undefined;
+		const kinds = known === undefined ? Object.keys(subject.slots).map(Number) : [known];
+		if (kinds.length !== 1) return undefined;
+		const kind = kinds[0]!;
+		const row = input.querySlots[kind]?.find(([, n]) => n === subject.slots[kind]);
+		if (row === undefined || row[2] !== undefined && row[2] !== null || !single(kind, row[0])) return undefined;
+		slotRead(at, kind, row[0]);
+		const held = boundValue(at)!;
+		const plain = `${held}_${row[0]}`;
+		return scope!.bound.has(`${plain}_${kind}`) ? `${plain}_${kind}` : plain;
+	};
+
 	const planOf = (plan: Plan, reached: Reached): Operand => {
 		switch (plan.op) {
 			case 'eq': {
@@ -201,11 +227,14 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			case 'child': {
 				const child = fresh('child');
 				const children = call(dot(subjectsOf(reached, plan), 'filter'), value('isNode'));
+				const only = reached.node === undefined ? undefined : onlyValue(reached.node, reached.kind, plan);
+				if (only !== undefined) scope!.standsFor.set(child, only);
 				depth++;
 				try {
 					return some(anchored(children, plan.anchor), planOf(plan.of, { node: child }), child);
 				} finally {
 					depth--;
+					scope?.standsFor.delete(child);
 				}
 			}
 			case 'not':

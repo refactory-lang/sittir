@@ -564,3 +564,35 @@ By kind id, the accessors whose slot is hoisted, so that its stored read is the 
 ### `packages/codegen/src/emitters/inputs/portable-project.ts::ProjectionEmitInput::single`
 
 By kind id, the accessors whose slot holds one value.
+
+### `packages/codegen/src/emitters/overlays/portable/list-presets.ts::uncoveredListPresets`
+
+The presets whose route crosses a list and that no read test covers, one line each. A read cannot compare such a preset with what a node holds, since a list is never one value, so the node is only refused when the path's claim or fact tests the same kind or token text, or, for a flag's preset, when the flag has a read plan. An uncovered preset means the read accepts a node the build would never write, and generation stops. Coverage is by kind or text, not by position.
+
+### `packages/codegen/src/emitters/overlays/portable/list-presets.ts::ListPresetInput`
+
+What the rule reads: the build table, the slots of the node map, and the claims and flag plans of the read.
+
+### `packages/codegen/src/emitters/overlays/portable/list-presets.ts::ListPresetInput::table`
+
+The build table.
+
+### `packages/codegen/src/emitters/overlays/portable/list-presets.ts::ListPresetInput::kindOf`
+
+The kind a kind id names.
+
+### `packages/codegen/src/emitters/overlays/portable/list-presets.ts::ListPresetInput::slotAt`
+
+A kind's slot under a config key: whether it holds a list, and the kinds its values are.
+
+### `packages/codegen/src/emitters/overlays/portable/list-presets.ts::ListPresetInput::textOfKind`
+
+The text of a kind that has one.
+
+### `packages/codegen/src/emitters/overlays/portable/list-presets.ts::ListPresetInput::claimsAt`
+
+The read tests of a path's claims on a kind.
+
+### `packages/codegen/src/emitters/overlays/portable/list-presets.ts::ListPresetInput::flagPlanned`
+
+Whether a kind's flag has a read plan.
