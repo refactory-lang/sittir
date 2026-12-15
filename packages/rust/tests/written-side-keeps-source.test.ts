@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { sharedEngine } from '@sittir/common/testing';
-import { writeUnitSides } from '@sittir/common/utils';
+import { writeTrivia, writeUnitSides } from '@sittir/common/utils';
 import rust from '../src/index.ts';
 
 const IRREGULAR = 'fn f() {\n    a();  // keep\n\n    b();\n}\n\n\nfn g() {}\n';
@@ -54,6 +54,28 @@ describe.each(['object', 'arena'] as const)('a side written to a parsed node rep
 			const root = engine.parse(source);
 			leafIn(root, 'x').$trivia.trailing(block);
 			rendersAs(root, expected);
+		});
+
+		it('prints an argument edge comment once when written back', () => {
+			const source = 'fn f() {\n    g(x /* old */, y);\n}\n';
+			const root = engine.parse(source);
+			const x = leafIn(root, 'x');
+			const entries = x.$trivia.trailing();
+			expect(entries).toHaveLength(1);
+			x.$trivia.trailing(...entries);
+			rendersAs(root, source);
+		});
+
+		it('replaces an argument edge comment without copying the original', () => {
+			const root = engine.parse('fn f() {\n    g(x /* old */, y);\n}\n');
+			leafIn(root, 'x').$trivia.trailing(block);
+			rendersAs(root, 'fn f() {\n    g(x /* r */, y);\n}\n');
+		});
+
+		it('clears an argument edge comment even after its row loses the original', () => {
+			const root = engine.parse('fn f() {\n    g(x /* old */, y);\n}\n');
+			writeTrivia(leafIn(root, 'x'), { trailing: [] });
+			rendersAs(root, 'fn f() {\n    g(x, y);\n}\n');
 		});
 
 		it('breaks the line after a line comment, at its line indent', () => {

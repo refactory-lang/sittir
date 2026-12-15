@@ -1047,7 +1047,7 @@ fn lookups<G: EngineGrammar, B: Backing<G>>(tree: &B) -> Lookups<'_, G, B> {
 }
 
 fn lookups_over<'t, G: EngineGrammar, B: Backing<G>>(tree: &'t B, nodes: Navigation<'t>) -> Lookups<'t, G, B> {
-    Lookups { tree, nodes, apart: HashMap::default(), ids: HashMap::default(), entries: EntryCursor::default(), answers_alone: false, grammar: std::marker::PhantomData }
+    Lookups { tree, nodes, apart: HashMap::default(), ids: HashMap::default(), entries: EntryCursor::default(), edge_writes: None, answers_alone: false, grammar: std::marker::PhantomData }
 }
 
 impl<G: EngineGrammar> Backing<G> for ParsedTree<G> {
@@ -2023,6 +2023,10 @@ struct Lookups<'t, G: EngineGrammar, B: Backing<G>> {
     ids: HashMap<crate::types::NodeId, NodeIndex, crate::heap::IndexState>,
     /// Where the call's frames stand in the tree's entry starts.
     entries: EntryCursor,
+    /// The spans of written holders whose edge a splice cannot keep,
+    /// measured once for this render. A call's node ids can expire between
+    /// answers, but its source spans stay valid (`begin_answer`).
+    edge_writes: Option<Vec<Span>>,
     /// Whether these are a render's: each answer forgets the nodes the one
     /// before it met (`Backing::forget_met`).
     answers_alone: bool,
@@ -2425,8 +2429,9 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
             }
         }
         let mut levels = vec![[entries(self, index, TriviaSide::Leading), entries(self, index, TriviaSide::Trailing), entries(self, index, TriviaSide::Inner)]];
-        for side in [TriviaSide::Leading, TriviaSide::Trailing] {
-            let mut item = self.edge_item(index, side);
+        let edges = self.error_edges(index).unwrap_or_default();
+        for (edge, side) in edges.into_iter().zip([TriviaSide::Leading, TriviaSide::Trailing]) {
+            let mut item = edge.or_else(|| self.edge_item(index, side));
             while let Some(at) = item {
                 let held = entries(self, at, side);
                 levels.push(if side == TriviaSide::Leading { [held, Vec::new(), Vec::new()] } else { [Vec::new(), held, Vec::new()] });
@@ -2472,10 +2477,109 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
         }
     }
 
-    /// Whether the node at `index` renders through its template: it is a
-    /// written holder (`Backing::written_holder`).
+    /// Whether a side can affect the bytes at the edge of a splice. An
+    /// empty row counts too, since it may have replaced a parsed comment.
+    /// Read the row directly, before `parse_placed` asks how it renders.
+    fn has_edge_side(&mut self, index: NodeIndex, side: TriviaSide) -> bool {
+        let tree = self.tree;
+        #[cfg(feature = "arena")]
+        if let Some(place) = tree.place(index) {
+            return tree.reads().is_some_and(|arena| !matches!(tree.store().side(place, side, arena), Ok(None)));
+        }
+        tree.written_side(index, side).is_some() || tree.cover_side(&mut self.nodes, index, side).is_some_and(|table| !table.side(index, side).is_empty())
+    }
+
+    /// A holder's template also emits its own outer sides and those of
+    /// the children at its edges. Those sides can lie outside the holder's
+    /// bytes. Copying a run up to that edge could print an old comment
+    /// again, even when the current row is empty.
+    fn touches_edge(&mut self, holder: Kid) -> bool {
+        use crate::options::Side;
+        for (edge, side) in [(Side::Before, TriviaSide::Leading), (Side::After, TriviaSide::Trailing)] {
+            if self.has_edge_side(holder.index, side) {
+                return true;
+            }
+            let Some(child) = self.nodes.edge(holder.index, edge) else { continue };
+            let meets = match edge {
+                Side::Before => child.start == holder.start,
+                Side::After => child.end == holder.end,
+            };
+            if meets && self.has_edge_side(child.index, side) {
+                return true;
+            }
+        }
+        false
+    }
+
+    /// Whether this row needs emission outside an opaque error region.
+    /// Object storage keeps only writes. In a read's arena the parse also
+    /// seats the original `ERROR` on a row, already in the bytes we copy.
+    fn changes_error_side(&mut self, index: NodeIndex, side: TriviaSide) -> bool {
+        let tree = self.tree;
+        #[cfg(feature = "arena")]
+        if let Some(place) = tree.place(index) {
+            let Some(arena) = tree.reads() else { return true };
+            return match tree.store().side(place, side, arena) {
+                Ok(None) => false,
+                Ok(Some(row)) => {
+                    let mut entries = row.iter().filter(|entry| !entry.is_layout()).peekable();
+                    entries.peek().is_none() || !entries.all(|entry| matches!(entry, TriviaEntry::Record(record) if record.record.kind == KindId::ERROR) && self.read_index(entry).is_some())
+                }
+                Err(_) => true,
+            };
+        }
+        tree.written_side(index, side).is_some()
+    }
+
+    /// When all the writes to a holder with an `ERROR` lie outside its
+    /// bytes, copy the body intact and frame it with those child sides.
+    /// A template can move an `ERROR` across fixed tokens or skip one
+    /// seated inside a nonempty node. Never hide an interior edit.
+    fn error_edges(&mut self, index: NodeIndex) -> Option<[Option<NodeIndex>; 2]> {
+        if !self.tree.replaces_ranges() || !self.nodes.holds_error(index) || !self.tree.written_holder(index) {
+            return None;
+        }
+        let holder = self.nodes.kid(index);
+        if holder.error() || self.changes_error_side(index, TriviaSide::Inner) || (B::OVER_RECORDS && !self.tree.unit_sides(index).is_empty()) {
+            return None;
+        }
+        let mut edges = [None, None];
+        for child in self.nodes.kids(index).iter().filter(|kid| !kid.entry()) {
+            for (at, side, meets) in [(0, TriviaSide::Leading, child.start == holder.start), (1, TriviaSide::Trailing, child.end == holder.end)] {
+                if self.changes_error_side(child.index, side) && (!meets || edges[at].replace(child.index).is_some()) {
+                    return None;
+                }
+            }
+        }
+        edges.iter().any(Option::is_some).then_some(edges)
+    }
+
+    /// A written holder renders through its template. So does a window
+    /// enclosing a write at an edge (`touches_edge`), so a single layout
+    /// owns each side. A leaf sharing the holder's span keeps its spelling.
+    /// An `ERROR` has no template, even at a root with written sides.
     fn renders_through_template(&mut self, index: NodeIndex) -> bool {
-        self.tree.replaces_ranges() && self.tree.written_holder(index)
+        if !self.tree.replaces_ranges() || self.nodes.kid(index).error() {
+            return false;
+        }
+        if self.tree.written_holder(index) {
+            return self.error_edges(index).is_none();
+        }
+        if self.edge_writes.is_none() {
+            let mut spans = Vec::new();
+            for written in self.tree.written_holders() {
+                let Some(holder) = self.kid(written) else { continue };
+                if self.touches_edge(holder) {
+                    spans.push(holder.span());
+                }
+            }
+            spans.sort_unstable_by_key(|span| span.start);
+            self.edge_writes = Some(spans);
+        }
+        let Some(spans) = self.edge_writes.as_ref().filter(|spans| !spans.is_empty()) else { return false };
+        let window = self.nodes.kid(index);
+        let first = spans.partition_point(|span| span.start < window.start);
+        spans[first..].iter().take_while(|span| span.start <= window.end).any(|span| span.end <= window.end && (*span != window.span() || self.nodes.has_children(index)))
     }
 
     /// Whether `side` of the node at `index` lies in the bytes of a written
@@ -3073,7 +3177,7 @@ impl<G: EngineGrammar> Engine<G> {
         let errors = error_regions(&mut TreeNodes::new(&tree, source.as_bytes(), &work));
         let grammar = self.grammar;
         let mut built = self.written.built_mut();
-        let entry = built.intern(source).map_err(|refusal| refusal.to_string())?;
+        let entry = built.read_source(source).map_err(|refusal| refusal.to_string())?;
         let mut writer = crate::arena::ParsedWriter::new(&mut built);
         let read = match writer.open_read(entry, !source.contains('\r')) {
             Ok(read) => read,
@@ -4149,6 +4253,54 @@ mod tests {
         for at in [NodeIndex::ROOT, f, g, a] {
             assert!(lookups.renders_as_source(at), "a leading side is a hole in the bytes of a node above {at:?}");
         }
+    }
+
+    #[test]
+    fn an_empty_row_at_a_holders_edge_reaches_enclosing_windows_only() {
+        let (mut tree, _) = parsed("fn f() { &mut x /* old */; }\nfn g() {}\n");
+        let x = index_of_kind(&tree, "identifier", 1);
+        let reference = index_of_kind(&tree, "reference_expression", 0);
+        let f = index_of_kind(&tree, "function_item", 0);
+        let g = index_of_kind(&tree, "function_item", 1);
+        tree.write_trivia_side(x, TriviaSide::Trailing, Vec::new()).expect("clear an edge side");
+        let mut lookups = lookups(&tree);
+        for at in [NodeIndex::ROOT, f, reference] {
+            assert!(lookups.renders_through_template(at), "the old comment lies outside the reference at {at:?}");
+        }
+        assert!(lookups.renders_as_source(x));
+        assert!(lookups.renders_as_source(g));
+        assert_eq!(tree.written_holders(), [reference]);
+    }
+
+    #[test]
+    fn a_holders_own_comment_and_a_write_inside_it_have_one_layout() {
+        let (mut tree, _) = parsed("fn f() {\n    // c\n    a();\n}\n");
+        let statement = index_of_kind(&tree, "expression_statement", 0);
+        let call = index_of_kind(&tree, "call_expression", 0);
+        assert_eq!(tree.trivia_side(statement, TriviaSide::Leading).iter().filter(|entry| !entry.is_layout()).count(), 1);
+        tree.write_trivia_side(call, TriviaSide::Trailing, Vec::new()).expect("an interior side write");
+        let mut lookups = lookups(&tree);
+        assert!(lookups.renders_through_template(NodeIndex::ROOT));
+        assert!(lookups.renders_through_template(statement));
+        assert!(lookups.renders_as_source(call));
+    }
+
+    #[test]
+    fn an_outer_write_frames_an_error_without_moving_it_across_fixed_tokens() {
+        let (mut tree, _) = parsed("fn f() { let y = & @ mut x; }\n");
+        let reference = index_of_kind(&tree, "reference_expression", 0);
+        let x = index_of_kind(&tree, "identifier", 2);
+        let note = TriviaEntry::new(SlotValue::Node(TestTrivia::Text(TriviaText::of(KindId(1), "/* r */"))));
+        tree.write_trivia_side(x, TriviaSide::Trailing, vec![note.clone()]).expect("a trailing side write");
+        {
+            let mut lookups = lookups(&tree);
+            assert!(lookups.renders_as_source(reference));
+            let frames = lookups.frame_levels(reference, |lookups, node, side| lookups.seated(node, side, false));
+            let trailing: Vec<_> = frames.into_iter().flat_map(|[_, trailing, _]| trailing).map(SideEntry::into_entry).collect();
+            assert_eq!(trailing, [note]);
+        }
+        tree.write_trivia_side(x, TriviaSide::Leading, Vec::new()).expect("an interior side write");
+        assert!(lookups(&tree).renders_through_template(reference));
     }
 
     #[test]

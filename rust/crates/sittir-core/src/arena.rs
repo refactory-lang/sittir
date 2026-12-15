@@ -566,7 +566,7 @@ pub struct ArenaChunks {
     sources: Option<(u32, u32)>,
     /// The words chunk open for reads' records, and its words used.
     reads: Option<(u32, u32)>,
-    /// The `TextRef` chunk native writers append to, and the string chunks
+    /// The `TextRef` chunk independent native spellings use, and the string chunks
     /// its `TextRefs` name so far, each of which it counted once.
     text_refs: Option<(u32, Vec<u32>)>,
     /// The pool's entries, each found by a hash of its text (`pool_hasher`)
@@ -785,15 +785,35 @@ impl ArenaChunks {
     ///
     /// `ArenaError::OutOfBounds` for an entry no string chunk holds, and
     /// what a new chunk's number refuses.
-    pub(crate) fn write_text_ref(&mut self, text: &TextRef) -> Result<Address, ArenaError> {
+    fn write_text_ref(&mut self, text: &TextRef) -> Result<Address, ArenaError> {
+        let mut open = self.text_refs.take();
+        let at = self.append_text_ref(text, &mut open);
+        self.text_refs = open;
+        at
+    }
+
+    /// A chunk counts every entry chunk it names until its last holder
+    /// releases it. Each read therefore has a private append cursor.
+    fn append_text_ref(&mut self, text: &TextRef, cursor: &mut Option<(u32, Vec<u32>)>) -> Result<Address, ArenaError> {
         let entry = text.entry();
         if self.strings_of(entry.chunk()).is_none() {
             return Err(ArenaError::OutOfBounds { chunk: entry.chunk(), word: entry.word(), len: 1 });
         }
         let words = text.words();
-        let chunk = match self.text_refs.as_ref().map(|&(open, _)| open).filter(|&open| self.text_refs_room(open) >= words) {
-            Some(open) => open,
-            None => self.alloc_text_refs(words)?,
+        let last = cursor.as_ref().map(|&(open, _)| open);
+        let chunk = if let Some(open) = last.filter(|&open| self.text_refs_room(open) >= words) {
+            open
+        } else {
+            // A small read cannot amortize a builder's first chunk across
+            // other reads. Budget one word per two input bytes, then grow
+            // geometrically when the input has more leaves.
+            let first = match self.chunks.get(entry.chunk() as usize) {
+                Some(Some(ArenaChunk::Bytes { mem, parsed: true, .. })) => u32::try_from(mem.len().div_ceil(2)).unwrap_or(FIRST_CHUNK_WORDS).clamp(8, FIRST_CHUNK_WORDS),
+                _ => FIRST_CHUNK_WORDS,
+            };
+            let chunk = self.new_text_refs(self.text_refs_len(last), first, words)?.chunk;
+            *cursor = Some((chunk, Vec::new()));
+            chunk
         };
         let Some(Some(ArenaChunk::TextRefs { refs })) = self.chunks.get(chunk as usize) else {
             return Err(ArenaError::OutOfBounds { chunk, word: 0, len: words });
@@ -804,7 +824,7 @@ impl ArenaChunks {
         let word = count::read_u32(meta, count::STRINGS_WRITTEN);
         text.write(&mut out[word as usize..(word + words) as usize]);
         count::write_u32(meta, count::STRINGS_WRITTEN, word + words);
-        let counted = self.text_refs.as_mut().map(|(_, counted)| counted).ok_or(ArenaError::Full)?;
+        let counted = cursor.as_mut().map(|(_, counted)| counted).ok_or(ArenaError::Full)?;
         if !counted.contains(&entry.chunk()) {
             counted.push(entry.chunk());
             self.hold_text(entry)?;
@@ -833,10 +853,10 @@ impl ArenaChunks {
     }
 
     /// A new `TextRef` chunk, zeroed, after one of `last` words: double it,
-    /// from `FIRST_CHUNK_WORDS` up to `CHUNK_WORDS`, and at least `least`
+    /// from `first` up to `CHUNK_WORDS`, and at least `least`
     /// (`next_limit`). Its number, its memory and its meta.
-    fn new_text_refs(&mut self, last: Option<u32>, least: u32) -> Result<NewChunk<u32>, ArenaError> {
-        let len = next_limit(last, FIRST_CHUNK_WORDS, CHUNK_WORDS, least);
+    fn new_text_refs(&mut self, last: Option<u32>, first: u32, least: u32) -> Result<NewChunk<u32>, ArenaError> {
+        let len = next_limit(last, first, CHUNK_WORDS, least);
         let chunk = self.number(len)?;
         let refs = NewChunk { chunk, mem: ChunkMem::zeroed(len as usize), meta: ChunkMem::zeroed(count::CELLS_META_BYTES), sealed: None };
         self.put(chunk, ArenaChunk::TextRefs { refs: refs.clone() });
@@ -860,15 +880,9 @@ impl ArenaChunks {
         if let Some(open) = self.open[2].filter(|&open| self.text_refs_room(open) >= least).and_then(|open| self.text_refs_mem(open)) {
             return Ok(open);
         }
-        let refs = self.new_text_refs(self.text_refs_len(self.open[2]), least)?;
+        let refs = self.new_text_refs(self.text_refs_len(self.open[2]), FIRST_CHUNK_WORDS, least)?;
         self.opened(2, refs.chunk, true)?;
         Ok(refs)
-    }
-
-    fn alloc_text_refs(&mut self, least: u32) -> Result<u32, ArenaError> {
-        let chunk = self.new_text_refs(self.text_refs_len(self.text_refs.as_ref().map(|&(open, _)| open)), least)?.chunk;
-        self.text_refs = Some((chunk, Vec::new()));
-        Ok(chunk)
     }
 
     /// Marks this arena as one whose builder chunks JavaScript opens, as the
@@ -1276,7 +1290,7 @@ mod tests {
         /// the arena, and the address of each `TextRef`.
         fn read(sources: &[&str], refs: &[(usize, u32, u32)]) -> (ArenaChunks, Vec<Address>) {
             let mut arena = ArenaChunks::new(|_| None);
-            let entries: Vec<Address> = sources.iter().map(|text| arena.intern(text).expect("a source")).collect();
+            let entries: Vec<Address> = sources.iter().map(|text| arena.read_source(text).expect("a source")).collect();
             let mut written = Vec::new();
             for (n, &entry) in entries.iter().enumerate() {
                 let mut writer = ParsedWriter::new(&mut arena);
@@ -1335,8 +1349,9 @@ mod tests {
             let refs = fixture["refs"].as_array().expect("refs");
             let spec: Vec<(usize, u32, u32)> = refs.iter().map(|text| (number(&text["source"]) as usize, text.get("offset").map_or(u32::MAX, number), text.get("length").map_or(0, number))).collect();
             let (arena, at) = read(&sources, &spec);
-            let chunk = at[0].chunk();
-            let words = arena.text_ref_chunk(chunk).expect("the TextRef chunk");
+            let mut chunks: Vec<_> = at.iter().map(|at| at.chunk()).collect();
+            chunks.dedup();
+            let words: Vec<_> = chunks.into_iter().map(|chunk| arena.text_ref_chunk(chunk).expect("a TextRef chunk")).collect();
             let actual = serde_json::json!({
                 "entries": at.iter().map(|&at| arena.text_ref_at(at).expect("a TextRef").entry().0).collect::<Vec<_>>(),
                 "at": at.iter().map(|at| at.0).collect::<Vec<_>>(),

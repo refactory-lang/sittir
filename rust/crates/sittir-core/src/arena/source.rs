@@ -1,11 +1,5 @@
-//! The string pool: each text native code holds, a read's source or a
-//! built leaf's, is one entry in a built arena's string chunks, interned by
-//! its text: its length in bytes, a word, then its UTF-8 bytes padded to a
-//! word, with no kind. An entry names no record and no read: a read's own
-//! side record names its source's entry (`SideRecord::of_read`). Small
-//! entries share the string chunk the arena keeps open for them; an entry
-//! too long for one takes a chunk of its own. The pool forgets an entry when
-//! its chunk frees, and a built `TextRef` when its chunk or its entry's does.
+//! Each read owns a private byte entry. Independent spellings use the
+//! arena's string pool. Both have the same length-prefixed UTF-8 layout.
 
 use super::{Address, ArenaError, ArenaRead, ArenaChunk, ArenaChunks, ChunkMem, TextRef, STRING_CHUNK_BYTES};
 use crate::types::KindId;
@@ -62,6 +56,17 @@ impl ArenaChunks {
         Ok(at)
     }
 
+    /// One private source with a single count for its reader. Even equal
+    /// inputs can retire independently of each other and of pooled text.
+    pub(crate) fn read_source(&mut self, text: &str) -> Result<Address, ArenaError> {
+        let len = u32::try_from(text.len()).map_err(|_| ArenaError::Full)?;
+        let size = HEAD_BYTES.checked_add(padded(len)).ok_or(ArenaError::Full)?;
+        let chunk = self.alloc_parsed_bytes(size)?;
+        let at = self.write_entry(chunk, 0, len, size, text.as_bytes())?;
+        self.hold_text(at)?;
+        Ok(at)
+    }
+
     /// The whole `TextRef` of `kind` naming the pool entry of `text`, written
     /// once for each kind and entry, with one count of its chunk for the
     /// cell that names it.
@@ -71,6 +76,24 @@ impl ArenaChunks {
     /// What `intern` refuses, and what writing the `TextRef` refuses.
     pub fn built_text_ref(&mut self, kind: KindId, text: &str) -> Result<Address, ArenaError> {
         let entry = self.pool_entry(text)?;
+        self.typed_entry(kind, entry)
+    }
+
+    /// Intern a spelling before a read's leaf escapes. An existing entry
+    /// needs no copy. A miss ends the borrow before growing the pool.
+    pub(super) fn placed_text_ref(&mut self, kind: KindId, text: TextRef) -> Result<Address, ArenaError> {
+        let bytes = self.text_of(text)?;
+        let hash = self.pool_hasher.hash_one(bytes);
+        let entry = if let Some(&at) = self.pool.find(hash, |&at| self.entry_text(at) == Ok(bytes)) {
+            at
+        } else {
+            let spelling = bytes.to_vec();
+            self.insert_entry(hash, &spelling)?
+        };
+        self.typed_entry(kind, entry)
+    }
+
+    fn typed_entry(&mut self, kind: KindId, entry: Address) -> Result<Address, ArenaError> {
         let at = if let Some(&at) = self.built_text_refs.get(&(kind, entry)) {
             at
         } else {
@@ -89,6 +112,10 @@ impl ArenaChunks {
         if let Some(&at) = self.pool.find(hash, |&at| self.entry_text(at).is_ok_and(|entry| entry == text.as_bytes())) {
             return Ok(at);
         }
+        self.insert_entry(hash, text.as_bytes())
+    }
+
+    fn insert_entry(&mut self, hash: u64, text: &[u8]) -> Result<Address, ArenaError> {
         let len = u32::try_from(text.len()).map_err(|_| ArenaError::Full)?;
         let size = HEAD_BYTES.checked_add(padded(len)).ok_or(ArenaError::Full)?;
         let (chunk, byte) = match self.sources {
@@ -103,16 +130,21 @@ impl ArenaChunks {
                 (chunk, 0)
             }
         };
+        let at = self.write_entry(chunk, byte, len, size, text)?;
+        let mut pool = std::mem::take(&mut self.pool);
+        pool.insert_unique(hash, at, |&at| self.pool_hash(at));
+        self.pool = pool;
+        Ok(at)
+    }
+
+    fn write_entry(&mut self, chunk: u32, byte: u32, len: u32, size: u32, text: &[u8]) -> Result<Address, ArenaError> {
         let at = Address::new(chunk, byte).ok_or(ArenaError::Full)?;
         let mem = self.bytes_mem(chunk).ok_or(ArenaError::Full)?;
         // SAFETY: the arena's mutable borrow is held, so no other slice of
         // the chunk is live, and a native call runs no JavaScript.
         let out = unsafe { &mut mem.slice_mut()[byte as usize..(byte + size) as usize] };
         out[..HEAD_BYTES as usize].copy_from_slice(&len.to_le_bytes());
-        out[HEAD_BYTES as usize..(HEAD_BYTES + len) as usize].copy_from_slice(text.as_bytes());
-        let mut pool = std::mem::take(&mut self.pool);
-        pool.insert_unique(hash, at, |&at| self.pool_hash(at));
-        self.pool = pool;
+        out[HEAD_BYTES as usize..(HEAD_BYTES + len) as usize].copy_from_slice(text);
         Ok(at)
     }
 

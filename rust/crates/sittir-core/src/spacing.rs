@@ -25,6 +25,9 @@ use crate::layout_kinds::LayoutKinds;
 
 mod depth;
 
+#[cfg(all(test, feature = "arena"))]
+mod root_backing;
+
 
 /// Per-grammar word-character class. An ASCII table plus a fallback for
 /// `char >= 0x80` (Unicode identifiers). A full regex engine is not needed

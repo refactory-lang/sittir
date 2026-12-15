@@ -69,19 +69,21 @@ const arenaOf = (root: unknown): ReadArena => (root as { $tree: { arena: ReadAre
 const nameOf = (root: any): { $text(): string } => root.statements()[0].name();
 
 describe("a read's text is read through one view of the string chunk its source is in", () => {
-	it("reads a later read's text through the view an earlier read took of the sources chunk they share", async () => {
+	it("reads a later root through its own source even after the earlier root is released", async () => {
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
 		const alpha = rs.parse('fn alpha() {}\n');
 		expect(nameOf(alpha).$text()).toBe('alpha');
 		const beta = rs.parse('fn beta() {}\n');
 		const arena = arenaOf(alpha);
 		const [a, b] = [alpha, beta].map((root) => arena.sourceOf(recordOf(root)!));
-		expect(chunkOf(b!, arena.format)).toBe(chunkOf(a!, arena.format));
-		expect(wordOf(b!, arena.format)).toBeGreaterThan(wordOf(a!, arena.format));
+		expect(chunkOf(b!, arena.format)).not.toBe(chunkOf(a!, arena.format));
+		expect(wordOf(b!, arena.format)).toBe(0);
 		const name = nameOf(beta);
 		const before = calls;
 		expect(name.$text()).toBe('beta');
 		expect(calls - before).toBe(0);
+		rs.release(alpha);
+		expect(name.$text()).toBe('beta');
 	});
 
 	it('reads a source too long for the sources chunk from a chunk of its own', async () => {

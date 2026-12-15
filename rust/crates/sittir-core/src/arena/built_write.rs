@@ -40,6 +40,7 @@ pub struct ParsedWriter<'a> {
     starts: Option<Vec<u32>>,
     /// The `TextRef` chunks the read wrote into, each of which it counts once.
     text_refs: Vec<u32>,
+    open_refs: Option<(u32, Vec<u32>)>,
     /// The pool entry of the read's source, its `TextRef`s' entry.
     source: Option<Address>,
 }
@@ -55,7 +56,7 @@ enum Taken {
 impl<'a> ParsedWriter<'a> {
     /// A writer appending to the chunk `chunks` has open for reads.
     pub fn new(chunks: &'a mut ArenaChunks) -> Self {
-        Self { chunks, spans: Vec::new(), open: None, naming: 0, read: None, unwritten: Vec::new(), starts: None, text_refs: Vec::new(), source: None }
+        Self { chunks, spans: Vec::new(), open: None, naming: 0, read: None, unwritten: Vec::new(), starts: None, text_refs: Vec::new(), open_refs: None, source: None }
     }
 
     /// The addresses the writer's records lie in, one range for each run of
@@ -91,8 +92,8 @@ impl<'a> ParsedWriter<'a> {
         self.chunks
     }
 
-    /// Writes `text` into the engine's open `TextRef` chunk for the read
-    /// (`ArenaChunks::write_text_ref`), and answers its address. The read
+    /// Writes `text` into this read's own `TextRef` chunk
+    /// (`ArenaChunks::append_text_ref`), and answers its address. The read
     /// counts each chunk it writes into once, from its first `TextRef` there,
     /// and its end lists them (`finish`).
     ///
@@ -104,7 +105,7 @@ impl<'a> ParsedWriter<'a> {
         if self.read.is_none() {
             return Err(ArenaError::Unwritable("a TextRef no read counts"));
         }
-        let at = self.chunks.write_text_ref(text)?;
+        let at = self.chunks.append_text_ref(text, &mut self.open_refs)?;
         if self.text_refs.last() != Some(&at.chunk()) {
             self.chunks.hold_text(at)?;
             self.text_refs.push(at.chunk());

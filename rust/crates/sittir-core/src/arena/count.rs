@@ -1182,7 +1182,7 @@ mod tests {
     /// entry, its own side record and its `TextRefs`.
     fn read_with_text_refs(arena: &mut ArenaChunks, text: &str, refs: u32) -> (Address, Address, Vec<Address>) {
         use crate::arena::ParsedWriter;
-        let source = arena.intern(text).expect("a source");
+        let source = arena.read_source(text).expect("a source");
         let mut writer = ParsedWriter::new(arena);
         let read = writer.open_read(source, true).expect("its side record");
         let len = u32::try_from(text.len()).expect("a length");
@@ -1193,13 +1193,17 @@ mod tests {
     }
 
     #[test]
-    fn two_reads_share_one_text_ref_chunk() {
+    fn only_text_refs_of_the_same_read_share_a_chunk() {
         use crate::arena::ChunkKind;
         let mut arena = ArenaChunks::new(shape);
         let (source, read, one) = read_with_text_refs(&mut arena, "alpha", 2);
         let (beta, _, two) = read_with_text_refs(&mut arena, "beta", 1);
-        assert_eq!((one[1].chunk(), two[0].chunk()), (one[0].chunk(), one[0].chunk()), "the second read writes on in the chunk the first left open");
-        assert_eq!(two[0].word(), one[1].word() + 3, "a slice takes three words");
+        assert_eq!(one[1].chunk(), one[0].chunk());
+        assert_eq!(one[1].word(), one[0].word() + 3, "a slice takes three words");
+        assert_eq!(arena.text_refs_len(Some(one[0].chunk())), Some(8), "a tiny private read does not reserve a builder chunk");
+        assert_ne!(one[0].chunk(), two[0].chunk());
+        assert_ne!(source.chunk(), beta.chunk());
+        assert_eq!(two[0].word(), 0);
         assert_eq!(arena.text_ref_at(two[0]), Ok(slice(beta, 0)));
         assert_eq!(arena.text_ref_at(one[1]), Ok(slice(source, 1)));
         let kinds = [0, one[0].chunk(), source.chunk(), read.chunk()].map(|n| arena.chunk_kind(n));
@@ -1210,13 +1214,30 @@ mod tests {
     fn a_full_text_ref_chunk_gives_way_to_a_new_one() {
         let mut arena = ArenaChunks::new(shape);
         let fill = crate::arena::FIRST_CHUNK_WORDS / 3 + 1;
-        let (_, read, written) = read_with_text_refs(&mut arena, "alpha", fill);
+        let source = "a".repeat(crate::arena::FIRST_CHUNK_WORDS as usize * 2);
+        let (_, read, written) = read_with_text_refs(&mut arena, &source, fill);
         let (first, last) = (written[0].chunk(), written[written.len() - 1].chunk());
         assert_ne!(first, last, "the slice past the first chunk's room takes the next");
         assert_eq!(written[written.len() - 1].word(), 0);
         arena.release(Held::Side(read), false).expect("the read's release");
         let freed = arena.take_freed();
         assert!(freed.contains(&first) && freed.contains(&last), "the read counted both: {freed:?}");
+    }
+
+    #[test]
+    fn a_whole_spelling_kept_beside_a_read_does_not_keep_its_source_alive() {
+        let mut arena = ArenaChunks::new(shape);
+        let long = "v".repeat(crate::arena::STRING_CHUNK_BYTES as usize * 4);
+        for _ in 0..3 {
+            let (source, read, placed) = read_with_text_refs(&mut arena, &long, 2);
+            let survivor = arena.built_text_ref(LEAF, "v").expect("an independent spelling");
+            arena.release(Held::Side(read), false).expect("the read's release");
+            assert!(arena.freed(source.chunk()), "the old source must be gone before releasing the survivor");
+            assert!(arena.freed(placed[0].chunk()));
+            assert_eq!(arena.resolve_text(survivor), Ok(b"v".as_slice()));
+            arena.release(Held::Text(survivor), false).expect("the last placement");
+            assert!(arena.freed(survivor.chunk()));
+        }
     }
 
     #[test]
@@ -1279,17 +1300,19 @@ mod tests {
     }
 
     #[test]
-    fn a_released_reads_source_stays_while_another_read_counts_the_text_ref_chunk_it_wrote_into() {
+    fn two_reads_of_equal_bytes_retire_their_backing_independently() {
         use crate::arena::STRING_CHUNK_BYTES;
         let mut arena = ArenaChunks::new(shape);
         let long = "a".repeat(STRING_CHUNK_BYTES as usize + 4);
         let (source, first, written) = read_with_text_refs(&mut arena, &long, 1);
-        let (_, second, _) = read_with_text_refs(&mut arena, "beta", 1);
+        let (other, second, next) = read_with_text_refs(&mut arena, &long, 1);
+        assert_ne!(source, other);
         arena.release(Held::Side(first), false).expect("the first read's release");
-        assert!(!arena.freed(written[0].chunk()) && !arena.freed(source.chunk()), "the second read counts the chunk, which holds the first read's source");
-        assert_eq!(arena.text_ref_at(written[0]), Ok(slice(source, 0)));
-        arena.release(Held::Side(second), false).expect("the second read's release");
         assert!(arena.freed(written[0].chunk()) && arena.freed(source.chunk()));
+        assert!(arena.text_ref_at(written[0]).is_err());
+        assert_eq!(arena.resolve_text(next[0]), Ok(b"a".as_slice()));
+        arena.release(Held::Side(second), false).expect("the second read's release");
+        assert!(arena.freed(next[0].chunk()) && arena.freed(other.chunk()));
     }
 
     #[test]

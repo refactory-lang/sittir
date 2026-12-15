@@ -8,7 +8,7 @@ import { getActiveBackend } from '../../rust/src/backend.ts';
 const fixture = JSON.parse(readFileSync(new URL('../../../rust/crates/sittir-core/src/arena/text-resolution.json', import.meta.url), 'utf8')) as {
 	readonly sources: readonly string[];
 	readonly refs: readonly { readonly source: number; readonly entry: number; readonly at: number; readonly text: string | null }[];
-	readonly words: readonly number[];
+	readonly words: readonly (readonly number[])[];
 };
 
 const backend = getActiveBackend();
@@ -19,14 +19,18 @@ const never = (): never => {
 };
 
 function chunks(): Records['read'] {
-	const refsChunk = chunkOf(fixture.refs[0]!.at, format!);
-	const refs = new Uint32Array(2 ** format!.chunkShift);
-	refs.set(fixture.words);
-	const meta = new Uint8Array(8);
-	new Uint32Array(meta.buffer, 0, 2).set([1, fixture.words.length]);
+	const chunks = [...new Set(fixture.refs.map(({ at }) => chunkOf(at, format!)))];
+	const written = new Map(chunks.map((chunk, index) => {
+		const words = fixture.words[index]!;
+		const refs = new Uint32Array(2 ** format!.chunkShift);
+		refs.set(words);
+		const meta = new Uint8Array(8);
+		new Uint32Array(meta.buffer, 0, 2).set([1, words.length]);
+		return [chunk, { refs, meta }] as const;
+	}));
 	const sources = new Set(fixture.refs.map(({ entry }) => chunkOf(entry, format!)));
 	return (chunk) => {
-		if (chunk === refsChunk) return { refs, meta };
+		if (written.has(chunk)) return written.get(chunk);
 		return sources.has(chunk) ? { meta: new Uint8Array(8) } : undefined;
 	};
 }

@@ -346,7 +346,7 @@ describe('record construction', () => {
 		expect(record.data[record.base + 2]).toBe(0);
 	});
 
-	it("names a parsed leaf placed at another kind by a TextRef of that kind over the read's slice", async () => {
+	it("places a parsed leaf of another kind over the same independent spelling", async () => {
 		using rs = await rust.createEngine();
 		const name = functionItemOf(rs, 'fn f() {}').name();
 		const { arena } = arenaRefOf(rs.build.block())!;
@@ -355,7 +355,8 @@ describe('record construction', () => {
 		const own = arena.leafTextRef(record, 2, 0, holder, site, name.$type);
 		const other = arena.leafTextRef(record, 2, 1, holder, site, TSKindId.Metavariable);
 		expect(other).not.toBe(own);
-		expect(arena.textRefSlice(other)).toEqual({ ...arena.textRefSlice(own), kind: TSKindId.Metavariable });
+		expect(own).toBe(arena.textRef(name.$type, 'f').at);
+		expect(other).toBe(arena.textRef(TSKindId.Metavariable, 'f').at);
 		expect(arena.textOf(other)).toBe('f');
 	});
 
@@ -436,7 +437,7 @@ describe('record construction', () => {
 		expect(keeper.$render()).toBe('[/* c */ a]');
 	});
 
-	it("keeps the read's source a TextRef of another kind names alive after the read's release", async () => {
+	it("keeps a placed spelling of another kind alive after the read's release", async () => {
 		using rs = await rust.createEngine();
 		const root = rs.parse('fn f() {}\n');
 		const name = (root.statements()[0] as unknown as { name(): { readonly $type: number } & Disposable }).name();
@@ -460,7 +461,10 @@ describe('record construction', () => {
 		const record = arena.draft(TSKindId.Arguments, 3);
 		const text = arena.leafTextRef(record, 2, 0, holder, undefined, kind);
 		const cell = decodeCell(arena, arena.words(holder, site[0] + 1)[wordOf(holder, arena.format) + site[0]]!);
-		expect(cell).toMatchObject({ form: 'leaf', kind, text });
+		expect(cell).toMatchObject({ form: 'leaf', kind });
+		if (cell.form !== 'leaf') throw new Error('a read leaf has a spelling');
+		expect(cell.text).not.toBe(text);
+		expect(text).toBe(arena.textRef(kind, arena.textOf(cell.text)).at);
 		const { run, len } = decodeListCell(arena, decodeSideRows(arena, arena.words(holder, 2)[wordOf(holder, arena.format) + 1]!)!.leading!);
 		const words = arena.words(run, len);
 		const own = Array.from({ length: len }, (_, item) => words[wordOf(run, arena.format) + item]!);
@@ -496,6 +500,19 @@ describe('record construction', () => {
 		expect(String(rs.render(built))).toBe('fn // own\nf() {}');
 		const rebuilt = arena.rebuiltFromParsed(built, coordinateIndex({ $node: holder } as never, arena.format.nodeId), span, own);
 		expect(String(rs.render(rebuilt as never))).toBe('// own\nfn f() {}');
+	});
+
+	it("retains a different site's comment when rebuilding with the same spelling", async () => {
+		using rs = await rust.createEngine();
+		const item = functionItemOf(rs, '// own\nfn f() {}');
+		const { arena } = arenaRefOf(rs.build.block())!;
+		const { $node: holder, $span: span } = coordinateOf(item as never) as unknown as { readonly $node: number; readonly $span: { readonly start: number; readonly end: number } };
+		const { $site: site } = coordinateOf(item.name() as never) as unknown as { readonly $site: readonly [number, number] };
+		nameOwnNode(arena, holder, site);
+		const other = functionItemOf(rs, 'fn /* other */ f() {}').name();
+		const built = rs.build.functionItem({ name: other, parameters: rs.build.parameters(), body: rs.build.block() });
+		const rebuilt = arena.rebuiltFromParsed(built, coordinateIndex({ $node: holder } as never, arena.format.nodeId), span, true);
+		expect(String(rs.render(rebuilt as never))).toBe('// own\nfn /* other */ f() {}');
 	});
 
 	it('keeps the $type of a type name it places, as object storage does', () => {

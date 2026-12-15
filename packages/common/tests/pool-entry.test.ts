@@ -15,13 +15,13 @@ const REGIONS = [{ start: 10, end: 12 }];
 
 const regionsOf = (root: any) => root.$errors.map((region: { span: unknown }) => region.span);
 
-describe('two reads of one text share its pool entry and nothing else', () => {
-	it('names one source entry for both reads, and a read of its own for each', async () => {
+describe('two reads of equal text have independent sources', () => {
+	it('names a private source entry and read for each root', async () => {
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
 		const one = rs.parse(MALFORMED);
 		const other = rs.parse(MALFORMED);
 		const arena = arenaOf(one);
-		expect(arena.sourceOf(recordOf(one)!)).toBe(arena.sourceOf(recordOf(other)!));
+		expect(arena.sourceOf(recordOf(one)!)).not.toBe(arena.sourceOf(recordOf(other)!));
 		expect(arena.readOf(recordOf(one)!)).not.toBe(arena.readOf(recordOf(other)!));
 	});
 

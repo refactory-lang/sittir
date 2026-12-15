@@ -15,10 +15,9 @@ type Records = ConstructorParameters<typeof Arena>[0];
 const noRead = (): never => {
 	throw new Error('no read wrote into this arena');
 };
-const NO_READS: Pick<Records, 'read' | 'parse' | 'unitSpan' | 'query' | 'snapshotLayouts' | 'slotLayouts' | 'slotSeparator' | 'isEmpty'> = {
+const NO_READS: Pick<Records, 'read' | 'parse' | 'query' | 'snapshotLayouts' | 'slotLayouts' | 'slotSeparator' | 'isEmpty'> = {
 	read: () => undefined,
 	parse: noRead,
-	unitSpan: noRead,
 	query: { descendants: noRead, planHolds: noRead },
 	snapshotLayouts: noRead,
 	slotLayouts: noRead,
