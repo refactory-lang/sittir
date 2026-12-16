@@ -65,3 +65,13 @@ describe("go's function literal is a declaration too, by its alias", () => {
 		expect(portable.is.declaration!.function_expression!(literal)).toBe(true);
 	});
 });
+
+describe.each(Object.entries(engines))('a value no path claims, in %s storage', (_, engine) => {
+	it('reads as its node, which builds back as it is', async () => {
+		const runtime = await portableRuntime(engine);
+		const declaration = [...engine.parse('package p\nimport (\n\t"a"\n)\n').$query().$descendants.ofType(engine.kinds.ImportDeclaration)][0]!;
+		const read = runtime.read(declaration) as { readonly content?: { readonly $type?: number } };
+		expect(read.content?.$type).toBe(engine.kinds.ImportSpecListGroup);
+		expect(withoutSpace(String(engine.render(runtime.build(read as never) as never)))).toBe(withoutSpace(String(declaration)));
+	});
+});

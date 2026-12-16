@@ -18,7 +18,7 @@ describe('the reserved set in effect at a position', () => {
 		const refusal = `'${value}' is a reserved word`;
 		expect(() => ts.build.object([value] as never)).toThrow(`Object.properties: ${refusal}`);
 		expect(() => ts.build.objectPattern([value] as never)).toThrow(`ObjectPattern.properties: ${refusal}`);
-		expect(() => ts.build.objectAssignmentPattern({ left: value, right: 'a' } as never)).toThrow(`ObjectAssignmentPattern.left: ${refusal}`);
+		expect(() => ts.build.objectAssignmentPattern({ name: value, default: 'a' } as never)).toThrow(`ObjectAssignmentPattern.name: ${refusal}`);
 	});
 
 	it.each(['x = { export, a };', '({ new } = o);', 'const { export } = o;', 'function f({ new = 1 }) {}'])('parses %s with an error', (src) => {

@@ -6994,7 +6994,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "left"
+			"name": "name"
 		},
 		{
 			"kind": "seam",
@@ -7010,7 +7010,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "right",
+			"name": "default",
 			"join": {
 				"previous": false,
 				"next": true

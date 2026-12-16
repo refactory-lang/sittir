@@ -96,6 +96,7 @@ export const build: PortableBuildTable = {
 		identifier: 'text',
 		ifExpression: 'config',
 		implItem: 'config',
+		'implItem.negativeClause': 'config',
 		'implItem.positiveClause': 'config',
 		indexExpression: 'config',
 		innerAttributeItem: 'forwarded',
@@ -3534,23 +3535,6 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'trait',
-							steps: [
-								{
-									key: 'trait',
-									optional: true
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [212, 'trait'],
-									kinds: [379, 380]
-								}
-							],
-							reads: [380]
-						},
-						{
 							name: 'type',
 							steps: [
 								{
@@ -3714,11 +3698,44 @@ export const build: PortableBuildTable = {
 									}
 								}
 							]
+						},
+						{
+							name: 'implements',
+							steps: [
+								{
+									key: 'trait',
+									builder: 'implItem.negativeClause',
+									optional: true,
+									mounted: {
+										call: 'keyed',
+										key: 'trait',
+										seats: 'direct'
+									},
+									kinds: [380]
+								},
+								{
+									key: 'trait'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [380, 'trait'],
+									kinds: [1, 243, 262],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
 						}
 					],
 					owners: [
 						[0, 1, 2, 3, 4],
-						[0, 2, 3, 4, 5]
+						[0, 1, 2, 3, 5]
 					],
 					presets: [],
 					flags: {
@@ -3733,6 +3750,24 @@ export const build: PortableBuildTable = {
 									],
 									kind: 370,
 									presence: true
+								}
+							]
+						},
+						negative: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'trait',
+											optional: true,
+											builder: 'implItem.negativeClause',
+											mounted: {
+												call: 'keyed',
+												key: 'trait',
+												seats: 'direct'
+											}
+										}
+									]
 								}
 							]
 						}

@@ -395,7 +395,6 @@ describe('the portable build table', () => {
 			'portable-integer-partial literal.number.integer.binary',
 			'portable-integer-partial literal.number.integer.hex',
 			'portable-integer-partial literal.number.integer.octal',
-			'portable-kind-unclaimed declaration.extension.trait',
 			'portable-narrowing-intersected pattern.expression.call.construct.type'
 		],
 		typescript: ['portable-kind-unclaimed clause.extends.types', 'portable-kind-unclaimed expression.instantiation.function']

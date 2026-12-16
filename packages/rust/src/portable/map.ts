@@ -33999,7 +33999,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.constant.public.internal': never;
 		readonly 'declaration.constant.public.parent': never;
 		readonly 'declaration.constant.public.restricted': never;
-		readonly 'declaration.extension': 'unsafe';
+		readonly 'declaration.extension': 'negative' | 'unsafe';
 		readonly 'declaration.function': 'async' | 'const' | 'default' | 'unsafe';
 		readonly 'declaration.function.private': 'async' | 'const' | 'default' | 'unsafe';
 		readonly 'declaration.function.public': 'async' | 'const' | 'default' | 'unsafe';

@@ -10706,20 +10706,6 @@
           ]
         },
         {
-          "name": "trait",
-          "route": "slot",
-          "slot": "trait",
-          "except": [
-            "impl_item_positive_clause"
-          ],
-          "path": [
-            {
-              "owner": "impl_item",
-              "slot": "trait"
-            }
-          ]
-        },
-        {
           "name": "type",
           "route": "slot",
           "slot": "type",
@@ -10753,6 +10739,18 @@
           ]
         },
         {
+          "name": "negative",
+          "route": "kind",
+          "kind": "impl_item_negative_clause",
+          "path": [
+            {
+              "owner": "impl_item",
+              "slot": "trait"
+            }
+          ],
+          "flag": true
+        },
+        {
           "name": "implements",
           "route": "nested",
           "via": [
@@ -10773,6 +10771,31 @@
             },
             {
               "owner": "impl_item_positive_clause",
+              "slot": "trait"
+            }
+          ]
+        },
+        {
+          "name": "implements",
+          "route": "nested",
+          "via": [
+            {
+              "field": "trait",
+              "kind": "impl_item_negative_clause",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "impl_item_negative_clause",
+          "slot": "trait",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "impl_item",
+              "slot": "trait"
+            },
+            {
+              "owner": "impl_item_negative_clause",
               "slot": "trait"
             }
           ]

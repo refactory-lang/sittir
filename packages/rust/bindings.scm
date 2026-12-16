@@ -52,6 +52,8 @@
 ((signature_method_declaration (parameters (_)? @_list)) @declaration.member.method.signature.static (#not-kind-eq? @_list "parameters_elements_receiver"))
 (impl_item) @declaration.impl
 (impl_item trait: (impl_item_positive_clause trait: (_) @implements))
+(impl_item trait: (impl_item_negative_clause) @negative)
+(impl_item trait: (impl_item_negative_clause trait: (_) @implements))
 (trait_item) @declaration.type.interface.trait
 (trait_item bounds: (trait_bounds bounds: (_) @extends))
 (trait_item (declaration_list (function_item) @declaration.member.method))

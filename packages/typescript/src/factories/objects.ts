@@ -3333,12 +3333,12 @@ export function objectAssignmentPattern$with$default(this: WithMembers, ...args:
 }
 
 export function buildObjectAssignmentPattern<
-	LeftSlot extends T.ObjectAssignmentPattern.Config['left'],
-	RightSlot extends T.ObjectAssignmentPattern.Config['right']
+	NameSlot extends T.ObjectAssignmentPattern.Config['name'],
+	DefaultSlot extends T.ObjectAssignmentPattern.Config['default']
 >(
 	config: RefusingConfig<
 		T.ObjectAssignmentPattern.Config,
-		{ left: LeftSlot; right: RightSlot },
+		{ name: NameSlot; default: DefaultSlot },
 		T.ObjectAssignmentPattern
 	>
 ): T.ObjectAssignmentPattern.Bound;
@@ -3346,18 +3346,18 @@ export function buildObjectAssignmentPattern(
 	config: T.ObjectAssignmentPattern.Config
 ): T.ObjectAssignmentPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.ObjectAssignmentPattern, [config]);
-	const _left = config.left;
-	const _right = kindIdStorage<NonNullable<T.ObjectAssignmentPattern['_right']>>(config.right);
+	const _name = config.name;
+	const _default = kindIdStorage<NonNullable<T.ObjectAssignmentPattern['_default']>>(config.default);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'object_assignment_pattern', { left: _left, right: _right });
+	if (handle !== undefined) admitChildren(handle, 'object_assignment_pattern', { name: _name, default: _default });
 	const node = {
 		$type: TSKindId.ObjectAssignmentPattern as const,
-		_left,
-		_right,
+		_name,
+		_default,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		left: objectObjectAssignmentPattern$left,
-		right: objectObjectAssignmentPattern$right,
+		name: objectObjectAssignmentPattern$name,
+		default: objectObjectAssignmentPattern$default,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -3371,8 +3371,8 @@ export function buildObjectAssignmentPattern(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		left: objectObjectAssignmentPattern$with$left,
-		right: objectObjectAssignmentPattern$with$right,
+		name: objectObjectAssignmentPattern$with$name,
+		default: objectObjectAssignmentPattern$with$default,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -3383,28 +3383,28 @@ function buildObjectAssignmentPattern$with(node: Held, setter: string, args: rea
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.ObjectAssignmentPattern.Config;
 	switch (setter) {
-		case 'left':
+		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>) =>
-				rebuilt(node, handle, () => buildObjectAssignmentPattern({ ...config, left: value }))
+				rebuilt(node, handle, () => buildObjectAssignmentPattern({ ...config, name: value }))
 			);
-		case 'right':
-			return applySetter(args, (value: Admit<NonNullable<T.ObjectAssignmentPattern.Config>['right']>) =>
-				rebuilt(node, handle, () => buildObjectAssignmentPattern({ ...config, right: value }))
+		case 'default':
+			return applySetter(args, (value: Admit<NonNullable<T.ObjectAssignmentPattern.Config>['default']>) =>
+				rebuilt(node, handle, () => buildObjectAssignmentPattern({ ...config, default: value }))
 			);
 	}
 	throw new Error(`object_assignment_pattern has no $with.${setter}`);
 }
-export function objectObjectAssignmentPattern$left(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_left');
+export function objectObjectAssignmentPattern$name(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_name');
 }
-export function objectObjectAssignmentPattern$right(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_right');
+export function objectObjectAssignmentPattern$default(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_default');
 }
-export function objectObjectAssignmentPattern$with$left(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'left', args);
+export function objectObjectAssignmentPattern$with$name(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'name', args);
 }
-export function objectObjectAssignmentPattern$with$right(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'right', args);
+export function objectObjectAssignmentPattern$with$default(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'default', args);
 }
 
 export function buildArray(): T.EmptyArray;

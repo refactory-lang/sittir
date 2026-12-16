@@ -11711,22 +11711,22 @@
         {
           "name": "name",
           "route": "slot",
-          "slot": "left",
+          "slot": "name",
           "path": [
             {
               "owner": "object_assignment_pattern",
-              "slot": "left"
+              "slot": "name"
             }
           ]
         },
         {
           "name": "default",
           "route": "slot",
-          "slot": "right",
+          "slot": "default",
           "path": [
             {
               "owner": "object_assignment_pattern",
-              "slot": "right"
+              "slot": "default"
             }
           ]
         }

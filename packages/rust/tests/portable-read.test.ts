@@ -86,11 +86,6 @@ describe('the portable read', () => {
 		expect(roundTrip(source)).toBe(rendered);
 	});
 
-	it('reads a value no path claims as its node, which builds back as it is', () => {
-		const statement = statementsOf('impl !Send for S {}')[0]!;
-		expect((runtime.read(statement) as Read).trait).toBe((statement as unknown as { trait(): unknown }).trait());
-		expect(roundTrip('impl !Send for S {}')).toBe('impl !Send for S {}\n');
-	});
 
 	it('reads a raw string as its path with its content, and builds it back with the shortest hash run its content fits', () => {
 		expect(readFirst('r"x";')).toEqual({ $path: 'literal.string.raw', $value: 'x' });

@@ -3191,22 +3191,6 @@
   {
     "scope": "grammar",
     "grammar": "typescript",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "pattern.object.assignment.default: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "pattern.object.assignment.name: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
     "code": "portable-kind-unclaimed",
     "severity": "error",
     "canProceed": false,
@@ -5023,14 +5007,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "file: shebang has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "pattern.object.assignment: name has no exact set"
   },
   {
     "scope": "grammar",

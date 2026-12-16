@@ -227,8 +227,8 @@ export const querySlots: QuerySlots = Object.freeze({
 		['default', 1, undefined, '_default']
 	],
 	239: [
-		['left', 0, undefined, '_left'],
-		['right', 1, undefined, '_right']
+		['name', 0, undefined, '_name'],
+		['default', 1, undefined, '_default']
 	],
 	240: [['elements', 0, undefined, '_elements']],
 	241: [['elements', 0, undefined, '_elements']],
@@ -1527,18 +1527,18 @@ export const structure: StructureTable = Object.freeze({
 	239: {
 		kind: 'object_assignment_pattern',
 		required: [
-			['_left', 'left'],
-			['_right', 'right']
+			['_name', 'name'],
+			['_default', 'default']
 		],
 		single: [
-			['_left', 'ObjectAssignmentPattern.left'],
-			['_right', 'ObjectAssignmentPattern.right']
+			['_name', 'ObjectAssignmentPattern.name'],
+			['_default', 'ObjectAssignmentPattern.default']
 		],
 		nodeOnly: [
-			['_left', 'ObjectAssignmentPattern.left', 'buildIdentifier(\u2026)', [1, 237, 241]],
-			['_right', 'ObjectAssignmentPattern.right', 'a built Expression', [233]]
+			['_name', 'ObjectAssignmentPattern.name', 'buildIdentifier(\u2026)', [1, 237, 241]],
+			['_default', 'ObjectAssignmentPattern.default', 'a built Expression', [233]]
 		],
-		config: ['left', 'right']
+		config: ['name', 'default']
 	},
 	240: {
 		kind: 'array',

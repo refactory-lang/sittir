@@ -35868,13 +35868,14 @@ export const build: PortableBuildTable = {
 							name: 'name',
 							steps: [
 								{
-									key: 'left'
+									key: 'name'
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
-									at: [239, 'left'],
+									at: [239, 'name'],
 									kinds: [1, 237, 241],
 									leaf: 'identifier',
 									texts: [1],
@@ -35890,13 +35891,14 @@ export const build: PortableBuildTable = {
 							name: 'default',
 							steps: [
 								{
-									key: 'right'
+									key: 'default'
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
-									at: [239, 'right'],
+									at: [239, 'default'],
 									kinds: [
 										1, 105, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 232, 233, 234, 235, 236, 240,
 										243, 246, 248, 250, 254, 255, 256, 257, 258, 260, 262, 266, 267, 268, 269, 271, 272, 274, 275, 276,

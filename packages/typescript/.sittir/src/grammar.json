@@ -4032,7 +4032,7 @@
       "members": [
         {
           "type": "FIELD",
-          "name": "left",
+          "name": "name",
           "content": {
             "type": "RESERVED",
             "content": {
@@ -4256,6 +4256,9 @@
               ]
             },
             "context_name": "global"
+          },
+          "annotations": {
+            "fieldSource": "override"
           }
         },
         {
@@ -4264,10 +4267,13 @@
         },
         {
           "type": "FIELD",
-          "name": "right",
+          "name": "default",
           "content": {
             "type": "SYMBOL",
             "name": "expression"
+          },
+          "annotations": {
+            "fieldSource": "override"
           }
         }
       ]

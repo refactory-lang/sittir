@@ -69,7 +69,7 @@ export const records = {
 	ObjectNode: { words: 3, properties: { word: 2, run: true } },
 	ObjectPatternNode: { words: 3, properties: { word: 2, run: true } },
 	AssignmentPatternNode: { words: 4, name: { word: 2 }, default: { word: 3 } },
-	ObjectAssignmentPatternNode: { words: 4, left: { word: 2 }, right: { word: 3 } },
+	ObjectAssignmentPatternNode: { words: 4, name: { word: 2 }, default: { word: 3 } },
 	ArrayNode: { words: 3, elements: { word: 2, run: true } },
 	ArrayPatternNode: { words: 3, elements: { word: 2, run: true } },
 	ClassNode: {

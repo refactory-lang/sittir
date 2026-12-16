@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "bbed6cbd07a2ea2dc07b679eb2223958ed0f4c9d0c297800a4205eb207b20464";
+export const hash = "d6f33a1c31b1f435bc0c0923d6f13088ba7ef3174b8d855c032093735a44b681";
 
 export const renames = {
 	program: "file",
@@ -155,6 +155,7 @@ export default grammar(
 			nested_identifier: [{ "0": field("qualifier"), "2": field("name") }, { ".": merge("qualified_identifier", ["nested_identifier", "nested_type_identifier"]) }],
 			nested_type_identifier: { "0": field("qualifier") },
 			new_expression: { "1": field("callee") },
+			object_assignment_pattern: [{ "0/left:": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) }, { "0": field("name"), "2": field("default") }],
 			optional_parameter: { "1": field("optional") },
 			parenthesized_expression_typed: { "1/0": field("expression") },
 			program: { "0/0": field("shebang") },
@@ -175,7 +176,6 @@ export default grammar(
 			primary_expression: { ".": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) },
 			object: { "1/properties:/0/0/0": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }), "1/properties:/0/1/0/1/0": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) },
 			object_pattern: { "1/properties:/0/0/0": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }), "1/properties:/0/1/0/1/0": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) },
-			object_assignment_pattern: { "0/left:": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) },
 			_lhs_expression: { ".": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) },
 			_augmented_assignment_lhs: { ".": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) },
 			_property_name: { ".": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) },

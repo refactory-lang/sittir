@@ -897,8 +897,7 @@ export default grammar(enrich(base), wire({
 			'_pattern',
 			'impl_item',
 			'reference_expression'
-		],
-		'portable-kind-unclaimed': ['impl_item_negative_clause']
+		]
 	},
 	rules: {
 		_pattern: reauthored('alias-shape', ($) => choice($._pattern_no_top_alt, $.or_pattern)),

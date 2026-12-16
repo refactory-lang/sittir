@@ -4213,25 +4213,25 @@ export function coerceToAssignmentPattern(
 	});
 }
 
-export function resolveObjectAssignmentPattern_left(
-	value: T.ObjectAssignmentPattern.LooseConfig['left']
-): Admit<T.ObjectAssignmentPattern['_left']> {
+export function resolveObjectAssignmentPattern_name(
+	value: T.ObjectAssignmentPattern.LooseConfig['name']
+): Admit<T.ObjectAssignmentPattern['_name']> {
 	return _resolveOne<T.Identifier | T.ObjectPattern | T.ArrayPattern>(
 		value,
 		_K3,
 		_super_destructuring_pattern,
 		undefined,
 		_S1,
-		'ObjectAssignmentPattern.left'
+		'ObjectAssignmentPattern.name'
 	);
 }
 
-export function resolveObjectAssignmentPattern_right(
-	value: T.ObjectAssignmentPattern.LooseConfig['right']
-): Admit<T.ObjectAssignmentPattern['_right']> {
+export function resolveObjectAssignmentPattern_default(
+	value: T.ObjectAssignmentPattern.LooseConfig['default']
+): Admit<T.ObjectAssignmentPattern['_default']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Expression>(value, _K7, _K19, undefined, _S2, 'ObjectAssignmentPattern.right')
+			_resolveOne<T.Expression>(value, _K7, _K19, undefined, _S2, 'ObjectAssignmentPattern.default')
 		),
 		[]
 	);
@@ -4247,8 +4247,8 @@ export function coerceToObjectAssignmentPattern(
 		return input as unknown as ReturnType<typeof F.buildObjectAssignmentPattern>;
 	currentHandle()?.admit?.(TSKindId.ObjectAssignmentPattern, [input]);
 	return F.buildObjectAssignmentPattern({
-		left: resolveObjectAssignmentPattern_left(input.left),
-		right: resolveObjectAssignmentPattern_right(input.right)
+		name: resolveObjectAssignmentPattern_name(input.name),
+		default: resolveObjectAssignmentPattern_default(input.default)
 	});
 }
 
@@ -14024,7 +14024,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		object: ['properties'],
 		object_pattern: ['properties'],
 		assignment_pattern: ['name', 'default'],
-		object_assignment_pattern: ['left', 'right'],
+		object_assignment_pattern: ['name', 'default'],
 		array: ['elements'],
 		array_pattern: ['elements'],
 		class: ['attributes', 'name', 'typeParameters', 'heritage', 'body'],

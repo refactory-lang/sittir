@@ -9582,7 +9582,10 @@ export const queryFlags: QueryFlags = Object.freeze({
 	},
 	[TSKindId.FunctionTypeFnForm]: { unsafe: { op: 'present', slots: { '385': 1 } } },
 	[TSKindId.GenBlock]: { move: { op: 'present', slots: { '308': 0 } } },
-	[TSKindId.ImplItem]: { unsafe: { op: 'present', slots: { '212': 0 } } },
+	[TSKindId.ImplItem]: {
+		unsafe: { op: 'present', slots: { '212': 0 } },
+		negative: { op: 'is', types: [380], slots: { '212': 2 } }
+	},
 	[TSKindId.LetDeclaration]: { mutable: { op: 'present', slots: { '222': 0 } } },
 	[TSKindId.MethodDeclaration]: {
 		default: { op: 'present', slots: { '488': 1 } },
@@ -9635,6 +9638,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			const: { types: [], kinds: [208, 209] },
 			default: { types: [], kinds: [208, 209] },
 			mutable: { types: [], kinds: [206, 222] },
+			negative: { types: [], kinds: [212] },
 			static: { types: [206], kinds: [] },
 			unsafe: { types: [], kinds: [208, 209, 212, 213, 395, 396] }
 		}
@@ -9653,6 +9657,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			const: { types: [], kinds: [208, 209] },
 			default: { types: [], kinds: [208, 209] },
 			mutable: { types: [], kinds: [206, 222] },
+			negative: { types: [], kinds: [212] },
 			static: { types: [206], kinds: [] },
 			unsafe: { types: [], kinds: [208, 209, 212, 213, 395, 396] }
 		}
@@ -10181,6 +10186,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			const: { types: [], kinds: [208, 209] },
 			default: { types: [], kinds: [208, 209] },
 			mutable: { types: [], kinds: [206, 222] },
+			negative: { types: [], kinds: [212] },
 			static: { types: [206], kinds: [] },
 			unsafe: { types: [], kinds: [208, 209, 212, 213, 395, 396] }
 		},
@@ -10495,6 +10501,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			const: { types: [], kinds: [488, 490] },
 			default: { types: [], kinds: [488, 490] },
 			mutable: { types: [], kinds: [206, 222] },
+			negative: { types: [], kinds: [212] },
 			static: { types: [206], kinds: [488, 490] },
 			unsafe: { types: [], kinds: [212, 213, 395, 396, 488, 490] }
 		}
@@ -10506,6 +10513,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			const: { types: [], kinds: [209, 488] },
 			default: { types: [], kinds: [209, 488] },
 			mutable: { types: [], kinds: [206, 222] },
+			negative: { types: [], kinds: [212] },
 			static: { types: [206], kinds: [488] },
 			unsafe: { types: [], kinds: [209, 212, 213, 395, 396, 488] }
 		}
@@ -10589,7 +10597,7 @@ declare module '../types.js' {
 		readonly __flags__?: 'move';
 	}
 	interface ImplItem {
-		readonly __flags__?: 'unsafe';
+		readonly __flags__?: 'unsafe' | 'negative';
 	}
 	interface LetDeclaration {
 		readonly __flags__?: 'mutable';
@@ -10638,7 +10646,7 @@ declare module '../types.js' {
 	}
 	interface SourceFile {
 		readonly __slotFlags__?: {
-			readonly statements: 'async' | 'byReference' | 'const' | 'default' | 'mutable' | 'static' | 'unsafe';
+			readonly statements: 'async' | 'byReference' | 'const' | 'default' | 'mutable' | 'negative' | 'static' | 'unsafe';
 		};
 	}
 	interface ExpressionStatement {
@@ -10649,7 +10657,15 @@ declare module '../types.js' {
 	}
 	interface DeclarationList {
 		readonly __slotFlags__?: {
-			readonly declarations: 'async' | 'byReference' | 'const' | 'default' | 'mutable' | 'static' | 'unsafe';
+			readonly declarations:
+				| 'async'
+				| 'byReference'
+				| 'const'
+				| 'default'
+				| 'mutable'
+				| 'negative'
+				| 'static'
+				| 'unsafe';
 		};
 	}
 	interface EnumVariant {
@@ -10868,7 +10884,7 @@ declare module '../types.js' {
 	}
 	interface Block {
 		readonly __slotFlags__?: {
-			readonly statements: 'async' | 'byReference' | 'const' | 'default' | 'mutable' | 'static' | 'unsafe';
+			readonly statements: 'async' | 'byReference' | 'const' | 'default' | 'mutable' | 'negative' | 'static' | 'unsafe';
 			readonly trailingExpression: 'async' | 'byte' | 'exclusive' | 'move' | 'raw' | 'static' | 'writable';
 		};
 	}
@@ -11019,12 +11035,28 @@ declare module '../types.js' {
 	}
 	interface TraitInterfaceDeclarationBody {
 		readonly __slotFlags__?: {
-			readonly declarations: 'async' | 'byReference' | 'const' | 'default' | 'mutable' | 'static' | 'unsafe';
+			readonly declarations:
+				| 'async'
+				| 'byReference'
+				| 'const'
+				| 'default'
+				| 'mutable'
+				| 'negative'
+				| 'static'
+				| 'unsafe';
 		};
 	}
 	interface ExtensionDeclarationBody {
 		readonly __slotFlags__?: {
-			readonly declarations: 'async' | 'byReference' | 'const' | 'default' | 'mutable' | 'static' | 'unsafe';
+			readonly declarations:
+				| 'async'
+				| 'byReference'
+				| 'const'
+				| 'default'
+				| 'mutable'
+				| 'negative'
+				| 'static'
+				| 'unsafe';
 		};
 	}
 	interface ReceiverParameterDeclaration {

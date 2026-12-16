@@ -2658,8 +2658,8 @@ export function wrapObjectAssignmentPattern(
 		...data,
 		$type: TSKindId.ObjectAssignmentPattern as const,
 		$with: undefined as unknown as object,
-		left: O.objectObjectAssignmentPattern$left,
-		right: O.objectObjectAssignmentPattern$right,
+		name: O.objectObjectAssignmentPattern$name,
+		default: O.objectObjectAssignmentPattern$default,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -2677,8 +2677,8 @@ export function wrapObjectAssignmentPattern(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		left: O.objectObjectAssignmentPattern$with$left,
-		right: O.objectObjectAssignmentPattern$with$right,
+		name: O.objectObjectAssignmentPattern$with$name,
+		default: O.objectObjectAssignmentPattern$with$default,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -2689,20 +2689,20 @@ function wrapObjectAssignmentPattern$with(node: Held, setter: string, args: read
 	const data = node[INPUT] as T.ObjectAssignmentPattern;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'left':
-			return applySetter(args, (v: NonNullable<T.ObjectAssignmentPattern['_left']>) =>
+		case 'name':
+			return applySetter(args, (v: NonNullable<T.ObjectAssignmentPattern['_name']>) =>
 				rebuilt(node, handle, () =>
 					wrapObjectAssignmentPattern(
-						{ ...$edited(data), _left: admitSlot(handle, TSKindId.ObjectAssignmentPattern, 'left', v) },
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.ObjectAssignmentPattern, 'name', v) },
 						tree
 					)
 				)
 			);
-		case 'right':
-			return applySetter(args, (v: NonNullable<T.ObjectAssignmentPattern['_right']>) =>
+		case 'default':
+			return applySetter(args, (v: NonNullable<T.ObjectAssignmentPattern['_default']>) =>
 				rebuilt(node, handle, () =>
 					wrapObjectAssignmentPattern(
-						{ ...$edited(data), _right: admitSlot(handle, TSKindId.ObjectAssignmentPattern, 'right', v) },
+						{ ...$edited(data), _default: admitSlot(handle, TSKindId.ObjectAssignmentPattern, 'default', v) },
 						tree
 					)
 				)
@@ -20604,10 +20604,10 @@ function viewAssignmentPattern(data: RecordPosition, tree: TreeHandle): T.Assign
 	return node as unknown as T.AssignmentPattern.Parsed;
 }
 
-function viewObjectAssignmentPattern$left(this: RecordHandle) {
+function viewObjectAssignmentPattern$name(this: RecordHandle) {
 	return viewSlot<T.Identifier | T.ObjectPattern | T.ArrayPattern>(this, 2);
 }
-function viewObjectAssignmentPattern$right(this: RecordHandle) {
+function viewObjectAssignmentPattern$default(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 3);
 }
 function viewObjectAssignmentPattern(data: RecordPosition, tree: TreeHandle): T.ObjectAssignmentPattern.Parsed {
@@ -20618,8 +20618,8 @@ function viewObjectAssignmentPattern(data: RecordPosition, tree: TreeHandle): T.
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		left: viewObjectAssignmentPattern$left,
-		right: viewObjectAssignmentPattern$right,
+		name: viewObjectAssignmentPattern$name,
+		default: viewObjectAssignmentPattern$default,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -20631,7 +20631,7 @@ function viewObjectAssignmentPattern(data: RecordPosition, tree: TreeHandle): T.
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { left: $with$left, right: $with$right, [RECEIVER]: node };
+	node.$with = { name: $with$name, default: $with$default, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ObjectAssignmentPattern.Parsed;
 }

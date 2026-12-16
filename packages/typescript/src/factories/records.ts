@@ -4250,12 +4250,12 @@ function withAssignmentPattern(node: object, setter: string, args: readonly unkn
 }
 
 export function buildObjectAssignmentPattern<
-	LeftSlot extends T.ObjectAssignmentPattern.Config['left'],
-	RightSlot extends T.ObjectAssignmentPattern.Config['right']
+	NameSlot extends T.ObjectAssignmentPattern.Config['name'],
+	DefaultSlot extends T.ObjectAssignmentPattern.Config['default']
 >(
 	config: RefusingConfig<
 		T.ObjectAssignmentPattern.Config,
-		{ left: LeftSlot; right: RightSlot },
+		{ name: NameSlot; default: DefaultSlot },
 		T.ObjectAssignmentPattern
 	>
 ): T.ObjectAssignmentPattern.Bound;
@@ -4263,16 +4263,16 @@ export function buildObjectAssignmentPattern(
 	config: T.ObjectAssignmentPattern.Config
 ): T.ObjectAssignmentPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.ObjectAssignmentPattern, [config]);
-	const _left = config.left;
-	const _right = kindIdStorage<NonNullable<T.ObjectAssignmentPattern['_right']>>(config.right);
+	const _name = config.name;
+	const _default = kindIdStorage<NonNullable<T.ObjectAssignmentPattern['_default']>>(config.default);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'object_assignment_pattern', { left: _left, right: _right });
+	if (handle !== undefined) admitChildren(handle, 'object_assignment_pattern', { name: _name, default: _default });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ObjectAssignmentPattern as const, { _left, _right });
+	handle?.verifyStored?.(TSKindId.ObjectAssignmentPattern as const, { _name, _default });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ObjectAssignmentPattern as const);
-		storeCell(arena, record, 2, _left);
-		storeCell(arena, record, 3, _right);
+		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _default);
 		const node = arena.view(record);
 		return node as unknown as T.ObjectAssignmentPattern.Bound;
 	});
@@ -4283,16 +4283,16 @@ function buildObjectAssignmentPattern$patch(
 	config: T.ObjectAssignmentPattern.Config
 ): T.ObjectAssignmentPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.ObjectAssignmentPattern, [config]);
-	const _left = config.left;
-	const _right = kindIdStorage<NonNullable<T.ObjectAssignmentPattern['_right']>>(config.right);
+	const _name = config.name;
+	const _default = kindIdStorage<NonNullable<T.ObjectAssignmentPattern['_default']>>(config.default);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'object_assignment_pattern', { left: _left, right: _right });
+	if (handle !== undefined) admitChildren(handle, 'object_assignment_pattern', { name: _name, default: _default });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ObjectAssignmentPattern as const, { _left, _right });
+	handle?.verifyStored?.(TSKindId.ObjectAssignmentPattern as const, { _name, _default });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ObjectAssignmentPattern as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, carriedSlot(source, 'right', _right));
+		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, carriedSlot(source, 'default', _default));
 		const node = arena.view(record);
 		return node as unknown as T.ObjectAssignmentPattern.Bound;
 	});
@@ -4300,14 +4300,14 @@ function buildObjectAssignmentPattern$patch(
 function buildObjectAssignmentPattern$set(
 	source: object,
 	...[slot, input]:
-		| ['left', Partial<T.ObjectAssignmentPattern.Config>]
-		| ['right', Partial<T.ObjectAssignmentPattern.Config>]
+		| ['name', Partial<T.ObjectAssignmentPattern.Config>]
+		| ['default', Partial<T.ObjectAssignmentPattern.Config>]
 ): T.ObjectAssignmentPattern.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'left':
-			case 'right':
+			case 'name':
+			case 'default':
 				return buildObjectAssignmentPattern$patch(source, {
 					...(inputs.config as T.ObjectAssignmentPattern.Config),
 					...input
@@ -4315,28 +4315,28 @@ function buildObjectAssignmentPattern$set(
 		}
 	}
 	switch (slot) {
-		case 'left': {
+		case 'name': {
 			const config = input;
-			const _left = config.left;
+			const _name = config.name;
 			return setSlot(
 				source,
 				TSKindId.ObjectAssignmentPattern as const,
 				'object_assignment_pattern',
 				0,
-				'left',
-				_left
+				'name',
+				_name
 			) as unknown as T.ObjectAssignmentPattern.Bound;
 		}
-		case 'right': {
+		case 'default': {
 			const config = input;
-			const _right = kindIdStorage<NonNullable<T.ObjectAssignmentPattern['_right']>>(config.right);
+			const _default = kindIdStorage<NonNullable<T.ObjectAssignmentPattern['_default']>>(config.default);
 			return setSlot(
 				source,
 				TSKindId.ObjectAssignmentPattern as const,
 				'object_assignment_pattern',
 				1,
-				'right',
-				_right
+				'default',
+				_default
 			) as unknown as T.ObjectAssignmentPattern.Bound;
 		}
 	}
@@ -4344,13 +4344,13 @@ function buildObjectAssignmentPattern$set(
 function withObjectAssignmentPattern(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'left':
+		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>) =>
-				rebuilt(node, handle, () => buildObjectAssignmentPattern$set(node, 'left', { left: value }))
+				rebuilt(node, handle, () => buildObjectAssignmentPattern$set(node, 'name', { name: value }))
 			);
-		case 'right':
-			return applySetter(args, (value: Admit<NonNullable<T.ObjectAssignmentPattern.Config>['right']>) =>
-				rebuilt(node, handle, () => buildObjectAssignmentPattern$set(node, 'right', { right: value }))
+		case 'default':
+			return applySetter(args, (value: Admit<NonNullable<T.ObjectAssignmentPattern.Config>['default']>) =>
+				rebuilt(node, handle, () => buildObjectAssignmentPattern$set(node, 'default', { default: value }))
 			);
 	}
 	throw new Error(`object_assignment_pattern has no $with.${setter}`);
@@ -33027,8 +33027,8 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, false, '_default']
 		],
 		239: [
-			[2, false, '_left'],
-			[3, false, '_right']
+			[2, false, '_name'],
+			[3, false, '_default']
 		],
 		240: [[2, true, '_elements']],
 		241: [[2, true, '_elements']],

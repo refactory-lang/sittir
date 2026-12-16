@@ -976,14 +976,6 @@
   {
     "scope": "grammar",
     "grammar": "rust",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.extension.trait: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
     "code": "portable-integer-partial",
     "severity": "warning",
     "canProceed": true,
@@ -1004,16 +996,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "literal.number.integer.octal: integer_literal_octal's pattern admits integer text the portable read does not parse, so a read of it can carry the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-kind-unclaimed",
-    "severity": "error",
-    "canProceed": false,
-    "ownerKind": "impl_item_negative_clause",
-    "slotName": "trait",
-    "message": "declaration.extension.trait: impl_item_negative_clause is seated here, and no claim or container reads it, so a read of it carries the node"
   },
   {
     "scope": "grammar",

@@ -893,16 +893,16 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('object_assignment_pattern', () => {
 		it('factory produces correct type', () => {
 			const node = ir.objectAssignmentPattern({
-				left: { $type: TSKindId.Identifier, text: 'test' } as never,
-				right: TSKindId.Undefined as never
+				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				default: TSKindId.Undefined as never
 			});
 			expect(node.$type).toBe(TSKindId.ObjectAssignmentPattern);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.objectAssignmentPattern({
-				left: { $type: TSKindId.Identifier, text: 'test' } as never,
-				right: TSKindId.Undefined as never
+				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				default: TSKindId.Undefined as never
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);

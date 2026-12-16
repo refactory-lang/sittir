@@ -4237,14 +4237,14 @@ export interface AssignmentPattern {
 
 export interface ObjectAssignmentPattern {
 	readonly $type: TSKindId.ObjectAssignmentPattern;
-	readonly _left: Identifier | ObjectPattern | ArrayPattern;
-	readonly _right: Expression;
+	readonly _name: Identifier | ObjectPattern | ArrayPattern;
+	readonly _default: Expression;
 	readonly __slotNames__?: {
-		readonly _left: 'left';
-		readonly _right: 'right';
+		readonly _name: 'name';
+		readonly _default: 'default';
 	};
 	readonly __inputHints__?: {
-		readonly right:
+		readonly default:
 			| KindEnum<
 					'undefined' | 'this' | 'super' | 'true' | 'false' | 'null',
 					| TSKindId.Undefined
@@ -4257,15 +4257,15 @@ export interface ObjectAssignmentPattern {
 			| Expression;
 	};
 	readonly __refusedWords__?: {
-		readonly left: _W0;
-		readonly right: _W1;
+		readonly name: _W0;
+		readonly default: _W1;
 	};
 	readonly __slotHints__?: {
-		readonly left: SlotHint<T.Identifier | T.ObjectPattern | T.ArrayPattern>;
-		readonly right: SlotHint<NonNullable<T.ObjectAssignmentPattern.Config>['right']>;
+		readonly name: SlotHint<T.Identifier | T.ObjectPattern | T.ArrayPattern>;
+		readonly default: SlotHint<NonNullable<T.ObjectAssignmentPattern.Config>['default']>;
 	};
-	readonly left: () => Identifier | ObjectPattern | ArrayPattern;
-	readonly right: () => Expression;
+	readonly name: () => Identifier | ObjectPattern | ArrayPattern;
+	readonly default: () => Expression;
 }
 
 export interface Array {

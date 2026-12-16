@@ -7830,7 +7830,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 		}
 	},
 	239: {
-		right: {
+		default: {
 			async: { types: [], kinds: [246, 248, 250] },
 			generator: { types: [248], kinds: [] },
 			optionalChain: { types: [425], kinds: [257, 258] },
@@ -8623,7 +8623,7 @@ declare module '../types.js' {
 		readonly __slotFlags__?: { readonly default: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
 	}
 	interface ObjectAssignmentPattern {
-		readonly __slotFlags__?: { readonly right: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
+		readonly __slotFlags__?: { readonly default: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
 	}
 	interface Array {
 		readonly __slotFlags__?: { readonly elements: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
