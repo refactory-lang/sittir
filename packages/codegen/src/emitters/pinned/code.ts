@@ -34,9 +34,21 @@ export class PinnedGap extends Unfit {}
 
 const ESCAPES: Readonly<Record<string, string>> = { '\\': '\\', "'": "'", '\n': 'n', '\r': 'r', '\t': 't' };
 
+const isPlain = (unit: string): boolean => unit >= ' ' && unit < '\u0080' && unit !== '\\' && unit !== "'";
+
 export function stringOf(t: B, text: string): Built<B['stringSingle']> {
 	const parts: (string | Built<B['escapeSequence']>)[] = [];
-	for (const part of text.split(/([\\'\n\r\t\u0080-\uffff])/)) if (part !== '') parts.push(Object.hasOwn(ESCAPES, part) ? t.escapeSequence(ESCAPES[part]!) : isAscii(part) ? part : t.escapeSequence(unicodeEscape(part)));
+	let run = '';
+	for (const unit of text.split('')) {
+		if (isPlain(unit)) {
+			run += unit;
+			continue;
+		}
+		if (run !== '') parts.push(run);
+		run = '';
+		parts.push(t.escapeSequence(Object.hasOwn(ESCAPES, unit) ? ESCAPES[unit]! : unicodeEscape(unit)));
+	}
+	if (run !== '') parts.push(run);
 	return t.stringSingle(...parts);
 }
 
