@@ -4230,13 +4230,13 @@ export function resolveExternCrateDeclaration_visibilityModifier(
 	) as unknown as T.ExternCrateDeclaration.Config['visibilityModifier'];
 }
 
-export function resolveExternCrateDeclaration_name(
-	value: T.ExternCrateDeclaration.LooseConfig['name']
-): Admit<T.ExternCrateDeclaration['_name']> {
+export function resolveExternCrateDeclaration_module(
+	value: T.ExternCrateDeclaration.LooseConfig['module']
+): Admit<T.ExternCrateDeclaration['_module']> {
 	return _keywordOr(value, [['self', TSKindId.Self] as const], () =>
 		coerceMixedEnumStorage(
 			_resolveKindEnum(value, [TSKindId.Self], () =>
-				_resolveOne<T.Identifier | TSKindId.Self>(value, _K16, _K2, undefined, _S3, 'ExternCrateDeclaration.name')
+				_resolveOne<T.Identifier | TSKindId.Self>(value, _K16, _K2, undefined, _S3, 'ExternCrateDeclaration.module')
 			),
 			[['self', TSKindId.Self] as const]
 		)
@@ -4260,7 +4260,7 @@ export function coerceToExternCrateDeclaration(
 	currentHandle()?.admit?.(TSKindId.ExternCrateDeclaration, [input]);
 	return F.buildExternCrateDeclaration({
 		visibilityModifier: resolveExternCrateDeclaration_visibilityModifier(input.visibilityModifier),
-		name: resolveExternCrateDeclaration_name(input.name),
+		module: resolveExternCrateDeclaration_module(input.module),
 		alias: resolveExternCrateDeclaration_alias(input.alias)
 	});
 }
@@ -14080,7 +14080,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		field_declaration_list: ['elements'],
 		field_declaration: ['visibilityModifier', 'name', 'type'],
 		ordered_field_declaration_list: ['elements'],
-		extern_crate_declaration: ['visibilityModifier', 'name', 'alias'],
+		extern_crate_declaration: ['visibilityModifier', 'module', 'alias'],
 		const_item: ['visibilityModifier', 'name', 'type', 'value'],
 		static_item: ['visibilityModifier', 'byReference', 'mutable', 'name', 'type', 'value'],
 		type_item: ['visibilityModifier', 'name', 'typeParameters', 'whereClause', 'value', 'trailingWhereClause'],

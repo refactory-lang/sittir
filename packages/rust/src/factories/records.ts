@@ -2982,12 +2982,12 @@ function withOrderedFieldDeclarationList(node: object, setter: string, args: rea
 
 export function buildExternCrateDeclaration<
 	VisibilityModifierSlot extends T.ExternCrateDeclaration.Config['visibilityModifier'],
-	NameSlot extends T.ExternCrateDeclaration.Config['name'],
+	ModuleSlot extends T.ExternCrateDeclaration.Config['module'],
 	AliasSlot extends T.ExternCrateDeclaration.Config['alias']
 >(
 	config: RefusingConfig<
 		T.ExternCrateDeclaration.Config,
-		{ visibilityModifier: VisibilityModifierSlot; name: NameSlot; alias: AliasSlot },
+		{ visibilityModifier: VisibilityModifierSlot; module: ModuleSlot; alias: AliasSlot },
 		T.ExternCrateDeclaration
 	>
 ): T.ExternCrateDeclaration.Bound;
@@ -2998,21 +2998,21 @@ export function buildExternCrateDeclaration(config: T.ExternCrateDeclaration.Con
 		(v: never) => buildVisibilityModifier(v),
 		TSKindId.VisibilityModifier
 	);
-	const _name = kindIdStorage<NonNullable<T.ExternCrateDeclaration['_name']>>(config.name);
+	const _module = kindIdStorage<NonNullable<T.ExternCrateDeclaration['_module']>>(config.module);
 	const _alias = config.alias;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'extern_crate_declaration', {
 			visibilityModifier: _visibility_modifier,
-			name: _name,
+			module: _module,
 			alias: _alias
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExternCrateDeclaration as const, { _visibility_modifier, _name, _alias });
+	handle?.verifyStored?.(TSKindId.ExternCrateDeclaration as const, { _visibility_modifier, _module, _alias });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ExternCrateDeclaration as const);
 		storeCell(arena, record, 2, _visibility_modifier);
-		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 3, _module);
 		storeCell(arena, record, 4, _alias);
 		const node = arena.view(record);
 		return node as unknown as T.ExternCrateDeclaration.Bound;
@@ -3029,21 +3029,21 @@ function buildExternCrateDeclaration$patch(
 		(v: never) => buildVisibilityModifier(v),
 		TSKindId.VisibilityModifier
 	);
-	const _name = kindIdStorage<NonNullable<T.ExternCrateDeclaration['_name']>>(config.name);
+	const _module = kindIdStorage<NonNullable<T.ExternCrateDeclaration['_module']>>(config.module);
 	const _alias = config.alias;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'extern_crate_declaration', {
 			visibilityModifier: _visibility_modifier,
-			name: _name,
+			module: _module,
 			alias: _alias
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExternCrateDeclaration as const, { _visibility_modifier, _name, _alias });
+	handle?.verifyStored?.(TSKindId.ExternCrateDeclaration as const, { _visibility_modifier, _module, _alias });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ExternCrateDeclaration as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, carriedSlot(source, 'module', _module));
 		patchCell(arena, record, 4, carriedSlot(source, 'alias', _alias));
 		const node = arena.view(record);
 		return node as unknown as T.ExternCrateDeclaration.Bound;
@@ -3053,14 +3053,14 @@ function buildExternCrateDeclaration$set(
 	source: object,
 	...[slot, input]:
 		| ['visibilityModifier', Partial<T.ExternCrateDeclaration.Config>]
-		| ['name', Partial<T.ExternCrateDeclaration.Config>]
+		| ['module', Partial<T.ExternCrateDeclaration.Config>]
 		| ['alias', Partial<T.ExternCrateDeclaration.Config>]
 ): T.ExternCrateDeclaration.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'visibilityModifier':
-			case 'name':
+			case 'module':
 			case 'alias':
 				return buildExternCrateDeclaration$patch(source, {
 					...(inputs.config as T.ExternCrateDeclaration.Config),
@@ -3085,16 +3085,16 @@ function buildExternCrateDeclaration$set(
 				_visibility_modifier
 			) as unknown as T.ExternCrateDeclaration.Bound;
 		}
-		case 'name': {
+		case 'module': {
 			const config = input;
-			const _name = kindIdStorage<NonNullable<T.ExternCrateDeclaration['_name']>>(config.name);
+			const _module = kindIdStorage<NonNullable<T.ExternCrateDeclaration['_module']>>(config.module);
 			return setSlot(
 				source,
 				TSKindId.ExternCrateDeclaration as const,
 				'extern_crate_declaration',
 				1,
-				'name',
-				_name
+				'module',
+				_module
 			) as unknown as T.ExternCrateDeclaration.Bound;
 		}
 		case 'alias': {
@@ -3135,9 +3135,9 @@ function withExternCrateDeclaration(node: object, setter: string, args: readonly
 					args.map((v) => wrapHoisted(v, (v: never) => buildVisibilityModifier(v), TSKindId.VisibilityModifier)),
 				TSKindId.VisibilityModifier
 			);
-		case 'name':
-			return applySetter(args, (value: Admit<NonNullable<T.ExternCrateDeclaration.Config>['name']>) =>
-				rebuilt(node, handle, () => buildExternCrateDeclaration$set(node, 'name', { name: value }))
+		case 'module':
+			return applySetter(args, (value: Admit<NonNullable<T.ExternCrateDeclaration.Config>['module']>) =>
+				rebuilt(node, handle, () => buildExternCrateDeclaration$set(node, 'module', { module: value }))
 			);
 		case 'alias':
 			return applySetter(args, (value?: Admit<T.Identifier>) =>
@@ -31712,7 +31712,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		203: [[2, false, '_elements']],
 		204: [
 			[2, false, '_visibility_modifier'],
-			[3, false, '_name'],
+			[3, false, '_module'],
 			[4, false, '_alias']
 		],
 		205: [

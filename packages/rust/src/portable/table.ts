@@ -11491,6 +11491,626 @@ export const build: PortableBuildTable = {
 			],
 			flags: ['async', 'const', 'default', 'unsafe']
 		},
+		'declaration.import.package': {
+			root: true,
+			arms: [
+				{
+					kind: 204,
+					builder: 'externCrateDeclaration',
+					slots: [
+						{
+							name: 'module',
+							steps: [
+								{
+									key: 'module'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [204, 'module'],
+									kinds: [1, 129],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										self: 129
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'alias',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [204, 'alias'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [],
+					flags: {},
+					when: [
+						{
+							absent: [],
+							required: ['module']
+						}
+					]
+				}
+			]
+		},
+		'declaration.import.package.private': {
+			root: true,
+			arms: [
+				{
+					kind: 204,
+					builder: 'externCrateDeclaration',
+					slots: [
+						{
+							name: 'module',
+							steps: [
+								{
+									key: 'module'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [204, 'module'],
+									kinds: [1, 129],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										self: 129
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'alias',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [204, 'alias'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'visibilityModifier',
+									stored: '_visibility_modifier',
+									builder: 'visibilityModifier',
+									optional: true
+								},
+								{
+									key: 'content',
+									builder: 'visibilityModifier.pub',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									},
+									kinds: [383]
+								},
+								{
+									key: 'visibilityModifierPubScope',
+									stored: '_visibility_modifier_pub_scope',
+									builder: 'visibilityModifier.pub.scope',
+									optional: true,
+									mounted: {
+										call: 'child',
+										key: 'visibilityModifierPubScope'
+									}
+								},
+								{
+									key: 'content'
+								}
+							],
+							kind: 489
+						}
+					],
+					flags: {},
+					when: [
+						{
+							absent: [],
+							required: ['module']
+						}
+					]
+				}
+			]
+		},
+		'declaration.import.package.public': {
+			root: true,
+			arms: [
+				{
+					kind: 204,
+					builder: 'externCrateDeclaration',
+					slots: [
+						{
+							name: 'module',
+							steps: [
+								{
+									key: 'module'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [204, 'module'],
+									kinds: [1, 129],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										self: 129
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'alias',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [204, 'alias'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'visibilityModifier',
+									stored: '_visibility_modifier',
+									builder: 'visibilityModifier',
+									optional: true
+								},
+								{
+									key: 'content',
+									builder: 'visibilityModifier.pub',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									}
+								}
+							]
+						}
+					],
+					flags: {},
+					when: [
+						{
+							absent: [],
+							required: ['module']
+						}
+					]
+				}
+			]
+		},
+		'declaration.import.package.public.internal': {
+			root: true,
+			arms: [
+				{
+					kind: 204,
+					builder: 'externCrateDeclaration',
+					slots: [
+						{
+							name: 'module',
+							steps: [
+								{
+									key: 'module'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [204, 'module'],
+									kinds: [1, 129],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										self: 129
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'alias',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [204, 'alias'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'visibilityModifier',
+									stored: '_visibility_modifier',
+									builder: 'visibilityModifier',
+									optional: true
+								},
+								{
+									key: 'content',
+									builder: 'visibilityModifier.pub',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									},
+									kinds: [383]
+								},
+								{
+									key: 'visibilityModifierPubScope',
+									stored: '_visibility_modifier_pub_scope',
+									builder: 'visibilityModifier.pub.scope',
+									optional: true,
+									mounted: {
+										call: 'child',
+										key: 'visibilityModifierPubScope'
+									}
+								},
+								{
+									key: 'content'
+								}
+							],
+							kind: 131
+						}
+					],
+					flags: {},
+					when: [
+						{
+							absent: [],
+							required: ['module']
+						}
+					]
+				}
+			]
+		},
+		'declaration.import.package.public.parent': {
+			root: true,
+			arms: [
+				{
+					kind: 204,
+					builder: 'externCrateDeclaration',
+					slots: [
+						{
+							name: 'module',
+							steps: [
+								{
+									key: 'module'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [204, 'module'],
+									kinds: [1, 129],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										self: 129
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'alias',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [204, 'alias'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'visibilityModifier',
+									stored: '_visibility_modifier',
+									builder: 'visibilityModifier',
+									optional: true
+								},
+								{
+									key: 'content',
+									builder: 'visibilityModifier.pub',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									},
+									kinds: [383]
+								},
+								{
+									key: 'visibilityModifierPubScope',
+									stored: '_visibility_modifier_pub_scope',
+									builder: 'visibilityModifier.pub.scope',
+									optional: true,
+									mounted: {
+										call: 'child',
+										key: 'visibilityModifierPubScope'
+									}
+								},
+								{
+									key: 'content'
+								}
+							],
+							kind: 130
+						}
+					],
+					flags: {},
+					when: [
+						{
+							absent: [],
+							required: ['module']
+						}
+					]
+				}
+			]
+		},
+		'declaration.import.package.public.restricted': {
+			root: true,
+			arms: [
+				{
+					kind: 204,
+					builder: 'externCrateDeclaration',
+					slots: [
+						{
+							name: 'module',
+							steps: [
+								{
+									key: 'module'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [204, 'module'],
+									kinds: [1, 129],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										self: 129
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'alias',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [204, 'alias'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'path',
+							steps: [
+								{
+									key: 'visibilityModifier',
+									stored: '_visibility_modifier',
+									builder: 'visibilityModifier'
+								},
+								{
+									key: 'content',
+									builder: 'visibilityModifier.pub',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									},
+									kinds: [383]
+								},
+								{
+									key: 'visibilityModifierPubScope',
+									stored: '_visibility_modifier_pub_scope',
+									builder: 'visibilityModifier.pub.scope',
+									mounted: {
+										call: 'child',
+										key: 'visibilityModifierPubScope'
+									}
+								},
+								{
+									key: 'content',
+									builder: 'visibilityModifier.pub.scope.inPath',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									},
+									kinds: [381]
+								},
+								{
+									key: 'path'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [381, 'path'],
+									kinds: [1, 130, 131, 260, 489],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										crate: 131,
+										self: 489,
+										super: 130
+									},
+									pattern: {
+										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'visibilityModifier',
+									stored: '_visibility_modifier',
+									builder: 'visibilityModifier',
+									optional: true
+								},
+								{
+									key: 'content',
+									builder: 'visibilityModifier.pub',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									},
+									kinds: [383]
+								},
+								{
+									key: 'visibilityModifierPubScope',
+									stored: '_visibility_modifier_pub_scope',
+									builder: 'visibilityModifier.pub.scope',
+									optional: true,
+									mounted: {
+										call: 'child',
+										key: 'visibilityModifierPubScope'
+									}
+								},
+								{
+									key: 'content',
+									builder: 'visibilityModifier.pub.scope.inPath',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									}
+								}
+							]
+						}
+					],
+					flags: {},
+					when: [
+						{
+							absent: [],
+							required: ['module', 'path']
+						}
+					]
+				}
+			]
+		},
 		'declaration.macro': {
 			root: true,
 			arms: [
@@ -53512,626 +54132,6 @@ export const build: PortableBuildTable = {
 						{
 							absent: [],
 							required: ['argument']
-						}
-					]
-				}
-			]
-		},
-		'statement.import.package': {
-			root: true,
-			arms: [
-				{
-					kind: 204,
-					builder: 'externCrateDeclaration',
-					slots: [
-						{
-							name: 'name',
-							steps: [
-								{
-									key: 'name'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [204, 'name'],
-									kinds: [1, 129],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										self: 129
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						},
-						{
-							name: 'alias',
-							steps: [
-								{
-									key: 'alias',
-									optional: true
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [204, 'alias'],
-									kinds: [1],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						}
-					],
-					presets: [],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['name']
-						}
-					]
-				}
-			]
-		},
-		'statement.import.package.private': {
-			root: true,
-			arms: [
-				{
-					kind: 204,
-					builder: 'externCrateDeclaration',
-					slots: [
-						{
-							name: 'name',
-							steps: [
-								{
-									key: 'name'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [204, 'name'],
-									kinds: [1, 129],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										self: 129
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						},
-						{
-							name: 'alias',
-							steps: [
-								{
-									key: 'alias',
-									optional: true
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [204, 'alias'],
-									kinds: [1],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						}
-					],
-					presets: [
-						{
-							steps: [
-								{
-									key: 'visibilityModifier',
-									stored: '_visibility_modifier',
-									builder: 'visibilityModifier',
-									optional: true
-								},
-								{
-									key: 'content',
-									builder: 'visibilityModifier.pub',
-									mounted: {
-										call: 'child',
-										key: 'content'
-									},
-									kinds: [383]
-								},
-								{
-									key: 'visibilityModifierPubScope',
-									stored: '_visibility_modifier_pub_scope',
-									builder: 'visibilityModifier.pub.scope',
-									optional: true,
-									mounted: {
-										call: 'child',
-										key: 'visibilityModifierPubScope'
-									}
-								},
-								{
-									key: 'content'
-								}
-							],
-							kind: 489
-						}
-					],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['name']
-						}
-					]
-				}
-			]
-		},
-		'statement.import.package.public': {
-			root: true,
-			arms: [
-				{
-					kind: 204,
-					builder: 'externCrateDeclaration',
-					slots: [
-						{
-							name: 'name',
-							steps: [
-								{
-									key: 'name'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [204, 'name'],
-									kinds: [1, 129],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										self: 129
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						},
-						{
-							name: 'alias',
-							steps: [
-								{
-									key: 'alias',
-									optional: true
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [204, 'alias'],
-									kinds: [1],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						}
-					],
-					presets: [
-						{
-							steps: [
-								{
-									key: 'visibilityModifier',
-									stored: '_visibility_modifier',
-									builder: 'visibilityModifier',
-									optional: true
-								},
-								{
-									key: 'content',
-									builder: 'visibilityModifier.pub',
-									mounted: {
-										call: 'child',
-										key: 'content'
-									}
-								}
-							]
-						}
-					],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['name']
-						}
-					]
-				}
-			]
-		},
-		'statement.import.package.public.internal': {
-			root: true,
-			arms: [
-				{
-					kind: 204,
-					builder: 'externCrateDeclaration',
-					slots: [
-						{
-							name: 'name',
-							steps: [
-								{
-									key: 'name'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [204, 'name'],
-									kinds: [1, 129],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										self: 129
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						},
-						{
-							name: 'alias',
-							steps: [
-								{
-									key: 'alias',
-									optional: true
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [204, 'alias'],
-									kinds: [1],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						}
-					],
-					presets: [
-						{
-							steps: [
-								{
-									key: 'visibilityModifier',
-									stored: '_visibility_modifier',
-									builder: 'visibilityModifier',
-									optional: true
-								},
-								{
-									key: 'content',
-									builder: 'visibilityModifier.pub',
-									mounted: {
-										call: 'child',
-										key: 'content'
-									},
-									kinds: [383]
-								},
-								{
-									key: 'visibilityModifierPubScope',
-									stored: '_visibility_modifier_pub_scope',
-									builder: 'visibilityModifier.pub.scope',
-									optional: true,
-									mounted: {
-										call: 'child',
-										key: 'visibilityModifierPubScope'
-									}
-								},
-								{
-									key: 'content'
-								}
-							],
-							kind: 131
-						}
-					],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['name']
-						}
-					]
-				}
-			]
-		},
-		'statement.import.package.public.parent': {
-			root: true,
-			arms: [
-				{
-					kind: 204,
-					builder: 'externCrateDeclaration',
-					slots: [
-						{
-							name: 'name',
-							steps: [
-								{
-									key: 'name'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [204, 'name'],
-									kinds: [1, 129],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										self: 129
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						},
-						{
-							name: 'alias',
-							steps: [
-								{
-									key: 'alias',
-									optional: true
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [204, 'alias'],
-									kinds: [1],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						}
-					],
-					presets: [
-						{
-							steps: [
-								{
-									key: 'visibilityModifier',
-									stored: '_visibility_modifier',
-									builder: 'visibilityModifier',
-									optional: true
-								},
-								{
-									key: 'content',
-									builder: 'visibilityModifier.pub',
-									mounted: {
-										call: 'child',
-										key: 'content'
-									},
-									kinds: [383]
-								},
-								{
-									key: 'visibilityModifierPubScope',
-									stored: '_visibility_modifier_pub_scope',
-									builder: 'visibilityModifier.pub.scope',
-									optional: true,
-									mounted: {
-										call: 'child',
-										key: 'visibilityModifierPubScope'
-									}
-								},
-								{
-									key: 'content'
-								}
-							],
-							kind: 130
-						}
-					],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['name']
-						}
-					]
-				}
-			]
-		},
-		'statement.import.package.public.restricted': {
-			root: true,
-			arms: [
-				{
-					kind: 204,
-					builder: 'externCrateDeclaration',
-					slots: [
-						{
-							name: 'name',
-							steps: [
-								{
-									key: 'name'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [204, 'name'],
-									kinds: [1, 129],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										self: 129
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						},
-						{
-							name: 'alias',
-							steps: [
-								{
-									key: 'alias',
-									optional: true
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [204, 'alias'],
-									kinds: [1],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						},
-						{
-							name: 'path',
-							steps: [
-								{
-									key: 'visibilityModifier',
-									stored: '_visibility_modifier',
-									builder: 'visibilityModifier'
-								},
-								{
-									key: 'content',
-									builder: 'visibilityModifier.pub',
-									mounted: {
-										call: 'child',
-										key: 'content'
-									},
-									kinds: [383]
-								},
-								{
-									key: 'visibilityModifierPubScope',
-									stored: '_visibility_modifier_pub_scope',
-									builder: 'visibilityModifier.pub.scope',
-									mounted: {
-										call: 'child',
-										key: 'visibilityModifierPubScope'
-									}
-								},
-								{
-									key: 'content',
-									builder: 'visibilityModifier.pub.scope.inPath',
-									mounted: {
-										call: 'child',
-										key: 'content'
-									},
-									kinds: [381]
-								},
-								{
-									key: 'path'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [381, 'path'],
-									kinds: [1, 130, 131, 260, 489],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										crate: 131,
-										self: 489,
-										super: 130
-									},
-									pattern: {
-										source: '^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						}
-					],
-					presets: [
-						{
-							steps: [
-								{
-									key: 'visibilityModifier',
-									stored: '_visibility_modifier',
-									builder: 'visibilityModifier',
-									optional: true
-								},
-								{
-									key: 'content',
-									builder: 'visibilityModifier.pub',
-									mounted: {
-										call: 'child',
-										key: 'content'
-									},
-									kinds: [383]
-								},
-								{
-									key: 'visibilityModifierPubScope',
-									stored: '_visibility_modifier_pub_scope',
-									builder: 'visibilityModifier.pub.scope',
-									optional: true,
-									mounted: {
-										call: 'child',
-										key: 'visibilityModifierPubScope'
-									}
-								},
-								{
-									key: 'content',
-									builder: 'visibilityModifier.pub.scope.inPath',
-									mounted: {
-										call: 'child',
-										key: 'content'
-									}
-								}
-							]
-						}
-					],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['name', 'path']
 						}
 					]
 				}

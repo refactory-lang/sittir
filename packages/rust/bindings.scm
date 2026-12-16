@@ -150,13 +150,6 @@
 (foreign_mod_item_body body: (declaration_list declarations: (_) @statements))
 (foreign_mod_item_body "unsafe" @unsafe)
 (foreign_mod_item_semi "unsafe" @unsafe)
-(extern_crate_declaration) @statement.import.crate
-(extern_crate_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (self_module))))) @statement.import.crate.private
-(extern_crate_declaration (visibility_modifier (visibility_modifier_pub))) @statement.import.crate.public
-(extern_crate_declaration (visibility_modifier (crate_visibility_modifier))) @statement.import.crate.public.internal
-(extern_crate_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (crate))))) @statement.import.crate.public.internal
-(extern_crate_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (super))))) @statement.import.crate.public.parent
-(extern_crate_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @path))))) @statement.import.crate.public.restricted
 (const_item) @declaration.constant
 (const_item (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (self_module))))) @declaration.constant.private
 (const_item (visibility_modifier (visibility_modifier_pub))) @declaration.constant.public
@@ -225,6 +218,15 @@
 (function_signature_item (parameters (parameters_elements . (attributed_parameter (parameter name: (self))) @receiver)))
 ((function_type_trait_form (parameters (parameters_elements . (attributed_parameter (self_parameter)) @dropped))) (#set! reason "a function pointer type does not declare a receiver"))
 ((function_type_fn_form (parameters (parameters_elements . (attributed_parameter (self_parameter)) @dropped))) (#set! reason "a function pointer type does not declare a receiver"))
+(extern_crate_declaration) @declaration.import.crate
+(extern_crate_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (self_module))))) @declaration.import.crate.private
+(extern_crate_declaration (visibility_modifier (visibility_modifier_pub))) @declaration.import.crate.public
+(extern_crate_declaration (visibility_modifier (crate_visibility_modifier))) @declaration.import.crate.public.internal
+(extern_crate_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (crate))))) @declaration.import.crate.public.internal
+(extern_crate_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (super))))) @declaration.import.crate.public.parent
+(extern_crate_declaration (visibility_modifier (visibility_modifier_pub (visibility_modifier_pub_scope (visibility_modifier_pub_scope_in_path (_) @path))))) @declaration.import.crate.public.restricted
+(extern_crate_declaration name: (_) @module)
+(extern_crate_declaration alias: (_) @name)
 
 ; ── statement ──────────────────────────────────────────────────────────────────
 (block) @statement.block

@@ -4079,16 +4079,16 @@ export interface OrderedFieldDeclarationList {
 export interface ExternCrateDeclaration {
 	readonly $type: TSKindId.ExternCrateDeclaration;
 	readonly _visibility_modifier?: VisibilityModifier;
-	readonly _name: Identifier | TSKindId.Self;
+	readonly _module: Identifier | TSKindId.Self;
 	readonly _alias?: Identifier;
 	readonly __slotNames__?: {
 		readonly _visibility_modifier: 'visibilityModifier';
-		readonly _name: 'name';
+		readonly _module: 'module';
 		readonly _alias: 'alias';
 	};
 	readonly __inputHints__?: {
 		readonly visibility_modifier?: TSKindId.CrateVisibilityModifier | VisibilityModifierPub | undefined;
-		readonly name: KindEnum<'self', TSKindId.Self> | Identifier;
+		readonly module: KindEnum<'self', TSKindId.Self> | Identifier;
 	};
 	readonly __wrapperHints__?: {
 		readonly visibility_modifier: VisibilityModifier;
@@ -4097,16 +4097,16 @@ export interface ExternCrateDeclaration {
 		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
 	};
 	readonly __refusedWords__?: {
-		readonly name: _W1;
+		readonly module: _W1;
 		readonly alias: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly visibilityModifier: SlotHint<NonNullable<T.ExternCrateDeclaration.Config>['visibilityModifier'], true>;
-		readonly name: SlotHint<NonNullable<T.ExternCrateDeclaration.Config>['name']>;
+		readonly module: SlotHint<NonNullable<T.ExternCrateDeclaration.Config>['module']>;
 		readonly alias: SlotHint<T.Identifier, true>;
 	};
 	readonly visibilityModifier: () => TSKindId.CrateVisibilityModifier | VisibilityModifierPub | undefined;
-	readonly name: () => Identifier | TSKindId.Self;
+	readonly module: () => Identifier | TSKindId.Self;
 	readonly alias: () => Identifier | undefined;
 }
 

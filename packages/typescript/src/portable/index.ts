@@ -60,6 +60,7 @@ export interface PortableIds {
 		| TSKindId.AmbientDeclarationGlobal
 		| TSKindId.AmbientDeclarationModule
 		| TSKindId.CallSignature
+		| TSKindId.Class
 		| TSKindId.ClassDeclaration
 		| TSKindId.ClassStaticBlock
 		| TSKindId.ConstructSignature
@@ -75,7 +76,9 @@ export interface PortableIds {
 		| TSKindId.ForInitializerUsingKind
 		| TSKindId.ForInitializerVarKind
 		| TSKindId.FunctionDeclaration
+		| TSKindId.FunctionExpression
 		| TSKindId.FunctionSignature
+		| TSKindId.GeneratorFunction
 		| TSKindId.GeneratorFunctionDeclaration
 		| TSKindId.ImportAlias
 		| TSKindId.IndexSignature
@@ -102,11 +105,13 @@ export interface PortableIds {
 		| TSKindId.VariableDeclaration
 		| TSKindId.VariableDeclaratorDefinite
 		| TSKindId.VariableDeclaratorPlain;
+	'declaration.class_expression': TSKindId.Class;
 	'declaration.function':
 		| TSKindId.FunctionDeclaration
 		| TSKindId.FunctionSignature
 		| TSKindId.GeneratorFunctionDeclaration;
 	'declaration.function.signature': TSKindId.FunctionSignature;
+	'declaration.function_expression': TSKindId.FunctionExpression | TSKindId.GeneratorFunction;
 	'declaration.import': TSKindId.ImportAlias;
 	'declaration.import.alias': TSKindId.ImportAlias;
 	'declaration.member':
@@ -912,6 +917,7 @@ export interface PortableIds {
 		| TSKindId.AmbientDeclarationGlobal
 		| TSKindId.AmbientDeclarationModule
 		| TSKindId.CallSignature
+		| TSKindId.Class
 		| TSKindId.ClassDeclaration
 		| TSKindId.ClassStaticBlock
 		| TSKindId.ConstructSignature
@@ -927,7 +933,9 @@ export interface PortableIds {
 		| TSKindId.ForInitializerUsingKind
 		| TSKindId.ForInitializerVarKind
 		| TSKindId.FunctionDeclaration
+		| TSKindId.FunctionExpression
 		| TSKindId.FunctionSignature
+		| TSKindId.GeneratorFunction
 		| TSKindId.GeneratorFunctionDeclaration
 		| TSKindId.ImportAlias
 		| TSKindId.IndexSignature
@@ -1187,8 +1195,10 @@ export interface PortableTexts {
 	'comment.html': never;
 	'comment.line': never;
 	declaration: never;
+	'declaration.class_expression': never;
 	'declaration.function': never;
 	'declaration.function.signature': never;
+	'declaration.function_expression': never;
 	'declaration.import': never;
 	'declaration.import.alias': never;
 	'declaration.member': never;
@@ -1577,7 +1587,9 @@ export interface PortableKindsAt {
 	'comment.line': { readonly $path: 'comment.line' };
 	declaration: {
 		readonly $path: 'declaration';
+		readonly class_expression: PortableKindsAt['declaration.class_expression'];
 		readonly function: PortableKindsAt['declaration.function'];
+		readonly function_expression: PortableKindsAt['declaration.function_expression'];
 		readonly import: PortableKindsAt['declaration.import'];
 		readonly member: PortableKindsAt['declaration.member'];
 		readonly module: PortableKindsAt['declaration.module'];
@@ -1587,11 +1599,13 @@ export interface PortableKindsAt {
 		readonly type_parameter: PortableKindsAt['declaration.type_parameter'];
 		readonly variable: PortableKindsAt['declaration.variable'];
 	};
+	'declaration.class_expression': { readonly $namespace: 'declaration.class_expression' };
 	'declaration.function': {
 		readonly $path: 'declaration.function';
 		readonly signature: PortableKindsAt['declaration.function.signature'];
 	};
 	'declaration.function.signature': { readonly $path: 'declaration.function.signature' };
+	'declaration.function_expression': { readonly $namespace: 'declaration.function_expression' };
 	'declaration.import': {
 		readonly $namespace: 'declaration.import';
 		readonly alias: PortableKindsAt['declaration.import.alias'];
@@ -2499,7 +2513,9 @@ export interface PortableIsAt {
 		PortableTexts['comment.line']
 	> & {};
 	declaration: PortableGuard<PortableIds['declaration'], TypescriptNode, TSKindId, PortableTexts['declaration']> & {
+		readonly class_expression: PortableIsAt['declaration.class_expression'];
 		readonly function: PortableIsAt['declaration.function'];
+		readonly function_expression: PortableIsAt['declaration.function_expression'];
 		readonly import: PortableIsAt['declaration.import'];
 		readonly member: PortableIsAt['declaration.member'];
 		readonly module: PortableIsAt['declaration.module'];
@@ -2509,6 +2525,12 @@ export interface PortableIsAt {
 		readonly type_parameter: PortableIsAt['declaration.type_parameter'];
 		readonly variable: PortableIsAt['declaration.variable'];
 	};
+	'declaration.class_expression': PortableGuard<
+		PortableIds['declaration.class_expression'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.class_expression']
+	> & {};
 	'declaration.function': PortableGuard<
 		PortableIds['declaration.function'],
 		TypescriptNode,
@@ -2520,6 +2542,12 @@ export interface PortableIsAt {
 		TypescriptNode,
 		TSKindId,
 		PortableTexts['declaration.function.signature']
+	> & {};
+	'declaration.function_expression': PortableGuard<
+		PortableIds['declaration.function_expression'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.function_expression']
 	> & {};
 	'declaration.import': PortableGuard<
 		PortableIds['declaration.import'],
@@ -4671,6 +4699,7 @@ const table: PortableTable = {
 				TSKindId.AmbientDeclarationGlobal,
 				TSKindId.AmbientDeclarationModule,
 				TSKindId.CallSignature,
+				TSKindId.Class,
 				TSKindId.ClassDeclaration,
 				TSKindId.ClassStaticBlock,
 				TSKindId.ConstructSignature,
@@ -4686,7 +4715,9 @@ const table: PortableTable = {
 				TSKindId.ForInitializerUsingKind,
 				TSKindId.ForInitializerVarKind,
 				TSKindId.FunctionDeclaration,
+				TSKindId.FunctionExpression,
 				TSKindId.FunctionSignature,
+				TSKindId.GeneratorFunction,
 				TSKindId.GeneratorFunctionDeclaration,
 				TSKindId.ImportAlias,
 				TSKindId.IndexSignature,
@@ -4714,13 +4745,20 @@ const table: PortableTable = {
 				TSKindId.VariableDeclaratorDefinite,
 				TSKindId.VariableDeclaratorPlain
 			],
-			exact: true
+			exact: true,
+			targets: ['expression.class', 'expression.function']
 		},
+		'declaration.class_expression': { ids: [TSKindId.Class], exact: true, targets: ['expression.class'] },
 		'declaration.function': {
 			ids: [TSKindId.FunctionDeclaration, TSKindId.FunctionSignature, TSKindId.GeneratorFunctionDeclaration],
 			exact: true
 		},
 		'declaration.function.signature': { ids: [TSKindId.FunctionSignature], exact: true },
+		'declaration.function_expression': {
+			ids: [TSKindId.FunctionExpression, TSKindId.GeneratorFunction],
+			exact: true,
+			targets: ['expression.function']
+		},
 		'declaration.import': { ids: [TSKindId.ImportAlias], exact: true },
 		'declaration.import.alias': { ids: [TSKindId.ImportAlias], exact: true },
 		'declaration.member': {
@@ -5736,7 +5774,7 @@ const table: PortableTable = {
 				TSKindId.YieldExpression
 			],
 			exact: false,
-			targets: ['declaration', 'expression', 'identifier', 'literal']
+			targets: ['declaration', 'expression', 'expression.class', 'expression.function', 'identifier', 'literal']
 		},
 		'statement.block': { ids: [TSKindId.StatementBlock], exact: true },
 		'statement.break': { ids: [TSKindId.BreakStatement], exact: true },
@@ -5751,6 +5789,7 @@ const table: PortableTable = {
 				TSKindId.AmbientDeclarationGlobal,
 				TSKindId.AmbientDeclarationModule,
 				TSKindId.CallSignature,
+				TSKindId.Class,
 				TSKindId.ClassDeclaration,
 				TSKindId.ClassStaticBlock,
 				TSKindId.ConstructSignature,
@@ -5766,7 +5805,9 @@ const table: PortableTable = {
 				TSKindId.ForInitializerUsingKind,
 				TSKindId.ForInitializerVarKind,
 				TSKindId.FunctionDeclaration,
+				TSKindId.FunctionExpression,
 				TSKindId.FunctionSignature,
+				TSKindId.GeneratorFunction,
 				TSKindId.GeneratorFunctionDeclaration,
 				TSKindId.ImportAlias,
 				TSKindId.IndexSignature,
@@ -5795,7 +5836,7 @@ const table: PortableTable = {
 				TSKindId.VariableDeclaratorPlain
 			],
 			exact: true,
-			targets: ['declaration']
+			targets: ['declaration', 'expression.class', 'expression.function']
 		},
 		'statement.empty': { ids: [TSKindId.EmptyStatement], exact: true },
 		'statement.export': {

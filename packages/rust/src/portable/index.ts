@@ -70,6 +70,7 @@ export interface PortableIds {
 		| TSKindId.ConstParameter
 		| TSKindId.EnumItem
 		| TSKindId.EnumVariant
+		| TSKindId.ExternCrateDeclaration
 		| TSKindId.FieldDeclaration
 		| TSKindId.ForeignModItemBody
 		| TSKindId.ForeignModItemSemi
@@ -117,6 +118,13 @@ export interface PortableIds {
 	'declaration.function.signature.public.internal': TSKindId.FunctionSignatureItem;
 	'declaration.function.signature.public.parent': TSKindId.FunctionSignatureItem;
 	'declaration.function.signature.public.restricted': TSKindId.FunctionSignatureItem;
+	'declaration.import': TSKindId.ExternCrateDeclaration;
+	'declaration.import.package': TSKindId.ExternCrateDeclaration;
+	'declaration.import.package.private': TSKindId.ExternCrateDeclaration;
+	'declaration.import.package.public': TSKindId.ExternCrateDeclaration;
+	'declaration.import.package.public.internal': TSKindId.ExternCrateDeclaration;
+	'declaration.import.package.public.parent': TSKindId.ExternCrateDeclaration;
+	'declaration.import.package.public.restricted': TSKindId.ExternCrateDeclaration;
 	'declaration.macro': TSKindId.MacroDefinitionBrace | TSKindId.MacroDefinitionBracket | TSKindId.MacroDefinitionParen;
 	'declaration.macro.brace': TSKindId.MacroDefinitionBrace;
 	'declaration.macro.bracket': TSKindId.MacroDefinitionBracket;
@@ -943,6 +951,7 @@ export interface PortableIds {
 		| TSKindId.ConstParameter
 		| TSKindId.EnumItem
 		| TSKindId.EnumVariant
+		| TSKindId.ExternCrateDeclaration
 		| TSKindId.FieldDeclaration
 		| TSKindId.ForeignModItemBody
 		| TSKindId.ForeignModItemSemi
@@ -1050,18 +1059,12 @@ export interface PortableIds {
 		| TSKindId.WhileExpression
 		| TSKindId.YieldExpression;
 	'statement.if': TSKindId.IfExpression;
-	'statement.import': TSKindId.ExternCrateDeclaration | TSKindId.UseDeclaration;
-	'statement.import.package': TSKindId.ExternCrateDeclaration;
-	'statement.import.package.private': TSKindId.ExternCrateDeclaration;
-	'statement.import.package.public': TSKindId.ExternCrateDeclaration;
-	'statement.import.package.public.internal': TSKindId.ExternCrateDeclaration;
-	'statement.import.package.public.parent': TSKindId.ExternCrateDeclaration;
-	'statement.import.package.public.restricted': TSKindId.ExternCrateDeclaration;
-	'statement.import.private': TSKindId.ExternCrateDeclaration | TSKindId.UseDeclaration;
-	'statement.import.public': TSKindId.ExternCrateDeclaration | TSKindId.UseDeclaration;
-	'statement.import.public.internal': TSKindId.ExternCrateDeclaration | TSKindId.UseDeclaration;
-	'statement.import.public.parent': TSKindId.ExternCrateDeclaration | TSKindId.UseDeclaration;
-	'statement.import.public.restricted': TSKindId.ExternCrateDeclaration | TSKindId.UseDeclaration;
+	'statement.import': TSKindId.UseDeclaration;
+	'statement.import.private': TSKindId.UseDeclaration;
+	'statement.import.public': TSKindId.UseDeclaration;
+	'statement.import.public.internal': TSKindId.UseDeclaration;
+	'statement.import.public.parent': TSKindId.UseDeclaration;
+	'statement.import.public.restricted': TSKindId.UseDeclaration;
 	'statement.loop': TSKindId.ForExpression | TSKindId.LoopExpression | TSKindId.WhileExpression;
 	'statement.loop.for_each': TSKindId.ForExpression;
 	'statement.loop.while': TSKindId.WhileExpression;
@@ -1236,6 +1239,13 @@ export interface PortableTexts {
 	'declaration.function.signature.public.internal': never;
 	'declaration.function.signature.public.parent': never;
 	'declaration.function.signature.public.restricted': never;
+	'declaration.import': never;
+	'declaration.import.package': never;
+	'declaration.import.package.private': never;
+	'declaration.import.package.public': never;
+	'declaration.import.package.public.internal': never;
+	'declaration.import.package.public.parent': never;
+	'declaration.import.package.public.restricted': never;
 	'declaration.macro': never;
 	'declaration.macro.brace': never;
 	'declaration.macro.bracket': never;
@@ -1564,12 +1574,6 @@ export interface PortableTexts {
 	'statement.expression': '()' | 'crate' | 'self' | 'super';
 	'statement.if': never;
 	'statement.import': never;
-	'statement.import.package': never;
-	'statement.import.package.private': never;
-	'statement.import.package.public': never;
-	'statement.import.package.public.internal': never;
-	'statement.import.package.public.parent': never;
-	'statement.import.package.public.restricted': never;
 	'statement.import.private': never;
 	'statement.import.public': never;
 	'statement.import.public.internal': never;
@@ -1728,6 +1732,7 @@ export interface PortableKindsAt {
 		readonly constant: PortableKindsAt['declaration.constant'];
 		readonly extension: PortableKindsAt['declaration.extension'];
 		readonly function: PortableKindsAt['declaration.function'];
+		readonly import: PortableKindsAt['declaration.import'];
 		readonly macro: PortableKindsAt['declaration.macro'];
 		readonly member: PortableKindsAt['declaration.member'];
 		readonly module: PortableKindsAt['declaration.module'];
@@ -1787,6 +1792,25 @@ export interface PortableKindsAt {
 	'declaration.function.signature.public.restricted': {
 		readonly $path: 'declaration.function.signature.public.restricted';
 	};
+	'declaration.import': {
+		readonly $namespace: 'declaration.import';
+		readonly package: PortableKindsAt['declaration.import.package'];
+	};
+	'declaration.import.package': {
+		readonly $path: 'declaration.import.package';
+		readonly private: PortableKindsAt['declaration.import.package.private'];
+		readonly public: PortableKindsAt['declaration.import.package.public'];
+	};
+	'declaration.import.package.private': { readonly $path: 'declaration.import.package.private' };
+	'declaration.import.package.public': {
+		readonly $path: 'declaration.import.package.public';
+		readonly internal: PortableKindsAt['declaration.import.package.public.internal'];
+		readonly parent: PortableKindsAt['declaration.import.package.public.parent'];
+		readonly restricted: PortableKindsAt['declaration.import.package.public.restricted'];
+	};
+	'declaration.import.package.public.internal': { readonly $path: 'declaration.import.package.public.internal' };
+	'declaration.import.package.public.parent': { readonly $path: 'declaration.import.package.public.parent' };
+	'declaration.import.package.public.restricted': { readonly $path: 'declaration.import.package.public.restricted' };
 	'declaration.macro': {
 		readonly $path: 'declaration.macro';
 		readonly brace: PortableKindsAt['declaration.macro.brace'];
@@ -2529,25 +2553,9 @@ export interface PortableKindsAt {
 	'statement.if': { readonly $path: 'statement.if' };
 	'statement.import': {
 		readonly $path: 'statement.import';
-		readonly package: PortableKindsAt['statement.import.package'];
 		readonly private: PortableKindsAt['statement.import.private'];
 		readonly public: PortableKindsAt['statement.import.public'];
 	};
-	'statement.import.package': {
-		readonly $path: 'statement.import.package';
-		readonly private: PortableKindsAt['statement.import.package.private'];
-		readonly public: PortableKindsAt['statement.import.package.public'];
-	};
-	'statement.import.package.private': { readonly $path: 'statement.import.package.private' };
-	'statement.import.package.public': {
-		readonly $path: 'statement.import.package.public';
-		readonly internal: PortableKindsAt['statement.import.package.public.internal'];
-		readonly parent: PortableKindsAt['statement.import.package.public.parent'];
-		readonly restricted: PortableKindsAt['statement.import.package.public.restricted'];
-	};
-	'statement.import.package.public.internal': { readonly $path: 'statement.import.package.public.internal' };
-	'statement.import.package.public.parent': { readonly $path: 'statement.import.package.public.parent' };
-	'statement.import.package.public.restricted': { readonly $path: 'statement.import.package.public.restricted' };
 	'statement.import.private': { readonly $path: 'statement.import.private' };
 	'statement.import.public': {
 		readonly $path: 'statement.import.public';
@@ -2775,6 +2783,7 @@ export interface PortableIsAt {
 		readonly constant: PortableIsAt['declaration.constant'];
 		readonly extension: PortableIsAt['declaration.extension'];
 		readonly function: PortableIsAt['declaration.function'];
+		readonly import: PortableIsAt['declaration.import'];
 		readonly macro: PortableIsAt['declaration.macro'];
 		readonly member: PortableIsAt['declaration.member'];
 		readonly module: PortableIsAt['declaration.module'];
@@ -2918,6 +2927,55 @@ export interface PortableIsAt {
 		RustNode,
 		TSKindId,
 		PortableTexts['declaration.function.signature.public.restricted']
+	> & {};
+	'declaration.import': PortableGuard<
+		PortableIds['declaration.import'],
+		RustNode,
+		TSKindId,
+		PortableTexts['declaration.import']
+	> & { readonly package: PortableIsAt['declaration.import.package'] };
+	'declaration.import.package': PortableGuard<
+		PortableIds['declaration.import.package'],
+		RustNode,
+		TSKindId,
+		PortableTexts['declaration.import.package']
+	> & {
+		readonly private: PortableIsAt['declaration.import.package.private'];
+		readonly public: PortableIsAt['declaration.import.package.public'];
+	};
+	'declaration.import.package.private': PortableGuard<
+		PortableIds['declaration.import.package.private'],
+		RustNode,
+		TSKindId,
+		PortableTexts['declaration.import.package.private']
+	> & {};
+	'declaration.import.package.public': PortableGuard<
+		PortableIds['declaration.import.package.public'],
+		RustNode,
+		TSKindId,
+		PortableTexts['declaration.import.package.public']
+	> & {
+		readonly internal: PortableIsAt['declaration.import.package.public.internal'];
+		readonly parent: PortableIsAt['declaration.import.package.public.parent'];
+		readonly restricted: PortableIsAt['declaration.import.package.public.restricted'];
+	};
+	'declaration.import.package.public.internal': PortableGuard<
+		PortableIds['declaration.import.package.public.internal'],
+		RustNode,
+		TSKindId,
+		PortableTexts['declaration.import.package.public.internal']
+	> & {};
+	'declaration.import.package.public.parent': PortableGuard<
+		PortableIds['declaration.import.package.public.parent'],
+		RustNode,
+		TSKindId,
+		PortableTexts['declaration.import.package.public.parent']
+	> & {};
+	'declaration.import.package.public.restricted': PortableGuard<
+		PortableIds['declaration.import.package.public.restricted'],
+		RustNode,
+		TSKindId,
+		PortableTexts['declaration.import.package.public.restricted']
 	> & {};
 	'declaration.macro': PortableGuard<
 		PortableIds['declaration.macro'],
@@ -4844,53 +4902,9 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['statement.import']
 	> & {
-		readonly package: PortableIsAt['statement.import.package'];
 		readonly private: PortableIsAt['statement.import.private'];
 		readonly public: PortableIsAt['statement.import.public'];
 	};
-	'statement.import.package': PortableGuard<
-		PortableIds['statement.import.package'],
-		RustNode,
-		TSKindId,
-		PortableTexts['statement.import.package']
-	> & {
-		readonly private: PortableIsAt['statement.import.package.private'];
-		readonly public: PortableIsAt['statement.import.package.public'];
-	};
-	'statement.import.package.private': PortableGuard<
-		PortableIds['statement.import.package.private'],
-		RustNode,
-		TSKindId,
-		PortableTexts['statement.import.package.private']
-	> & {};
-	'statement.import.package.public': PortableGuard<
-		PortableIds['statement.import.package.public'],
-		RustNode,
-		TSKindId,
-		PortableTexts['statement.import.package.public']
-	> & {
-		readonly internal: PortableIsAt['statement.import.package.public.internal'];
-		readonly parent: PortableIsAt['statement.import.package.public.parent'];
-		readonly restricted: PortableIsAt['statement.import.package.public.restricted'];
-	};
-	'statement.import.package.public.internal': PortableGuard<
-		PortableIds['statement.import.package.public.internal'],
-		RustNode,
-		TSKindId,
-		PortableTexts['statement.import.package.public.internal']
-	> & {};
-	'statement.import.package.public.parent': PortableGuard<
-		PortableIds['statement.import.package.public.parent'],
-		RustNode,
-		TSKindId,
-		PortableTexts['statement.import.package.public.parent']
-	> & {};
-	'statement.import.package.public.restricted': PortableGuard<
-		PortableIds['statement.import.package.public.restricted'],
-		RustNode,
-		TSKindId,
-		PortableTexts['statement.import.package.public.restricted']
-	> & {};
 	'statement.import.private': PortableGuard<
 		PortableIds['statement.import.private'],
 		RustNode,
@@ -5257,6 +5271,7 @@ const table: PortableTable = {
 				TSKindId.ConstParameter,
 				TSKindId.EnumItem,
 				TSKindId.EnumVariant,
+				TSKindId.ExternCrateDeclaration,
 				TSKindId.FieldDeclaration,
 				TSKindId.ForeignModItemBody,
 				TSKindId.ForeignModItemSemi,
@@ -5317,6 +5332,13 @@ const table: PortableTable = {
 		'declaration.function.signature.public.internal': { ids: [TSKindId.FunctionSignatureItem], exact: false },
 		'declaration.function.signature.public.parent': { ids: [TSKindId.FunctionSignatureItem], exact: false },
 		'declaration.function.signature.public.restricted': { ids: [TSKindId.FunctionSignatureItem], exact: false },
+		'declaration.import': { ids: [TSKindId.ExternCrateDeclaration], exact: true },
+		'declaration.import.package': { ids: [TSKindId.ExternCrateDeclaration], exact: true },
+		'declaration.import.package.private': { ids: [TSKindId.ExternCrateDeclaration], exact: false },
+		'declaration.import.package.public': { ids: [TSKindId.ExternCrateDeclaration], exact: false },
+		'declaration.import.package.public.internal': { ids: [TSKindId.ExternCrateDeclaration], exact: false },
+		'declaration.import.package.public.parent': { ids: [TSKindId.ExternCrateDeclaration], exact: false },
+		'declaration.import.package.public.restricted': { ids: [TSKindId.ExternCrateDeclaration], exact: false },
 		'declaration.macro': {
 			ids: [TSKindId.MacroDefinitionBrace, TSKindId.MacroDefinitionBracket, TSKindId.MacroDefinitionParen],
 			exact: true
@@ -6370,6 +6392,7 @@ const table: PortableTable = {
 				TSKindId.ConstParameter,
 				TSKindId.EnumItem,
 				TSKindId.EnumVariant,
+				TSKindId.ExternCrateDeclaration,
 				TSKindId.FieldDeclaration,
 				TSKindId.ForeignModItemBody,
 				TSKindId.ForeignModItemSemi,
@@ -6503,24 +6526,12 @@ const table: PortableTable = {
 			]
 		},
 		'statement.if': { ids: [TSKindId.IfExpression], exact: true },
-		'statement.import': { ids: [TSKindId.ExternCrateDeclaration, TSKindId.UseDeclaration], exact: true },
-		'statement.import.package': { ids: [TSKindId.ExternCrateDeclaration], exact: true },
-		'statement.import.package.private': { ids: [TSKindId.ExternCrateDeclaration], exact: false },
-		'statement.import.package.public': { ids: [TSKindId.ExternCrateDeclaration], exact: false },
-		'statement.import.package.public.internal': { ids: [TSKindId.ExternCrateDeclaration], exact: false },
-		'statement.import.package.public.parent': { ids: [TSKindId.ExternCrateDeclaration], exact: false },
-		'statement.import.package.public.restricted': { ids: [TSKindId.ExternCrateDeclaration], exact: false },
-		'statement.import.private': { ids: [TSKindId.ExternCrateDeclaration, TSKindId.UseDeclaration], exact: false },
-		'statement.import.public': { ids: [TSKindId.ExternCrateDeclaration, TSKindId.UseDeclaration], exact: false },
-		'statement.import.public.internal': {
-			ids: [TSKindId.ExternCrateDeclaration, TSKindId.UseDeclaration],
-			exact: false
-		},
-		'statement.import.public.parent': { ids: [TSKindId.ExternCrateDeclaration, TSKindId.UseDeclaration], exact: false },
-		'statement.import.public.restricted': {
-			ids: [TSKindId.ExternCrateDeclaration, TSKindId.UseDeclaration],
-			exact: false
-		},
+		'statement.import': { ids: [TSKindId.UseDeclaration], exact: true },
+		'statement.import.private': { ids: [TSKindId.UseDeclaration], exact: false },
+		'statement.import.public': { ids: [TSKindId.UseDeclaration], exact: false },
+		'statement.import.public.internal': { ids: [TSKindId.UseDeclaration], exact: false },
+		'statement.import.public.parent': { ids: [TSKindId.UseDeclaration], exact: false },
+		'statement.import.public.restricted': { ids: [TSKindId.UseDeclaration], exact: false },
 		'statement.loop': { ids: [TSKindId.ForExpression, TSKindId.LoopExpression, TSKindId.WhileExpression], exact: true },
 		'statement.loop.for_each': { ids: [TSKindId.ForExpression], exact: true },
 		'statement.loop.while': { ids: [TSKindId.WhileExpression], exact: true },
@@ -7490,7 +7501,7 @@ const table: PortableTable = {
 		[TSKindId.ExprKeyword]: [{ path: 'element.macro.fragment', within: [], test: [] }],
 		[TSKindId.ExternCrateDeclaration]: [
 			{
-				path: 'statement.import.package.private',
+				path: 'declaration.import.package.private',
 				within: [],
 				test: [
 					{ up: 0, via: [], plan: { op: 'is', types: [234], slots: { '204': 0 } } },
@@ -7508,7 +7519,7 @@ const table: PortableTable = {
 				]
 			},
 			{
-				path: 'statement.import.package.public.internal',
+				path: 'declaration.import.package.public.internal',
 				within: [],
 				test: [
 					{ up: 0, via: [], plan: { op: 'is', types: [234], slots: { '204': 0 } } },
@@ -7526,7 +7537,7 @@ const table: PortableTable = {
 				]
 			},
 			{
-				path: 'statement.import.package.public.parent',
+				path: 'declaration.import.package.public.parent',
 				within: [],
 				test: [
 					{ up: 0, via: [], plan: { op: 'is', types: [234], slots: { '204': 0 } } },
@@ -7544,7 +7555,7 @@ const table: PortableTable = {
 				]
 			},
 			{
-				path: 'statement.import.package.public.restricted',
+				path: 'declaration.import.package.public.restricted',
 				within: [],
 				test: [
 					{ up: 0, via: [], plan: { op: 'is', types: [234], slots: { '204': 0 } } },
@@ -7562,7 +7573,7 @@ const table: PortableTable = {
 				]
 			},
 			{
-				path: 'statement.import.package.public',
+				path: 'declaration.import.package.public',
 				within: [],
 				test: [
 					{ up: 0, via: [], plan: { op: 'is', types: [234], slots: { '204': 0 } } },
@@ -7570,14 +7581,14 @@ const table: PortableTable = {
 				]
 			},
 			{
-				path: 'statement.import.package.public.internal',
+				path: 'declaration.import.package.public.internal',
 				within: [],
 				test: [
 					{ up: 0, via: [], plan: { op: 'is', types: [234], slots: { '204': 0 } } },
 					{ up: 0, via: [{ slots: { '204': 0 } }], plan: { op: 'is', types: [484], slots: { '234': 0 } } }
 				]
 			},
-			{ path: 'statement.import.package', within: [], test: [] }
+			{ path: 'declaration.import.package', within: [], test: [] }
 		],
 		[TSKindId.ExternModifier]: [{ path: 'modifier.extern', within: [], test: [] }],
 		[TSKindId.F32Keyword]: [

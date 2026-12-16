@@ -2421,7 +2421,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "module"
 		},
 		{
 			"kind": "if",

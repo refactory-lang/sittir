@@ -24,6 +24,7 @@ export interface PortableIds {
 	declaration:
 		| TSKindId.ConstSpec
 		| TSKindId.FieldDeclaration
+		| TSKindId.FuncLiteral
 		| TSKindId.FunctionDeclaration
 		| TSKindId.MethodDeclaration
 		| TSKindId.MethodElem
@@ -41,6 +42,7 @@ export interface PortableIds {
 	'declaration.function.private': TSKindId.FunctionDeclaration;
 	'declaration.function.public': TSKindId.FunctionDeclaration;
 	'declaration.function.signature': TSKindId.FunctionDeclaration;
+	'declaration.function_expression': TSKindId.FuncLiteral;
 	'declaration.member':
 		| TSKindId.ConstSpec
 		| TSKindId.FieldDeclaration
@@ -541,6 +543,7 @@ export interface PortableIds {
 	'statement.declaration':
 		| TSKindId.ConstSpec
 		| TSKindId.FieldDeclaration
+		| TSKindId.FuncLiteral
 		| TSKindId.FunctionDeclaration
 		| TSKindId.MethodDeclaration
 		| TSKindId.MethodElem
@@ -658,6 +661,7 @@ export interface PortableTexts {
 	'declaration.function.private': never;
 	'declaration.function.public': never;
 	'declaration.function.signature': never;
+	'declaration.function_expression': never;
 	'declaration.member': never;
 	'declaration.member.constant': never;
 	'declaration.member.field': never;
@@ -825,6 +829,7 @@ export interface PortableKindsAt {
 		readonly $path: 'declaration';
 		readonly constant: PortableKindsAt['declaration.constant'];
 		readonly function: PortableKindsAt['declaration.function'];
+		readonly function_expression: PortableKindsAt['declaration.function_expression'];
 		readonly member: PortableKindsAt['declaration.member'];
 		readonly parameter: PortableKindsAt['declaration.parameter'];
 		readonly type: PortableKindsAt['declaration.type'];
@@ -847,6 +852,7 @@ export interface PortableKindsAt {
 	'declaration.function.private': { readonly $path: 'declaration.function.private' };
 	'declaration.function.public': { readonly $path: 'declaration.function.public' };
 	'declaration.function.signature': { readonly $path: 'declaration.function.signature' };
+	'declaration.function_expression': { readonly $namespace: 'declaration.function_expression' };
 	'declaration.member': {
 		readonly $namespace: 'declaration.member';
 		readonly constant: PortableKindsAt['declaration.member.constant'];
@@ -1211,6 +1217,7 @@ export interface PortableIsAt {
 	declaration: PortableGuard<PortableIds['declaration'], GoNode, TSKindId, PortableTexts['declaration']> & {
 		readonly constant: PortableIsAt['declaration.constant'];
 		readonly function: PortableIsAt['declaration.function'];
+		readonly function_expression: PortableIsAt['declaration.function_expression'];
 		readonly member: PortableIsAt['declaration.member'];
 		readonly parameter: PortableIsAt['declaration.parameter'];
 		readonly type: PortableIsAt['declaration.type'];
@@ -1265,6 +1272,12 @@ export interface PortableIsAt {
 		GoNode,
 		TSKindId,
 		PortableTexts['declaration.function.signature']
+	> & {};
+	'declaration.function_expression': PortableGuard<
+		PortableIds['declaration.function_expression'],
+		GoNode,
+		TSKindId,
+		PortableTexts['declaration.function_expression']
 	> & {};
 	'declaration.member': PortableGuard<
 		PortableIds['declaration.member'],
@@ -2194,6 +2207,7 @@ const table: PortableTable = {
 			ids: [
 				TSKindId.ConstSpec,
 				TSKindId.FieldDeclaration,
+				TSKindId.FuncLiteral,
 				TSKindId.FunctionDeclaration,
 				TSKindId.MethodDeclaration,
 				TSKindId.MethodElem,
@@ -2206,7 +2220,7 @@ const table: PortableTable = {
 				TSKindId.VariadicParameterDeclaration
 			],
 			exact: true,
-			targets: ['declaration.constant']
+			targets: ['declaration.constant', 'expression.function']
 		},
 		'declaration.constant': { ids: [TSKindId.ConstSpec], exact: true },
 		'declaration.constant.private': { ids: [TSKindId.ConstSpec], exact: false },
@@ -2215,6 +2229,7 @@ const table: PortableTable = {
 		'declaration.function.private': { ids: [TSKindId.FunctionDeclaration], exact: false },
 		'declaration.function.public': { ids: [TSKindId.FunctionDeclaration], exact: false },
 		'declaration.function.signature': { ids: [TSKindId.FunctionDeclaration], exact: false },
+		'declaration.function_expression': { ids: [TSKindId.FuncLiteral], exact: true, targets: ['expression.function'] },
 		'declaration.member': {
 			ids: [TSKindId.ConstSpec, TSKindId.FieldDeclaration, TSKindId.MethodDeclaration, TSKindId.MethodElem],
 			exact: true,
@@ -2774,7 +2789,7 @@ const table: PortableTable = {
 				TSKindId.VariadicParameterDeclaration
 			],
 			exact: false,
-			targets: ['declaration', 'declaration.constant', 'expression', 'identifier', 'literal']
+			targets: ['declaration', 'declaration.constant', 'expression', 'expression.function', 'identifier', 'literal']
 		},
 		'statement.block': { ids: [TSKindId.Block], exact: true },
 		'statement.break': { ids: [TSKindId.BreakStatement], exact: true },
@@ -2783,6 +2798,7 @@ const table: PortableTable = {
 			ids: [
 				TSKindId.ConstSpec,
 				TSKindId.FieldDeclaration,
+				TSKindId.FuncLiteral,
 				TSKindId.FunctionDeclaration,
 				TSKindId.MethodDeclaration,
 				TSKindId.MethodElem,
@@ -2795,7 +2811,7 @@ const table: PortableTable = {
 				TSKindId.VariadicParameterDeclaration
 			],
 			exact: true,
-			targets: ['declaration', 'declaration.constant']
+			targets: ['declaration', 'declaration.constant', 'expression.function']
 		},
 		'statement.empty': { ids: [TSKindId.EmptyStatement], exact: true },
 		'statement.expression': {

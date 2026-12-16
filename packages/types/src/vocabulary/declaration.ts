@@ -13,6 +13,7 @@ export interface DeclarationSynonyms {
 	readonly index: 'indexer';
 	readonly internal: 'crate';
 	readonly module: 'mod';
+	readonly package: 'crate';
 	readonly parameters: 'param_spec';
 	readonly receiver: 'self' | 'this';
 	readonly special: 'dunder' | 'magic';

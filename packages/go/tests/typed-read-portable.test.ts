@@ -55,3 +55,13 @@ describe.each(Object.entries(engines))('a tilde term, in %s storage', (_, engine
 		expect(engine.parse(`package p\n${source}\n`).$errors).toHaveLength(0);
 	});
 });
+
+describe("go's function literal is a declaration too, by its alias", () => {
+	it('func() {} is the function expression and the alias of it', async () => {
+		using engine = await createEngine(language);
+		const portable = (await createEngine(language, { api: 'portable' })) as unknown as { is: Record<string, Record<string, (node: unknown) => boolean>> };
+		const literal = [...engine.parse('package p\nvar f = func() {}\n').$query().$descendants.ofType(engine.kinds.FuncLiteral)][0]!;
+		expect(portable.is.expression!.function!(literal)).toBe(true);
+		expect(portable.is.declaration!.function_expression!(literal)).toBe(true);
+	});
+});

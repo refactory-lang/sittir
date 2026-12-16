@@ -3116,7 +3116,7 @@
       "_statements": [
         {
           "$type": 204,
-          "_name": {
+          "_module": {
             "$text": "std",
             "$type": 1
           }
@@ -3127,14 +3127,14 @@
             "$text": "ruststd",
             "$type": 1
           },
-          "_name": {
+          "_module": {
             "$text": "std",
             "$type": 1
           }
         },
         {
           "$type": 204,
-          "_name": {
+          "_module": {
             "$text": "futures",
             "$type": 1
           },
@@ -3153,7 +3153,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file statements: (extern_crate_declaration crate: (crate) name: (identifier)) statements: (extern_crate_declaration crate: (crate) name: (identifier) alias: (identifier)) statements: (extern_crate_declaration visibility_modifier: (visibility_modifier (visibility_modifier_pub)) crate: (crate) name: (identifier)))",
+    "expectedReparseTree": "(source_file statements: (extern_crate_declaration crate: (crate) module: (identifier)) statements: (extern_crate_declaration crate: (crate) module: (identifier) alias: (identifier)) statements: (extern_crate_declaration visibility_modifier: (visibility_modifier (visibility_modifier_pub)) crate: (crate) module: (identifier)))",
     "expectedSourceOut": "\nextern crate std;\nextern crate std as ruststd;\npub extern crate futures;\n",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -3167,7 +3167,7 @@
     "grammar": "rust",
     "input": {
       "$type": 204,
-      "_name": {
+      "_module": {
         "$text": "std",
         "$type": 1
       }
@@ -3178,7 +3178,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(extern_crate_declaration crate: (crate) name: (identifier))",
+    "expectedReparseTree": "(extern_crate_declaration crate: (crate) module: (identifier))",
     "expectedSourceOut": "extern crate std;",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -3196,7 +3196,7 @@
         "$text": "ruststd",
         "$type": 1
       },
-      "_name": {
+      "_module": {
         "$text": "std",
         "$type": 1
       }
@@ -3207,7 +3207,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(extern_crate_declaration crate: (crate) name: (identifier) alias: (identifier))",
+    "expectedReparseTree": "(extern_crate_declaration crate: (crate) module: (identifier) alias: (identifier))",
     "expectedSourceOut": "extern crate std as ruststd;",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -3221,7 +3221,7 @@
     "grammar": "rust",
     "input": {
       "$type": 204,
-      "_name": {
+      "_module": {
         "$text": "futures",
         "$type": 1
       },
@@ -3238,7 +3238,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(extern_crate_declaration visibility_modifier: (visibility_modifier (visibility_modifier_pub)) crate: (crate) name: (identifier))",
+    "expectedReparseTree": "(extern_crate_declaration visibility_modifier: (visibility_modifier (visibility_modifier_pub)) crate: (crate) module: (identifier))",
     "expectedSourceOut": "pub extern crate futures;",
     "grammar": "rust",
     "kind": "roundtrip",

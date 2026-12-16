@@ -1543,7 +1543,7 @@
         },
         {
           "type": "FIELD",
-          "name": "name",
+          "name": "module",
           "content": {
             "type": "CHOICE",
             "members": [
@@ -1556,6 +1556,9 @@
                 "name": "self"
               }
             ]
+          },
+          "annotations": {
+            "fieldSource": "override"
           }
         },
         {

@@ -6745,10 +6745,10 @@
       }
     },
     "extern_crate_declaration": {
-      "vocab": "statement.import.package",
+      "vocab": "declaration.import.package",
       "read": [
         {
-          "vocab": "statement.import.package.private",
+          "vocab": "declaration.import.package.private",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -6841,7 +6841,7 @@
           ]
         },
         {
-          "vocab": "statement.import.package.public.internal",
+          "vocab": "declaration.import.package.public.internal",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -6934,7 +6934,7 @@
           ]
         },
         {
-          "vocab": "statement.import.package.public.parent",
+          "vocab": "declaration.import.package.public.parent",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -7027,7 +7027,7 @@
           ]
         },
         {
-          "vocab": "statement.import.package.public.restricted",
+          "vocab": "declaration.import.package.public.restricted",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -7120,7 +7120,7 @@
           ]
         },
         {
-          "vocab": "statement.import.package.public",
+          "vocab": "declaration.import.package.public",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -7160,7 +7160,7 @@
           ]
         },
         {
-          "vocab": "statement.import.package.public.internal",
+          "vocab": "declaration.import.package.public.internal",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -7200,7 +7200,7 @@
           ]
         },
         {
-          "vocab": "statement.import.package",
+          "vocab": "declaration.import.package",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -7209,18 +7209,18 @@
       ],
       "slots": [
         {
-          "name": "name",
+          "name": "module",
           "route": "slot",
-          "slot": "name",
+          "slot": "module",
           "path": [
             {
               "owner": "extern_crate_declaration",
-              "slot": "name"
+              "slot": "module"
             }
           ]
         },
         {
-          "name": "alias",
+          "name": "name",
           "route": "slot",
           "slot": "alias",
           "path": [
@@ -23306,7 +23306,7 @@
       },
       {
         "depth": 2,
-        "paths": 88,
+        "paths": 89,
         "kinds": 120,
         "refinements": 5
       },
@@ -23314,7 +23314,7 @@
         "depth": 3,
         "paths": 97,
         "kinds": 113,
-        "refinements": 63
+        "refinements": 62
       },
       {
         "depth": 4,

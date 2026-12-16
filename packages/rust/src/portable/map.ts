@@ -2178,6 +2178,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -2246,12 +2252,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.call.macro'>
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -2436,6 +2436,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -2578,12 +2584,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -2842,6 +2842,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -2984,12 +2990,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -3248,6 +3248,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -3390,12 +3396,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -3654,6 +3654,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -3796,12 +3802,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -4060,6 +4060,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -4202,12 +4208,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -4473,6 +4473,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -4615,12 +4621,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -5428,6 +5428,67 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type_parameter.value'>;
 			readonly whereClause: V.Read<RustMap, 'clause.where'>;
 			readonly $forms: V.Form<'name' | 'path'>;
+		};
+		readonly 'declaration.import.package': {
+			readonly module:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier.receiver'>
+				| 'self';
+			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
+			readonly $forms: V.Form<'module'>;
+		};
+		readonly 'declaration.import.package.private': {
+			readonly module:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier.receiver'>
+				| 'self';
+			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
+			readonly $forms: V.Form<'module'>;
+		};
+		readonly 'declaration.import.package.public': {
+			readonly module:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier.receiver'>
+				| 'self';
+			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
+			readonly $forms: V.Form<'module'>;
+		};
+		readonly 'declaration.import.package.public.internal': {
+			readonly module:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier.receiver'>
+				| 'self';
+			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
+			readonly $forms: V.Form<'module'>;
+		};
+		readonly 'declaration.import.package.public.parent': {
+			readonly module:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier.receiver'>
+				| 'self';
+			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
+			readonly $forms: V.Form<'module'>;
+		};
+		readonly 'declaration.import.package.public.restricted': {
+			readonly module:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier.receiver'>
+				| 'self';
+			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
+			readonly path:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Read<RustMap, 'identifier.qualified'>
+				| 'crate'
+				| 'self'
+				| 'super';
+			readonly $forms: V.Form<'module' | 'path'>;
 		};
 		readonly 'declaration.macro': {
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
@@ -7964,6 +8025,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -8106,12 +8173,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -8370,6 +8431,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -8512,12 +8579,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -8776,6 +8837,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -8918,12 +8985,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -9182,6 +9243,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -9324,12 +9391,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -9588,6 +9649,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -9730,12 +9797,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -10001,6 +10062,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -10143,12 +10210,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -10980,6 +11041,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -11042,12 +11109,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.call.macro'>
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -11080,6 +11141,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -11142,12 +11209,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.call.macro'>
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -11179,6 +11240,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -11241,12 +11308,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.call.macro'>
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -11278,6 +11339,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -11340,12 +11407,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.call.macro'>
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -11377,6 +11438,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -11439,12 +11506,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.call.macro'>
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -11476,6 +11537,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -11538,12 +11605,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.call.macro'>
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -11582,6 +11643,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -11644,12 +11711,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.call.macro'>
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -12106,6 +12167,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -12180,12 +12247,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.call.macro'>
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -12261,6 +12322,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -12335,12 +12402,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.call.macro'>
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -12416,6 +12477,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -12490,12 +12557,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.call.macro'>
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -12571,6 +12632,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -12645,12 +12712,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.call.macro'>
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -12726,6 +12787,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -12800,12 +12867,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.call.macro'>
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -12881,6 +12942,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.constant.public.parent'>
 				| V.Read<RustMap, 'declaration.constant.public.restricted'>
 				| V.Read<RustMap, 'declaration.extension'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -12955,12 +13022,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'expression.call.macro'>
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -25268,6 +25329,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -25410,12 +25477,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -27563,6 +27624,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -27705,12 +27772,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -28028,6 +28089,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -28170,12 +28237,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -29035,6 +29096,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -29177,12 +29244,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -29335,6 +29396,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -29477,12 +29544,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -29635,6 +29696,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -29777,12 +29844,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -29935,6 +29996,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -30077,12 +30144,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -30235,6 +30296,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -30377,12 +30444,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -30535,6 +30596,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -30677,12 +30744,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -31050,6 +31111,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -31192,12 +31259,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -31342,73 +31403,6 @@ export interface RustMap extends V.GrammarMap {
 				| 'super';
 			readonly $forms: V.Form<'argument'>;
 		};
-		readonly 'statement.import.package': {
-			readonly alias: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
-			readonly argument: never;
-			readonly name:
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
-				| 'self';
-			readonly $forms: V.Form<'name'>;
-		};
-		readonly 'statement.import.package.private': {
-			readonly alias: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
-			readonly argument: never;
-			readonly name:
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
-				| 'self';
-			readonly $forms: V.Form<'name'>;
-		};
-		readonly 'statement.import.package.public': {
-			readonly alias: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
-			readonly argument: never;
-			readonly name:
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
-				| 'self';
-			readonly $forms: V.Form<'name'>;
-		};
-		readonly 'statement.import.package.public.internal': {
-			readonly alias: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
-			readonly argument: never;
-			readonly name:
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
-				| 'self';
-			readonly $forms: V.Form<'name'>;
-		};
-		readonly 'statement.import.package.public.parent': {
-			readonly alias: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
-			readonly argument: never;
-			readonly name:
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
-				| 'self';
-			readonly $forms: V.Form<'name'>;
-		};
-		readonly 'statement.import.package.public.restricted': {
-			readonly alias: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
-			readonly argument: never;
-			readonly name:
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier.receiver'>
-				| 'self';
-			readonly path:
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
-				| 'crate'
-				| 'self'
-				| 'super';
-			readonly $forms: V.Form<'name' | 'path'>;
-		};
 		readonly 'statement.import.private': {
 			readonly argument:
 				| V.Read<RustMap, 'clause.import.alias'>
@@ -31509,6 +31503,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -31651,12 +31651,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -31911,6 +31905,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -32053,12 +32053,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -32367,6 +32361,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
 				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
 				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
+				| V.Read<RustMap, 'declaration.import.package'>
+				| V.Read<RustMap, 'declaration.import.package.private'>
+				| V.Read<RustMap, 'declaration.import.package.public'>
+				| V.Read<RustMap, 'declaration.import.package.public.internal'>
+				| V.Read<RustMap, 'declaration.import.package.public.parent'>
+				| V.Read<RustMap, 'declaration.import.package.public.restricted'>
 				| V.Read<RustMap, 'declaration.macro.brace'>
 				| V.Read<RustMap, 'declaration.macro.bracket'>
 				| V.Read<RustMap, 'declaration.macro.paren'>
@@ -32509,12 +32509,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'statement.empty'>
 				| V.Read<RustMap, 'statement.if'>
 				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
 				| V.Read<RustMap, 'statement.import.private'>
 				| V.Read<RustMap, 'statement.import.public'>
 				| V.Read<RustMap, 'statement.import.public.internal'>
@@ -33654,6 +33648,12 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'declaration.function.signature.public.internal': TSKindId.FunctionSignatureItem;
 			readonly 'declaration.function.signature.public.parent': TSKindId.FunctionSignatureItem;
 			readonly 'declaration.function.signature.public.restricted': TSKindId.FunctionSignatureItem;
+			readonly 'declaration.import.package': TSKindId.ExternCrateDeclaration;
+			readonly 'declaration.import.package.private': TSKindId.ExternCrateDeclaration;
+			readonly 'declaration.import.package.public': TSKindId.ExternCrateDeclaration;
+			readonly 'declaration.import.package.public.internal': TSKindId.ExternCrateDeclaration;
+			readonly 'declaration.import.package.public.parent': TSKindId.ExternCrateDeclaration;
+			readonly 'declaration.import.package.public.restricted': TSKindId.ExternCrateDeclaration;
 			readonly 'declaration.macro.brace': TSKindId.MacroDefinitionBrace;
 			readonly 'declaration.macro.bracket': TSKindId.MacroDefinitionBracket;
 			readonly 'declaration.macro.paren': TSKindId.MacroDefinitionParen;
@@ -33930,12 +33930,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'statement.empty': TSKindId.EmptyStatement;
 			readonly 'statement.if': TSKindId.IfExpression;
 			readonly 'statement.import': TSKindId.UseDeclaration;
-			readonly 'statement.import.package': TSKindId.ExternCrateDeclaration;
-			readonly 'statement.import.package.private': TSKindId.ExternCrateDeclaration;
-			readonly 'statement.import.package.public': TSKindId.ExternCrateDeclaration;
-			readonly 'statement.import.package.public.internal': TSKindId.ExternCrateDeclaration;
-			readonly 'statement.import.package.public.parent': TSKindId.ExternCrateDeclaration;
-			readonly 'statement.import.package.public.restricted': TSKindId.ExternCrateDeclaration;
 			readonly 'statement.import.private': TSKindId.UseDeclaration;
 			readonly 'statement.import.public': TSKindId.UseDeclaration;
 			readonly 'statement.import.public.internal': TSKindId.UseDeclaration;
@@ -34018,6 +34012,12 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.function.signature.public.internal': 'async' | 'const' | 'default' | 'unsafe';
 		readonly 'declaration.function.signature.public.parent': 'async' | 'const' | 'default' | 'unsafe';
 		readonly 'declaration.function.signature.public.restricted': 'async' | 'const' | 'default' | 'unsafe';
+		readonly 'declaration.import.package': never;
+		readonly 'declaration.import.package.private': never;
+		readonly 'declaration.import.package.public': never;
+		readonly 'declaration.import.package.public.internal': never;
+		readonly 'declaration.import.package.public.parent': never;
+		readonly 'declaration.import.package.public.restricted': never;
 		readonly 'declaration.macro': never;
 		readonly 'declaration.macro.brace': never;
 		readonly 'declaration.macro.bracket': never;
@@ -34260,12 +34260,6 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'statement.empty': never;
 		readonly 'statement.if': never;
 		readonly 'statement.import': never;
-		readonly 'statement.import.package': never;
-		readonly 'statement.import.package.private': never;
-		readonly 'statement.import.package.public': never;
-		readonly 'statement.import.package.public.internal': never;
-		readonly 'statement.import.package.public.parent': never;
-		readonly 'statement.import.package.public.restricted': never;
 		readonly 'statement.import.private': never;
 		readonly 'statement.import.public': never;
 		readonly 'statement.import.public.internal': never;
@@ -34381,6 +34375,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly receiver: 'declaration.parameter.receiver';
 			readonly whereClause: 'clause.where';
 		};
+		readonly 'declaration.import.package.public.restricted': { readonly path: 'identifier.qualified' };
 		readonly 'declaration.macro': { readonly rules: 'clause.macro.rule' };
 		readonly 'declaration.macro.brace': { readonly rules: 'clause.macro.rule' };
 		readonly 'declaration.macro.bracket': { readonly rules: 'clause.macro.rule' };
@@ -34589,7 +34584,6 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'statement.block': { readonly label: 'identifier.label' };
 		readonly 'statement.break': { readonly label: 'identifier.label' };
 		readonly 'statement.continue': { readonly label: 'identifier.label' };
-		readonly 'statement.import.package.public.restricted': { readonly path: 'identifier.qualified' };
 		readonly 'statement.import.public.restricted': { readonly path: 'identifier.qualified' };
 		readonly 'statement.loop': { readonly label: 'identifier.label' };
 		readonly 'statement.loop.for_each': { readonly label: 'identifier.label' };
@@ -35091,6 +35085,14 @@ export interface RustMap extends V.GrammarMap {
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
 					| SupertypeSurface<ScopedTypeIdentifier, T.BoundByKindId>
 					| SupertypeSurface<ScopedTypeIdentifier, T.ParsedByKindId>;
+			};
+		};
+		readonly 'declaration.import.package.public.restricted': {
+			readonly path: {
+				readonly 'identifier.qualified':
+					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
+					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
+					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.member.enum_member': {
@@ -36976,14 +36978,6 @@ export interface RustMap extends V.GrammarMap {
 					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
 			};
 		};
-		readonly 'statement.import.package.public.restricted': {
-			readonly path: {
-				readonly 'identifier.qualified':
-					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
-					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
-					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
-			};
-		};
 		readonly 'statement.import.private': {
 			readonly argument: {
 				readonly 'identifier.qualified':
@@ -38732,6 +38726,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -38800,12 +38800,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.call.macro': 'macro';
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -38923,6 +38917,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -39060,12 +39060,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -39245,6 +39239,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -39382,12 +39382,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -39567,6 +39561,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -39704,12 +39704,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -39889,6 +39883,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -40026,12 +40026,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -40211,6 +40205,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -40348,12 +40348,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -40534,6 +40528,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -40671,12 +40671,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -41162,6 +41156,19 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
 				readonly 'declaration.type_parameter.value': 'value';
 			};
+		};
+		readonly 'declaration.import.package': { readonly module: { readonly 'identifier.receiver': 'receiver' } };
+		readonly 'declaration.import.package.private': { readonly module: { readonly 'identifier.receiver': 'receiver' } };
+		readonly 'declaration.import.package.public': { readonly module: { readonly 'identifier.receiver': 'receiver' } };
+		readonly 'declaration.import.package.public.internal': {
+			readonly module: { readonly 'identifier.receiver': 'receiver' };
+		};
+		readonly 'declaration.import.package.public.parent': {
+			readonly module: { readonly 'identifier.receiver': 'receiver' };
+		};
+		readonly 'declaration.import.package.public.restricted': {
+			readonly module: { readonly 'identifier.receiver': 'receiver' };
+			readonly path: { readonly 'identifier.qualified': 'qualified' };
 		};
 		readonly 'declaration.member.enum_member': {
 			readonly fields: {
@@ -43111,6 +43118,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -43248,12 +43261,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -43433,6 +43440,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -43570,12 +43583,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -43755,6 +43762,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -43892,12 +43905,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -44077,6 +44084,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -44214,12 +44227,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -44399,6 +44406,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -44536,12 +44549,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -44722,6 +44729,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -44859,12 +44872,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -45372,6 +45379,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -45434,12 +45447,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.call.macro': 'macro';
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -45468,6 +45475,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -45530,12 +45543,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.call.macro': 'macro';
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -45564,6 +45571,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -45626,12 +45639,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.call.macro': 'macro';
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -45660,6 +45667,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -45722,12 +45735,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.call.macro': 'macro';
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -45756,6 +45763,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -45818,12 +45831,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.call.macro': 'macro';
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -45852,6 +45859,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -45914,12 +45927,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.call.macro': 'macro';
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -45949,6 +45956,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -46011,12 +46024,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.call.macro': 'macro';
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -46355,6 +46362,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -46429,12 +46442,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.call.macro': 'macro';
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -46485,6 +46492,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -46559,12 +46572,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.call.macro': 'macro';
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -46615,6 +46622,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -46689,12 +46702,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.call.macro': 'macro';
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -46745,6 +46752,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -46819,12 +46832,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.call.macro': 'macro';
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -46875,6 +46882,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -46949,12 +46962,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.call.macro': 'macro';
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -47005,6 +47012,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.constant.public.parent': 'constant.public.parent';
 				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
 				readonly 'declaration.extension': 'extension';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -47079,12 +47092,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.call.macro': 'macro';
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -55633,6 +55640,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -55770,12 +55783,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -57523,6 +57530,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -57660,12 +57673,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -57766,6 +57773,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -57903,12 +57916,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -58447,6 +58454,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -58584,12 +58597,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -58707,6 +58714,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -58844,12 +58857,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -58967,6 +58974,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -59104,12 +59117,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -59227,6 +59234,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -59364,12 +59377,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -59487,6 +59494,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -59624,12 +59637,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -59747,6 +59754,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -59884,12 +59897,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -60180,6 +60187,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -60317,12 +60330,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -60428,19 +60435,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 			};
 		};
-		readonly 'statement.import.package': { readonly name: { readonly 'identifier.receiver': 'receiver' } };
-		readonly 'statement.import.package.private': { readonly name: { readonly 'identifier.receiver': 'receiver' } };
-		readonly 'statement.import.package.public': { readonly name: { readonly 'identifier.receiver': 'receiver' } };
-		readonly 'statement.import.package.public.internal': {
-			readonly name: { readonly 'identifier.receiver': 'receiver' };
-		};
-		readonly 'statement.import.package.public.parent': {
-			readonly name: { readonly 'identifier.receiver': 'receiver' };
-		};
-		readonly 'statement.import.package.public.restricted': {
-			readonly name: { readonly 'identifier.receiver': 'receiver' };
-			readonly path: { readonly 'identifier.qualified': 'qualified' };
-		};
 		readonly 'statement.import.private': {
 			readonly argument: {
 				readonly 'clause.import.alias': 'alias';
@@ -60508,6 +60502,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -60645,12 +60645,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -60852,6 +60846,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -60989,12 +60989,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';
@@ -61233,6 +61227,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
 				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
 				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
+				readonly 'declaration.import.package': 'package';
+				readonly 'declaration.import.package.private': 'package.private';
+				readonly 'declaration.import.package.public': 'package.public';
+				readonly 'declaration.import.package.public.internal': 'package.public.internal';
+				readonly 'declaration.import.package.public.parent': 'package.public.parent';
+				readonly 'declaration.import.package.public.restricted': 'package.public.restricted';
 				readonly 'declaration.macro.brace': 'brace';
 				readonly 'declaration.macro.bracket': 'bracket';
 				readonly 'declaration.macro.paren': 'paren';
@@ -61370,12 +61370,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
 				readonly 'statement.import.private': 'import.private';
 				readonly 'statement.import.public': 'import.public';
 				readonly 'statement.import.public.internal': 'import.public.internal';

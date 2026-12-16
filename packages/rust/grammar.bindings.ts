@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "53b84a10372dafc8494f42ef3ca47d13b42bfda5c924a2153e6c6779c13cda92";
+export const hash = "e9c53664bb57fee6fe55658412cbbe5a1dce46c26061c63582c2cb9a048b3851";
 
 export const renames = {
 	source_file: "file",
@@ -21,7 +21,6 @@ export const renames = {
 	associated_type: "associated_type_alias_declaration",
 	mod_item: "module_declaration",
 	foreign_mod_item: "foreign_module_declaration",
-	extern_crate_declaration: "package_import_statement",
 	const_item: "constant_declaration",
 	let_declaration: "variable_declaration",
 	macro_definition: "macro_declaration",
@@ -34,6 +33,7 @@ export const renames = {
 	type_parameter: "type_parameter_declaration",
 	const_parameter: "value_type_parameter_declaration",
 	lifetime_parameter: "lifetime_type_parameter_declaration",
+	extern_crate_declaration: "package_declaration",
 	block: "block_statement",
 	if_expression: "if_statement",
 	loop_expression: "loop_statement",
@@ -124,6 +124,7 @@ export default grammar(
 		edits: {
 			attributed_element: { "0": field("attributes") },
 			const_parameter: { "4/0/1": field("default") },
+			extern_crate_declaration: { "3": field("module") },
 			field_expression: { "0": field("object"), "2": field("property") },
 			field_initializer: { "0": field("attributes"), "1": field("name") },
 			field_pattern_named: { "0/0": field("by_reference"), "2/0": field("member") },

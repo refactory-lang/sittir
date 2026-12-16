@@ -268,11 +268,12 @@ describe('portable is: rust', async () => {
 		expect(at('pattern.list')(slice)).toBe(true);
 	});
 
-	it('reads a numeric cast as the conversion and a renamed use as the import alias', () => {
-		const SOURCE = 'use a::b as c;\nfn f() -> u8 { 1 as u8 }\n';
+	it('reads a numeric cast as the conversion, a renamed use as the import alias and an extern crate as the package import', () => {
+		const SOURCE = 'extern crate serde as s;\nuse a::b as c;\nfn f() -> u8 { 1 as u8 }\n';
 		const alias = find(SOURCE, 'use_as_clause');
 		const cast = find(SOURCE, 'type_cast_expression');
 		expect(at('clause.import.alias')(alias)).toBe(true);
+		expect(at('declaration.import.package')(find(SOURCE, 'extern_crate_declaration'))).toBe(true);
 		expect(at('expression.cast.conversion')(cast)).toBe(true);
 	});
 
@@ -591,6 +592,17 @@ describe('portable is: typescript', async () => {
 		expect(at('declaration.member.signature.index')(mapped)).toBe(false);
 	});
 
+	it('reads a function expression and a class expression as declarations too, by their aliases', () => {
+		const SOURCE = 'const f = function g() {};\nconst C = class {};\nfunction h() {}\n';
+		const fn = find(SOURCE, 'function_expression');
+		const cls = find(SOURCE, 'class');
+		expect(at('expression.function')(fn)).toBe(true);
+		expect(at('declaration.function_expression')(fn)).toBe(true);
+		expect(at('expression.class')(cls)).toBe(true);
+		expect(at('declaration.class_expression')(cls)).toBe(true);
+		expect(at('declaration.function_expression')(find(SOURCE, 'function_declaration'))).toBe(false);
+	});
+
 	it('reads a type-only import as an import', () => {
 		const SOURCE = 'import type { A } from "a";\nimport { C } from "c";\n';
 		const type = find(SOURCE, 'import_statement');
@@ -829,7 +841,7 @@ describe('portable is: each kind under its neutral name', () => {
 			['class A:\n    def __add__(self, o): pass\n', 'method_declaration', 'declaration.member.method.special']
 		],
 		rust: [
-			['extern crate foo;\n', 'extern_crate_declaration', 'statement.import.package'],
+			['extern crate foo;\n', 'extern_crate_declaration', 'declaration.import.package'],
 			['fn f() { for x in y {} }\n', 'for_expression', 'statement.loop.for_each'],
 			['fn f() { a::b(); }\n', 'call_expression', 'expression.call.qualified'],
 			['fn f() -> Option<u8> { x?; None }\n', 'try_expression', 'expression.propagate'],

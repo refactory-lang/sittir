@@ -2479,12 +2479,12 @@ export function objectOrderedFieldDeclarationList$with$elements(this: WithMember
 
 export function buildExternCrateDeclaration<
 	VisibilityModifierSlot extends T.ExternCrateDeclaration.Config['visibilityModifier'],
-	NameSlot extends T.ExternCrateDeclaration.Config['name'],
+	ModuleSlot extends T.ExternCrateDeclaration.Config['module'],
 	AliasSlot extends T.ExternCrateDeclaration.Config['alias']
 >(
 	config: RefusingConfig<
 		T.ExternCrateDeclaration.Config,
-		{ visibilityModifier: VisibilityModifierSlot; name: NameSlot; alias: AliasSlot },
+		{ visibilityModifier: VisibilityModifierSlot; module: ModuleSlot; alias: AliasSlot },
 		T.ExternCrateDeclaration
 	>
 ): T.ExternCrateDeclaration.Bound;
@@ -2495,24 +2495,24 @@ export function buildExternCrateDeclaration(config: T.ExternCrateDeclaration.Con
 		(v: never) => buildVisibilityModifier(v),
 		TSKindId.VisibilityModifier
 	);
-	const _name = kindIdStorage<NonNullable<T.ExternCrateDeclaration['_name']>>(config.name);
+	const _module = kindIdStorage<NonNullable<T.ExternCrateDeclaration['_module']>>(config.module);
 	const _alias = config.alias;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'extern_crate_declaration', {
 			visibilityModifier: _visibility_modifier,
-			name: _name,
+			module: _module,
 			alias: _alias
 		});
 	const node = {
 		$type: TSKindId.ExternCrateDeclaration as const,
 		_visibility_modifier,
-		_name,
+		_module,
 		_alias,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		visibilityModifier: objectExternCrateDeclaration$visibilityModifier,
-		name: objectExternCrateDeclaration$name,
+		module: objectExternCrateDeclaration$module,
 		alias: objectExternCrateDeclaration$alias,
 		$render: objectRender,
 		toString: handleToString,
@@ -2528,7 +2528,7 @@ export function buildExternCrateDeclaration(config: T.ExternCrateDeclaration.Con
 	};
 	node.$with = {
 		visibilityModifier: objectExternCrateDeclaration$with$visibilityModifier,
-		name: objectExternCrateDeclaration$with$name,
+		module: objectExternCrateDeclaration$with$module,
 		alias: objectExternCrateDeclaration$with$alias,
 		[RECEIVER]: node
 	};
@@ -2559,9 +2559,9 @@ function buildExternCrateDeclaration$with(node: Held, setter: string, args: read
 					args.map((v) => wrapHoisted(v, (v: never) => buildVisibilityModifier(v), TSKindId.VisibilityModifier)),
 				TSKindId.VisibilityModifier
 			);
-		case 'name':
-			return applySetter(args, (value: Admit<NonNullable<T.ExternCrateDeclaration.Config>['name']>) =>
-				rebuilt(node, handle, () => buildExternCrateDeclaration({ ...config, name: value }))
+		case 'module':
+			return applySetter(args, (value: Admit<NonNullable<T.ExternCrateDeclaration.Config>['module']>) =>
+				rebuilt(node, handle, () => buildExternCrateDeclaration({ ...config, module: value }))
 			);
 		case 'alias':
 			return applySetter(args, (value?: Admit<T.Identifier>) =>
@@ -2582,8 +2582,8 @@ export function objectExternCrateDeclaration$visibilityModifier(
 		false
 	);
 }
-export function objectExternCrateDeclaration$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
+export function objectExternCrateDeclaration$module(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_module');
 }
 export function objectExternCrateDeclaration$alias(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_alias');
@@ -2591,8 +2591,8 @@ export function objectExternCrateDeclaration$alias(this: Held & Readonly<Record<
 export function objectExternCrateDeclaration$with$visibilityModifier(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'visibilityModifier', args);
 }
-export function objectExternCrateDeclaration$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
+export function objectExternCrateDeclaration$with$module(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'module', args);
 }
 export function objectExternCrateDeclaration$with$alias(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'alias', args);

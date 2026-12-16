@@ -50,7 +50,7 @@ export const records = {
 	FieldDeclarationListNode: { words: 3, elements: { word: 2 } },
 	FieldDeclarationNode: { words: 5, visibility_modifier: { word: 2 }, name: { word: 3 }, type_: { word: 4 } },
 	OrderedFieldDeclarationListNode: { words: 3, elements: { word: 2 } },
-	ExternCrateDeclarationNode: { words: 5, visibility_modifier: { word: 2 }, name: { word: 3 }, alias: { word: 4 } },
+	ExternCrateDeclarationNode: { words: 5, visibility_modifier: { word: 2 }, module: { word: 3 }, alias: { word: 4 } },
 	ConstItemNode: {
 		words: 6,
 		visibility_modifier: { word: 2 },

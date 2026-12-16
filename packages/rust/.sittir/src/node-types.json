@@ -3018,7 +3018,7 @@
           }
         ]
       },
-      "name": {
+      "module": {
         "multiple": false,
         "required": true,
         "types": [

@@ -1566,6 +1566,46 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
+    "message": "declaration.import.package.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.import.package.public: a preset at visibilityModifier.content that is not one keyword or text"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.import.package.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.import.package.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.import.package.public.restricted: path's step at content is mounted, not a plain slot"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
     "message": "declaration.member.enum_member.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
@@ -2295,46 +2335,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "modifier.visibility.public.restricted: path's step at visibilityModifierPubScope is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.import.package.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.import.package.public: a preset at visibilityModifier.content that is not one keyword or text"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.import.package.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.import.package.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.import.package.public.restricted: path's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",

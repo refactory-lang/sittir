@@ -252,6 +252,32 @@ export namespace Declaration {
 			}
 		}
 	}
+	export namespace Import {
+		export namespace Package {
+			export interface Private<G extends GrammarMap, K extends Under<'declaration.import.package.private'> = 'declaration.import.package.private'> extends RefinedBy<V.Declaration.Import.Package<G, K>, V.Modifier.Visibility.Private<G>> {
+				// claimed by r
+				readonly $path: K;
+			}
+			export interface Public<G extends GrammarMap, K extends Under<'declaration.import.package.public'> = 'declaration.import.package.public'> extends RefinedBy<V.Declaration.Import.Package<G, K>, V.Modifier.Visibility.Public<G>> {
+				// claimed by r
+				readonly $path: K;
+			}
+			export namespace Public {
+				export interface Internal<G extends GrammarMap, K extends Under<'declaration.import.package.public.internal'> = 'declaration.import.package.public.internal'> extends RefinedBy<V.Declaration.Import.Package.Public<G, K>, V.Modifier.Visibility.Public.Internal<G>> {
+					// claimed by r
+					readonly $path: K;
+				}
+				export interface Parent<G extends GrammarMap, K extends Under<'declaration.import.package.public.parent'> = 'declaration.import.package.public.parent'> extends RefinedBy<V.Declaration.Import.Package.Public<G, K>, V.Modifier.Visibility.Public.Parent<G>> {
+					// claimed by r
+					readonly $path: K;
+				}
+				export interface Restricted<G extends GrammarMap, K extends Under<'declaration.import.package.public.restricted'> = 'declaration.import.package.public.restricted'> extends RefinedBy<V.Declaration.Import.Package.Public<G, K>, V.Modifier.Visibility.Public.Restricted<G>> {
+					// claimed by r
+					readonly $path: K;
+				}
+			}
+		}
+	}
 	export namespace Module {
 		export interface Private<G extends GrammarMap, K extends Under<'declaration.module.private'> = 'declaration.module.private'> extends RefinedBy<V.Declaration.Module<G, K>, V.Modifier.Visibility.Private<G>> {
 			// claimed by r

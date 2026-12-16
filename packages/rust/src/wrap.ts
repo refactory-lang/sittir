@@ -1710,7 +1710,7 @@ export function wrapExternCrateDeclaration(
 		$type: TSKindId.ExternCrateDeclaration as const,
 		$with: undefined as unknown as object,
 		visibilityModifier: O.objectExternCrateDeclaration$visibilityModifier,
-		name: O.objectExternCrateDeclaration$name,
+		module: O.objectExternCrateDeclaration$module,
 		alias: O.objectExternCrateDeclaration$alias,
 		$render: objectRender,
 		toString: handleToString,
@@ -1730,7 +1730,7 @@ export function wrapExternCrateDeclaration(
 	};
 	node.$with = {
 		visibilityModifier: O.objectExternCrateDeclaration$with$visibilityModifier,
-		name: O.objectExternCrateDeclaration$with$name,
+		module: O.objectExternCrateDeclaration$with$module,
 		alias: O.objectExternCrateDeclaration$with$alias,
 		[RECEIVER]: node
 	};
@@ -1769,11 +1769,11 @@ function wrapExternCrateDeclaration$with(node: Held, setter: string, args: reado
 					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildVisibilityModifier(v), TSKindId.VisibilityModifier)),
 				TSKindId.VisibilityModifier
 			);
-		case 'name':
-			return applySetter(args, (v: NonNullable<T.ExternCrateDeclaration['_name']>) =>
+		case 'module':
+			return applySetter(args, (v: NonNullable<T.ExternCrateDeclaration['_module']>) =>
 				rebuilt(node, handle, () =>
 					wrapExternCrateDeclaration(
-						{ ...$edited(data), _name: admitSlot(handle, TSKindId.ExternCrateDeclaration, 'name', v) },
+						{ ...$edited(data), _module: admitSlot(handle, TSKindId.ExternCrateDeclaration, 'module', v) },
 						tree
 					)
 				)
@@ -20227,7 +20227,7 @@ function viewExternCrateDeclaration$visibilityModifier(this: RecordHandle) {
 		false
 	);
 }
-function viewExternCrateDeclaration$name(this: RecordHandle) {
+function viewExternCrateDeclaration$module(this: RecordHandle) {
 	return viewSlot<T.Identifier | TSKindId.Self>(this, 3);
 }
 function viewExternCrateDeclaration$alias(this: RecordHandle) {
@@ -20245,7 +20245,7 @@ function viewExternCrateDeclaration(data: RecordPosition, tree: TreeHandle): T.E
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		visibilityModifier: viewExternCrateDeclaration$visibilityModifier,
-		name: viewExternCrateDeclaration$name,
+		module: viewExternCrateDeclaration$module,
 		alias: viewExternCrateDeclaration$alias,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -20258,7 +20258,12 @@ function viewExternCrateDeclaration(data: RecordPosition, tree: TreeHandle): T.E
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { visibilityModifier: $with$visibilityModifier, name: $with$name, alias: $with$alias, [RECEIVER]: node };
+	node.$with = {
+		visibilityModifier: $with$visibilityModifier,
+		module: $with$module,
+		alias: $with$alias,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ExternCrateDeclaration.Parsed;
 }
@@ -30007,6 +30012,9 @@ function $with$matchBlockArms(this: Received<RecordPosition>, ...args: unknown[]
 }
 function $with$member(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.member'), _wrap, 'member', args);
+}
+function $with$module(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.module'), _wrap, 'module', args);
 }
 function $with$move(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.move'), _wrap, 'move', args);

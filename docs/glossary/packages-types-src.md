@@ -750,10 +750,6 @@ The synonym that stands for the canonical `empty` in this vocabulary: 'pass'.
 
 The synonym that stands for the canonical `import` in this vocabulary: 'use'.
 
-### `packages/types/src/vocabulary/statement.ts::StatementSynonyms::package`
-
-The synonym that stands for the canonical `package` in this vocabulary: 'crate'.
-
 ### `packages/types/src/vocabulary/statement.ts::StatementSynonyms::resource`
 
 The synonym that stands for the canonical `resource` in this vocabulary: 'using'.
@@ -2452,7 +2448,7 @@ The namespace of the module-visibility import statement. It nests `Import`, whos
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/statement.ts::Statement::Import`
 
-The import statement under module visibility. `Private` and `Public` refine the import with the shared visibility modifiers, and `Public` nests `Internal`, `Parent` and `Restricted`. `Package` nests its own `Private` and `Public` forms, with the same `Public` refinements.
+The import statement under module visibility. `Private` and `Public` refine the import with the shared visibility modifiers, and `Public` nests `Internal`, `Parent` and `Restricted`.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration`
 
@@ -2928,7 +2924,7 @@ The `Case` namespace of Go's statements. Its `Select` kind, `clause.case.select`
 
 ### `packages/types/src/vocabulary/features/go-statements/index.ts::GoStatements`
 
-The go-statements feature: what Go's statements hold that the other languages' don't. It gates the paths `statement.switch.type`, `statement.go`, `statement.select`, `clause.case.select` and `statement.send`, and adds a return's `values` and a range loop's `key`, `value` and `define`. Goroutines, channels and `select` are Go's alone: Swift's concurrency is actors and `async`, and C++'s is coroutines.
+The go-statements feature: what Go's statements hold that the other languages' don't. It gates the paths `statement.switch.type`, `statement.go`, `statement.select`, `clause.case.select` and `statement.send`, and the alias `declaration.type_switch`, and adds a return's `values` and a range loop's `key`, `value` and `define`. Goroutines, channels and `select` are Go's alone: Swift's concurrency is actors and `async`, and C++'s is coroutines.
 
 ### `packages/types/src/vocabulary/features/go-statements/statement.ts::Statement`
 
@@ -3385,3 +3381,67 @@ The `type.operator.unique` kind: `unique symbol`, the type of one particular sym
 ### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Primitive::Symbol`
 
 The `type.primitive.symbol` kind: typescript's `symbol` type, the type of every symbol value. The kind is its text. A predefined type whose text is `symbol` reads it, and one whose text starts with `unique` reads `type.operator.unique` instead.
+
+### `packages/types/src/vocabulary/features/modules/import-trees/declaration.ts::Declaration`
+
+The import-trees declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/modules/import-trees/declaration.ts::Declaration::Import`
+
+The `Import` namespace of import trees. It declares no kind of its own.
+
+### `packages/types/src/vocabulary/features/modules/import-trees/declaration.ts::Declaration::Import::Package`
+
+The `declaration.import.package` node: rust's `extern crate`, an item in rustc that binds a crate, the crate in `module` and the name it declares in `name` when renamed. `extern crate serde as s;` reads `{module: serde, name: s}`. Rust's bindings spell it `crate`, its synonym of `package`.
+
+### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Import`
+
+The `Import` namespace of module visibility: the visibility levels of an import that is a declaration.
+
+### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Import::Package`
+
+The `Package` namespace of module visibility: `declaration.import.package` refined by each visibility level, so `pub extern crate serde;` reads `declaration.import.package.public`.
+
+### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Import::Package::Private`
+
+The `declaration.import.package.private` node: an `extern crate` refined by the private visibility level, rust's `pub(self)`.
+
+### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Import::Package::Public`
+
+The `declaration.import.package.public` node: an `extern crate` refined by the public visibility level, rust's `pub`. Its namespace holds the narrower public levels.
+
+### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Import::Package::Public::Internal`
+
+The `declaration.import.package.public.internal` node: an `extern crate` visible in its compilation unit, rust's `pub(crate)`.
+
+### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Import::Package::Public::Parent`
+
+The `declaration.import.package.public.parent` node: an `extern crate` visible in its parent module, rust's `pub(super)`.
+
+### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Import::Package::Public::Restricted`
+
+The `declaration.import.package.public.restricted` node: an `extern crate` visible in the module its restriction names, rust's `pub(in a::b)`.
+
+### `packages/types/src/vocabulary/features/go-statements/declaration.ts::Declaration`
+
+The go-statements declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/go-statements/declaration.ts::Declaration::TypeSwitch`
+
+The alias `declaration.type_switch` of `statement.switch.type`: a type switch declares the name it binds (Go's `switch v := x.(type)`), so it joins the declaration namespace, under go/ast's `TypeSwitchStmt`. The alias takes its own name, since `declaration.type` is a namespace.
+
+### `packages/types/src/vocabulary/features/javascript-expressions/declaration.ts::Declaration`
+
+The javascript-expressions declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/javascript-expressions/declaration.ts::Declaration::FunctionExpression`
+
+The alias `declaration.function_expression` of `expression.function`: a named function expression declares its name, so it joins the declaration namespace, under tsc's `FunctionExpression`. The alias takes its own name, since `declaration.function` is a kind. It goes by kind, so go's function literal, which claims `expression.function`, reads as it too.
+
+### `packages/types/src/vocabulary/features/methods/classes/javascript-classes/declaration.ts::Declaration::ClassExpression`
+
+The alias `declaration.class_expression` of `expression.class`: a class expression declares its name, so it joins the declaration namespace, under tsc's `ClassExpression`.
+
+### `packages/types/src/vocabulary/declaration.ts::DeclarationSynonyms::package`
+
+The synonym that stands for the canonical `package` in this vocabulary: 'crate'.

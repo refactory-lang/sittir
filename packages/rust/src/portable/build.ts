@@ -3569,6 +3569,59 @@ const declaration_constant$205_value = (value: declaration_constant$205_value$It
 			return unbuilt('declaration.constant.value', value);
 	}
 };
+type declaration_import_package$204_module$Item =
+	| 'self'
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier'];
+const declaration_import_package$204_module = (value: declaration_import_package$204_module$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'self':
+				return 129;
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.import.package.module', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 129])) return value;
+		return unseated('declaration.import.package.module', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('declaration.import.package.module', value);
+	}
+};
+type declaration_import_package$204_name$Item =
+	| Text<RustMap, 'identifier'>
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier'];
+const declaration_import_package$204_name = (value: declaration_import_package$204_name$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+		return b.identifier(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.import.package.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
+		return unseated('declaration.import.package.name', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('declaration.import.package.name', value);
+	}
+};
 type declaration_macro$416_name$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
@@ -4554,6 +4607,24 @@ type declaration_module$387_statements$item$Item =
 	| BuildInput<RustMap, 'declaration.function.signature.public.restricted'>
 	| TailInput<RustMap, 'declaration.function.signature.public.restricted', 'signature.public.restricted'>
 	| RustMap['nodes']['declaration.function.signature.public.restricted']
+	| BuildInput<RustMap, 'declaration.import.package'>
+	| TailInput<RustMap, 'declaration.import.package', 'package'>
+	| RustMap['nodes']['declaration.import.package']
+	| BuildInput<RustMap, 'declaration.import.package.private'>
+	| TailInput<RustMap, 'declaration.import.package.private', 'package.private'>
+	| RustMap['nodes']['declaration.import.package.private']
+	| BuildInput<RustMap, 'declaration.import.package.public'>
+	| TailInput<RustMap, 'declaration.import.package.public', 'package.public'>
+	| RustMap['nodes']['declaration.import.package.public']
+	| BuildInput<RustMap, 'declaration.import.package.public.internal'>
+	| TailInput<RustMap, 'declaration.import.package.public.internal', 'package.public.internal'>
+	| RustMap['nodes']['declaration.import.package.public.internal']
+	| BuildInput<RustMap, 'declaration.import.package.public.parent'>
+	| TailInput<RustMap, 'declaration.import.package.public.parent', 'package.public.parent'>
+	| RustMap['nodes']['declaration.import.package.public.parent']
+	| BuildInput<RustMap, 'declaration.import.package.public.restricted'>
+	| TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>
+	| RustMap['nodes']['declaration.import.package.public.restricted']
 	| BuildInput<RustMap, 'declaration.macro.brace'>
 	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
 	| RustMap['nodes']['declaration.macro.brace']
@@ -4737,24 +4808,6 @@ type declaration_module$387_statements$item$Item =
 	| BuildInput<RustMap, 'statement.import'>
 	| TailInput<RustMap, 'statement.import', 'import'>
 	| RustMap['nodes']['statement.import']
-	| BuildInput<RustMap, 'statement.import.package'>
-	| TailInput<RustMap, 'statement.import.package', 'package'>
-	| RustMap['nodes']['statement.import.package']
-	| BuildInput<RustMap, 'statement.import.package.private'>
-	| TailInput<RustMap, 'statement.import.package.private', 'package.private'>
-	| RustMap['nodes']['statement.import.package.private']
-	| BuildInput<RustMap, 'statement.import.package.public'>
-	| TailInput<RustMap, 'statement.import.package.public', 'package.public'>
-	| RustMap['nodes']['statement.import.package.public']
-	| BuildInput<RustMap, 'statement.import.package.public.internal'>
-	| TailInput<RustMap, 'statement.import.package.public.internal', 'package.public.internal'>
-	| RustMap['nodes']['statement.import.package.public.internal']
-	| BuildInput<RustMap, 'statement.import.package.public.parent'>
-	| TailInput<RustMap, 'statement.import.package.public.parent', 'package.public.parent'>
-	| RustMap['nodes']['statement.import.package.public.parent']
-	| BuildInput<RustMap, 'statement.import.package.public.restricted'>
-	| TailInput<RustMap, 'statement.import.package.public.restricted', 'package.public.restricted'>
-	| RustMap['nodes']['statement.import.package.public.restricted']
 	| BuildInput<RustMap, 'statement.import.private'>
 	| TailInput<RustMap, 'statement.import.private', 'import.private'>
 	| RustMap['nodes']['statement.import.private']
@@ -4855,6 +4908,24 @@ const declaration_module$387_statements$item = (value: declaration_module$387_st
 			return unbuilt('declaration.module.statements', value);
 		case 'signature.public.restricted':
 		case 'declaration.function.signature.public.restricted':
+			return unbuilt('declaration.module.statements', value);
+		case 'package':
+		case 'declaration.import.package':
+			return declaration_import_package$204(value);
+		case 'package.private':
+		case 'declaration.import.package.private':
+			return unbuilt('declaration.module.statements', value);
+		case 'package.public':
+		case 'declaration.import.package.public':
+			return unbuilt('declaration.module.statements', value);
+		case 'package.public.internal':
+		case 'declaration.import.package.public.internal':
+			return unbuilt('declaration.module.statements', value);
+		case 'package.public.parent':
+		case 'declaration.import.package.public.parent':
+			return unbuilt('declaration.module.statements', value);
+		case 'package.public.restricted':
+		case 'declaration.import.package.public.restricted':
 			return unbuilt('declaration.module.statements', value);
 		case 'brace':
 		case 'declaration.macro.brace':
@@ -5048,24 +5119,6 @@ const declaration_module$387_statements$item = (value: declaration_module$387_st
 		case 'import':
 		case 'statement.import':
 			return statement_import$223(value);
-		case 'package':
-		case 'statement.import.package':
-			return statement_import_package$204(value);
-		case 'package.private':
-		case 'statement.import.package.private':
-			return unbuilt('declaration.module.statements', value);
-		case 'package.public':
-		case 'statement.import.package.public':
-			return unbuilt('declaration.module.statements', value);
-		case 'package.public.internal':
-		case 'statement.import.package.public.internal':
-			return unbuilt('declaration.module.statements', value);
-		case 'package.public.parent':
-		case 'statement.import.package.public.parent':
-			return unbuilt('declaration.module.statements', value);
-		case 'package.public.restricted':
-		case 'statement.import.package.public.restricted':
-			return unbuilt('declaration.module.statements', value);
 		case 'import.private':
 		case 'statement.import.private':
 			return unbuilt('declaration.module.statements', value);
@@ -5179,6 +5232,24 @@ type declaration_module_foreign$396_statements$item$Item =
 	| BuildInput<RustMap, 'declaration.function.signature.public.restricted'>
 	| TailInput<RustMap, 'declaration.function.signature.public.restricted', 'signature.public.restricted'>
 	| RustMap['nodes']['declaration.function.signature.public.restricted']
+	| BuildInput<RustMap, 'declaration.import.package'>
+	| TailInput<RustMap, 'declaration.import.package', 'package'>
+	| RustMap['nodes']['declaration.import.package']
+	| BuildInput<RustMap, 'declaration.import.package.private'>
+	| TailInput<RustMap, 'declaration.import.package.private', 'package.private'>
+	| RustMap['nodes']['declaration.import.package.private']
+	| BuildInput<RustMap, 'declaration.import.package.public'>
+	| TailInput<RustMap, 'declaration.import.package.public', 'package.public'>
+	| RustMap['nodes']['declaration.import.package.public']
+	| BuildInput<RustMap, 'declaration.import.package.public.internal'>
+	| TailInput<RustMap, 'declaration.import.package.public.internal', 'package.public.internal'>
+	| RustMap['nodes']['declaration.import.package.public.internal']
+	| BuildInput<RustMap, 'declaration.import.package.public.parent'>
+	| TailInput<RustMap, 'declaration.import.package.public.parent', 'package.public.parent'>
+	| RustMap['nodes']['declaration.import.package.public.parent']
+	| BuildInput<RustMap, 'declaration.import.package.public.restricted'>
+	| TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>
+	| RustMap['nodes']['declaration.import.package.public.restricted']
 	| BuildInput<RustMap, 'declaration.macro.brace'>
 	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
 	| RustMap['nodes']['declaration.macro.brace']
@@ -5362,24 +5433,6 @@ type declaration_module_foreign$396_statements$item$Item =
 	| BuildInput<RustMap, 'statement.import'>
 	| TailInput<RustMap, 'statement.import', 'import'>
 	| RustMap['nodes']['statement.import']
-	| BuildInput<RustMap, 'statement.import.package'>
-	| TailInput<RustMap, 'statement.import.package', 'package'>
-	| RustMap['nodes']['statement.import.package']
-	| BuildInput<RustMap, 'statement.import.package.private'>
-	| TailInput<RustMap, 'statement.import.package.private', 'package.private'>
-	| RustMap['nodes']['statement.import.package.private']
-	| BuildInput<RustMap, 'statement.import.package.public'>
-	| TailInput<RustMap, 'statement.import.package.public', 'package.public'>
-	| RustMap['nodes']['statement.import.package.public']
-	| BuildInput<RustMap, 'statement.import.package.public.internal'>
-	| TailInput<RustMap, 'statement.import.package.public.internal', 'package.public.internal'>
-	| RustMap['nodes']['statement.import.package.public.internal']
-	| BuildInput<RustMap, 'statement.import.package.public.parent'>
-	| TailInput<RustMap, 'statement.import.package.public.parent', 'package.public.parent'>
-	| RustMap['nodes']['statement.import.package.public.parent']
-	| BuildInput<RustMap, 'statement.import.package.public.restricted'>
-	| TailInput<RustMap, 'statement.import.package.public.restricted', 'package.public.restricted'>
-	| RustMap['nodes']['statement.import.package.public.restricted']
 	| BuildInput<RustMap, 'statement.import.private'>
 	| TailInput<RustMap, 'statement.import.private', 'import.private'>
 	| RustMap['nodes']['statement.import.private']
@@ -5480,6 +5533,24 @@ const declaration_module_foreign$396_statements$item = (value: declaration_modul
 			return unbuilt('declaration.module.foreign.statements', value);
 		case 'signature.public.restricted':
 		case 'declaration.function.signature.public.restricted':
+			return unbuilt('declaration.module.foreign.statements', value);
+		case 'package':
+		case 'declaration.import.package':
+			return declaration_import_package$204(value);
+		case 'package.private':
+		case 'declaration.import.package.private':
+			return unbuilt('declaration.module.foreign.statements', value);
+		case 'package.public':
+		case 'declaration.import.package.public':
+			return unbuilt('declaration.module.foreign.statements', value);
+		case 'package.public.internal':
+		case 'declaration.import.package.public.internal':
+			return unbuilt('declaration.module.foreign.statements', value);
+		case 'package.public.parent':
+		case 'declaration.import.package.public.parent':
+			return unbuilt('declaration.module.foreign.statements', value);
+		case 'package.public.restricted':
+		case 'declaration.import.package.public.restricted':
 			return unbuilt('declaration.module.foreign.statements', value);
 		case 'brace':
 		case 'declaration.macro.brace':
@@ -5673,24 +5744,6 @@ const declaration_module_foreign$396_statements$item = (value: declaration_modul
 		case 'import':
 		case 'statement.import':
 			return statement_import$223(value);
-		case 'package':
-		case 'statement.import.package':
-			return statement_import_package$204(value);
-		case 'package.private':
-		case 'statement.import.package.private':
-			return unbuilt('declaration.module.foreign.statements', value);
-		case 'package.public':
-		case 'statement.import.package.public':
-			return unbuilt('declaration.module.foreign.statements', value);
-		case 'package.public.internal':
-		case 'statement.import.package.public.internal':
-			return unbuilt('declaration.module.foreign.statements', value);
-		case 'package.public.parent':
-		case 'statement.import.package.public.parent':
-			return unbuilt('declaration.module.foreign.statements', value);
-		case 'package.public.restricted':
-		case 'statement.import.package.public.restricted':
-			return unbuilt('declaration.module.foreign.statements', value);
 		case 'import.private':
 		case 'statement.import.private':
 			return unbuilt('declaration.module.foreign.statements', value);
@@ -61945,6 +61998,24 @@ type expression_lambda$373_statements$Item =
 	| BuildInput<RustMap, 'declaration.function.signature.public.restricted'>
 	| TailInput<RustMap, 'declaration.function.signature.public.restricted', 'signature.public.restricted'>
 	| RustMap['nodes']['declaration.function.signature.public.restricted']
+	| BuildInput<RustMap, 'declaration.import.package'>
+	| TailInput<RustMap, 'declaration.import.package', 'package'>
+	| RustMap['nodes']['declaration.import.package']
+	| BuildInput<RustMap, 'declaration.import.package.private'>
+	| TailInput<RustMap, 'declaration.import.package.private', 'package.private'>
+	| RustMap['nodes']['declaration.import.package.private']
+	| BuildInput<RustMap, 'declaration.import.package.public'>
+	| TailInput<RustMap, 'declaration.import.package.public', 'package.public'>
+	| RustMap['nodes']['declaration.import.package.public']
+	| BuildInput<RustMap, 'declaration.import.package.public.internal'>
+	| TailInput<RustMap, 'declaration.import.package.public.internal', 'package.public.internal'>
+	| RustMap['nodes']['declaration.import.package.public.internal']
+	| BuildInput<RustMap, 'declaration.import.package.public.parent'>
+	| TailInput<RustMap, 'declaration.import.package.public.parent', 'package.public.parent'>
+	| RustMap['nodes']['declaration.import.package.public.parent']
+	| BuildInput<RustMap, 'declaration.import.package.public.restricted'>
+	| TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>
+	| RustMap['nodes']['declaration.import.package.public.restricted']
 	| BuildInput<RustMap, 'declaration.macro.brace'>
 	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
 	| RustMap['nodes']['declaration.macro.brace']
@@ -62356,24 +62427,6 @@ type expression_lambda$373_statements$Item =
 	| BuildInput<RustMap, 'statement.import'>
 	| TailInput<RustMap, 'statement.import', 'import'>
 	| RustMap['nodes']['statement.import']
-	| BuildInput<RustMap, 'statement.import.package'>
-	| TailInput<RustMap, 'statement.import.package', 'package'>
-	| RustMap['nodes']['statement.import.package']
-	| BuildInput<RustMap, 'statement.import.package.private'>
-	| TailInput<RustMap, 'statement.import.package.private', 'package.private'>
-	| RustMap['nodes']['statement.import.package.private']
-	| BuildInput<RustMap, 'statement.import.package.public'>
-	| TailInput<RustMap, 'statement.import.package.public', 'package.public'>
-	| RustMap['nodes']['statement.import.package.public']
-	| BuildInput<RustMap, 'statement.import.package.public.internal'>
-	| TailInput<RustMap, 'statement.import.package.public.internal', 'package.public.internal'>
-	| RustMap['nodes']['statement.import.package.public.internal']
-	| BuildInput<RustMap, 'statement.import.package.public.parent'>
-	| TailInput<RustMap, 'statement.import.package.public.parent', 'package.public.parent'>
-	| RustMap['nodes']['statement.import.package.public.parent']
-	| BuildInput<RustMap, 'statement.import.package.public.restricted'>
-	| TailInput<RustMap, 'statement.import.package.public.restricted', 'package.public.restricted'>
-	| RustMap['nodes']['statement.import.package.public.restricted']
 	| BuildInput<RustMap, 'statement.import.private'>
 	| TailInput<RustMap, 'statement.import.private', 'import.private'>
 	| RustMap['nodes']['statement.import.private']
@@ -62520,6 +62573,24 @@ const expression_lambda$373_statements = (value: expression_lambda$373_statement
 			return unbuilt('expression.lambda.statements', value);
 		case 'signature.public.restricted':
 		case 'declaration.function.signature.public.restricted':
+			return unbuilt('expression.lambda.statements', value);
+		case 'package':
+		case 'declaration.import.package':
+			return declaration_import_package$204(value);
+		case 'package.private':
+		case 'declaration.import.package.private':
+			return unbuilt('expression.lambda.statements', value);
+		case 'package.public':
+		case 'declaration.import.package.public':
+			return unbuilt('expression.lambda.statements', value);
+		case 'package.public.internal':
+		case 'declaration.import.package.public.internal':
+			return unbuilt('expression.lambda.statements', value);
+		case 'package.public.parent':
+		case 'declaration.import.package.public.parent':
+			return unbuilt('expression.lambda.statements', value);
+		case 'package.public.restricted':
+		case 'declaration.import.package.public.restricted':
 			return unbuilt('expression.lambda.statements', value);
 		case 'brace':
 		case 'declaration.macro.brace':
@@ -63021,24 +63092,6 @@ const expression_lambda$373_statements = (value: expression_lambda$373_statement
 		case 'import':
 		case 'statement.import':
 			return statement_import$223(value);
-		case 'package':
-		case 'statement.import.package':
-			return statement_import_package$204(value);
-		case 'package.private':
-		case 'statement.import.package.private':
-			return unbuilt('expression.lambda.statements', value);
-		case 'package.public':
-		case 'statement.import.package.public':
-			return unbuilt('expression.lambda.statements', value);
-		case 'package.public.internal':
-		case 'statement.import.package.public.internal':
-			return unbuilt('expression.lambda.statements', value);
-		case 'package.public.parent':
-		case 'statement.import.package.public.parent':
-			return unbuilt('expression.lambda.statements', value);
-		case 'package.public.restricted':
-		case 'statement.import.package.public.restricted':
-			return unbuilt('expression.lambda.statements', value);
 		case 'import.private':
 		case 'statement.import.private':
 			return unbuilt('expression.lambda.statements', value);
@@ -64454,6 +64507,24 @@ type expression_lambda$374_statements$Item =
 	| BuildInput<RustMap, 'declaration.function.signature.public.restricted'>
 	| TailInput<RustMap, 'declaration.function.signature.public.restricted', 'signature.public.restricted'>
 	| RustMap['nodes']['declaration.function.signature.public.restricted']
+	| BuildInput<RustMap, 'declaration.import.package'>
+	| TailInput<RustMap, 'declaration.import.package', 'package'>
+	| RustMap['nodes']['declaration.import.package']
+	| BuildInput<RustMap, 'declaration.import.package.private'>
+	| TailInput<RustMap, 'declaration.import.package.private', 'package.private'>
+	| RustMap['nodes']['declaration.import.package.private']
+	| BuildInput<RustMap, 'declaration.import.package.public'>
+	| TailInput<RustMap, 'declaration.import.package.public', 'package.public'>
+	| RustMap['nodes']['declaration.import.package.public']
+	| BuildInput<RustMap, 'declaration.import.package.public.internal'>
+	| TailInput<RustMap, 'declaration.import.package.public.internal', 'package.public.internal'>
+	| RustMap['nodes']['declaration.import.package.public.internal']
+	| BuildInput<RustMap, 'declaration.import.package.public.parent'>
+	| TailInput<RustMap, 'declaration.import.package.public.parent', 'package.public.parent'>
+	| RustMap['nodes']['declaration.import.package.public.parent']
+	| BuildInput<RustMap, 'declaration.import.package.public.restricted'>
+	| TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>
+	| RustMap['nodes']['declaration.import.package.public.restricted']
 	| BuildInput<RustMap, 'declaration.macro.brace'>
 	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
 	| RustMap['nodes']['declaration.macro.brace']
@@ -64865,24 +64936,6 @@ type expression_lambda$374_statements$Item =
 	| BuildInput<RustMap, 'statement.import'>
 	| TailInput<RustMap, 'statement.import', 'import'>
 	| RustMap['nodes']['statement.import']
-	| BuildInput<RustMap, 'statement.import.package'>
-	| TailInput<RustMap, 'statement.import.package', 'package'>
-	| RustMap['nodes']['statement.import.package']
-	| BuildInput<RustMap, 'statement.import.package.private'>
-	| TailInput<RustMap, 'statement.import.package.private', 'package.private'>
-	| RustMap['nodes']['statement.import.package.private']
-	| BuildInput<RustMap, 'statement.import.package.public'>
-	| TailInput<RustMap, 'statement.import.package.public', 'package.public'>
-	| RustMap['nodes']['statement.import.package.public']
-	| BuildInput<RustMap, 'statement.import.package.public.internal'>
-	| TailInput<RustMap, 'statement.import.package.public.internal', 'package.public.internal'>
-	| RustMap['nodes']['statement.import.package.public.internal']
-	| BuildInput<RustMap, 'statement.import.package.public.parent'>
-	| TailInput<RustMap, 'statement.import.package.public.parent', 'package.public.parent'>
-	| RustMap['nodes']['statement.import.package.public.parent']
-	| BuildInput<RustMap, 'statement.import.package.public.restricted'>
-	| TailInput<RustMap, 'statement.import.package.public.restricted', 'package.public.restricted'>
-	| RustMap['nodes']['statement.import.package.public.restricted']
 	| BuildInput<RustMap, 'statement.import.private'>
 	| TailInput<RustMap, 'statement.import.private', 'import.private'>
 	| RustMap['nodes']['statement.import.private']
@@ -65029,6 +65082,24 @@ const expression_lambda$374_statements = (value: expression_lambda$374_statement
 			return unbuilt('expression.lambda.statements', value);
 		case 'signature.public.restricted':
 		case 'declaration.function.signature.public.restricted':
+			return unbuilt('expression.lambda.statements', value);
+		case 'package':
+		case 'declaration.import.package':
+			return declaration_import_package$204(value);
+		case 'package.private':
+		case 'declaration.import.package.private':
+			return unbuilt('expression.lambda.statements', value);
+		case 'package.public':
+		case 'declaration.import.package.public':
+			return unbuilt('expression.lambda.statements', value);
+		case 'package.public.internal':
+		case 'declaration.import.package.public.internal':
+			return unbuilt('expression.lambda.statements', value);
+		case 'package.public.parent':
+		case 'declaration.import.package.public.parent':
+			return unbuilt('expression.lambda.statements', value);
+		case 'package.public.restricted':
+		case 'declaration.import.package.public.restricted':
 			return unbuilt('expression.lambda.statements', value);
 		case 'brace':
 		case 'declaration.macro.brace':
@@ -65530,24 +65601,6 @@ const expression_lambda$374_statements = (value: expression_lambda$374_statement
 		case 'import':
 		case 'statement.import':
 			return statement_import$223(value);
-		case 'package':
-		case 'statement.import.package':
-			return statement_import_package$204(value);
-		case 'package.private':
-		case 'statement.import.package.private':
-			return unbuilt('expression.lambda.statements', value);
-		case 'package.public':
-		case 'statement.import.package.public':
-			return unbuilt('expression.lambda.statements', value);
-		case 'package.public.internal':
-		case 'statement.import.package.public.internal':
-			return unbuilt('expression.lambda.statements', value);
-		case 'package.public.parent':
-		case 'statement.import.package.public.parent':
-			return unbuilt('expression.lambda.statements', value);
-		case 'package.public.restricted':
-		case 'statement.import.package.public.restricted':
-			return unbuilt('expression.lambda.statements', value);
 		case 'import.private':
 		case 'statement.import.private':
 			return unbuilt('expression.lambda.statements', value);
@@ -81607,6 +81660,24 @@ type pattern_const$483_statements$Item =
 	| BuildInput<RustMap, 'declaration.function.signature.public.restricted'>
 	| TailInput<RustMap, 'declaration.function.signature.public.restricted', 'signature.public.restricted'>
 	| RustMap['nodes']['declaration.function.signature.public.restricted']
+	| BuildInput<RustMap, 'declaration.import.package'>
+	| TailInput<RustMap, 'declaration.import.package', 'package'>
+	| RustMap['nodes']['declaration.import.package']
+	| BuildInput<RustMap, 'declaration.import.package.private'>
+	| TailInput<RustMap, 'declaration.import.package.private', 'package.private'>
+	| RustMap['nodes']['declaration.import.package.private']
+	| BuildInput<RustMap, 'declaration.import.package.public'>
+	| TailInput<RustMap, 'declaration.import.package.public', 'package.public'>
+	| RustMap['nodes']['declaration.import.package.public']
+	| BuildInput<RustMap, 'declaration.import.package.public.internal'>
+	| TailInput<RustMap, 'declaration.import.package.public.internal', 'package.public.internal'>
+	| RustMap['nodes']['declaration.import.package.public.internal']
+	| BuildInput<RustMap, 'declaration.import.package.public.parent'>
+	| TailInput<RustMap, 'declaration.import.package.public.parent', 'package.public.parent'>
+	| RustMap['nodes']['declaration.import.package.public.parent']
+	| BuildInput<RustMap, 'declaration.import.package.public.restricted'>
+	| TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>
+	| RustMap['nodes']['declaration.import.package.public.restricted']
 	| BuildInput<RustMap, 'declaration.macro.brace'>
 	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
 	| RustMap['nodes']['declaration.macro.brace']
@@ -82018,24 +82089,6 @@ type pattern_const$483_statements$Item =
 	| BuildInput<RustMap, 'statement.import'>
 	| TailInput<RustMap, 'statement.import', 'import'>
 	| RustMap['nodes']['statement.import']
-	| BuildInput<RustMap, 'statement.import.package'>
-	| TailInput<RustMap, 'statement.import.package', 'package'>
-	| RustMap['nodes']['statement.import.package']
-	| BuildInput<RustMap, 'statement.import.package.private'>
-	| TailInput<RustMap, 'statement.import.package.private', 'package.private'>
-	| RustMap['nodes']['statement.import.package.private']
-	| BuildInput<RustMap, 'statement.import.package.public'>
-	| TailInput<RustMap, 'statement.import.package.public', 'package.public'>
-	| RustMap['nodes']['statement.import.package.public']
-	| BuildInput<RustMap, 'statement.import.package.public.internal'>
-	| TailInput<RustMap, 'statement.import.package.public.internal', 'package.public.internal'>
-	| RustMap['nodes']['statement.import.package.public.internal']
-	| BuildInput<RustMap, 'statement.import.package.public.parent'>
-	| TailInput<RustMap, 'statement.import.package.public.parent', 'package.public.parent'>
-	| RustMap['nodes']['statement.import.package.public.parent']
-	| BuildInput<RustMap, 'statement.import.package.public.restricted'>
-	| TailInput<RustMap, 'statement.import.package.public.restricted', 'package.public.restricted'>
-	| RustMap['nodes']['statement.import.package.public.restricted']
 	| BuildInput<RustMap, 'statement.import.private'>
 	| TailInput<RustMap, 'statement.import.private', 'import.private'>
 	| RustMap['nodes']['statement.import.private']
@@ -82182,6 +82235,24 @@ const pattern_const$483_statements = (value: pattern_const$483_statements$Item) 
 			return unbuilt('pattern.const.statements', value);
 		case 'signature.public.restricted':
 		case 'declaration.function.signature.public.restricted':
+			return unbuilt('pattern.const.statements', value);
+		case 'package':
+		case 'declaration.import.package':
+			return declaration_import_package$204(value);
+		case 'package.private':
+		case 'declaration.import.package.private':
+			return unbuilt('pattern.const.statements', value);
+		case 'package.public':
+		case 'declaration.import.package.public':
+			return unbuilt('pattern.const.statements', value);
+		case 'package.public.internal':
+		case 'declaration.import.package.public.internal':
+			return unbuilt('pattern.const.statements', value);
+		case 'package.public.parent':
+		case 'declaration.import.package.public.parent':
+			return unbuilt('pattern.const.statements', value);
+		case 'package.public.restricted':
+		case 'declaration.import.package.public.restricted':
 			return unbuilt('pattern.const.statements', value);
 		case 'brace':
 		case 'declaration.macro.brace':
@@ -82683,24 +82754,6 @@ const pattern_const$483_statements = (value: pattern_const$483_statements$Item) 
 		case 'import':
 		case 'statement.import':
 			return statement_import$223(value);
-		case 'package':
-		case 'statement.import.package':
-			return statement_import_package$204(value);
-		case 'package.private':
-		case 'statement.import.package.private':
-			return unbuilt('pattern.const.statements', value);
-		case 'package.public':
-		case 'statement.import.package.public':
-			return unbuilt('pattern.const.statements', value);
-		case 'package.public.internal':
-		case 'statement.import.package.public.internal':
-			return unbuilt('pattern.const.statements', value);
-		case 'package.public.parent':
-		case 'statement.import.package.public.parent':
-			return unbuilt('pattern.const.statements', value);
-		case 'package.public.restricted':
-		case 'statement.import.package.public.restricted':
-			return unbuilt('pattern.const.statements', value);
 		case 'import.private':
 		case 'statement.import.private':
 			return unbuilt('pattern.const.statements', value);
@@ -87599,6 +87652,24 @@ type statement_block$310_statements$Item =
 	| BuildInput<RustMap, 'declaration.function.signature.public.restricted'>
 	| TailInput<RustMap, 'declaration.function.signature.public.restricted', 'signature.public.restricted'>
 	| RustMap['nodes']['declaration.function.signature.public.restricted']
+	| BuildInput<RustMap, 'declaration.import.package'>
+	| TailInput<RustMap, 'declaration.import.package', 'package'>
+	| RustMap['nodes']['declaration.import.package']
+	| BuildInput<RustMap, 'declaration.import.package.private'>
+	| TailInput<RustMap, 'declaration.import.package.private', 'package.private'>
+	| RustMap['nodes']['declaration.import.package.private']
+	| BuildInput<RustMap, 'declaration.import.package.public'>
+	| TailInput<RustMap, 'declaration.import.package.public', 'package.public'>
+	| RustMap['nodes']['declaration.import.package.public']
+	| BuildInput<RustMap, 'declaration.import.package.public.internal'>
+	| TailInput<RustMap, 'declaration.import.package.public.internal', 'package.public.internal'>
+	| RustMap['nodes']['declaration.import.package.public.internal']
+	| BuildInput<RustMap, 'declaration.import.package.public.parent'>
+	| TailInput<RustMap, 'declaration.import.package.public.parent', 'package.public.parent'>
+	| RustMap['nodes']['declaration.import.package.public.parent']
+	| BuildInput<RustMap, 'declaration.import.package.public.restricted'>
+	| TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>
+	| RustMap['nodes']['declaration.import.package.public.restricted']
 	| BuildInput<RustMap, 'declaration.macro.brace'>
 	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
 	| RustMap['nodes']['declaration.macro.brace']
@@ -88010,24 +88081,6 @@ type statement_block$310_statements$Item =
 	| BuildInput<RustMap, 'statement.import'>
 	| TailInput<RustMap, 'statement.import', 'import'>
 	| RustMap['nodes']['statement.import']
-	| BuildInput<RustMap, 'statement.import.package'>
-	| TailInput<RustMap, 'statement.import.package', 'package'>
-	| RustMap['nodes']['statement.import.package']
-	| BuildInput<RustMap, 'statement.import.package.private'>
-	| TailInput<RustMap, 'statement.import.package.private', 'package.private'>
-	| RustMap['nodes']['statement.import.package.private']
-	| BuildInput<RustMap, 'statement.import.package.public'>
-	| TailInput<RustMap, 'statement.import.package.public', 'package.public'>
-	| RustMap['nodes']['statement.import.package.public']
-	| BuildInput<RustMap, 'statement.import.package.public.internal'>
-	| TailInput<RustMap, 'statement.import.package.public.internal', 'package.public.internal'>
-	| RustMap['nodes']['statement.import.package.public.internal']
-	| BuildInput<RustMap, 'statement.import.package.public.parent'>
-	| TailInput<RustMap, 'statement.import.package.public.parent', 'package.public.parent'>
-	| RustMap['nodes']['statement.import.package.public.parent']
-	| BuildInput<RustMap, 'statement.import.package.public.restricted'>
-	| TailInput<RustMap, 'statement.import.package.public.restricted', 'package.public.restricted'>
-	| RustMap['nodes']['statement.import.package.public.restricted']
 	| BuildInput<RustMap, 'statement.import.private'>
 	| TailInput<RustMap, 'statement.import.private', 'import.private'>
 	| RustMap['nodes']['statement.import.private']
@@ -88174,6 +88227,24 @@ const statement_block$310_statements = (value: statement_block$310_statements$It
 			return unbuilt('statement.block.statements', value);
 		case 'signature.public.restricted':
 		case 'declaration.function.signature.public.restricted':
+			return unbuilt('statement.block.statements', value);
+		case 'package':
+		case 'declaration.import.package':
+			return declaration_import_package$204(value);
+		case 'package.private':
+		case 'declaration.import.package.private':
+			return unbuilt('statement.block.statements', value);
+		case 'package.public':
+		case 'declaration.import.package.public':
+			return unbuilt('statement.block.statements', value);
+		case 'package.public.internal':
+		case 'declaration.import.package.public.internal':
+			return unbuilt('statement.block.statements', value);
+		case 'package.public.parent':
+		case 'declaration.import.package.public.parent':
+			return unbuilt('statement.block.statements', value);
+		case 'package.public.restricted':
+		case 'declaration.import.package.public.restricted':
 			return unbuilt('statement.block.statements', value);
 		case 'brace':
 		case 'declaration.macro.brace':
@@ -88675,24 +88746,6 @@ const statement_block$310_statements = (value: statement_block$310_statements$It
 		case 'import':
 		case 'statement.import':
 			return statement_import$223(value);
-		case 'package':
-		case 'statement.import.package':
-			return statement_import_package$204(value);
-		case 'package.private':
-		case 'statement.import.package.private':
-			return unbuilt('statement.block.statements', value);
-		case 'package.public':
-		case 'statement.import.package.public':
-			return unbuilt('statement.block.statements', value);
-		case 'package.public.internal':
-		case 'statement.import.package.public.internal':
-			return unbuilt('statement.block.statements', value);
-		case 'package.public.parent':
-		case 'statement.import.package.public.parent':
-			return unbuilt('statement.block.statements', value);
-		case 'package.public.restricted':
-		case 'statement.import.package.public.restricted':
-			return unbuilt('statement.block.statements', value);
 		case 'import.private':
 		case 'statement.import.private':
 			return unbuilt('statement.block.statements', value);
@@ -89421,6 +89474,24 @@ type statement_block_async$307_statements$Item =
 	| BuildInput<RustMap, 'declaration.function.signature.public.restricted'>
 	| TailInput<RustMap, 'declaration.function.signature.public.restricted', 'signature.public.restricted'>
 	| RustMap['nodes']['declaration.function.signature.public.restricted']
+	| BuildInput<RustMap, 'declaration.import.package'>
+	| TailInput<RustMap, 'declaration.import.package', 'package'>
+	| RustMap['nodes']['declaration.import.package']
+	| BuildInput<RustMap, 'declaration.import.package.private'>
+	| TailInput<RustMap, 'declaration.import.package.private', 'package.private'>
+	| RustMap['nodes']['declaration.import.package.private']
+	| BuildInput<RustMap, 'declaration.import.package.public'>
+	| TailInput<RustMap, 'declaration.import.package.public', 'package.public'>
+	| RustMap['nodes']['declaration.import.package.public']
+	| BuildInput<RustMap, 'declaration.import.package.public.internal'>
+	| TailInput<RustMap, 'declaration.import.package.public.internal', 'package.public.internal'>
+	| RustMap['nodes']['declaration.import.package.public.internal']
+	| BuildInput<RustMap, 'declaration.import.package.public.parent'>
+	| TailInput<RustMap, 'declaration.import.package.public.parent', 'package.public.parent'>
+	| RustMap['nodes']['declaration.import.package.public.parent']
+	| BuildInput<RustMap, 'declaration.import.package.public.restricted'>
+	| TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>
+	| RustMap['nodes']['declaration.import.package.public.restricted']
 	| BuildInput<RustMap, 'declaration.macro.brace'>
 	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
 	| RustMap['nodes']['declaration.macro.brace']
@@ -89832,24 +89903,6 @@ type statement_block_async$307_statements$Item =
 	| BuildInput<RustMap, 'statement.import'>
 	| TailInput<RustMap, 'statement.import', 'import'>
 	| RustMap['nodes']['statement.import']
-	| BuildInput<RustMap, 'statement.import.package'>
-	| TailInput<RustMap, 'statement.import.package', 'package'>
-	| RustMap['nodes']['statement.import.package']
-	| BuildInput<RustMap, 'statement.import.package.private'>
-	| TailInput<RustMap, 'statement.import.package.private', 'package.private'>
-	| RustMap['nodes']['statement.import.package.private']
-	| BuildInput<RustMap, 'statement.import.package.public'>
-	| TailInput<RustMap, 'statement.import.package.public', 'package.public'>
-	| RustMap['nodes']['statement.import.package.public']
-	| BuildInput<RustMap, 'statement.import.package.public.internal'>
-	| TailInput<RustMap, 'statement.import.package.public.internal', 'package.public.internal'>
-	| RustMap['nodes']['statement.import.package.public.internal']
-	| BuildInput<RustMap, 'statement.import.package.public.parent'>
-	| TailInput<RustMap, 'statement.import.package.public.parent', 'package.public.parent'>
-	| RustMap['nodes']['statement.import.package.public.parent']
-	| BuildInput<RustMap, 'statement.import.package.public.restricted'>
-	| TailInput<RustMap, 'statement.import.package.public.restricted', 'package.public.restricted'>
-	| RustMap['nodes']['statement.import.package.public.restricted']
 	| BuildInput<RustMap, 'statement.import.private'>
 	| TailInput<RustMap, 'statement.import.private', 'import.private'>
 	| RustMap['nodes']['statement.import.private']
@@ -89996,6 +90049,24 @@ const statement_block_async$307_statements = (value: statement_block_async$307_s
 			return unbuilt('statement.block.async.statements', value);
 		case 'signature.public.restricted':
 		case 'declaration.function.signature.public.restricted':
+			return unbuilt('statement.block.async.statements', value);
+		case 'package':
+		case 'declaration.import.package':
+			return declaration_import_package$204(value);
+		case 'package.private':
+		case 'declaration.import.package.private':
+			return unbuilt('statement.block.async.statements', value);
+		case 'package.public':
+		case 'declaration.import.package.public':
+			return unbuilt('statement.block.async.statements', value);
+		case 'package.public.internal':
+		case 'declaration.import.package.public.internal':
+			return unbuilt('statement.block.async.statements', value);
+		case 'package.public.parent':
+		case 'declaration.import.package.public.parent':
+			return unbuilt('statement.block.async.statements', value);
+		case 'package.public.restricted':
+		case 'declaration.import.package.public.restricted':
 			return unbuilt('statement.block.async.statements', value);
 		case 'brace':
 		case 'declaration.macro.brace':
@@ -90497,24 +90568,6 @@ const statement_block_async$307_statements = (value: statement_block_async$307_s
 		case 'import':
 		case 'statement.import':
 			return statement_import$223(value);
-		case 'package':
-		case 'statement.import.package':
-			return statement_import_package$204(value);
-		case 'package.private':
-		case 'statement.import.package.private':
-			return unbuilt('statement.block.async.statements', value);
-		case 'package.public':
-		case 'statement.import.package.public':
-			return unbuilt('statement.block.async.statements', value);
-		case 'package.public.internal':
-		case 'statement.import.package.public.internal':
-			return unbuilt('statement.block.async.statements', value);
-		case 'package.public.parent':
-		case 'statement.import.package.public.parent':
-			return unbuilt('statement.block.async.statements', value);
-		case 'package.public.restricted':
-		case 'statement.import.package.public.restricted':
-			return unbuilt('statement.block.async.statements', value);
 		case 'import.private':
 		case 'statement.import.private':
 			return unbuilt('statement.block.async.statements', value);
@@ -91243,6 +91296,24 @@ type statement_block_const$297_statements$Item =
 	| BuildInput<RustMap, 'declaration.function.signature.public.restricted'>
 	| TailInput<RustMap, 'declaration.function.signature.public.restricted', 'signature.public.restricted'>
 	| RustMap['nodes']['declaration.function.signature.public.restricted']
+	| BuildInput<RustMap, 'declaration.import.package'>
+	| TailInput<RustMap, 'declaration.import.package', 'package'>
+	| RustMap['nodes']['declaration.import.package']
+	| BuildInput<RustMap, 'declaration.import.package.private'>
+	| TailInput<RustMap, 'declaration.import.package.private', 'package.private'>
+	| RustMap['nodes']['declaration.import.package.private']
+	| BuildInput<RustMap, 'declaration.import.package.public'>
+	| TailInput<RustMap, 'declaration.import.package.public', 'package.public'>
+	| RustMap['nodes']['declaration.import.package.public']
+	| BuildInput<RustMap, 'declaration.import.package.public.internal'>
+	| TailInput<RustMap, 'declaration.import.package.public.internal', 'package.public.internal'>
+	| RustMap['nodes']['declaration.import.package.public.internal']
+	| BuildInput<RustMap, 'declaration.import.package.public.parent'>
+	| TailInput<RustMap, 'declaration.import.package.public.parent', 'package.public.parent'>
+	| RustMap['nodes']['declaration.import.package.public.parent']
+	| BuildInput<RustMap, 'declaration.import.package.public.restricted'>
+	| TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>
+	| RustMap['nodes']['declaration.import.package.public.restricted']
 	| BuildInput<RustMap, 'declaration.macro.brace'>
 	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
 	| RustMap['nodes']['declaration.macro.brace']
@@ -91654,24 +91725,6 @@ type statement_block_const$297_statements$Item =
 	| BuildInput<RustMap, 'statement.import'>
 	| TailInput<RustMap, 'statement.import', 'import'>
 	| RustMap['nodes']['statement.import']
-	| BuildInput<RustMap, 'statement.import.package'>
-	| TailInput<RustMap, 'statement.import.package', 'package'>
-	| RustMap['nodes']['statement.import.package']
-	| BuildInput<RustMap, 'statement.import.package.private'>
-	| TailInput<RustMap, 'statement.import.package.private', 'package.private'>
-	| RustMap['nodes']['statement.import.package.private']
-	| BuildInput<RustMap, 'statement.import.package.public'>
-	| TailInput<RustMap, 'statement.import.package.public', 'package.public'>
-	| RustMap['nodes']['statement.import.package.public']
-	| BuildInput<RustMap, 'statement.import.package.public.internal'>
-	| TailInput<RustMap, 'statement.import.package.public.internal', 'package.public.internal'>
-	| RustMap['nodes']['statement.import.package.public.internal']
-	| BuildInput<RustMap, 'statement.import.package.public.parent'>
-	| TailInput<RustMap, 'statement.import.package.public.parent', 'package.public.parent'>
-	| RustMap['nodes']['statement.import.package.public.parent']
-	| BuildInput<RustMap, 'statement.import.package.public.restricted'>
-	| TailInput<RustMap, 'statement.import.package.public.restricted', 'package.public.restricted'>
-	| RustMap['nodes']['statement.import.package.public.restricted']
 	| BuildInput<RustMap, 'statement.import.private'>
 	| TailInput<RustMap, 'statement.import.private', 'import.private'>
 	| RustMap['nodes']['statement.import.private']
@@ -91818,6 +91871,24 @@ const statement_block_const$297_statements = (value: statement_block_const$297_s
 			return unbuilt('statement.block.const.statements', value);
 		case 'signature.public.restricted':
 		case 'declaration.function.signature.public.restricted':
+			return unbuilt('statement.block.const.statements', value);
+		case 'package':
+		case 'declaration.import.package':
+			return declaration_import_package$204(value);
+		case 'package.private':
+		case 'declaration.import.package.private':
+			return unbuilt('statement.block.const.statements', value);
+		case 'package.public':
+		case 'declaration.import.package.public':
+			return unbuilt('statement.block.const.statements', value);
+		case 'package.public.internal':
+		case 'declaration.import.package.public.internal':
+			return unbuilt('statement.block.const.statements', value);
+		case 'package.public.parent':
+		case 'declaration.import.package.public.parent':
+			return unbuilt('statement.block.const.statements', value);
+		case 'package.public.restricted':
+		case 'declaration.import.package.public.restricted':
 			return unbuilt('statement.block.const.statements', value);
 		case 'brace':
 		case 'declaration.macro.brace':
@@ -92319,24 +92390,6 @@ const statement_block_const$297_statements = (value: statement_block_const$297_s
 		case 'import':
 		case 'statement.import':
 			return statement_import$223(value);
-		case 'package':
-		case 'statement.import.package':
-			return statement_import_package$204(value);
-		case 'package.private':
-		case 'statement.import.package.private':
-			return unbuilt('statement.block.const.statements', value);
-		case 'package.public':
-		case 'statement.import.package.public':
-			return unbuilt('statement.block.const.statements', value);
-		case 'package.public.internal':
-		case 'statement.import.package.public.internal':
-			return unbuilt('statement.block.const.statements', value);
-		case 'package.public.parent':
-		case 'statement.import.package.public.parent':
-			return unbuilt('statement.block.const.statements', value);
-		case 'package.public.restricted':
-		case 'statement.import.package.public.restricted':
-			return unbuilt('statement.block.const.statements', value);
 		case 'import.private':
 		case 'statement.import.private':
 			return unbuilt('statement.block.const.statements', value);
@@ -93065,6 +93118,24 @@ type statement_block_generator$308_statements$Item =
 	| BuildInput<RustMap, 'declaration.function.signature.public.restricted'>
 	| TailInput<RustMap, 'declaration.function.signature.public.restricted', 'signature.public.restricted'>
 	| RustMap['nodes']['declaration.function.signature.public.restricted']
+	| BuildInput<RustMap, 'declaration.import.package'>
+	| TailInput<RustMap, 'declaration.import.package', 'package'>
+	| RustMap['nodes']['declaration.import.package']
+	| BuildInput<RustMap, 'declaration.import.package.private'>
+	| TailInput<RustMap, 'declaration.import.package.private', 'package.private'>
+	| RustMap['nodes']['declaration.import.package.private']
+	| BuildInput<RustMap, 'declaration.import.package.public'>
+	| TailInput<RustMap, 'declaration.import.package.public', 'package.public'>
+	| RustMap['nodes']['declaration.import.package.public']
+	| BuildInput<RustMap, 'declaration.import.package.public.internal'>
+	| TailInput<RustMap, 'declaration.import.package.public.internal', 'package.public.internal'>
+	| RustMap['nodes']['declaration.import.package.public.internal']
+	| BuildInput<RustMap, 'declaration.import.package.public.parent'>
+	| TailInput<RustMap, 'declaration.import.package.public.parent', 'package.public.parent'>
+	| RustMap['nodes']['declaration.import.package.public.parent']
+	| BuildInput<RustMap, 'declaration.import.package.public.restricted'>
+	| TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>
+	| RustMap['nodes']['declaration.import.package.public.restricted']
 	| BuildInput<RustMap, 'declaration.macro.brace'>
 	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
 	| RustMap['nodes']['declaration.macro.brace']
@@ -93476,24 +93547,6 @@ type statement_block_generator$308_statements$Item =
 	| BuildInput<RustMap, 'statement.import'>
 	| TailInput<RustMap, 'statement.import', 'import'>
 	| RustMap['nodes']['statement.import']
-	| BuildInput<RustMap, 'statement.import.package'>
-	| TailInput<RustMap, 'statement.import.package', 'package'>
-	| RustMap['nodes']['statement.import.package']
-	| BuildInput<RustMap, 'statement.import.package.private'>
-	| TailInput<RustMap, 'statement.import.package.private', 'package.private'>
-	| RustMap['nodes']['statement.import.package.private']
-	| BuildInput<RustMap, 'statement.import.package.public'>
-	| TailInput<RustMap, 'statement.import.package.public', 'package.public'>
-	| RustMap['nodes']['statement.import.package.public']
-	| BuildInput<RustMap, 'statement.import.package.public.internal'>
-	| TailInput<RustMap, 'statement.import.package.public.internal', 'package.public.internal'>
-	| RustMap['nodes']['statement.import.package.public.internal']
-	| BuildInput<RustMap, 'statement.import.package.public.parent'>
-	| TailInput<RustMap, 'statement.import.package.public.parent', 'package.public.parent'>
-	| RustMap['nodes']['statement.import.package.public.parent']
-	| BuildInput<RustMap, 'statement.import.package.public.restricted'>
-	| TailInput<RustMap, 'statement.import.package.public.restricted', 'package.public.restricted'>
-	| RustMap['nodes']['statement.import.package.public.restricted']
 	| BuildInput<RustMap, 'statement.import.private'>
 	| TailInput<RustMap, 'statement.import.private', 'import.private'>
 	| RustMap['nodes']['statement.import.private']
@@ -93640,6 +93693,24 @@ const statement_block_generator$308_statements = (value: statement_block_generat
 			return unbuilt('statement.block.generator.statements', value);
 		case 'signature.public.restricted':
 		case 'declaration.function.signature.public.restricted':
+			return unbuilt('statement.block.generator.statements', value);
+		case 'package':
+		case 'declaration.import.package':
+			return declaration_import_package$204(value);
+		case 'package.private':
+		case 'declaration.import.package.private':
+			return unbuilt('statement.block.generator.statements', value);
+		case 'package.public':
+		case 'declaration.import.package.public':
+			return unbuilt('statement.block.generator.statements', value);
+		case 'package.public.internal':
+		case 'declaration.import.package.public.internal':
+			return unbuilt('statement.block.generator.statements', value);
+		case 'package.public.parent':
+		case 'declaration.import.package.public.parent':
+			return unbuilt('statement.block.generator.statements', value);
+		case 'package.public.restricted':
+		case 'declaration.import.package.public.restricted':
 			return unbuilt('statement.block.generator.statements', value);
 		case 'brace':
 		case 'declaration.macro.brace':
@@ -94141,24 +94212,6 @@ const statement_block_generator$308_statements = (value: statement_block_generat
 		case 'import':
 		case 'statement.import':
 			return statement_import$223(value);
-		case 'package':
-		case 'statement.import.package':
-			return statement_import_package$204(value);
-		case 'package.private':
-		case 'statement.import.package.private':
-			return unbuilt('statement.block.generator.statements', value);
-		case 'package.public':
-		case 'statement.import.package.public':
-			return unbuilt('statement.block.generator.statements', value);
-		case 'package.public.internal':
-		case 'statement.import.package.public.internal':
-			return unbuilt('statement.block.generator.statements', value);
-		case 'package.public.parent':
-		case 'statement.import.package.public.parent':
-			return unbuilt('statement.block.generator.statements', value);
-		case 'package.public.restricted':
-		case 'statement.import.package.public.restricted':
-			return unbuilt('statement.block.generator.statements', value);
 		case 'import.private':
 		case 'statement.import.private':
 			return unbuilt('statement.block.generator.statements', value);
@@ -94889,6 +94942,24 @@ type statement_block_try$309_statements$Item =
 	| BuildInput<RustMap, 'declaration.function.signature.public.restricted'>
 	| TailInput<RustMap, 'declaration.function.signature.public.restricted', 'signature.public.restricted'>
 	| RustMap['nodes']['declaration.function.signature.public.restricted']
+	| BuildInput<RustMap, 'declaration.import.package'>
+	| TailInput<RustMap, 'declaration.import.package', 'package'>
+	| RustMap['nodes']['declaration.import.package']
+	| BuildInput<RustMap, 'declaration.import.package.private'>
+	| TailInput<RustMap, 'declaration.import.package.private', 'package.private'>
+	| RustMap['nodes']['declaration.import.package.private']
+	| BuildInput<RustMap, 'declaration.import.package.public'>
+	| TailInput<RustMap, 'declaration.import.package.public', 'package.public'>
+	| RustMap['nodes']['declaration.import.package.public']
+	| BuildInput<RustMap, 'declaration.import.package.public.internal'>
+	| TailInput<RustMap, 'declaration.import.package.public.internal', 'package.public.internal'>
+	| RustMap['nodes']['declaration.import.package.public.internal']
+	| BuildInput<RustMap, 'declaration.import.package.public.parent'>
+	| TailInput<RustMap, 'declaration.import.package.public.parent', 'package.public.parent'>
+	| RustMap['nodes']['declaration.import.package.public.parent']
+	| BuildInput<RustMap, 'declaration.import.package.public.restricted'>
+	| TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>
+	| RustMap['nodes']['declaration.import.package.public.restricted']
 	| BuildInput<RustMap, 'declaration.macro.brace'>
 	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
 	| RustMap['nodes']['declaration.macro.brace']
@@ -95300,24 +95371,6 @@ type statement_block_try$309_statements$Item =
 	| BuildInput<RustMap, 'statement.import'>
 	| TailInput<RustMap, 'statement.import', 'import'>
 	| RustMap['nodes']['statement.import']
-	| BuildInput<RustMap, 'statement.import.package'>
-	| TailInput<RustMap, 'statement.import.package', 'package'>
-	| RustMap['nodes']['statement.import.package']
-	| BuildInput<RustMap, 'statement.import.package.private'>
-	| TailInput<RustMap, 'statement.import.package.private', 'package.private'>
-	| RustMap['nodes']['statement.import.package.private']
-	| BuildInput<RustMap, 'statement.import.package.public'>
-	| TailInput<RustMap, 'statement.import.package.public', 'package.public'>
-	| RustMap['nodes']['statement.import.package.public']
-	| BuildInput<RustMap, 'statement.import.package.public.internal'>
-	| TailInput<RustMap, 'statement.import.package.public.internal', 'package.public.internal'>
-	| RustMap['nodes']['statement.import.package.public.internal']
-	| BuildInput<RustMap, 'statement.import.package.public.parent'>
-	| TailInput<RustMap, 'statement.import.package.public.parent', 'package.public.parent'>
-	| RustMap['nodes']['statement.import.package.public.parent']
-	| BuildInput<RustMap, 'statement.import.package.public.restricted'>
-	| TailInput<RustMap, 'statement.import.package.public.restricted', 'package.public.restricted'>
-	| RustMap['nodes']['statement.import.package.public.restricted']
 	| BuildInput<RustMap, 'statement.import.private'>
 	| TailInput<RustMap, 'statement.import.private', 'import.private'>
 	| RustMap['nodes']['statement.import.private']
@@ -95464,6 +95517,24 @@ const statement_block_try$309_statements = (value: statement_block_try$309_state
 			return unbuilt('statement.block.try.statements', value);
 		case 'signature.public.restricted':
 		case 'declaration.function.signature.public.restricted':
+			return unbuilt('statement.block.try.statements', value);
+		case 'package':
+		case 'declaration.import.package':
+			return declaration_import_package$204(value);
+		case 'package.private':
+		case 'declaration.import.package.private':
+			return unbuilt('statement.block.try.statements', value);
+		case 'package.public':
+		case 'declaration.import.package.public':
+			return unbuilt('statement.block.try.statements', value);
+		case 'package.public.internal':
+		case 'declaration.import.package.public.internal':
+			return unbuilt('statement.block.try.statements', value);
+		case 'package.public.parent':
+		case 'declaration.import.package.public.parent':
+			return unbuilt('statement.block.try.statements', value);
+		case 'package.public.restricted':
+		case 'declaration.import.package.public.restricted':
 			return unbuilt('statement.block.try.statements', value);
 		case 'brace':
 		case 'declaration.macro.brace':
@@ -95965,24 +96036,6 @@ const statement_block_try$309_statements = (value: statement_block_try$309_state
 		case 'import':
 		case 'statement.import':
 			return statement_import$223(value);
-		case 'package':
-		case 'statement.import.package':
-			return statement_import_package$204(value);
-		case 'package.private':
-		case 'statement.import.package.private':
-			return unbuilt('statement.block.try.statements', value);
-		case 'package.public':
-		case 'statement.import.package.public':
-			return unbuilt('statement.block.try.statements', value);
-		case 'package.public.internal':
-		case 'statement.import.package.public.internal':
-			return unbuilt('statement.block.try.statements', value);
-		case 'package.public.parent':
-		case 'statement.import.package.public.parent':
-			return unbuilt('statement.block.try.statements', value);
-		case 'package.public.restricted':
-		case 'statement.import.package.public.restricted':
-			return unbuilt('statement.block.try.statements', value);
 		case 'import.private':
 		case 'statement.import.private':
 			return unbuilt('statement.block.try.statements', value);
@@ -96711,6 +96764,24 @@ type statement_block_unsafe$306_statements$Item =
 	| BuildInput<RustMap, 'declaration.function.signature.public.restricted'>
 	| TailInput<RustMap, 'declaration.function.signature.public.restricted', 'signature.public.restricted'>
 	| RustMap['nodes']['declaration.function.signature.public.restricted']
+	| BuildInput<RustMap, 'declaration.import.package'>
+	| TailInput<RustMap, 'declaration.import.package', 'package'>
+	| RustMap['nodes']['declaration.import.package']
+	| BuildInput<RustMap, 'declaration.import.package.private'>
+	| TailInput<RustMap, 'declaration.import.package.private', 'package.private'>
+	| RustMap['nodes']['declaration.import.package.private']
+	| BuildInput<RustMap, 'declaration.import.package.public'>
+	| TailInput<RustMap, 'declaration.import.package.public', 'package.public'>
+	| RustMap['nodes']['declaration.import.package.public']
+	| BuildInput<RustMap, 'declaration.import.package.public.internal'>
+	| TailInput<RustMap, 'declaration.import.package.public.internal', 'package.public.internal'>
+	| RustMap['nodes']['declaration.import.package.public.internal']
+	| BuildInput<RustMap, 'declaration.import.package.public.parent'>
+	| TailInput<RustMap, 'declaration.import.package.public.parent', 'package.public.parent'>
+	| RustMap['nodes']['declaration.import.package.public.parent']
+	| BuildInput<RustMap, 'declaration.import.package.public.restricted'>
+	| TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>
+	| RustMap['nodes']['declaration.import.package.public.restricted']
 	| BuildInput<RustMap, 'declaration.macro.brace'>
 	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
 	| RustMap['nodes']['declaration.macro.brace']
@@ -97122,24 +97193,6 @@ type statement_block_unsafe$306_statements$Item =
 	| BuildInput<RustMap, 'statement.import'>
 	| TailInput<RustMap, 'statement.import', 'import'>
 	| RustMap['nodes']['statement.import']
-	| BuildInput<RustMap, 'statement.import.package'>
-	| TailInput<RustMap, 'statement.import.package', 'package'>
-	| RustMap['nodes']['statement.import.package']
-	| BuildInput<RustMap, 'statement.import.package.private'>
-	| TailInput<RustMap, 'statement.import.package.private', 'package.private'>
-	| RustMap['nodes']['statement.import.package.private']
-	| BuildInput<RustMap, 'statement.import.package.public'>
-	| TailInput<RustMap, 'statement.import.package.public', 'package.public'>
-	| RustMap['nodes']['statement.import.package.public']
-	| BuildInput<RustMap, 'statement.import.package.public.internal'>
-	| TailInput<RustMap, 'statement.import.package.public.internal', 'package.public.internal'>
-	| RustMap['nodes']['statement.import.package.public.internal']
-	| BuildInput<RustMap, 'statement.import.package.public.parent'>
-	| TailInput<RustMap, 'statement.import.package.public.parent', 'package.public.parent'>
-	| RustMap['nodes']['statement.import.package.public.parent']
-	| BuildInput<RustMap, 'statement.import.package.public.restricted'>
-	| TailInput<RustMap, 'statement.import.package.public.restricted', 'package.public.restricted'>
-	| RustMap['nodes']['statement.import.package.public.restricted']
 	| BuildInput<RustMap, 'statement.import.private'>
 	| TailInput<RustMap, 'statement.import.private', 'import.private'>
 	| RustMap['nodes']['statement.import.private']
@@ -97286,6 +97339,24 @@ const statement_block_unsafe$306_statements = (value: statement_block_unsafe$306
 			return unbuilt('statement.block.unsafe.statements', value);
 		case 'signature.public.restricted':
 		case 'declaration.function.signature.public.restricted':
+			return unbuilt('statement.block.unsafe.statements', value);
+		case 'package':
+		case 'declaration.import.package':
+			return declaration_import_package$204(value);
+		case 'package.private':
+		case 'declaration.import.package.private':
+			return unbuilt('statement.block.unsafe.statements', value);
+		case 'package.public':
+		case 'declaration.import.package.public':
+			return unbuilt('statement.block.unsafe.statements', value);
+		case 'package.public.internal':
+		case 'declaration.import.package.public.internal':
+			return unbuilt('statement.block.unsafe.statements', value);
+		case 'package.public.parent':
+		case 'declaration.import.package.public.parent':
+			return unbuilt('statement.block.unsafe.statements', value);
+		case 'package.public.restricted':
+		case 'declaration.import.package.public.restricted':
 			return unbuilt('statement.block.unsafe.statements', value);
 		case 'brace':
 		case 'declaration.macro.brace':
@@ -97787,24 +97858,6 @@ const statement_block_unsafe$306_statements = (value: statement_block_unsafe$306
 		case 'import':
 		case 'statement.import':
 			return statement_import$223(value);
-		case 'package':
-		case 'statement.import.package':
-			return statement_import_package$204(value);
-		case 'package.private':
-		case 'statement.import.package.private':
-			return unbuilt('statement.block.unsafe.statements', value);
-		case 'package.public':
-		case 'statement.import.package.public':
-			return unbuilt('statement.block.unsafe.statements', value);
-		case 'package.public.internal':
-		case 'statement.import.package.public.internal':
-			return unbuilt('statement.block.unsafe.statements', value);
-		case 'package.public.parent':
-		case 'statement.import.package.public.parent':
-			return unbuilt('statement.block.unsafe.statements', value);
-		case 'package.public.restricted':
-		case 'statement.import.package.public.restricted':
-			return unbuilt('statement.block.unsafe.statements', value);
 		case 'import.private':
 		case 'statement.import.private':
 			return unbuilt('statement.block.unsafe.statements', value);
@@ -99848,6 +99901,24 @@ type statement_if$284_statements$Item =
 	| BuildInput<RustMap, 'declaration.function.signature.public.restricted'>
 	| TailInput<RustMap, 'declaration.function.signature.public.restricted', 'signature.public.restricted'>
 	| RustMap['nodes']['declaration.function.signature.public.restricted']
+	| BuildInput<RustMap, 'declaration.import.package'>
+	| TailInput<RustMap, 'declaration.import.package', 'package'>
+	| RustMap['nodes']['declaration.import.package']
+	| BuildInput<RustMap, 'declaration.import.package.private'>
+	| TailInput<RustMap, 'declaration.import.package.private', 'package.private'>
+	| RustMap['nodes']['declaration.import.package.private']
+	| BuildInput<RustMap, 'declaration.import.package.public'>
+	| TailInput<RustMap, 'declaration.import.package.public', 'package.public'>
+	| RustMap['nodes']['declaration.import.package.public']
+	| BuildInput<RustMap, 'declaration.import.package.public.internal'>
+	| TailInput<RustMap, 'declaration.import.package.public.internal', 'package.public.internal'>
+	| RustMap['nodes']['declaration.import.package.public.internal']
+	| BuildInput<RustMap, 'declaration.import.package.public.parent'>
+	| TailInput<RustMap, 'declaration.import.package.public.parent', 'package.public.parent'>
+	| RustMap['nodes']['declaration.import.package.public.parent']
+	| BuildInput<RustMap, 'declaration.import.package.public.restricted'>
+	| TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>
+	| RustMap['nodes']['declaration.import.package.public.restricted']
 	| BuildInput<RustMap, 'declaration.macro.brace'>
 	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
 	| RustMap['nodes']['declaration.macro.brace']
@@ -100259,24 +100330,6 @@ type statement_if$284_statements$Item =
 	| BuildInput<RustMap, 'statement.import'>
 	| TailInput<RustMap, 'statement.import', 'import'>
 	| RustMap['nodes']['statement.import']
-	| BuildInput<RustMap, 'statement.import.package'>
-	| TailInput<RustMap, 'statement.import.package', 'package'>
-	| RustMap['nodes']['statement.import.package']
-	| BuildInput<RustMap, 'statement.import.package.private'>
-	| TailInput<RustMap, 'statement.import.package.private', 'package.private'>
-	| RustMap['nodes']['statement.import.package.private']
-	| BuildInput<RustMap, 'statement.import.package.public'>
-	| TailInput<RustMap, 'statement.import.package.public', 'package.public'>
-	| RustMap['nodes']['statement.import.package.public']
-	| BuildInput<RustMap, 'statement.import.package.public.internal'>
-	| TailInput<RustMap, 'statement.import.package.public.internal', 'package.public.internal'>
-	| RustMap['nodes']['statement.import.package.public.internal']
-	| BuildInput<RustMap, 'statement.import.package.public.parent'>
-	| TailInput<RustMap, 'statement.import.package.public.parent', 'package.public.parent'>
-	| RustMap['nodes']['statement.import.package.public.parent']
-	| BuildInput<RustMap, 'statement.import.package.public.restricted'>
-	| TailInput<RustMap, 'statement.import.package.public.restricted', 'package.public.restricted'>
-	| RustMap['nodes']['statement.import.package.public.restricted']
 	| BuildInput<RustMap, 'statement.import.private'>
 	| TailInput<RustMap, 'statement.import.private', 'import.private'>
 	| RustMap['nodes']['statement.import.private']
@@ -100423,6 +100476,24 @@ const statement_if$284_statements = (value: statement_if$284_statements$Item) =>
 			return unbuilt('statement.if.statements', value);
 		case 'signature.public.restricted':
 		case 'declaration.function.signature.public.restricted':
+			return unbuilt('statement.if.statements', value);
+		case 'package':
+		case 'declaration.import.package':
+			return declaration_import_package$204(value);
+		case 'package.private':
+		case 'declaration.import.package.private':
+			return unbuilt('statement.if.statements', value);
+		case 'package.public':
+		case 'declaration.import.package.public':
+			return unbuilt('statement.if.statements', value);
+		case 'package.public.internal':
+		case 'declaration.import.package.public.internal':
+			return unbuilt('statement.if.statements', value);
+		case 'package.public.parent':
+		case 'declaration.import.package.public.parent':
+			return unbuilt('statement.if.statements', value);
+		case 'package.public.restricted':
+		case 'declaration.import.package.public.restricted':
 			return unbuilt('statement.if.statements', value);
 		case 'brace':
 		case 'declaration.macro.brace':
@@ -100924,24 +100995,6 @@ const statement_if$284_statements = (value: statement_if$284_statements$Item) =>
 		case 'import':
 		case 'statement.import':
 			return statement_import$223(value);
-		case 'package':
-		case 'statement.import.package':
-			return statement_import_package$204(value);
-		case 'package.private':
-		case 'statement.import.package.private':
-			return unbuilt('statement.if.statements', value);
-		case 'package.public':
-		case 'statement.import.package.public':
-			return unbuilt('statement.if.statements', value);
-		case 'package.public.internal':
-		case 'statement.import.package.public.internal':
-			return unbuilt('statement.if.statements', value);
-		case 'package.public.parent':
-		case 'statement.import.package.public.parent':
-			return unbuilt('statement.if.statements', value);
-		case 'package.public.restricted':
-		case 'statement.import.package.public.restricted':
-			return unbuilt('statement.if.statements', value);
 		case 'import.private':
 		case 'statement.import.private':
 			return unbuilt('statement.if.statements', value);
@@ -101664,59 +101717,6 @@ const statement_import$223_argument = (value: statement_import$223_argument$Item
 			return unbuilt('statement.import.argument', value);
 	}
 };
-type statement_import_package$204_alias$Item =
-	| Text<RustMap, 'identifier'>
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier'];
-const statement_import_package$204_alias = (value: statement_import_package$204_alias$Item) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('statement.import.package.alias', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1])) return value;
-		return unseated('statement.import.package.alias', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(value);
-		default:
-			return unbuilt('statement.import.package.alias', value);
-	}
-};
-type statement_import_package$204_name$Item =
-	| 'self'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier'];
-const statement_import_package$204_name = (value: statement_import_package$204_name$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'self':
-				return 129;
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('statement.import.package.name', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 129])) return value;
-		return unseated('statement.import.package.name', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(value);
-		default:
-			return unbuilt('statement.import.package.name', value);
-	}
-};
 type statement_loop$295_label$Item = PathInput<RustMap, 'identifier.label'> | RustMap['nodes']['identifier.label'];
 const statement_loop$295_label = (value: statement_loop$295_label$Item) => {
 	if (typeof value === 'string') {
@@ -101805,6 +101805,24 @@ type statement_loop$295_statements$Item =
 	| BuildInput<RustMap, 'declaration.function.signature.public.restricted'>
 	| TailInput<RustMap, 'declaration.function.signature.public.restricted', 'signature.public.restricted'>
 	| RustMap['nodes']['declaration.function.signature.public.restricted']
+	| BuildInput<RustMap, 'declaration.import.package'>
+	| TailInput<RustMap, 'declaration.import.package', 'package'>
+	| RustMap['nodes']['declaration.import.package']
+	| BuildInput<RustMap, 'declaration.import.package.private'>
+	| TailInput<RustMap, 'declaration.import.package.private', 'package.private'>
+	| RustMap['nodes']['declaration.import.package.private']
+	| BuildInput<RustMap, 'declaration.import.package.public'>
+	| TailInput<RustMap, 'declaration.import.package.public', 'package.public'>
+	| RustMap['nodes']['declaration.import.package.public']
+	| BuildInput<RustMap, 'declaration.import.package.public.internal'>
+	| TailInput<RustMap, 'declaration.import.package.public.internal', 'package.public.internal'>
+	| RustMap['nodes']['declaration.import.package.public.internal']
+	| BuildInput<RustMap, 'declaration.import.package.public.parent'>
+	| TailInput<RustMap, 'declaration.import.package.public.parent', 'package.public.parent'>
+	| RustMap['nodes']['declaration.import.package.public.parent']
+	| BuildInput<RustMap, 'declaration.import.package.public.restricted'>
+	| TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>
+	| RustMap['nodes']['declaration.import.package.public.restricted']
 	| BuildInput<RustMap, 'declaration.macro.brace'>
 	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
 	| RustMap['nodes']['declaration.macro.brace']
@@ -102216,24 +102234,6 @@ type statement_loop$295_statements$Item =
 	| BuildInput<RustMap, 'statement.import'>
 	| TailInput<RustMap, 'statement.import', 'import'>
 	| RustMap['nodes']['statement.import']
-	| BuildInput<RustMap, 'statement.import.package'>
-	| TailInput<RustMap, 'statement.import.package', 'package'>
-	| RustMap['nodes']['statement.import.package']
-	| BuildInput<RustMap, 'statement.import.package.private'>
-	| TailInput<RustMap, 'statement.import.package.private', 'package.private'>
-	| RustMap['nodes']['statement.import.package.private']
-	| BuildInput<RustMap, 'statement.import.package.public'>
-	| TailInput<RustMap, 'statement.import.package.public', 'package.public'>
-	| RustMap['nodes']['statement.import.package.public']
-	| BuildInput<RustMap, 'statement.import.package.public.internal'>
-	| TailInput<RustMap, 'statement.import.package.public.internal', 'package.public.internal'>
-	| RustMap['nodes']['statement.import.package.public.internal']
-	| BuildInput<RustMap, 'statement.import.package.public.parent'>
-	| TailInput<RustMap, 'statement.import.package.public.parent', 'package.public.parent'>
-	| RustMap['nodes']['statement.import.package.public.parent']
-	| BuildInput<RustMap, 'statement.import.package.public.restricted'>
-	| TailInput<RustMap, 'statement.import.package.public.restricted', 'package.public.restricted'>
-	| RustMap['nodes']['statement.import.package.public.restricted']
 	| BuildInput<RustMap, 'statement.import.private'>
 	| TailInput<RustMap, 'statement.import.private', 'import.private'>
 	| RustMap['nodes']['statement.import.private']
@@ -102380,6 +102380,24 @@ const statement_loop$295_statements = (value: statement_loop$295_statements$Item
 			return unbuilt('statement.loop.statements', value);
 		case 'signature.public.restricted':
 		case 'declaration.function.signature.public.restricted':
+			return unbuilt('statement.loop.statements', value);
+		case 'package':
+		case 'declaration.import.package':
+			return declaration_import_package$204(value);
+		case 'package.private':
+		case 'declaration.import.package.private':
+			return unbuilt('statement.loop.statements', value);
+		case 'package.public':
+		case 'declaration.import.package.public':
+			return unbuilt('statement.loop.statements', value);
+		case 'package.public.internal':
+		case 'declaration.import.package.public.internal':
+			return unbuilt('statement.loop.statements', value);
+		case 'package.public.parent':
+		case 'declaration.import.package.public.parent':
+			return unbuilt('statement.loop.statements', value);
+		case 'package.public.restricted':
+		case 'declaration.import.package.public.restricted':
 			return unbuilt('statement.loop.statements', value);
 		case 'brace':
 		case 'declaration.macro.brace':
@@ -102881,24 +102899,6 @@ const statement_loop$295_statements = (value: statement_loop$295_statements$Item
 		case 'import':
 		case 'statement.import':
 			return statement_import$223(value);
-		case 'package':
-		case 'statement.import.package':
-			return statement_import_package$204(value);
-		case 'package.private':
-		case 'statement.import.package.private':
-			return unbuilt('statement.loop.statements', value);
-		case 'package.public':
-		case 'statement.import.package.public':
-			return unbuilt('statement.loop.statements', value);
-		case 'package.public.internal':
-		case 'statement.import.package.public.internal':
-			return unbuilt('statement.loop.statements', value);
-		case 'package.public.parent':
-		case 'statement.import.package.public.parent':
-			return unbuilt('statement.loop.statements', value);
-		case 'package.public.restricted':
-		case 'statement.import.package.public.restricted':
-			return unbuilt('statement.loop.statements', value);
 		case 'import.private':
 		case 'statement.import.private':
 			return unbuilt('statement.loop.statements', value);
@@ -104263,6 +104263,24 @@ type statement_loop_for_each$296_statements$Item =
 	| BuildInput<RustMap, 'declaration.function.signature.public.restricted'>
 	| TailInput<RustMap, 'declaration.function.signature.public.restricted', 'signature.public.restricted'>
 	| RustMap['nodes']['declaration.function.signature.public.restricted']
+	| BuildInput<RustMap, 'declaration.import.package'>
+	| TailInput<RustMap, 'declaration.import.package', 'package'>
+	| RustMap['nodes']['declaration.import.package']
+	| BuildInput<RustMap, 'declaration.import.package.private'>
+	| TailInput<RustMap, 'declaration.import.package.private', 'package.private'>
+	| RustMap['nodes']['declaration.import.package.private']
+	| BuildInput<RustMap, 'declaration.import.package.public'>
+	| TailInput<RustMap, 'declaration.import.package.public', 'package.public'>
+	| RustMap['nodes']['declaration.import.package.public']
+	| BuildInput<RustMap, 'declaration.import.package.public.internal'>
+	| TailInput<RustMap, 'declaration.import.package.public.internal', 'package.public.internal'>
+	| RustMap['nodes']['declaration.import.package.public.internal']
+	| BuildInput<RustMap, 'declaration.import.package.public.parent'>
+	| TailInput<RustMap, 'declaration.import.package.public.parent', 'package.public.parent'>
+	| RustMap['nodes']['declaration.import.package.public.parent']
+	| BuildInput<RustMap, 'declaration.import.package.public.restricted'>
+	| TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>
+	| RustMap['nodes']['declaration.import.package.public.restricted']
 	| BuildInput<RustMap, 'declaration.macro.brace'>
 	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
 	| RustMap['nodes']['declaration.macro.brace']
@@ -104674,24 +104692,6 @@ type statement_loop_for_each$296_statements$Item =
 	| BuildInput<RustMap, 'statement.import'>
 	| TailInput<RustMap, 'statement.import', 'import'>
 	| RustMap['nodes']['statement.import']
-	| BuildInput<RustMap, 'statement.import.package'>
-	| TailInput<RustMap, 'statement.import.package', 'package'>
-	| RustMap['nodes']['statement.import.package']
-	| BuildInput<RustMap, 'statement.import.package.private'>
-	| TailInput<RustMap, 'statement.import.package.private', 'package.private'>
-	| RustMap['nodes']['statement.import.package.private']
-	| BuildInput<RustMap, 'statement.import.package.public'>
-	| TailInput<RustMap, 'statement.import.package.public', 'package.public'>
-	| RustMap['nodes']['statement.import.package.public']
-	| BuildInput<RustMap, 'statement.import.package.public.internal'>
-	| TailInput<RustMap, 'statement.import.package.public.internal', 'package.public.internal'>
-	| RustMap['nodes']['statement.import.package.public.internal']
-	| BuildInput<RustMap, 'statement.import.package.public.parent'>
-	| TailInput<RustMap, 'statement.import.package.public.parent', 'package.public.parent'>
-	| RustMap['nodes']['statement.import.package.public.parent']
-	| BuildInput<RustMap, 'statement.import.package.public.restricted'>
-	| TailInput<RustMap, 'statement.import.package.public.restricted', 'package.public.restricted'>
-	| RustMap['nodes']['statement.import.package.public.restricted']
 	| BuildInput<RustMap, 'statement.import.private'>
 	| TailInput<RustMap, 'statement.import.private', 'import.private'>
 	| RustMap['nodes']['statement.import.private']
@@ -104838,6 +104838,24 @@ const statement_loop_for_each$296_statements = (value: statement_loop_for_each$2
 			return unbuilt('statement.loop.for_each.statements', value);
 		case 'signature.public.restricted':
 		case 'declaration.function.signature.public.restricted':
+			return unbuilt('statement.loop.for_each.statements', value);
+		case 'package':
+		case 'declaration.import.package':
+			return declaration_import_package$204(value);
+		case 'package.private':
+		case 'declaration.import.package.private':
+			return unbuilt('statement.loop.for_each.statements', value);
+		case 'package.public':
+		case 'declaration.import.package.public':
+			return unbuilt('statement.loop.for_each.statements', value);
+		case 'package.public.internal':
+		case 'declaration.import.package.public.internal':
+			return unbuilt('statement.loop.for_each.statements', value);
+		case 'package.public.parent':
+		case 'declaration.import.package.public.parent':
+			return unbuilt('statement.loop.for_each.statements', value);
+		case 'package.public.restricted':
+		case 'declaration.import.package.public.restricted':
 			return unbuilt('statement.loop.for_each.statements', value);
 		case 'brace':
 		case 'declaration.macro.brace':
@@ -105339,24 +105357,6 @@ const statement_loop_for_each$296_statements = (value: statement_loop_for_each$2
 		case 'import':
 		case 'statement.import':
 			return statement_import$223(value);
-		case 'package':
-		case 'statement.import.package':
-			return statement_import_package$204(value);
-		case 'package.private':
-		case 'statement.import.package.private':
-			return unbuilt('statement.loop.for_each.statements', value);
-		case 'package.public':
-		case 'statement.import.package.public':
-			return unbuilt('statement.loop.for_each.statements', value);
-		case 'package.public.internal':
-		case 'statement.import.package.public.internal':
-			return unbuilt('statement.loop.for_each.statements', value);
-		case 'package.public.parent':
-		case 'statement.import.package.public.parent':
-			return unbuilt('statement.loop.for_each.statements', value);
-		case 'package.public.restricted':
-		case 'statement.import.package.public.restricted':
-			return unbuilt('statement.loop.for_each.statements', value);
 		case 'import.private':
 		case 'statement.import.private':
 			return unbuilt('statement.loop.for_each.statements', value);
@@ -107017,6 +107017,24 @@ type statement_loop_while$294_statements$Item =
 	| BuildInput<RustMap, 'declaration.function.signature.public.restricted'>
 	| TailInput<RustMap, 'declaration.function.signature.public.restricted', 'signature.public.restricted'>
 	| RustMap['nodes']['declaration.function.signature.public.restricted']
+	| BuildInput<RustMap, 'declaration.import.package'>
+	| TailInput<RustMap, 'declaration.import.package', 'package'>
+	| RustMap['nodes']['declaration.import.package']
+	| BuildInput<RustMap, 'declaration.import.package.private'>
+	| TailInput<RustMap, 'declaration.import.package.private', 'package.private'>
+	| RustMap['nodes']['declaration.import.package.private']
+	| BuildInput<RustMap, 'declaration.import.package.public'>
+	| TailInput<RustMap, 'declaration.import.package.public', 'package.public'>
+	| RustMap['nodes']['declaration.import.package.public']
+	| BuildInput<RustMap, 'declaration.import.package.public.internal'>
+	| TailInput<RustMap, 'declaration.import.package.public.internal', 'package.public.internal'>
+	| RustMap['nodes']['declaration.import.package.public.internal']
+	| BuildInput<RustMap, 'declaration.import.package.public.parent'>
+	| TailInput<RustMap, 'declaration.import.package.public.parent', 'package.public.parent'>
+	| RustMap['nodes']['declaration.import.package.public.parent']
+	| BuildInput<RustMap, 'declaration.import.package.public.restricted'>
+	| TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>
+	| RustMap['nodes']['declaration.import.package.public.restricted']
 	| BuildInput<RustMap, 'declaration.macro.brace'>
 	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
 	| RustMap['nodes']['declaration.macro.brace']
@@ -107428,24 +107446,6 @@ type statement_loop_while$294_statements$Item =
 	| BuildInput<RustMap, 'statement.import'>
 	| TailInput<RustMap, 'statement.import', 'import'>
 	| RustMap['nodes']['statement.import']
-	| BuildInput<RustMap, 'statement.import.package'>
-	| TailInput<RustMap, 'statement.import.package', 'package'>
-	| RustMap['nodes']['statement.import.package']
-	| BuildInput<RustMap, 'statement.import.package.private'>
-	| TailInput<RustMap, 'statement.import.package.private', 'package.private'>
-	| RustMap['nodes']['statement.import.package.private']
-	| BuildInput<RustMap, 'statement.import.package.public'>
-	| TailInput<RustMap, 'statement.import.package.public', 'package.public'>
-	| RustMap['nodes']['statement.import.package.public']
-	| BuildInput<RustMap, 'statement.import.package.public.internal'>
-	| TailInput<RustMap, 'statement.import.package.public.internal', 'package.public.internal'>
-	| RustMap['nodes']['statement.import.package.public.internal']
-	| BuildInput<RustMap, 'statement.import.package.public.parent'>
-	| TailInput<RustMap, 'statement.import.package.public.parent', 'package.public.parent'>
-	| RustMap['nodes']['statement.import.package.public.parent']
-	| BuildInput<RustMap, 'statement.import.package.public.restricted'>
-	| TailInput<RustMap, 'statement.import.package.public.restricted', 'package.public.restricted'>
-	| RustMap['nodes']['statement.import.package.public.restricted']
 	| BuildInput<RustMap, 'statement.import.private'>
 	| TailInput<RustMap, 'statement.import.private', 'import.private'>
 	| RustMap['nodes']['statement.import.private']
@@ -107592,6 +107592,24 @@ const statement_loop_while$294_statements = (value: statement_loop_while$294_sta
 			return unbuilt('statement.loop.while.statements', value);
 		case 'signature.public.restricted':
 		case 'declaration.function.signature.public.restricted':
+			return unbuilt('statement.loop.while.statements', value);
+		case 'package':
+		case 'declaration.import.package':
+			return declaration_import_package$204(value);
+		case 'package.private':
+		case 'declaration.import.package.private':
+			return unbuilt('statement.loop.while.statements', value);
+		case 'package.public':
+		case 'declaration.import.package.public':
+			return unbuilt('statement.loop.while.statements', value);
+		case 'package.public.internal':
+		case 'declaration.import.package.public.internal':
+			return unbuilt('statement.loop.while.statements', value);
+		case 'package.public.parent':
+		case 'declaration.import.package.public.parent':
+			return unbuilt('statement.loop.while.statements', value);
+		case 'package.public.restricted':
+		case 'declaration.import.package.public.restricted':
 			return unbuilt('statement.loop.while.statements', value);
 		case 'brace':
 		case 'declaration.macro.brace':
@@ -108093,24 +108111,6 @@ const statement_loop_while$294_statements = (value: statement_loop_while$294_sta
 		case 'import':
 		case 'statement.import':
 			return statement_import$223(value);
-		case 'package':
-		case 'statement.import.package':
-			return statement_import_package$204(value);
-		case 'package.private':
-		case 'statement.import.package.private':
-			return unbuilt('statement.loop.while.statements', value);
-		case 'package.public':
-		case 'statement.import.package.public':
-			return unbuilt('statement.loop.while.statements', value);
-		case 'package.public.internal':
-		case 'statement.import.package.public.internal':
-			return unbuilt('statement.loop.while.statements', value);
-		case 'package.public.parent':
-		case 'statement.import.package.public.parent':
-			return unbuilt('statement.loop.while.statements', value);
-		case 'package.public.restricted':
-		case 'statement.import.package.public.restricted':
-			return unbuilt('statement.loop.while.statements', value);
 		case 'import.private':
 		case 'statement.import.private':
 			return unbuilt('statement.loop.while.statements', value);
@@ -112049,6 +112049,16 @@ const declaration_constant$205 = (
 		value: input.value === undefined ? undefined : declaration_constant$205_value(input.value)
 	});
 };
+const declaration_import_package$204 = (
+	input: PathInput<RustMap, 'declaration.import.package', 'package'>
+): ReturnType<typeof b.externCrateDeclaration> => {
+	const unroutedSlot = unroutedIn(input, ['module', 'name']);
+	if (unroutedSlot !== undefined) return unrouted('declaration.import.package', unroutedSlot);
+	return b.externCrateDeclaration({
+		module: declaration_import_package$204_module(input.module),
+		alias: input.name === undefined ? undefined : declaration_import_package$204_name(input.name)
+	});
+};
 const declaration_macro$416 = (
 	input: PathInput<RustMap, 'declaration.macro'>
 ): ReturnType<typeof b.macroDefinitionParen> => {
@@ -114170,16 +114180,6 @@ const statement_import$223 = (
 				: statement_import$223_argument(input.argument)
 	});
 };
-const statement_import_package$204 = (
-	input: PathInput<RustMap, 'statement.import.package', 'package'>
-): ReturnType<typeof b.externCrateDeclaration> => {
-	const unroutedSlot = unroutedIn(input, ['alias', 'name']);
-	if (unroutedSlot !== undefined) return unrouted('statement.import.package', unroutedSlot);
-	return b.externCrateDeclaration({
-		name: statement_import_package$204_name(input.name),
-		alias: input.alias === undefined ? undefined : statement_import_package$204_alias(input.alias)
-	});
-};
 const statement_loop$295 = (
 	input: PathInput<RustMap, 'statement.loop', 'loop'>
 ): ReturnType<typeof b.loopExpression> => {
@@ -114593,6 +114593,9 @@ const comment_block = (input: PathInput<RustMap, 'comment.block'>) => {
 };
 const declaration_constant = (input: PathInput<RustMap, 'declaration.constant'>) => {
 	return declaration_constant$205(input);
+};
+const declaration_import_package = (input: PathInput<RustMap, 'declaration.import.package'>) => {
+	return declaration_import_package$204(input);
 };
 const declaration_macro = (input: PathInput<RustMap, 'declaration.macro'>) => {
 	if (
@@ -115787,9 +115790,6 @@ const statement_if = (input: PathInput<RustMap, 'statement.if'>) => {
 const statement_import = (input: PathInput<RustMap, 'statement.import'>) => {
 	return statement_import$223(input);
 };
-const statement_import_package = (input: PathInput<RustMap, 'statement.import.package'>) => {
-	return statement_import_package$204(input);
-};
 const statement_loop = (input: PathInput<RustMap, 'statement.loop'>) => {
 	return statement_loop$295(input);
 };
@@ -115921,6 +115921,7 @@ export const portableBuild = {
 	comment: { block: comment_block },
 	declaration: {
 		constant: declaration_constant,
+		import: { package: declaration_import_package },
 		macro: Object.assign(declaration_macro, {
 			brace: declaration_macro_brace,
 			bracket: declaration_macro_bracket,
@@ -116080,7 +116081,7 @@ export const portableBuild = {
 		continue: statement_continue,
 		empty: statement_empty,
 		if: statement_if,
-		import: Object.assign(statement_import, { package: statement_import_package }),
+		import: statement_import,
 		loop: Object.assign(statement_loop, { for_each: statement_loop_for_each, while: statement_loop_while }),
 		return: statement_return
 	},

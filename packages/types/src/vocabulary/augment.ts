@@ -613,6 +613,7 @@ declare module './comment.ts' {
 
 declare module './declaration.ts' {
 	namespace Declaration {
+		type ClassExpression<G extends GrammarMap> = gate.In<G, features.JavaScriptClasses, V.Expression.Class<G>>;
 		interface Constant<
 			G extends GrammarMap,
 			K extends gate.Under<'declaration.constant'> = 'declaration.constant'
@@ -839,6 +840,11 @@ declare module './declaration.ts' {
 				| V.Declaration.Function.Signature.Public.Parent<G>
 				| V.Declaration.Function.Signature.Public.Restricted<G>;
 		}
+		type FunctionExpression<G extends GrammarMap> = gate.In<
+			G,
+			features.JavaScriptExpressions,
+			V.Expression.Function<G>
+		>;
 		namespace Import {
 			interface Alias<
 				G extends GrammarMap,
@@ -850,7 +856,57 @@ declare module './declaration.ts' {
 					ambientDeclarations.Declaration.Import.Alias<G, K>['ambient']
 				>;
 			}
-			type Any<G extends GrammarMap> = V.Declaration.Import.Alias<G>;
+			interface Package<
+				G extends GrammarMap,
+				K extends gate.Under<'declaration.import.package'> = 'declaration.import.package'
+			> extends importTrees.Declaration.Import.Package<G, K> {}
+			namespace Package {
+				interface Private<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.import.package.private'> = 'declaration.import.package.private'
+				> extends moduleVisibility.Declaration.Import.Package.Private<G, K> {}
+				interface Public<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.import.package.public'> = 'declaration.import.package.public'
+				> extends moduleVisibility.Declaration.Import.Package.Public<G, K> {}
+				namespace Public {
+					interface Internal<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.import.package.public.internal'> =
+							'declaration.import.package.public.internal'
+					> extends moduleVisibility.Declaration.Import.Package.Public.Internal<G, K> {}
+					interface Parent<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.import.package.public.parent'> =
+							'declaration.import.package.public.parent'
+					> extends moduleVisibility.Declaration.Import.Package.Public.Parent<G, K> {}
+					interface Restricted<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.import.package.public.restricted'> =
+							'declaration.import.package.public.restricted'
+					> extends moduleVisibility.Declaration.Import.Package.Public.Restricted<G, K> {}
+					type Any<G extends GrammarMap> =
+						| V.Declaration.Import.Package.Public<G>
+						| V.Declaration.Import.Package.Public.Internal<G>
+						| V.Declaration.Import.Package.Public.Parent<G>
+						| V.Declaration.Import.Package.Public.Restricted<G>;
+				}
+				type Any<G extends GrammarMap> =
+					| V.Declaration.Import.Package<G>
+					| V.Declaration.Import.Package.Private<G>
+					| V.Declaration.Import.Package.Public<G>
+					| V.Declaration.Import.Package.Public.Internal<G>
+					| V.Declaration.Import.Package.Public.Parent<G>
+					| V.Declaration.Import.Package.Public.Restricted<G>;
+			}
+			type Any<G extends GrammarMap> =
+				| V.Declaration.Import.Alias<G>
+				| V.Declaration.Import.Package<G>
+				| V.Declaration.Import.Package.Private<G>
+				| V.Declaration.Import.Package.Public<G>
+				| V.Declaration.Import.Package.Public.Internal<G>
+				| V.Declaration.Import.Package.Public.Parent<G>
+				| V.Declaration.Import.Package.Public.Restricted<G>;
 		}
 		interface Macro<
 			G extends GrammarMap,
@@ -2807,6 +2863,7 @@ declare module './declaration.ts' {
 				| V.Declaration.TypeParameter.Value<G>
 				| V.Declaration.TypeParameter.Variadic<G>;
 		}
+		type TypeSwitch<G extends GrammarMap> = gate.In<G, features.GoStatements, V.Statement.Switch.Type<G>>;
 		interface Variable<G extends GrammarMap, K extends gate.Under<'declaration.variable'> = 'declaration.variable'> {
 			readonly alternative?: gate.In<
 				G,
@@ -2916,6 +2973,7 @@ declare module './declaration.ts' {
 		}
 		type Any<G extends GrammarMap> =
 			| V.Declaration<G>
+			| V.Declaration.ClassExpression<G>
 			| V.Declaration.Constant<G>
 			| V.Declaration.Constant.Private<G>
 			| V.Declaration.Constant.Public<G>
@@ -2935,7 +2993,14 @@ declare module './declaration.ts' {
 			| V.Declaration.Function.Signature.Public.Internal<G>
 			| V.Declaration.Function.Signature.Public.Parent<G>
 			| V.Declaration.Function.Signature.Public.Restricted<G>
+			| V.Declaration.FunctionExpression<G>
 			| V.Declaration.Import.Alias<G>
+			| V.Declaration.Import.Package<G>
+			| V.Declaration.Import.Package.Private<G>
+			| V.Declaration.Import.Package.Public<G>
+			| V.Declaration.Import.Package.Public.Internal<G>
+			| V.Declaration.Import.Package.Public.Parent<G>
+			| V.Declaration.Import.Package.Public.Restricted<G>
 			| V.Declaration.Macro<G>
 			| V.Declaration.Macro.Brace<G>
 			| V.Declaration.Macro.Bracket<G>
@@ -3108,6 +3173,7 @@ declare module './declaration.ts' {
 			| V.Declaration.TypeParameter.Parameters<G>
 			| V.Declaration.TypeParameter.Value<G>
 			| V.Declaration.TypeParameter.Variadic<G>
+			| V.Declaration.TypeSwitch<G>
 			| V.Declaration.Variable<G>
 			| V.Declaration.Variable.Constant<G>
 			| V.Declaration.Variable.Pattern<G>
@@ -5139,48 +5205,6 @@ declare module './statement.ts' {
 				G extends GrammarMap,
 				K extends gate.Under<'statement.import.future'> = 'statement.import.future'
 			> extends fromImports.Statement.Import.Future<G, K> {}
-			interface Package<
-				G extends GrammarMap,
-				K extends gate.Under<'statement.import.package'> = 'statement.import.package'
-			> extends importTrees.Statement.Import.Package<G, K> {}
-			namespace Package {
-				interface Private<
-					G extends GrammarMap,
-					K extends gate.Under<'statement.import.package.private'> = 'statement.import.package.private'
-				> extends moduleVisibility.Statement.Import.Package.Private<G, K> {}
-				interface Public<
-					G extends GrammarMap,
-					K extends gate.Under<'statement.import.package.public'> = 'statement.import.package.public'
-				> extends moduleVisibility.Statement.Import.Package.Public<G, K> {}
-				namespace Public {
-					interface Internal<
-						G extends GrammarMap,
-						K extends gate.Under<'statement.import.package.public.internal'> =
-							'statement.import.package.public.internal'
-					> extends moduleVisibility.Statement.Import.Package.Public.Internal<G, K> {}
-					interface Parent<
-						G extends GrammarMap,
-						K extends gate.Under<'statement.import.package.public.parent'> = 'statement.import.package.public.parent'
-					> extends moduleVisibility.Statement.Import.Package.Public.Parent<G, K> {}
-					interface Restricted<
-						G extends GrammarMap,
-						K extends gate.Under<'statement.import.package.public.restricted'> =
-							'statement.import.package.public.restricted'
-					> extends moduleVisibility.Statement.Import.Package.Public.Restricted<G, K> {}
-					type Any<G extends GrammarMap> =
-						| V.Statement.Import.Package.Public<G>
-						| V.Statement.Import.Package.Public.Internal<G>
-						| V.Statement.Import.Package.Public.Parent<G>
-						| V.Statement.Import.Package.Public.Restricted<G>;
-				}
-				type Any<G extends GrammarMap> =
-					| V.Statement.Import.Package<G>
-					| V.Statement.Import.Package.Private<G>
-					| V.Statement.Import.Package.Public<G>
-					| V.Statement.Import.Package.Public.Internal<G>
-					| V.Statement.Import.Package.Public.Parent<G>
-					| V.Statement.Import.Package.Public.Restricted<G>;
-			}
 			interface Private<
 				G extends GrammarMap,
 				K extends gate.Under<'statement.import.private'> = 'statement.import.private'
@@ -5213,12 +5237,6 @@ declare module './statement.ts' {
 				| V.Statement.Import.Alias<G>
 				| V.Statement.Import.From<G>
 				| V.Statement.Import.Future<G>
-				| V.Statement.Import.Package<G>
-				| V.Statement.Import.Package.Private<G>
-				| V.Statement.Import.Package.Public<G>
-				| V.Statement.Import.Package.Public.Internal<G>
-				| V.Statement.Import.Package.Public.Parent<G>
-				| V.Statement.Import.Package.Public.Restricted<G>
 				| V.Statement.Import.Private<G>
 				| V.Statement.Import.Public<G>
 				| V.Statement.Import.Public.Internal<G>
@@ -5392,12 +5410,6 @@ declare module './statement.ts' {
 			| V.Statement.Import.Alias<G>
 			| V.Statement.Import.From<G>
 			| V.Statement.Import.Future<G>
-			| V.Statement.Import.Package<G>
-			| V.Statement.Import.Package.Private<G>
-			| V.Statement.Import.Package.Public<G>
-			| V.Statement.Import.Package.Public.Internal<G>
-			| V.Statement.Import.Package.Public.Parent<G>
-			| V.Statement.Import.Package.Public.Restricted<G>
 			| V.Statement.Import.Private<G>
 			| V.Statement.Import.Public<G>
 			| V.Statement.Import.Public.Internal<G>
@@ -5970,6 +5982,32 @@ declare module './map.ts' {
 			V.Declaration.Function.Signature.Public.Restricted<G>
 		>;
 		readonly 'declaration.import.alias': gate.In<G, features.JavaScriptModules, V.Declaration.Import.Alias<G>>;
+		readonly 'declaration.import.package': gate.In<G, features.ImportTrees, V.Declaration.Import.Package<G>>;
+		readonly 'declaration.import.package.private': gate.In<
+			G,
+			features.ModuleVisibility,
+			V.Declaration.Import.Package.Private<G>
+		>;
+		readonly 'declaration.import.package.public': gate.In<
+			G,
+			features.ModuleVisibility,
+			V.Declaration.Import.Package.Public<G>
+		>;
+		readonly 'declaration.import.package.public.internal': gate.In<
+			G,
+			features.ModuleVisibility,
+			V.Declaration.Import.Package.Public.Internal<G>
+		>;
+		readonly 'declaration.import.package.public.parent': gate.In<
+			G,
+			features.ModuleVisibility,
+			V.Declaration.Import.Package.Public.Parent<G>
+		>;
+		readonly 'declaration.import.package.public.restricted': gate.In<
+			G,
+			features.ModuleVisibility,
+			V.Declaration.Import.Package.Public.Restricted<G>
+		>;
 		readonly 'declaration.macro': gate.In<G, features.SyntacticMetaprogramming, V.Declaration.Macro<G>>;
 		readonly 'declaration.macro.brace': gate.In<G, features.SyntacticMetaprogramming, V.Declaration.Macro.Brace<G>>;
 		readonly 'declaration.macro.bracket': gate.In<G, features.SyntacticMetaprogramming, V.Declaration.Macro.Bracket<G>>;
@@ -7301,32 +7339,6 @@ declare module './map.ts' {
 		readonly 'statement.import.alias': gate.In<G, features.JavaScriptModules, V.Statement.Import.Alias<G>>;
 		readonly 'statement.import.from': gate.In<G, features.FromImports, V.Statement.Import.From<G>>;
 		readonly 'statement.import.future': gate.In<G, features.FromImports, V.Statement.Import.Future<G>>;
-		readonly 'statement.import.package': gate.In<G, features.ImportTrees, V.Statement.Import.Package<G>>;
-		readonly 'statement.import.package.private': gate.In<
-			G,
-			features.ModuleVisibility,
-			V.Statement.Import.Package.Private<G>
-		>;
-		readonly 'statement.import.package.public': gate.In<
-			G,
-			features.ModuleVisibility,
-			V.Statement.Import.Package.Public<G>
-		>;
-		readonly 'statement.import.package.public.internal': gate.In<
-			G,
-			features.ModuleVisibility,
-			V.Statement.Import.Package.Public.Internal<G>
-		>;
-		readonly 'statement.import.package.public.parent': gate.In<
-			G,
-			features.ModuleVisibility,
-			V.Statement.Import.Package.Public.Parent<G>
-		>;
-		readonly 'statement.import.package.public.restricted': gate.In<
-			G,
-			features.ModuleVisibility,
-			V.Statement.Import.Package.Public.Restricted<G>
-		>;
 		readonly 'statement.import.private': gate.In<G, features.ModuleVisibility, V.Statement.Import.Private<G>>;
 		readonly 'statement.import.public': gate.In<G, features.ModuleVisibility, V.Statement.Import.Public<G>>;
 		readonly 'statement.import.public.internal': gate.In<
@@ -8515,30 +8527,6 @@ declare module './utils.ts' {
 			readonly typeOnly: features.TypeOnlyImports;
 		};
 		readonly 'statement.import.future': {
-			readonly static: features.StaticImports;
-			readonly typeOnly: features.TypeOnlyImports;
-		};
-		readonly 'statement.import.package': {
-			readonly static: features.StaticImports;
-			readonly typeOnly: features.TypeOnlyImports;
-		};
-		readonly 'statement.import.package.private': {
-			readonly static: features.StaticImports;
-			readonly typeOnly: features.TypeOnlyImports;
-		};
-		readonly 'statement.import.package.public': {
-			readonly static: features.StaticImports;
-			readonly typeOnly: features.TypeOnlyImports;
-		};
-		readonly 'statement.import.package.public.internal': {
-			readonly static: features.StaticImports;
-			readonly typeOnly: features.TypeOnlyImports;
-		};
-		readonly 'statement.import.package.public.parent': {
-			readonly static: features.StaticImports;
-			readonly typeOnly: features.TypeOnlyImports;
-		};
-		readonly 'statement.import.package.public.restricted': {
 			readonly static: features.StaticImports;
 			readonly typeOnly: features.TypeOnlyImports;
 		};

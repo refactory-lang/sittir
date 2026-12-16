@@ -529,12 +529,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('extern_crate_declaration', () => {
 		it('factory produces correct type', () => {
-			const node = ir.externCrateDeclaration({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
+			const node = ir.externCrateDeclaration({ module: { $type: TSKindId.Identifier, text: 'test' } as never });
 			expect(node.$type).toBe(TSKindId.ExternCrateDeclaration);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.externCrateDeclaration({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
+			const node = ir.externCrateDeclaration({ module: { $type: TSKindId.Identifier, text: 'test' } as never });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});

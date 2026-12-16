@@ -48,7 +48,7 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['Y17', "fn f() where for<'a> F: Fn(&'a u8) {}\n", 'clause.where.predicate', { typeParameters: [{ $path: 'declaration.type_parameter.lifetime' }], left: 'F' }, []],
 	['Y17', "fn f() where for<'a> fn(&'a u8): Copy {}\n", 'clause.where.predicate', { typeParameters: [{ $path: 'declaration.type_parameter.lifetime' }], left: { $path: 'type.function', typeParameters: [] } }, []],
 	['Y17', 'fn f() where fn(u8): Copy {}\n', 'clause.where.predicate', { left: { $path: 'type.function' } }, []],
-	['Y22', 'extern crate self as x;\n', 'statement.import.package', { alias: 'x' }, []],
+	['Y22', 'extern crate self as x;\n', 'declaration.import.package', { module: 'self', name: 'x' }, ['alias']],
 	['Y22', "type A = &'static u8;\n", 'type.reference', { lifetime: { $path: 'identifier.lifetime', name: 'static' } }, []],
 	['Y18', 'type A = Fn() -> B + C;\n', 'type.dynamic.bare', { bounds: [{ $path: 'type.function', trait: 'Fn', returnType: 'B' }, 'C'] }, []],
 	['Y18', 'type A = &dyn B;\n', 'type.reference', { type: { $path: 'type.dynamic', bounds: ['B'] } }, []],
@@ -79,7 +79,9 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['D9', 'fn f() {\n    let Point { x: px, y } = p;\n}\n', 'pattern.struct.field', { member: 'x', pattern: 'px' }, ['name', 'field']],
 	['D10', 'fn f(a: impl Iterator<Item = T>) {}\n', 'element.type_binding', { associatedType: 'Item', type: 'T' }, ['name']],
 	['D11', 'fn f() {\n    match x {\n        None::<u8> => {}\n    }\n}\n', 'pattern.generic', { type: 'None' }, ['name']],
-	['D20', 'pub(in crate::a) fn f() {}\n', 'declaration.function.public.restricted', { path: { $path: 'identifier.qualified', qualifier: 'crate', name: 'a' } }, ['scope', 'module']]
+	['D20', 'pub(in crate::a) fn f() {}\n', 'declaration.function.public.restricted', { path: { $path: 'identifier.qualified', qualifier: 'crate', name: 'a' } }, ['scope', 'module']],
+	['D13', 'extern crate serde as s;\n', 'declaration.import.package', { module: 'serde', name: 's' }, ['alias']],
+	['D13', 'pub extern crate serde;\n', 'declaration.import.package.public', { module: 'serde' }, ['alias', 'name']]
 ];
 
 const refused: ReadonlyArray<readonly [row: string, source: string]> = [

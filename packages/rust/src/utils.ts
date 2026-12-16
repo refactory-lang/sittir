@@ -179,7 +179,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	203: [['elements', 0, undefined, '_elements']],
 	204: [
 		['visibilityModifier', 0, undefined, '_visibility_modifier'],
-		['name', 1, undefined, '_name'],
+		['module', 1, undefined, '_module'],
 		['alias', 2, undefined, '_alias']
 	],
 	205: [
@@ -1194,21 +1194,21 @@ export const structure: StructureTable = Object.freeze({
 	},
 	204: {
 		kind: 'extern_crate_declaration',
-		required: [['_name', 'name']],
+		required: [['_module', 'module']],
 		single: [
 			['_visibility_modifier', 'ExternCrateDeclaration.visibilityModifier'],
-			['_name', 'ExternCrateDeclaration.name'],
+			['_module', 'ExternCrateDeclaration.module'],
 			['_alias', 'ExternCrateDeclaration.alias']
 		],
 		nodeOnly: [
 			['_visibility_modifier', 'ExternCrateDeclaration.visibilityModifier', 'a built VisibilityModifier', [234]],
-			['_name', 'ExternCrateDeclaration.name', 'buildIdentifier(\u2026)', [1, 129]],
+			['_module', 'ExternCrateDeclaration.module', 'buildIdentifier(\u2026)', [1, 129]],
 			['_alias', 'ExternCrateDeclaration.alias', 'buildIdentifier(\u2026)', [1]]
 		],
 		hoisted: [
 			['visibilityModifier', 'ExternCrateDeclaration.visibilityModifier', 'a built VisibilityModifier', [234, 383]]
 		],
-		config: ['visibilityModifier', 'name', 'alias']
+		config: ['visibilityModifier', 'module', 'alias']
 	},
 	205: {
 		kind: 'const_item',
