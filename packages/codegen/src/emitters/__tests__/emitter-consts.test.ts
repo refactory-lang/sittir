@@ -1,7 +1,7 @@
 import type { RenderRule } from '@sittir/model/rule';
 import { withGeneratedIdTablesNode, withParseName } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { describe, it, expect } from 'vitest';
-import { emitConsts } from '../consts.ts';
+import { constsEmitInput } from '../consts.ts';
 import type { NodeMap } from '../../compiler/types.ts';
 import { CHOICE, PATTERN, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import {
@@ -55,7 +55,7 @@ function field(
 	});
 }
 
-describe('emitConsts', () => {
+describe('constsEmitInput', () => {
 	it('emits no kind lists, value lists or id tables', () => {
 		const nodeMap = makeNodeMap([
 			['function_item', withGeneratedIdTablesNode((kindEntries) => new AssembledBranch('function_item', BODY, BODY, { kindEntries, slots: [] }))],
@@ -67,8 +67,8 @@ describe('emitConsts', () => {
 				withGeneratedIdTablesNode((kindEntries) => new AssembledEnum('visibility', { type: CHOICE, members: [{ type: STRING, value: 'pub' }, { type: STRING, value: 'crate' }] }, { kindEntries }))
 			]
 		]);
-		const output = emitConsts({ grammar: 'test', nodeMap });
-		expect(output).not.toMatch(/KINDS|KEYWORDS|OPERATORS|VISIBILITYS|TREE_SITTER_|TSFieldId/);
+		const input = constsEmitInput({ grammar: 'test', nodeMap });
+		expect(Object.keys(input).sort()).toEqual(['bitflags', 'innerKinds', 'interiors']);
 	});
 
 	it('emits an enum for a bitflag field (repeat1 of choice-of-literals)', () => {
@@ -84,13 +84,10 @@ describe('emitConsts', () => {
 			{ kindEntries, slots: [modifiers] }
 		));
 		const nodeMap = makeNodeMap([['function_item', node]]);
-		const output = emitConsts({ grammar: 'test', nodeMap });
-		expect(output).toContain('export enum Modifiers {');
-		expect(output).toContain('Async = 1 << 0,');
-		expect(output).toContain('Unsafe = 1 << 1,');
-		expect(output).toContain('Const = 1 << 2,');
-		// repeat1 → no None zero-flag member
-		expect(output).not.toMatch(/export enum Modifiers \{\s+None = 0/);
+		const input = constsEmitInput({ grammar: 'test', nodeMap });
+		expect(input.bitflags.map(({ name, none, members }) => [name, none, members])).toEqual([
+			['Modifiers', false, [{ name: 'Async', shift: 0 }, { name: 'Unsafe', shift: 1 }, { name: 'Const', shift: 2 }]]
+		]);
 	});
 
 	it('includes None = 0 when repeat allows zero flags', () => {
@@ -105,8 +102,8 @@ describe('emitConsts', () => {
 			{ kindEntries, slots: [modifiers] }
 		));
 		const nodeMap = makeNodeMap([['function_item', node]]);
-		const output = emitConsts({ grammar: 'test', nodeMap });
-		expect(output).toContain('None = 0,');
+		const input = constsEmitInput({ grammar: 'test', nodeMap });
+		expect(input.bitflags.map(({ none }) => none)).toEqual([true]);
 	});
 
 	it('disambiguates bitflag const names when two kinds share a field name', () => {
@@ -140,11 +137,8 @@ describe('emitConsts', () => {
 			['class_declaration', classNode],
 			['method_definition', methodNode]
 		]);
-		const output = emitConsts({ grammar: 'test', nodeMap });
-		expect(output).toContain('export enum ClassDeclarationModifiers {');
-		expect(output).toContain('export enum MethodDefinitionModifiers {');
-		// Bare `Modifiers` should NOT appear when both are disambiguated.
-		expect(output).not.toMatch(/export enum Modifiers \{/);
+		const input = constsEmitInput({ grammar: 'test', nodeMap });
+		expect(input.bitflags.map(({ name }) => name)).toEqual(['ClassDeclarationModifiers', 'MethodDefinitionModifiers']);
 	});
 
 	it('PascalCases keyword values with non-identifier characters', () => {
@@ -159,9 +153,8 @@ describe('emitConsts', () => {
 			{ kindEntries, slots: [visibility] }
 		));
 		const nodeMap = makeNodeMap([['visibility_modifier', node]]);
-		const output = emitConsts({ grammar: 'test', nodeMap });
-		expect(output).toContain('Pub = 1 << 0,');
-		expect(output).toContain('PubCrate = 1 << 1,');
+		const input = constsEmitInput({ grammar: 'test', nodeMap });
+		expect(input.bitflags[0]!.members).toEqual([{ name: 'Pub', shift: 0 }, { name: 'PubCrate', shift: 1 }]);
 	});
 
 });

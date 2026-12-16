@@ -20442,7 +20442,7 @@ const pathOfId480 = (node: any): any => {
 	if (held0) return 'declaration.member.method.signature';
 	return undefined;
 };
-export const pathOf = (node: any): any => {
+const pathOf = (node: any): any => {
 	switch (node.$type) {
 		case 1:
 			return pathOf1(node);
@@ -20900,7 +20900,6 @@ export const pathOf = (node: any): any => {
 			return undefined;
 	}
 };
-
 const argument$429 = (
 	node: any,
 	held: any,
@@ -45691,5 +45690,5 @@ const read = (
 					: node;
 export const project = (node: any, carried?: ((node: any, carry: any) => unknown) | undefined): any => {
 	takeErred();
-	return read(node, carried, 0);
+	return read(node, carried, 1);
 };

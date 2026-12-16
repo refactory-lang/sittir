@@ -13,31 +13,6 @@ See [AGENTS.md § Wave-style decomposition before commits](../../AGENTS.md).
 
 
 
-### `packages/codegen/src/emitters/consts.ts::emitBitflagConstEnums`
-
-```text
-/**
- * Walk the NodeMap and emit a `const enum` declaration per bitflag-
- * classified field. Deduplicates by `constName`: when two fields
- * collapse to the same name and carry the same keyword set, a single
- * declaration serves both.
- */
-```
-
-#### body
-
-```text
-// Sort alphabetically by constName for deterministic diffs.
-```
-
-#### body
-
-```text
-// Zero-flag member only when the repeat allows zero (plain repeat,
-// not repeat1). For repeat1-backed bitflags, None would be a
-// type-system lie — at least one flag must be present.
-```
-
 ### `packages/codegen/src/emitters/consts.ts::collectBitflagBindings`
 
 ```text
@@ -121,6 +96,49 @@ emitter's seam-stamping dry run (`stampStaticSpacing`) marks every static
 seam on the members; `seamRenderRules` reads those stamps to inject the
 token seam choices. The template, render-module and options emitters all
 read the third pass's rules.
+
+### `packages/codegen/src/emitters/consts.ts::constsEmitInput`
+
+What `src/consts.ts` depends on: each lexed kind's interior (`TOKEN_INTERIORS`, sorted by kind), the kinds with an inner side (`INNER_SITES`, sorted: `$trivia.inner` writes only to a node of one of them), and one enum per bitflag field (`bitflagEnumsOf`), read by the generated `wrap.ts`, `factories/coerce.ts`, `utils.ts` and, through the imports `types.ts` builds with `resolveBitflagConstName`, the types. Kind names and ids are not repeated: `KIND_NAMES` and `TSKindId` in `types.ts` are their one source.
+
+
+### `packages/codegen/src/emitters/pinned/consts.ts::emitConsts`
+
+Writes the generated `consts.ts` from the consts input through the pinned builders: the `TOKEN_INTERIORS` table (`as const satisfies` an index signature of `TokenInterior`, with the `TokenInterior` type import only when a token has an interior), the `INNER_SITES` set of kinds whose template renders an inner side, and one `export enum` per bitflag field (`None = 0` first when the set may be empty, then each member as `1 << shift`). A regular expression and every string go through `stringOf`, so a character past ASCII stays a `\u` escape in the written text.
+### `packages/codegen/src/emitters/consts.ts::BitflagBinding`
+
+A bitflag field of a kind, with the const name it takes (the bare name, or the kind-prefixed one when two fields share it) and its keyword values, in order.
+
+
+### `packages/codegen/src/emitters/consts.ts::bitflagEnumsOf`
+
+The enums of the bindings: sorted by const name, one per name when two fields collapse to the same name and carry the same keyword set, each member numbered by its place in the values and named by its punctuation mnemonic or its pascal case.
+
+
+### `packages/codegen/src/emitters/inputs/consts-options.ts::TokenInteriorSlotInput`
+
+One slot of a token interior: the capture's name, the property it reads as and whether it is a flag.
+
+
+### `packages/codegen/src/emitters/inputs/consts-options.ts::TokenInteriorInput`
+
+The interior of one lexed kind: its anchored regex and its slots.
+
+
+### `packages/codegen/src/emitters/inputs/consts-options.ts::BitflagMemberInput`
+
+A member of a bitflag enum: its name and the bit it sets (`1 << shift`).
+
+
+### `packages/codegen/src/emitters/inputs/consts-options.ts::BitflagEnumInput`
+
+A bitflag enum: its name, the kind and field it is for, whether it has a `None` member, and its members.
+
+
+### `packages/codegen/src/emitters/inputs/consts-options.ts::ConstsEmitInput`
+
+The emit input of `src/consts.ts`: the token interiors and the inner kinds, both sorted, and the bitflag enums, sorted and deduplicated by name.
+
 
 ### `packages/codegen/src/emitters/pinned/engine-modules.ts::emitRenderEngine`
 
@@ -8360,14 +8378,6 @@ site, including the kind-derived literals the list then drops.
 Emits `consts.ts`: the runtime tables generated code reads from the grammar
 package itself. Consumes the NodeMap directly.
 
-### `packages/codegen/src/emitters/consts.ts::emitConsts`
-
-Prints `TOKEN_INTERIORS` (read by the generated `wrap.ts` and
-`factories/coerce.ts`), `INNER_SITES` (read by the generated `utils.ts`) and,
-when a grammar has bitflag fields, their enums (read through the imports
-`types.ts` builds with `resolveBitflagConstName`). Kind names and ids are not
-repeated here: `KIND_NAMES` and `TSKindId` in `types.ts` are their one source.
-
 ### `packages/codegen/src/emitters/consts.ts::bitflagMemberName`
 
 #### body
@@ -11172,44 +11182,21 @@ A route to a kind with one surface (`hasOneSurface`) is the kind's raw entry its
 
 The return carries, beside the module text, `entryRows`: every `ir` path whose entry is a kind's own entry, mapped to that kind (`entryRowsByIrPath`), recorded at the one place a route is resolved (`variantRouteOf`) and for a parent's default call. `forwardingPaths` are the remaining routed paths: sub-factories that build the parent. Their argument type is spelled from the parent's and the child's builders (`paramFor(parent, child) => ReturnType<parent>`), so no kind's row declares them and nothing compares them.
 
-### `packages/codegen/src/emitters/options.ts::kindIdArmType`
+### `packages/codegen/src/emitters/options.ts::optionArmOf`
 
-```text
-/**
- * Types a preference arm by its kind id: `TSKindId.<member>` looked up in
- * the kind catalog, so an option value is always a kind the parser knows.
- * An arm without a kind (the delimiter bitflag members) is already type
- * text and passes through. A kind with no catalog entry is a build error,
- * never a string fallback.
- */
-```
+Resolves a preference arm to its `OptionArm`: a kind arm to the member of its catalog entry (or its numeric id when the entry has no name), the blank arm to `blank`, a delimiter bitflag member to `delimiter`. A kind with no catalog entry, and a kindless arm that is neither blank nor a delimiter member, is a build error, never a string fallback.
 
-The blank arm is typed `null`.
+### `packages/codegen/src/emitters/options.ts::ArmResolver`
 
-### `packages/codegen/src/emitters/options.ts::renderOptionsModule`
+What `deriveAddressTables` resolves each preference arm with, so a caller can supply another catalog.
 
-Source text for `options.ts`: a re-export of `WhitespaceKindId` and `LayoutKindId`
-(declared in `types.ts`, where the hints that use them live), `LabelOptions`
-from the label roots, `IndentChar` (the `indentChars` texts as a union,
-`never` when there are none), `LineEnding` (the `newlineArms` as a union, `never`
-when the grammar admits no `_newline`; named `LineEnding` because `Newline` is
-the whitespace kind's own type), and `Options = DerivedOptions<T.OptionsHintMap,
-IndentChar, LineEnding> & LabelOptions`. There is no address table and no mapped type over one: every
-kind's sites are on its namespace as `X.Hints` (`emitOptionsHints`),
-`OptionsHintMap` points at them by key, and `DerivedOptions` in
-`@sittir/types` is a plain mapped type over that map, so each property
-resolves lazily. The `layout` group comes with `DerivedOptions`: `layout.indent`
-only where `IndentChar` is not `never`, `layout.newline` only where `LineEnding`
-is not `never`. Without the kind aliases (a
-grammar with no sites) the two aliases are declared `never` here instead of
-re-exported.
+### `packages/codegen/src/emitters/options.ts::optionArmText`
 
-### `packages/codegen/src/emitters/options.ts::OptionsModuleInputs`
+The single printer of an `OptionArm` as type text: `TSKindId.<member>`, the numeric id, `null` for blank, or the delimiter member's text. Every spelling of an option value, in `types.ts` and in the options module's input, goes through it.
 
-What the module is written from: the kind aliases (`layoutKindAliasesOf`), the
-hint emitter over the address tables (`hintEmitterOf`), whose label roots
-become `LabelOptions`, and the grammar's indent characters (`indentChars`),
-which become `IndentChar`, and its line-ending arms (`newlineArms`), which become `LineEnding`.
+### `packages/codegen/src/emitters/options.ts::optionArmsText`
+
+The arms of one site written as a union, in site order and without removing repeats; two sites at one address must print the same union.
 
 ### `packages/codegen/src/emitters/options.ts::addressTablesFor`
 
@@ -11226,13 +11213,9 @@ which become `IndentChar`, and its line-ending arms (`newlineArms`), which becom
 
 A label's entry reaches only the bound sites that admit the label's declared arm (`admitsArm`), the same test that decides which sites the declaration registers.
 
-### `packages/codegen/src/emitters/options.ts::emitOptions`
+### `packages/codegen/src/emitters/options.ts::optionsEmitInput`
 
-`options.ts` for one grammar package, from the site preferences
-(`collectSitePreferences`, unless the caller passes them), the kind catalog
-and the address tables (`config.addresses` when `emit.ts` already built them
-through `addressTablesFor`). The catalog is required: option values are typed
-by kind id and there is no fallback spelling.
+What `options.ts` is written from for one grammar package: the label roots with their hint bodies, the indent characters, the line-ending arms and whether lists may break, taken from the site preferences (`collectSitePreferences`, unless the caller passes them), the kind catalog and the address tables. Every fact the module needs, such as whether it imports `TSKindId` or `Delimiter`, is read off the arms' forms, never off printed text.
 
 ### `packages/codegen/src/emitters/options.ts::optionKey`
 
@@ -11274,10 +11257,9 @@ when some site admits depth; otherwise the same as `whitespaceType`).
 whether any site admits depth. `types.ts` declares the aliases from it and
 `options.ts` re-exports them, so there is one source.
 
-### `packages/codegen/src/emitters/options.ts::layoutKindAliasName`
+### `packages/codegen/src/emitters/options.ts::layoutKindAliasOf`
 
-Writes a leaf type as `WhitespaceKindId` or `LayoutKindId` when it is exactly one
-of the two unions, and as itself otherwise.
+The alias a leaf's arms stand for: `WhitespaceKindId` or `LayoutKindId` when their printed union is exactly one of the two, else none.
 
 ### `packages/codegen/src/emitters/options.ts::HintEmitter`
 
@@ -11286,13 +11268,15 @@ of the trie as a `HintRoot`, in the shared index's order.
 
 ### `packages/codegen/src/emitters/options.ts::HintRoot`
 
-One root of the address trie as the hint surfaces see it: its snake `name`
-(a kind's public name or a label), its `key` (`optionKey`), its printed
-`hint`, and whether it is a `label`.
+One root of the address trie as the hint surfaces see it: its snake `name` (a kind's public name or a label), its `key` (`optionKey`), its structured `body`, and whether it is a `label`.
+
+### `packages/codegen/src/emitters/options.ts::hintText`
+
+A hint body or leaf as type text: nested object types of optional readonly members, an alias by name, a leaf as its arms' union. The one printer `types.ts` reads.
 
 ### `packages/codegen/src/emitters/options.ts::hintEmitterOf`
 
-Prints each root's sites as one nested object type, from the same
+Builds each root's sites as one nested `HintBody`, from the same
 `ChildIndex` the Rust trie is printed from, so the two surfaces cannot
 disagree on which sites exist or how a key is spelled: a root's key is its
 index entry's `optionKey`, the same key the trie root carries. Every level
@@ -12191,16 +12175,6 @@ Puts the zero-argument overload `head(): T.Empty<TypeName>` in front of a functi
 ### `packages/codegen/src/emitters/interior.ts::interiorSlotGuards`
 
 The anchored regex literal of each pattern and enum slot in a lexed kind's interior, by slot name, with the name of the constant that holds it (`_slotRe_<factory>_<slot>`): a pattern slot's own pattern, an enum slot's arms longest first (`interiorEnumArms`), each through `anchoredLeafRegexLiteral`. An enum slot also carries its `values`. A slot whose pattern yields no literal is left out. `buildLeafReConsts` exports one constant per entry from the raw factories module, and the raw builder's per-slot guard reads it there; the loose coercer imports the content slot's constant as `spelledInterior`'s `accepts`, so the strip and the guard test the same object.
-
-### `packages/codegen/src/emitters/consts.ts::emitTokenInteriors`
-
-```text
-Emits `TOKEN_INTERIORS`, the runtime table (`regex`, `slots`) of every lexed kind, typed by `TokenInterior`.
-```
-
-### `packages/codegen/src/emitters/consts.ts::emitInnerKinds`
-
-Emits `INNER_SITES`: the kinds with an inner side (`innerKinds`), sorted. `$trivia.inner` writes only to a node of one of them; a kind with none has no inner side.
 
 ### `packages/codegen/src/emitters/shared.ts::holdsOwnKind`
 
@@ -14631,3 +14605,35 @@ The emit input of `src/api.ts`. `portable` is present for a grammar with a porta
 ### `packages/codegen/src/emitters/inputs/engine-modules.ts::BackendEmitInput`
 
 The emit input of `src/backend.ts`.
+
+### `packages/codegen/src/emitters/inputs/consts-options.ts::OptionArm`
+
+One value an option may take, as a fact: a kind by its `member`, a kind with no name by its `id`, `blank`, or a delimiter bitflag member. The form says which import the written module needs; an arm of any other kind is refused where it is resolved.
+
+### `packages/codegen/src/emitters/inputs/consts-options.ts::HintAlias`
+
+`WhitespaceKindId` or `LayoutKindId`, the two union aliases the options module re-exports.
+
+### `packages/codegen/src/emitters/inputs/consts-options.ts::HintLeaf`
+
+The end of a hint path: an alias, or the arms the site admits.
+
+### `packages/codegen/src/emitters/inputs/consts-options.ts::HintBody`
+
+The sites under one hint path, each a named member holding another body or a leaf.
+
+### `packages/codegen/src/emitters/inputs/consts-options.ts::HintMember`
+
+One optional member of a hint body: its camel-cased `key` and what it holds.
+
+### `packages/codegen/src/emitters/inputs/consts-options.ts::LabelInput`
+
+A label root of the options module: its key and its hint body.
+
+### `packages/codegen/src/emitters/inputs/consts-options.ts::OptionsEmitInput`
+
+Everything `src/options.ts` is written from: the label roots, the indent characters, the line-ending arms and whether lists may break (the width option).
+
+### `packages/codegen/src/emitters/pinned/options.ts::emitOptions`
+
+Writes the generated `options.ts` through the pinned builders: the `DerivedOptions` type import, a value import of `Delimiter` only when a label arm is a delimiter, the `./types.js` type imports (`TSKindId` only when a label arm is a kind), the alias re-export, `IndentChar` and `LineEnding` as unions (`never` when empty), `LabelOptions` as nested optional readonly members, and `Options` (with the width flag only when lists may break).

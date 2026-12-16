@@ -13171,7 +13171,7 @@ const pathOfId517 = (node: any): any => {
 	if (held0) return 'type.receiver';
 	return undefined;
 };
-export const pathOf = (node: any): any => {
+const pathOf = (node: any): any => {
 	switch (node.$type) {
 		case 1:
 			return pathOf1(node);
@@ -13611,7 +13611,6 @@ export const pathOf = (node: any): any => {
 			return undefined;
 	}
 };
-
 const attribute_call$288 = (
 	node: any,
 	held: any,
@@ -34273,5 +34272,5 @@ const read = (
 					: node;
 export const project = (node: any, carried?: ((node: any, carry: any) => unknown) | undefined): any => {
 	takeErred();
-	return read(node, carried, 0);
+	return read(node, carried, 1);
 };

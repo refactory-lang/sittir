@@ -1196,7 +1196,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			'fold'
 		)
 	);
-	const project = t.exportStatementDefaultDeclaration({ content: constant('project', lambda(block(t.expressionStatement(call(value('takeErred'))), ret(call(id('read'), id('node'), id('carried'), num(0)))), 'node', 'carried')) });
+	const project = t.exportStatementDefaultDeclaration({ content: constant('project', lambda(block(t.expressionStatement(call(value('takeErred'))), ret(call(id('read'), id('node'), id('carried'), num(1)))), 'node', 'carried')) });
 
 	const fixedTextFunction = constant(
 		'fixedText',
@@ -1215,12 +1215,10 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			'kind'
 		)
 	);
-	const pathOf = t.exportStatementDefaultDeclaration({
-		content: constant(
-			'pathOf',
-			lambda(block(t.switchStatement({ value: paren(dot(id('node'), '$type')), body: t.switchBody(...cases, t.switchDefault({ statements: [ret(id('undefined'))] })) })), 'node')
-		)
-	});
+	const pathOf = constant(
+		'pathOf',
+		lambda(block(t.switchStatement({ value: paren(dot(id('node'), '$type')), body: t.switchBody(...cases, t.switchDefault({ statements: [ret(id('undefined'))] })) })), 'node')
+	);
 	const header = t.comment.line(` ${GENERATED_HEADER_TEXT}`);
 	const names = [...used].sort();
 	const importValues = t.importStatement.clauseFrom({

@@ -26,11 +26,11 @@ const rowsOf = async (grammar: string): Promise<PortableRows> => ((await import(
 
 const inputFor = (grammar: string) => projectionInputOf(grammar, join(REPO_ROOT, 'packages', grammar, 'src'), join(REPO_ROOT, 'packages', grammar, '.sittir'), join(REPO_ROOT, 'packages', grammar, 'src/wrap.ts'));
 
-const emitted = (grammar: string, input: ProjectionEmitInput): string => {
+const emitted = (grammar: string, input: ProjectionEmitInput, extra = ''): string => {
 	const moduleFile = join(dir, `${grammar}-project.ts`);
 	const { text, diagnostics } = emitThroughPin('src/portable/project.ts', input);
 	expect(diagnostics).toEqual([]);
-	writeFileSync(moduleFile, text!);
+	writeFileSync(moduleFile, text! + extra);
 	return moduleFile;
 };
 
@@ -86,7 +86,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 	for (const grammar of GRAMMARS)
 		it(`names the path the table's classifier names for every record of the ${grammar} corpus, walked through each slot's stored values`, async () => {
 			const rows = await rowsOf(grammar);
-			const { pathOf } = (await import(emitted(grammar, await inputFor(grammar)))) as { pathOf: (node: unknown) => string | undefined };
+			const { pathOf } = (await import(emitted(grammar, await inputFor(grammar), '\nexport { pathOf };\n'))) as { pathOf: (node: unknown) => string | undefined };
 			const classify = classifierOf(rows);
 			for (const nodeStorage of ['object', 'arena'] as const) {
 				using engine = await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
@@ -113,6 +113,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 		expect(routes.length).toBeGreaterThan(0);
 		for (const route of routes) expect(route).not.toMatch(/\b(?:read|readNode|read\d+|readContainer\d+)\(/);
 		expect(text).toMatch(/export const project = \([^{]*\): any => \{\s*takeErred\(\);\s*return read\(/);
+		expect(text).toMatch(/export const project = \(node: any, carried\?: /);
 	});
 
 	it('refuses a grammar whose root kind has no file arm', async () => {
@@ -124,46 +125,56 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 		expect(emitThroughPin('src/portable/project.ts', other).diagnostics.map((found) => found.code)).toEqual(['portable-emit-no-root-arm']);
 	});
 
-	it.each(READ_GRAMMARS)('reads every %s corpus subtree as today does, in both storages', async (grammar) => {
+	it.each(READ_GRAMMARS)('reads every %s node a file read reaches, projected alone, as the file read did, in both storages', async (grammar) => {
 		const rows = await rowsOf(grammar);
 		const { text } = emitThroughPin('src/portable/project.ts', await inputFor(grammar));
-		writeFileSync(join(dir, `${grammar}-subtree.ts`), text!);
+		const tapped = `${text!.replace('const readNode = (', 'const readNodeUntapped = (')}\nconst readNode = (...args: any[]): any => {\n  const result = (readNodeUntapped as any)(...args);\n  const tap = (globalThis as any).projectionTap;\n  if (tap !== undefined && !tap.has(args[0])) tap.set(args[0], { result, given: args[1] !== undefined || (args[2] !== undefined && args[2].length > 0) || args[4] === 2 || args[5] !== undefined || args[6] !== undefined });\n  return result;\n};\n`;
+		writeFileSync(join(dir, `${grammar}-subtree.ts`), tapped);
 		const { project } = (await import(join(dir, `${grammar}-subtree.ts`))) as { project: (value: unknown, carried?: (node: { $type: number }, carry: unknown) => void) => unknown };
-		const kinds = new Map<string, number>();
-		let nodes = 0;
-		let differing = 0;
+		const unreached = new Map<string, number>();
+		const differing = new Map<string, number>();
+		const given = new Map<string, number>();
+		let projected = 0;
 		for (const nodeStorage of ['object', 'arena'] as const) {
 			using engine = await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
-			const seen = new Set<object>();
-			const walked: { readonly $type: number }[] = [];
-			const visit = (node: unknown): void => {
-				if (!hasKind(node) || seen.has(node)) return;
-				seen.add(node);
-				walked.push(node);
-				for (const [accessor, , keyword, storage, , blank, spellings] of rows.querySlots[node.$type] ?? [])
-					for (const item of keyword !== undefined || blank !== undefined || spellings !== undefined ? accessedValues(node, accessor) : storedValues(node, accessor, storage)) visit(item);
-			};
-			for (const { source } of loadCorpusEntries(grammar)) visit(engine.parse(source));
-			for (const node of walked) {
-				const want: unknown[] = [];
-				const got: unknown[] = [];
-				const a = (await portableRuntime(engine)).read(node, (kept, carry) => want.push([engine.trivia.kindName(kept.$type), (carry as { reason: string }).reason]));
-				let b: unknown;
+			for (const { source } of loadCorpusEntries(grammar)) {
+				const root = engine.parse(source);
+				const walked: { readonly $type: number }[] = [];
+				const seen = new Set<object>();
+				const visit = (node: unknown): void => {
+					if (!hasKind(node) || seen.has(node)) return;
+					seen.add(node);
+					walked.push(node);
+					for (const [accessor, , keyword, storage, , blank, spellings] of rows.querySlots[node.$type] ?? [])
+						for (const item of keyword !== undefined || blank !== undefined || spellings !== undefined ? accessedValues(node, accessor) : storedValues(node, accessor, storage)) visit(item);
+				};
+				visit(root);
+				const reached = new Map<object, { readonly result: unknown; readonly given: boolean }>();
+				(globalThis as { projectionTap?: Map<object, { readonly result: unknown; readonly given: boolean }> }).projectionTap = reached;
 				try {
-					b = project(node, (kept, carry) => got.push([engine.trivia.kindName(kept.$type), (carry as { reason: string }).reason]));
-				} catch (error) {
-					b = (error as Error).message;
+					project(root);
+				} finally {
+					(globalThis as { projectionTap?: Map<object, { readonly result: unknown; readonly given: boolean }> }).projectionTap = undefined;
 				}
-				nodes += 1;
-				if (!sameRead(a, b) || !isDeepStrictEqual(want, got)) {
-					differing += 1;
-					const key = `${engine.trivia.kindName(node.$type)} ${(firstDifference(a, b, engine.trivia.kindName) ?? `carried ${show(want)} / ${show(got)}`).slice(0, 110)}`;
-					kinds.set(key, (kinds.get(key) ?? 0) + 1);
+				for (const node of walked) {
+					const kind = engine.trivia.kindName(node.$type) ?? String(node.$type);
+					if (!reached.has(node)) {
+						unreached.set(kind, (unreached.get(kind) ?? 0) + 1);
+						continue;
+					}
+					if (reached.get(node)!.given) {
+						given.set(kind, (given.get(kind) ?? 0) + 1);
+						continue;
+					}
+					projected += 1;
+					if (!sameRead(project(node), reached.get(node)!.result)) differing.set(kind, (differing.get(kind) ?? 0) + 1);
 				}
 			}
 		}
-		console.log(`SUBTREES ${grammar}: ${differing}/${nodes} differ; ${[...kinds].sort(([, a], [, b]) => b - a).slice(0, 14).map(([kind, count]) => `${count} ${kind}`).join('\n  ')}`);
-		expect(differing).toBe(0);
+		const listing = [...unreached].sort(([, a], [, b]) => b - a).map(([kind, count]) => `${kind} ${count}`);
+		console.log(`SUBTREES ${grammar}: ${projected} nodes projected alone; ${listing.length} kinds no file read reaches (no parity claimed; go's top-level declarations are the go and java conformance plan's R4): ${listing.slice(0, 12).join(', ')}`);
+		if (differing.size > 0) console.log(`DIFFERING ${grammar}: ${JSON.stringify([...differing])}`);
+		expect([...differing]).toEqual([]);
 	}, 900_000);
 
 	it.each(READ_GRAMMARS)('reads every %s corpus file as today does, in both storages', async (grammar) => {

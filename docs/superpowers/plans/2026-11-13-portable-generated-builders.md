@@ -259,7 +259,7 @@ Until Task 6 lands, `portable/table.ts` is still shipped and still walked at run
 - Test: `packages/tools/tests/portable-projection.test.ts`
 
 - [x] **Step 1: Prototype first,** on the spec's eight paths, and bring brainstorm the generated getter case and its size beside today's read. The claim test `(#eq? @_self "self")` compiles to code.
-- [x] **Step 2: The failing test.** For every corpus node in all three grammars, in both storages, the generated projection equals today's read, except for listed rows:
+- [x] **Step 2: The failing test.** In both storages: every corpus file's generated projection equals today's read, and every corpus node that a file's read reaches, projected alone, equals the generated reader's in-file read of it. A node no in-file read reaches, because an ancestor is kept, has nothing to equal: the test lists those nodes by kind and claims no parity for them (go's top-level declarations, until the go/java plan's R4 claims `source_file`'s arms). Where only the interpreter's read of a lifted node differs, the interpreter's behaviour is not ported. Listed rows:
   - the python getter has no `parameters`;
   - typescript `identifier.qualified`'s honest slots, moved here from the portable-grammar-map plan.
 - [x] **Step 3: Implement,** regenerate, and run the test, validate history and the suite. Commit.

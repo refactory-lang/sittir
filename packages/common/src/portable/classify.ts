@@ -136,6 +136,24 @@ export function otherTested(rows: PortableRows, node: Node, path: string): Reado
 	return readerOf(rows).otherTested(node, path);
 }
 
+export interface PortableProjectionFacts {
+	readonly tested: (path: string, kind: number) => { readonly base: readonly string[]; readonly byFlag: Readonly<Record<string, readonly string[]>>; readonly others: readonly string[] };
+	readonly decidesKindId: (entry: PortableReadEntry) => boolean;
+}
+
+export const projectionFactsOf = (rows: PortableRows): PortableProjectionFacts => ({
+	tested: (path, kind) => {
+		const at = { $type: kind };
+		const base = [...readSlots(rows, at, path, [])];
+		return {
+			base,
+			byFlag: Object.fromEntries(Object.keys(rows.flags[kind] ?? {}).map((flag) => [flag, [...readSlots(rows, at, path, [flag])].filter((slot) => !base.includes(slot))])),
+			others: [...otherTested(rows, at, path)]
+		};
+	},
+	decidesKindId
+});
+
 export function flagHolders(rows: PortableRows, node: Node, flags: readonly string[]): readonly FlagHolder[] {
 	return readerOf(rows).flagHolders(node, flags);
 }

@@ -1,23 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { containerSlots, decidesKindId, otherTested, portablePathHasFacts, readableEntries, readableFlags, readSlots, textBuilt } from '@sittir/common/engine';
+import { containerSlots, portablePathHasFacts, projectionFactsOf, readableEntries, readableFlags, textBuilt } from '@sittir/common/engine';
 import { NODE_MODEL_FILE, PORTABLE_TABLE_FILE } from '@sittir/model/grammars';
 import type { NodeModelRecord } from '@sittir/model/node-model';
 import type { PortableBuildArm, PortableBuildTable, PortableRows, PortableSeat } from '@sittir/types';
 import { resolvedModelNodes } from '../bindings/input.ts';
 import { PORTABLE_SURFACE_FILE } from '../grammars.ts';
 import type { ProjectionArm, ProjectionEmitInput, ProjectionUnwrap } from './inputs/portable-project.ts';
-
-const testedOf = (rows: PortableRows, path: string, kind: number): ProjectionArm['tested'] => {
-	const at = { $type: kind } as never;
-	const base = [...readSlots(rows, at, path, [])];
-	return {
-		base,
-		byFlag: Object.fromEntries(Object.keys(rows.flags[kind] ?? {}).map((flag) => [flag, [...readSlots(rows, at, path, [flag])].filter((slot) => !base.includes(slot))])),
-		others: [...otherTested(rows, at, path)]
-	};
-};
 
 const distinct = <T>(items: readonly T[]): T[] => [...new Map(items.map((item) => [JSON.stringify(item), item] as const)).values()];
 
@@ -37,8 +27,9 @@ const readTogether = (arms: readonly PortableBuildArm[]): PortableBuildArm => {
 	};
 };
 
-const armsOf = (rows: PortableRows, table: PortableBuildTable): ProjectionEmitInput['arms'] =>
-	Object.entries(table.paths).flatMap(([path, { arms: found }]) => {
+const armsOf = (rows: PortableRows, table: PortableBuildTable): ProjectionEmitInput['arms'] => {
+	const facts = projectionFactsOf(rows);
+	return Object.entries(table.paths).flatMap(([path, { arms: found }]) => {
 		const arms = [...Map.groupBy(found, (arm) => arm.kind).values()].map(readTogether);
 		return arms.map((arm) => ({
 			path,
@@ -48,9 +39,10 @@ const armsOf = (rows: PortableRows, table: PortableBuildTable): ProjectionEmitIn
 			flags: Object.fromEntries(Object.entries(rows.flags[arm.kind] ?? {}).flatMap(([flag, plan]) => (plan === null ? [] : [[flag, plan]]))),
 			facts: rows.table.facts?.[arm.kind] ?? [],
 			textBuilt: textBuilt(table, arm),
-			tested: testedOf(rows, path, arm.kind)
+			tested: facts.tested(path, arm.kind)
 		}));
 	});
+};
 
 interface Pending {
 	readonly seat: PortableSeat;
@@ -136,7 +128,7 @@ const inputFrom = (grammar: string, rows: PortableRows, table: PortableBuildTabl
 					path: entry.path,
 					test: entry.test.map(({ via, plan }) => ({ via, plan })),
 					refinedBy: readable.flatMap((other, by) => (by !== at && other.path !== entry.path && portablePathHasFacts(entry.path, other.path) ? [by] : [])),
-					kindId: decidesKindId(entry)
+					kindId: projectionFactsOf(rows).decidesKindId(entry)
 				}))
 			];
 		})
