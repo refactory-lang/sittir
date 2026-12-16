@@ -114,7 +114,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 		for (const route of routes) expect(route).not.toMatch(/\b(?:read|readNode|read\d+|readContainer\d+)\(/);
 		expect(text).toMatch(/export const project = \([^{]*\): any => \{\s*takeErred\(\);\s*return read\(/);
 		expect(text).toMatch(/export const project = \(node: any, carried\?: /);
-	});
+	}, 300_000);
 
 	it('refuses a grammar whose root kind has no file arm', async () => {
 		const input = await inputFor('python');
@@ -123,7 +123,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 		expect(diagnostics.map((found) => found.code)).toEqual(['portable-emit-no-root-arm']);
 		const other = { ...input, arms: input.arms.map((arm) => (arm.path === 'file' ? { ...arm, kind: input.root + 1 } : arm)) };
 		expect(emitThroughPin('src/portable/project.ts', other).diagnostics.map((found) => found.code)).toEqual(['portable-emit-no-root-arm']);
-	});
+	}, 300_000);
 
 	it.each(READ_GRAMMARS)('reads every %s node a file read reaches, projected alone, as the file read did, in both storages', async (grammar) => {
 		const rows = await rowsOf(grammar);

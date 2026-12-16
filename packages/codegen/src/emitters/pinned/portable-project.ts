@@ -1,12 +1,20 @@
 import { GENERATED_HEADER_TEXT } from '../../util/generated-source.ts';
 import type { QueryPlan, QuerySubject, SlotSubject, StepAnchor } from '@sittir/types';
-import type { PortableContainer, PortableSeat, PortableSlotRoute, PortableStep } from '@sittir/types';
+import type { PortableContainer, PortableDecimalParts, PortableSeat, PortableSlotRoute, PortableStep } from '@sittir/types';
 import type { ProjectionArm, ProjectionContainer, ProjectionEmitInput, ProjectionEntry, ProjectionUnwrap } from '../inputs/portable-project.ts';
 import type { EmitBuilt } from './index.ts';
 import type { EmitDiagnostic } from '../inputs/index.ts';
-import { codeKit, pinnedGapsOf, regexOf, type B, type Built, type Expression, type Operand, type Primary, type Statement } from './code.ts';
+import { codeKit, pinnedGapsOf, regexOf, type B, type Built, type Expression, type Operand, type Primary, type Statement, type TypeNode } from './code.ts';
 
 type Seated = Pick<PortableSlotRoute, 'name' | 'seats'>;
+
+interface RouteMember {
+	readonly name: string;
+	readonly seated?: string;
+	readonly held: Expression;
+}
+
+const isDecimalParts = (numeric: readonly string[] | PortableDecimalParts): numeric is PortableDecimalParts => !Array.isArray(numeric);
 
 export function emitPortableProjection(builders: B, input: ProjectionEmitInput, pin: string): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
@@ -18,10 +26,10 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		return built;
 	};
 	const typed = (name: string, type: string) => t.requiredParameter({ name, type: t.typeAnnotation(type) });
-	const functionOf = (parameters: readonly ReturnType<typeof typed>[], returns: Parameters<typeof union>[0][number]) =>
+	const functionOf = (parameters: readonly ReturnType<typeof typed>[], returns: TypeNode) =>
 		t.parenthesizedType(t.functionType({ parameters: t.formalParameters(t.formalParametersElements(...(parameters as [ReturnType<typeof typed>, ...ReturnType<typeof typed>[]]))), returnType: returns }));
-	const orUndefined = (type: Parameters<typeof union>[0][number]) => union([type, 'undefined']);
-	const PARAMETER_TYPES: Readonly<Record<string, () => Parameters<typeof t.typeAnnotation>[0]>> = {
+	const orUndefined = (type: TypeNode) => union([type, 'undefined']);
+	const PARAMETER_TYPES: Readonly<Record<string, () => TypeNode>> = {
 		kind: () => 'number',
 		mode: () => 'number',
 		position: () => 'number',
@@ -39,7 +47,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 	const lambda = (body: Expression | Built<B['statementBlock']>, first: string, ...rest: readonly string[]) =>
 		t.arrowFunction.callSignature({
 			parameters: t.formalParameters(t.formalParametersElements(parameterOf(first, rest.length === 0), ...rest.map((name, i) => parameterOf(name, i === rest.length - 1)))),
-			...(blocks.has(body) || rest.includes('fold') ? { returnType: t.typeAnnotation('any') } : {}),
+			...((typeof body === 'object' && blocks.has(body)) || rest.includes('fold') ? { returnType: t.typeAnnotation('any') } : {}),
 			body
 		});
 	const not = (value: Operand) => t.unaryExpression({ operator: '!', argument: value });
@@ -592,7 +600,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			[...found.arm.slots, ...(found.arm.readOnly ?? [])].flatMap((route) => route.seats.flatMap((seat) => (seat.within?.at(-1)?.sets === undefined ? [] : (seat.within.at(-1)!.sets!.elements ?? seat.kinds))))
 		)
 	);
-	const refusal = (code: string, path: string, message: string): EmitDiagnostic => ({ code, module: 'src/portable/project.ts', path, message });
+	const refusal = (code: EmitDiagnostic['code'], path: string, message: string): EmitDiagnostic => ({ code, module: 'src/portable/project.ts', path, message });
 	const apartAt = (a: PortableSlotRoute, b: PortableSlotRoute): number => a.steps.findIndex((step, i) => i < b.steps.length && step.key !== b.steps[i]!.key);
 	const exclusive = (a: PortableSlotRoute, b: PortableSlotRoute): boolean => {
 		const apart = apartAt(a, b);
@@ -747,9 +755,9 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			.filter((route) => allNames.includes(route.name));
 		const fallbackSet = new Set<PortableSlotRoute>(fallbackRoutes);
 		const hasFallback = fallbackRoutes.length > 0;
-		const routeMembers: Parameters<B['object']> = [];
+		const routeMembers: RouteMember[] = [];
 		const absent: Operand[] = [];
-		const section = (names: readonly string[], body: Statement[], routeMembers: Parameters<B['object']>, absent: Operand[], inlined: boolean) => {
+		const section = (names: readonly string[], body: Statement[], routeMembers: RouteMember[], absent: Operand[], inlined: boolean) => {
 			const touched: string[] = [];
 			const opening: (readonly [string, readonly number[]])[] = [];
 			const holding: (readonly [string, ProjectionContainer])[] = [];
@@ -780,7 +788,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 					if (heads.length > 0) opening.push([`${name}${i}`, heads]);
 					for (const container of heldContainersOf(route)) holding.push([`${name}${i}`, container]);
 				});
-			const choosers = new Map<string, (held: (i: number) => string) => Expression>();
+			const choosers = new Map<string, (held: (i: number) => Expression) => Expression>();
 			const several = hasFallback ? [...names] : names.filter((name) => owned.get(name)!.length > 1);
 			if (gated.length > 0 || several.length > 0) {
 				const heldAt = (name: string, round: number): Operand => (candidates.has(name) ? id(gated.includes(name) ? `${name}_has${round}` : `${name}_has0`) : t.false);
@@ -841,11 +849,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 						body.push(constant(`${name}_seated`, own.reduceRight<Expression>((otherwise, route, i) => ternary(binary(id(`${name}_at`), '===', num(i)), seatedOf(route, `${name}_c${i}`), otherwise), id('undefined'))));
 					}
 				} else body.push(constant(`${name}_seated`, seatedOf(own[0]!, `${name}_value`)));
-				routeMembers.push(
-					listed && !apart
-						? pair(name, ternary(binary(id(`${name}_seated`), '===', id('undefined')), t.array(), readItem(id(`${name}_seated`), mode, lead)))
-						: optional(name, `${name}_seated`, readItem(id(`${name}_seated`), mode, lead))
-				);
+				routeMembers.push(listed && !apart ? { name, held: ternary(binary(id(`${name}_seated`), '===', id('undefined')), t.array(), readItem(id(`${name}_seated`), mode, lead)) } : { name, seated: `${name}_seated`, held: readItem(id(`${name}_seated`), mode, lead) });
 			}
 			return { touched, opening, holding, lasts };
 		};
@@ -892,11 +896,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 					leader === undefined || !allNames.includes(leader)
 						? id(`${name}_seated`)
 						: ternary(and([binary(id(`${leader}_seated`), '!==', id('undefined')), call(dot(id('Array'), 'isArray'), id(`${name}_seated`))]), call(dot(id(`${name}_seated`), 'slice'), num(1)), id(`${name}_seated`));
-				routeMembers.push(
-					listed && !apart
-						? pair(name, ternary(binary(id(`${name}_seated`), '===', id('undefined')), t.array(), readItem(items, modeOf(own[0]!), own[0])))
-						: optional(name, `${name}_seated`, readItem(items, modeOf(own[0]!), own[0]))
-				);
+				routeMembers.push(listed && !apart ? { name, held: ternary(binary(id(`${name}_seated`), '===', id('undefined')), t.array(), readItem(items, modeOf(own[0]!), own[0])) } : { name, seated: `${name}_seated`, held: readItem(items, modeOf(own[0]!), own[0]) });
 			}
 			if (allNames.length > 0) {
 				body.push(constant('erredHere', call(value('takeErred'))));
@@ -915,7 +915,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 						: str('');
 			const part = (key: string | undefined): Expression => (key === undefined ? id('undefined') : call(value('valueText'), slotRead('node', arm.kind, key), fixed()));
 			const scalar =
-				numeric !== undefined && !Array.isArray(numeric)
+				numeric !== undefined && isDecimalParts(numeric)
 					? call(value('decimalFrom'), part(numeric.integer), part(numeric.fraction), part(numeric.exponent), part(numeric.exponentSign))
 					: built.scalar === 'float'
 						? call(value('floatFrom'), text)
@@ -952,7 +952,10 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		if (arm.facts.length > 0) members.push(spread(paren(ternary(placedFlags, object(), object(pair('$at', dot(id('placed'), 'at')))))));
 		if (built.scalar !== undefined) members.push(pair('$value', id('scalar')));
 		for (const name of built.when.flatMap((test) => ('empty' in test ? test.empty : []))) members.push(pair(name, t.array()));
-		members.push(...routeMembers);
+		for (const member of routeMembers) {
+			if (member.seated === undefined) members.push(pair(member.name, member.held));
+			else members.push(optional(member.name, member.seated, member.held));
+		}
 		for (const test of built.when) if ('spelled' in test) members.push(pair(test.spelled, test.list === true ? strings([test.value]) : str(test.value)));
 		body.push(constant('structure0', object(...members)));
 		const templates = arm.readable.flatMap((flag) => (built.flags[flag]?.template === undefined ? [] : [[flag, built.flags[flag]!.template!] as const]));
@@ -989,7 +992,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 
 	const opaqueMessage = (named: Expression): Expression =>
 		binary(binary(binary(str(`portable read: ${input.grammar}'s `), '+', named), '+', str(' token ')), '+', binary(call(dot(id('JSON'), 'stringify'), dot(id('node'), '$verbatim')), '+', str(' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read')));
-	const opaqueError = (name: string | undefined): Statement => t.throwStatement(t.newExpression({ function: 'Error', arguments: t.arguments(opaqueMessage(name === undefined ? binary(str('kind '), '+', dot(id('node'), '$type')) : str(name))) }));
+	const opaqueError = (name: string | undefined) => t.throwStatement(t.newExpression({ function: 'Error', arguments: t.arguments(opaqueMessage(name === undefined ? binary(str('kind '), '+', dot(id('node'), '$type')) : str(name))) }));
 	const opaqueGuard = () => when(binary(t.unaryExpression({ operator: 'typeof', argument: dot(id('node'), '$verbatim') }), '===', str('string')), opaqueError(undefined));
 	const containerFunctions: Statement[] = [];
 	const containerKinds = new Set(input.containers.map((container) => container.kind));
