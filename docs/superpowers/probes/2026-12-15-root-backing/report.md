@@ -44,6 +44,6 @@ The same 30 test files covering ownership, trivia, identity and error recovery h
 
 The Rust grammar regenerated without a tracked change. With development addons, `validate counts --node-storage arena rust` reported identical values for all 39 numeric counters on the two checkouts. Built render and parse passed 2,976 of 2,976 cases. Read render and parse passed 149 of 150 and portable round trips passed 142 of 150 on each checkout.
 
-## Scope
+## Scope of the retention measurements
 
-The ordinary renderer still uses the edit list and holder templates. The separate native tests in `rust/crates/sittir-core/src/spacing/root_backing.rs` exercise publishing output as a new source with per-occurrence UTF-8 spans, including a fully built root and a refusal that leaves the old source intact. The public render path does not yet publish that backing. This experiment makes no throughput claim.
+At the time of this probe, the ordinary renderer used the edit list and holder templates. Only the separate native tests in `rust/crates/sittir-core/src/spacing/root_backing.rs` exercised publishing output as a new source with per-occurrence UTF-8 spans, including a fully built root and a refusal that leaves the old source intact. See the [subsequent rendering measurements](render.md) for the public path, its memory costs and the remaining limits on child spans.
