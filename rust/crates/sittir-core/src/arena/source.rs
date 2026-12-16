@@ -61,7 +61,7 @@ impl ArenaChunks {
     pub(crate) fn read_source(&mut self, text: &str) -> Result<Address, ArenaError> {
         let len = u32::try_from(text.len()).map_err(|_| ArenaError::Full)?;
         let size = HEAD_BYTES.checked_add(padded(len)).ok_or(ArenaError::Full)?;
-        let chunk = self.alloc_parsed_bytes(size)?;
+        let chunk = self.alloc_parsed_bytes(size, true)?;
         let at = self.write_entry(chunk, 0, len, size, text.as_bytes())?;
         self.hold_text(at)?;
         Ok(at)
@@ -119,13 +119,13 @@ impl ArenaChunks {
         let len = u32::try_from(text.len()).map_err(|_| ArenaError::Full)?;
         let size = HEAD_BYTES.checked_add(padded(len)).ok_or(ArenaError::Full)?;
         let (chunk, byte) = match self.sources {
-            _ if size > STRING_CHUNK_BYTES => (self.alloc_parsed_bytes(size)?, 0),
+            _ if size > STRING_CHUNK_BYTES => (self.alloc_parsed_bytes(size, false)?, 0),
             Some((chunk, used)) if used + size <= STRING_CHUNK_BYTES => {
                 self.sources = Some((chunk, used + size));
                 (chunk, used)
             }
             _ => {
-                let chunk = self.alloc_parsed_bytes(STRING_CHUNK_BYTES)?;
+                let chunk = self.alloc_parsed_bytes(STRING_CHUNK_BYTES, false)?;
                 self.sources = Some((chunk, size));
                 (chunk, 0)
             }
@@ -160,9 +160,10 @@ impl ArenaChunks {
         self.built_text_refs.retain(|&(_, entry), at| at.chunk() != chunk && entry.chunk() != chunk);
     }
 
-    fn alloc_parsed_bytes(&mut self, len: u32) -> Result<u32, ArenaError> {
+    fn alloc_parsed_bytes(&mut self, len: u32, private: bool) -> Result<u32, ArenaError> {
         let chunk = self.number(len)?;
-        self.put(chunk, ArenaChunk::Bytes { mem: ChunkMem::zeroed(len as usize), cells: ChunkMem::zeroed(super::count::CELLS_META_BYTES), parsed: true });
+        let meta = if private { super::backing::READ_META_BYTES } else { super::count::CELLS_META_BYTES };
+        self.put(chunk, ArenaChunk::Bytes { mem: ChunkMem::zeroed(len as usize), cells: ChunkMem::zeroed(meta), parsed: true });
         Ok(chunk)
     }
 }

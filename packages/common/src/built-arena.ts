@@ -20,6 +20,11 @@ import { forEachTriviaList, mapTriviaEntries, type TriviaSides } from './trivia.
 import { Source } from './source.ts';
 import { sourceOf } from './source-stamp.ts';
 
+const OUTPUT = Symbol('rendered root');
+type RootCache = { [OUTPUT]?: { readonly revision: number; readonly style: number; readonly text: string } };
+type RootSource = SourceText & RootCache & { readonly read: number };
+type Projection = { readonly text: string; readonly prefix: number; readonly suffix: number; readonly delta: number; table?: ByteIndexTable | null };
+
 /** A built leaf's text as its arena holds it: the packed address of its whole TextRef, 0 before its leaf is first placed, its text, and the words of the TextRef chunk it lies in. */
 export interface BuiltText {
 	readonly at: number;
@@ -361,13 +366,14 @@ export class Arena {
 	readonly #release: (at: number, held: number, movesCount: boolean) => void;
 	readonly #cross: ArenaRecords['cross'];
 	#releaseCount = 0;
+	#revision = 0;
 	readonly #wordMask: number;
 	readonly #releasedBit: number;
 	readonly #read: ArenaRecords['read'];
 	readonly #entryText: ArenaRecords['entryText'];
 	readonly #parse: ArenaRecords['parse'];
 	readonly #parsedChunks: (WritableWords | Uint8Array | undefined)[] = [];
-	readonly #roots = new Map<number, number>();
+	readonly #roots = new Map<number, RootSource>();
 	readonly #errors = new Map<number, readonly unknown[]>();
 	readonly #pool = new Map<string, number>();
 	readonly #poolTexts: (string[] | undefined)[] = [];
@@ -496,6 +502,7 @@ export class Arena {
 				text.raw = null;
 				text.text = null;
 				text.table = null;
+				text.projection = undefined;
 			}
 			this.#sourceTexts[chunk] = undefined;
 			this.#textRefChunks[chunk] = undefined;
@@ -850,10 +857,12 @@ export class Arena {
 
 	/** Releases the count the handle of the record at `at` holds, a builder's or a parse's root's, a no-op when the handle holds none or its chunk was freed. */
 	release(at: number): void {
-		const read = this.#roots.get(at);
-		if (read !== undefined && this.#ownedByHandle(at)) {
+		const source = this.#roots.get(at);
+		if (source !== undefined && this.#ownedByHandle(at)) {
 			this.#roots.delete(at);
-			this.#errors.delete(read);
+			this.#errors.delete(source.read);
+			delete source[OUTPUT];
+			source.projection = undefined;
 		}
 		const counted = this.#countedAt(at);
 		if (counted === undefined) return;
@@ -900,6 +909,12 @@ export class Arena {
 	}
 
 	engineDisposed(): void {
+		for (const source of this.#roots.values()) {
+			delete source[OUTPUT];
+			source.projection = undefined;
+			source.raw = source.text = source.table = null;
+		}
+		this.#roots.clear();
 		this.#releaseCount++;
 		this.#leafHolder = undefined;
 	}
@@ -930,6 +945,42 @@ export class Arena {
 
 	refuseRender(at: number): void {
 		if (isLive(this.#handle.current)) this.refuseReleased(at);
+	}
+
+	/** Publishes the owner's default spelling on a live root handle. A shared record has no unique position in that spelling. */
+	renderRoot(root: RecordHandle, style: number, render: () => string): string {
+		const at = root.$at;
+		if (!isLive(this.#handle.current)) return render();
+		const source = this.#roots.get(at);
+		if ((source === undefined && this.parsed(at)) || !this.#ownedByHandle(at)) return render();
+		if (source !== undefined && !this.#heldIn(at, root.$words)) throw new Error(releasedRecord(at));
+		const cache = source ?? (cacheOf(root) as RootCache);
+		const output = cache[OUTPUT];
+		if (output?.revision === this.#revision && output.style === style) return output.text;
+		const text = render();
+		if (source !== undefined) this.#publish(source, text);
+		cache[OUTPUT] = { revision: this.#revision, style, text };
+		return text;
+	}
+
+	#publish(source: SourceText, text: string): void {
+		source.projection = undefined;
+		if (text === (source.text ?? source.raw)) {
+			source.text = text;
+		} else {
+			const meta = this.#parsedSources(chunkOf(source.at, this.format));
+			const start = (STRINGS_WRITTEN_WORD + 1) * 4;
+			if (meta && meta.length >= start + 12) {
+				const prefix = byteWord(meta, start);
+				const suffix = byteWord(meta, start + 4);
+				const length = byteWord(meta, start + 8);
+				if (prefix + suffix > 0 && prefix + suffix <= Math.min(length, source.length))
+					source.projection = { text, prefix, suffix, delta: length - source.length };
+			}
+			source.text = undefined;
+			source.table = undefined;
+		}
+		source.raw = null;
 	}
 
 	#copyCells(from: number, kind: number, to: BuiltWords, side: boolean): void {
@@ -1281,6 +1332,7 @@ export class Arena {
 
 	/** Replaces `side` of the node the key `at` names (`keyName`) with `entries`, in the rows of the record that keeps it: its own side's, or for a leaf or unit at a site its holder's row for the site (`#writeSiteSide`), a site that names neither refused. The gap kinds at the head of a side of its own, as many as its header keeps codes for, are kept as those codes, and the rest as its row, none when the codes hold the whole side. On a read's record the holder whose bytes hold the side is marked written (`#markWritten`): the record for its inner side, which is refused unless the node is empty, and its parent for a leading or trailing side. */
 	writeSide(at: number, side: TriviaSideName, entries: readonly WireNode[]): void {
+		this.#revision++;
 		const { node, site } = keyName(at, this.format.nodeId);
 		if (site !== 0) {
 			const [word, item] = unpackedSite(site, this.format.nodeId);
@@ -1368,12 +1420,14 @@ export class Arena {
 
 	/** Replaces `side` of the built leaf at the site `holder`, `word` and `item` name with `entries`, the site's row holding them anew. */
 	writeLeafSide(holder: number, word: number, item: number, side: TriviaSideName, entries: readonly WireNode[]): void {
+		this.#revision++;
 		if (holder === 0) throw new Error(RECORD_ZERO);
 		this.#writeSiteSide(holder, word, item, side, entries);
 	}
 
 	/** Gives the units the built record at `at` holds the sides `units` gives, in place of every unit side it had. For a record a read left, each side `units` gives is written as a read node's side is, and every other side of its units stays. */
 	writeUnitSides(at: number, units: readonly UnitSidesWire[]): void {
+		this.#revision++;
 		const kind = this.kindAt(at);
 		const placed = units.map((unit) => ({ unit, ...this.#slotSite(kind, unit.slot, unit.item) }));
 		for (const { unit } of placed) if (unit.inner !== undefined && unit.inner.length > 0) throw new Error(NO_INSIDE);
@@ -1968,10 +2022,16 @@ export class Arena {
 	}
 
 	spanText(source: SourceText, node: number, span: { readonly start: number; readonly end: number }): string {
-		const text = source.text ?? this.#wholeText(source, node);
-		const { start, end } = span;
+		let { start, end } = span;
+		const projected = source.projection;
+		const use = projected && (end <= projected.prefix || start >= source.length - projected.suffix) ? projected : source;
+		const text = use.text ?? this.#wholeText(source, node);
 		if (!(start <= end && end <= source.length)) throw new Error(`${start}..${end} is not a span of the source of the record at ${node}`);
-		const table = source.table === undefined ? (source.table = byteIndexTable(text)) : source.table;
+		if (use === projected && end > projected.prefix) {
+			start += projected.delta;
+			end += projected.delta;
+		}
+		const table = use.table === undefined ? (use.table = byteIndexTable(text)) : use.table;
 		const slice = table === null ? text.slice(start, end) : text.slice(indexAt(table, start), indexAt(table, end));
 		return slice.length < SHORTEST_SLICED_STRING ? slice : (' ' + slice).slice(1);
 	}
@@ -2002,8 +2062,7 @@ export class Arena {
 
 	#textOfFields({ entry, offset, length }: TextRefFields, textRef: number): string {
 		const source = this.sourceText(entry, textRef);
-		const text = source.text ?? this.#wholeText(source, textRef);
-		return length === undefined ? text : this.spanText(source, textRef, { start: offset, end: offset + length });
+		return length === undefined ? (source.text ?? this.#wholeText(source, textRef)) : this.spanText(source, textRef, { start: offset, end: offset + length });
 	}
 
 	#textRefChunk(chunk: number, textRef: number): TextRefChunk {
@@ -2059,12 +2118,14 @@ export class Arena {
 
 	/** The root of `source`, parsed: a handle on the record its read left in this arena, with the source's error regions as `$errors`. No tree outlives the call. */
 	parse(source: string, options?: ParseOptions): object {
+		if (options?.adoptStyle) this.#revision++;
 		const { root, errors, source: entry, length, read } = this.#parse(source, options);
 		if (root === null) throw new Error("the source's root has no record, so the arena holds no node of it");
-		this.#roots.set(root, read);
 		const sources = chunkOf(entry, this.format);
 		this.#sweepIfFreed(sources);
-		(this.#sourceTexts[sources] ??= new Map()).set(entry, { at: entry, raw: source, text: undefined, table: undefined, length });
+		const backing: RootSource = { at: entry, read, raw: source, text: undefined, table: undefined, length };
+		this.#roots.set(root, backing);
+		(this.#sourceTexts[sources] ??= new Map()).set(entry, backing);
 		if (this.#commits.length > 0) this.#recordMinted(root, this.#chunk(root, 1));
 		const regions = Object.freeze(errors);
 		if (regions.length > 0) this.#errors.set(read, regions);
@@ -2114,6 +2175,7 @@ export class Arena {
 		const at = builtRecordOf(node, this);
 		if (at === undefined) throw new Error('only a record this arena built is rebuilt from a parsed node');
 		if (own && this.#heldOnlyByHandle(at)) {
+			this.#revision++;
 			const words = this.#chunk(at, 2);
 			const head = wordOf(at, this.format);
 			const side = words[head + 1]!;
@@ -2306,6 +2368,7 @@ function recordRefOf(entry: unknown): ArenaRecordRef | undefined {
 }
 
 export interface SourceText {
+	projection?: Projection | undefined;
 	readonly at: number;
 	raw: string | null | undefined;
 	text: string | null | undefined;

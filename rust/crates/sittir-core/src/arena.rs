@@ -15,6 +15,7 @@
 //! entry without moving the record.
 
 mod admit;
+mod backing;
 mod borrowed;
 mod built;
 pub mod count;
@@ -503,6 +504,7 @@ enum ArenaChunk {
         #[cfg_attr(not(feature = "napi-bindings"), allow(dead_code, reason = "only the addon answers a read's sources chunk"))]
         parsed: bool,
     },
+    Published { backing: Box<backing::Backing>, cells: Arc<ChunkMem<u8>> },
     /// `TextRefs`, which reads and builds write into: its words, and its
     /// meta, a string chunk's: its count and the words written. It holds one
     /// count of each string chunk its `TextRefs`' entries lie in, which its
@@ -515,6 +517,7 @@ impl ArenaChunk {
         match self {
             ArenaChunk::Words { mem, counts, .. } => mem.byte_len() + counts.byte_len(),
             ArenaChunk::Bytes { mem, cells, .. } => mem.byte_len() + cells.byte_len(),
+            ArenaChunk::Published { backing, cells } => backing.byte_len() + cells.byte_len(),
             ArenaChunk::TextRefs { refs, .. } => refs.mem.byte_len() + refs.meta.byte_len(),
         }
     }
@@ -701,12 +704,13 @@ impl ArenaChunks {
         }
     }
 
-    /// The string chunk `chunk` a read wrote its sources into: its memory
-    /// and its meta, shared as `parsed_mem` shares a words chunk; none for any
-    /// other chunk.
+    /// Only the count is shared. The owner may replace the private bytes.
     #[cfg(feature = "napi-bindings")]
-    pub(crate) fn parsed_string_mem(&self, chunk: u32) -> Option<NewChunk<u8>> {
-        matches!(self.chunks.get(chunk as usize), Some(Some(ArenaChunk::Bytes { parsed: true, .. }))).then(|| self.strings_chunk(chunk)).flatten()
+    pub(crate) fn parsed_string_meta(&self, chunk: u32) -> Option<Arc<ChunkMem<u8>>> {
+        match self.chunks.get(chunk as usize)? {
+            Some(ArenaChunk::Bytes { parsed: true, cells, .. } | ArenaChunk::Published { cells, .. }) => Some(Arc::clone(cells)),
+            _ => None,
+        }
     }
 
     /// The words of word chunk `chunk` an entry starts at, in order: one for
@@ -796,7 +800,7 @@ impl ArenaChunks {
     /// releases it. Each read therefore has a private append cursor.
     fn append_text_ref(&mut self, text: &TextRef, cursor: &mut Option<(u32, Vec<u32>)>) -> Result<Address, ArenaError> {
         let entry = text.entry();
-        if self.strings_of(entry.chunk()).is_none() {
+        if self.chunk_kind(entry.chunk()) != Some(ChunkKind::Strings) {
             return Err(ArenaError::OutOfBounds { chunk: entry.chunk(), word: entry.word(), len: 1 });
         }
         let words = text.words();
@@ -963,7 +967,7 @@ impl ArenaChunks {
             .flatten()
             .map(|chunk| match chunk {
                 ArenaChunk::Words { counts, parsed: false, .. } => counts.live() as usize,
-                ArenaChunk::Words { parsed: true, .. } | ArenaChunk::Bytes { .. } | ArenaChunk::TextRefs { .. } => 0,
+                ArenaChunk::Words { parsed: true, .. } | ArenaChunk::Bytes { .. } | ArenaChunk::Published { .. } | ArenaChunk::TextRefs { .. } => 0,
             })
             .sum()
     }
@@ -976,7 +980,7 @@ impl ArenaChunks {
             .flatten()
             .map(|chunk| match chunk {
                 ArenaChunk::Words { counts, .. } => counts.byte_len(),
-                ArenaChunk::Bytes { cells, .. } => cells.byte_len(),
+                ArenaChunk::Bytes { cells, .. } | ArenaChunk::Published { cells, .. } => cells.byte_len(),
                 ArenaChunk::TextRefs { refs, .. } => refs.meta.byte_len(),
             })
             .sum()
@@ -1008,6 +1012,7 @@ impl ArenaRead for ArenaChunks {
         match self.chunks.get(n as usize)? {
             // SAFETY: as `chunk`.
             Some(ArenaChunk::Bytes { mem, .. }) => Some(unsafe { mem.slice() }),
+            Some(ArenaChunk::Published { backing, .. }) => Some(backing.input()),
             _ => None,
         }
     }
@@ -1028,7 +1033,7 @@ impl ArenaRead for ArenaChunks {
             _ if n == 0 => Some(ChunkKind::Units),
             Some(ArenaChunk::Words { .. }) => Some(ChunkKind::Words),
             Some(ArenaChunk::TextRefs { .. }) => Some(ChunkKind::TextRefs),
-            Some(ArenaChunk::Bytes { .. }) => Some(ChunkKind::Strings),
+            Some(ArenaChunk::Bytes { .. } | ArenaChunk::Published { .. }) => Some(ChunkKind::Strings),
             None => None,
         }
     }

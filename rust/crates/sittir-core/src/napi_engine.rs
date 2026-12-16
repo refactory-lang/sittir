@@ -1003,11 +1003,17 @@ macro_rules! napi_engine {
                 let changed = $crate::slot::ChangedEdges { leading, trailing };
                 let chunks = owner.written().built();
                 let built = chunks.readable().map_err(|e| ::napi::Error::from_reason(e.to_string()))?;
+                let publish = !leading && !trailing && options.is_none() && ::std::ptr::eq(&*engine, &*owner);
                 let table = render_options(&engine, options)?;
                 let canonical = ::std::panic::catch_unwind(::std::panic::AssertUnwindSafe(|| owner.render_at(built, at, changed, &table, false, $crate::napi_engine::admit_entry::<$grammar>)))
                     .map_err(|payload| ::napi::Error::from_reason($crate::panic_msg(&*payload, "arena_render panicked")))?
                     .map_err(|e| ::napi::Error::from_reason(format!("arena_render failed: {e}")))?;
-                Ok($crate::boundary::RenderedText($crate::line_endings::spell(canonical, &table.newline)))
+                let bytes = $crate::line_endings::spell(canonical, &table.newline);
+                if publish {
+                    drop(chunks);
+                    $crate::napi_engine::publish_render(owner.written(), at, &bytes);
+                }
+                Ok($crate::boundary::RenderedText(bytes))
             }
 
             /// Runs `f` on the node a read left that the key `node` names
@@ -2255,8 +2261,8 @@ pub fn read_chunk<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T
     let (data, meta) = if let Some(read) = built.parsed_mem(chunk) {
         let Some(data) = buffers.view::<u32>(env, false, chunk, || Some(read.mem))? else { return Ok(None) };
         (Some(("data", data)), read.meta)
-    } else if let Some(read) = built.parsed_string_mem(chunk) {
-        (None, read.meta)
+    } else if let Some(meta) = built.parsed_string_meta(chunk) {
+        (None, meta)
     } else if let Some(read) = built.text_refs_mem(chunk) {
         let Some(data) = buffers.view::<u32>(env, false, chunk, || Some(read.mem))? else { return Ok(None) };
         (Some(("refs", data)), read.meta)
@@ -2359,4 +2365,10 @@ pub fn entry_sources<G: crate::engine::EngineGrammar, R>(
     f: impl FnOnce(&dyn crate::render::SourceTable) -> R,
 ) -> R {
     f(trees)
+}
+
+/// Commit only after successful rendering and line-ending conversion.
+#[cfg(feature = "arena")]
+pub fn publish_render<T>(store: &crate::trivia_store::TriviaStore<T>, at: crate::arena::Address, bytes: &[u8]) {
+    store.built_mut().publish_render(at, bytes);
 }

@@ -2026,10 +2026,17 @@ struct Lookups<'t, G: EngineGrammar, B: Backing<G>> {
     /// The spans of written holders whose edge a splice cannot keep,
     /// measured once for this render. A call's node ids can expire between
     /// answers, but its source spans stay valid (`begin_answer`).
-    edge_writes: Option<Vec<Span>>,
+    edge_writes: Option<Vec<EdgeWrite>>,
     /// Whether these are a render's: each answer forgets the nodes the one
     /// before it met (`Backing::forget_met`).
     answers_alone: bool,
+}
+
+/// An edge may lie outside its holder. A record strictly enclosing
+/// both ends can emit it once, provided its own edges stay inside.
+struct EdgeWrite {
+    holder: Span,
+    enclosing: Option<Span>,
 }
 
 /// The node a source-table call names, as its lookups read it: its index
@@ -2554,6 +2561,48 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
         edges.iter().any(Option::is_some).then_some(edges)
     }
 
+    /// A parent link names the record enclosing a holder. Use only a
+    /// strictly wider, unframed record for an edge replacement. If the
+    /// chain ends first, keep rendering through the enclosing templates.
+    fn enclosing_edge(&mut self, holder: Kid) -> Option<Span> {
+        #[cfg(feature = "arena")]
+        {
+            let mut index = holder.index;
+            let mut seen = Vec::new();
+            while let Navigation::Runs(runs) = &mut self.nodes {
+                index = runs.record_parent(index).ok()??;
+                if seen.contains(&index) {
+                    return None;
+                }
+                seen.push(index);
+                let parent = self.kid(index)?;
+                if parent.error() || parent.start > holder.start || parent.end < holder.end {
+                    return None;
+                }
+                if parent.start < holder.start && holder.end < parent.end && !self.touches_edge(parent) {
+                    return Some(parent.span());
+                }
+            }
+        }
+        let _ = holder;
+        None
+    }
+
+    fn measure_edges(&mut self) {
+        if self.edge_writes.is_some() {
+            return;
+        }
+        let mut spans = Vec::new();
+        for written in self.tree.written_holders() {
+            let Some(holder) = self.kid(written) else { continue };
+            if self.touches_edge(holder) {
+                spans.push(EdgeWrite { holder: holder.span(), enclosing: self.enclosing_edge(holder) });
+            }
+        }
+        spans.sort_unstable_by_key(|edge| edge.holder.start);
+        self.edge_writes = Some(spans);
+    }
+
     /// A written holder renders through its template. So does a window
     /// enclosing a write at an edge (`touches_edge`), so a single layout
     /// owns each side. A leaf sharing the holder's span keeps its spelling.
@@ -2565,21 +2614,15 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
         if self.tree.written_holder(index) {
             return self.error_edges(index).is_none();
         }
-        if self.edge_writes.is_none() {
-            let mut spans = Vec::new();
-            for written in self.tree.written_holders() {
-                let Some(holder) = self.kid(written) else { continue };
-                if self.touches_edge(holder) {
-                    spans.push(holder.span());
-                }
-            }
-            spans.sort_unstable_by_key(|span| span.start);
-            self.edge_writes = Some(spans);
-        }
+        self.measure_edges();
         let Some(spans) = self.edge_writes.as_ref().filter(|spans| !spans.is_empty()) else { return false };
         let window = self.nodes.kid(index);
-        let first = spans.partition_point(|span| span.start < window.start);
-        spans[first..].iter().take_while(|span| span.start <= window.end).any(|span| span.end <= window.end && (*span != window.span() || self.nodes.has_children(index)))
+        let first = spans.partition_point(|edge| edge.holder.start < window.start);
+        spans[first..].iter().take_while(|edge| edge.holder.start <= window.end).any(|edge| {
+            edge.holder.end <= window.end
+                && edge.enclosing.is_none_or(|limit| limit.start <= window.start && window.end <= limit.end)
+                && (edge.holder != window.span() || self.nodes.has_children(index))
+        })
     }
 
     /// Whether `side` of the node at `index` lies in the bytes of a written
@@ -2602,32 +2645,102 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
         !self.renders_through_template(index)
     }
 
+    /// A read already lists its writes. Find their outermost holders
+    /// inside this record and the ancestor starting each line by following
+    /// only their stored parent links. Row coordinates use the tree walk.
+    #[cfg(feature = "arena")]
+    fn record_holes(&mut self, window: Kid) -> Option<Vec<(Kid, Kid)>> {
+        let Navigation::Runs(runs) = &self.nodes else { return None };
+        if !matches!(runs.site(window.index), Some(crate::arena::NodeSite::Record(_))) {
+            return None;
+        }
+        self.measure_edges();
+        let source = self.tree.source().as_bytes();
+        let mut found = Vec::new();
+        let mut path = Vec::new();
+        for written in self.tree.written_holders() {
+            let mut node = self.kid(written)?;
+            if node.start < window.start || node.end > window.end || node.index == window.index {
+                continue;
+            }
+            let edges = self.edge_writes.as_ref()?;
+            let first = edges.partition_point(|edge| edge.holder.start < node.start);
+            let limit = edges[first..].iter().take_while(|edge| edge.holder.start == node.start).find(|edge| edge.holder == node.span()).and_then(|edge| edge.enclosing);
+            path.clear();
+            let mut current = node;
+            loop {
+                let Navigation::Runs(runs) = &mut self.nodes else { return None };
+                let Some(index) = runs.record_parent(current.index).ok()? else { break };
+                if path.iter().any(|k: &Kid| k.index == index) {
+                    return None;
+                }
+                let parent = self.kid(index)?;
+                if parent.start > current.start || parent.end < current.end {
+                    return None;
+                }
+                if parent.index == window.index {
+                    path.push(parent);
+                    path.reverse();
+                    found.push((node, line_node(&path, node, source)));
+                    break;
+                }
+                if self.tree.written_holder(index) {
+                    break;
+                }
+                if Some(parent.span()) == limit {
+                    node = parent;
+                    path.clear();
+                } else {
+                    path.push(parent);
+                }
+                current = parent;
+            }
+        }
+        found.sort_by_key(|(node, _)| (node.start, std::cmp::Reverse(node.end)));
+        let mut end = None;
+        found.retain(|(node, _)| {
+            if end.is_some_and(|last| node.end <= last) && node.end > node.start {
+                return false;
+            }
+            end = Some(end.unwrap_or(0).max(node.end));
+            true
+        });
+        Some(found)
+    }
+
     /// What `SourceTable::holes` answers for `at`: each outermost written
     /// holder under its node (`Backing::written_holder`), over its bytes,
     /// filled by its render through its template, which reaches the written
     /// holders under it; none for a coordinate over other bytes than its
-    /// node's, as an extra its node holds is. One walk of the node's subtree
-    /// finds them, passing over each written holder's own, and names each
-    /// by the node the walk met (`render_name`).
+    /// node's, as an extra its node holds is. A read over records starts
+    /// at its list of writes. Other trees walk the subtree, passing over
+    /// each written holder's children.
     fn holes(&mut self, at: Named) -> Vec<crate::trivia::Hole> {
         if !self.tree.replaces_ranges() {
             return Vec::new();
         }
         let Some(holder) = self.kid(at.index).filter(|holder| holder.span() == at.span) else { return Vec::new() };
-        let (tree, source) = (self.tree, self.tree.source().as_bytes());
-        let mut path: Vec<Kid> = Vec::new();
-        let mut found: Vec<(Kid, Kid)> = Vec::new();
-        self.nodes.walk(holder.index, &mut |step, kid| {
-            if step == Step::Leave {
-                path.pop();
-                return Visit::Pass;
-            }
-            if kid.index != holder.index && tree.written_holder(kid.index) {
-                found.push((*kid, line_node(&path, *kid, source)));
-                return Visit::Pass;
-            }
-            path.push(*kid);
-            Visit::Enter
+        #[cfg(feature = "arena")]
+        let indexed = self.record_holes(holder);
+        #[cfg(not(feature = "arena"))]
+        let indexed: Option<Vec<(Kid, Kid)>> = None;
+        let found = indexed.unwrap_or_else(|| {
+            let (tree, source) = (self.tree, self.tree.source().as_bytes());
+            let mut path: Vec<Kid> = Vec::new();
+            let mut found: Vec<(Kid, Kid)> = Vec::new();
+            self.nodes.walk(holder.index, &mut |step, kid| {
+                if step == Step::Leave {
+                    path.pop();
+                    return Visit::Pass;
+                }
+                if kid.index != holder.index && tree.written_holder(kid.index) {
+                    found.push((*kid, line_node(&path, *kid, source)));
+                    return Visit::Pass;
+                }
+                path.push(*kid);
+                Visit::Enter
+            });
+            found
         });
         let mut holes = Vec::with_capacity(found.len());
         for (node, line) in found {

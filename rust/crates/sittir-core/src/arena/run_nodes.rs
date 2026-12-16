@@ -286,6 +286,23 @@ impl<'t> RunNodes<'t> {
         })
     }
 
+    /// Follow the parent stamped on a record, independently of which
+    /// children navigation has already visited in this answer.
+    pub(crate) fn record_parent(&mut self, index: NodeIndex) -> Result<Option<NodeIndex>, ArenaError> {
+        self.answering(|walk| {
+            let Some(NodeSite::Record(at)) = walk.site(index) else {
+                return Err(ArenaError::Malformed { what: "a record parent for a row", word: index.0 });
+            };
+            let side = walk.side(at)?;
+            let Some(parent) = side.parent else { return Ok(None) };
+            let read = side.read;
+            if walk.side(parent)?.read != read {
+                return Err(malformed("a parent from another read", at));
+            }
+            walk.named_record(parent).map(Some)
+        })
+    }
+
     /// Whether the node kept at `site` is its source's root: a record whose
     /// side record has no parent. A row never is.
     pub fn is_source_root(&mut self, site: NodeSite) -> bool {

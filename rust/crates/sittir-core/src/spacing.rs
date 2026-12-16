@@ -972,12 +972,12 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         let source = sources.source_of(coord).ok_or_else(|| coord.unknown())?;
         let span = coord.span(sources).ok_or_else(|| coord.unknown())?;
         let shift = self.shift_of(source, span);
-        let inside = sources.line_starts_inside_tokens(coord);
+        let inside = shift.as_ref().map(|_| sources.line_starts_inside_tokens(coord));
         let lf = sources.breaks_spelled_lf(coord);
         let swallowed = source.get(span.end as usize) == Some(&b'\n');
         let run = |range: std::ops::Range<usize>, last: bool| -> Vec<u8> {
             let moved = match &shift {
-                Some(shift) => shift.moved(source, span, range, &inside),
+                Some(shift) => shift.moved(source, span, range, inside.as_deref().unwrap_or_default()),
                 None => source[range].to_vec(),
             };
             let moved = if last && swallowed { crate::line_endings::without_swallowed_cr(&moved).to_vec() } else { moved };

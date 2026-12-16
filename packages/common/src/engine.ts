@@ -23,7 +23,7 @@ import { cellFormatOf, type CellFormat } from './record-cell.ts';
 import { grantBuilderBytes, readOwnEntries, readOwnUnits, type ArenaChunk, type ArenaRecords, type ParsedChunk, type ParsedRecords, type WritableWords } from './built-arena.ts';
 import type { TriviaSides } from './trivia.ts';
 import { arenaRefOf, handleArenaOf, refuseReleasedLeaf } from './built-ref.ts';
-import type { LeafHandle } from './handle.ts';
+import type { LeafHandle, RecordHandle } from './handle.ts';
 import { nodeStorageOf } from './engine-scope.ts';
 import { leafWireSides, type NodeAddress } from './utils.ts';
 
@@ -649,7 +649,9 @@ export function createNativeEngine<
 			isWrapper: (kindId) => config.rebuildWrappers.has(kindId)
 		};
 
+		let style = 0;
 		const parseTree = (source: string, parseOptions?: ParseOptions): TreeHandle => {
+			if (parseOptions?.adoptStyle) style++;
 			const parsed = JSON.parse(engine.parse(source, parseOptions)) as NativeParseResult;
 			const liveToken = mintTreeToken(parsed.treeId);
 			treeDisposalRegistry.register(liveToken, {
@@ -727,7 +729,11 @@ export function createNativeEngine<
 						built.arena.settle();
 						return at;
 					};
-					const text = (): string => arenaRender.call(engine, built.arena.owner, settled(), changed.leading, changed.trailing, perCall);
+					const text = (): string => {
+						settled();
+						const render = () => arenaRender.call(engine, built.arena.owner, at, changed.leading, changed.trailing, perCall);
+						return perCall === undefined && engine.handle === built.arena.owner ? built.arena.renderRoot(node as unknown as RecordHandle, style, render) : render();
+					};
 					return createRenderHandle(
 						text,
 						(path, create) => arenaRenderToFile.call(engine, built.arena.owner, settled(), changed.leading, changed.trailing, path, create, perCall),

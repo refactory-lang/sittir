@@ -328,12 +328,13 @@ impl ArenaChunks {
     /// The meta of the string or `TextRef` chunk `chunk`, its count first.
     fn text_meta(&self, chunk: u32) -> Option<&ChunkMem<u8>> {
         match self.chunks.get(chunk as usize) {
-            Some(Some(ArenaChunk::Bytes { cells, .. } | ArenaChunk::TextRefs { refs: NewChunk { meta: cells, .. } })) => Some(cells),
+            Some(Some(ArenaChunk::Bytes { cells, .. } | ArenaChunk::Published { cells, .. } | ArenaChunk::TextRefs { refs: NewChunk { meta: cells, .. } })) => Some(cells),
             _ => None,
         }
     }
 
     /// The memory and the meta of the string chunk `chunk`.
+    #[cfg(test)]
     pub(super) fn strings_of(&self, chunk: u32) -> Option<(&ChunkMem<u8>, &ChunkMem<u8>)> {
         match self.chunks.get(chunk as usize) {
             Some(Some(ArenaChunk::Bytes { mem, cells, .. })) => Some((&**mem, &**cells)),
@@ -575,7 +576,7 @@ impl ArenaChunks {
         }
         match self.chunks.get_mut(at.chunk() as usize) {
             Some(Some(ArenaChunk::Words { .. })) => self.drop_count(Held::Record(at), walk),
-            Some(Some(ArenaChunk::Bytes { .. } | ArenaChunk::TextRefs { .. })) => self.drop_chunk_count(at.chunk()),
+            Some(Some(ArenaChunk::Bytes { .. } | ArenaChunk::Published { .. } | ArenaChunk::TextRefs { .. })) => self.drop_chunk_count(at.chunk()),
             _ => Err(ArenaError::OutOfBounds { chunk: at.chunk(), word: at.word(), len: 1 }),
         }
     }
@@ -873,7 +874,7 @@ impl ArenaChunks {
         }
         let (dead, text_refs) = match self.chunks.get_mut(chunk as usize) {
             Some(Some(ArenaChunk::Words { counts, .. })) => (counts.live() == 0, false),
-            Some(Some(ArenaChunk::Bytes { cells, .. })) => {
+            Some(Some(ArenaChunk::Bytes { cells, .. } | ArenaChunk::Published { cells, .. })) => {
                 // SAFETY: as `CountTable::bytes`.
                 (read_u32(unsafe { cells.slice() }, 0) == 0, false)
             }

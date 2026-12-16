@@ -416,6 +416,7 @@ Renders through the calling engine's native instance, so that engine supplies re
 
 Parses and registers a native tree, retaining its token in the bound read closures. The returned root getter performs the first root read at the requested depth. Code retaining only the tree can query metadata, hydrate records and render natively without exporting root data. All root reads stamp the parse's error regions and share the depth cache.
 
+When a render handle first asks for text, the owning arena settles deferred writes and checks releases before consulting `Arena.renderRoot`. An explicit options object, a different rendering engine, diagnostics and direct file output bypass publication. A diagnostic parse that adopts style advances the style number passed to the arena. Each materialized render handle still holds the text it returned, even after a later edit.
 
 ### `packages/common/src/source.ts::Source`
 
@@ -1145,6 +1146,10 @@ The arena also owns the nodes that view its records. A compound record's node is
 
 Closes the commits opened above a build's mark, then the mark itself, keeping every record of the mark when keepAll is set.
 
+### `packages/common/src/built-arena.ts::Arena::renderRoot`
+
+A parsed root keeps the last successful default text in its private source. A fully built root keeps it in the owner's handle cache. Borrowed views and parsed subtrees render independently. A hit requires a live handle, the same arena revision and the same adopted style. Writes to node, leaf or unit sides, in-place rebuilds and adopting parses advance the revision. One arena-wide revision covers aliases of shared children without keeping parent lists for built records. It also makes the next render of an unrelated root miss. A failed render publishes nothing. Releasing the handle drops its cached result.
+
 ### `packages/common/src/built-arena.ts::Arena::view`
 
 The node of the compound record its builder just wrote: a view of the record, which also records the record's length, a fact the builder knows as it allocates and `storeInline` needs to copy the record into a parent.
@@ -1200,6 +1205,8 @@ Bound as `ArenaRecords.parse`, which `Arena.parse` calls; the native hydration p
 ### `packages/common/src/engine.ts::NativeEngineLike::readWords`
 
 Bound as `ArenaRecords.read`, and typed as the `ParsedChunk` it answers. Its views, a chunk's words (for a TextRef chunk, its TextRefs' words) and its meta, are over native memory, so the arena holds one set per chunk and never copies a read's words or counts. A chunk of a read's sources lends its meta alone: JavaScript never holds a source's bytes, and reads an entry's text through `readEntryText`. Why one view stays good for the chunk's life, later writes included, is stated on the addon's `read_words`. The addon holds the meta's buffer weakly, as it holds a builder's chunk's, so freeing the chunk detaches it.
+
+A private read's meta also carries three little-endian byte counts after the two count and cursor words. The lengths of the common prefix and suffix and the output length let `Arena.spanText` map an unchanged range to the owner's current spelling. Zeroes mean no range can be redirected.
 
 ### `packages/common/src/engine.ts::NativeEngineLike::arenaRenderAt`
 
@@ -1433,6 +1440,8 @@ Writes a count into its word of a built record that an edit is patching. A count
 
 One read source's text as JavaScript reads it, one per source entry, kept by the arena by that entry. A parse records the caller's own string (`raw`) and the bytes the source takes, from the parse's answer (`ParsedRecords.length`), and nothing else. The first text read takes the string's well-formed form, which is what the source's UTF-8 holds, or, for an entry the arena keeps no string of, the text native decodes from it (`ArenaRecords.entryText`), and notes whether it is ASCII (`table` `null`): a builder's entry by the length its head holds, and a read's source with no string by its table, built then, whose last delta gives its length. A source that is not ASCII otherwise gets its `ByteIndexTable` at its first slice (`spanText`), so a text only ever read whole never builds one. A leaf keeps its source's record after its first read, so a reread does no arena lookup. When the arena frees the chunk holding the entry, it drops the record's strings and table, so a leaf a caller still holds pins nothing. Its text refuses: the read's own side record holds a count of it and every record the read left holds a count of that side record, so the source's chunk is freed only after every record of the read is released, which a leaf's release check refuses first, and a read past it finds the source's chunk gone (`#entryChunk`).
 
+Publishing a default root render drops the original JavaScript input. A matching spelling serves the original coordinates directly. A changed spelling can carry a projection for unchanged ends. The byte length of the input remains the bound on all original spans. Releasing the entry clears the projection along with its decoded text and table.
+
 ### `packages/common/src/built-arena.ts::Arena::liveWords`
 
 The words view of the chunk holding the read's record at `node`, refusing a record whose chunk was freed. A leaf made from an address takes it when it is made and keeps it (`parsedLeaf`): freeing the chunk detaches it, so its length falling to zero is how a later read learns its holder is gone (`refuseReleasedRead`), and a chunk number that comes back names a new view, never this one.
@@ -1443,7 +1452,9 @@ The `SourceText` of the source entry `source`, the one a parse recorded or a new
 
 ### `packages/common/src/built-arena.ts::Arena::spanText`
 
-The text `span` covers in `source`, cut from its one string through its table. A text of 13 or more characters is a copy: V8 keeps a slice that long as a reference into its parent string, so a kept slice would hold the whole source for as long as the text lives, past its read's release, and a shorter one V8 copies itself. Every answer cut from a pool entry's string is cut here, so none keeps its source. Refuses a span not within the source, and, when it makes the string, a source whose chunk was freed (`#wholeText`). It tests nothing of the holder's lifetime: both callers have, `readText` through `liveWords` and a parsed leaf's text through its release check (`parsedLeaf`). Its first call on a source makes the source's string, and, when the source is not ASCII, its table, which only a slice needs: a whole text (`textOf`), which every built text is, never builds one. Every later call only cuts.
+Resolves a span in the original UTF-8 coordinate space. A span within the common prefix has the same offset in the output. A span within the common suffix moves by the change in byte length. For any other span, the native entry supplies the original spelling on demand. Each spelling builds its own byte-to-string index only when needed. The bounds check uses the original length. The callers `readText` and `parsedLeaf` check the holder's lifetime.
+
+A slice of 13 or more characters is copied because V8 can keep a longer slice as a reference to its parent. A kept leaf therefore cannot pin the whole source after its read is released.
 
 ### `packages/common/src/built-arena.ts::ArenaRecords::onFreed`
 
