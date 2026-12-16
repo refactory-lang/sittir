@@ -23,5 +23,5 @@ export function aSlotWhoseOnlyCandidateIsAffixedRefusesABareString(): void {
 }
 
 export function aSlotWithAnUnaffixedCandidateKeepsTheBareString(): void {
-	ir.tokenTreeParen('x');
+	ir.functionItem({ name: 'f', parameters: ir.parameters(), body: ir.block({ statements: [] }) });
 }

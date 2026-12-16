@@ -15,4 +15,10 @@ describe.each(['object', 'arena'] as const)('a bare word no candidate of its slo
 		const built = rs.build.typeParameters(rs.build.metavariable('T'), rs.build.typeParameter({ name: 'U' }));
 		expect(built.$render().toString()).toBe('<$T, U>');
 	});
+
+	it('builds where an unaffixed candidate stands beside an affixed one', async () => {
+		using rs = await createEngine(rust, { nodeStorage });
+		const built = rs.build.functionItem({ name: 'f', parameters: rs.build.parameters(), body: rs.build.block({ statements: [] }) });
+		expect(built.$render().toString()).toBe('fn f() {}');
+	});
 });
