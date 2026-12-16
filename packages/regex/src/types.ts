@@ -1627,6 +1627,7 @@ export interface IdentityEscapeNs extends NodeNs<
 	'content',
 	TSKindId.IdentityEscape,
 	IdentityEscape.Parsed,
+	never,
 	never
 > {
 	readonly BuildArgs: IdentityEscape.BuildArgs;
