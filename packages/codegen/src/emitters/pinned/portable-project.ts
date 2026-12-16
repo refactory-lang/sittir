@@ -1,10 +1,12 @@
 import { GENERATED_HEADER_TEXT } from '../../util/generated-source.ts';
 import type { QueryPlan, QuerySubject, SlotSubject, StepAnchor } from '@sittir/types';
 import type { PortableContainer, PortableSeat, PortableSlotRoute, PortableStep } from '@sittir/types';
-import type { ProjectionArm, ProjectionEmitInput, ProjectionEntry } from '../inputs/portable-project.ts';
+import type { ProjectionArm, ProjectionContainer, ProjectionEmitInput, ProjectionEntry, ProjectionUnwrap } from '../inputs/portable-project.ts';
 import type { EmitBuilt } from './index.ts';
 import type { EmitDiagnostic } from '../inputs/index.ts';
 import { codeKit, pinnedGapsOf, regexOf, type B, type Built, type Expression, type Operand, type Primary, type Statement } from './code.ts';
+
+type Seated = Pick<PortableSlotRoute, 'name' | 'seats'>;
 
 export function emitPortableProjection(builders: B, input: ProjectionEmitInput, pin: string): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
@@ -30,13 +32,13 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		fold: () => orUndefined(functionOf([typed('kind', 'number')], orUndefined('number')))
 	};
 	const OPTIONAL_PARAMETERS = new Set(['fold', 'extra']);
-	const parameterOf = (name: string) => {
+	const parameterOf = (name: string, last = false) => {
 		const type = t.typeAnnotation(PARAMETER_TYPES[name]?.() ?? 'any');
-		return OPTIONAL_PARAMETERS.has(name) ? t.optionalParameter({ name, type }) : t.requiredParameter({ name, type });
+		return OPTIONAL_PARAMETERS.has(name) || (last && name === 'carried') ? t.optionalParameter({ name, type }) : t.requiredParameter({ name, type });
 	};
 	const lambda = (body: Expression | Built<B['statementBlock']>, first: string, ...rest: readonly string[]) =>
 		t.arrowFunction.callSignature({
-			parameters: t.formalParameters(t.formalParametersElements(parameterOf(first), ...rest.map(parameterOf))),
+			parameters: t.formalParameters(t.formalParametersElements(parameterOf(first, rest.length === 0), ...rest.map((name, i) => parameterOf(name, i === rest.length - 1)))),
 			...(blocks.has(body) || rest.includes('fold') ? { returnType: t.typeAnnotation('any') } : {}),
 			body
 		});
@@ -415,7 +417,8 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		return id(name);
 	};
 
-	const openingOf = (route: PortableSlotRoute) => {
+	const heldContainersOf = (route: PortableSlotRoute): readonly ProjectionContainer[] => [...new Set(route.seats.map((seat) => seat.at[0]))].flatMap((kind) => input.containers.filter((container) => container.kind === kind && container.held.length > 0));
+	const openingOf = (route: Seated) => {
 		const direct = [...new Set(route.seats.flatMap((seat) => (seat.within === undefined ? seat.kinds : [])))].sort((a, b) => a - b);
 		const chains = [...route.seats.flatMap((seat) => chainsOf(seat, route.seats)).reduce((merged, chain) => {
 			const key = chain.keys.join('.');
@@ -446,8 +449,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		return id(name);
 	};
 
-	const seatedBy = (route: PortableSlotRoute): Expression => {
-		const { direct, chains, refined } = openingOf(route);
+	const spellingOf = (route: Seated, found: Expression): Expression => {
 		let spelled: Primary = id('held');
 		const tokens = new Map(route.seats.flatMap((seat) => Object.entries(seat.tokens ?? {}).map(([text, kind]) => [kind, text] as const)));
 		for (const [kind, text] of tokens) spelled = call(value('spelledToken'), spelled, num(kind), str(text));
@@ -457,14 +459,18 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		const contents = new Map(route.seats.flatMap((seat) => Object.entries(seat.contents ?? {})));
 		for (const [kind, accessor] of contents) {
 			const read = call(value('contentText'), id('held'), object(pair(kind, str(accessor))));
-			spelled = input.arms.some((found) => found.kind === Number(kind))
+			spelled = input.arms.some((arm) => arm.kind === Number(kind))
 				? ternary(and([call(value('isNode'), id('held')), binary(dot(id('held'), '$type'), '===', num(Number(kind))), binary(call(id(`pathOf${kind}`), id('held')), '===', id('undefined'))]), read, spelled)
 				: ternary(and([call(value('isNode'), id('held')), binary(dot(id('held'), '$type'), '===', num(Number(kind)))]), read, spelled);
 		}
-		const found = chains.length === 0 ? id('item') : call(openerOf(chains, direct, refined), id('item'));
 		const result = tokens.size === 0 && leaves.length === 0 && contents.size === 0 ? found : call(value('mapped'), found, lambda(spelled, 'held'));
 		const part = route.seats.find((seat) => seat.part !== undefined)?.part;
-		const parted = part === undefined ? result : call(value('mapped'), result, lambda(ternary(binary(t.unaryExpression({ operator: 'typeof', argument: id('held') }), '===', str('string')), object(pair('$path', str(part)), pair('$value', id('held'))), id('held')), 'held'));
+		return part === undefined ? result : call(value('mapped'), result, lambda(ternary(binary(t.unaryExpression({ operator: 'typeof', argument: id('held') }), '===', str('string')), object(pair('$path', str(part)), pair('$value', id('held'))), id('held')), 'held'));
+	};
+	const admittedKinds = (seat: PortableSeat): readonly number[] => [...new Set([...seat.kinds, ...Object.entries(input.folds).flatMap(([kind, members]) => (members.some((member) => seat.kinds.includes(member)) ? [Number(kind)] : []))])];
+	const seatedBy = (route: Seated): Expression => {
+		const { direct, chains, refined } = openingOf(route);
+		const parted = spellingOf(route, chains.length === 0 ? id('item') : call(openerOf(chains, direct, refined), id('item')));
 		const sets = route.seats.flatMap((seat) => (seat.within?.length !== 1 || seat.within[0]!.sets === undefined || (seat.within[0]!.through ?? []).length > 0 ? [] : [seat.within[0]!.sets]));
 		return sets.length === 0 ? parted : call(value('carry'), parted, id('item'), setsFunctionOf(sets));
 	};
@@ -473,6 +479,17 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		readonly seat: PortableSeat;
 		readonly containers: readonly PortableContainer[];
 	}
+	const holds = (seat: PortableSeat, at: string, pending: readonly Pending[]): Operand => {
+		const refined = (seat.refined ?? []).map((kind) => and([binary(dot(id(at), '$type'), '===', num(kind)), ...((input.entries[kind]?.length ?? 0) > 0 ? [binary(call(id(`pathOf${kind}`), id(at)), '===', id('undefined'))] : [])])!);
+		const sets = [...new Set(pending.flatMap((other) => (other.seat === seat && other.containers[0]?.sets !== undefined ? [other.containers[0].sets.kind] : [])))];
+		const nodeFits = and([
+			call(value('isNode'), id(at)),
+			paren(or([kindIn(dot(id(at), '$type'), admittedKinds(seat)), ...(seat.kinds.length === 0 && seat.leaf !== undefined ? [binary(call(value('nodeText'), id(at)), '!==', id('undefined'))] : [])])),
+			...(refined.length === 0 ? [] : [not(paren(or(refined)))]),
+			...(sets.length === 0 ? [] : [not(paren(kindIn(dot(id(at), '$type'), sets)))])
+		])!;
+		return paren(ternary(binary(t.unaryExpression({ operator: 'typeof', argument: id(at) }), '===', str('number')), seat.kinds.length > 0 ? t.true : t.false, nodeFits));
+	};
 	let fitCount = 0;
 	const fittedOf = (route: PortableSlotRoute, held: string): Expression => {
 		const chainOf = (seat: PortableSeat): readonly PortableContainer[] => (seat.within ?? []).flatMap((container): PortableContainer[] => [...(container.through ?? []).map((key) => ({ key })), container]);
@@ -480,18 +497,6 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			const within = chainOf(seat);
 			return within[0]?.builder === undefined ? [{ seat, containers: within }] : [{ seat, containers: within }, { seat, containers: within.slice(1) }];
 		});
-		const heldKinds = (seat: PortableSeat): readonly number[] => [...new Set([...seat.kinds, ...Object.entries(input.folds).flatMap(([kind, members]) => (members.some((member) => seat.kinds.includes(member)) ? [Number(kind)] : []))])];
-		const holds = (seat: PortableSeat, at: string, pending: readonly Pending[]): Operand => {
-			const refined = (seat.refined ?? []).map((kind) => and([binary(dot(id(at), '$type'), '===', num(kind)), ...((input.entries[kind]?.length ?? 0) > 0 ? [binary(call(id(`pathOf${kind}`), id(at)), '===', id('undefined'))] : [])])!);
-			const sets = [...new Set(pending.flatMap((other) => (other.seat === seat && other.containers[0]?.sets !== undefined ? [other.containers[0].sets.kind] : [])))];
-			const nodeFits = and([
-				call(value('isNode'), id(at)),
-				paren(or([kindIn(dot(id(at), '$type'), heldKinds(seat)), ...(seat.kinds.length === 0 && seat.leaf !== undefined ? [binary(call(value('nodeText'), id(at)), '!==', id('undefined'))] : [])])),
-				...(refined.length === 0 ? [] : [not(paren(or(refined)))]),
-				...(sets.length === 0 ? [] : [not(paren(kindIn(dot(id(at), '$type'), sets)))])
-			])!;
-			return paren(ternary(binary(t.unaryExpression({ operator: 'typeof', argument: id(at) }), '===', str('number')), seat.kinds.length > 0 ? t.true : t.false, nodeFits));
-		};
 		const resolved = (at: string, pending: readonly Pending[]): Expression => {
 			const direct = pending.filter((other) => other.containers.length === 0).map((other) => holds(other.seat, at, pending));
 			const keys = [...new Set(pending.flatMap((other) => (other.containers.length === 0 ? [] : [other.containers[0]!.key])))];
@@ -557,12 +562,12 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		}
 		return id(name);
 	};
-	const modeOf = (route: PortableSlotRoute): number => (route.seats.some((seat) => seat.text === true) ? 2 : 1);
+	const modeOf = (route: Seated): number => (route.seats.some((seat) => seat.text === true) ? 2 : 1);
 	const reason = (name: string) => object(pair('reason', str(name)));
 	const keep = (carry: Expression) => call(value('kept'), id('node'), carry, id('carried'));
 	const foldMaps = new Map<string, string>();
 	const foldFunctions: Statement[] = [];
-	const foldOf = (route: PortableSlotRoute): Expression[] => {
+	const foldOf = (route: Seated): Expression[] => {
 		const admitted = new Set(route.seats.flatMap((seat) => seat.kinds));
 		const redirects = Object.entries(input.folds).flatMap(([kind, members]) => {
 			const member = admitted.has(Number(kind)) ? undefined : members.find((found) => admitted.has(found));
@@ -578,7 +583,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		}
 		return [id(name)];
 	};
-	const readItem = (held: Expression, mode: number, route?: PortableSlotRoute) => call(id('read'), held, id('carried'), num(mode), ...(route === undefined ? [] : foldOf(route)));
+	const readItem = (held: Expression, mode: number, route?: Seated) => call(id('read'), held, id('carried'), num(mode), ...(route === undefined ? [] : foldOf(route)));
 
 	const heldKinds = new Set(input.containers.flatMap((container) => (container.held.length > 0 ? [container.kind] : [])));
 	const setsStatements: Statement[] = [];
@@ -609,7 +614,8 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 				)
 			);
 			return [...split, ...joined];
-		})
+		}),
+		...input.containers.flatMap((container) => container.held.filter((route) => route.steps.length !== 1).map((route) => refusal('portable-emit-held-route', String(container.kind), `${input.kindNames[container.kind] ?? container.kind} holds ${route.name} through ${route.steps.length} steps, which the error scan of the reader doesn't follow`)))
 	];
 	const routeFunctions = new Map<string, string>();
 	const routeStatements: Statement[] = [];
@@ -746,6 +752,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		const section = (names: readonly string[], body: Statement[], routeMembers: Parameters<B['object']>, absent: Operand[], inlined: boolean) => {
 			const touched: string[] = [];
 			const opening: (readonly [string, readonly number[]])[] = [];
+			const holding: (readonly [string, ProjectionContainer])[] = [];
 			const lasts = new Map<string, string>();
 			const collected = new Map(names.map((name) => [name, [...routes, ...fallbackRoutes].filter((route) => route.name === name)] as const));
 			const owned = new Map(names.map((name) => [name, [...collected.get(name)!].sort((a, b) => b.steps.length - a.steps.length)] as const));
@@ -771,6 +778,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 					const { direct, chains, refined } = openingOf(route);
 					const heads = chains.length === 0 ? [] : openedBy(chains, direct, refined).map(([kind]) => kind);
 					if (heads.length > 0) opening.push([`${name}${i}`, heads]);
+					for (const container of heldContainersOf(route)) holding.push([`${name}${i}`, container]);
 				});
 			const choosers = new Map<string, (held: (i: number) => string) => Expression>();
 			const several = hasFallback ? [...names] : names.filter((name) => owned.get(name)!.length > 1);
@@ -839,12 +847,19 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 						: optional(name, `${name}_seated`, readItem(id(`${name}_seated`), mode, lead))
 				);
 			}
-			return { touched, opening, lasts };
+			return { touched, opening, holding, lasts };
 		};
 		const heldOwners = (name: string) => routes.filter((route) => route.name === name);
-		const erredCheck = (found: { readonly touched: readonly string[]; readonly opening: readonly (readonly [string, readonly number[]])[]; readonly lasts: ReadonlyMap<string, string> }, extra: readonly Expression[] = []): Expression => {
+		const heldItems = (kind: number, accessor: string): Expression => (input.hoisted[kind]?.includes(accessor) === true ? call(value('storedValues'), id('at'), str(accessor), str(rowOf(kind, accessor)![3])) : call(value('accessedValues'), id('at'), str(accessor)));
+		const erredCheck = (found: { readonly touched: readonly string[]; readonly opening: readonly (readonly [string, readonly number[]])[]; readonly holding: readonly (readonly [string, ProjectionContainer])[]; readonly lasts: ReadonlyMap<string, string> }, extra: readonly Expression[] = []): Expression => {
 			const heads = found.opening.map(([key, kinds]) => call(dot(call(value('asList'), id(found.lasts.get(key)!)), 'filter'), lambda(some(call(value('valueKinds'), id('at')), kindIn(id('kind'), kinds), 'kind'), 'at')));
-			return call(value('erredIn'), t.array(...extra, ...found.touched.map(id), ...heads));
+			const holdings = found.holding.flatMap(([key, container]) =>
+				container.held.map((route) => {
+					const reads = heldItems(container.kind, route.steps[0]!.key);
+					return call(dot(call(value('asList'), id(found.lasts.get(key)!)), 'flatMap'), lambda(ternary(and([call(value('isNode'), id('at')), binary(dot(id('at'), '$type'), '===', num(container.kind))]), reads, t.array()), 'at'));
+				})
+			);
+			return call(value('erredIn'), t.array(...extra, ...found.touched.map(id), ...heads, ...holdings));
 		};
 		const inline = built.scalar !== undefined || hasFallback || routes.some((route) => route.requires !== undefined);
 		let touchedBy: ReturnType<typeof section> | undefined;
@@ -857,7 +872,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 				const fnBody: Statement[] = [];
 				scoped(fnBody, () => {
 					const unit = section([name], fnBody, [], [], false);
-					if (unit.touched.length > 0 || unit.opening.length > 0) fnBody.push(when(erredCheck(unit), ret(call(value('markErred'), id(`${name}_seated`)))));
+					if (unit.touched.length > 0 || unit.opening.length > 0 || unit.holding.length > 0) fnBody.push(when(erredCheck(unit), ret(call(value('markErred'), id(`${name}_seated`)))));
 					fnBody.push(ret(id(`${name}_seated`)));
 				});
 				const key = JSON.stringify([heldOwners(name), rootFacts]);
@@ -978,11 +993,42 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 	const opaqueGuard = () => when(binary(t.unaryExpression({ operator: 'typeof', argument: dot(id('node'), '$verbatim') }), '===', str('string')), opaqueError(undefined));
 	const containerFunctions: Statement[] = [];
 	const containerKinds = new Set(input.containers.map((container) => container.kind));
+	const unwrapFunction = (trie: ProjectionUnwrap, name: string): void => {
+		const children = trie.keys.map(([key, child, sets], i) => {
+			unwrapFunction(child, `${name}_${i}`);
+			return [key, `${name}_${i}`, sets] as const;
+		});
+		containerFunctions.push(
+			constant(
+				name,
+				lambda(
+					block(
+						...[...new Map(trie.admits.map((seat) => [JSON.stringify([seat.kinds, seat.leaf, seat.refined, seat.many === true]), seat] as const)).values()].map((seat) => when(holds(seat, 'value', trie.pending), ret(seat.many === true ? t.null : id('value')))),
+						when(not(call(value('isNode'), id('value'))), ret(id('undefined'))),
+						...children.flatMap(([key, child, sets], i) => {
+							const singles = Object.entries(input.single).flatMap(([kind, keys]) => (keys.includes(key) ? [Number(kind)] : [])).sort((a, b) => a - b);
+							return [
+								constant(`items${i}`, call(value('accessedValues'), id('value'), str(key))),
+								when(and([binary(dot(id(`items${i}`), 'length'), '>', num(0)), not(singles.length === 0 ? t.true : paren(kindIn(dot(id('value'), '$type'), singles)))]), ret(id('undefined'))),
+								constant(`found${i}`, call(id(child), t.subscriptExpression({ object: id(`items${i}`), index: num(0) }))),
+								when(binary(id(`found${i}`), '!==', id('undefined')), ret(sets.length === 0 ? id(`found${i}`) : call(value('carry'), id(`found${i}`), id('value'), setsFunctionOf(sets))))
+							];
+						}),
+						ret(id('undefined'))
+					),
+					'value'
+				)
+			)
+		);
+	};
 	for (const container of input.containers) {
 		const body: Statement[] = [];
+		const unwrapping: Seated = { name: container.key, seats: container.seats };
+		if (container.held.length === 0) unwrapFunction(container.unwrap, `unwrap${container.kind}`);
 		scoped(body, () => {
 			if (input.tokens[container.kind] === undefined) body.push(when(binary(t.unaryExpression({ operator: 'typeof', argument: dot(id('node'), '$verbatim') }), '===', str('string')), opaqueError(input.kindNames[container.kind] ?? `kind ${container.kind}`)));
-			const element = slotRead('node', container.kind, container.key);
+			const element: Primary = input.hoisted[container.kind]?.includes(container.key) === true ? slotRead('node', container.kind, container.key) : id('element');
+			if (input.hoisted[container.kind]?.includes(container.key) !== true) body.push(constant('element', t.subscriptExpression({ object: call(value('accessedValues'), id('node'), str(container.key)), index: num(0) })));
 			const held = container.held.map((route) => {
 				const { statements, last } = hopsOf(route, 'node', container.kind, `held_${route.name}`);
 				body.push(...statements);
@@ -992,11 +1038,39 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			});
 			const spelled = Object.entries(container.tokens).reduce<Primary>((text, [kind, spelling]) => call(value('spelledToken'), text, num(Number(kind)), str(spelling)), element);
 			const unclaimedNode = call(value('unclaimed'), id('node'), id('carried'), binary(id('mode'), '===', num(2)));
+			if (container.held.length === 0) {
+				body.push(constant('found', binary(call(id(`unwrap${container.kind}`), id('node')), '??', id('undefined'))));
+				body.push(constant('unwrapped', ternary(binary(id('found'), 'instanceof', value('Carrying')), dot(id('found'), 'element'), id('found'))));
+				body.push(constant('seated', ternary(binary(id('found'), '===', id('undefined')), id('undefined'), spellingOf(unwrapping, id('unwrapped')))));
+				const own = new Set(container.unwrap.keys.map(([key]) => key));
+				const others = (input.querySlots[container.kind] ?? []).map(([accessor]) => accessor).filter((accessor) => !own.has(accessor));
+				body.push(
+					constant(
+						'result',
+						ternary(
+							binary(id('found'), '!==', id('undefined')),
+							ternary(
+								and([call(value('isNode'), id('unwrapped')), call(value('erred'), id('unwrapped'))]),
+								call(value('kept'), id('unwrapped'), reason('error'), id('carried')),
+								ternary(call(value('isNode'), id('seated')), call(id('readNode'), id('seated'), id('node'), t.array(), id('carried'), num(modeOf(unwrapping)), foldOf(unwrapping)[0] ?? id('undefined'), ternary(binary(id('found'), 'instanceof', value('Carrying')), dot(id('found'), 'flags'), id('undefined'))), call(id('read'), id('seated'), id('carried'), num(modeOf(unwrapping)), ...foldOf(unwrapping)))
+							),
+							Object.keys(container.tokens).length === 0 ? unclaimedNode : ternary(binary(spelled, '!==', element), spelled, unclaimedNode)
+						)
+					)
+				);
+				if (others.length > 0) {
+					const lost = others.reduceRight<Expression>((otherwise, accessor) => ternary(call(value('lostIn'), call(value('accessedValues'), id('node'), str(accessor)), t.false, id('meaningFacets')), str(accessor), otherwise), id('undefined'));
+					body.push(constant('lost', ternary(binary(id('found'), '===', id('undefined')), id('undefined'), lost)));
+					const structured = and([binary(t.unaryExpression({ operator: 'typeof', argument: id('result') }), '===', str('object')), binary(id('result'), '!==', t.null), call(dot(id('Object'), 'hasOwn'), id('result'), str('$path')), not(call(dot(id('Object'), 'hasOwn'), id('result'), str('$value')))]);
+					body.push(ret(ternary(and([binary(id('lost'), '!==', id('undefined')), paren(structured)]), call(value('kept'), id('node'), object(pair('reason', str('unread')), pair('slot', id('lost'))), id('carried')), id('result'))));
+				} else body.push(ret(id('result')));
+				return;
+			}
 			body.push(
 				ret(
 					ternary(
-						and([call(value('isNode'), element), kindIn(dot(element, '$type'), container.kinds)]),
-						ternary(call(value('erred'), element), call(value('kept'), element, reason('error'), id('carried')), call(id('readNode'), element, id('node'), t.array(...held), id('carried'), num(1))),
+						and([call(value('isNode'), element), kindIn(dot(element, '$type'), [...new Set(container.seats.flatMap(admittedKinds))].sort((a, b) => a - b))]),
+						ternary(call(value('erred'), element), call(value('kept'), element, reason('error'), id('carried')), (container.held.length === 0 ? call(id('read'), spellingOf(unwrapping, element), id('carried'), num(modeOf(unwrapping)), ...foldOf(unwrapping)) : call(id('readNode'), element, id('node'), t.array(...held), id('carried'), num(1)))),
 						Object.keys(container.tokens).length === 0 ? unclaimedNode : ternary(binary(spelled, '!==', element), spelled, unclaimedNode)
 					)
 				)

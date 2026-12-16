@@ -67,6 +67,8 @@ const show = (value: unknown): string => inspect(value, { depth: 6, breakLength:
 
 const member = (text: string): string => `class C:\n${text}`;
 
+const RECOVERY_CASES: Readonly<Record<string, readonly string[]>> = { rust: ['fn f(#[a] #[b] x: i32) { }\n'] };
+
 const GETTER_CASES = [
 	member('    @property\n    def x(self):\n        return 1\n'),
 	member('    @property\n    @typing.override\n    async def x(self) -> int:\n        """doc"""\n        @property\n        def y(self):\n            pass\n'),
@@ -122,6 +124,48 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 		expect(emitThroughPin('src/portable/project.ts', other).diagnostics.map((found) => found.code)).toEqual(['portable-emit-no-root-arm']);
 	});
 
+	it.each(READ_GRAMMARS)('reads every %s corpus subtree as today does, in both storages', async (grammar) => {
+		const rows = await rowsOf(grammar);
+		const { text } = emitThroughPin('src/portable/project.ts', await inputFor(grammar));
+		writeFileSync(join(dir, `${grammar}-subtree.ts`), text!);
+		const { project } = (await import(join(dir, `${grammar}-subtree.ts`))) as { project: (value: unknown, carried?: (node: { $type: number }, carry: unknown) => void) => unknown };
+		const kinds = new Map<string, number>();
+		let nodes = 0;
+		let differing = 0;
+		for (const nodeStorage of ['object', 'arena'] as const) {
+			using engine = await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
+			const seen = new Set<object>();
+			const walked: { readonly $type: number }[] = [];
+			const visit = (node: unknown): void => {
+				if (!hasKind(node) || seen.has(node)) return;
+				seen.add(node);
+				walked.push(node);
+				for (const [accessor, , keyword, storage, , blank, spellings] of rows.querySlots[node.$type] ?? [])
+					for (const item of keyword !== undefined || blank !== undefined || spellings !== undefined ? accessedValues(node, accessor) : storedValues(node, accessor, storage)) visit(item);
+			};
+			for (const { source } of loadCorpusEntries(grammar)) visit(engine.parse(source));
+			for (const node of walked) {
+				const want: unknown[] = [];
+				const got: unknown[] = [];
+				const a = (await portableRuntime(engine)).read(node, (kept, carry) => want.push([engine.trivia.kindName(kept.$type), (carry as { reason: string }).reason]));
+				let b: unknown;
+				try {
+					b = project(node, (kept, carry) => got.push([engine.trivia.kindName(kept.$type), (carry as { reason: string }).reason]));
+				} catch (error) {
+					b = (error as Error).message;
+				}
+				nodes += 1;
+				if (!sameRead(a, b) || !isDeepStrictEqual(want, got)) {
+					differing += 1;
+					const key = `${engine.trivia.kindName(node.$type)} ${(firstDifference(a, b, engine.trivia.kindName) ?? `carried ${show(want)} / ${show(got)}`).slice(0, 110)}`;
+					kinds.set(key, (kinds.get(key) ?? 0) + 1);
+				}
+			}
+		}
+		console.log(`SUBTREES ${grammar}: ${differing}/${nodes} differ; ${[...kinds].sort(([, a], [, b]) => b - a).slice(0, 14).map(([kind, count]) => `${count} ${kind}`).join('\n  ')}`);
+		expect(differing).toBe(0);
+	}, 900_000);
+
 	it.each(READ_GRAMMARS)('reads every %s corpus file as today does, in both storages', async (grammar) => {
 		const input = await inputFor(grammar);
 		const { text, diagnostics } = emitThroughPin('src/portable/project.ts', input);
@@ -130,7 +174,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 		writeFileSync(join(dir, `${grammar}-reader.ts`), text);
 		if (process.env.KEEP_EMITTED !== undefined) writeFileSync(join(process.env.KEEP_EMITTED, `${grammar}-project.ts`), text);
 		const { project } = (await import(join(dir, `${grammar}-reader.ts`))) as { project: (value: unknown, carried?: (node: { $type: number }, carry: unknown) => void) => unknown };
-		const sources = [...(grammar === 'python' ? GETTER_CASES : []), ...loadCorpusEntries(grammar).map((entry) => entry.source)];
+		const sources = [...(grammar === 'python' ? GETTER_CASES : []), ...(RECOVERY_CASES[grammar] ?? []), ...loadCorpusEntries(grammar).map((entry) => entry.source)];
 		const report = { files: 0, same: 0, kinds: new Map<string, number>() };
 		for (const nodeStorage of ['object', 'arena'] as const) {
 			using engine = await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });

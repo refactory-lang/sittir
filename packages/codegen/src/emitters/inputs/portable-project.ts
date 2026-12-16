@@ -1,4 +1,4 @@
-import type { PortableBuildArm, PortableFact, PortableSlotRoute, QueryPlan, QuerySlotEntry, QuerySubject } from '@sittir/types';
+import type { PortableBuildArm, PortableFact, PortableSeat, PortableSlotRoute, QueryPlan, QuerySlotEntry, QuerySubject } from '@sittir/types';
 import type { PortableStep } from '@sittir/types';
 
 export interface ProjectionEntry {
@@ -19,11 +19,19 @@ export interface ProjectionArm {
 	readonly tested: { readonly base: readonly string[]; readonly byFlag: Readonly<Record<string, readonly string[]>>; readonly others: readonly string[] };
 }
 
+export interface ProjectionUnwrap {
+	readonly admits: readonly PortableSeat[];
+	readonly pending: readonly { readonly seat: PortableSeat; readonly containers: readonly { readonly key: string; readonly sets?: { readonly kind: number; readonly flags: readonly string[]; readonly elements?: readonly number[] } }[] }[];
+	readonly keys: readonly (readonly [string, ProjectionUnwrap, readonly { readonly kind: number; readonly flags: readonly string[]; readonly elements?: readonly number[] }[]])[];
+}
+
 export interface ProjectionContainer {
 	readonly kind: number;
 	readonly key: string;
 	readonly kinds: readonly number[];
 	readonly held: readonly PortableSlotRoute[];
+	readonly seats: readonly PortableSeat[];
+	readonly unwrap: ProjectionUnwrap;
 	readonly tokens: Readonly<Record<number, string>>;
 }
 

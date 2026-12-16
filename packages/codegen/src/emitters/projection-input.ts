@@ -1,13 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { decidesKindId, otherTested, portablePathHasFacts, readableEntries, readableFlags, readSlots, textBuilt } from '@sittir/common/engine';
+import { containerSlots, decidesKindId, otherTested, portablePathHasFacts, readableEntries, readableFlags, readSlots, textBuilt } from '@sittir/common/engine';
 import { NODE_MODEL_FILE, PORTABLE_TABLE_FILE } from '@sittir/model/grammars';
 import type { NodeModelRecord } from '@sittir/model/node-model';
-import type { PortableBuildArm, PortableBuildTable, PortableRows } from '@sittir/types';
+import type { PortableBuildArm, PortableBuildTable, PortableRows, PortableSeat } from '@sittir/types';
 import { resolvedModelNodes } from '../bindings/input.ts';
 import { PORTABLE_SURFACE_FILE } from '../grammars.ts';
-import type { ProjectionArm, ProjectionEmitInput } from './inputs/portable-project.ts';
+import type { ProjectionArm, ProjectionEmitInput, ProjectionUnwrap } from './inputs/portable-project.ts';
 
 const testedOf = (rows: PortableRows, path: string, kind: number): ProjectionArm['tested'] => {
 	const at = { $type: kind } as never;
@@ -52,20 +52,40 @@ const armsOf = (rows: PortableRows, table: PortableBuildTable): ProjectionEmitIn
 		}));
 	});
 
-const containersOf = (table: PortableBuildTable): ProjectionEmitInput['containers'] => {
+interface Pending {
+	readonly seat: PortableSeat;
+	readonly containers: readonly { readonly key: string; readonly sets?: { readonly kind: number; readonly flags: readonly string[]; readonly elements?: readonly number[] } }[];
+}
+
+const unwrapOf = (pending: readonly Pending[]): ProjectionUnwrap => ({
+	pending,
+	admits: pending.filter(({ containers }) => containers.length === 0).map(({ seat }) => seat),
+	keys: [...new Set(pending.flatMap(({ containers }) => (containers.length === 0 ? [] : [containers[0]!.key])))].map((key) => [key, unwrapOf(pending.flatMap(({ seat, containers }) => (containers[0]?.key === key ? [{ seat, containers: containers.slice(1) }] : []))), [...new Map(pending.flatMap(({ containers }) => (containers[0]?.key === key && containers[0].sets !== undefined ? [containers[0].sets] : [])).map((sets) => [JSON.stringify(sets), sets])).values()]] as const)
+});
+
+const chainOf = (seat: PortableSeat): Pending['containers'] => (seat.within ?? []).flatMap((container) => [...(container.through ?? []).map((key) => ({ key })), container]);
+
+const seatKey = (seat: PortableSeat): string => JSON.stringify({ ...seat, at: undefined, within: (seat.within ?? []).map(({ key, through, sets }) => ({ key, through, sets })) });
+
+const distinctSeats = (seats: readonly PortableSeat[]): readonly PortableSeat[] => [...new Map(seats.map((seat) => [seatKey(seat), seat] as const)).values()];
+
+const containersOf = (rows: PortableRows, table: PortableBuildTable): ProjectionEmitInput['containers'] => {
 	const found = new Map<number, ProjectionEmitInput['containers'][number]>();
+	const unwrapping = containerSlots(table);
 	for (const { arms } of Object.values(table.paths))
 		for (const arm of arms)
 			for (const slot of arm.slots)
-				for (const seat of slot.seats)
-					for (const within of seat.within ?? [])
-						if (within.slots !== undefined) {
+				for (const seat of slot.seats.filter((candidate) => candidate.many !== true))
+					for (const [index, within] of (seat.within ?? []).entries())
+						if (within.slots !== undefined || (index === (seat.within ?? []).length - 1 && (rows.querySlots[seat.at[0]] ?? []).some((entry) => entry[0] === within.key))) {
 							const known = found.get(seat.at[0]);
 							found.set(seat.at[0], {
 								kind: seat.at[0],
 								key: within.key,
 								kinds: [...new Set([...(known?.kinds ?? []), ...seat.kinds])].sort((x, y) => x - y),
-								held: [...new Map([...(known?.held ?? []), ...within.slots].map((held) => [held.name, held])).values()],
+								held: [...new Map([...(known?.held ?? []), ...(within.slots ?? [])].map((held) => [held.name, held])).values()],
+								seats: distinctSeats((unwrapping.get(seat.at[0]) ?? []).flatMap((route) => route.seats)),
+								unwrap: unwrapOf(distinctSeats((unwrapping.get(seat.at[0]) ?? []).flatMap((route) => route.seats)).flatMap((other) => chainOf(other).map((_, i, chain) => ({ seat: other, containers: chain.slice(i) })))),
 								tokens: { ...known?.tokens, ...Object.fromEntries(Object.entries(seat.tokens ?? {}).map(([text, token]) => [token, text])) }
 							});
 						}
@@ -97,7 +117,7 @@ export const projectionInputOf = async (grammar: string, outDir: string, sittirD
 const inputFrom = (grammar: string, rows: PortableRows, table: PortableBuildTable, facts: Pick<ProjectionEmitInput, 'hoisted' | 'single' | 'root' | 'kindNames'>, natives: string): ProjectionEmitInput => ({
 	...facts,
 	arms: armsOf(rows, table),
-	containers: containersOf(table),
+	containers: containersOf(rows, table),
 	grammar,
 	imports: { values: '@sittir/common/portable/utils', natives },
 	querySlots: rows.querySlots,

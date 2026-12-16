@@ -247,16 +247,16 @@ What the census checked, so the task needs no new probe:
 
 ### Task 5: The projection emitter
 
-**Status:** Steps 1 to 4 are done on `feat/portable-reader-emit`: `gen` writes `packages/<lang>/src/portable/project.ts` for python, typescript, rust, java and go, and the corpus test reads every file as today's interpreter does in both storages (python 256, typescript 238, rust 300, java 218, go 130, no listed rows and no refused arm). A bundle that never calls `project` drops the reader whole; one that calls it keeps every arm. The generated reader carries `// @ts-nocheck` until the pinned builders can write parameter types, bounded by a count ratchet at five. The ratios are in the PR body. Executor: sittir-tooling.
+**Status:** Steps 1 to 4 are done on `feat/portable-reader-emit`: `gen` writes `packages/<lang>/src/portable/project.ts` for python, typescript, rust, java and go, and the corpus test reads every file as today's interpreter does in both storages (python 256, typescript 238, rust 300, java 218, go 130, no listed rows and no refused arm). A bundle that never calls `project` drops the reader whole; one that calls it keeps every arm. Every parameter and recursing return of the generated reader is typed with built type nodes, so the five grammar packages type-check without a suppression. The ratios are in the PR body. Executor: sittir-tooling.
 
 Until Task 6 lands, `portable/table.ts` is still shipped and still walked at run time, which the spec rules out. So from here on:
 - A build fix goes into the generated build only, not into the interpreter. Where the generated build is ahead, the comparison test lists the structure, as it lists `INTERPRETER_REFUSES`.
 - A read fix goes into the read routes codegen derives, which both readers take. It touches the interpreter only where the read would otherwise be wrong until this task lands.
 
 **Files:**
-- Create: `packages/codegen/src/emitters/overlays/portable/emit-project.ts`
+- Create: `packages/codegen/src/emitters/pinned/portable-project.ts`
 - Generated: `packages/<lang>/src/portable/project.ts`
-- Test: `packages/tools/src/__tests__/portable-generated-project.test.ts`
+- Test: `packages/tools/tests/portable-projection.test.ts`
 
 - [x] **Step 1: Prototype first,** on the spec's eight paths, and bring brainstorm the generated getter case and its size beside today's read. The claim test `(#eq? @_self "self")` compiles to code.
 - [x] **Step 2: The failing test.** For every corpus node in all three grammars, in both storages, the generated projection equals today's read, except for listed rows:
