@@ -61,7 +61,7 @@ import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
 import { resolveBitflagConstName } from './consts.ts';
 import { refineFormTypeName, collectRefineKindInfos, refineDefaultOf, omittableWithDefault } from './refine-emit.ts';
 import type { RefineKindInfo } from './refine-emit.ts';
-import { layoutKindAliasesOf, hintEmitterOf, type AddressTables, type HintEmitter, type HintRoot } from './options.ts';
+import { layoutKindAliasesOf, hintEmitterOf, hintText, type AddressTables, type HintEmitter, type HintRoot } from './options.ts';
 import type { SitePreference } from '../compiler/model/site-preferences.ts';
 import { displayNameOf, displayedKinds, ownsItsDisplay } from '../compiler/model/display-name.ts';
 import { continuationTriviaKinds, emptyForms, type EmptyForm, type InnerSideCtx } from '../compiler/model/trivia.ts';
@@ -767,7 +767,7 @@ function emitOptionsHints(
 		(internal ? internalLines : lines).push(
 			`export namespace ${typeName} {`,
 			'  export interface Hints {',
-			`    readonly __optionsHint__?: ${root.hint};`,
+			`    readonly __optionsHint__?: ${hintText(root.body)};`,
 			'  }',
 			'}',
 			''

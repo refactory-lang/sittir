@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { deriveAddressTables, hintEmitterOf, renderOptionsModule, type ArmTypeResolver } from '../options.ts';
+import { deriveAddressTables, hintEmitterOf, hintText, optionArmOf, type ArmResolver } from '../options.ts';
+import type { OptionArm } from '../inputs/consts-options.ts';
 import type { PreferenceArm, SitePreference } from '../../compiler/model/site-preferences.ts';
 import { parseSpacingAddress, siteKey, spacingLabelOf } from '../../dsl/primitives/spacing.ts';
 import type { SpacingAddress } from '@sittir/model/spacing';
 import { makeSiteKindsNodeMap } from '../../__tests__/helpers/node-map-fixtures.ts';
 
-const armType: ArmTypeResolver = (arm) => (arm.kind === undefined ? arm.value : `TSKindId.${arm.kind}`);
+const armType: ArmResolver = (arm) => (arm.kind === undefined ? { form: 'delimiter', text: arm.value } : { form: 'kind', member: arm.kind });
 const SPACING = ['tight', 'space', 'newline'].map((k) => ({ value: k, kind: k }));
 
 function spacing(kind: string, slot: string, spacingAddress: SpacingAddress, defaultArm = 'space'): SitePreference {
@@ -27,7 +28,7 @@ function terminator(kind: string): SitePreference {
 	};
 }
 
-describe('renderOptionsModule', () => {
+describe('hintEmitterOf', () => {
 	const kindEntries = [
 		{ kind: 'comma', member: 'Comma', symbolName: ',', literalText: ',', anon: true },
 		{ kind: 'semi', member: 'Semi', symbolName: ';', literalText: ';', anon: true },
@@ -51,19 +52,10 @@ describe('renderOptionsModule', () => {
 		const aliases = { whitespaceType, layoutType: whitespaceType };
 		const addresses = deriveAddressTables(sites, kindEntries, makeSiteKindsNodeMap(sites), armType, new Map());
 		const hints = hintEmitterOf(addresses, kindEntries, aliases, new Set(['formal_parameters']));
-		expect(hints.roots.find((r) => r.name === 'formal_parameters')?.hint).toBe('{ readonly elements?: { readonly delimiter?: Delimiter.Trailing; readonly separator?: { readonly comma?: { readonly after?: WhitespaceKindId } } } }');
+		expect(hintText(hints.roots.find((r) => r.name === 'formal_parameters')!.body)).toBe('{ readonly elements?: { readonly delimiter?: Delimiter.Trailing; readonly separator?: { readonly comma?: { readonly after?: WhitespaceKindId } } } }');
 		expect(hints.roots.filter((r) => r.label).map((r) => [r.name, r.key])).toEqual([['return_statement', 'returnStatement']]);
-		const src = renderOptionsModule({ layoutKindAliases: aliases, hints });
-		expect(src).toContain("import type { DerivedOptions } from '@sittir/types';");
-		expect(src).toContain("import type { TSKindId, WhitespaceKindId, LayoutKindId } from './types.js';");
-		expect(src).toContain('export type { WhitespaceKindId, LayoutKindId };');
-		expect(src).toContain('export interface LabelOptions {\n\treadonly returnStatement?: { readonly terminator?: { readonly statementTerminator?: TSKindId.automatic_semicolon | TSKindId.semi } };\n}');
-		expect(src).toContain('export type IndentChar = never;');
-		expect(src).toContain('export type LineEnding = never;');
-		expect(src).toContain('export type Options = DerivedOptions<T.OptionsHintMap, IndentChar, LineEnding> & LabelOptions;');
-		expect(src).not.toMatch(/AddressRoot|AddressBranch|AddressLeaf|AddressedOptions|export const/);
-		expect(renderOptionsModule({ layoutKindAliases: aliases, hints, indentChars: [' ', '\t'] })).toContain('export type IndentChar = " " | "\\t";');
-		expect(renderOptionsModule({ layoutKindAliases: aliases, hints, newlineArms: ['\n', '\r\n', '\r'] })).toContain('export type LineEnding = "\\n" | "\\r\\n" | "\\r";');
+		const labels = hints.roots.filter((r) => r.label);
+		expect(labels.map((r) => hintText(r.body))).toEqual(['{ readonly terminator?: { readonly statementTerminator?: TSKindId.automatic_semicolon | TSKindId.semi } }']);
 	});
 
 	it('spells every key camel-cased, including literal tokens and list kinds', () => {
@@ -71,7 +63,7 @@ describe('renderOptionsModule', () => {
 		const site: SitePreference = { kind: 'token_tree_punctuation', slot: 'colon_colon', address: 'colon_colon_after', label: 'colon_colon_after', arms: SPACING, defaultArm: 'tight', source: 'spacing', spacing: { at: 'seam', token: 'colon_colon', side: 'after' } };
 		const hints = hintEmitterOf(deriveAddressTables([site], entries, makeSiteKindsNodeMap([site]), armType, new Map()), entries, undefined, new Set());
 		expect(hints.roots.map((r) => [r.key, r.label])).toEqual([['tokenTreePunctuation', true]]);
-		expect(renderOptionsModule({ hints })).toContain('readonly tokenTreePunctuation?: { readonly colonColon?: { readonly after?: TSKindId.tight | TSKindId.space | TSKindId.newline } };');
+		expect(hintText(hints.roots[0]!.body)).toBe('{ readonly colonColon?: { readonly after?: TSKindId.tight | TSKindId.space | TSKindId.newline } }');
 	});
 
 	it('types a site that admits indent and dedent by the wider union', () => {
@@ -80,12 +72,30 @@ describe('renderOptionsModule', () => {
 		const WHITESPACE = ['tight', 'space', 'newline', 'indent', 'dedent'].map((k) => ({ value: k, kind: k }));
 		const edge: SitePreference = { kind: 'block', slot: 'block', address: 'block_before', label: 'block_before', arms: WHITESPACE, defaultArm: 'tight', source: 'spacing', spacing: { at: 'seam', token: 'block', side: 'before' } };
 		const hints = hintEmitterOf(deriveAddressTables([edge], kindEntries, makeSiteKindsNodeMap([edge]), armType, new Map()), kindEntries, { whitespaceType, layoutType }, new Set(['block']));
-		expect(hints.roots.map((r) => [r.key, r.hint])).toEqual([['block', '{ readonly before?: LayoutKindId }']]);
+		expect(hints.roots.map((r) => [r.key, hintText(r.body)])).toEqual([['block', '{ readonly before?: LayoutKindId }']]);
+	});
+});
+
+describe('optionArmOf', () => {
+	const entries = [{ id: 1, kind: 'semi', member: 'Semi' }, { id: 2, kind: 'anon', member: 'Anon', nameless: true }];
+
+	it('resolves a kind to its member, a nameless kind to its id, the blank arm and a delimiter member', () => {
+		const armOf = optionArmOf(entries as never);
+		expect([armOf({ value: ';', kind: 'semi' }), armOf({ value: 'x', kind: 'anon' }), armOf({ value: 'blank' }), armOf({ value: 'Delimiter.Trailing' })]).toEqual([
+			{ form: 'kind', member: 'Semi' },
+			{ form: 'nameless', id: 2 },
+			{ form: 'blank' },
+			{ form: 'delimiter', text: 'Delimiter.Trailing' }
+		]);
+	});
+
+	it('refuses a kindless arm that is neither blank nor a delimiter member, naming the arm', () => {
+		expect(() => optionArmOf(entries as never)({ value: 'TSKindId.Program' })).toThrow("arm 'TSKindId.Program' names no kind");
 	});
 });
 
 describe('deriveAddressTables', () => {
-	const addressArm = (arm: PreferenceArm): string => `TSKindId.${arm.kind ?? arm.value}`;
+	const addressArm = (arm: PreferenceArm): OptionArm => ({ form: 'kind', member: arm.kind ?? arm.value });
 	const kindEntries = [
 		{ kind: 'lbrace', member: 'Lbrace', symbolName: '{', literalText: '{', anon: true },
 		{ kind: 'tight', member: 'Tight' },

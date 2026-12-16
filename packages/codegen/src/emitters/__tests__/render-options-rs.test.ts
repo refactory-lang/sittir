@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SEAM_DECLARED, edgeSitesOf, planRenderOptions, renderOptionsRs, seatTableName, seatTablesOf } from '../render-options-rs.ts';
-import { deriveAddressTables, kindIdArmType } from '../options.ts';
+import { deriveAddressTables, optionArmOf } from '../options.ts';
 import { parseSpacingAddress } from '../../dsl/primitives/spacing.ts';
 import type { SitePreference } from '../../compiler/model/site-preferences.ts';
 import { makeMinimalNodeMap, makeSiteKindsNodeMap, displayFamilyNodeMap, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
@@ -153,7 +153,7 @@ describe('planRenderOptions', () => {
 			undefined,
 			';'
 		]);
-		const addresses = deriveAddressTables([...sites, site], entries, makeSiteKindsNodeMap([...sites, site], entries as never), kindIdArmType(entries as never), (() => []) as never);
+		const addresses = deriveAddressTables([...sites, site], entries, makeSiteKindsNodeMap([...sites, site], entries as never), optionArmOf(entries as never), (() => []) as never);
 		const emitted = renderOptionsRs(plan, addresses, entries);
 		expect(emitted).toContain('("object_type_content", "content_separator", "separator", &[KindId(14), KindId(20)]),');
 		expect(emitted).toMatch(/pub static SEPARATOR_SITES: &\[Option<SiteId>\] = &\[[^\]]*Some\(SiteId\(\d+\)\)/);
@@ -170,7 +170,7 @@ describe('renderOptionsRs', () => {
 	it('emits a static address trie over the site constants and no per-address structs', () => {
 		const kindEntries = [...BASE_KIND_ENTRIES, { kind: 'comma', member: 'Comma', id: 14, symbolName: ',', literalText: ',', anon: true }];
 		const plan = planRenderOptions(sites, kindEntries, makeSiteKindsNodeMap(sites), NO_JOINS, whitespaceText, undefined, 'rust');
-		const addresses = deriveAddressTables(sites, kindEntries, makeSiteKindsNodeMap(sites), kindIdArmType(kindEntries as never), (() => []) as never);
+		const addresses = deriveAddressTables(sites, kindEntries, makeSiteKindsNodeMap(sites), optionArmOf(kindEntries as never), (() => []) as never);
 		const source = renderOptionsRs(plan, addresses, kindEntries);
 		expect(source).toContain('pub static ADDRESSES: &[::sittir_core::options::AddressNode] = &[');
 		expect(source).toContain('::sittir_core::options::AddressNode::Branch { key: "formalParameters", path: "(formal_parameters)", children: &[');
@@ -186,7 +186,7 @@ describe('renderOptionsRs', () => {
 
 	it('emits smoke tests for the admitted, unknown-key and refused-value shapes', () => {
 		const plan = planRenderOptions(sites, kindEntries, makeSiteKindsNodeMap(sites), NO_JOINS, whitespaceText, undefined, 'rust');
-		const addresses = deriveAddressTables(sites, kindEntries, makeSiteKindsNodeMap(sites), kindIdArmType(kindEntries as never), (() => []) as never);
+		const addresses = deriveAddressTables(sites, kindEntries, makeSiteKindsNodeMap(sites), optionArmOf(kindEntries as never), (() => []) as never);
 		const source = renderOptionsRs(plan, addresses, kindEntries);
 		expect(source).toContain('fn an_unknown_key_is_refused()');
 		expect(source).toContain('fn an_unknown_key_beneath_a_branch_names_the_branch()');
@@ -196,7 +196,7 @@ describe('renderOptionsRs', () => {
 
 	it('emits the constants, the defaults, the resolver tables and spacing_text', () => {
 		const plan = planRenderOptions(sites, kindEntries, makeSiteKindsNodeMap(sites), NO_JOINS, whitespaceText, undefined, 'rust');
-		const addresses = deriveAddressTables(sites, kindEntries, makeSiteKindsNodeMap(sites), kindIdArmType(kindEntries as never), (() => []) as never);
+		const addresses = deriveAddressTables(sites, kindEntries, makeSiteKindsNodeMap(sites), optionArmOf(kindEntries as never), (() => []) as never);
 		const src = renderOptionsRs(plan, addresses, kindEntries);
 		expect(src).toContain('pub const SPACING_SITE_COUNT: usize = 5;');
 		expect(src).toContain('pub const DELIMITER_SITE_COUNT: usize = 1;');
@@ -213,7 +213,7 @@ describe('renderOptionsRs', () => {
 
 	it('emits a SiteSpec per spacing site in vector order and wires it into the resolved options', () => {
 		const plan = planRenderOptions(sites, kindEntries, makeSiteKindsNodeMap(sites), NO_JOINS, whitespaceText, undefined, 'rust');
-		const addresses = deriveAddressTables(sites, kindEntries, makeSiteKindsNodeMap(sites), kindIdArmType(kindEntries as never), (() => []) as never);
+		const addresses = deriveAddressTables(sites, kindEntries, makeSiteKindsNodeMap(sites), optionArmOf(kindEntries as never), (() => []) as never);
 		const src = renderOptionsRs(plan, addresses, kindEntries);
 		expect(src).toContain('pub static SITE_SPECS: &[::sittir_core::options::SiteSpec] = &[');
 		const specs = src.slice(src.indexOf('pub static SITE_SPECS'), src.indexOf('];', src.indexOf('pub static SITE_SPECS')));
@@ -249,7 +249,7 @@ describe('renderOptionsRs', () => {
 		expect(tables).toHaveLength(1);
 		expect(tables[0]!.name).toBe(seatTableName('arguments', 'elements'));
 		expect(tables[0]!.rows.map((r) => r.kindId)).toEqual([200, 300]);
-		const src = renderOptionsRs(plan, deriveAddressTables([...sites, seat('zeta'), seat('alpha')], entries, makeSiteKindsNodeMap([...sites, seat('zeta'), seat('alpha')], entries as never), kindIdArmType(entries as never), (() => []) as never), entries);
+		const src = renderOptionsRs(plan, deriveAddressTables([...sites, seat('zeta'), seat('alpha')], entries, makeSiteKindsNodeMap([...sites, seat('zeta'), seat('alpha')], entries as never), optionArmOf(entries as never), (() => []) as never), entries);
 		const dense = src.slice(src.indexOf(`pub static ${tables[0]!.name}: &[Option<SiteId>] = &[`));
 		const cells = dense.slice(dense.indexOf('\n') + 1, dense.indexOf('];')).split(',').map((c) => c.trim()).filter(Boolean);
 		expect(cells).toHaveLength(301);
@@ -262,14 +262,14 @@ describe('renderOptionsRs', () => {
 
 	it("exposes each site's admitted arms to the prepare walk", () => {
 		const plan = planRenderOptions(sites, kindEntries, makeSiteKindsNodeMap(sites), NO_JOINS, whitespaceText, undefined, 'rust');
-		const addresses = deriveAddressTables(sites, kindEntries, makeSiteKindsNodeMap(sites), kindIdArmType(kindEntries as never), (() => []) as never);
+		const addresses = deriveAddressTables(sites, kindEntries, makeSiteKindsNodeMap(sites), optionArmOf(kindEntries as never), (() => []) as never);
 		const source = renderOptionsRs(plan, addresses, kindEntries);
 		expect(source).toContain("pub fn allowed(site: SiteId) -> &'static [KindId] {\n    SPACING_SITES[site.index()].3\n}");
 	});
 
 	it("emits the grammar's declared indent unit into defaults(), and none when it declares none", () => {
 		const plan = planRenderOptions(sites, kindEntries, makeSiteKindsNodeMap(sites), NO_JOINS, whitespaceText, undefined, 'rust');
-		const addresses = deriveAddressTables(sites, kindEntries, makeSiteKindsNodeMap(sites), kindIdArmType(kindEntries as never), (() => []) as never);
+		const addresses = deriveAddressTables(sites, kindEntries, makeSiteKindsNodeMap(sites), optionArmOf(kindEntries as never), (() => []) as never);
 		expect(renderOptionsRs({ ...plan, indent: '  ' }, addresses, kindEntries)).toContain('        indent: "  ".to_string(),\n');
 		expect(renderOptionsRs({ ...plan, indent: '\t' }, addresses, kindEntries)).toContain('        indent: "\\t".to_string(),\n');
 		expect(renderOptionsRs(plan, addresses, kindEntries)).not.toContain('indent: "');
@@ -277,7 +277,7 @@ describe('renderOptionsRs', () => {
 
 	it('emits the whitespace table with plain text and the depth ids', () => {
 		const plan = planRenderOptions(sites, kindEntries, makeSiteKindsNodeMap(sites), NO_JOINS, whitespaceText, undefined, 'rust');
-		const addresses = deriveAddressTables(sites, kindEntries, makeSiteKindsNodeMap(sites), kindIdArmType(kindEntries as never), (() => []) as never);
+		const addresses = deriveAddressTables(sites, kindEntries, makeSiteKindsNodeMap(sites), optionArmOf(kindEntries as never), (() => []) as never);
 		const source = renderOptionsRs(plan, addresses, kindEntries);
 		expect(source).toContain('        KindId(169) => "\\n",');
 		expect(source).not.toContain('\\u{FDD2}');
@@ -293,7 +293,7 @@ describe('renderOptionsRs', () => {
 		const plan = planRenderOptions([...sites, depth('rparen', 'rparen_before'), depth('lparen', 'lparen_after')], entries, makeSiteKindsNodeMap([...sites, depth('rparen', 'rparen_before'), depth('lparen', 'lparen_after')]), NO_JOINS, whitespaceText, undefined, 'rust');
 		expect(plan.spacingSites.slice(0, 3).map((s) => s.fieldIdent)).toEqual(['lparen_before', 'lparen_after', 'rparen_before']);
 		expect(plan.depthSites).toEqual([{ kind: 'call_expression', sites: [2, 1] }]);
-		const addresses = deriveAddressTables([...sites, depth('rparen', 'rparen_before'), depth('lparen', 'lparen_after')], entries, makeSiteKindsNodeMap([...sites, depth('rparen', 'rparen_before'), depth('lparen', 'lparen_after')]), kindIdArmType(entries as never), (() => []) as never);
+		const addresses = deriveAddressTables([...sites, depth('rparen', 'rparen_before'), depth('lparen', 'lparen_after')], entries, makeSiteKindsNodeMap([...sites, depth('rparen', 'rparen_before'), depth('lparen', 'lparen_after')]), optionArmOf(entries as never), (() => []) as never);
 		expect(renderOptionsRs(plan, addresses, entries)).toContain('    ("call_expression", &[SiteId(2), SiteId(1)]),');
 	});
 });
@@ -310,7 +310,7 @@ describe('an address that names one canonical path', () => {
 			source: 'spacing'
 		}));
 		const plan = planRenderOptions(twins, kindEntries, makeSiteKindsNodeMap(twins, kindEntries as never), NO_JOINS, whitespaceText, undefined, 'rust');
-		const addresses = deriveAddressTables(twins, kindEntries, makeSiteKindsNodeMap(twins, kindEntries as never), kindIdArmType(kindEntries as never), (() => []) as never);
+		const addresses = deriveAddressTables(twins, kindEntries, makeSiteKindsNodeMap(twins, kindEntries as never), optionArmOf(kindEntries as never), (() => []) as never);
 		expect(() => renderOptionsRs(plan, addresses, kindEntries)).toThrow(/which is 2 sites/);
 	});
 });
@@ -329,7 +329,7 @@ describe('an address two positions of one kind share', () => {
 	const printed = (sites: SitePreference[]) => {
 		const nodeMap = makeSiteKindsNodeMap(sites, kindEntries as never);
 		const plan = planRenderOptions(sites, kindEntries, nodeMap, NO_JOINS, whitespaceText, undefined, 'rust');
-		const addresses = deriveAddressTables(sites, kindEntries, nodeMap, kindIdArmType(kindEntries as never), (() => []) as never);
+		const addresses = deriveAddressTables(sites, kindEntries, nodeMap, optionArmOf(kindEntries as never), (() => []) as never);
 		return () => renderOptionsRs(plan, addresses, kindEntries);
 	};
 
@@ -387,7 +387,7 @@ describe('a kind edge over a choice of tokens', () => {
 	});
 
 	it('prints the arm tables in the edge row', () => {
-		const text = renderOptionsRs(plan, deriveAddressTables(armSites, entries, makeSiteKindsNodeMap(armSites, entries), kindIdArmType(entries as never), (() => []) as never), entries);
+		const text = renderOptionsRs(plan, deriveAddressTables(armSites, entries, makeSiteKindsNodeMap(armSites, entries), optionArmOf(entries as never), (() => []) as never), entries);
 		expect(text).toMatch(/before_arms: &\[::sittir_core::options::ArmSite \{ arm: KindId\(21\), site: SiteId\(\d+\) \}, ::sittir_core::options::ArmSite \{ arm: KindId\(20\), site: SiteId\(\d+\) \}\], after_arms: &\[\]/);
 	});
 
@@ -443,7 +443,7 @@ describe('an address shared by an alias-site family', () => {
 		);
 		const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
 		const plan = planRenderOptions(sites, kindEntries, nodeMap, NO_JOINS, whitespaceText, undefined, 'rust');
-		const addresses = deriveAddressTables(sites, kindEntries, nodeMap, kindIdArmType(kindEntries), new Map());
+		const addresses = deriveAddressTables(sites, kindEntries, nodeMap, optionArmOf(kindEntries), new Map());
 		return { plan, addresses, kindEntries };
 	}
 
