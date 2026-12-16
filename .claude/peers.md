@@ -43,7 +43,7 @@ For `sittir-brainstorm`:
 
 ## Bindings
 
-A path that starts with `specs/` or `plans/` is under `docs/superpowers/`; any other path is from the repo root. Worktrees are under `scratchpad/`.
+A path that starts with `specs/` or `plans/` is under `docs/superpowers/`; any other path is from the repo root. Worktrees are under `scratchpad/`. Each peer keeps one worktree, `scratchpad/wt-<role>` (`wt-prototype`, `wt-engine-api`, `wt-design`, `wt-tooling`, `wt-implement`, `wt-docs`), and starts new work by switching branches in it, never by adding a tree (the user, 2026-12-16). A tree still named for a topic keeps its name until the peer's current work ends; it is then moved to its role's name, with nothing running in it, before the peer's next session starts there.
 
 | peer | works on | spec | plan and task | worktree · branch |
 |---|---|---|---|---|
