@@ -189,9 +189,12 @@ signal.
 
 ### The contract: loose = strict + six coercions
 
-Rule 2 (a bare scalar guessed into a keyword or enum member) is retired —
-numbering below kept stable for the open rows that cite rules 3/4/5/7 by
-number.
+Rule 2 (a bare scalar guessed into a keyword or enum member) is retired:
+an enum member is given by its kind id, which spares the caller the target
+language's spelling, and nothing looks a member up by its text at run time
+(the user, 2026-12-15: "take the enum values (kindIds) only - no runtime
+lookup"). Numbering below is kept stable for the open rows that cite rules
+3/4/5/7 by number.
 
 The loose surface never chooses a kind by looking at a value's shape. The
 slot chooses, the caller names it, or the grammar declares a default. Every
@@ -206,7 +209,7 @@ and is never re-interpreted.
 | # | input | becomes | condition (all slot-driven) |
 | --- | --- | --- | --- |
 | 1 | string | a text leaf | the slot admits leaf kinds; matched by the leaf's own pattern |
-| ~~2~~ | ~~string / number / boolean~~ | ~~a keyword or enum member~~ | **retired** — a bare scalar is never guessed into a keyword or enum member; name the kind (rule 3) instead |
+| ~~2~~ | ~~string / number / boolean~~ | ~~a keyword or enum member~~ | **retired**: an enum member is given by its kind id, never by its text. A string literal equal to the text of a member of an enum the slot admits is a type error, so `typeAnnotation('string')` does not compile and `typeAnnotation(TSKindId.StringKeyword)` builds the keyword type. The guard is generated from the enum's members and costs nothing at run time; a string held in a variable typed `string` passes it and goes through rule 1 like any other (the user, 2026-12-15: "Add the type guard") |
 | 3 | plain object | a kind's config; its options, if any, are keys of that config beside its slots, each optional | the kind is `$type:` (a kind id), else the slot's only kind, else an error |
 | 4 | array, or one bare element | a list envelope, one entry per array item (a non-array value is one entry), each coerced recursively | the slot admits one list kind, or `arm.default` names one; a `repeat` slot coerces per element. An empty array (or empty spread) at an **optional** list slot is the slot absent: no elements node is built and the presence gate renders nothing (`ir.arguments([])` and `f()` render `()`); at a **required** list slot the list factory's non-empty guard throws, naming the slot |
 | 5 | kind-identified value (node data, a `$type:` object, or a bare kind id) | wrapped by a single-slot wrapper | the slot's kind is a wrapper whose sole required slot admits the value — the same `forwarded` classification the strict factory's target overload uses; a wrapper's admitted set includes the members of any enum its slot reaches, so `returnType: TSKindId.StringKeyword` builds the `type_annotation` |
@@ -218,9 +221,9 @@ A kind's options sit flat in its own config, beside its slots, at every depth, a
 Deliberately outside the contract:
 
 - Structural inference — "this object's keys look like kind K". Retired.
-- Rule 2, bare-scalar-to-keyword/enum-member guessing. Retired: a scalar
-  names nothing about which of several candidate keywords or enum members it
-  means, so the ambiguity is the same shape as structural inference above.
+- Rule 2, a keyword or enum member chosen from a scalar's value. Retired: a
+  member is given by its kind id, so the caller never writes the target
+  language's spelling and no run-time lookup reads a member's text.
 - Wrapping a bare value through a kind whose fold holds a fixed word that
   tells it from its siblings. Rule 5's closure stops at such a kind (a folded
   fielded member, not layout, as the fold stamps it), so a bare value never

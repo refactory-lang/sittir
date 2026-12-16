@@ -1,4 +1,3 @@
-import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { storageNodeOf, type AssembledNonterminal } from '../compiler/model/node-map.ts';
 
@@ -7,44 +6,24 @@ import { innerKinds, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import { kindTypeName, pascalCase } from '../compiler/model/casing.ts';
 import { keywordPresenceKind, keywordPresenceValues, keywordPresenceIsNonEmptyRepeat } from '../compiler/model/field-storage.ts';
 import { compareOrdinal } from '../util/ordinal.ts';
+import type { BitflagEnumInput, ConstsEmitInput } from './inputs/consts-options.ts';
 
 export interface EmitConstsConfig extends InnerSideCtx {
 	grammar: string;
 }
 
-export function emitConsts(config: EmitConstsConfig): string {
+export function constsEmitInput(config: EmitConstsConfig): ConstsEmitInput {
 	const { nodeMap } = config;
-	const lines: string[] = [GENERATED_HEADER, ''];
-
-	emitTokenInteriors(lines, nodeMap);
-	emitInnerKinds(lines, config);
-	emitBitflagConstEnums(lines, nodeMap);
-
-	return lines.join('\n');
+	return {
+		interiors: [...collectInteriors(nodeMap)]
+			.sort(([a], [b]) => compareOrdinal(a, b))
+			.map(([kind, interior]) => ({ kind, regex: interior.regex, slots: interior.slots })),
+		innerKinds: [...innerKinds(config)].sort(compareOrdinal),
+		bitflags: bitflagEnumsOf(collectBitflagBindings(nodeMap))
+	};
 }
 
-function emitInnerKinds(lines: string[], ctx: InnerSideCtx): void {
-	const kinds = [...innerKinds(ctx)].sort(compareOrdinal);
-	lines.push('/** The kinds whose template renders an inner side, where an empty node of the kind holds its trivia. */');
-	lines.push(`export const INNER_SITES: ReadonlySet<string> = new Set<string>(${asciiJson(kinds)});`);
-	lines.push('');
-}
-
-function emitTokenInteriors(lines: string[], nodeMap: NodeMap): void {
-	const interiors = collectInteriors(nodeMap);
-	if (interiors.size === 0) return;
-	lines.push("import type { TokenInterior } from '@sittir/common/utils';");
-	lines.push('');
-	lines.push('/** Slot structure of every token whose lexed text carries literal affixes, flags or enums around its content. */');
-	lines.push('export const TOKEN_INTERIORS = {');
-	for (const [kind, interior] of [...interiors].sort(([a], [b]) => compareOrdinal(a, b))) {
-		lines.push(`  ${asciiJson(kind)}: ${asciiJson({ regex: interior.regex, slots: interior.slots })},`);
-	}
-	lines.push("} as const satisfies { readonly [kind: string]: TokenInterior };");
-	lines.push('');
-}
-
-interface BitflagBinding {
+export interface BitflagBinding {
 	readonly kind: string;
 	readonly field: AssembledNonterminal;
 	readonly constName: string;
@@ -52,27 +31,23 @@ interface BitflagBinding {
 	readonly nonEmptyRepeat: boolean;
 }
 
-function emitBitflagConstEnums(lines: string[], nodeMap: NodeMap): void {
-	const bindings = collectBitflagBindings(nodeMap);
-	if (bindings.length === 0) return;
-	bindings.sort((a, b) => compareOrdinal(a.constName, b.constName));
-
-	lines.push('// Bitflag enums: ordered-unique literal sets per bitflag field');
+export function bitflagEnumsOf(bindings: readonly BitflagBinding[]): BitflagEnumInput[] {
 	const seen = new Set<string>();
-	for (const b of bindings) {
-		if (seen.has(b.constName)) continue;
-		seen.add(b.constName);
-		lines.push(`/** Bitflag set for \`${b.kind}.${b.field.name}\`. */`);
-		lines.push(`export enum ${b.constName} {`);
-		if (!b.nonEmptyRepeat) {
-			lines.push('  None = 0,');
-		}
-		b.values.forEach((v, i) => {
-			lines.push(`  ${bitflagMemberName(v)} = 1 << ${i},`);
+	return [...bindings]
+		.sort((a, b) => compareOrdinal(a.constName, b.constName))
+		.flatMap((binding) => {
+			if (seen.has(binding.constName)) return [];
+			seen.add(binding.constName);
+			return [
+				{
+					name: binding.constName,
+					kind: binding.kind,
+					field: binding.field.name,
+					none: !binding.nonEmptyRepeat,
+					members: binding.values.map((value, shift) => ({ name: bitflagMemberName(value), shift }))
+				}
+			];
 		});
-		lines.push('}');
-		lines.push('');
-	}
 }
 
 function collectBitflagBindings(nodeMap: NodeMap): BitflagBinding[] {
