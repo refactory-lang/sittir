@@ -43652,7 +43652,7 @@ const readContainer440 = (node: any, carried: ((node: any, carry: any) => unknow
 	const element = accessedValues(node, 'content')[0];
 	const node_attributeItem = storedRead(node, nativeSlots[440]!.attributeItem!, 'attributeItem', '_attribute_item');
 	const held_attributes_0 = node_attributeItem;
-	return (isNode(element) && element.$type === 230) || element.$type === 439
+	return isNode(element) && (element.$type === 230 || element.$type === 439)
 		? erred(element)
 			? kept(element, { reason: 'error' }, carried)
 			: readNode(

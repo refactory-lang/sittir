@@ -61,6 +61,19 @@ export default defineConfig({
 			}
 		},
 		{
+			// The generated reader gives every arm function the same parameter
+			// list and binds every route's candidate before any test reads it, so
+			// a given arm leaves some of them unread.
+			files: ['packages/*/src/portable/project.ts'],
+			rules: {
+				'no-unused-vars': 'off',
+				'no-constant-binary-expression': 'off',
+				'no-constant-condition': 'off',
+				'unicorn/no-useless-spread': 'off',
+				'unicorn/prefer-string-starts-ends-with': 'off'
+			}
+		},
+		{
 			// Every vocabulary kind interface declares the grammar map `G` and
 			// its path `K`, and declaration merging needs the same parameters
 			// on every declaration of a kind, including ones that read neither.

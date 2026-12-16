@@ -7,7 +7,7 @@ import type { NodeModelRecord } from '@sittir/model/node-model';
 import type { PortableBuildArm, PortableBuildTable, PortableRows, PortableSeat } from '@sittir/types';
 import { resolvedModelNodes } from '../bindings/input.ts';
 import { PORTABLE_SURFACE_FILE } from '../grammars.ts';
-import type { ProjectionArm, ProjectionEmitInput, ProjectionUnwrap } from './inputs/portable-project.ts';
+import type { ProjectionEmitInput, ProjectionUnwrap } from './inputs/portable-project.ts';
 
 const distinct = <T>(items: readonly T[]): T[] => [...new Map(items.map((item) => [JSON.stringify(item), item] as const)).values()];
 

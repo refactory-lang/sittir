@@ -1069,7 +1069,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			body.push(
 				ret(
 					ternary(
-						and([call(value('isNode'), element), kindIn(dot(element, '$type'), [...new Set(container.seats.flatMap(admittedKinds))].sort((a, b) => a - b))]),
+						and([call(value('isNode'), element), paren(kindIn(dot(element, '$type'), [...new Set(container.seats.flatMap(admittedKinds))].sort((a, b) => a - b)))]),
 						ternary(call(value('erred'), element), call(value('kept'), element, reason('error'), id('carried')), (container.held.length === 0 ? call(id('read'), spellingOf(unwrapping, element), id('carried'), num(modeOf(unwrapping)), ...foldOf(unwrapping)) : call(id('readNode'), element, id('node'), t.array(...held), id('carried'), num(1)))),
 						Object.keys(container.tokens).length === 0 ? unclaimedNode : ternary(binary(spelled, '!==', element), spelled, unclaimedNode)
 					)
