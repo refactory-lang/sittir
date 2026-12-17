@@ -536,7 +536,7 @@ function emitBranchFrom(
 			: [`export function ${fn}<const I extends ${inputType}>(${inputParams(refused(refusal, numericRefusal), optionsParam)}): ${foldBuilt ?? returnType};`];
 	const spreadTarget = canDirectFactoryCall ? listSpreadTarget(node, nodeMap, kindEntries) : null;
 	const bareSlot = fromBareInput(node, nodeMap) === 'value' ? bareValueSlot(node, nodeMap) : undefined;
-	const shadowed = bareSlot !== undefined && shadowedMemberTexts(bareSlot, nodeMap).length > 0 ? `RefusedWordsAt<T.${typeName}, ${asciiJson(bareSlot.propertyName)}> | ShadowedTextsAt<T.${typeName}, ${asciiJson(bareSlot.propertyName)}>` : undefined;
+	const shadowed = bareSlot !== undefined && shadowedMemberTexts(bareSlot, nodeMap, kindEntries).length > 0 ? `RefusedWordsAt<T.${typeName}, ${asciiJson(bareSlot.propertyName)}> | ShadowedTextsAt<T.${typeName}, ${asciiJson(bareSlot.propertyName)}>` : undefined;
 	const config = foldBuilt === undefined && spelledType === undefined && refusal === undefined && numericRefusal === undefined && optionsParam === '' ? refusingParam('input', inputType, { optional: opt === '?', loose, ...(shadowed === undefined ? {} : { words: shadowed }) }) : undefined;
 	const head = `export function ${fn}`;
 	let declare = (body: readonly string[]): string[] =>

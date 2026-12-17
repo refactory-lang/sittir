@@ -6547,7 +6547,7 @@ route those literals by kind ids the parser never issues there.
 
 ### `packages/codegen/src/emitters/shared.ts::shadowedMemberTexts`
 
-The member texts of the enum arms of a slot that also admits an arm of another storage, leaving out the texts a fixed-text leaf or keyword of the grammar builds (`this`, which has its own leaf and so stays buildable as text). A bare string equal to one of them builds the other arm, an identifier for example, which renders the same text and parses back as the member. The types emitter writes them as the node's `__shadowedTexts__` table, and the coercer's declared input carries them (`RefusedWordsAt`) only for a kind whose bare slot has some; a slot holding only an enum has none, because its text resolves to the member. Nothing here is read at run time.
+The member texts of the enum arms of a slot that also admits an arm of another storage, leaving out the texts a keyword arm of the same slot spells (`as` at rust's non-special-token slot, where the keyword route builds the member) and the texts a fixed-text leaf or keyword of the grammar builds (`this`, which has its own leaf and so stays buildable as text). A bare string equal to one of them builds the other arm, an identifier for example, which renders the same text and parses back as the member. The types emitter writes them as the node's `__shadowedTexts__` table, and the coercer's declared input carries them (`RefusedWordsAt`) only for a kind whose bare slot has some; a slot holding only an enum has none, because its text resolves to the member. Nothing here is read at run time.
 
 ### `packages/codegen/src/emitters/shared.ts::wordConstructibleText`
 
@@ -14376,7 +14376,7 @@ Wraps a builder's positional items in `rejectBareText(items, '<Kind>.<propertyNa
 
 ### `packages/codegen/src/emitters/factories.ts::wordSiteOf`
 
-The words a slot refuses where text becomes its word leaf, each with the reason its refusal prints: the slot's stamped `reservedWords` as `is a reserved word`, then its `seatedKeywordTexts` as `is this slot's keyword`, which wins for a text that is both, as the keyword arm is what the parser reads there. A text that is also the text of an enum arm member of the slot adds `; pass TSKindId.<member>` to its reason, which is on the error path alone. `undefined` when the slot refuses nothing. The loose resolvers take the map as an interned `_S<n>` constant with the label `'<Kind>.<slot>'` and look the text up once when they make the word (`_wordAt`). Nothing checks a built node's text again: a word built in a looser context and moved into this slot is not refused.
+The words a slot refuses where text becomes its word leaf, each with the reason its refusal prints: the slot's stamped `reservedWords` as `is a reserved word`, then its `seatedKeywordTexts` as `is this slot's keyword`, which wins for a text that is both, as the keyword arm is what the parser reads there. `undefined` when the slot refuses nothing. The loose resolvers take the map as an interned `_S<n>` constant with the label `'<Kind>.<slot>'` and look the text up once when they make the word (`_wordAt`). Nothing checks a built node's text again: a word built in a looser context and moved into this slot is not refused.
 
 ### `packages/codegen/src/emitters/factories.ts::wordMakerOf`
 

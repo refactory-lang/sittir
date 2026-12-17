@@ -1557,7 +1557,7 @@ function emitFieldInputHints(
 	});
 	if (wordLines.length > 0) lines.push('  readonly __refusedWords__?: {', ...wordLines, '  };');
 	const shadowLines = slots.flatMap((field) => {
-		const texts = shadowedMemberTexts(field, nodeMap);
+		const texts = shadowedMemberTexts(field, nodeMap, kindEntries);
 		return texts.length === 0 ? [] : [`    readonly ${quoteKey(field.propertyName)}: ${wordUnionOf(new Map(texts.map((text) => [text, text])))};`];
 	});
 	if (shadowLines.length > 0) lines.push('  readonly __shadowedTexts__?: {', ...shadowLines, '  };');

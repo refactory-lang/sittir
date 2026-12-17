@@ -4733,9 +4733,6 @@ export interface WherePredicate {
 	readonly __refusedWords__?: {
 		readonly left: _W4;
 	};
-	readonly __shadowedTexts__?: {
-		readonly left: _W4;
-	};
 	readonly __slotHints__?: {
 		readonly left: SlotHint<NonNullable<T.WherePredicate.Config>['left']>;
 		readonly bounds: SlotHint<NonNullable<T.WherePredicate.Config>['bounds']>;
@@ -12128,23 +12125,6 @@ type _W0 =
 type _W1 =
 	| 'true'
 	| 'false'
-	| 'u8'
-	| 'i8'
-	| 'u16'
-	| 'i16'
-	| 'u32'
-	| 'i32'
-	| 'u64'
-	| 'i64'
-	| 'u128'
-	| 'i128'
-	| 'isize'
-	| 'usize'
-	| 'f32'
-	| 'f64'
-	| 'bool'
-	| 'str'
-	| 'char'
 	| '+'
 	| '-'
 	| '*'
@@ -12188,28 +12168,7 @@ type _W1 =
 	| '=>'
 	| '#'
 	| '?'
-	| "'"
-	| 'as'
-	| 'async'
-	| 'await'
-	| 'const'
-	| 'default'
-	| 'enum'
-	| 'fn'
-	| 'for'
-	| 'gen'
-	| 'if'
-	| 'impl'
-	| 'let'
-	| 'loop'
-	| 'match'
-	| 'mod'
-	| 'static'
-	| 'struct'
-	| 'trait'
-	| 'type'
-	| 'union'
-	| 'while';
+	| "'";
 type _W2 = 'self' | 'super' | 'crate';
 type _W3 = 'true' | 'false';
 type _W4 =

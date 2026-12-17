@@ -7567,7 +7567,7 @@ export interface TypePredicate {
 		readonly type: _W0;
 	};
 	readonly __shadowedTexts__?: {
-		readonly name: _W3;
+		readonly name: _W5;
 		readonly type: _W3;
 	};
 	readonly __slotHints__?: {
@@ -7710,7 +7710,7 @@ export interface TypeQuerySubscriptExpression {
 		readonly object: _W0;
 	};
 	readonly __shadowedTexts__?: {
-		readonly index: _W3;
+		readonly index: _W5;
 	};
 	readonly __slotHints__?: {
 		readonly object: SlotHint<NonNullable<T.TypeQuerySubscriptExpression.Config>['object']>;
@@ -12207,6 +12207,7 @@ type _W4 =
 	| 'unknown'
 	| 'never'
 	| 'object';
+type _W5 = 'unique symbol';
 
 // Leaf node types
 export type Import = TSKindId.Import;

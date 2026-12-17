@@ -7399,9 +7399,6 @@ export interface ArrayType {
 	readonly __refusedWords__?: {
 		readonly type: _W4;
 	};
-	readonly __shadowedTexts__?: {
-		readonly type: _W2;
-	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.ArrayType.Config>['type']>;
 		readonly rank: SlotHint<NonNullable<T.ArrayType.Config>['rank']>;
@@ -7548,9 +7545,6 @@ export interface NullableType {
 	readonly __refusedWords__?: {
 		readonly type: _W4;
 	};
-	readonly __shadowedTexts__?: {
-		readonly type: _W2;
-	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<
 			NonNullable<
@@ -7691,9 +7685,6 @@ export interface PointerType {
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W4;
-	};
-	readonly __shadowedTexts__?: {
-		readonly type: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<
@@ -7939,9 +7930,6 @@ export interface FunctionPointerParameter {
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W5;
-	};
-	readonly __shadowedTexts__?: {
-		readonly type: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly operator: SlotHint<NonNullable<T.FunctionPointerParameter.Config>['operator'], true>;
@@ -11554,7 +11542,7 @@ export interface MemberAccessExpression {
 		readonly name: _W0;
 	};
 	readonly __shadowedTexts__?: {
-		readonly expression: _W7;
+		readonly expression: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly expression: SlotHint<NonNullable<T.MemberAccessExpression.Config>['expression']>;
@@ -12830,9 +12818,6 @@ export interface PreprocIf {
 	readonly __refusedWords__?: {
 		readonly condition: _W0;
 	};
-	readonly __shadowedTexts__?: {
-		readonly condition: _W1;
-	};
 	readonly __slotHints__?: {
 		readonly condition: SlotHint<NonNullable<T.PreprocIf.Config>['condition']>;
 		readonly preprocIfText2: SlotHint<T.PreprocIfText2>;
@@ -12897,9 +12882,6 @@ export interface PreprocElif {
 	};
 	readonly __refusedWords__?: {
 		readonly condition: _W0;
-	};
-	readonly __shadowedTexts__?: {
-		readonly condition: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly condition: SlotHint<NonNullable<T.PreprocElif.Config>['condition']>;
@@ -12973,9 +12955,6 @@ export interface PreprocIfInTopLevel {
 	};
 	readonly __refusedWords__?: {
 		readonly condition: _W0;
-	};
-	readonly __shadowedTexts__?: {
-		readonly condition: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly condition: SlotHint<NonNullable<T.PreprocIfInTopLevel.Config>['condition']>;
@@ -13119,9 +13098,6 @@ export interface PreprocElifInTopLevel {
 	readonly __refusedWords__?: {
 		readonly condition: _W0;
 	};
-	readonly __shadowedTexts__?: {
-		readonly condition: _W1;
-	};
 	readonly __slotHints__?: {
 		readonly condition: SlotHint<NonNullable<T.PreprocElifInTopLevel.Config>['condition']>;
 		readonly preprocIfText2: SlotHint<T.PreprocIfText2>;
@@ -13200,7 +13176,6 @@ export interface PreprocIfInExpression {
 		readonly expression: _W0;
 	};
 	readonly __shadowedTexts__?: {
-		readonly condition: _W1;
 		readonly expression: _W1;
 	};
 	readonly __slotHints__?: {
@@ -13298,7 +13273,6 @@ export interface PreprocElifInExpression {
 		readonly expression: _W0;
 	};
 	readonly __shadowedTexts__?: {
-		readonly condition: _W1;
 		readonly expression: _W1;
 	};
 	readonly __slotHints__?: {
@@ -13353,9 +13327,6 @@ export interface PreprocIfInEnumMemberDeclaration {
 	};
 	readonly __refusedWords__?: {
 		readonly condition: _W0;
-	};
-	readonly __shadowedTexts__?: {
-		readonly condition: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly condition: SlotHint<NonNullable<T.PreprocIfInEnumMemberDeclaration.Config>['condition']>;
@@ -13422,9 +13393,6 @@ export interface PreprocElifInEnumMemberDeclaration {
 	readonly __refusedWords__?: {
 		readonly condition: _W0;
 	};
-	readonly __shadowedTexts__?: {
-		readonly condition: _W1;
-	};
 	readonly __slotHints__?: {
 		readonly condition: SlotHint<NonNullable<T.PreprocElifInEnumMemberDeclaration.Config>['condition']>;
 		readonly preprocIfText2: SlotHint<T.PreprocIfText2>;
@@ -13477,9 +13445,6 @@ export interface PreprocIfInAttributeList {
 	};
 	readonly __refusedWords__?: {
 		readonly condition: _W0;
-	};
-	readonly __shadowedTexts__?: {
-		readonly condition: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly condition: SlotHint<NonNullable<T.PreprocIfInAttributeList.Config>['condition']>;
@@ -13546,9 +13511,6 @@ export interface PreprocElifInAttributeList {
 	readonly __refusedWords__?: {
 		readonly condition: _W0;
 	};
-	readonly __shadowedTexts__?: {
-		readonly condition: _W1;
-	};
 	readonly __slotHints__?: {
 		readonly condition: SlotHint<NonNullable<T.PreprocElifInAttributeList.Config>['condition']>;
 		readonly preprocIfText2: SlotHint<T.PreprocIfText2>;
@@ -13595,9 +13557,6 @@ export interface PreprocParenthesizedExpression {
 	};
 	readonly __refusedWords__?: {
 		readonly preprocExpression: _W0;
-	};
-	readonly __shadowedTexts__?: {
-		readonly preprocExpression: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly preprocExpression: SlotHint<
@@ -13650,9 +13609,6 @@ export interface UnaryExpression {
 	};
 	readonly __refusedWords__?: {
 		readonly argument: _W0;
-	};
-	readonly __shadowedTexts__?: {
-		readonly argument: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly argument: SlotHint<
@@ -13730,10 +13686,6 @@ export interface PreprocBinaryExpression {
 	readonly __refusedWords__?: {
 		readonly left: _W0;
 		readonly right: _W0;
-	};
-	readonly __shadowedTexts__?: {
-		readonly left: _W1;
-		readonly right: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly left: SlotHint<NonNullable<T.PreprocBinaryExpression.Config>['left']>;
@@ -14544,7 +14496,7 @@ export interface CallingConventionArm {
 		)[];
 	};
 	readonly __refusedWords__?: {
-		readonly elements: _W8;
+		readonly elements: _W7;
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<
@@ -15806,27 +15758,6 @@ type _W6 =
 	| 'while'
 	| '_';
 type _W7 =
-	| 'true'
-	| 'false'
-	| 'bool'
-	| 'byte'
-	| 'char'
-	| 'decimal'
-	| 'double'
-	| 'float'
-	| 'int'
-	| 'long'
-	| 'object'
-	| 'sbyte'
-	| 'short'
-	| 'string'
-	| 'uint'
-	| 'ulong'
-	| 'ushort'
-	| 'nint'
-	| 'nuint'
-	| 'void';
-type _W8 =
 	| 'abstract'
 	| 'as'
 	| 'base'

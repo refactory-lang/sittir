@@ -71,7 +71,7 @@ import { chainReadsAsList, chainWrapExpr, wrapperChainFor, wrapperChainOfSlot, t
 import { splicedEnvelopeOf } from '../compiler/model/spliced-envelopes.ts';
 import type { CodegenEmitter } from './emitter.ts';
 import { slotKindNames, expandAndDedupeContentTypes } from '../compiler/model/slot-kinds.ts';
-import { countLeastOf, enumArmsOf, valueStorageOf, resolveFieldStorageInfo, isTextEnum } from '../compiler/model/field-storage.ts';
+import { countLeastOf, valueStorageOf, resolveFieldStorageInfo, isTextEnum } from '../compiler/model/field-storage.ts';
 import { coOptionalBranchOf, coOptionalBranchOfNode, constructorTargetKind, exclusiveArmsOf, factoryArgumentsOf, forwardedChildTarget, forwardedConstructorTarget, listSpreadTarget, restForwardTarget, type ExclusiveArms, type FieldCarryingNode } from '../compiler/model/factories.ts';
 
 export type Backend = 'objects' | 'records';
@@ -359,15 +359,8 @@ export function seatedKeywordTexts(
 }
 
 export function wordSiteOf(f: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ReadonlyMap<string, string> | undefined {
-	const members = new Map(
-		enumArmsOf(f, nodeMap).arms.flatMap((arm) => {
-			const member = arm.text === undefined ? undefined : kindEntries.find((entry) => entry.id === arm.id)?.member;
-			return member === undefined ? [] : [[arm.text, member] as const];
-		})
-	);
-	const reason = (text: string, why: string): string => (members.has(text) ? `${why}; pass TSKindId.${members.get(text)}` : why);
-	const refused = new Map<string, string>((f.reservedWords ?? []).map((text) => [text, reason(text, 'is a reserved word')]));
-	for (const text of seatedKeywordTexts(f, nodeMap, kindEntries)) refused.set(text, reason(text, "is this slot's keyword"));
+	const refused = new Map<string, string>((f.reservedWords ?? []).map((text) => [text, 'is a reserved word']));
+	for (const text of seatedKeywordTexts(f, nodeMap, kindEntries)) refused.set(text, "is this slot's keyword");
 	return refused.size === 0 ? undefined : refused;
 }
 

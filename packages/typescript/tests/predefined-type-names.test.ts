@@ -33,9 +33,9 @@ describe.each(['arena', 'object'] as const)('a predefined type at a type slot, %
 		expect(kindOf(built.type())).toBe(e.kinds.Identifier);
 	});
 
-	it('refuses the reserved word void as text, naming the kind id that builds it', async () => {
+	it('refuses the reserved word void as text', async () => {
 		using e = await createEngine(typescript, { nodeStorage });
-		expect(() => e.build.typeAnnotation('void' as never)).toThrow(/'void' is a reserved word.*TSKindId\.VoidKeyword/);
+		expect(() => e.build.typeAnnotation('void' as never)).toThrow(/'void' is a reserved word/);
 	});
 
 	it('builds a name that only looks like a predefined type as an identifier type', async () => {

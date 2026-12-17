@@ -148,6 +148,7 @@ export interface EnumArms {
 	readonly arms: readonly EnumArm[];
 	readonly texts: readonly string[];
 	readonly memberTexts: readonly string[];
+	readonly keywordTexts: readonly string[];
 	readonly sawNodeArm: boolean;
 	readonly verbatim: boolean;
 	readonly ownSymbolIds: readonly number[];
@@ -173,6 +174,7 @@ export function enumArmsOf(field: AssembledNonterminal, nodeMap: NodeMap): EnumA
 	const arms: EnumArm[] = [];
 	const texts: string[] = [];
 	const memberTexts: string[] = [];
+	const keywordTexts: string[] = [];
 	const seenKinds = new Set<string>();
 	const seenTexts = new Set<string>();
 	const visitedSupertypes = new Set<string>();
@@ -186,6 +188,7 @@ export function enumArmsOf(field: AssembledNonterminal, nodeMap: NodeMap): EnumA
 			arms.push({ kind, id, text: spelled });
 		}
 		if (member && spelled !== undefined && !memberTexts.includes(text)) memberTexts.push(text);
+		if (!member && spelled !== undefined && !keywordTexts.includes(text)) keywordTexts.push(text);
 		if (spelled !== undefined && !seenTexts.has(text)) {
 			seenTexts.add(text);
 			texts.push(text);
@@ -271,7 +274,7 @@ export function enumArmsOf(field: AssembledNonterminal, nodeMap: NodeMap): EnumA
 			texts.push(value.value);
 		}
 	}
-	return { arms, texts, memberTexts, sawNodeArm, verbatim, ownSymbolIds };
+	return { arms, texts, memberTexts, keywordTexts, sawNodeArm, verbatim, ownSymbolIds };
 }
 
 function classifyFieldStorageInfo(

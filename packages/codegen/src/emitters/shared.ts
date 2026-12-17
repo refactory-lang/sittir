@@ -304,11 +304,12 @@ function keywordBranchTexts(nodeMap: NodeMap): ReadonlySet<string> {
 	return texts;
 }
 
-export function shadowedMemberTexts(field: AssembledNonterminal, nodeMap: NodeMap): readonly string[] {
-	const { memberTexts, sawNodeArm } = enumArmsOf(field, nodeMap);
+export function shadowedMemberTexts(field: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly string[] {
+	const { memberTexts, keywordTexts, sawNodeArm } = enumArmsOf(field, nodeMap);
 	if (!sawNodeArm) return [];
 	const branches = keywordBranchTexts(nodeMap);
-	return memberTexts.filter((text) => !branches.has(text));
+	const keywordRoutes = new Set(kindEnumSpelledEntries(field, nodeMap, kindEntries).filter((entry) => entry.keyword).map((entry) => entry.text));
+	return memberTexts.filter((text) => !branches.has(text) && !keywordTexts.includes(text) && !keywordRoutes.has(text));
 }
 
 export function stringConstructibleTexts(kind: string, nodeMap: NodeMap): string[] {
