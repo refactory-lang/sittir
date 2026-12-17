@@ -4,8 +4,8 @@ import { tmpdir } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ensureWasmToolchain, runTreeSitterCli, treeSitterToolchain } from './tree-sitter-cli.ts';
-import { UPSTREAM_GENERATION_CONFLICTS, sittirDirOf } from '../grammars.ts';
-import { BASE_ENTRY, UPSTREAM_WASM, upstreamPackage, type GrammarName } from '@sittir/model/grammars';
+import { UPSTREAM_GENERATION_CONFLICTS, sittirDirOf, upstreamWasmOf } from '../grammars.ts';
+import { BASE_ENTRY, upstreamPackage, type GrammarName } from '@sittir/model/grammars';
 import { sha256 } from '../util/content-hash.ts';
 import { namedFrom, type PathFlavor } from '../util/files.ts';
 import { parserSourceFiles, quotedIncludesOf } from './parser-sources.ts';
@@ -114,7 +114,7 @@ export function buildUpstreamWasm(grammarDir: string, out: string): string {
 
 export function ensureUpstreamWasm(grammarDir: string): { readonly wasmPath: string; readonly built: boolean } {
 	const sittirDir = sittirDirOf({ dir: grammarDir });
-	const wasmPath = join(sittirDir, UPSTREAM_WASM);
+	const wasmPath = upstreamWasmOf({ dir: grammarDir });
 	const recorded = readUpstreamRecord(sittirDir)?.key;
 	ensureWasmToolchain();
 	const toolchain = treeSitterToolchain();

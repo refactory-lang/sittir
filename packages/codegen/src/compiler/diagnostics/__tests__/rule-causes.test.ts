@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { hiddenTerminalNonliteralDiagnostics, unexpectableExpectEntries } from '../grammar-diagnostics.ts';
 import { blockedRecords } from '@sittir/model/grammar-diagnostics';
 import type { RawGrammar } from '../../types.ts';
@@ -8,6 +8,8 @@ import type { StageDiagnosis } from '../../stage.ts';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import type { RuleCauseDeclaration } from '../../../dsl/primitives/rule-cause.ts';
 import { compileWordMatcher } from '../../../util/word-matcher.ts';
+import { languageAt, treeParser, type TreeParser } from '../../../engine-loader.ts';
+import { builtUpstreamWasmOf, grammarPackage } from '../../../grammars.ts';
 
 function enriched(partial: Partial<StageDiagnosis>): StageDiagnosis {
 	return { ruleNames: new Set(), externalNames: new Set(), diagnostics: [], ...partial };
@@ -36,7 +38,7 @@ function diagnose(input: {
 	inline?: readonly string[];
 	authoredRules?: Record<string, unknown>;
 	authoredWords?: Words;
-	dynamicPrecedence?: { readonly upstream: Record<string, number[]>; readonly landed: Record<string, number[]> };
+	upstreamParser?: TreeParser;
 }): GrammarDiagnostic[] {
 	return diagnoseRuleCauses({
 		grammar: 'synth',
@@ -45,19 +47,6 @@ function diagnose(input: {
 			undeclaredRules: input.undeclaredRules,
 			reservedCauses: input.reservedCauses,
 			undeclaredReserved: input.undeclaredReserved,
-			...(input.dynamicPrecedence === undefined
-				? {}
-				: {
-						derivationRecords: {
-							upstreamConflicts: [],
-							sourceEdges: {},
-							resolutions: [],
-							boundResolutions: [],
-							conflictsAuthored: false,
-							upstreamDynamicPrecedence: input.dynamicPrecedence.upstream,
-							dynamicPrecedence: input.dynamicPrecedence.landed
-						}
-					}),
 			renderAs:
 				input.renderAs === undefined
 					? undefined
@@ -72,7 +61,8 @@ function diagnose(input: {
 		authored:
 			input.authoredRules === undefined
 				? undefined
-				: { rules: input.authoredRules as never, word: input.authoredWords?.word, wordMatcher: compileWordMatcher(input.authoredWords?.word, input.authoredRules as never), reserved: input.authoredWords?.reserved as never }
+				: { rules: input.authoredRules as never, word: input.authoredWords?.word, wordMatcher: compileWordMatcher(input.authoredWords?.word, input.authoredRules as never), reserved: input.authoredWords?.reserved as never },
+		...(input.upstreamParser === undefined ? {} : { upstreamParser: input.upstreamParser })
 	});
 }
 interface Words {
@@ -388,26 +378,6 @@ describe('a rule reauthored because upstream reads valid syntax as another rule'
 		expect(check({ form: ['*', { symbol: 'identifier' }], read: 'subscript' })).toEqual([]);
 	});
 
-	it('gives a rejected-syntax witness whose form the upstream rule derives its own code, apart from other mismatches', () => {
-		const ds = diagnose({
-			ruleCauses: {
-				splat_type: {
-					kind: 'reauthored',
-					causes: [{ cause: 'rejects-valid-syntax', witnesses: [{ text: 'x: *y', kind: 'splat_type', form: ['*', { symbol: 'identifier' }] } as never] }]
-				}
-			},
-			enriched: enriched({ ruleNames }),
-			upstreamRules
-		});
-		expect(codesOf(ds)).toEqual(['rule-cause-witness-derived:splat_type']);
-		expect(ds[0]!.message).toContain("upstream 'splat_type' already derives the witness form");
-	});
-
-	it('lets a grammar floor a derived rejected-syntax witness, which a parse can overturn, but no other mismatch', () => {
-		expect(unexpectableExpectEntries('synth', { 'rule-cause-witness-derived': ['splat_type'] })).toEqual([]);
-		expect(codesOf(unexpectableExpectEntries('synth', { 'rule-cause-mismatch': ['splat_type'] }))).toEqual(['expect-diagnostics-invalid:undefined']);
-	});
-
 	it('is a mismatch when the witness names no read, its own kind, or a rule upstream does not declare', () => {
 		for (const [read, message] of [
 			[undefined, 'names no kind upstream reads it as'],
@@ -421,78 +391,45 @@ describe('a rule reauthored because upstream reads valid syntax as another rule'
 	});
 });
 
-describe('a rejected-syntax witness whose form upstream refuses by precedence alone', () => {
+describe("a rejected-syntax witness, judged by upstream's parser", () => {
 	const sym = (name: string) => ({ type: 'SYMBOL', name });
-	const seq = (...members: unknown[]) => ({ type: 'SEQ', members });
-	const field = (name: string, content: unknown) => ({ type: 'FIELD', name, content, annotations: { fieldSource: 'override' } });
-	const upstreamRules = { generic_type: seq(sym('identifier'), sym('type_parameter')) };
-	const ruleNames = new Set(Object.keys(upstreamRules));
-	const withFields = seq(field('name', sym('identifier')), field('type_parameter', sym('type_parameter')));
-	const judged = (authored: unknown, dynamicPrecedence?: { upstream: Record<string, number[]>; landed: Record<string, number[]> }) =>
+	const upstreamRules = {
+		member_expression: { type: 'SEQ', members: [sym('expression'), sym('optional_chain'), sym('identifier')] },
+		expression: sym('identifier'),
+		optional_chain: { type: 'STRING', value: '?.' },
+		identifier: { type: 'PATTERN', value: '[a-z]+' }
+	};
+	const form = [{ symbol: 'expression' }, { symbol: 'optional_chain' }, { symbol: 'identifier' }];
+	let typescriptParser: TreeParser;
+	beforeAll(async () => {
+		typescriptParser = treeParser(await languageAt(builtUpstreamWasmOf(grammarPackage('typescript'))));
+	});
+	afterAll(() => typescriptParser[Symbol.dispose]());
+	const judged = (text: string, parser: TreeParser | undefined) =>
 		diagnose({
-			ruleCauses: {
-				generic_type: {
-					kind: 'reauthored',
-					causes: [
-						{
-							cause: 'rejects-valid-syntax',
-							witnesses: [{ text: 'x: A[int][str]', kind: 'generic_type', form: [{ symbol: 'identifier' }, { symbol: 'type_parameter' }] } as never]
-						}
-					]
-				}
-			},
-			enriched: enriched({ ruleNames }),
+			ruleCauses: { member_expression: { kind: 'reauthored', causes: [{ cause: 'rejects-valid-syntax', witnesses: [{ text, kind: 'member_expression', form } as never] }] } },
+			enriched: enriched({ ruleNames: new Set(Object.keys(upstreamRules)) }),
 			upstreamRules,
-			authoredRules: { generic_type: authored },
-			...(dynamicPrecedence === undefined ? {} : { dynamicPrecedence })
+			authoredRules: upstreamRules,
+			upstreamParser: parser
 		});
 
-	it("admits python's generic_type: upstream's static precedence made dynamic, beneath the fields its edits add", () => {
-		expect(judged(withFields, { upstream: {}, landed: { generic_type: [1] } })).toEqual([]);
+	it("holds a witness upstream's parser reads with an error, though upstream's rules derive its form", () => {
+		expect(judged('a?.for;', typescriptParser)).toEqual([]);
 	});
 
-	it("refuses a rule that keeps upstream's own dynamic precedence and differs by a field", () => {
-		const ds = judged(seq(field('name', sym('identifier')), sym('type_parameter')), { upstream: { generic_type: [1] }, landed: { generic_type: [1] } });
-		expect(codesOf(ds)).toEqual(['rule-cause-witness-derived:generic_type']);
-		expect(ds[0]!.message).toContain("upstream 'generic_type' already derives the witness form");
+	it("refuses a witness upstream's parser reads without an error", () => {
+		const ds = judged('a?.b;', typescriptParser);
+		expect(codesOf(ds)).toEqual(['rule-cause-mismatch:member_expression']);
+		expect(ds[0]!.message).toContain("upstream's parser reads its text without an error");
 	});
 
-	it('refuses a rule that changes its dynamic precedence and anything beside fields', () => {
-		const changed = seq(field('name', sym('identifier')), sym('type_parameter'), { type: 'OPTIONAL', content: sym('identifier') });
-		expect(codesOf(judged(changed, { upstream: {}, landed: { generic_type: [1] } }))).toEqual(['rule-cause-witness-derived:generic_type']);
+	it('cannot judge a witness without an upstream parser', () => {
+		expect(() => judged('a?.for;', undefined)).toThrow(/upstream parser/);
 	});
 
-	it('refuses the form where the authored body is upstream unchanged', () => {
-		expect(codesOf(judged(upstreamRules.generic_type, { upstream: {}, landed: {} }))).toEqual(['rule-cause-witness-derived:generic_type']);
-	});
-
-	it('refuses the form when the grammar carries no dynamic precedences to compare, rather than read upstream as having none', () => {
-		expect(codesOf(judged(withFields))).toEqual(['rule-cause-witness-derived:generic_type']);
-	});
-
-	it.each([
-		['a reserved wrapper', { type: 'RESERVED', context_name: 'strict', content: sym('identifier') }],
-		['a reserved word set on the symbol', { ...sym('identifier'), reservedWordsets: ['strict'] }]
-	])('refuses a rule that changes its dynamic precedence and adds %s', (_, name) => {
-		const reservedName = seq(field('name', name), field('type_parameter', sym('type_parameter')));
-		expect(codesOf(judged(reservedName, { upstream: {}, landed: { generic_type: [1] } }))).toEqual(['rule-cause-witness-derived:generic_type']);
-	});
-
-	it('refuses a derivable witness of another rule, which a precedence change on the reauthored rule does not explain', () => {
-		const rules = { ...upstreamRules, type_name: sym('identifier') };
-		const ds = diagnose({
-			ruleCauses: {
-				generic_type: {
-					kind: 'reauthored',
-					causes: [{ cause: 'rejects-valid-syntax', witnesses: [{ text: 'x', kind: 'type_name', form: [{ symbol: 'identifier' }] } as never] }]
-				}
-			},
-			enriched: enriched({ ruleNames: new Set(Object.keys(rules)) }),
-			upstreamRules: rules,
-			authoredRules: { generic_type: withFields },
-			dynamicPrecedence: { upstream: {}, landed: { generic_type: [1] } }
-		});
-		expect(codesOf(ds)).toEqual(['rule-cause-witness-derived:generic_type']);
+	it('gives a grammar no floor for a witness the parse refuses', () => {
+		expect(codesOf(unexpectableExpectEntries('synth', { 'rule-cause-mismatch': ['member_expression'] }))).toEqual(['expect-diagnostics-invalid:undefined']);
 	});
 });
 

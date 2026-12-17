@@ -141,14 +141,13 @@ describe('reauthoring grammar witnesses', () => {
 			expect(await misreadFacts(grammar, text, kind, read!, symbols)).toEqual(MISREAD_HOLDS);
 			return;
 		}
-		const { kinds, hasError, holds } = await upstreamParse(grammar, text, symbols);
 		if (cause === 'rejects-valid-syntax') {
-			expect(hasError).toBe(true);
 			using parser = treeParser(await ourLanguageOf(grammar));
 			using tree = parser.parse(text);
 			expect(tree.root.hasError).toBe(false);
 			return;
 		}
+		const { kinds, hasError, holds } = await upstreamParse(grammar, text, symbols);
 		expect(hasError).toBe(false);
 		expect(holds(kind)).toBe(true);
 		if (cause === 'accepts-other-kind') expect(kinds.has(rule)).toBe(false);
