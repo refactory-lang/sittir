@@ -1,6 +1,5 @@
 import { regexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
-import { compareOrdinal } from '../util/ordinal.ts';
 import type { AssembledAlias } from '../compiler/model/node-map.ts';
 import { findOwnKindEntry } from '@sittir/model/symbol-table';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
@@ -25,9 +24,9 @@ type BranchLikeForFrom = AuthoredCompound | AssembledAlias<AuthoredCompound>;
 type FormChildForFrom = AuthoredCompound;
 
 import { endsAChain, wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
-import { finalSeatOf, DELIMITER_IMPORT, withEmptyOverload, declaredOverload, refuseUndeclared, refusingParam, seatFunction, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, stringConstructibleTexts, wordConstructibleText, isAuthoredCompound, pruneUnusedImports, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, keywordAliasContent, fixedTextEntryOf, type LeadingOptions } from './shared.ts';
+import { finalSeatOf, DELIMITER_IMPORT, shadowedMemberTexts, withEmptyOverload, declaredOverload, refuseUndeclared, refusingParam, seatFunction, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, stringConstructibleTexts, wordConstructibleText, isAuthoredCompound, pruneUnusedImports, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, keywordAliasContent, fixedTextEntryOf, type LeadingOptions } from './shared.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
-import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
+import { bareValueSlot, fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
 import { classifyFactoryShape, resolveSingleFieldFactorySlot, lexedContentSlot, classifyFromEmission } from '../compiler/model/shared.ts';
 import { admitStatement, fieldElementType, childElementType, looseFoldBuiltType, kindEnumMemberDiscriminants, keywordArmTextMapExpr, separatedListSurface, spellingTypeOf, listOptionKeys, leadingOptionsSplit, spellingKeysOf, slotStorageCoercion, splicedEnvelopeKindExprs, storageCallExpr, hoistedListKind, isListKind, wordMakerOf, wordSiteOf } from './factories.ts';
@@ -160,7 +159,7 @@ const ARGS_HELPER = [
 ].join('\n');
 
 const TYPES_IMPORT_ALWAYS = 'AnyUntypedNode';
-const TYPES_IMPORT_OPTIONAL = ['Admit', 'LooseValue', 'NonEmptyArray', 'NumericInput', 'PlainBuilders', 'RefuseUndeclared', 'RefusingInput', 'WidenSlots', 'SiblingLeadRefusal', 'CoercedSpelling', 'WithSpelling', 'SupertypeSurface', 'FoldRead', 'FoldItems', 'FoldGiven', 'FoldBuilt'] as const;
+const TYPES_IMPORT_OPTIONAL = ['Admit', 'LooseValue', 'RefusedWordsAt', 'NonEmptyArray', 'NumericInput', 'PlainBuilders', 'RefuseUndeclared', 'RefusingInput', 'WidenSlots', 'SiblingLeadRefusal', 'CoercedSpelling', 'WithSpelling', 'SupertypeSurface', 'FoldRead', 'FoldItems', 'FoldGiven', 'FoldBuilt'] as const;
 
 function emitFromFieldInputType(lines: string[]): void {
 	lines.push('/** Runtime-narrowed field input bag for generated from() helpers. */');
@@ -536,7 +535,9 @@ function emitBranchFrom(
 				]
 			: [`export function ${fn}<const I extends ${inputType}>(${inputParams(refused(refusal, numericRefusal), optionsParam)}): ${foldBuilt ?? returnType};`];
 	const spreadTarget = canDirectFactoryCall ? listSpreadTarget(node, nodeMap, kindEntries) : null;
-	const config = foldBuilt === undefined && spelledType === undefined && refusal === undefined && numericRefusal === undefined && optionsParam === '' ? refusingParam('input', inputType, { optional: opt === '?', loose }) : undefined;
+	const bareSlot = fromBareInput(node, nodeMap) === 'value' ? bareValueSlot(node, nodeMap) : undefined;
+	const shadowed = bareSlot !== undefined && shadowedMemberTexts(bareSlot, nodeMap).length > 0 ? `RefusedWordsAt<T.${typeName}, ${asciiJson(bareSlot.propertyName)}>` : undefined;
+	const config = foldBuilt === undefined && spelledType === undefined && refusal === undefined && numericRefusal === undefined && optionsParam === '' ? refusingParam('input', inputType, { optional: opt === '?', loose, ...(shadowed === undefined ? {} : { words: shadowed }) }) : undefined;
 	const head = `export function ${fn}`;
 	let declare = (body: readonly string[]): string[] =>
 		config === undefined
@@ -1420,7 +1421,7 @@ function emitBareRoutingTables(
 	lines: string[],
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[]
-): boolean {
+): void {
 	const idOf = (kind: string): number | undefined => findKindEntry(kindEntries, kind)?.id;
 	const idStored: number[] = [];
 	for (const [kind, node] of nodeMap.nodes) {
@@ -1429,12 +1430,10 @@ function emitBareRoutingTables(
 		if (id !== undefined) idStored.push(id);
 	}
 	const enumsOfMember = new Map<number, string[]>();
-	const membersByText = new Map<string, [enumKind: string, kindId: number][]>();
 	for (const [kind, node] of nodeMap.nodes) {
 		const nodeStorage = storageNodeOf(node);
 		if (!(nodeStorage instanceof AssembledEnum)) continue;
 		for (const id of nodeStorage.resolvedKindIds) enumsOfMember.set(id, [...(enumsOfMember.get(id) ?? []), kind]);
-		for (const { text, kindId } of nodeStorage.members) membersByText.set(text, [...(membersByText.get(text) ?? []), [kind, kindId]]);
 	}
 	const accepts: [string, number[]][] = [];
 	for (const [kind, node] of nodeMap.nodes) {
@@ -1456,12 +1455,6 @@ function emitBareRoutingTables(
 	for (const [id, kinds] of [...enumsOfMember].sort((a, b) => a[0] - b[0]))
 		lines.push(`  ${id}: ${asciiJson(kinds)},`);
 	lines.push('};');
-	if (membersByText.size === 0) return false;
-	lines.push('const _ENUM_MEMBER_BY_TEXT: ReadonlyMap<string, readonly (readonly [enumKind: string, kindId: number])[]> = new Map([');
-	for (const [text, members] of [...membersByText].sort(([a], [b]) => compareOrdinal(a, b)))
-		lines.push(`  [${asciiJson(text)}, ${asciiJson(members)}],`);
-	lines.push(']);');
-	return true;
 }
 
 const UNRESOLVED_VALUE = 'typeof v === "object" || typeof v === "number" || typeof v === "bigint" || typeof v === "boolean"';
@@ -1473,7 +1466,7 @@ function emitScalarFallthrough(lines: string[]): void {
 	lines.push('  }');
 }
 
-function emitResolveOneHelper(lines: string[], resolvesScalars: boolean, enumTexts: boolean): void {
+function emitResolveOneHelper(lines: string[], resolvesScalars: boolean): void {
 	lines.push('function _resolveOne<T>(');
 	lines.push('  v: _LooseFieldInput,');
 	lines.push('  leafKinds: readonly string[],');
@@ -1508,10 +1501,6 @@ function emitResolveOneHelper(lines: string[], resolvesScalars: boolean, enumTex
 	lines.push('  }');
 	if (resolvesScalars) emitScalarFallthrough(lines);
 	lines.push('  if (typeof v === "string") {');
-	if (enumTexts) {
-		lines.push('    const member = _ENUM_MEMBER_BY_TEXT.get(v)?.find(([enumKind]) => leafKinds.includes(enumKind));');
-		lines.push('    if (member !== undefined) return member[1] as Admit<T>;');
-	}
 	lines.push('    const leaf = _resolveBareText(v, [...leafKinds, ...branchKinds], refused, where);');
 	lines.push('    if (leaf !== undefined) return leaf as Admit<T>;');
 	lines.push(
@@ -1896,10 +1885,10 @@ function emitResolverHelpers(
 	for (const [id, k] of byKeywordKindId) lines.push(`  [${id}]: ${asciiJson(k)},`);
 	lines.push('};');
 	lines.push(`const _STRING_CAPABLE_BRANCHES: ReadonlySet<string> = new Set(${asciiJson(stringCapable)});`);
-	const enumTexts = emitBareRoutingTables(lines, nodeMap, kindEntries);
+	emitBareRoutingTables(lines, nodeMap, kindEntries);
 	lines.push('');
 
-	emitResolveOneHelper(lines, scalar.resolves, enumTexts);
+	emitResolveOneHelper(lines, scalar.resolves);
 
 	lines.push('function _resolveMany<T>(');
 	lines.push('  v: _LooseFieldInput,');

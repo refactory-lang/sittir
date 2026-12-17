@@ -226,18 +226,6 @@ const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {
 	4: ['quantifier', 'predicate_type'],
 	19: ['predicate_type']
 };
-const _ENUM_MEMBER_BY_TEXT: ReadonlyMap<string, readonly (readonly [enumKind: string, kindId: number])[]> = new Map([
-	['!', [['predicate_type', 19]]],
-	['*', [['quantifier', 2]]],
-	['+', [['quantifier', 3]]],
-	[
-		'?',
-		[
-			['quantifier', 4],
-			['predicate_type', 4]
-		]
-	]
-]);
 
 function _resolveOne<T>(
 	v: _LooseFieldInput,
@@ -269,8 +257,6 @@ function _resolveOne<T>(
 		}
 	}
 	if (typeof v === 'string') {
-		const member = _ENUM_MEMBER_BY_TEXT.get(v)?.find(([enumKind]) => leafKinds.includes(enumKind));
-		if (member !== undefined) return member[1] as Admit<T>;
 		const leaf = _resolveBareText(v, [...leafKinds, ...branchKinds], refused, where);
 		if (leaf !== undefined) return leaf as Admit<T>;
 		if (branchKinds.length === 0 && leafKinds.length === 1) return _resolveOneLeaf<T>(v, leafKinds[0]!, refused, where);

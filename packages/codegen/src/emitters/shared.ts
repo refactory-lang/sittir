@@ -286,6 +286,31 @@ export function kindEnumAltIdPairs(
 	return out;
 }
 
+const branchTextsCache = new WeakMap<NodeMap, ReadonlySet<string>>();
+
+function keywordBranchTexts(nodeMap: NodeMap): ReadonlySet<string> {
+	let texts = branchTextsCache.get(nodeMap);
+	if (texts === undefined) {
+		texts = new Set(
+			[...nodeMap.nodes.values()].flatMap((node) => {
+				if (node.rawFactoryName === undefined) return [];
+				const storage = storageNodeOf(node);
+				const text = storage instanceof AssembledKeyword ? storage.text : isAuthoredCompound(node) ? wordConstructibleText(node, nodeMap) : undefined;
+				return text === undefined ? [] : [text];
+			})
+		);
+		branchTextsCache.set(nodeMap, texts);
+	}
+	return texts;
+}
+
+export function shadowedMemberTexts(field: AssembledNonterminal, nodeMap: NodeMap): readonly string[] {
+	const { memberTexts, sawNodeArm } = enumArmsOf(field, nodeMap);
+	if (!sawNodeArm) return [];
+	const branches = keywordBranchTexts(nodeMap);
+	return memberTexts.filter((text) => !branches.has(text));
+}
+
 export function stringConstructibleTexts(kind: string, nodeMap: NodeMap): string[] {
 	const node = nodeMap.nodes.get(kind);
 	if (node === undefined) return [];
@@ -882,7 +907,7 @@ export interface RefusingParams {
 	readonly params: string;
 	readonly optionsParam?: true;
 	readonly valueForm?: true;
-	readonly seat?: { readonly generic: SeatGeneric; readonly declared: string; readonly signed: boolean; readonly numeric?: string; readonly branch?: string };
+	readonly seat?: { readonly generic: SeatGeneric; readonly declared: string; readonly signed: boolean; readonly numeric?: string; readonly branch?: string; readonly words?: string };
 }
 
 export function plainParams(params: string): RefusingParams {
@@ -896,7 +921,7 @@ export function refusingTypeParam(rest: boolean): string {
 export function refusingParam(
 	label: string,
 	type: string,
-	shape: { readonly optional?: boolean; readonly rest?: boolean; readonly loose?: LooseRefusal; readonly numeric?: string; readonly declared?: string } = {}
+	shape: { readonly optional?: boolean; readonly rest?: boolean; readonly loose?: LooseRefusal; readonly numeric?: string; readonly declared?: string; readonly words?: string } = {}
 ): RefusingParams {
 	const typeParam = refusingTypeParam(shape.rest === true);
 	const refusal = refuseUndeclared(typeParam, shape.loose === undefined ? shape.declared : type, shape.loose);
@@ -908,7 +933,7 @@ export function refusingParam(
 			: shape.optional
 				? `...${label}: [${label}?: ${typeParam}] & ${refusal}`
 				: `${label}: ${typeParam} & ${refusal}`,
-		...(shape.loose === undefined ? {} : { seat: { generic, declared: type, signed: shape.loose.signed, ...(shape.numeric === undefined ? {} : { numeric: shape.numeric }) } })
+		...(shape.loose === undefined ? {} : { seat: { generic, declared: type, signed: shape.loose.signed, ...(shape.numeric === undefined ? {} : { numeric: shape.numeric }), ...(shape.words === undefined ? {} : { words: shape.words }) } })
 	};
 }
 
@@ -956,7 +981,7 @@ function seatRefusalArgs(seat: ParamSeat, padded: boolean): string {
 }
 
 function seatOverloads(head: string, seat: ParamSeat, returnType: string): string[] {
-	const input = (typeParam: string): string => `RefusingInput<${typeParam}, ${seat.declared}${seatRefusalArgs(seat, false)}>`;
+	const input = (typeParam: string): string => `RefusingInput<${typeParam}, ${seat.declared}${seat.words === undefined ? '' : ` | ${seat.words}`}${seatRefusalArgs(seat, false)}>`;
 	if (seat.generic === 'Seat') return [`${head}<const A extends ${seat.declared}>(...args: ${input('A')}): ${returnType};`];
 	if (seat.generic === 'ConfigSeat') return [`${head}<const I extends ${seat.declared}>(input: ${input('I')}): ${returnType};`];
 	return [`${head}<const I extends ${seat.declared} | undefined>(input: ${input('I')}): ${returnType};`, `${head}(input?: undefined): ${returnType};`];

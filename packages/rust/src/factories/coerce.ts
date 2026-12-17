@@ -10,6 +10,7 @@ import { Delimiter } from '@sittir/common/utils';
 import type {
 	AnyUntypedNode,
 	Admit,
+	RefusedWordsAt,
 	NonEmptyArray,
 	NumericInput,
 	PlainBuilders,
@@ -804,115 +805,6 @@ const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {
 	139: ['_token_keywords'],
 	140: ['_token_keywords']
 };
-const _ENUM_MEMBER_BY_TEXT: ReadonlyMap<string, readonly (readonly [enumKind: string, kindId: number])[]> = new Map([
-	['!', [['token_tree_punctuation', 30]]],
-	['!=', [['token_tree_punctuation', 82]]],
-	['#', [['token_tree_punctuation', 27]]],
-	['%', [['token_tree_punctuation', 88]]],
-	['%=', [['token_tree_punctuation', 93]]],
-	['&', [['token_tree_punctuation', 55]]],
-	['&&', [['token_tree_punctuation', 77]]],
-	['&=', [['token_tree_punctuation', 94]]],
-	["'", [['_token_keywords', 50]]],
-	['*', [['token_tree_punctuation', 9]]],
-	['*=', [['token_tree_punctuation', 91]]],
-	['+', [['token_tree_punctuation', 8]]],
-	['+=', [['token_tree_punctuation', 89]]],
-	[',', [['token_tree_punctuation', 134]]],
-	['-', [['token_tree_punctuation', 76]]],
-	['-=', [['token_tree_punctuation', 90]]],
-	['->', [['token_tree_punctuation', 135]]],
-	['.', [['token_tree_punctuation', 110]]],
-	['..', [['token_tree_punctuation', 101]]],
-	['...', [['token_tree_punctuation', 49]]],
-	['..=', [['token_tree_punctuation', 137]]],
-	['/', [['token_tree_punctuation', 87]]],
-	['/=', [['token_tree_punctuation', 92]]],
-	[':', [['token_tree_punctuation', 4]]],
-	['::', [['token_tree_punctuation', 47]]],
-	[';', [['token_tree_punctuation', 2]]],
-	['<', [['token_tree_punctuation', 43]]],
-	['<<', [['token_tree_punctuation', 85]]],
-	['<<=', [['token_tree_punctuation', 97]]],
-	['<=', [['token_tree_punctuation', 83]]],
-	['=', [['token_tree_punctuation', 38]]],
-	['==', [['token_tree_punctuation', 81]]],
-	['=>', [['token_tree_punctuation', 3]]],
-	['>', [['token_tree_punctuation', 44]]],
-	['>=', [['token_tree_punctuation', 84]]],
-	['>>', [['token_tree_punctuation', 86]]],
-	['>>=', [['token_tree_punctuation', 98]]],
-	['?', [['token_tree_punctuation', 10]]],
-	['@', [['token_tree_punctuation', 116]]],
-	['^', [['token_tree_punctuation', 80]]],
-	['^=', [['token_tree_punctuation', 96]]],
-	['_', [['token_tree_punctuation', 136]]],
-	['as', [['_token_keywords', 48]]],
-	['async', [['_token_keywords', 113]]],
-	['await', [['_token_keywords', 111]]],
-	['block', [['fragment_specifier', 12]]],
-	['bool', [['primitive_type', 73]]],
-	['break', [['_token_keywords', 108]]],
-	['char', [['primitive_type', 75]]],
-	['const', [['_token_keywords', 36]]],
-	['continue', [['_token_keywords', 109]]],
-	['default', [['_token_keywords', 51]]],
-	['enum', [['_token_keywords', 34]]],
-	['expr', [['fragment_specifier', 13]]],
-	['expr_2021', [['fragment_specifier', 14]]],
-	['f32', [['primitive_type', 71]]],
-	['f64', [['primitive_type', 72]]],
-	['false', [['boolean_literal', 119]]],
-	['fn', [['_token_keywords', 39]]],
-	['for', [['_token_keywords', 42]]],
-	['gen', [['_token_keywords', 52]]],
-	['i128', [['primitive_type', 68]]],
-	['i16', [['primitive_type', 62]]],
-	['i32', [['primitive_type', 64]]],
-	['i64', [['primitive_type', 66]]],
-	['i8', [['primitive_type', 60]]],
-	['ident', [['fragment_specifier', 15]]],
-	['if', [['_token_keywords', 102]]],
-	['impl', [['_token_keywords', 56]]],
-	['isize', [['primitive_type', 69]]],
-	['item', [['fragment_specifier', 16]]],
-	['let', [['_token_keywords', 45]]],
-	['lifetime', [['fragment_specifier', 17]]],
-	['literal', [['fragment_specifier', 18]]],
-	['loop', [['_token_keywords', 106]]],
-	['match', [['_token_keywords', 104]]],
-	['meta', [['fragment_specifier', 19]]],
-	['mod', [['_token_keywords', 138]]],
-	['pat', [['fragment_specifier', 20]]],
-	['pat_param', [['fragment_specifier', 21]]],
-	['path', [['fragment_specifier', 22]]],
-	['pub', [['_token_keywords', 139]]],
-	['return', [['_token_keywords', 99]]],
-	['static', [['_token_keywords', 132]]],
-	['stmt', [['fragment_specifier', 23]]],
-	['str', [['primitive_type', 74]]],
-	['struct', [['_token_keywords', 140]]],
-	['trait', [['_token_keywords', 41]]],
-	['true', [['boolean_literal', 118]]],
-	['tt', [['fragment_specifier', 24]]],
-	['ty', [['fragment_specifier', 25]]],
-	['type', [['_token_keywords', 37]]],
-	['u128', [['primitive_type', 67]]],
-	['u16', [['primitive_type', 61]]],
-	['u32', [['primitive_type', 63]]],
-	['u64', [['primitive_type', 65]]],
-	['u8', [['primitive_type', 59]]],
-	['union', [['_token_keywords', 33]]],
-	['unsafe', [['_token_keywords', 112]]],
-	['use', [['_token_keywords', 46]]],
-	['usize', [['primitive_type', 70]]],
-	['vis', [['fragment_specifier', 26]]],
-	['where', [['_token_keywords', 40]]],
-	['while', [['_token_keywords', 105]]],
-	['|', [['token_tree_punctuation', 79]]],
-	['|=', [['token_tree_punctuation', 95]]],
-	['||', [['token_tree_punctuation', 78]]]
-]);
 
 function _resolveOne<T>(
 	v: _LooseFieldInput,
@@ -948,8 +840,6 @@ function _resolveOne<T>(
 		if (scalar !== undefined) return scalar as Admit<T>;
 	}
 	if (typeof v === 'string') {
-		const member = _ENUM_MEMBER_BY_TEXT.get(v)?.find(([enumKind]) => leafKinds.includes(enumKind));
-		if (member !== undefined) return member[1] as Admit<T>;
 		const leaf = _resolveBareText(v, [...leafKinds, ...branchKinds], refused, where);
 		if (leaf !== undefined) return leaf as Admit<T>;
 		if (branchKinds.length === 0 && leafKinds.length === 1) return _resolveOneLeaf<T>(v, leafKinds[0]!, refused, where);
@@ -3335,7 +3225,7 @@ export function resolveNonSpecialToken_content(
 }
 
 export function coerceToNonSpecialToken<const I extends T.NonSpecialToken.Loose>(
-	input: RefusingInput<I, T.NonSpecialToken.Loose>
+	input: RefusingInput<I, T.NonSpecialToken.Loose | RefusedWordsAt<T.NonSpecialToken, 'content'>>
 ): ReturnType<typeof F.buildNonSpecialToken>;
 export function coerceToNonSpecialToken(input: T.NonSpecialToken.Loose): ReturnType<typeof F.buildNonSpecialToken> {
 	if (isNodeOfKind(input, TSKindId.NonSpecialToken))
@@ -4926,7 +4816,7 @@ export function resolveRemovedTraitBound_type(
 }
 
 export function coerceToRemovedTraitBound<const I extends T.RemovedTraitBound.Loose>(
-	input: RefusingInput<I, T.RemovedTraitBound.Loose>
+	input: RefusingInput<I, T.RemovedTraitBound.Loose | RefusedWordsAt<T.RemovedTraitBound, 'type'>>
 ): ReturnType<typeof F.buildRemovedTraitBound>;
 export function coerceToRemovedTraitBound(
 	input: T.RemovedTraitBound.Loose
@@ -5527,7 +5417,7 @@ export function resolveBracketedType_type(value: T.BracketedType.LooseConfig['ty
 }
 
 export function coerceToBracketedType<const I extends T.BracketedType.Loose>(
-	input: RefusingInput<I, T.BracketedType.Loose>
+	input: RefusingInput<I, T.BracketedType.Loose | RefusedWordsAt<T.BracketedType, 'type'>>
 ): ReturnType<typeof F.buildBracketedType>;
 export function coerceToBracketedType(input: T.BracketedType.Loose): ReturnType<typeof F.buildBracketedType> {
 	if (isNodeOfKind(input, TSKindId.BracketedType)) return input as unknown as ReturnType<typeof F.buildBracketedType>;
@@ -6088,7 +5978,7 @@ export function resolveTryExpression_argument(
 }
 
 export function coerceToTryExpression<const I extends T.TryExpression.Loose>(
-	input: RefusingInput<I, T.TryExpression.Loose>
+	input: RefusingInput<I, T.TryExpression.Loose | RefusedWordsAt<T.TryExpression, 'argument'>>
 ): ReturnType<typeof F.buildTryExpression>;
 export function coerceToTryExpression(input: T.TryExpression.Loose): ReturnType<typeof F.buildTryExpression> {
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'argument', TSKindId.TryExpression))
@@ -6353,7 +6243,7 @@ export function resolveReturnExpression_expression(
 }
 
 export function coerceToReturnExpression<const I extends T.ReturnExpression.Loose | undefined>(
-	input: RefusingInput<I, T.ReturnExpression.Loose>
+	input: RefusingInput<I, T.ReturnExpression.Loose | RefusedWordsAt<T.ReturnExpression, 'expression'>>
 ): ReturnType<typeof F.buildReturnExpression>;
 export function coerceToReturnExpression(input?: undefined): ReturnType<typeof F.buildReturnExpression>;
 export function coerceToReturnExpression(input?: T.ReturnExpression.Loose): ReturnType<typeof F.buildReturnExpression> {
@@ -6386,7 +6276,7 @@ export function resolveYieldExpression_expression(
 }
 
 export function coerceToYieldExpression<const I extends T.YieldExpression.Loose | undefined>(
-	input: RefusingInput<I, T.YieldExpression.Loose>
+	input: RefusingInput<I, T.YieldExpression.Loose | RefusedWordsAt<T.YieldExpression, 'expression'>>
 ): ReturnType<typeof F.buildYieldExpression>;
 export function coerceToYieldExpression(input?: undefined): ReturnType<typeof F.buildYieldExpression>;
 export function coerceToYieldExpression(input?: T.YieldExpression.Loose): ReturnType<typeof F.buildYieldExpression> {
@@ -6530,7 +6420,7 @@ export function resolveParenthesizedExpression_expression(
 }
 
 export function coerceToParenthesizedExpression<const I extends T.ParenthesizedExpression.Loose>(
-	input: RefusingInput<I, T.ParenthesizedExpression.Loose>
+	input: RefusingInput<I, T.ParenthesizedExpression.Loose | RefusedWordsAt<T.ParenthesizedExpression, 'expression'>>
 ): ReturnType<typeof F.buildParenthesizedExpression>;
 export function coerceToParenthesizedExpression(
 	input: T.ParenthesizedExpression.Loose
@@ -6750,7 +6640,7 @@ export function resolveBaseFieldInitializer_value(
 }
 
 export function coerceToBaseFieldInitializer<const I extends T.BaseFieldInitializer.Loose>(
-	input: RefusingInput<I, T.BaseFieldInitializer.Loose>
+	input: RefusingInput<I, T.BaseFieldInitializer.Loose | RefusedWordsAt<T.BaseFieldInitializer, 'value'>>
 ): ReturnType<typeof F.buildBaseFieldInitializer>;
 export function coerceToBaseFieldInitializer(
 	input: T.BaseFieldInitializer.Loose
@@ -7304,7 +7194,7 @@ export function resolveAwaitExpression_expression(
 }
 
 export function coerceToAwaitExpression<const I extends T.AwaitExpression.Loose>(
-	input: RefusingInput<I, T.AwaitExpression.Loose>
+	input: RefusingInput<I, T.AwaitExpression.Loose | RefusedWordsAt<T.AwaitExpression, 'expression'>>
 ): ReturnType<typeof F.buildAwaitExpression>;
 export function coerceToAwaitExpression(input: T.AwaitExpression.Loose): ReturnType<typeof F.buildAwaitExpression> {
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'expression', TSKindId.AwaitExpression))
@@ -9854,7 +9744,10 @@ export function resolveReferenceExpressionRawConst_argument(
 }
 
 export function coerceToReferenceExpressionRawConst<const I extends T.ReferenceExpressionRawConst.Loose>(
-	input: RefusingInput<I, T.ReferenceExpressionRawConst.Loose>
+	input: RefusingInput<
+		I,
+		T.ReferenceExpressionRawConst.Loose | RefusedWordsAt<T.ReferenceExpressionRawConst, 'argument'>
+	>
 ): ReturnType<typeof F.buildReferenceExpressionRawConst>;
 export function coerceToReferenceExpressionRawConst(
 	input: T.ReferenceExpressionRawConst.Loose
@@ -9888,7 +9781,7 @@ export function resolveReferenceExpressionRawMut_argument(
 }
 
 export function coerceToReferenceExpressionRawMut<const I extends T.ReferenceExpressionRawMut.Loose>(
-	input: RefusingInput<I, T.ReferenceExpressionRawMut.Loose>
+	input: RefusingInput<I, T.ReferenceExpressionRawMut.Loose | RefusedWordsAt<T.ReferenceExpressionRawMut, 'argument'>>
 ): ReturnType<typeof F.buildReferenceExpressionRawMut>;
 export function coerceToReferenceExpressionRawMut(
 	input: T.ReferenceExpressionRawMut.Loose
@@ -9922,7 +9815,7 @@ export function resolveReferenceExpressionMut_argument(
 }
 
 export function coerceToReferenceExpressionMut<const I extends T.ReferenceExpressionMut.Loose>(
-	input: RefusingInput<I, T.ReferenceExpressionMut.Loose>
+	input: RefusingInput<I, T.ReferenceExpressionMut.Loose | RefusedWordsAt<T.ReferenceExpressionMut, 'argument'>>
 ): ReturnType<typeof F.buildReferenceExpressionMut>;
 export function coerceToReferenceExpressionMut(
 	input: T.ReferenceExpressionMut.Loose
@@ -9956,7 +9849,7 @@ export function resolveReferenceExpressionBare_argument(
 }
 
 export function coerceToReferenceExpressionBare<const I extends T.ReferenceExpressionBare.Loose>(
-	input: RefusingInput<I, T.ReferenceExpressionBare.Loose>
+	input: RefusingInput<I, T.ReferenceExpressionBare.Loose | RefusedWordsAt<T.ReferenceExpressionBare, 'argument'>>
 ): ReturnType<typeof F.buildReferenceExpressionBare>;
 export function coerceToReferenceExpressionBare(
 	input: T.ReferenceExpressionBare.Loose
@@ -10537,7 +10430,7 @@ export function resolveOrPatternPrefix_right(
 }
 
 export function coerceToOrPatternPrefix<const I extends T.OrPatternPrefix.Loose>(
-	input: RefusingInput<I, T.OrPatternPrefix.Loose>
+	input: RefusingInput<I, T.OrPatternPrefix.Loose | RefusedWordsAt<T.OrPatternPrefix, 'right'>>
 ): ReturnType<typeof F.buildOrPatternPrefix>;
 export function coerceToOrPatternPrefix(input: T.OrPatternPrefix.Loose): ReturnType<typeof F.buildOrPatternPrefix> {
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'right', TSKindId.OrPatternPrefix))
@@ -10569,7 +10462,7 @@ export function resolvePointerTypeConst_type(
 }
 
 export function coerceToPointerTypeConst<const I extends T.PointerTypeConst.Loose>(
-	input: RefusingInput<I, T.PointerTypeConst.Loose>
+	input: RefusingInput<I, T.PointerTypeConst.Loose | RefusedWordsAt<T.PointerTypeConst, 'type'>>
 ): ReturnType<typeof F.buildPointerTypeConst>;
 export function coerceToPointerTypeConst(input: T.PointerTypeConst.Loose): ReturnType<typeof F.buildPointerTypeConst> {
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'type', TSKindId.PointerTypeConst))
@@ -10601,7 +10494,7 @@ export function resolvePointerTypeMut_type(
 }
 
 export function coerceToPointerTypeMut<const I extends T.PointerTypeMut.Loose>(
-	input: RefusingInput<I, T.PointerTypeMut.Loose>
+	input: RefusingInput<I, T.PointerTypeMut.Loose | RefusedWordsAt<T.PointerTypeMut, 'type'>>
 ): ReturnType<typeof F.buildPointerTypeMut>;
 export function coerceToPointerTypeMut(input: T.PointerTypeMut.Loose): ReturnType<typeof F.buildPointerTypeMut> {
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'type', TSKindId.PointerTypeMut))
@@ -10676,7 +10569,7 @@ export function resolveRangeExpressionLowerBounded_start(
 }
 
 export function coerceToRangeExpressionLowerBounded<const I extends T.RangeExpressionLowerBounded.Loose>(
-	input: RefusingInput<I, T.RangeExpressionLowerBounded.Loose>
+	input: RefusingInput<I, T.RangeExpressionLowerBounded.Loose | RefusedWordsAt<T.RangeExpressionLowerBounded, 'start'>>
 ): ReturnType<typeof F.buildRangeExpressionLowerBounded>;
 export function coerceToRangeExpressionLowerBounded(
 	input: T.RangeExpressionLowerBounded.Loose
@@ -10710,7 +10603,7 @@ export function resolveRangeExpressionUpperBounded_end(
 }
 
 export function coerceToRangeExpressionUpperBounded<const I extends T.RangeExpressionUpperBounded.Loose>(
-	input: RefusingInput<I, T.RangeExpressionUpperBounded.Loose>
+	input: RefusingInput<I, T.RangeExpressionUpperBounded.Loose | RefusedWordsAt<T.RangeExpressionUpperBounded, 'end'>>
 ): ReturnType<typeof F.buildRangeExpressionUpperBounded>;
 export function coerceToRangeExpressionUpperBounded(
 	input: T.RangeExpressionUpperBounded.Loose
@@ -10756,7 +10649,10 @@ export function resolveExpressionStatementWithSemi_expression(
 }
 
 export function coerceToExpressionStatementWithSemi<const I extends T.ExpressionStatementWithSemi.Loose>(
-	input: RefusingInput<I, T.ExpressionStatementWithSemi.Loose>
+	input: RefusingInput<
+		I,
+		T.ExpressionStatementWithSemi.Loose | RefusedWordsAt<T.ExpressionStatementWithSemi, 'expression'>
+	>
 ): ReturnType<typeof F.buildExpressionStatementWithSemi>;
 export function coerceToExpressionStatementWithSemi(
 	input: T.ExpressionStatementWithSemi.Loose
@@ -11632,7 +11528,7 @@ export function resolveRangePatternLowerBounded_start(
 }
 
 export function coerceToRangePatternLowerBounded<const I extends T.RangePatternLowerBounded.Loose>(
-	input: RefusingInput<I, T.RangePatternLowerBounded.Loose>
+	input: RefusingInput<I, T.RangePatternLowerBounded.Loose | RefusedWordsAt<T.RangePatternLowerBounded, 'start'>>
 ): ReturnType<typeof F.buildRangePatternLowerBounded>;
 export function coerceToRangePatternLowerBounded(
 	input: T.RangePatternLowerBounded.Loose
@@ -12586,7 +12482,7 @@ export function resolveClosureParameter_content(
 }
 
 export function coerceToClosureParameter<const I extends T.ClosureParameter.Loose>(
-	input: RefusingInput<I, T.ClosureParameter.Loose>
+	input: RefusingInput<I, T.ClosureParameter.Loose | RefusedWordsAt<T.ClosureParameter, 'content'>>
 ): ReturnType<typeof F.buildClosureParameter>;
 export function coerceToClosureParameter(input: T.ClosureParameter.Loose): ReturnType<typeof F.buildClosureParameter> {
 	if (isNodeOfKind(input, TSKindId.ClosureParameter))

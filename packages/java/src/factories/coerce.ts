@@ -10,6 +10,7 @@ import { Delimiter } from '@sittir/common/utils';
 import type {
 	AnyUntypedNode,
 	Admit,
+	RefusedWordsAt,
 	NonEmptyArray,
 	NumericInput,
 	PlainBuilders,
@@ -514,17 +515,6 @@ const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {
 	107: ['floating_point_type'],
 	108: ['floating_point_type']
 };
-const _ENUM_MEMBER_BY_TEXT: ReadonlyMap<string, readonly (readonly [enumKind: string, kindId: number])[]> = new Map([
-	['byte', [['integral_type', 102]]],
-	['char', [['integral_type', 106]]],
-	['double', [['floating_point_type', 108]]],
-	['float', [['floating_point_type', 107]]],
-	['int', [['integral_type', 104]]],
-	['long', [['integral_type', 105]]],
-	['short', [['integral_type', 103]]],
-	['static', [['requires_modifier', 88]]],
-	['transitive', [['requires_modifier', 87]]]
-]);
 
 function _resolveOne<T>(
 	v: _LooseFieldInput,
@@ -560,8 +550,6 @@ function _resolveOne<T>(
 		if (scalar !== undefined) return scalar as Admit<T>;
 	}
 	if (typeof v === 'string') {
-		const member = _ENUM_MEMBER_BY_TEXT.get(v)?.find(([enumKind]) => leafKinds.includes(enumKind));
-		if (member !== undefined) return member[1] as Admit<T>;
 		const leaf = _resolveBareText(v, [...leafKinds, ...branchKinds], refused, where);
 		if (leaf !== undefined) return leaf as Admit<T>;
 		if (branchKinds.length === 0 && leafKinds.length === 1) return _resolveOneLeaf<T>(v, leafKinds[0]!, refused, where);
@@ -2584,7 +2572,7 @@ export function resolveClassLiteral_content(
 }
 
 export function coerceToClassLiteral<const I extends T.ClassLiteral.Loose>(
-	input: RefusingInput<I, T.ClassLiteral.Loose>
+	input: RefusingInput<I, T.ClassLiteral.Loose | RefusedWordsAt<T.ClassLiteral, 'content'>>
 ): ReturnType<typeof F.buildClassLiteral>;
 export function coerceToClassLiteral(input: T.ClassLiteral.Loose): ReturnType<typeof F.buildClassLiteral> {
 	if (isNodeOfKind(input, TSKindId.ClassLiteral)) return input as unknown as ReturnType<typeof F.buildClassLiteral>;
@@ -2973,7 +2961,7 @@ export function resolveWildcardBounds_content(
 }
 
 export function coerceToWildcardBounds<const I extends T.WildcardBounds.Loose>(
-	input: RefusingInput<I, T.WildcardBounds.Loose>
+	input: RefusingInput<I, T.WildcardBounds.Loose | RefusedWordsAt<T.WildcardBounds, 'content'>>
 ): ReturnType<typeof F.buildWildcardBounds>;
 export function coerceToWildcardBounds(input: T.WildcardBounds.Loose): ReturnType<typeof F.buildWildcardBounds> {
 	if (isNodeOfKind(input, TSKindId.WildcardBounds)) return input as unknown as ReturnType<typeof F.buildWildcardBounds>;
@@ -5074,7 +5062,7 @@ export function resolveSuperclass_type(value: T.Superclass.LooseConfig['type']):
 }
 
 export function coerceToSuperclass<const I extends T.Superclass.Loose>(
-	input: RefusingInput<I, T.Superclass.Loose>
+	input: RefusingInput<I, T.Superclass.Loose | RefusedWordsAt<T.Superclass, 'type'>>
 ): ReturnType<typeof F.buildSuperclass>;
 export function coerceToSuperclass(input: T.Superclass.Loose): ReturnType<typeof F.buildSuperclass> {
 	if (isNodeOfKind(input, TSKindId.Superclass)) return input as unknown as ReturnType<typeof F.buildSuperclass>;
@@ -7386,7 +7374,7 @@ export function resolveWildcardBoundsArm_type(
 }
 
 export function coerceToWildcardBoundsArm<const I extends T.WildcardBoundsArm.Loose>(
-	input: RefusingInput<I, T.WildcardBoundsArm.Loose>
+	input: RefusingInput<I, T.WildcardBoundsArm.Loose | RefusedWordsAt<T.WildcardBoundsArm, 'type'>>
 ): ReturnType<typeof F.buildWildcardBoundsArm>;
 export function coerceToWildcardBoundsArm(
 	input: T.WildcardBoundsArm.Loose

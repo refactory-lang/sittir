@@ -276,7 +276,7 @@ type MemberRefusals<V, Declared, Signed extends boolean, Depth extends readonly 
 			? WordRefusals<V, Declared, Path>
 			: OpenedRefusals<V, Declared, Signed, Depth, Path>
 	: V extends string | number | bigint | boolean
-		? NegativeRefusals<V, Declared, Signed, Path>
+		? NegativeRefusals<V, Declared, Signed, Path> | TextRefusals<V, Declared, Path>
 		: V extends object
 			? [keyof V] extends [never]
 				? never
@@ -284,6 +284,7 @@ type MemberRefusals<V, Declared, Signed extends boolean, Depth extends readonly 
 			: NegativeRefusals<V, Declared, Signed, Path>;
 
 declare const refusedWords: unique symbol;
+declare const shadowedTexts: unique symbol;
 
 /**
  * The words a slot refuses as a word's text, carried by the slot's declared type under an optional key no value holds,
@@ -295,6 +296,21 @@ declare const refusedWords: unique symbol;
 export interface RefusesWords<Words extends string> {
 	readonly [refusedWords]?: Words;
 }
+
+/**
+ * The texts a slot's enum arms spell, carried by the slot's declared type under an optional key no value holds, as
+ * {@link RefusesWords} carries words. A text that is also the text of another arm of the slot, a word leaf such as an
+ * identifier, builds that arm, which parses back as the enum's member; a builder's parameter refuses such a string
+ * literal ({@link RefuseUndeclared}) and takes the member's kind id instead. A leaf node is not refused, and nor is a
+ * value typed `string`.
+ *
+ * @typeParam Texts - the member texts the slot's enum arms spell.
+ */
+export interface ShadowsTexts<Texts extends string> {
+	readonly [shadowedTexts]?: Texts;
+}
+
+type ShadowedAt<Declared> = Declared extends unknown ? (typeof shadowedTexts extends keyof Declared ? NonNullable<Declared[typeof shadowedTexts]> : never) : never;
 
 type WordsAt<Declared> = Declared extends unknown ? (typeof refusedWords extends keyof Declared ? NonNullable<Declared[typeof refusedWords]> : never) : never;
 
@@ -308,7 +324,19 @@ type WordRefusals<V, Declared, Path extends string> = V extends LeafLiteral<numb
 			: never
 	: never;
 
+type TextRefusals<V, Declared, Path extends string> = V extends string
+	? string extends V
+		? never
+		: V extends ShadowedAt<Declared>
+			? Path extends ''
+				? `'${V}' is a word this slot refuses`
+				: `'${V}' is a word this slot refuses: ${Path}`
+			: never
+	: never;
+
 type RefusedWordsOf<N> = N extends { readonly __refusedWords__?: infer W } ? W : {};
+
+type ShadowedTextsOf<N> = N extends { readonly __shadowedTexts__?: infer W } ? W : {};
 
 /**
  * The words node `N` refuses at slot `Key`, read from the node's words table by the slot's key, as the
@@ -319,7 +347,9 @@ type RefusedWordsOf<N> = N extends { readonly __refusedWords__?: infer W } ? W :
  * @typeParam N - the node type that holds the slot.
  * @typeParam Key - the slot's key, as its config and its setter name it.
  */
-export type RefusedWordsAt<N, Key> = Key extends keyof RefusedWordsOf<N> ? RefusesWords<RefusedWordsOf<N>[Key] & string> : never;
+export type RefusedWordsAt<N, Key> =
+	| (Key extends keyof RefusedWordsOf<N> ? RefusesWords<RefusedWordsOf<N>[Key] & string> : never)
+	| (Key extends keyof ShadowedTextsOf<N> ? ShadowsTexts<ShadowedTextsOf<N>[Key] & string> : never);
 
 /**
  * A slot's declared type `V` carrying the words node `N` refuses at slot `Key` ({@link RefusedWordsAt}): on the value,
@@ -333,15 +363,19 @@ export type WithRefusedWords<V, N, Key> = [RefusedWordsAt<N, Key>] extends [neve
 
 type CarriedWords<V, Words> = V extends undefined ? V : V extends readonly unknown[] ? { [I in keyof V]: V[I] & Words } : V & Words;
 
+type MarkerKeys = typeof refusedWords | typeof shadowedTexts;
+
 type Shaped<Declared> = Declared extends unknown
-	? typeof refusedWords extends keyof Declared
-		? [Exclude<keyof Declared, typeof refusedWords>] extends [never]
+	? [Extract<keyof Declared, MarkerKeys>] extends [never]
+		? Declared
+		: [Exclude<keyof Declared, MarkerKeys>] extends [never]
 			? never
 			: Declared
-		: Declared
 	: never;
 
-type WordsOnly<Declared> = [WordsAt<Declared>] extends [never] ? never : RefusesWords<WordsAt<Declared> & string>;
+type WordsOnly<Declared> =
+	| ([WordsAt<Declared>] extends [never] ? never : RefusesWords<WordsAt<Declared> & string>)
+	| ([ShadowedAt<Declared>] extends [never] ? never : ShadowsTexts<ShadowedAt<Declared> & string>);
 
 type NegativeRefusals<V, Declared, Signed extends boolean, Path extends string> = [Shaped<Declared>] extends [never]
 	? never
