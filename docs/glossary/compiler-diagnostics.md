@@ -957,7 +957,7 @@ word reads is declared `reauthored('accepts-invalid-syntax', witnesses, list)`.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::upstreamRejects`
 
-Whether upstream's parser reads a `'rejects-valid-syntax'` witness's text with an error, the claim the cause makes. The tree is disposed after the check. Called without a parser it throws: the compile loads one for every grammar that declares the cause (`declaresRejectedSyntax`), so a missing parser is a caller's error, not a verdict.
+Whether upstream's parser reads a `'rejects-valid-syntax'` witness's text with an error, the claim the cause makes: any ERROR or MISSING node (`engine-loader.ts::errorNodesOf`, which the witness test also reads to locate the error on the claimed kind). The tree is disposed after the check. Called without a parser it throws: the compile loads one for every grammar that declares the cause (`declaresRejectedSyntax`), so a missing parser is a caller's error, not a verdict.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::declaresRejectedSyntax`
 

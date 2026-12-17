@@ -1658,7 +1658,7 @@ records and every record the gate saw when it does not pass. The config names th
 caller resolves it once. The node map is then finished (`completeNodeMap`), which ends with the surface pass (`compiler/model/surface.ts::deriveSurface`).
 It does not check that a package's grammar bindings are fresh: generation compiles through `generate.ts::compileForGeneration`, which does.
 The config's `evaluation` options pass through to `evaluatePackage` unchanged.
-When the grammar declares a `'rejects-valid-syntax'` cause (`diagnostics/rule-causes.ts::declaresRejectedSyntax`), it loads upstream's parser from the committed `.sittir/upstream.wasm` (`grammars.ts::builtUpstreamWasmOf`, an error naming the gen command when the file is absent) for the gate, and disposes of it when the compile returns. It does not rebuild that file or check it against its key: the regen does both before it compiles (`transpile/compile-parser.ts::ensureUpstreamWasm`).
+When the grammar declares a `'rejects-valid-syntax'` cause (`diagnostics/rule-causes.ts::declaresRejectedSyntax`), it loads upstream's parser from the committed `.sittir/upstream.wasm` (`generated-metadata.ts::upstreamLanguageOf`, refused as `stale-parser` when the file is absent or its bytes are not the ones its record names) for the gate, and disposes of it when the compile returns. It does not rebuild that file or check it against its key: the regen does both before it compiles (`transpile/compile-parser.ts::ensureUpstreamWasm`).
 The compile resolves its own id tables from what it evaluated (`evaluationIdTables`); a config's `generatedIdTables` overrides that only for a package that borrows another's parser, as the bootstrap's probe package does.
 With `unbound` it evaluates the package without its grammar bindings: the
 base grammar's compilation, whose model the grammar bindings are derived against. With `base` it evaluates the upstream grammar alone, as it does for a package with no `grammar.sittir.ts`.
@@ -7203,6 +7203,10 @@ Whether an unfielded choice has exactly two arms, one a bare literal and the oth
 ### `packages/codegen/src/compiler/generated-metadata.ts::foldedSymbols`
 
 The raw symbols a parser folds onto another public symbol: the entries of `ts_symbol_map` whose two sides differ. A token the grammar writes twice gets a second raw symbol that the parser reports under the first one's id. The fold census test pins each grammar's count.
+
+### `packages/codegen/src/compiler/generated-metadata.ts::upstreamLanguageOf`
+
+Upstream's parser for a grammar package, the judge of its rejected-syntax witnesses: `.sittir/upstream.wasm`, loaded only when its bytes are the ones `upstream.json` records (`transpile/compile-parser.ts::builtUpstreamWasm`), under that recorded digest, so the bytes are hashed once. Any other file is refused as `stale-parser` (`diagnostics/grammar-diagnostics.ts::fromStaleParser`), naming the gen command that rebuilds it: an absent file, a missing record, or bytes another build wrote. A foreign parser would read every witness with an error, so loading one would verify them all. Every reader of upstream's parser goes through it: the compile's witness judge (`compile.ts::compileGrammar`) and the tools.
 
 ### `packages/codegen/src/compiler/canonical-rules.ts::canonicalChoiceRule`
 

@@ -232,7 +232,9 @@ witness is the same `OtherKindWitness` shape read the other way round: `text`
 is source upstream's parser reports an error for, `form` the token sequence the
 body must derive, and `kind` the upstream rule that should derive it and does
 not. The gate parses the text with upstream's own parser, which must report an
-error, and a test parses it with the grammar's own parser, which must not.
+error, and a test parses it with the grammar's own parser, which must not, and
+checks that upstream's error lies on a node of `kind` in that parse, so `kind`
+names a visible rule.
 TypeScript's `export type * from` is the case: upstream allows `type` only
 before an export clause.
 

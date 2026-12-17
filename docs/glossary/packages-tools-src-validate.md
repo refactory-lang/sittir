@@ -262,9 +262,9 @@ never by stripping underscores, which can land on an unrelated kind (`_number` i
 
 The grammar's root kind reparses as written, with no wrapper: `opts.root` names it. A kind with no wrapper of its own and no supertype wrapper returns `null`.
 
-### `packages/tools/src/validate/common.ts::upstreamWasmPath`
+### `packages/tools/src/validate/common.ts::upstreamLanguageOf`
 
-The upstream judge for a grammar name: `.sittir/upstream.wasm`, the unmodified grammar sittir builds on, built by the regen with the same CLI (`codegen/src/grammars.ts::builtUpstreamWasmOf`). An absent file is an error naming the gen command; no other build stands in for it. An unknown name yields `undefined`.
+The upstream judge for a grammar name: the parser in `.sittir/upstream.wasm`, the unmodified grammar sittir builds on, built by the regen with the same CLI. It loads through codegen's `compiler/generated-metadata.ts::upstreamLanguageOf`, so a file whose bytes its record does not name, or an absent one, is refused as `stale-parser`, naming the gen command; no other build stands in for it. An unknown name is refused (`assertGrammar`). `probe kind --shipped`, `loadLanguageForGrammar`'s base parser and the parse tests read upstream through it.
 
 
 ### `packages/tools/src/validate/common.ts::readNodeOf`
