@@ -1,6 +1,6 @@
 # Rendered text and immutable replacements
 
-**Review record · 2026-12-17** · [Design and open decisions](../../specs/2026-12-16-textref-rendered-text-design.md#decision-register)
+**Review record · 2026-12-17** · [Design and decision register](../../specs/2026-12-16-textref-rendered-text-design.md#decision-register)
 
 The experimental baseline is [`ef805f1`](https://github.com/refactory-lang/sittir/commit/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3). These probes live outside the runtime. The API checks call existing explicit `$with.slot` methods. No experiment calls a new `$with(...)` overload or a native replacement-table renderer.
 
@@ -9,21 +9,25 @@ The experimental baseline is [`ef805f1`](https://github.com/refactory-lang/sitti
 | Can one table serve a rebuilt call and its parent? | Yes for the compatible slices tested, including independent versions and standalone renders. | Share one immutable run where the occurrence and coordinate space agree. |
 | Are byte bounds sufficient for every edit? | No. An insertion at a boundary can belong to either neighbor. | Widen to an owned interval with complete output or decline the splice. |
 | Is lookup likely to dominate? | A 6,400-row hit or miss took about 34 ns in isolation. Building that table one edit at a time took about 3.76 ms. | Focus measurements on composition, list construction and first render. |
-| Does a fresh leaf release its old file? | A rebuilt list containing only a fresh identifier held the entire extra 4 MiB. | Test the holder's provenance and the read's own counts separately. |
-| Can a splice always reproduce ordinary formatting? | Rebuilding `x  +=  1` lost a space on either side of the operator. | Define the required rendering contract before optimizing. |
+| Does a fresh leaf release its old file? | The list and its elements wrapper each retained the parsed holder. Either one held the extra 4 MiB. | Detach both and replace every lookup through the old read. |
+| Can copied and generated formatting coexist? | The existing writer respaced `x  +=  1` and changed the block. A token splice preserves the gaps. | Copy compatible runs and format only the generated region. |
 
 ## What was exercised
 
 - [table.mjs](table.mjs) is an independent UTF-8 byte model. It uses strings for completed targets and object identity for the captured state of a delayed job. It has no arena, real concurrency, scheduling or layout engine.
 - [arena.mjs](arena.mjs) runs the baseline Rust grammar through JavaScript, uses both storage modes for output checks and restricts memory and timing measurements to arena storage. It imports the byte model for the shared-child comparison.
 - [lookup.rs](lookup.rs) measures a sorted flat table of three-word rows. It includes a brute-force comparison and checks sequential and batched composition. No native renderer or allocator changes are involved.
+- [ownership.mjs](ownership.mjs) isolates the two counted holder links on the experimental build and tests independently owned values with the same grammar. Run it in its own process. It temporarily intercepts one method on a fresh arena for the negative controls, restores it immediately after construction and never changes the package files.
+- [release-orders.mjs](release-orders.mjs) enumerates a finite graph of ownership and publication events. It operates entirely on model counters.
 
-Run the following from the repository root with Node 26.15.0. The arena probe requires built JavaScript packages and the matching Rust grammar addon from the experimental branch. Set `SITTIR_DIR` to the built checkout when running from a separate docs checkout. The reported run used the existing development addon on macOS arm64. The standalone Rust probe used rustc 1.100.1 with optimizations. A pinned checkout toolchain may differ.
+Run the following from the repository root with Node 26.15.0. The arena and ownership probes require built JavaScript packages and the matching Rust grammar addon from the experimental branch. Set `SITTIR_DIR` to the built checkout when running from a separate docs checkout. The reported run used the existing development addon on macOS arm64. The standalone Rust probe used rustc 1.100.1 with optimizations. A pinned checkout toolchain may differ.
 
 ```sh
 P=docs/superpowers/probes/2026-12-17-textref
 node "$P/table.mjs"
 SITTIR_ALLOW_DEBUG_VALIDATE=1 node "$P/arena.mjs"
+SITTIR_ALLOW_DEBUG_VALIDATE=1 node "$P/ownership.mjs"
+node "$P/release-orders.mjs"
 D=$(mktemp -d)
 rustc --edition 2021 -O "$P/lookup.rs" -o "$D/lookup"
 for i in 1 2 3; do "$D/lookup"; done
@@ -55,7 +59,7 @@ fn 東京() {}
 
 The UTF-8 span of `東京` in the parsed input was `[24, 30)`. Its start in the edited output was 30. Its start in the standalone second function was 3. The parsed span remained `[24, 30)` after both renders. This is a counterexample to using the last rendered offset as a stable file position.
 
-**Formatting recommendation.** For ordinary rebuilds use the writer's output as the reference and decline any splice that cannot match it. For a portable transform that promises untouched bytes, keep the enclosing source gaps and require the fallback to respect that promise too. If an exact boundary cannot be established, report that the transform cannot be applied safely. The current default writer is not an exact fallback for the example above.
+**Design expectation.** Byte 9 is the changed `x`. Replacing only `[9,10)` with `long` leaves both original gaps, the one-line block and the single newline before the second function intact. The new start of `東京` is 27. A whole-expression replacement lets the writer supply `long += 1` while copying the surrounding block. The function's own text was unchanged even in the baseline. Its preceding gap was regenerated. These exact and mixed outputs are design witnesses, separate from the observed baseline output at byte 30.
 
 **Trivia regression case.** In both modes the donor leaf renders `/* note */ x`. Moving a parsed donor into the second position of `[a, x]` via `$with.elements` yields `[a, /* note */ x]`. Using a built donor with a written leading side yields `[a, x]`. The script reports this difference as baseline behavior. An immutable edit should carry the chosen effective side consistently. A caller must still be able to clear it explicitly.
 
@@ -73,9 +77,35 @@ The numbers are `diagnostics.arenaMemory().chunks` in bytes after releasing the 
 | Placed leaf plus a separately retained call | 14,872 | 4,213,168 |
 | Same leaf after releasing the call | 9,912 | 9,912 |
 
-The fresh-identifier case has no surviving original child. On this branch `rebuiltFromParsed` passes the old holder to [`#baseNaming`](https://github.com/refactory-lang/sittir/blob/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3/packages/common/src/built-arena.ts#L2269-L2277), which retains it. The [native release walk](https://github.com/refactory-lang/sittir/blob/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3/rust/crates/sittir-core/src/arena/count.rs#L742-L769) accounts separately for the read, source, TextRef chunks and `sides.tree`. The measurements establish retention. They do not isolate every individual hold. Re-run after any proposed cleanup, with and without one live owner.
+### What keeps the old input alive
 
-**Neighboring pooled spellings.** Keep `[x]`, build and release a second list with one spelling of 16 bytes or 4 MiB, then build and release 4,200 other distinct identifiers. Three fresh engines per size gave identical results.
+The input is `const A: [u8; 2] = [x, f(y)];` followed by a function whose block comment carries the padding. Replace both elements with a single built identifier `z`. The surviving value renders as `[z]`. The traced build has **two independent links**, even though no old child was selected.
+
+1. [The rebuild](https://github.com/refactory-lang/sittir/blob/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3/packages/common/src/utils.ts#L145) goes through [sourcedRecord](https://github.com/refactory-lang/sittir/blob/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3/packages/common/src/utils.ts#L324) once for `ArrayExpressionListElements` covering `[20,27)` and once for `ArrayExpressionList` covering `[19,28)`. [rebuiltFromParsed](https://github.com/refactory-lang/sittir/blob/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3/packages/common/src/built-arena.ts#L2164) passes the old holder, site and span. [#baseNaming](https://github.com/refactory-lang/sittir/blob/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3/packages/common/src/built-arena.ts#L2269) takes a count of the holder. [Sides.tree](https://github.com/refactory-lang/sittir/blob/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3/rust/crates/sittir-core/src/arena/side.rs#L739) stores the record address for a named site. The probe decodes both new side entries and checks the actual keys and spans.
+2. Both parsed holders address the same read. The read owns [the input entry](https://github.com/refactory-lang/sittir/blob/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3/rust/crates/sittir-core/src/arena/built_write.rs#L75) and [its directory of spans, starts and TextRef chunks](https://github.com/refactory-lang/sittir/blob/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3/rust/crates/sittir-core/src/arena/built_write.rs#L185). The [release walk](https://github.com/refactory-lang/sittir/blob/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3/rust/crates/sittir-core/src/arena/count.rs#L742) drops these separately. [TextRef chunks](https://github.com/refactory-lang/sittir/blob/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3/rust/crates/sittir-core/src/arena/count.rs#L602) also hold the string chunks their descriptors reference. Dropping a root handle removes that root's count. A surviving parsed child can still require the read.
+3. [Native publication](https://github.com/refactory-lang/sittir/blob/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3/rust/crates/sittir-core/src/arena/backing.rs#L128) requires an eligible parsed root. The rebuilt list fails that test. [The JavaScript output cache](https://github.com/refactory-lang/sittir/blob/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3/packages/common/src/built-arena.ts#L951) can answer the next render without severing the two links. The [source cache sweep](https://github.com/refactory-lang/sittir/blob/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3/packages/common/src/built-arena.ts#L483) clears its strings when native storage retires.
+4. The links have consumers. [Native preparation](https://github.com/refactory-lang/sittir/blob/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3/rust/crates/sittir-core/src/arena/prep.rs#L334) uses the old record for slot layout and missing sides. JavaScript [defers unit transfer](https://github.com/refactory-lang/sittir/blob/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3/packages/common/src/utils.ts#L268) and [carries a place](https://github.com/refactory-lang/sittir/blob/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3/packages/common/src/node-data.ts#L344) for further lookups. Numeric coordinates alone can become stale even when they no longer own bytes.
+
+**Isolation.** In a private arena, let each selected call to `rebuiltFromParsed` return its just-built, privately owned draft without attaching the old holder. Complete deferred unit transfers before releasing the input for this comparison. Read the native liveness checks, the arena byte counter and the length of the JavaScript source cache, then repeat after two renders. The file root had no count in every row. The values were unchanged across both renders.
+
+| Links installed | Parsed holders still live | Read live | Chunk bytes, no pad | Chunk bytes, 4 MiB pad | JS input length with pad |
+| --- | --- | --- | ---: | ---: | ---: |
+| Both | Outer and inner | Yes | 14,872 | 4,213,168 | 4,194,352 |
+| Outer only | Outer and inner | Yes | 14,872 | 4,213,168 | 4,194,352 |
+| Inner only | Inner | Yes | 14,872 | 4,213,168 | 4,194,352 |
+| Neither | Neither | No | 9,912 | 9,912 | 0 |
+
+The old outer record owns the inner record structurally. The inner alone can keep the read alive. The length is in JavaScript code units for this ASCII fixture. It cannot be added to arena chunk bytes to estimate resident memory. The original root may still have a JS variable in the probe. Counts and cache fields are tested explicitly.
+
+**Why removing the links fails.** Suppressing the outer link loses the leading or trailing block comment in two separate fixtures. Suppressing both without first transferring unit sides causes the first render to consult a released record. After early transfer the bare list renders twice, yet reading `$trivia.leading()` follows the stale outer address and a second `$with.elements` follows the stale inner address. The probe asserts these failures on the test double. The unmodified baseline keeps the read alive.
+
+**Independent ownership control.** With the existing builders, give the result its own array and elements records, use the parsed comment content to build both effective sides, and give it either a fresh identifier or a separately placed parsed leaf. Do not attach the original place. Vary padding, the leaf, whether a second list keeps the parsed call, and whether the result renders before input release. All 16 combinations settled at 9,912 chunk bytes after the last source owner released. The separate call kept the read live until released. In every combination, the read retired, both JS source fields cleared, a new parse could coexist, both comments remained readable and a second edit produced `/* prefix */ [again] /* suffix */` after releasing the earlier result. All ended with zero live entries. This establishes a working ownership shape for this fixture. It does not exercise an integrated immutable editor or native rebase.
+
+**Release order model.** Across 630 legal orders of seven events, 4,410 intermediate states satisfied the counter checks. The model cancels jobs and disposes all owners at each prefix. It checks a failed publication, two successful publications, an independently retained version, a retained child, read release, separate spelling lifetime and 504 cleanups that cannot write to a released or superseded child. The second publication visits the child synchronously. This finite model tests the specified ownership graph. It cannot discover unmodeled runtime edges or prove thread safety.
+
+### Neighboring pooled spellings
+
+Keep `[x]`, build and release a second list with one spelling of 16 bytes or 4 MiB, then build and release 4,200 other distinct identifiers. Three fresh engines per size gave identical results.
 
 | Stage | 16 bytes | 4 MiB |
 | --- | ---: | ---: |
@@ -85,7 +115,9 @@ The fresh-identifier case has no surviving original child. On this branch `rebui
 
 The pool already shares equal text across grammatical kinds. A TextRef chunk can hold a string chunk on behalf of many references. To reclaim dead independent spellings, retire obsolete interning entries and their holds at the last live owner. A new counter with the same coarse retention edges would leave the problem in place. A new count for each spelling is a candidate. These numbers do not determine its exact encoding or its cost.
 
-**Span storage.** The [native span test](https://github.com/refactory-lang/sittir/blob/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3/rust/crates/sittir-core/src/arena/side.rs#L2144-L2155) covers 65,533 and 65,534 bytes at the width boundary. The following word counts assume a new layer with one mask and one lower address. They exclude table contents, counts, padding and allocator costs.
+### Span storage
+
+The [native span test](https://github.com/refactory-lang/sittir/blob/ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3/rust/crates/sittir-core/src/arena/side.rs#L2144-L2155) covers 65,533 and 65,534 bytes at the width boundary. The following word counts assume a new layer with one mask and one lower address. They exclude table contents, counts, padding and allocator costs.
 
 | Representation | Regular slice | Extended slice |
 | --- | ---: | ---: |
