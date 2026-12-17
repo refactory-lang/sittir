@@ -95,14 +95,14 @@ describe('the portable read', () => {
 	});
 
 	it('reads an empty list as an empty list, so its form builds back', () => {
-		expect(readFirst('struct S {}')).toEqual({ $path: 'declaration.type.struct', name: 'S', fields: [], typeParameters: [] });
+		expect(readFirst('struct S {}')).toEqual({ $path: 'declaration.type.struct', name: 'S', fields: [], typeParameters: [], bounds: [] });
 		expect(roundTrip('struct S {}')).toBe('struct S {}\n');
 		expect(roundTrip('f();')).toBe('f();\n');
 	});
 
 	it.each([
-		['struct P {\n    x: i32,\n    pub y: u8,\n}\n', { $path: 'declaration.type.struct', name: 'P', fields: [{ $path: 'declaration.member.field', name: 'x', type: 'i32' }, { $path: 'declaration.member.field.public', name: 'y', type: 'u8' }], typeParameters: [] }],
-		['struct T(i32);\n', { $path: 'declaration.type.struct.tuple', name: 'T', fields: [{ $path: 'declaration.member.field', type: 'i32', attributes: [] }], typeParameters: [] }],
+		['struct P {\n    x: i32,\n    pub y: u8,\n}\n', { $path: 'declaration.type.struct', name: 'P', fields: [{ $path: 'declaration.member.field', name: 'x', type: 'i32' }, { $path: 'declaration.member.field.public', name: 'y', type: 'u8' }], typeParameters: [], bounds: [] }],
+		['struct T(i32);\n', { $path: 'declaration.type.struct.tuple', name: 'T', fields: [{ $path: 'declaration.member.field', type: 'i32', attributes: [] }], typeParameters: [], bounds: [] }],
 		['struct U;\n', { $path: 'declaration.type.struct.unit', name: 'U', typeParameters: [] }]
 	] as const)('reads the struct %j with its fields in fields, and builds it back', (source, read) => {
 		expect(readFirst(source)).toEqual(read);
@@ -123,7 +123,7 @@ describe('the portable read', () => {
 	});
 
 	it('reads a list slot no route finds as an empty list, parsed and built alike', () => {
-		expect(readFirst('fn f() {}')).toEqual({ $path: 'declaration.function', name: 'f', parameters: [], statements: [] });
+		expect(readFirst('fn f() {}')).toEqual({ $path: 'declaration.function', name: 'f', parameters: [], statements: [], bounds: [] });
 		const built = runtime.build(readFirst('fn f() {}')) as { readonly $type: number };
 		expect((runtime.read(built) as Read).parameters).toEqual([]);
 		expect(roundTrip('fn f() {}')).toBe('fn f() {}\n');
@@ -246,12 +246,12 @@ describe('the portable read', () => {
 	it.each([
 		['fn f<T: A + B>() {}', 'typeParameters', ['A', 'B']],
 		['fn f<T: A>() {}', 'typeParameters', ['A']],
-		['fn f() where T: A + B {}', 'whereClause', ['A', 'B']],
+		['fn f() where T: A + B {}', 'bounds', ['A', 'B']],
 		['trait T: A + B {}', 'extends', ['A', 'B']],
 		['trait T: A {}', 'extends', ['A']]
 	])('reads the bounds of %j as a list, one bound or many, and builds them back', (source, slot, bounds) => {
 		const read = readFirst(source);
-		const listed = slot === 'extends' ? read.extends : slot === 'whereClause' ? ((read.whereClause as Read).wherePredicates as readonly Read[])[0]!.bounds : (read.typeParameters as readonly Read[])[0]!.bounds;
+		const listed = slot === 'extends' ? read.extends : slot === 'bounds' ? (read.bounds as readonly Read[])[0]!.bounds : (read.typeParameters as readonly Read[])[0]!.bounds;
 		expect(listed).toEqual(bounds);
 		expect(roundTrip(source)).toBe(`${source}\n`);
 	});

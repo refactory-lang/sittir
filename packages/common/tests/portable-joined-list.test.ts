@@ -12,21 +12,6 @@ const rows = engine.portable!;
 
 const PATH = 'declaration.type.type_alias.associated';
 
-const withPredicatesInBounds = (table: PortableBuildTable): PortableBuildTable => {
-	const [predicates] = table.paths['clause.where']!.arms[0]!.slots;
-	const seat = predicates!.seats.find((candidate) => candidate.many === true)!;
-	const bounds: PortableSlotRoute = {
-		name: 'bounds',
-		steps: [{ key: 'whereClause', builder: 'whereClause', optional: true }, { ...predicates!.steps[0]!, builder: 'wherePredicates' }, { key: 'items' }],
-		multiple: false,
-		list: true,
-		seats: [{ at: seat.at, kinds: seat.kinds, many: true }]
-	};
-	const row = table.paths[PATH]!;
-	const arms = row.arms.map((arm) => ({ ...arm, slots: arm.slots.map((route) => (route.name === 'whereClause' ? bounds : route)) }));
-	return { ...table, paths: { ...table.paths, [PATH]: { ...row, arms } } };
-};
-
 const undeclared = ({ name, steps, multiple, seats }: PortableSlotRoute): PortableSlotRoute => ({ name, steps, multiple, seats });
 
 const withUndeclaredBounds = (table: PortableBuildTable): PortableBuildTable => {
@@ -59,13 +44,13 @@ const runtimeOf = (table: PortableBuildTable) => ({
 	})
 });
 
-const joinedTable = withPredicatesInBounds(await (await rust.load()).portableBuild!());
+const joinedTable = await (await rust.load()).portableBuild!();
 const { read, build } = runtimeOf(joinedTable);
 
 const BOTH = 'trait T {\n    type Item: Debug where Self: Sized;\n}\n';
 const BOUND = 'trait T {\n    type Item: Debug;\n}\n';
 const PREDICATE = 'trait T {\n    type Item where Self: Sized;\n}\n';
-const predicate = { $path: 'clause.where.predicate', left: 'Self', bounds: ['Sized'] };
+const predicate = { $path: 'element.predicate', bounded: 'Self', bounds: ['Sized'] };
 const memberOf = (file: unknown): Record<string, unknown> => (file as { statements: readonly { members: readonly Record<string, unknown>[] }[] }).statements[0]!.members[0]!;
 const rendered = (structure: unknown): string => String(engine.render(build(structure as never) as never));
 

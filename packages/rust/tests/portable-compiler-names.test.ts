@@ -45,9 +45,9 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['Y17', "type A = for<'a> Tr<'a>;\n", 'type.dynamic.bare', { bounds: [{ $path: 'clause.bounds.higher_ranked', type: { $path: 'type.generic', type: 'Tr' } }] }, []],
 	['Y17', "type A = for<'a> Tr<'a> + Send;\n", 'type.dynamic.bare', { bounds: [{ $path: 'clause.bounds.higher_ranked' }, 'Send'] }, []],
 	['Y17', "type F = for<'a> Fn(&'a u8);\n", 'type.dynamic.bare', { bounds: [{ $path: 'clause.bounds.higher_ranked', type: { $path: 'type.function', trait: 'Fn' } }] }, []],
-	['Y17', "fn f() where for<'a> F: Fn(&'a u8) {}\n", 'clause.where.predicate', { typeParameters: [{ $path: 'declaration.type_parameter.lifetime' }], left: 'F' }, []],
-	['Y17', "fn f() where for<'a> fn(&'a u8): Copy {}\n", 'clause.where.predicate', { typeParameters: [{ $path: 'declaration.type_parameter.lifetime' }], left: { $path: 'type.function', typeParameters: [] } }, []],
-	['Y17', 'fn f() where fn(u8): Copy {}\n', 'clause.where.predicate', { left: { $path: 'type.function' } }, []],
+	['Y17', "fn f() where for<'a> F: Fn(&'a u8) {}\n", 'element.predicate', { typeParameters: [{ $path: 'declaration.type_parameter.lifetime' }], bounded: 'F' }, ['left', 'type']],
+	['Y17', "fn f() where for<'a> fn(&'a u8): Copy {}\n", 'element.predicate', { typeParameters: [{ $path: 'declaration.type_parameter.lifetime' }], bounded: { $path: 'type.function', typeParameters: [] } }, ['left', 'type']],
+	['Y17', 'fn f() where fn(u8): Copy {}\n', 'element.predicate', { bounded: { $path: 'type.function' } }, ['left', 'type']],
 	['Y22', 'extern crate self as x;\n', 'declaration.import.package', { module: 'self', name: 'x' }, ['alias']],
 	['Y22', "type A = &'static u8;\n", 'type.reference', { lifetime: { $path: 'identifier.lifetime', name: 'static' } }, []],
 	['Y18', 'type A = Fn() -> B + C;\n', 'type.dynamic.bare', { bounds: [{ $path: 'type.function', trait: 'Fn', returnType: 'B' }, 'C'] }, []],
@@ -81,7 +81,27 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['D11', 'fn f() {\n    match x {\n        None::<u8> => {}\n    }\n}\n', 'pattern.generic', { type: 'None' }, ['name']],
 	['D20', 'pub(in crate::a) fn f() {}\n', 'declaration.function.public.restricted', { path: { $path: 'identifier.qualified', qualifier: 'crate', name: 'a' } }, ['scope', 'module']],
 	['D13', 'extern crate serde as s;\n', 'declaration.import.package', { module: 'serde', name: 's' }, ['alias']],
-	['D13', 'pub extern crate serde;\n', 'declaration.import.package.public', { module: 'serde' }, ['alias', 'name']]
+	['D13', 'pub extern crate serde;\n', 'declaration.import.package.public', { module: 'serde' }, ['alias', 'name']],
+	['W1', 'fn f<T>() where T: Copy {}\n', 'declaration.function', { bounds: [{ $path: 'element.predicate', bounded: 'T', bounds: ['Copy'] }] }, ['whereClause']],
+	['W1', 'fn f<T>() where T: Copy {}\n', 'element.predicate', { bounded: 'T', bounds: ['Copy'] }, ['left', 'type']],
+	['W2', 'fn f<T: Copy>() {}\n', 'declaration.function', { typeParameters: [{ $path: 'declaration.type_parameter', name: 'T', bounds: ['Copy'] }] }, ['whereClause']],
+	["W3", "fn f<'a, 'b>() where 'a: 'b {}\n", 'element.predicate.lifetime', { bounded: { name: 'a' }, bounds: [{ name: 'b' }] }, ['left', 'type', 'lifetime']],
+	["W4", "fn f<F>() where for<'a> F: Fn(&'a u8) {}\n", 'element.predicate', { typeParameters: [{ $path: 'declaration.type_parameter.lifetime' }], bounded: 'F', bounds: [{ $path: 'type.function' }] }, ['left', 'type']],
+	[
+		'W5',
+		'fn f<T>() where Vec<T>: Debug, T::Item: Debug {}\n',
+		'declaration.function',
+		{ bounds: [{ $path: 'element.predicate', bounded: { $path: 'type.generic' }, bounds: ['Debug'] }, { $path: 'element.predicate', bounded: { $path: 'identifier.qualified' }, bounds: ['Debug'] }] },
+		['whereClause']
+	],
+	['W6', 'impl<T> X<T> where T: C {\n    fn m(&self) where T: D {}\n}\n', 'declaration.extension', { bounds: [{ bounded: 'T', bounds: ['C'] }] }, ['whereClause']],
+	['W6', 'impl<T> X<T> where T: C {\n    fn m(&self) where T: D {}\n}\n', 'declaration.member.method', { bounds: [{ bounded: 'T', bounds: ['D'] }] }, ['whereClause']],
+	['W8', 'type A<T> where T: C = B<T>;\n', 'declaration.type.type_alias', { bounds: [{ bounded: 'T', bounds: ['C'] }] }, ['whereClause', 'trailingWhereClause']],
+	['W8', 'impl T for S {\n    type A<U> where U: C = B<U> where U: D;\n}\n', 'declaration.type.type_alias', { bounds: [{ bounded: 'U', bounds: ['C'] }, { bounded: 'U', bounds: ['D'] }], split: 1 }, ['whereClause', 'trailingWhereClause']],
+	['W8', 'impl T for S {\n    type A<U> = B<U> where U: C;\n}\n', 'declaration.type.type_alias', { bounds: [{ bounded: 'U', bounds: ['C'] }], split: 0 }, ['whereClause', 'trailingWhereClause']],
+	['W9', 'trait A where Self: B {}\n', 'declaration.type.interface.trait', { bounds: [{ bounded: 'Self', bounds: ['B'] }] }, ['whereClause']],
+	['W9', 'struct S<T> where T: C {\n    x: T,\n}\n', 'declaration.type.struct', { bounds: [{ bounded: 'T', bounds: ['C'] }] }, ['whereClause']],
+	['W14', 'trait T {\n    type Item: Debug where Self: Sized;\n}\n', 'declaration.type.type_alias.associated', { bounds: ['Debug', { $path: 'element.predicate', bounded: 'Self', bounds: ['Sized'] }] }, ['whereClause']]
 ];
 
 const refused: ReadonlyArray<readonly [row: string, source: string]> = [

@@ -51,6 +51,7 @@ export interface KindMembers {
 	[TSKindId.ModItem]: TSKindId.ModItemExternal | TSKindId.ModItemInline;
 	[TSKindId.ForeignModItem]: TSKindId.ForeignModItemSemi | TSKindId.ForeignModItemBody;
 	[TSKindId.StructItem]: TSKindId.StructItemBrace | TSKindId.StructItemTuple | TSKindId.StructItemUnit;
+	[TSKindId.WherePredicate]: TSKindId.WherePredicateLifetime | TSKindId.WherePredicateTypeBound;
 	[TSKindId.Type]:
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.MacroType
@@ -302,7 +303,7 @@ export interface KindMembers {
 		| TSKindId.CharLiteralEscapedUnicodeFixed
 		| TSKindId.CharLiteralEscapedUnicodeBraced
 		| TSKindId.CharLiteralEscapedHex;
-	[433]:
+	[435]:
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.MacroType
 		| TSKindId.AbstractType
@@ -335,7 +336,7 @@ export interface KindMembers {
 		| TSKindId.StrKeyword
 		| TSKindId.CharKeyword
 		| TSKindId.ParenthesizedType;
-	[434]:
+	[436]:
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.ConstPattern
 		| TSKindId.MacroPattern
@@ -570,9 +571,6 @@ export interface IsGuards {
 	whereClause<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.WhereClause };
-	wherePredicate<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.WherePredicate };
 	readonly implItem: {
 		<T extends { readonly $type: number } | number>(
 			v: T
@@ -1058,6 +1056,12 @@ export interface IsGuards {
 	functionTypeFnForm<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.FunctionTypeFnForm };
+	wherePredicateLifetime<T extends { readonly $type: number } | number>(
+		v: T
+	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.WherePredicateLifetime };
+	wherePredicateTypeBound<T extends { readonly $type: number } | number>(
+		v: T
+	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.WherePredicateTypeBound };
 	modItemExternal<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ModItemExternal };
@@ -1418,6 +1422,15 @@ export interface IsGuards {
 			v: T
 		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.StructItemUnit };
 	};
+	readonly wherePredicate: {
+		<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, KindMembers[TSKindId.WherePredicate]>;
+		lifetime<T extends { readonly $type: number } | number>(
+			v: T
+		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.WherePredicateLifetime };
+		typeBound<T extends { readonly $type: number } | number>(
+			v: T
+		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.WherePredicateTypeBound };
+	};
 	type<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, KindMembers[TSKindId.Type]>;
 	readonly functionType: {
 		<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, KindMembers[TSKindId.FunctionType]>;
@@ -1720,43 +1733,44 @@ export interface IsGuards {
 }
 
 const _supertype_statement_ids = new Set<number>([
-	179, 205, 256, 416, 417, 418, 178, 190, 191, 386, 387, 395, 396, 422, 423, 424, 197, 198, 207, 208, 209, 212, 213,
+	179, 205, 256, 418, 419, 420, 178, 190, 191, 388, 389, 397, 398, 424, 425, 426, 197, 198, 207, 208, 209, 212, 213,
 	214, 222, 223, 204, 206
 ]);
 const _supertype_declarationStatement_ids = new Set<number>([
-	205, 256, 416, 417, 418, 178, 190, 191, 386, 387, 395, 396, 422, 423, 424, 197, 198, 207, 208, 209, 212, 213, 214,
+	205, 256, 418, 419, 420, 178, 190, 191, 388, 389, 397, 398, 424, 425, 426, 197, 198, 207, 208, 209, 212, 213, 214,
 	222, 223, 204, 206
 ]);
-const _supertype_macroDefinition_ids = new Set<number>([416, 417, 418]);
-const _supertype_tokenTreePattern_ids = new Set<number>([405, 406, 407]);
-const _supertype_tokenTree_ids = new Set<number>([408, 409, 410]);
-const _supertype_modItem_ids = new Set<number>([386, 387]);
-const _supertype_foreignModItem_ids = new Set<number>([395, 396]);
-const _supertype_structItem_ids = new Set<number>([422, 423, 424]);
+const _supertype_macroDefinition_ids = new Set<number>([418, 419, 420]);
+const _supertype_tokenTreePattern_ids = new Set<number>([407, 408, 409]);
+const _supertype_tokenTree_ids = new Set<number>([410, 411, 412]);
+const _supertype_modItem_ids = new Set<number>([388, 389]);
+const _supertype_foreignModItem_ids = new Set<number>([397, 398]);
+const _supertype_structItem_ids = new Set<number>([424, 425, 426]);
+const _supertype_wherePredicate_ids = new Set<number>([386, 387]);
 const _supertype_type_ids = new Set<number>([
-	260, 487, 252, 249, 388, 389, 243, 240, 241, 238, 384, 385, 1, 251, 253, 245, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69,
+	260, 489, 252, 249, 390, 391, 243, 240, 241, 238, 384, 385, 1, 251, 253, 245, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69,
 	70, 71, 72, 73, 74, 75, 76, 361
 ]);
 const _supertype_functionType_ids = new Set<number>([384, 385]);
-const _supertype_pointerType_ids = new Set<number>([388, 389]);
+const _supertype_pointerType_ids = new Set<number>([390, 391]);
 const _supertype_expression_ids = new Set<number>([
 	260, 264, 375, 376, 377, 378, 265, 267, 268, 269, 270, 273, 271, 272, 329, 330, 147, 148, 149, 150, 145, 146, 119,
-	120, 141, 142, 143, 144, 162, 1, 129, 242, 304, 305, 440, 441, 277, 256, 278, 301, 302, 303, 373, 374, 276, 279, 306,
-	307, 308, 309, 310, 284, 289, 294, 295, 296, 297, 390, 391, 392, 393
+	120, 141, 142, 143, 144, 162, 1, 129, 242, 304, 305, 442, 443, 277, 256, 278, 301, 302, 303, 373, 374, 276, 279, 306,
+	307, 308, 309, 310, 284, 289, 294, 295, 296, 297, 392, 393, 394, 395
 ]);
-const _supertype_delimTokenTree_ids = new Set<number>([411, 412, 413]);
-const _supertype_rangeExpression_ids = new Set<number>([390, 391, 392, 393]);
+const _supertype_delimTokenTree_ids = new Set<number>([413, 414, 415]);
+const _supertype_rangeExpression_ids = new Set<number>([392, 393, 394, 395]);
 const _supertype_referenceExpression_ids = new Set<number>([375, 376, 377, 378]);
-const _supertype_arrayExpression_ids = new Set<number>([440, 441]);
-const _supertype_matchArm_ids = new Set<number>([397, 398]);
+const _supertype_arrayExpression_ids = new Set<number>([442, 443]);
+const _supertype_matchArm_ids = new Set<number>([399, 400]);
 const _supertype_closureExpression_ids = new Set<number>([373, 374]);
 const _supertype_pattern_ids = new Set<number>([
-	260, 483, 486, 329, 330, 147, 148, 149, 150, 145, 146, 119, 120, 141, 142, 143, 144, 162, 327, 1, 312, 313, 315, 316,
-	321, 314, 322, 323, 318, 319, 435, 436, 420, 421, 419, 437, 438
+	260, 485, 488, 329, 330, 147, 148, 149, 150, 145, 146, 119, 120, 141, 142, 143, 144, 162, 327, 1, 312, 313, 315, 316,
+	321, 314, 322, 323, 318, 319, 437, 438, 422, 423, 421, 439, 440
 ]);
-const _supertype_fieldPattern_ids = new Set<number>([414, 415]);
-const _supertype_rangePattern_ids = new Set<number>([420, 421, 419]);
-const _supertype_orPattern_ids = new Set<number>([437, 438]);
+const _supertype_fieldPattern_ids = new Set<number>([416, 417]);
+const _supertype_rangePattern_ids = new Set<number>([422, 423, 421]);
+const _supertype_orPattern_ids = new Set<number>([439, 440]);
 const _supertype_literal_ids = new Set<number>([
 	329, 330, 147, 148, 149, 150, 145, 146, 119, 120, 141, 142, 143, 144, 162
 ]);
@@ -1768,17 +1782,17 @@ const _supertype_charLiteral_ids = new Set<number>([147, 148, 149, 150, 145, 146
 const _supertype_escapeSequence_ids = new Set<number>([151, 152, 153, 154]);
 const _supertype_comment_ids = new Set<number>([334, 337]);
 const _supertype_patternNoTopAlt_ids = new Set<number>([
-	260, 483, 486, 329, 330, 147, 148, 149, 150, 145, 146, 119, 120, 141, 142, 143, 144, 162, 327, 1, 312, 313, 315, 316,
-	321, 314, 322, 323, 318, 319, 435, 436, 420, 421, 419
+	260, 485, 488, 329, 330, 147, 148, 149, 150, 145, 146, 119, 120, 141, 142, 143, 144, 162, 327, 1, 312, 313, 315, 316,
+	321, 314, 322, 323, 318, 319, 437, 438, 422, 423, 421
 ]);
 const _supertype_charLiteralEscaped_ids = new Set<number>([147, 148, 149, 150]);
-const _supertype_433_ids = new Set<number>([
-	260, 487, 252, 249, 388, 389, 243, 240, 241, 238, 384, 1, 251, 253, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71,
+const _supertype_435_ids = new Set<number>([
+	260, 489, 252, 249, 390, 391, 243, 240, 241, 238, 384, 1, 251, 253, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71,
 	72, 73, 74, 75, 76, 361
 ]);
-const _supertype_434_ids = new Set<number>([
-	260, 483, 486, 329, 330, 147, 148, 149, 150, 145, 146, 119, 120, 141, 142, 143, 144, 162, 327, 1, 312, 313, 315, 316,
-	321, 314, 322, 323, 318, 319, 435, 436
+const _supertype_436_ids = new Set<number>([
+	260, 485, 488, 329, 330, 147, 148, 149, 150, 145, 146, 119, 120, 141, 142, 143, 144, 162, 327, 1, 312, 313, 315, 316,
+	321, 314, 322, 323, 318, 319, 437, 438
 ]);
 const _supertype_layout_ids = new Set<number>([168, 169, 170, 171, 172, 173, 174, 175]);
 
@@ -1790,6 +1804,7 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.ModItem, _supertype_modItem_ids],
 	[TSKindId.ForeignModItem, _supertype_foreignModItem_ids],
 	[TSKindId.StructItem, _supertype_structItem_ids],
+	[TSKindId.WherePredicate, _supertype_wherePredicate_ids],
 	[TSKindId.Type, _supertype_type_ids],
 	[TSKindId.FunctionType, _supertype_functionType_ids],
 	[TSKindId.PointerType, _supertype_pointerType_ids],
@@ -1811,8 +1826,8 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.EscapeSequence, _supertype_escapeSequence_ids],
 	[TSKindId.PatternNoTopAlt, _supertype_patternNoTopAlt_ids],
 	[TSKindId.CharLiteralEscaped, _supertype_charLiteralEscaped_ids],
-	[433, _supertype_433_ids],
-	[434, _supertype_434_ids],
+	[435, _supertype_435_ids],
+	[436, _supertype_436_ids],
 	[TSKindId.FragmentSpecifier, new Set<number>([12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26])],
 	[TSKindId.BooleanLiteral, new Set<number>([119, 120])],
 	[TSKindId.PrimitiveType, new Set<number>([60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76])],
@@ -1920,6 +1935,8 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_StructItemBrace_guard = _g(TSKindId.StructItemBrace);
 	const _kind_StructItemTuple_guard = _g(TSKindId.StructItemTuple);
 	const _kind_StructItemUnit_guard = _g(TSKindId.StructItemUnit);
+	const _kind_WherePredicateLifetime_guard = _g(TSKindId.WherePredicateLifetime);
+	const _kind_WherePredicateTypeBound_guard = _g(TSKindId.WherePredicateTypeBound);
 	const _kind_FunctionTypeTraitForm_guard = _g(TSKindId.FunctionTypeTraitForm);
 	const _kind_FunctionTypeFnForm_guard = _g(TSKindId.FunctionTypeFnForm);
 	const _kind_PointerTypeConst_guard = _g(TSKindId.PointerTypeConst);
@@ -1993,7 +2010,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_FieldDeclaration_guard = _g(TSKindId.FieldDeclaration);
 	const _kind_OrderedFieldDeclarationList_guard = _g(TSKindId.OrderedFieldDeclarationList);
 	const _kind_WhereClause_guard = _g(TSKindId.WhereClause);
-	const _kind_WherePredicate_guard = _g(TSKindId.WherePredicate);
 	const _kind_TraitBounds_guard = _g(TSKindId.TraitBounds);
 	const _kind_HigherRankedTraitBound_guard = _g(TSKindId.HigherRankedTraitBound);
 	const _kind_RemovedTraitBound_guard = _g(TSKindId.RemovedTraitBound);
@@ -2243,6 +2259,10 @@ export function guardsWith(test: KindTest): IsGuards {
 		tuple: _kind_StructItemTuple_guard,
 		unit: _kind_StructItemUnit_guard
 	});
+	const _supertype_wherePredicate_guard = _vg(_mg(211), {
+		lifetime: _kind_WherePredicateLifetime_guard,
+		typeBound: _kind_WherePredicateTypeBound_guard
+	});
 	const _supertype_functionType_guard = _vg(_mg(239), {
 		traitForm: _kind_FunctionTypeTraitForm_guard,
 		fnForm: _kind_FunctionTypeFnForm_guard
@@ -2369,7 +2389,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		functionItem: _kind_FunctionItem_guard,
 		functionSignatureItem: _kind_FunctionSignatureItem_guard,
 		whereClause: _kind_WhereClause_guard,
-		wherePredicate: _kind_WherePredicate_guard,
 		implItem: _form_ImplItem_guard,
 		traitItem: _kind_TraitItem_guard,
 		associatedType: _kind_AssociatedType_guard,
@@ -2517,6 +2536,8 @@ export function guardsWith(test: KindTest): IsGuards {
 		visibilityModifierPub: _kind_VisibilityModifierPub_guard,
 		functionTypeTraitForm: _kind_FunctionTypeTraitForm_guard,
 		functionTypeFnForm: _kind_FunctionTypeFnForm_guard,
+		wherePredicateLifetime: _kind_WherePredicateLifetime_guard,
+		wherePredicateTypeBound: _kind_WherePredicateTypeBound_guard,
 		modItemExternal: _kind_ModItemExternal_guard,
 		modItemInline: _kind_ModItemInline_guard,
 		pointerTypeConst: _kind_PointerTypeConst_guard,
@@ -2593,6 +2614,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		modItem: _supertype_modItem_guard,
 		foreignModItem: _supertype_foreignModItem_guard,
 		structItem: _supertype_structItem_guard,
+		wherePredicate: _supertype_wherePredicate_guard,
 		type: _mg(235),
 		functionType: _supertype_functionType_guard,
 		pointerType: _supertype_pointerType_guard,

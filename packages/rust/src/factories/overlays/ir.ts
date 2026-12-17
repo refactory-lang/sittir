@@ -32,7 +32,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly functionItem: Builders['buildFunctionItem'];
 	readonly functionSignatureItem: Builders['buildFunctionSignatureItem'];
 	readonly whereClause: Builders['buildWhereClause'];
-	readonly wherePredicate: Builders['buildWherePredicate'];
 	readonly implItem: Overlay.Routes<Builders>['implItem'];
 	readonly traitItem: Builders['buildTraitItem'];
 	readonly associatedType: Builders['buildAssociatedType'];
@@ -165,6 +164,8 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly referenceExpressionBare: Builders['buildReferenceExpressionBare'];
 	readonly functionTypeTraitForm: Builders['buildFunctionTypeTraitForm'];
 	readonly functionTypeFnForm: Builders['buildFunctionTypeFnForm'];
+	readonly wherePredicateLifetime: Builders['buildWherePredicateLifetime'];
+	readonly wherePredicateTypeBound: Builders['buildWherePredicateTypeBound'];
 	readonly modItemExternal: Builders['buildModItemExternal'];
 	readonly modItemInline: Builders['buildModItemInline'];
 	readonly pointerTypeConst: Builders['buildPointerTypeConst'];
@@ -220,6 +221,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly modItem: Overlay.Routes<Builders>['modItem'];
 	readonly foreignModItem: Overlay.Routes<Builders>['foreignModItem'];
 	readonly structItem: Overlay.Routes<Builders>['structItem'];
+	readonly wherePredicate: Overlay.Routes<Builders>['wherePredicate'];
 	readonly functionType: Overlay.Routes<Builders>['functionType'];
 	readonly pointerType: Overlay.Routes<Builders>['pointerType'];
 	readonly delimTokenTree: Overlay.Routes<Builders>['delimTokenTree'];
@@ -657,6 +659,12 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		tuple: $at('buildStructItemTuple'),
 		unit: $at('buildStructItemUnit')
 	} as const);
+	const wherePredicate: Overlay.Routes<Builders>['wherePredicate'] = Object.freeze(
+		Object.assign(delegate($at('buildWherePredicateTypeBound')), {
+			lifetime: $at('buildWherePredicateLifetime'),
+			typeBound: $at('buildWherePredicateTypeBound')
+		} as const)
+	);
 	const functionType: Overlay.Routes<Builders>['functionType'] = Object.freeze({
 		traitForm: $at('buildFunctionTypeTraitForm'),
 		fnForm: $at('buildFunctionTypeFnForm')
@@ -889,7 +897,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		functionItem: $at('buildFunctionItem'),
 		functionSignatureItem: $at('buildFunctionSignatureItem'),
 		whereClause: $at('buildWhereClause'),
-		wherePredicate: $at('buildWherePredicate'),
 		implItem: implItem,
 		traitItem: $at('buildTraitItem'),
 		associatedType: $at('buildAssociatedType'),
@@ -1022,6 +1029,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		referenceExpressionBare: $at('buildReferenceExpressionBare'),
 		functionTypeTraitForm: $at('buildFunctionTypeTraitForm'),
 		functionTypeFnForm: $at('buildFunctionTypeFnForm'),
+		wherePredicateLifetime: $at('buildWherePredicateLifetime'),
+		wherePredicateTypeBound: $at('buildWherePredicateTypeBound'),
 		modItemExternal: $at('buildModItemExternal'),
 		modItemInline: $at('buildModItemInline'),
 		pointerTypeConst: $at('buildPointerTypeConst'),
@@ -1077,6 +1086,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		modItem: modItem,
 		foreignModItem: foreignModItem,
 		structItem: structItem,
+		wherePredicate: wherePredicate,
 		functionType: functionType,
 		pointerType: pointerType,
 		delimTokenTree: delimTokenTree,

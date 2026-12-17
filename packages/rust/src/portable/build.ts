@@ -225,7 +225,7 @@ const clause_bounds_removed$217_type = (value: clause_bounds_removed$217_type$It
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 238, 240, 241, 243, 249, 250, 251, 252,
-					253, 262, 338, 361, 384, 388, 389, 487
+					253, 262, 338, 361, 384, 390, 391, 489
 				]
 			)
 		)
@@ -255,14 +255,14 @@ const clause_bounds_removed$217_type = (value: clause_bounds_removed$217_type$It
 			return type_generic$243(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$487(value);
+			return type_macro$489(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$389(value);
-			return type_pointer$388(value);
+			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
 			return type_reference$249(value);
@@ -319,7 +319,7 @@ const clause_import_alias$227_name = (value: clause_import_alias$227_name$Item) 
 			case 'crate':
 				return 131;
 			case 'self':
-				return 489;
+				return 491;
 			case 'super':
 				return 130;
 			default:
@@ -331,14 +331,14 @@ const clause_import_alias$227_name = (value: clause_import_alias$227_name$Item) 
 		return unnumbered('clause.import.alias.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 130, 131, 260, 489])) return value;
+		if (seated(value, [1, 130, 131, 260, 491])) return value;
 		return unseated('clause.import.alias.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$489(value);
+			if (value.$value === 'self') return identifier$491(value);
 			return identifier$1(value);
 		case undefined:
 		case 'qualified':
@@ -399,7 +399,7 @@ const clause_import_list$226_items$item = (value: clause_import_list$226_items$i
 			case 'crate':
 				return 131;
 			case 'self':
-				return 489;
+				return 491;
 			case 'super':
 				return 130;
 			default:
@@ -411,7 +411,7 @@ const clause_import_list$226_items$item = (value: clause_import_list$226_items$i
 		return unnumbered('clause.import.list.items', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 130, 131, 225, 226, 227, 228, 260, 489])) return value;
+		if (seated(value, [1, 130, 131, 225, 226, 227, 228, 260, 491])) return value;
 		return unseated('clause.import.list.items', value);
 	}
 	switch (value.$path) {
@@ -430,7 +430,7 @@ const clause_import_list$226_items$item = (value: clause_import_list$226_items$i
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$489(value);
+			if (value.$value === 'self') return identifier$491(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -471,7 +471,7 @@ const clause_import_list_scoped$225_path = (value: clause_import_list_scoped$225
 			case 'crate':
 				return 131;
 			case 'self':
-				return 489;
+				return 491;
 			case 'super':
 				return 130;
 			default:
@@ -483,14 +483,14 @@ const clause_import_list_scoped$225_path = (value: clause_import_list_scoped$225
 		return unnumbered('clause.import.list.scoped.path', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 130, 131, 260, 489])) return value;
+		if (seated(value, [1, 130, 131, 260, 491])) return value;
 		return unseated('clause.import.list.scoped.path', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$489(value);
+			if (value.$value === 'self') return identifier$491(value);
 			return identifier$1(value);
 		case undefined:
 		case 'qualified':
@@ -614,7 +614,7 @@ const clause_let$285_pattern = (value: clause_let$285_pattern$Item) => {
 			case '..':
 				return 318;
 			case '_':
-				return 435;
+				return 437;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -638,8 +638,8 @@ const clause_let$285_pattern = (value: clause_let$285_pattern$Item) => {
 				value,
 				[
 					1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 311, 312, 313, 314, 315, 316, 318,
-					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 419, 420, 421, 435, 436, 437, 483,
-					486
+					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 439, 485,
+					488
 				]
 			)
 		)
@@ -733,7 +733,7 @@ const clause_let$285_pattern = (value: clause_let$285_pattern$Item) => {
 			return pattern_as$322(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$483(value);
+			return pattern_const$485(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -749,28 +749,28 @@ const clause_let$285_pattern = (value: clause_let$285_pattern$Item) => {
 			return pattern_list$314(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$486(value);
+			return pattern_macro$488(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$319(value);
 		case 'or':
 		case 'pattern.or':
-			return pattern_or$437(value);
+			return pattern_or$439(value);
 		case 'parenthesized':
 		case 'pattern.parenthesized':
-			return pattern_parenthesized$436(value);
+			return pattern_parenthesized$438(value);
 		case 'exclusive':
 		case 'pattern.range.exclusive':
-			if (value.start !== undefined && value.end === undefined) return pattern_range_exclusive$421(value);
-			if (value.end !== undefined && value.start === undefined) return pattern_range_exclusive$419(value);
-			return pattern_range_exclusive$420(value);
+			if (value.start !== undefined && value.end === undefined) return pattern_range_exclusive$423(value);
+			if (value.end !== undefined && value.start === undefined) return pattern_range_exclusive$421(value);
+			return pattern_range_exclusive$422(value);
 		case 'inclusive':
 		case 'pattern.range.inclusive':
-			if (value.end !== undefined && value.start === undefined) return pattern_range_inclusive$419(value);
-			return pattern_range_inclusive$420(value);
+			if (value.end !== undefined && value.start === undefined) return pattern_range_inclusive$421(value);
+			return pattern_range_inclusive$422(value);
 		case 'legacy':
 		case 'pattern.range.inclusive.legacy':
-			return pattern_range_inclusive_legacy$420(value);
+			return pattern_range_inclusive_legacy$422(value);
 		case 'reference':
 		case 'pattern.reference':
 			return pattern_reference$321(value);
@@ -1072,8 +1072,8 @@ const clause_let$285_value = (value: clause_let$285_value$Item) => {
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -1188,10 +1188,10 @@ const clause_let$285_value = (value: clause_let$285_value$Item) => {
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -1237,16 +1237,16 @@ const clause_let$285_value = (value: clause_let$285_value$Item) => {
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -1699,7 +1699,7 @@ const clause_let_chain$286_left = (value: clause_let_chain$286_left$Item) => {
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 285, 286, 289, 294, 295, 296, 297, 298,
 					301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377,
-					378, 390, 391, 392, 393, 440, 441
+					378, 392, 393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -1820,10 +1820,10 @@ const clause_let_chain$286_left = (value: clause_let_chain$286_left$Item) => {
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -1869,16 +1869,16 @@ const clause_let_chain$286_left = (value: clause_let_chain$286_left$Item) => {
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -2328,7 +2328,7 @@ const clause_let_chain$286_rights = (value: clause_let_chain$286_rights$Item) =>
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 285, 289, 294, 295, 296, 297, 298, 301,
 					302, 303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378,
-					390, 391, 392, 393, 440, 441
+					392, 393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -2446,10 +2446,10 @@ const clause_let_chain$286_rights = (value: clause_let_chain$286_rights$Item) =>
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -2495,16 +2495,16 @@ const clause_let_chain$286_rights = (value: clause_let_chain$286_rights$Item) =>
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -2680,19 +2680,19 @@ const clause_macro_rule$181_left = (value: clause_macro_rule$181_left$Item) => {
 		return unnumbered('clause.macro.rule.left', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [183, 405, 406, 407])) return value;
+		if (seated(value, [183, 407, 408, 409])) return value;
 		return unseated('clause.macro.rule.left', value);
 	}
 	switch (value.$path) {
 		case 'brace':
 		case 'element.macro.token_tree.pattern.brace':
-			return element_macro_token_tree_pattern_brace$407(value);
+			return element_macro_token_tree_pattern_brace$409(value);
 		case 'bracket':
 		case 'element.macro.token_tree.pattern.bracket':
-			return element_macro_token_tree_pattern_bracket$406(value);
+			return element_macro_token_tree_pattern_bracket$408(value);
 		case 'paren':
 		case 'element.macro.token_tree.pattern.paren':
-			return element_macro_token_tree_pattern_paren$405(value);
+			return element_macro_token_tree_pattern_paren$407(value);
 		default:
 			return unbuilt('clause.macro.rule.left', value);
 	}
@@ -2715,38 +2715,22 @@ const clause_macro_rule$181_right = (value: clause_macro_rule$181_right$Item) =>
 		return unnumbered('clause.macro.rule.right', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [187, 408, 409, 410])) return value;
+		if (seated(value, [187, 410, 411, 412])) return value;
 		return unseated('clause.macro.rule.right', value);
 	}
 	switch (value.$path) {
 		case 'brace':
 		case 'element.macro.token_tree.brace':
-			return element_macro_token_tree_brace$410(value);
+			return element_macro_token_tree_brace$412(value);
 		case 'bracket':
 		case 'element.macro.token_tree.bracket':
-			return element_macro_token_tree_bracket$409(value);
+			return element_macro_token_tree_bracket$411(value);
 		case 'paren':
 		case 'element.macro.token_tree.paren':
-			return element_macro_token_tree_paren$408(value);
+			return element_macro_token_tree_paren$410(value);
 		default:
 			return unbuilt('clause.macro.rule.right', value);
 	}
-};
-type clause_where$210_wherePredicates$item$Item =
-	| PathInput<RustMap, 'clause.where.predicate'>
-	| RustMap['nodes']['clause.where.predicate'];
-const clause_where$210_wherePredicates$item = (value: clause_where$210_wherePredicates$item$Item) => {
-	if (typeof value === 'string') {
-		return untexted('clause.where.wherePredicates', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('clause.where.wherePredicates', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [211])) return value;
-		return unseated('clause.where.wherePredicates', value);
-	}
-	return unbuilt('clause.where.wherePredicates', value);
 };
 type declaration_constant$205_name$Item =
 	| Text<RustMap, 'identifier'>
@@ -2898,7 +2882,7 @@ const declaration_constant$205_type = (value: declaration_constant$205_type$Item
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 388, 389, 487
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
 				]
 			)
 		)
@@ -2931,14 +2915,14 @@ const declaration_constant$205_type = (value: declaration_constant$205_type$Item
 			return type_generic$243(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$487(value);
+			return type_macro$489(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$389(value);
-			return type_pointer$388(value);
+			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
 			return type_reference$249(value);
@@ -3237,8 +3221,8 @@ const declaration_constant$205_value = (value: declaration_constant$205_value$It
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -3353,10 +3337,10 @@ const declaration_constant$205_value = (value: declaration_constant$205_value$It
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -3402,16 +3386,16 @@ const declaration_constant$205_value = (value: declaration_constant$205_value$It
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -3622,84 +3606,6 @@ const declaration_import_package$204_name = (value: declaration_import_package$2
 			return unbuilt('declaration.import.package.name', value);
 	}
 };
-type declaration_macro$416_name$Item =
-	| Text<RustMap, 'identifier'>
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier'];
-const declaration_macro$416_name = (value: declaration_macro$416_name$Item) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.macro.name', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1])) return value;
-		return unseated('declaration.macro.name', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(value);
-		default:
-			return unbuilt('declaration.macro.name', value);
-	}
-};
-type declaration_macro$416_rules$item$Item =
-	| PathInput<RustMap, 'clause.macro.rule'>
-	| RustMap['nodes']['clause.macro.rule'];
-const declaration_macro$416_rules$item = (value: declaration_macro$416_rules$item$Item) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.macro.rules', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.macro.rules', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [181])) return value;
-		return unseated('declaration.macro.rules', value);
-	}
-	return clause_macro_rule$181(value);
-};
-type declaration_macro$417_name$Item =
-	| Text<RustMap, 'identifier'>
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier'];
-const declaration_macro$417_name = (value: declaration_macro$417_name$Item) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-		return b.identifier(value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.macro.name', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1])) return value;
-		return unseated('declaration.macro.name', value);
-	}
-	switch (value.$path) {
-		case 'identifier':
-			return identifier$1(value);
-		default:
-			return unbuilt('declaration.macro.name', value);
-	}
-};
-type declaration_macro$417_rules$item$Item =
-	| PathInput<RustMap, 'clause.macro.rule'>
-	| RustMap['nodes']['clause.macro.rule'];
-const declaration_macro$417_rules$item = (value: declaration_macro$417_rules$item$Item) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.macro.rules', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.macro.rules', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [181])) return value;
-		return unseated('declaration.macro.rules', value);
-	}
-	return clause_macro_rule$181(value);
-};
 type declaration_macro$418_name$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
@@ -3739,11 +3645,89 @@ const declaration_macro$418_rules$item = (value: declaration_macro$418_rules$ite
 	}
 	return clause_macro_rule$181(value);
 };
-type declaration_macro_brace$418_name$Item =
+type declaration_macro$419_name$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier'];
-const declaration_macro_brace$418_name = (value: declaration_macro_brace$418_name$Item) => {
+const declaration_macro$419_name = (value: declaration_macro$419_name$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+		return b.identifier(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.macro.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
+		return unseated('declaration.macro.name', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('declaration.macro.name', value);
+	}
+};
+type declaration_macro$419_rules$item$Item =
+	| PathInput<RustMap, 'clause.macro.rule'>
+	| RustMap['nodes']['clause.macro.rule'];
+const declaration_macro$419_rules$item = (value: declaration_macro$419_rules$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.macro.rules', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.macro.rules', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [181])) return value;
+		return unseated('declaration.macro.rules', value);
+	}
+	return clause_macro_rule$181(value);
+};
+type declaration_macro$420_name$Item =
+	| Text<RustMap, 'identifier'>
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier'];
+const declaration_macro$420_name = (value: declaration_macro$420_name$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+		return b.identifier(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.macro.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
+		return unseated('declaration.macro.name', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('declaration.macro.name', value);
+	}
+};
+type declaration_macro$420_rules$item$Item =
+	| PathInput<RustMap, 'clause.macro.rule'>
+	| RustMap['nodes']['clause.macro.rule'];
+const declaration_macro$420_rules$item = (value: declaration_macro$420_rules$item$Item) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.macro.rules', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.macro.rules', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [181])) return value;
+		return unseated('declaration.macro.rules', value);
+	}
+	return clause_macro_rule$181(value);
+};
+type declaration_macro_brace$420_name$Item =
+	| Text<RustMap, 'identifier'>
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier'];
+const declaration_macro_brace$420_name = (value: declaration_macro_brace$420_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
@@ -3762,10 +3746,10 @@ const declaration_macro_brace$418_name = (value: declaration_macro_brace$418_nam
 			return unbuilt('declaration.macro.brace.name', value);
 	}
 };
-type declaration_macro_brace$418_rules$item$Item =
+type declaration_macro_brace$420_rules$item$Item =
 	| PathInput<RustMap, 'clause.macro.rule'>
 	| RustMap['nodes']['clause.macro.rule'];
-const declaration_macro_brace$418_rules$item = (value: declaration_macro_brace$418_rules$item$Item) => {
+const declaration_macro_brace$420_rules$item = (value: declaration_macro_brace$420_rules$item$Item) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.macro.brace.rules', value);
 	}
@@ -3778,11 +3762,11 @@ const declaration_macro_brace$418_rules$item = (value: declaration_macro_brace$4
 	}
 	return clause_macro_rule$181(value);
 };
-type declaration_macro_bracket$417_name$Item =
+type declaration_macro_bracket$419_name$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier'];
-const declaration_macro_bracket$417_name = (value: declaration_macro_bracket$417_name$Item) => {
+const declaration_macro_bracket$419_name = (value: declaration_macro_bracket$419_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
@@ -3801,10 +3785,10 @@ const declaration_macro_bracket$417_name = (value: declaration_macro_bracket$417
 			return unbuilt('declaration.macro.bracket.name', value);
 	}
 };
-type declaration_macro_bracket$417_rules$item$Item =
+type declaration_macro_bracket$419_rules$item$Item =
 	| PathInput<RustMap, 'clause.macro.rule'>
 	| RustMap['nodes']['clause.macro.rule'];
-const declaration_macro_bracket$417_rules$item = (value: declaration_macro_bracket$417_rules$item$Item) => {
+const declaration_macro_bracket$419_rules$item = (value: declaration_macro_bracket$419_rules$item$Item) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.macro.bracket.rules', value);
 	}
@@ -3817,11 +3801,11 @@ const declaration_macro_bracket$417_rules$item = (value: declaration_macro_brack
 	}
 	return clause_macro_rule$181(value);
 };
-type declaration_macro_paren$416_name$Item =
+type declaration_macro_paren$418_name$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier'];
-const declaration_macro_paren$416_name = (value: declaration_macro_paren$416_name$Item) => {
+const declaration_macro_paren$418_name = (value: declaration_macro_paren$418_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
@@ -3840,10 +3824,10 @@ const declaration_macro_paren$416_name = (value: declaration_macro_paren$416_nam
 			return unbuilt('declaration.macro.paren.name', value);
 	}
 };
-type declaration_macro_paren$416_rules$item$Item =
+type declaration_macro_paren$418_rules$item$Item =
 	| PathInput<RustMap, 'clause.macro.rule'>
 	| RustMap['nodes']['clause.macro.rule'];
-const declaration_macro_paren$416_rules$item = (value: declaration_macro_paren$416_rules$item$Item) => {
+const declaration_macro_paren$418_rules$item = (value: declaration_macro_paren$418_rules$item$Item) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.macro.paren.rules', value);
 	}
@@ -4167,8 +4151,8 @@ const declaration_member_enum_member$200_value = (value: declaration_member_enum
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -4283,10 +4267,10 @@ const declaration_member_enum_member$200_value = (value: declaration_member_enum
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -4332,16 +4316,16 @@ const declaration_member_enum_member$200_value = (value: declaration_member_enum
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -4499,11 +4483,11 @@ const declaration_member_enum_member$200_value = (value: declaration_member_enum
 			return unbuilt('declaration.member.enum_member.value', value);
 	}
 };
-type declaration_module$386_name$Item =
+type declaration_module$388_name$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier'];
-const declaration_module$386_name = (value: declaration_module$386_name$Item) => {
+const declaration_module$388_name = (value: declaration_module$388_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
@@ -4522,11 +4506,11 @@ const declaration_module$386_name = (value: declaration_module$386_name$Item) =>
 			return unbuilt('declaration.module.name', value);
 	}
 };
-type declaration_module$387_name$Item =
+type declaration_module$389_name$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier'];
-const declaration_module$387_name = (value: declaration_module$387_name$Item) => {
+const declaration_module$389_name = (value: declaration_module$389_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
@@ -4545,7 +4529,7 @@ const declaration_module$387_name = (value: declaration_module$387_name$Item) =>
 			return unbuilt('declaration.module.name', value);
 	}
 };
-type declaration_module$387_statements$item$Item =
+type declaration_module$389_statements$item$Item =
 	| ';'
 	| Text<RustMap, 'statement.empty'>
 	| BuildInput<RustMap, 'attribute'>
@@ -4823,7 +4807,7 @@ type declaration_module$387_statements$item$Item =
 	| BuildInput<RustMap, 'statement.import.public.restricted'>
 	| TailInput<RustMap, 'statement.import.public.restricted', 'import.public.restricted'>
 	| RustMap['nodes']['statement.import.public.restricted'];
-const declaration_module$387_statements$item = (value: declaration_module$387_statements$item$Item) => {
+const declaration_module$389_statements$item = (value: declaration_module$389_statements$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
@@ -4840,8 +4824,8 @@ const declaration_module$387_statements$item = (value: declaration_module$387_st
 			seated(
 				value,
 				[
-					178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 386, 387, 395,
-					396, 416, 417, 418, 422, 423, 424
+					178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 388, 389, 397,
+					398, 418, 419, 420, 424, 425, 426
 				]
 			)
 		)
@@ -4929,21 +4913,21 @@ const declaration_module$387_statements$item = (value: declaration_module$387_st
 			return unbuilt('declaration.module.statements', value);
 		case 'brace':
 		case 'declaration.macro.brace':
-			return declaration_macro_brace$418(value);
+			return declaration_macro_brace$420(value);
 		case 'bracket':
 		case 'declaration.macro.bracket':
-			return declaration_macro_bracket$417(value);
+			return declaration_macro_bracket$419(value);
 		case 'paren':
 		case 'declaration.macro.paren':
-			return declaration_macro_paren$416(value);
+			return declaration_macro_paren$418(value);
 		case 'module':
 		case 'declaration.module':
-			if (value.name !== undefined && value.statements === undefined) return declaration_module$386(value);
-			return declaration_module$387(value);
+			if (value.name !== undefined && value.statements === undefined) return declaration_module$388(value);
+			return declaration_module$389(value);
 		case 'foreign':
 		case 'declaration.module.foreign':
-			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$395(value);
-			return declaration_module_foreign$396(value);
+			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$397(value);
+			return declaration_module_foreign$398(value);
 		case 'module.private':
 		case 'declaration.module.private':
 			return unbuilt('declaration.module.statements', value);
@@ -5138,10 +5122,10 @@ const declaration_module$387_statements$item = (value: declaration_module$387_st
 			return unbuilt('declaration.module.statements', value);
 	}
 };
-type declaration_module_foreign$395_extern$Item =
+type declaration_module_foreign$397_extern$Item =
 	| PathInput<RustMap, 'modifier.extern'>
 	| RustMap['nodes']['modifier.extern'];
-const declaration_module_foreign$395_extern = (value: declaration_module_foreign$395_extern$Item) => {
+const declaration_module_foreign$397_extern = (value: declaration_module_foreign$397_extern$Item) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.module.foreign.extern', value);
 	}
@@ -5154,10 +5138,10 @@ const declaration_module_foreign$395_extern = (value: declaration_module_foreign
 	}
 	return modifier_extern$233(value);
 };
-type declaration_module_foreign$396_extern$Item =
+type declaration_module_foreign$398_extern$Item =
 	| PathInput<RustMap, 'modifier.extern'>
 	| RustMap['nodes']['modifier.extern'];
-const declaration_module_foreign$396_extern = (value: declaration_module_foreign$396_extern$Item) => {
+const declaration_module_foreign$398_extern = (value: declaration_module_foreign$398_extern$Item) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.module.foreign.extern', value);
 	}
@@ -5170,7 +5154,7 @@ const declaration_module_foreign$396_extern = (value: declaration_module_foreign
 	}
 	return modifier_extern$233(value);
 };
-type declaration_module_foreign$396_statements$item$Item =
+type declaration_module_foreign$398_statements$item$Item =
 	| ';'
 	| Text<RustMap, 'statement.empty'>
 	| BuildInput<RustMap, 'attribute'>
@@ -5448,7 +5432,7 @@ type declaration_module_foreign$396_statements$item$Item =
 	| BuildInput<RustMap, 'statement.import.public.restricted'>
 	| TailInput<RustMap, 'statement.import.public.restricted', 'import.public.restricted'>
 	| RustMap['nodes']['statement.import.public.restricted'];
-const declaration_module_foreign$396_statements$item = (value: declaration_module_foreign$396_statements$item$Item) => {
+const declaration_module_foreign$398_statements$item = (value: declaration_module_foreign$398_statements$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
@@ -5465,8 +5449,8 @@ const declaration_module_foreign$396_statements$item = (value: declaration_modul
 			seated(
 				value,
 				[
-					178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 386, 387, 395,
-					396, 416, 417, 418, 422, 423, 424
+					178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 388, 389, 397,
+					398, 418, 419, 420, 424, 425, 426
 				]
 			)
 		)
@@ -5554,21 +5538,21 @@ const declaration_module_foreign$396_statements$item = (value: declaration_modul
 			return unbuilt('declaration.module.foreign.statements', value);
 		case 'brace':
 		case 'declaration.macro.brace':
-			return declaration_macro_brace$418(value);
+			return declaration_macro_brace$420(value);
 		case 'bracket':
 		case 'declaration.macro.bracket':
-			return declaration_macro_bracket$417(value);
+			return declaration_macro_bracket$419(value);
 		case 'paren':
 		case 'declaration.macro.paren':
-			return declaration_macro_paren$416(value);
+			return declaration_macro_paren$418(value);
 		case 'module':
 		case 'declaration.module':
-			if (value.name !== undefined && value.statements === undefined) return declaration_module$386(value);
-			return declaration_module$387(value);
+			if (value.name !== undefined && value.statements === undefined) return declaration_module$388(value);
+			return declaration_module$389(value);
 		case 'foreign':
 		case 'declaration.module.foreign':
-			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$395(value);
-			return declaration_module_foreign$396(value);
+			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$397(value);
+			return declaration_module_foreign$398(value);
 		case 'module.private':
 		case 'declaration.module.private':
 			return unbuilt('declaration.module.foreign.statements', value);
@@ -5779,7 +5763,7 @@ const declaration_parameter_receiver$230_lifetime = (value: declaration_paramete
 	}
 	return identifier_lifetime$237(value);
 };
-type declaration_parameter_receiver$445_type$Item =
+type declaration_parameter_receiver$447_type$Item =
 	| '!'
 	| '()'
 	| 'bool'
@@ -5851,7 +5835,7 @@ type declaration_parameter_receiver$445_type$Item =
 	| BuildInput<RustMap, 'type.tuple'>
 	| TailInput<RustMap, 'type.tuple', 'tuple'>
 	| RustMap['nodes']['type.tuple'];
-const declaration_parameter_receiver$445_type = (value: declaration_parameter_receiver$445_type$Item) => {
+const declaration_parameter_receiver$447_type = (value: declaration_parameter_receiver$447_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -5906,7 +5890,7 @@ const declaration_parameter_receiver$445_type = (value: declaration_parameter_re
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 388, 389, 487
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
 				]
 			)
 		)
@@ -5939,14 +5923,14 @@ const declaration_parameter_receiver$445_type = (value: declaration_parameter_re
 			return type_generic$243(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$487(value);
+			return type_macro$489(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$389(value);
-			return type_pointer$388(value);
+			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
 			return type_reference$249(value);
@@ -6068,7 +6052,7 @@ const declaration_parameter_variadic$231_pattern = (value: declaration_parameter
 			case '..':
 				return 318;
 			case '_':
-				return 435;
+				return 437;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
@@ -6090,7 +6074,7 @@ const declaration_parameter_variadic$231_pattern = (value: declaration_parameter
 				value,
 				[
 					1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 312, 313, 314, 315, 316, 318, 319,
-					320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 371, 419, 420, 421, 435, 436, 483, 486
+					320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 485, 488
 				]
 			)
 		)
@@ -6184,7 +6168,7 @@ const declaration_parameter_variadic$231_pattern = (value: declaration_parameter
 			return pattern_as$322(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$483(value);
+			return pattern_const$485(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -6200,25 +6184,25 @@ const declaration_parameter_variadic$231_pattern = (value: declaration_parameter
 			return pattern_list$314(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$486(value);
+			return pattern_macro$488(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$319(value);
 		case 'parenthesized':
 		case 'pattern.parenthesized':
-			return pattern_parenthesized$436(value);
+			return pattern_parenthesized$438(value);
 		case 'exclusive':
 		case 'pattern.range.exclusive':
-			if (value.start !== undefined && value.end === undefined) return pattern_range_exclusive$421(value);
-			if (value.end !== undefined && value.start === undefined) return pattern_range_exclusive$419(value);
-			return pattern_range_exclusive$420(value);
+			if (value.start !== undefined && value.end === undefined) return pattern_range_exclusive$423(value);
+			if (value.end !== undefined && value.start === undefined) return pattern_range_exclusive$421(value);
+			return pattern_range_exclusive$422(value);
 		case 'inclusive':
 		case 'pattern.range.inclusive':
-			if (value.end !== undefined && value.start === undefined) return pattern_range_inclusive$419(value);
-			return pattern_range_inclusive$420(value);
+			if (value.end !== undefined && value.start === undefined) return pattern_range_inclusive$421(value);
+			return pattern_range_inclusive$422(value);
 		case 'legacy':
 		case 'pattern.range.inclusive.legacy':
-			return pattern_range_inclusive_legacy$420(value);
+			return pattern_range_inclusive_legacy$422(value);
 		case 'reference':
 		case 'pattern.reference':
 			return pattern_reference$321(value);
@@ -6365,7 +6349,7 @@ const declaration_type_parameter$220_bounds$item = (value: declaration_type_para
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 216, 217, 237, 238, 240, 241, 243, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 388, 389, 487
+					250, 251, 252, 253, 262, 338, 361, 384, 390, 391, 489
 				]
 			)
 		)
@@ -6404,14 +6388,14 @@ const declaration_type_parameter$220_bounds$item = (value: declaration_type_para
 			return type_generic$243(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$487(value);
+			return type_macro$489(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$389(value);
-			return type_pointer$388(value);
+			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
 			return type_reference$249(value);
@@ -6549,7 +6533,7 @@ const declaration_type_parameter$220_default = (value: declaration_type_paramete
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 388, 389, 487
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
 				]
 			)
 		)
@@ -6582,14 +6566,14 @@ const declaration_type_parameter$220_default = (value: declaration_type_paramete
 			return type_generic$243(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$487(value);
+			return type_macro$489(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$389(value);
-			return type_pointer$388(value);
+			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
 			return type_reference$249(value);
@@ -6758,7 +6742,7 @@ const declaration_type_parameter_lifetime$221_bounds$item = (
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 216, 217, 237, 238, 240, 241, 243, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 388, 389, 487
+					250, 251, 252, 253, 262, 338, 361, 384, 390, 391, 489
 				]
 			)
 		)
@@ -6797,14 +6781,14 @@ const declaration_type_parameter_lifetime$221_bounds$item = (
 			return type_generic$243(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$487(value);
+			return type_macro$489(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$389(value);
-			return type_pointer$388(value);
+			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
 			return type_reference$249(value);
@@ -7154,7 +7138,7 @@ const declaration_type_parameter_value$219_type = (value: declaration_type_param
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 388, 389, 487
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
 				]
 			)
 		)
@@ -7187,14 +7171,14 @@ const declaration_type_parameter_value$219_type = (value: declaration_type_param
 			return type_generic$243(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$487(value);
+			return type_macro$489(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$389(value);
-			return type_pointer$388(value);
+			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
 			return type_reference$249(value);
@@ -7555,7 +7539,7 @@ const declaration_variable$206_type = (value: declaration_variable$206_type$Item
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 388, 389, 487
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
 				]
 			)
 		)
@@ -7588,14 +7572,14 @@ const declaration_variable$206_type = (value: declaration_variable$206_type$Item
 			return type_generic$243(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$487(value);
+			return type_macro$489(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$389(value);
-			return type_pointer$388(value);
+			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
 			return type_reference$249(value);
@@ -7894,8 +7878,8 @@ const declaration_variable$206_value = (value: declaration_variable$206_value$It
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -8010,10 +7994,10 @@ const declaration_variable$206_value = (value: declaration_variable$206_value$It
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -8059,16 +8043,16 @@ const declaration_variable$206_value = (value: declaration_variable$206_value$It
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -8356,7 +8340,7 @@ const declaration_variable$222_name = (value: declaration_variable$222_name$Item
 			case '..':
 				return 318;
 			case '_':
-				return 435;
+				return 437;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -8380,8 +8364,8 @@ const declaration_variable$222_name = (value: declaration_variable$222_name$Item
 				value,
 				[
 					1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 311, 312, 313, 314, 315, 316, 318,
-					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 419, 420, 421, 435, 436, 437, 483,
-					486
+					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 439, 485,
+					488
 				]
 			)
 		)
@@ -8475,7 +8459,7 @@ const declaration_variable$222_name = (value: declaration_variable$222_name$Item
 			return pattern_as$322(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$483(value);
+			return pattern_const$485(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -8491,28 +8475,28 @@ const declaration_variable$222_name = (value: declaration_variable$222_name$Item
 			return pattern_list$314(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$486(value);
+			return pattern_macro$488(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$319(value);
 		case 'or':
 		case 'pattern.or':
-			return pattern_or$437(value);
+			return pattern_or$439(value);
 		case 'parenthesized':
 		case 'pattern.parenthesized':
-			return pattern_parenthesized$436(value);
+			return pattern_parenthesized$438(value);
 		case 'exclusive':
 		case 'pattern.range.exclusive':
-			if (value.start !== undefined && value.end === undefined) return pattern_range_exclusive$421(value);
-			if (value.end !== undefined && value.start === undefined) return pattern_range_exclusive$419(value);
-			return pattern_range_exclusive$420(value);
+			if (value.start !== undefined && value.end === undefined) return pattern_range_exclusive$423(value);
+			if (value.end !== undefined && value.start === undefined) return pattern_range_exclusive$421(value);
+			return pattern_range_exclusive$422(value);
 		case 'inclusive':
 		case 'pattern.range.inclusive':
-			if (value.end !== undefined && value.start === undefined) return pattern_range_inclusive$419(value);
-			return pattern_range_inclusive$420(value);
+			if (value.end !== undefined && value.start === undefined) return pattern_range_inclusive$421(value);
+			return pattern_range_inclusive$422(value);
 		case 'legacy':
 		case 'pattern.range.inclusive.legacy':
-			return pattern_range_inclusive_legacy$420(value);
+			return pattern_range_inclusive_legacy$422(value);
 		case 'reference':
 		case 'pattern.reference':
 			return pattern_reference$321(value);
@@ -8653,7 +8637,7 @@ const declaration_variable$222_type = (value: declaration_variable$222_type$Item
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 388, 389, 487
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
 				]
 			)
 		)
@@ -8686,14 +8670,14 @@ const declaration_variable$222_type = (value: declaration_variable$222_type$Item
 			return type_generic$243(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$487(value);
+			return type_macro$489(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$389(value);
-			return type_pointer$388(value);
+			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
 			return type_reference$249(value);
@@ -8992,8 +8976,8 @@ const declaration_variable$222_value = (value: declaration_variable$222_value$It
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -9108,10 +9092,10 @@ const declaration_variable$222_value = (value: declaration_variable$222_value$It
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -9157,16 +9141,16 @@ const declaration_variable$222_value = (value: declaration_variable$222_value$It
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -9626,8 +9610,8 @@ const element_attributed$367_value = (value: element_attributed$367_value$Item) 
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -9742,10 +9726,10 @@ const element_attributed$367_value = (value: element_attributed$367_value$Item) 
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -9791,16 +9775,16 @@ const element_attributed$367_value = (value: element_attributed$367_value$Item) 
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -10462,7 +10446,7 @@ const element_macro_token_repetition$188_tokens = (value: element_macro_token_re
 			return b.nonSpecialToken(literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
-		if (seated(value, [132, 187, 188, 408, 409, 410])) return value;
+		if (seated(value, [132, 187, 188, 410, 411, 412])) return value;
 		if (
 			seated(
 				value,
@@ -10484,13 +10468,13 @@ const element_macro_token_repetition$188_tokens = (value: element_macro_token_re
 			return element_macro_token_repetition$188(value);
 		case 'brace':
 		case 'element.macro.token_tree.brace':
-			return element_macro_token_tree_brace$410(value);
+			return element_macro_token_tree_brace$412(value);
 		case 'bracket':
 		case 'element.macro.token_tree.bracket':
-			return element_macro_token_tree_bracket$409(value);
+			return element_macro_token_tree_bracket$411(value);
 		case 'paren':
 		case 'element.macro.token_tree.paren':
-			return element_macro_token_tree_paren$408(value);
+			return element_macro_token_tree_paren$410(value);
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$130(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$131(value));
@@ -11008,7 +10992,7 @@ const element_macro_token_repetition_pattern$185_tokenPatterns = (
 			return b.nonSpecialToken(literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
-		if (seated(value, [132, 183, 184, 185, 405, 406, 407])) return value;
+		if (seated(value, [132, 183, 184, 185, 407, 408, 409])) return value;
 		if (
 			seated(
 				value,
@@ -11033,13 +11017,13 @@ const element_macro_token_repetition_pattern$185_tokenPatterns = (
 			return element_macro_token_repetition_pattern$185(value);
 		case 'brace':
 		case 'element.macro.token_tree.pattern.brace':
-			return element_macro_token_tree_pattern_brace$407(value);
+			return element_macro_token_tree_pattern_brace$409(value);
 		case 'bracket':
 		case 'element.macro.token_tree.pattern.bracket':
-			return element_macro_token_tree_pattern_bracket$406(value);
+			return element_macro_token_tree_pattern_bracket$408(value);
 		case 'paren':
 		case 'element.macro.token_tree.pattern.paren':
-			return element_macro_token_tree_pattern_paren$405(value);
+			return element_macro_token_tree_pattern_paren$407(value);
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$130(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$131(value));
@@ -11120,992 +11104,6 @@ const element_macro_token_repetition_pattern$185_tokenPatterns = (
 			return b.nonSpecialToken(literal_string_raw$330(value));
 		default:
 			return unbuilt('element.macro.token_repetition.pattern.tokenPatterns', value);
-	}
-};
-type element_macro_token_tree$408_tokens$Item =
-	| '!'
-	| '!='
-	| '#'
-	| '%'
-	| '%='
-	| '&'
-	| '&&'
-	| '&='
-	| "'"
-	| '*'
-	| '*='
-	| '+'
-	| '+='
-	| ','
-	| '-'
-	| '-='
-	| '->'
-	| '.'
-	| '..'
-	| '...'
-	| '..='
-	| '/'
-	| '/='
-	| ':'
-	| '::'
-	| ';'
-	| '<'
-	| '<<'
-	| '<<='
-	| '<='
-	| '='
-	| '=='
-	| '=>'
-	| '>'
-	| '>='
-	| '>>'
-	| '>>='
-	| '?'
-	| '@'
-	| '^'
-	| '^='
-	| '_'
-	| 'as'
-	| 'async'
-	| 'await'
-	| 'bool'
-	| 'break'
-	| 'char'
-	| 'const'
-	| 'continue'
-	| 'crate'
-	| 'default'
-	| 'enum'
-	| 'f32'
-	| 'f64'
-	| 'false'
-	| 'fn'
-	| 'for'
-	| 'gen'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
-	| 'if'
-	| 'impl'
-	| 'isize'
-	| 'let'
-	| 'loop'
-	| 'match'
-	| 'mod'
-	| 'mut'
-	| 'pub'
-	| 'return'
-	| 'self'
-	| 'static'
-	| 'str'
-	| 'struct'
-	| 'super'
-	| 'trait'
-	| 'true'
-	| 'type'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
-	| 'union'
-	| 'unsafe'
-	| 'use'
-	| 'usize'
-	| 'where'
-	| 'while'
-	| '|'
-	| '|='
-	| '||'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.string'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'element.macro.token_repetition'>
-	| TailInput<RustMap, 'element.macro.token_repetition', 'token_repetition'>
-	| RustMap['nodes']['element.macro.token_repetition']
-	| BuildInput<RustMap, 'element.macro.token_tree.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.paren']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.metavariable'>
-	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
-	| RustMap['nodes']['identifier.metavariable']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree$408_tokens = (value: element_macro_token_tree$408_tokens$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return b.nonSpecialToken(30);
-			case '!=':
-				return b.nonSpecialToken(83);
-			case '#':
-				return b.nonSpecialToken(27);
-			case '%':
-				return b.nonSpecialToken(89);
-			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
-				return b.nonSpecialToken(95);
-			case "'":
-				return b.nonSpecialToken(51);
-			case '*':
-				return b.nonSpecialToken(9);
-			case '*=':
-				return b.nonSpecialToken(92);
-			case '+':
-				return b.nonSpecialToken(8);
-			case '+=':
-				return b.nonSpecialToken(90);
-			case ',':
-				return b.nonSpecialToken(134);
-			case '-':
-				return b.nonSpecialToken(77);
-			case '-=':
-				return b.nonSpecialToken(91);
-			case '->':
-				return b.nonSpecialToken(135);
-			case '.':
-				return b.nonSpecialToken(111);
-			case '..':
-				return b.nonSpecialToken(102);
-			case '...':
-				return b.nonSpecialToken(50);
-			case '..=':
-				return b.nonSpecialToken(137);
-			case '/':
-				return b.nonSpecialToken(88);
-			case '/=':
-				return b.nonSpecialToken(93);
-			case ':':
-				return b.nonSpecialToken(4);
-			case '::':
-				return b.nonSpecialToken(48);
-			case ';':
-				return b.nonSpecialToken(2);
-			case '<':
-				return b.nonSpecialToken(44);
-			case '<<':
-				return b.nonSpecialToken(86);
-			case '<<=':
-				return b.nonSpecialToken(98);
-			case '<=':
-				return b.nonSpecialToken(84);
-			case '=':
-				return b.nonSpecialToken(38);
-			case '==':
-				return b.nonSpecialToken(82);
-			case '=>':
-				return b.nonSpecialToken(3);
-			case '>':
-				return b.nonSpecialToken(45);
-			case '>=':
-				return b.nonSpecialToken(85);
-			case '>>':
-				return b.nonSpecialToken(87);
-			case '>>=':
-				return b.nonSpecialToken(99);
-			case '?':
-				return b.nonSpecialToken(10);
-			case '@':
-				return b.nonSpecialToken(117);
-			case '^':
-				return b.nonSpecialToken(81);
-			case '^=':
-				return b.nonSpecialToken(97);
-			case '_':
-				return b.nonSpecialToken(136);
-			case 'as':
-				return b.nonSpecialToken(49);
-			case 'async':
-				return b.nonSpecialToken(114);
-			case 'await':
-				return b.nonSpecialToken(112);
-			case 'bool':
-				return b.nonSpecialToken(74);
-			case 'break':
-				return b.nonSpecialToken(109);
-			case 'char':
-				return b.nonSpecialToken(76);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
-				return b.nonSpecialToken(110);
-			case 'crate':
-				return b.nonSpecialToken(131);
-			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'f32':
-				return b.nonSpecialToken(72);
-			case 'f64':
-				return b.nonSpecialToken(73);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
-				return b.nonSpecialToken(54);
-			case 'i128':
-				return b.nonSpecialToken(69);
-			case 'i16':
-				return b.nonSpecialToken(63);
-			case 'i32':
-				return b.nonSpecialToken(65);
-			case 'i64':
-				return b.nonSpecialToken(67);
-			case 'i8':
-				return b.nonSpecialToken(61);
-			case 'if':
-				return b.nonSpecialToken(103);
-			case 'impl':
-				return b.nonSpecialToken(41);
-			case 'isize':
-				return b.nonSpecialToken(70);
-			case 'let':
-				return b.nonSpecialToken(46);
-			case 'loop':
-				return b.nonSpecialToken(107);
-			case 'match':
-				return b.nonSpecialToken(105);
-			case 'mod':
-				return b.nonSpecialToken(138);
-			case 'mut':
-				return b.nonSpecialToken(59);
-			case 'pub':
-				return b.nonSpecialToken(139);
-			case 'return':
-				return b.nonSpecialToken(100);
-			case 'self':
-				return b.nonSpecialToken(129);
-			case 'static':
-				return b.nonSpecialToken(52);
-			case 'str':
-				return b.nonSpecialToken(75);
-			case 'struct':
-				return b.nonSpecialToken(140);
-			case 'super':
-				return b.nonSpecialToken(130);
-			case 'trait':
-				return b.nonSpecialToken(42);
-			case 'type':
-				return b.nonSpecialToken(37);
-			case 'u128':
-				return b.nonSpecialToken(68);
-			case 'u16':
-				return b.nonSpecialToken(62);
-			case 'u32':
-				return b.nonSpecialToken(64);
-			case 'u64':
-				return b.nonSpecialToken(66);
-			case 'u8':
-				return b.nonSpecialToken(60);
-			case 'union':
-				return b.nonSpecialToken(33);
-			case 'unsafe':
-				return b.nonSpecialToken(113);
-			case 'use':
-				return b.nonSpecialToken(47);
-			case 'usize':
-				return b.nonSpecialToken(71);
-			case 'where':
-				return b.nonSpecialToken(40);
-			case 'while':
-				return b.nonSpecialToken(106);
-			case '|':
-				return b.nonSpecialToken(80);
-			case '|=':
-				return b.nonSpecialToken(96);
-			case '||':
-				return b.nonSpecialToken(79);
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
-		}
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
-		}
-		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.nonSpecialToken(literal_boolean_true$119({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false)
-			return b.nonSpecialToken(literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value }));
-	}
-	if (isNode(value)) {
-		if (seated(value, [132, 187, 188, 408, 409, 410])) return value;
-		if (
-			seated(
-				value,
-				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
-					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
-					112, 113, 114, 117, 119, 120, 129, 130, 131, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
-					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 364, 365, 371
-				]
-			)
-		)
-			return b.nonSpecialToken(value);
-		return unseated('element.macro.token_tree.tokens', value);
-	}
-	switch (value.$path) {
-		case 'token_repetition':
-		case 'element.macro.token_repetition':
-			return element_macro_token_repetition$188(value);
-		case 'brace':
-		case 'element.macro.token_tree.brace':
-			return element_macro_token_tree_brace$410(value);
-		case 'bracket':
-		case 'element.macro.token_tree.bracket':
-			return element_macro_token_tree_bracket$409(value);
-		case 'paren':
-		case 'element.macro.token_tree.paren':
-			return element_macro_token_tree_paren$408(value);
-		case 'identifier':
-			if (value.$value === 'super') return b.nonSpecialToken(identifier$130(value));
-			if (value.$value === 'crate') return b.nonSpecialToken(identifier$131(value));
-			return b.nonSpecialToken(identifier$1(value));
-		case 'metavariable':
-		case 'identifier.metavariable':
-			return identifier_metavariable$132(value);
-		case 'false':
-		case 'literal.boolean.false':
-			return b.nonSpecialToken(literal_boolean_false$120(value));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.nonSpecialToken(literal_boolean_true$119(value));
-		case 'literal.character':
-			if (
-				(typeof value.content !== 'string'
-					? !partIs(value.content, 'literal.string.escape')
-					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$145(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$150(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$147(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$149(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$148(value));
-			return unbuilt('element.macro.token_tree.tokens', value);
-		case 'float':
-		case 'literal.number.float':
-			return b.nonSpecialToken(literal_number_float$162(value));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.nonSpecialToken(literal_number_integer$141(value));
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return b.nonSpecialToken(literal_number_integer_binary$143(value));
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return b.nonSpecialToken(literal_number_integer_hex$142(value));
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'literal.string':
-			return b.nonSpecialToken(literal_string$329(value));
-		case 'bytes':
-		case 'literal.string.bytes':
-			return b.nonSpecialToken(literal_string_bytes$329(value));
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
-		case 'c':
-		case 'literal.string.c':
-			return b.nonSpecialToken(literal_string_c$329(value));
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return b.nonSpecialToken(literal_string_c_raw$330(value));
-		case 'string.raw':
-		case 'literal.string.raw':
-			return b.nonSpecialToken(literal_string_raw$330(value));
-		default:
-			return unbuilt('element.macro.token_tree.tokens', value);
-	}
-};
-type element_macro_token_tree$409_tokens$Item =
-	| '!'
-	| '!='
-	| '#'
-	| '%'
-	| '%='
-	| '&'
-	| '&&'
-	| '&='
-	| "'"
-	| '*'
-	| '*='
-	| '+'
-	| '+='
-	| ','
-	| '-'
-	| '-='
-	| '->'
-	| '.'
-	| '..'
-	| '...'
-	| '..='
-	| '/'
-	| '/='
-	| ':'
-	| '::'
-	| ';'
-	| '<'
-	| '<<'
-	| '<<='
-	| '<='
-	| '='
-	| '=='
-	| '=>'
-	| '>'
-	| '>='
-	| '>>'
-	| '>>='
-	| '?'
-	| '@'
-	| '^'
-	| '^='
-	| '_'
-	| 'as'
-	| 'async'
-	| 'await'
-	| 'bool'
-	| 'break'
-	| 'char'
-	| 'const'
-	| 'continue'
-	| 'crate'
-	| 'default'
-	| 'enum'
-	| 'f32'
-	| 'f64'
-	| 'false'
-	| 'fn'
-	| 'for'
-	| 'gen'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
-	| 'if'
-	| 'impl'
-	| 'isize'
-	| 'let'
-	| 'loop'
-	| 'match'
-	| 'mod'
-	| 'mut'
-	| 'pub'
-	| 'return'
-	| 'self'
-	| 'static'
-	| 'str'
-	| 'struct'
-	| 'super'
-	| 'trait'
-	| 'true'
-	| 'type'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
-	| 'union'
-	| 'unsafe'
-	| 'use'
-	| 'usize'
-	| 'where'
-	| 'while'
-	| '|'
-	| '|='
-	| '||'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.string'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'element.macro.token_repetition'>
-	| TailInput<RustMap, 'element.macro.token_repetition', 'token_repetition'>
-	| RustMap['nodes']['element.macro.token_repetition']
-	| BuildInput<RustMap, 'element.macro.token_tree.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.paren']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.metavariable'>
-	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
-	| RustMap['nodes']['identifier.metavariable']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree$409_tokens = (value: element_macro_token_tree$409_tokens$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return b.nonSpecialToken(30);
-			case '!=':
-				return b.nonSpecialToken(83);
-			case '#':
-				return b.nonSpecialToken(27);
-			case '%':
-				return b.nonSpecialToken(89);
-			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
-				return b.nonSpecialToken(95);
-			case "'":
-				return b.nonSpecialToken(51);
-			case '*':
-				return b.nonSpecialToken(9);
-			case '*=':
-				return b.nonSpecialToken(92);
-			case '+':
-				return b.nonSpecialToken(8);
-			case '+=':
-				return b.nonSpecialToken(90);
-			case ',':
-				return b.nonSpecialToken(134);
-			case '-':
-				return b.nonSpecialToken(77);
-			case '-=':
-				return b.nonSpecialToken(91);
-			case '->':
-				return b.nonSpecialToken(135);
-			case '.':
-				return b.nonSpecialToken(111);
-			case '..':
-				return b.nonSpecialToken(102);
-			case '...':
-				return b.nonSpecialToken(50);
-			case '..=':
-				return b.nonSpecialToken(137);
-			case '/':
-				return b.nonSpecialToken(88);
-			case '/=':
-				return b.nonSpecialToken(93);
-			case ':':
-				return b.nonSpecialToken(4);
-			case '::':
-				return b.nonSpecialToken(48);
-			case ';':
-				return b.nonSpecialToken(2);
-			case '<':
-				return b.nonSpecialToken(44);
-			case '<<':
-				return b.nonSpecialToken(86);
-			case '<<=':
-				return b.nonSpecialToken(98);
-			case '<=':
-				return b.nonSpecialToken(84);
-			case '=':
-				return b.nonSpecialToken(38);
-			case '==':
-				return b.nonSpecialToken(82);
-			case '=>':
-				return b.nonSpecialToken(3);
-			case '>':
-				return b.nonSpecialToken(45);
-			case '>=':
-				return b.nonSpecialToken(85);
-			case '>>':
-				return b.nonSpecialToken(87);
-			case '>>=':
-				return b.nonSpecialToken(99);
-			case '?':
-				return b.nonSpecialToken(10);
-			case '@':
-				return b.nonSpecialToken(117);
-			case '^':
-				return b.nonSpecialToken(81);
-			case '^=':
-				return b.nonSpecialToken(97);
-			case '_':
-				return b.nonSpecialToken(136);
-			case 'as':
-				return b.nonSpecialToken(49);
-			case 'async':
-				return b.nonSpecialToken(114);
-			case 'await':
-				return b.nonSpecialToken(112);
-			case 'bool':
-				return b.nonSpecialToken(74);
-			case 'break':
-				return b.nonSpecialToken(109);
-			case 'char':
-				return b.nonSpecialToken(76);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
-				return b.nonSpecialToken(110);
-			case 'crate':
-				return b.nonSpecialToken(131);
-			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'f32':
-				return b.nonSpecialToken(72);
-			case 'f64':
-				return b.nonSpecialToken(73);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
-				return b.nonSpecialToken(54);
-			case 'i128':
-				return b.nonSpecialToken(69);
-			case 'i16':
-				return b.nonSpecialToken(63);
-			case 'i32':
-				return b.nonSpecialToken(65);
-			case 'i64':
-				return b.nonSpecialToken(67);
-			case 'i8':
-				return b.nonSpecialToken(61);
-			case 'if':
-				return b.nonSpecialToken(103);
-			case 'impl':
-				return b.nonSpecialToken(41);
-			case 'isize':
-				return b.nonSpecialToken(70);
-			case 'let':
-				return b.nonSpecialToken(46);
-			case 'loop':
-				return b.nonSpecialToken(107);
-			case 'match':
-				return b.nonSpecialToken(105);
-			case 'mod':
-				return b.nonSpecialToken(138);
-			case 'mut':
-				return b.nonSpecialToken(59);
-			case 'pub':
-				return b.nonSpecialToken(139);
-			case 'return':
-				return b.nonSpecialToken(100);
-			case 'self':
-				return b.nonSpecialToken(129);
-			case 'static':
-				return b.nonSpecialToken(52);
-			case 'str':
-				return b.nonSpecialToken(75);
-			case 'struct':
-				return b.nonSpecialToken(140);
-			case 'super':
-				return b.nonSpecialToken(130);
-			case 'trait':
-				return b.nonSpecialToken(42);
-			case 'type':
-				return b.nonSpecialToken(37);
-			case 'u128':
-				return b.nonSpecialToken(68);
-			case 'u16':
-				return b.nonSpecialToken(62);
-			case 'u32':
-				return b.nonSpecialToken(64);
-			case 'u64':
-				return b.nonSpecialToken(66);
-			case 'u8':
-				return b.nonSpecialToken(60);
-			case 'union':
-				return b.nonSpecialToken(33);
-			case 'unsafe':
-				return b.nonSpecialToken(113);
-			case 'use':
-				return b.nonSpecialToken(47);
-			case 'usize':
-				return b.nonSpecialToken(71);
-			case 'where':
-				return b.nonSpecialToken(40);
-			case 'while':
-				return b.nonSpecialToken(106);
-			case '|':
-				return b.nonSpecialToken(80);
-			case '|=':
-				return b.nonSpecialToken(96);
-			case '||':
-				return b.nonSpecialToken(79);
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
-		}
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
-		}
-		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.nonSpecialToken(literal_boolean_true$119({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false)
-			return b.nonSpecialToken(literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value }));
-	}
-	if (isNode(value)) {
-		if (seated(value, [132, 187, 188, 408, 409, 410])) return value;
-		if (
-			seated(
-				value,
-				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
-					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
-					112, 113, 114, 117, 119, 120, 129, 130, 131, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
-					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 364, 365, 371
-				]
-			)
-		)
-			return b.nonSpecialToken(value);
-		return unseated('element.macro.token_tree.tokens', value);
-	}
-	switch (value.$path) {
-		case 'token_repetition':
-		case 'element.macro.token_repetition':
-			return element_macro_token_repetition$188(value);
-		case 'brace':
-		case 'element.macro.token_tree.brace':
-			return element_macro_token_tree_brace$410(value);
-		case 'bracket':
-		case 'element.macro.token_tree.bracket':
-			return element_macro_token_tree_bracket$409(value);
-		case 'paren':
-		case 'element.macro.token_tree.paren':
-			return element_macro_token_tree_paren$408(value);
-		case 'identifier':
-			if (value.$value === 'super') return b.nonSpecialToken(identifier$130(value));
-			if (value.$value === 'crate') return b.nonSpecialToken(identifier$131(value));
-			return b.nonSpecialToken(identifier$1(value));
-		case 'metavariable':
-		case 'identifier.metavariable':
-			return identifier_metavariable$132(value);
-		case 'false':
-		case 'literal.boolean.false':
-			return b.nonSpecialToken(literal_boolean_false$120(value));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.nonSpecialToken(literal_boolean_true$119(value));
-		case 'literal.character':
-			if (
-				(typeof value.content !== 'string'
-					? !partIs(value.content, 'literal.string.escape')
-					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$145(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$150(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$147(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$149(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$148(value));
-			return unbuilt('element.macro.token_tree.tokens', value);
-		case 'float':
-		case 'literal.number.float':
-			return b.nonSpecialToken(literal_number_float$162(value));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.nonSpecialToken(literal_number_integer$141(value));
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return b.nonSpecialToken(literal_number_integer_binary$143(value));
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return b.nonSpecialToken(literal_number_integer_hex$142(value));
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'literal.string':
-			return b.nonSpecialToken(literal_string$329(value));
-		case 'bytes':
-		case 'literal.string.bytes':
-			return b.nonSpecialToken(literal_string_bytes$329(value));
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
-		case 'c':
-		case 'literal.string.c':
-			return b.nonSpecialToken(literal_string_c$329(value));
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return b.nonSpecialToken(literal_string_c_raw$330(value));
-		case 'string.raw':
-		case 'literal.string.raw':
-			return b.nonSpecialToken(literal_string_raw$330(value));
-		default:
-			return unbuilt('element.macro.token_tree.tokens', value);
 	}
 };
 type element_macro_token_tree$410_tokens$Item =
@@ -12490,7 +11488,7 @@ const element_macro_token_tree$410_tokens = (value: element_macro_token_tree$410
 			return b.nonSpecialToken(literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
-		if (seated(value, [132, 187, 188, 408, 409, 410])) return value;
+		if (seated(value, [132, 187, 188, 410, 411, 412])) return value;
 		if (
 			seated(
 				value,
@@ -12512,13 +11510,13 @@ const element_macro_token_tree$410_tokens = (value: element_macro_token_tree$410
 			return element_macro_token_repetition$188(value);
 		case 'brace':
 		case 'element.macro.token_tree.brace':
-			return element_macro_token_tree_brace$410(value);
+			return element_macro_token_tree_brace$412(value);
 		case 'bracket':
 		case 'element.macro.token_tree.bracket':
-			return element_macro_token_tree_bracket$409(value);
+			return element_macro_token_tree_bracket$411(value);
 		case 'paren':
 		case 'element.macro.token_tree.paren':
-			return element_macro_token_tree_paren$408(value);
+			return element_macro_token_tree_paren$410(value);
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$130(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$131(value));
@@ -12601,7 +11599,7 @@ const element_macro_token_tree$410_tokens = (value: element_macro_token_tree$410
 			return unbuilt('element.macro.token_tree.tokens', value);
 	}
 };
-type element_macro_token_tree_brace$410_tokens$Item =
+type element_macro_token_tree$411_tokens$Item =
 	| '!'
 	| '!='
 	| '#'
@@ -12773,7 +11771,7 @@ type element_macro_token_tree_brace$410_tokens$Item =
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
 	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree_brace$410_tokens = (value: element_macro_token_tree_brace$410_tokens$Item) => {
+const element_macro_token_tree$411_tokens = (value: element_macro_token_tree$411_tokens$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -12983,7 +11981,993 @@ const element_macro_token_tree_brace$410_tokens = (value: element_macro_token_tr
 			return b.nonSpecialToken(literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
-		if (seated(value, [132, 187, 188, 408, 409, 410])) return value;
+		if (seated(value, [132, 187, 188, 410, 411, 412])) return value;
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
+					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
+					112, 113, 114, 117, 119, 120, 129, 130, 131, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
+					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 364, 365, 371
+				]
+			)
+		)
+			return b.nonSpecialToken(value);
+		return unseated('element.macro.token_tree.tokens', value);
+	}
+	switch (value.$path) {
+		case 'token_repetition':
+		case 'element.macro.token_repetition':
+			return element_macro_token_repetition$188(value);
+		case 'brace':
+		case 'element.macro.token_tree.brace':
+			return element_macro_token_tree_brace$412(value);
+		case 'bracket':
+		case 'element.macro.token_tree.bracket':
+			return element_macro_token_tree_bracket$411(value);
+		case 'paren':
+		case 'element.macro.token_tree.paren':
+			return element_macro_token_tree_paren$410(value);
+		case 'identifier':
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$130(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$131(value));
+			return b.nonSpecialToken(identifier$1(value));
+		case 'metavariable':
+		case 'identifier.metavariable':
+			return identifier_metavariable$132(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.nonSpecialToken(literal_boolean_false$120(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.nonSpecialToken(literal_boolean_true$119(value));
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$145(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$150(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$147(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$149(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$148(value));
+			return unbuilt('element.macro.token_tree.tokens', value);
+		case 'float':
+		case 'literal.number.float':
+			return b.nonSpecialToken(literal_number_float$162(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.nonSpecialToken(literal_number_integer$141(value));
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return b.nonSpecialToken(literal_number_integer_binary$143(value));
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return b.nonSpecialToken(literal_number_integer_hex$142(value));
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'literal.string':
+			return b.nonSpecialToken(literal_string$329(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.nonSpecialToken(literal_string_bytes$329(value));
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
+		case 'c':
+		case 'literal.string.c':
+			return b.nonSpecialToken(literal_string_c$329(value));
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return b.nonSpecialToken(literal_string_c_raw$330(value));
+		case 'string.raw':
+		case 'literal.string.raw':
+			return b.nonSpecialToken(literal_string_raw$330(value));
+		default:
+			return unbuilt('element.macro.token_tree.tokens', value);
+	}
+};
+type element_macro_token_tree$412_tokens$Item =
+	| '!'
+	| '!='
+	| '#'
+	| '%'
+	| '%='
+	| '&'
+	| '&&'
+	| '&='
+	| "'"
+	| '*'
+	| '*='
+	| '+'
+	| '+='
+	| ','
+	| '-'
+	| '-='
+	| '->'
+	| '.'
+	| '..'
+	| '...'
+	| '..='
+	| '/'
+	| '/='
+	| ':'
+	| '::'
+	| ';'
+	| '<'
+	| '<<'
+	| '<<='
+	| '<='
+	| '='
+	| '=='
+	| '=>'
+	| '>'
+	| '>='
+	| '>>'
+	| '>>='
+	| '?'
+	| '@'
+	| '^'
+	| '^='
+	| '_'
+	| 'as'
+	| 'async'
+	| 'await'
+	| 'bool'
+	| 'break'
+	| 'char'
+	| 'const'
+	| 'continue'
+	| 'crate'
+	| 'default'
+	| 'enum'
+	| 'f32'
+	| 'f64'
+	| 'false'
+	| 'fn'
+	| 'for'
+	| 'gen'
+	| 'i128'
+	| 'i16'
+	| 'i32'
+	| 'i64'
+	| 'i8'
+	| 'if'
+	| 'impl'
+	| 'isize'
+	| 'let'
+	| 'loop'
+	| 'match'
+	| 'mod'
+	| 'mut'
+	| 'pub'
+	| 'return'
+	| 'self'
+	| 'static'
+	| 'str'
+	| 'struct'
+	| 'super'
+	| 'trait'
+	| 'true'
+	| 'type'
+	| 'u128'
+	| 'u16'
+	| 'u32'
+	| 'u64'
+	| 'u8'
+	| 'union'
+	| 'unsafe'
+	| 'use'
+	| 'usize'
+	| 'where'
+	| 'while'
+	| '|'
+	| '|='
+	| '||'
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.string'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'element.macro.token_repetition'>
+	| TailInput<RustMap, 'element.macro.token_repetition', 'token_repetition'>
+	| RustMap['nodes']['element.macro.token_repetition']
+	| BuildInput<RustMap, 'element.macro.token_tree.brace'>
+	| TailInput<RustMap, 'element.macro.token_tree.brace', 'brace'>
+	| RustMap['nodes']['element.macro.token_tree.brace']
+	| BuildInput<RustMap, 'element.macro.token_tree.bracket'>
+	| TailInput<RustMap, 'element.macro.token_tree.bracket', 'bracket'>
+	| RustMap['nodes']['element.macro.token_tree.bracket']
+	| BuildInput<RustMap, 'element.macro.token_tree.paren'>
+	| TailInput<RustMap, 'element.macro.token_tree.paren', 'paren'>
+	| RustMap['nodes']['element.macro.token_tree.paren']
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'identifier.metavariable'>
+	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
+	| RustMap['nodes']['identifier.metavariable']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw'];
+const element_macro_token_tree$412_tokens = (value: element_macro_token_tree$412_tokens$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '!':
+				return b.nonSpecialToken(30);
+			case '!=':
+				return b.nonSpecialToken(83);
+			case '#':
+				return b.nonSpecialToken(27);
+			case '%':
+				return b.nonSpecialToken(89);
+			case '%=':
+				return b.nonSpecialToken(94);
+			case '&':
+				return b.nonSpecialToken(57);
+			case '&&':
+				return b.nonSpecialToken(78);
+			case '&=':
+				return b.nonSpecialToken(95);
+			case "'":
+				return b.nonSpecialToken(51);
+			case '*':
+				return b.nonSpecialToken(9);
+			case '*=':
+				return b.nonSpecialToken(92);
+			case '+':
+				return b.nonSpecialToken(8);
+			case '+=':
+				return b.nonSpecialToken(90);
+			case ',':
+				return b.nonSpecialToken(134);
+			case '-':
+				return b.nonSpecialToken(77);
+			case '-=':
+				return b.nonSpecialToken(91);
+			case '->':
+				return b.nonSpecialToken(135);
+			case '.':
+				return b.nonSpecialToken(111);
+			case '..':
+				return b.nonSpecialToken(102);
+			case '...':
+				return b.nonSpecialToken(50);
+			case '..=':
+				return b.nonSpecialToken(137);
+			case '/':
+				return b.nonSpecialToken(88);
+			case '/=':
+				return b.nonSpecialToken(93);
+			case ':':
+				return b.nonSpecialToken(4);
+			case '::':
+				return b.nonSpecialToken(48);
+			case ';':
+				return b.nonSpecialToken(2);
+			case '<':
+				return b.nonSpecialToken(44);
+			case '<<':
+				return b.nonSpecialToken(86);
+			case '<<=':
+				return b.nonSpecialToken(98);
+			case '<=':
+				return b.nonSpecialToken(84);
+			case '=':
+				return b.nonSpecialToken(38);
+			case '==':
+				return b.nonSpecialToken(82);
+			case '=>':
+				return b.nonSpecialToken(3);
+			case '>':
+				return b.nonSpecialToken(45);
+			case '>=':
+				return b.nonSpecialToken(85);
+			case '>>':
+				return b.nonSpecialToken(87);
+			case '>>=':
+				return b.nonSpecialToken(99);
+			case '?':
+				return b.nonSpecialToken(10);
+			case '@':
+				return b.nonSpecialToken(117);
+			case '^':
+				return b.nonSpecialToken(81);
+			case '^=':
+				return b.nonSpecialToken(97);
+			case '_':
+				return b.nonSpecialToken(136);
+			case 'as':
+				return b.nonSpecialToken(49);
+			case 'async':
+				return b.nonSpecialToken(114);
+			case 'await':
+				return b.nonSpecialToken(112);
+			case 'bool':
+				return b.nonSpecialToken(74);
+			case 'break':
+				return b.nonSpecialToken(109);
+			case 'char':
+				return b.nonSpecialToken(76);
+			case 'const':
+				return b.nonSpecialToken(36);
+			case 'continue':
+				return b.nonSpecialToken(110);
+			case 'crate':
+				return b.nonSpecialToken(131);
+			case 'default':
+				return b.nonSpecialToken(53);
+			case 'enum':
+				return b.nonSpecialToken(34);
+			case 'f32':
+				return b.nonSpecialToken(72);
+			case 'f64':
+				return b.nonSpecialToken(73);
+			case 'fn':
+				return b.nonSpecialToken(39);
+			case 'for':
+				return b.nonSpecialToken(43);
+			case 'gen':
+				return b.nonSpecialToken(54);
+			case 'i128':
+				return b.nonSpecialToken(69);
+			case 'i16':
+				return b.nonSpecialToken(63);
+			case 'i32':
+				return b.nonSpecialToken(65);
+			case 'i64':
+				return b.nonSpecialToken(67);
+			case 'i8':
+				return b.nonSpecialToken(61);
+			case 'if':
+				return b.nonSpecialToken(103);
+			case 'impl':
+				return b.nonSpecialToken(41);
+			case 'isize':
+				return b.nonSpecialToken(70);
+			case 'let':
+				return b.nonSpecialToken(46);
+			case 'loop':
+				return b.nonSpecialToken(107);
+			case 'match':
+				return b.nonSpecialToken(105);
+			case 'mod':
+				return b.nonSpecialToken(138);
+			case 'mut':
+				return b.nonSpecialToken(59);
+			case 'pub':
+				return b.nonSpecialToken(139);
+			case 'return':
+				return b.nonSpecialToken(100);
+			case 'self':
+				return b.nonSpecialToken(129);
+			case 'static':
+				return b.nonSpecialToken(52);
+			case 'str':
+				return b.nonSpecialToken(75);
+			case 'struct':
+				return b.nonSpecialToken(140);
+			case 'super':
+				return b.nonSpecialToken(130);
+			case 'trait':
+				return b.nonSpecialToken(42);
+			case 'type':
+				return b.nonSpecialToken(37);
+			case 'u128':
+				return b.nonSpecialToken(68);
+			case 'u16':
+				return b.nonSpecialToken(62);
+			case 'u32':
+				return b.nonSpecialToken(64);
+			case 'u64':
+				return b.nonSpecialToken(66);
+			case 'u8':
+				return b.nonSpecialToken(60);
+			case 'union':
+				return b.nonSpecialToken(33);
+			case 'unsafe':
+				return b.nonSpecialToken(113);
+			case 'use':
+				return b.nonSpecialToken(47);
+			case 'usize':
+				return b.nonSpecialToken(71);
+			case 'where':
+				return b.nonSpecialToken(40);
+			case 'while':
+				return b.nonSpecialToken(106);
+			case '|':
+				return b.nonSpecialToken(80);
+			case '|=':
+				return b.nonSpecialToken(96);
+			case '||':
+				return b.nonSpecialToken(79);
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.nonSpecialToken(b.identifier(value));
+				return b.nonSpecialToken(b.identifier(value));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
+		}
+		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.nonSpecialToken(literal_boolean_true$119({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.nonSpecialToken(literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (seated(value, [132, 187, 188, 410, 411, 412])) return value;
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
+					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
+					112, 113, 114, 117, 119, 120, 129, 130, 131, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
+					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 364, 365, 371
+				]
+			)
+		)
+			return b.nonSpecialToken(value);
+		return unseated('element.macro.token_tree.tokens', value);
+	}
+	switch (value.$path) {
+		case 'token_repetition':
+		case 'element.macro.token_repetition':
+			return element_macro_token_repetition$188(value);
+		case 'brace':
+		case 'element.macro.token_tree.brace':
+			return element_macro_token_tree_brace$412(value);
+		case 'bracket':
+		case 'element.macro.token_tree.bracket':
+			return element_macro_token_tree_bracket$411(value);
+		case 'paren':
+		case 'element.macro.token_tree.paren':
+			return element_macro_token_tree_paren$410(value);
+		case 'identifier':
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$130(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$131(value));
+			return b.nonSpecialToken(identifier$1(value));
+		case 'metavariable':
+		case 'identifier.metavariable':
+			return identifier_metavariable$132(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.nonSpecialToken(literal_boolean_false$120(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.nonSpecialToken(literal_boolean_true$119(value));
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$145(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$150(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$147(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$149(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$148(value));
+			return unbuilt('element.macro.token_tree.tokens', value);
+		case 'float':
+		case 'literal.number.float':
+			return b.nonSpecialToken(literal_number_float$162(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.nonSpecialToken(literal_number_integer$141(value));
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return b.nonSpecialToken(literal_number_integer_binary$143(value));
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return b.nonSpecialToken(literal_number_integer_hex$142(value));
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'literal.string':
+			return b.nonSpecialToken(literal_string$329(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.nonSpecialToken(literal_string_bytes$329(value));
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
+		case 'c':
+		case 'literal.string.c':
+			return b.nonSpecialToken(literal_string_c$329(value));
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return b.nonSpecialToken(literal_string_c_raw$330(value));
+		case 'string.raw':
+		case 'literal.string.raw':
+			return b.nonSpecialToken(literal_string_raw$330(value));
+		default:
+			return unbuilt('element.macro.token_tree.tokens', value);
+	}
+};
+type element_macro_token_tree_brace$412_tokens$Item =
+	| '!'
+	| '!='
+	| '#'
+	| '%'
+	| '%='
+	| '&'
+	| '&&'
+	| '&='
+	| "'"
+	| '*'
+	| '*='
+	| '+'
+	| '+='
+	| ','
+	| '-'
+	| '-='
+	| '->'
+	| '.'
+	| '..'
+	| '...'
+	| '..='
+	| '/'
+	| '/='
+	| ':'
+	| '::'
+	| ';'
+	| '<'
+	| '<<'
+	| '<<='
+	| '<='
+	| '='
+	| '=='
+	| '=>'
+	| '>'
+	| '>='
+	| '>>'
+	| '>>='
+	| '?'
+	| '@'
+	| '^'
+	| '^='
+	| '_'
+	| 'as'
+	| 'async'
+	| 'await'
+	| 'bool'
+	| 'break'
+	| 'char'
+	| 'const'
+	| 'continue'
+	| 'crate'
+	| 'default'
+	| 'enum'
+	| 'f32'
+	| 'f64'
+	| 'false'
+	| 'fn'
+	| 'for'
+	| 'gen'
+	| 'i128'
+	| 'i16'
+	| 'i32'
+	| 'i64'
+	| 'i8'
+	| 'if'
+	| 'impl'
+	| 'isize'
+	| 'let'
+	| 'loop'
+	| 'match'
+	| 'mod'
+	| 'mut'
+	| 'pub'
+	| 'return'
+	| 'self'
+	| 'static'
+	| 'str'
+	| 'struct'
+	| 'super'
+	| 'trait'
+	| 'true'
+	| 'type'
+	| 'u128'
+	| 'u16'
+	| 'u32'
+	| 'u64'
+	| 'u8'
+	| 'union'
+	| 'unsafe'
+	| 'use'
+	| 'usize'
+	| 'where'
+	| 'while'
+	| '|'
+	| '|='
+	| '||'
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.string'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'element.macro.token_repetition'>
+	| TailInput<RustMap, 'element.macro.token_repetition', 'token_repetition'>
+	| RustMap['nodes']['element.macro.token_repetition']
+	| BuildInput<RustMap, 'element.macro.token_tree.brace'>
+	| TailInput<RustMap, 'element.macro.token_tree.brace', 'brace'>
+	| RustMap['nodes']['element.macro.token_tree.brace']
+	| BuildInput<RustMap, 'element.macro.token_tree.bracket'>
+	| TailInput<RustMap, 'element.macro.token_tree.bracket', 'bracket'>
+	| RustMap['nodes']['element.macro.token_tree.bracket']
+	| BuildInput<RustMap, 'element.macro.token_tree.paren'>
+	| TailInput<RustMap, 'element.macro.token_tree.paren', 'paren'>
+	| RustMap['nodes']['element.macro.token_tree.paren']
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'identifier.metavariable'>
+	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
+	| RustMap['nodes']['identifier.metavariable']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw'];
+const element_macro_token_tree_brace$412_tokens = (value: element_macro_token_tree_brace$412_tokens$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '!':
+				return b.nonSpecialToken(30);
+			case '!=':
+				return b.nonSpecialToken(83);
+			case '#':
+				return b.nonSpecialToken(27);
+			case '%':
+				return b.nonSpecialToken(89);
+			case '%=':
+				return b.nonSpecialToken(94);
+			case '&':
+				return b.nonSpecialToken(57);
+			case '&&':
+				return b.nonSpecialToken(78);
+			case '&=':
+				return b.nonSpecialToken(95);
+			case "'":
+				return b.nonSpecialToken(51);
+			case '*':
+				return b.nonSpecialToken(9);
+			case '*=':
+				return b.nonSpecialToken(92);
+			case '+':
+				return b.nonSpecialToken(8);
+			case '+=':
+				return b.nonSpecialToken(90);
+			case ',':
+				return b.nonSpecialToken(134);
+			case '-':
+				return b.nonSpecialToken(77);
+			case '-=':
+				return b.nonSpecialToken(91);
+			case '->':
+				return b.nonSpecialToken(135);
+			case '.':
+				return b.nonSpecialToken(111);
+			case '..':
+				return b.nonSpecialToken(102);
+			case '...':
+				return b.nonSpecialToken(50);
+			case '..=':
+				return b.nonSpecialToken(137);
+			case '/':
+				return b.nonSpecialToken(88);
+			case '/=':
+				return b.nonSpecialToken(93);
+			case ':':
+				return b.nonSpecialToken(4);
+			case '::':
+				return b.nonSpecialToken(48);
+			case ';':
+				return b.nonSpecialToken(2);
+			case '<':
+				return b.nonSpecialToken(44);
+			case '<<':
+				return b.nonSpecialToken(86);
+			case '<<=':
+				return b.nonSpecialToken(98);
+			case '<=':
+				return b.nonSpecialToken(84);
+			case '=':
+				return b.nonSpecialToken(38);
+			case '==':
+				return b.nonSpecialToken(82);
+			case '=>':
+				return b.nonSpecialToken(3);
+			case '>':
+				return b.nonSpecialToken(45);
+			case '>=':
+				return b.nonSpecialToken(85);
+			case '>>':
+				return b.nonSpecialToken(87);
+			case '>>=':
+				return b.nonSpecialToken(99);
+			case '?':
+				return b.nonSpecialToken(10);
+			case '@':
+				return b.nonSpecialToken(117);
+			case '^':
+				return b.nonSpecialToken(81);
+			case '^=':
+				return b.nonSpecialToken(97);
+			case '_':
+				return b.nonSpecialToken(136);
+			case 'as':
+				return b.nonSpecialToken(49);
+			case 'async':
+				return b.nonSpecialToken(114);
+			case 'await':
+				return b.nonSpecialToken(112);
+			case 'bool':
+				return b.nonSpecialToken(74);
+			case 'break':
+				return b.nonSpecialToken(109);
+			case 'char':
+				return b.nonSpecialToken(76);
+			case 'const':
+				return b.nonSpecialToken(36);
+			case 'continue':
+				return b.nonSpecialToken(110);
+			case 'crate':
+				return b.nonSpecialToken(131);
+			case 'default':
+				return b.nonSpecialToken(53);
+			case 'enum':
+				return b.nonSpecialToken(34);
+			case 'f32':
+				return b.nonSpecialToken(72);
+			case 'f64':
+				return b.nonSpecialToken(73);
+			case 'fn':
+				return b.nonSpecialToken(39);
+			case 'for':
+				return b.nonSpecialToken(43);
+			case 'gen':
+				return b.nonSpecialToken(54);
+			case 'i128':
+				return b.nonSpecialToken(69);
+			case 'i16':
+				return b.nonSpecialToken(63);
+			case 'i32':
+				return b.nonSpecialToken(65);
+			case 'i64':
+				return b.nonSpecialToken(67);
+			case 'i8':
+				return b.nonSpecialToken(61);
+			case 'if':
+				return b.nonSpecialToken(103);
+			case 'impl':
+				return b.nonSpecialToken(41);
+			case 'isize':
+				return b.nonSpecialToken(70);
+			case 'let':
+				return b.nonSpecialToken(46);
+			case 'loop':
+				return b.nonSpecialToken(107);
+			case 'match':
+				return b.nonSpecialToken(105);
+			case 'mod':
+				return b.nonSpecialToken(138);
+			case 'mut':
+				return b.nonSpecialToken(59);
+			case 'pub':
+				return b.nonSpecialToken(139);
+			case 'return':
+				return b.nonSpecialToken(100);
+			case 'self':
+				return b.nonSpecialToken(129);
+			case 'static':
+				return b.nonSpecialToken(52);
+			case 'str':
+				return b.nonSpecialToken(75);
+			case 'struct':
+				return b.nonSpecialToken(140);
+			case 'super':
+				return b.nonSpecialToken(130);
+			case 'trait':
+				return b.nonSpecialToken(42);
+			case 'type':
+				return b.nonSpecialToken(37);
+			case 'u128':
+				return b.nonSpecialToken(68);
+			case 'u16':
+				return b.nonSpecialToken(62);
+			case 'u32':
+				return b.nonSpecialToken(64);
+			case 'u64':
+				return b.nonSpecialToken(66);
+			case 'u8':
+				return b.nonSpecialToken(60);
+			case 'union':
+				return b.nonSpecialToken(33);
+			case 'unsafe':
+				return b.nonSpecialToken(113);
+			case 'use':
+				return b.nonSpecialToken(47);
+			case 'usize':
+				return b.nonSpecialToken(71);
+			case 'where':
+				return b.nonSpecialToken(40);
+			case 'while':
+				return b.nonSpecialToken(106);
+			case '|':
+				return b.nonSpecialToken(80);
+			case '|=':
+				return b.nonSpecialToken(96);
+			case '||':
+				return b.nonSpecialToken(79);
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.nonSpecialToken(b.identifier(value));
+				return b.nonSpecialToken(b.identifier(value));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
+		}
+		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.nonSpecialToken(literal_boolean_true$119({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.nonSpecialToken(literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (seated(value, [132, 187, 188, 410, 411, 412])) return value;
 		if (
 			seated(
 				value,
@@ -13005,13 +12989,13 @@ const element_macro_token_tree_brace$410_tokens = (value: element_macro_token_tr
 			return element_macro_token_repetition$188(value);
 		case 'brace':
 		case 'element.macro.token_tree.brace':
-			return element_macro_token_tree_brace$410(value);
+			return element_macro_token_tree_brace$412(value);
 		case 'bracket':
 		case 'element.macro.token_tree.bracket':
-			return element_macro_token_tree_bracket$409(value);
+			return element_macro_token_tree_bracket$411(value);
 		case 'paren':
 		case 'element.macro.token_tree.paren':
-			return element_macro_token_tree_paren$408(value);
+			return element_macro_token_tree_paren$410(value);
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$130(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$131(value));
@@ -13094,7 +13078,7 @@ const element_macro_token_tree_brace$410_tokens = (value: element_macro_token_tr
 			return unbuilt('element.macro.token_tree.brace.tokens', value);
 	}
 };
-type element_macro_token_tree_bracket$409_tokens$Item =
+type element_macro_token_tree_bracket$411_tokens$Item =
 	| '!'
 	| '!='
 	| '#'
@@ -13266,7 +13250,7 @@ type element_macro_token_tree_bracket$409_tokens$Item =
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
 	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree_bracket$409_tokens = (value: element_macro_token_tree_bracket$409_tokens$Item) => {
+const element_macro_token_tree_bracket$411_tokens = (value: element_macro_token_tree_bracket$411_tokens$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -13476,7 +13460,7 @@ const element_macro_token_tree_bracket$409_tokens = (value: element_macro_token_
 			return b.nonSpecialToken(literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
-		if (seated(value, [132, 187, 188, 408, 409, 410])) return value;
+		if (seated(value, [132, 187, 188, 410, 411, 412])) return value;
 		if (
 			seated(
 				value,
@@ -13498,13 +13482,13 @@ const element_macro_token_tree_bracket$409_tokens = (value: element_macro_token_
 			return element_macro_token_repetition$188(value);
 		case 'brace':
 		case 'element.macro.token_tree.brace':
-			return element_macro_token_tree_brace$410(value);
+			return element_macro_token_tree_brace$412(value);
 		case 'bracket':
 		case 'element.macro.token_tree.bracket':
-			return element_macro_token_tree_bracket$409(value);
+			return element_macro_token_tree_bracket$411(value);
 		case 'paren':
 		case 'element.macro.token_tree.paren':
-			return element_macro_token_tree_paren$408(value);
+			return element_macro_token_tree_paren$410(value);
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$130(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$131(value));
@@ -13585,974 +13569,6 @@ const element_macro_token_tree_bracket$409_tokens = (value: element_macro_token_
 			return b.nonSpecialToken(literal_string_raw$330(value));
 		default:
 			return unbuilt('element.macro.token_tree.bracket.tokens', value);
-	}
-};
-type element_macro_token_tree_delimited$411_tokens$Item =
-	| '!'
-	| '!='
-	| '#'
-	| '$'
-	| '%'
-	| '%='
-	| '&'
-	| '&&'
-	| '&='
-	| "'"
-	| '*'
-	| '*='
-	| '+'
-	| '+='
-	| ','
-	| '-'
-	| '-='
-	| '->'
-	| '.'
-	| '..'
-	| '...'
-	| '..='
-	| '/'
-	| '/='
-	| ':'
-	| '::'
-	| ';'
-	| '<'
-	| '<<'
-	| '<<='
-	| '<='
-	| '='
-	| '=='
-	| '=>'
-	| '>'
-	| '>='
-	| '>>'
-	| '>>='
-	| '?'
-	| '@'
-	| '^'
-	| '^='
-	| '_'
-	| 'as'
-	| 'async'
-	| 'await'
-	| 'bool'
-	| 'break'
-	| 'char'
-	| 'const'
-	| 'continue'
-	| 'crate'
-	| 'default'
-	| 'enum'
-	| 'f32'
-	| 'f64'
-	| 'false'
-	| 'fn'
-	| 'for'
-	| 'gen'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
-	| 'if'
-	| 'impl'
-	| 'isize'
-	| 'let'
-	| 'loop'
-	| 'match'
-	| 'mod'
-	| 'mut'
-	| 'pub'
-	| 'return'
-	| 'self'
-	| 'static'
-	| 'str'
-	| 'struct'
-	| 'super'
-	| 'trait'
-	| 'true'
-	| 'type'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
-	| 'union'
-	| 'unsafe'
-	| 'use'
-	| 'usize'
-	| 'where'
-	| 'while'
-	| '|'
-	| '|='
-	| '||'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.string'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.paren']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree_delimited$411_tokens = (value: element_macro_token_tree_delimited$411_tokens$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '$':
-				return 5;
-			case '!':
-				return b.nonSpecialToken(30);
-			case '!=':
-				return b.nonSpecialToken(83);
-			case '#':
-				return b.nonSpecialToken(27);
-			case '%':
-				return b.nonSpecialToken(89);
-			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
-				return b.nonSpecialToken(95);
-			case "'":
-				return b.nonSpecialToken(51);
-			case '*':
-				return b.nonSpecialToken(9);
-			case '*=':
-				return b.nonSpecialToken(92);
-			case '+':
-				return b.nonSpecialToken(8);
-			case '+=':
-				return b.nonSpecialToken(90);
-			case ',':
-				return b.nonSpecialToken(134);
-			case '-':
-				return b.nonSpecialToken(77);
-			case '-=':
-				return b.nonSpecialToken(91);
-			case '->':
-				return b.nonSpecialToken(135);
-			case '.':
-				return b.nonSpecialToken(111);
-			case '..':
-				return b.nonSpecialToken(102);
-			case '...':
-				return b.nonSpecialToken(50);
-			case '..=':
-				return b.nonSpecialToken(137);
-			case '/':
-				return b.nonSpecialToken(88);
-			case '/=':
-				return b.nonSpecialToken(93);
-			case ':':
-				return b.nonSpecialToken(4);
-			case '::':
-				return b.nonSpecialToken(48);
-			case ';':
-				return b.nonSpecialToken(2);
-			case '<':
-				return b.nonSpecialToken(44);
-			case '<<':
-				return b.nonSpecialToken(86);
-			case '<<=':
-				return b.nonSpecialToken(98);
-			case '<=':
-				return b.nonSpecialToken(84);
-			case '=':
-				return b.nonSpecialToken(38);
-			case '==':
-				return b.nonSpecialToken(82);
-			case '=>':
-				return b.nonSpecialToken(3);
-			case '>':
-				return b.nonSpecialToken(45);
-			case '>=':
-				return b.nonSpecialToken(85);
-			case '>>':
-				return b.nonSpecialToken(87);
-			case '>>=':
-				return b.nonSpecialToken(99);
-			case '?':
-				return b.nonSpecialToken(10);
-			case '@':
-				return b.nonSpecialToken(117);
-			case '^':
-				return b.nonSpecialToken(81);
-			case '^=':
-				return b.nonSpecialToken(97);
-			case '_':
-				return b.nonSpecialToken(136);
-			case 'as':
-				return b.nonSpecialToken(49);
-			case 'async':
-				return b.nonSpecialToken(114);
-			case 'await':
-				return b.nonSpecialToken(112);
-			case 'bool':
-				return b.nonSpecialToken(74);
-			case 'break':
-				return b.nonSpecialToken(109);
-			case 'char':
-				return b.nonSpecialToken(76);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
-				return b.nonSpecialToken(110);
-			case 'crate':
-				return b.nonSpecialToken(131);
-			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'f32':
-				return b.nonSpecialToken(72);
-			case 'f64':
-				return b.nonSpecialToken(73);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
-				return b.nonSpecialToken(54);
-			case 'i128':
-				return b.nonSpecialToken(69);
-			case 'i16':
-				return b.nonSpecialToken(63);
-			case 'i32':
-				return b.nonSpecialToken(65);
-			case 'i64':
-				return b.nonSpecialToken(67);
-			case 'i8':
-				return b.nonSpecialToken(61);
-			case 'if':
-				return b.nonSpecialToken(103);
-			case 'impl':
-				return b.nonSpecialToken(41);
-			case 'isize':
-				return b.nonSpecialToken(70);
-			case 'let':
-				return b.nonSpecialToken(46);
-			case 'loop':
-				return b.nonSpecialToken(107);
-			case 'match':
-				return b.nonSpecialToken(105);
-			case 'mod':
-				return b.nonSpecialToken(138);
-			case 'mut':
-				return b.nonSpecialToken(59);
-			case 'pub':
-				return b.nonSpecialToken(139);
-			case 'return':
-				return b.nonSpecialToken(100);
-			case 'self':
-				return b.nonSpecialToken(129);
-			case 'static':
-				return b.nonSpecialToken(52);
-			case 'str':
-				return b.nonSpecialToken(75);
-			case 'struct':
-				return b.nonSpecialToken(140);
-			case 'super':
-				return b.nonSpecialToken(130);
-			case 'trait':
-				return b.nonSpecialToken(42);
-			case 'type':
-				return b.nonSpecialToken(37);
-			case 'u128':
-				return b.nonSpecialToken(68);
-			case 'u16':
-				return b.nonSpecialToken(62);
-			case 'u32':
-				return b.nonSpecialToken(64);
-			case 'u64':
-				return b.nonSpecialToken(66);
-			case 'u8':
-				return b.nonSpecialToken(60);
-			case 'union':
-				return b.nonSpecialToken(33);
-			case 'unsafe':
-				return b.nonSpecialToken(113);
-			case 'use':
-				return b.nonSpecialToken(47);
-			case 'usize':
-				return b.nonSpecialToken(71);
-			case 'where':
-				return b.nonSpecialToken(40);
-			case 'while':
-				return b.nonSpecialToken(106);
-			case '|':
-				return b.nonSpecialToken(80);
-			case '|=':
-				return b.nonSpecialToken(96);
-			case '||':
-				return b.nonSpecialToken(79);
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
-		}
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
-		}
-		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.nonSpecialToken(literal_boolean_true$119({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false)
-			return b.nonSpecialToken(literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value }));
-	}
-	if (isNode(value)) {
-		if (seated(value, [5, 257, 411, 412, 413])) return value;
-		if (
-			seated(
-				value,
-				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
-					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
-					112, 113, 114, 117, 119, 120, 129, 130, 131, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
-					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 364, 365, 371
-				]
-			)
-		)
-			return b.nonSpecialToken(value);
-		return unseated('element.macro.token_tree.delimited.tokens', value);
-	}
-	switch (value.$path) {
-		case 'brace':
-		case 'element.macro.token_tree.delimited.brace':
-			return element_macro_token_tree_delimited_brace$413(value);
-		case 'bracket':
-		case 'element.macro.token_tree.delimited.bracket':
-			return element_macro_token_tree_delimited_bracket$412(value);
-		case 'paren':
-		case 'element.macro.token_tree.delimited.paren':
-			return element_macro_token_tree_delimited_paren$411(value);
-		case 'identifier':
-			if (value.$value === 'super') return b.nonSpecialToken(identifier$130(value));
-			if (value.$value === 'crate') return b.nonSpecialToken(identifier$131(value));
-			return b.nonSpecialToken(identifier$1(value));
-		case 'false':
-		case 'literal.boolean.false':
-			return b.nonSpecialToken(literal_boolean_false$120(value));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.nonSpecialToken(literal_boolean_true$119(value));
-		case 'literal.character':
-			if (
-				(typeof value.content !== 'string'
-					? !partIs(value.content, 'literal.string.escape')
-					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$145(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$150(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$147(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$149(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$148(value));
-			return unbuilt('element.macro.token_tree.delimited.tokens', value);
-		case 'float':
-		case 'literal.number.float':
-			return b.nonSpecialToken(literal_number_float$162(value));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.nonSpecialToken(literal_number_integer$141(value));
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return b.nonSpecialToken(literal_number_integer_binary$143(value));
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return b.nonSpecialToken(literal_number_integer_hex$142(value));
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'literal.string':
-			return b.nonSpecialToken(literal_string$329(value));
-		case 'bytes':
-		case 'literal.string.bytes':
-			return b.nonSpecialToken(literal_string_bytes$329(value));
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
-		case 'c':
-		case 'literal.string.c':
-			return b.nonSpecialToken(literal_string_c$329(value));
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return b.nonSpecialToken(literal_string_c_raw$330(value));
-		case 'string.raw':
-		case 'literal.string.raw':
-			return b.nonSpecialToken(literal_string_raw$330(value));
-		default:
-			return unbuilt('element.macro.token_tree.delimited.tokens', value);
-	}
-};
-type element_macro_token_tree_delimited$412_tokens$Item =
-	| '!'
-	| '!='
-	| '#'
-	| '$'
-	| '%'
-	| '%='
-	| '&'
-	| '&&'
-	| '&='
-	| "'"
-	| '*'
-	| '*='
-	| '+'
-	| '+='
-	| ','
-	| '-'
-	| '-='
-	| '->'
-	| '.'
-	| '..'
-	| '...'
-	| '..='
-	| '/'
-	| '/='
-	| ':'
-	| '::'
-	| ';'
-	| '<'
-	| '<<'
-	| '<<='
-	| '<='
-	| '='
-	| '=='
-	| '=>'
-	| '>'
-	| '>='
-	| '>>'
-	| '>>='
-	| '?'
-	| '@'
-	| '^'
-	| '^='
-	| '_'
-	| 'as'
-	| 'async'
-	| 'await'
-	| 'bool'
-	| 'break'
-	| 'char'
-	| 'const'
-	| 'continue'
-	| 'crate'
-	| 'default'
-	| 'enum'
-	| 'f32'
-	| 'f64'
-	| 'false'
-	| 'fn'
-	| 'for'
-	| 'gen'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
-	| 'if'
-	| 'impl'
-	| 'isize'
-	| 'let'
-	| 'loop'
-	| 'match'
-	| 'mod'
-	| 'mut'
-	| 'pub'
-	| 'return'
-	| 'self'
-	| 'static'
-	| 'str'
-	| 'struct'
-	| 'super'
-	| 'trait'
-	| 'true'
-	| 'type'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
-	| 'union'
-	| 'unsafe'
-	| 'use'
-	| 'usize'
-	| 'where'
-	| 'while'
-	| '|'
-	| '|='
-	| '||'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.string'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.delimited.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.delimited.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.delimited.paren']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree_delimited$412_tokens = (value: element_macro_token_tree_delimited$412_tokens$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '$':
-				return 5;
-			case '!':
-				return b.nonSpecialToken(30);
-			case '!=':
-				return b.nonSpecialToken(83);
-			case '#':
-				return b.nonSpecialToken(27);
-			case '%':
-				return b.nonSpecialToken(89);
-			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
-				return b.nonSpecialToken(95);
-			case "'":
-				return b.nonSpecialToken(51);
-			case '*':
-				return b.nonSpecialToken(9);
-			case '*=':
-				return b.nonSpecialToken(92);
-			case '+':
-				return b.nonSpecialToken(8);
-			case '+=':
-				return b.nonSpecialToken(90);
-			case ',':
-				return b.nonSpecialToken(134);
-			case '-':
-				return b.nonSpecialToken(77);
-			case '-=':
-				return b.nonSpecialToken(91);
-			case '->':
-				return b.nonSpecialToken(135);
-			case '.':
-				return b.nonSpecialToken(111);
-			case '..':
-				return b.nonSpecialToken(102);
-			case '...':
-				return b.nonSpecialToken(50);
-			case '..=':
-				return b.nonSpecialToken(137);
-			case '/':
-				return b.nonSpecialToken(88);
-			case '/=':
-				return b.nonSpecialToken(93);
-			case ':':
-				return b.nonSpecialToken(4);
-			case '::':
-				return b.nonSpecialToken(48);
-			case ';':
-				return b.nonSpecialToken(2);
-			case '<':
-				return b.nonSpecialToken(44);
-			case '<<':
-				return b.nonSpecialToken(86);
-			case '<<=':
-				return b.nonSpecialToken(98);
-			case '<=':
-				return b.nonSpecialToken(84);
-			case '=':
-				return b.nonSpecialToken(38);
-			case '==':
-				return b.nonSpecialToken(82);
-			case '=>':
-				return b.nonSpecialToken(3);
-			case '>':
-				return b.nonSpecialToken(45);
-			case '>=':
-				return b.nonSpecialToken(85);
-			case '>>':
-				return b.nonSpecialToken(87);
-			case '>>=':
-				return b.nonSpecialToken(99);
-			case '?':
-				return b.nonSpecialToken(10);
-			case '@':
-				return b.nonSpecialToken(117);
-			case '^':
-				return b.nonSpecialToken(81);
-			case '^=':
-				return b.nonSpecialToken(97);
-			case '_':
-				return b.nonSpecialToken(136);
-			case 'as':
-				return b.nonSpecialToken(49);
-			case 'async':
-				return b.nonSpecialToken(114);
-			case 'await':
-				return b.nonSpecialToken(112);
-			case 'bool':
-				return b.nonSpecialToken(74);
-			case 'break':
-				return b.nonSpecialToken(109);
-			case 'char':
-				return b.nonSpecialToken(76);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
-				return b.nonSpecialToken(110);
-			case 'crate':
-				return b.nonSpecialToken(131);
-			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'f32':
-				return b.nonSpecialToken(72);
-			case 'f64':
-				return b.nonSpecialToken(73);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
-				return b.nonSpecialToken(54);
-			case 'i128':
-				return b.nonSpecialToken(69);
-			case 'i16':
-				return b.nonSpecialToken(63);
-			case 'i32':
-				return b.nonSpecialToken(65);
-			case 'i64':
-				return b.nonSpecialToken(67);
-			case 'i8':
-				return b.nonSpecialToken(61);
-			case 'if':
-				return b.nonSpecialToken(103);
-			case 'impl':
-				return b.nonSpecialToken(41);
-			case 'isize':
-				return b.nonSpecialToken(70);
-			case 'let':
-				return b.nonSpecialToken(46);
-			case 'loop':
-				return b.nonSpecialToken(107);
-			case 'match':
-				return b.nonSpecialToken(105);
-			case 'mod':
-				return b.nonSpecialToken(138);
-			case 'mut':
-				return b.nonSpecialToken(59);
-			case 'pub':
-				return b.nonSpecialToken(139);
-			case 'return':
-				return b.nonSpecialToken(100);
-			case 'self':
-				return b.nonSpecialToken(129);
-			case 'static':
-				return b.nonSpecialToken(52);
-			case 'str':
-				return b.nonSpecialToken(75);
-			case 'struct':
-				return b.nonSpecialToken(140);
-			case 'super':
-				return b.nonSpecialToken(130);
-			case 'trait':
-				return b.nonSpecialToken(42);
-			case 'type':
-				return b.nonSpecialToken(37);
-			case 'u128':
-				return b.nonSpecialToken(68);
-			case 'u16':
-				return b.nonSpecialToken(62);
-			case 'u32':
-				return b.nonSpecialToken(64);
-			case 'u64':
-				return b.nonSpecialToken(66);
-			case 'u8':
-				return b.nonSpecialToken(60);
-			case 'union':
-				return b.nonSpecialToken(33);
-			case 'unsafe':
-				return b.nonSpecialToken(113);
-			case 'use':
-				return b.nonSpecialToken(47);
-			case 'usize':
-				return b.nonSpecialToken(71);
-			case 'where':
-				return b.nonSpecialToken(40);
-			case 'while':
-				return b.nonSpecialToken(106);
-			case '|':
-				return b.nonSpecialToken(80);
-			case '|=':
-				return b.nonSpecialToken(96);
-			case '||':
-				return b.nonSpecialToken(79);
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
-		}
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
-		}
-		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.nonSpecialToken(literal_boolean_true$119({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false)
-			return b.nonSpecialToken(literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value }));
-	}
-	if (isNode(value)) {
-		if (seated(value, [5, 257, 411, 412, 413])) return value;
-		if (
-			seated(
-				value,
-				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
-					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
-					112, 113, 114, 117, 119, 120, 129, 130, 131, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
-					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 364, 365, 371
-				]
-			)
-		)
-			return b.nonSpecialToken(value);
-		return unseated('element.macro.token_tree.delimited.tokens', value);
-	}
-	switch (value.$path) {
-		case 'brace':
-		case 'element.macro.token_tree.delimited.brace':
-			return element_macro_token_tree_delimited_brace$413(value);
-		case 'bracket':
-		case 'element.macro.token_tree.delimited.bracket':
-			return element_macro_token_tree_delimited_bracket$412(value);
-		case 'paren':
-		case 'element.macro.token_tree.delimited.paren':
-			return element_macro_token_tree_delimited_paren$411(value);
-		case 'identifier':
-			if (value.$value === 'super') return b.nonSpecialToken(identifier$130(value));
-			if (value.$value === 'crate') return b.nonSpecialToken(identifier$131(value));
-			return b.nonSpecialToken(identifier$1(value));
-		case 'false':
-		case 'literal.boolean.false':
-			return b.nonSpecialToken(literal_boolean_false$120(value));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.nonSpecialToken(literal_boolean_true$119(value));
-		case 'literal.character':
-			if (
-				(typeof value.content !== 'string'
-					? !partIs(value.content, 'literal.string.escape')
-					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$145(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$150(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$147(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$149(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$148(value));
-			return unbuilt('element.macro.token_tree.delimited.tokens', value);
-		case 'float':
-		case 'literal.number.float':
-			return b.nonSpecialToken(literal_number_float$162(value));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.nonSpecialToken(literal_number_integer$141(value));
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return b.nonSpecialToken(literal_number_integer_binary$143(value));
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return b.nonSpecialToken(literal_number_integer_hex$142(value));
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'literal.string':
-			return b.nonSpecialToken(literal_string$329(value));
-		case 'bytes':
-		case 'literal.string.bytes':
-			return b.nonSpecialToken(literal_string_bytes$329(value));
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
-		case 'c':
-		case 'literal.string.c':
-			return b.nonSpecialToken(literal_string_c$329(value));
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return b.nonSpecialToken(literal_string_c_raw$330(value));
-		case 'string.raw':
-		case 'literal.string.raw':
-			return b.nonSpecialToken(literal_string_raw$330(value));
-		default:
-			return unbuilt('element.macro.token_tree.delimited.tokens', value);
 	}
 };
 type element_macro_token_tree_delimited$413_tokens$Item =
@@ -14934,7 +13950,7 @@ const element_macro_token_tree_delimited$413_tokens = (value: element_macro_toke
 			return b.nonSpecialToken(literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
-		if (seated(value, [5, 257, 411, 412, 413])) return value;
+		if (seated(value, [5, 257, 413, 414, 415])) return value;
 		if (
 			seated(
 				value,
@@ -14953,13 +13969,13 @@ const element_macro_token_tree_delimited$413_tokens = (value: element_macro_toke
 	switch (value.$path) {
 		case 'brace':
 		case 'element.macro.token_tree.delimited.brace':
-			return element_macro_token_tree_delimited_brace$413(value);
+			return element_macro_token_tree_delimited_brace$415(value);
 		case 'bracket':
 		case 'element.macro.token_tree.delimited.bracket':
-			return element_macro_token_tree_delimited_bracket$412(value);
+			return element_macro_token_tree_delimited_bracket$414(value);
 		case 'paren':
 		case 'element.macro.token_tree.delimited.paren':
-			return element_macro_token_tree_delimited_paren$411(value);
+			return element_macro_token_tree_delimited_paren$413(value);
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$130(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$131(value));
@@ -15039,7 +14055,7 @@ const element_macro_token_tree_delimited$413_tokens = (value: element_macro_toke
 			return unbuilt('element.macro.token_tree.delimited.tokens', value);
 	}
 };
-type element_macro_token_tree_delimited_brace$413_tokens$Item =
+type element_macro_token_tree_delimited$414_tokens$Item =
 	| '!'
 	| '!='
 	| '#'
@@ -15206,8 +14222,976 @@ type element_macro_token_tree_delimited_brace$413_tokens$Item =
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
 	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree_delimited_brace$413_tokens = (
-	value: element_macro_token_tree_delimited_brace$413_tokens$Item
+const element_macro_token_tree_delimited$414_tokens = (value: element_macro_token_tree_delimited$414_tokens$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '$':
+				return 5;
+			case '!':
+				return b.nonSpecialToken(30);
+			case '!=':
+				return b.nonSpecialToken(83);
+			case '#':
+				return b.nonSpecialToken(27);
+			case '%':
+				return b.nonSpecialToken(89);
+			case '%=':
+				return b.nonSpecialToken(94);
+			case '&':
+				return b.nonSpecialToken(57);
+			case '&&':
+				return b.nonSpecialToken(78);
+			case '&=':
+				return b.nonSpecialToken(95);
+			case "'":
+				return b.nonSpecialToken(51);
+			case '*':
+				return b.nonSpecialToken(9);
+			case '*=':
+				return b.nonSpecialToken(92);
+			case '+':
+				return b.nonSpecialToken(8);
+			case '+=':
+				return b.nonSpecialToken(90);
+			case ',':
+				return b.nonSpecialToken(134);
+			case '-':
+				return b.nonSpecialToken(77);
+			case '-=':
+				return b.nonSpecialToken(91);
+			case '->':
+				return b.nonSpecialToken(135);
+			case '.':
+				return b.nonSpecialToken(111);
+			case '..':
+				return b.nonSpecialToken(102);
+			case '...':
+				return b.nonSpecialToken(50);
+			case '..=':
+				return b.nonSpecialToken(137);
+			case '/':
+				return b.nonSpecialToken(88);
+			case '/=':
+				return b.nonSpecialToken(93);
+			case ':':
+				return b.nonSpecialToken(4);
+			case '::':
+				return b.nonSpecialToken(48);
+			case ';':
+				return b.nonSpecialToken(2);
+			case '<':
+				return b.nonSpecialToken(44);
+			case '<<':
+				return b.nonSpecialToken(86);
+			case '<<=':
+				return b.nonSpecialToken(98);
+			case '<=':
+				return b.nonSpecialToken(84);
+			case '=':
+				return b.nonSpecialToken(38);
+			case '==':
+				return b.nonSpecialToken(82);
+			case '=>':
+				return b.nonSpecialToken(3);
+			case '>':
+				return b.nonSpecialToken(45);
+			case '>=':
+				return b.nonSpecialToken(85);
+			case '>>':
+				return b.nonSpecialToken(87);
+			case '>>=':
+				return b.nonSpecialToken(99);
+			case '?':
+				return b.nonSpecialToken(10);
+			case '@':
+				return b.nonSpecialToken(117);
+			case '^':
+				return b.nonSpecialToken(81);
+			case '^=':
+				return b.nonSpecialToken(97);
+			case '_':
+				return b.nonSpecialToken(136);
+			case 'as':
+				return b.nonSpecialToken(49);
+			case 'async':
+				return b.nonSpecialToken(114);
+			case 'await':
+				return b.nonSpecialToken(112);
+			case 'bool':
+				return b.nonSpecialToken(74);
+			case 'break':
+				return b.nonSpecialToken(109);
+			case 'char':
+				return b.nonSpecialToken(76);
+			case 'const':
+				return b.nonSpecialToken(36);
+			case 'continue':
+				return b.nonSpecialToken(110);
+			case 'crate':
+				return b.nonSpecialToken(131);
+			case 'default':
+				return b.nonSpecialToken(53);
+			case 'enum':
+				return b.nonSpecialToken(34);
+			case 'f32':
+				return b.nonSpecialToken(72);
+			case 'f64':
+				return b.nonSpecialToken(73);
+			case 'fn':
+				return b.nonSpecialToken(39);
+			case 'for':
+				return b.nonSpecialToken(43);
+			case 'gen':
+				return b.nonSpecialToken(54);
+			case 'i128':
+				return b.nonSpecialToken(69);
+			case 'i16':
+				return b.nonSpecialToken(63);
+			case 'i32':
+				return b.nonSpecialToken(65);
+			case 'i64':
+				return b.nonSpecialToken(67);
+			case 'i8':
+				return b.nonSpecialToken(61);
+			case 'if':
+				return b.nonSpecialToken(103);
+			case 'impl':
+				return b.nonSpecialToken(41);
+			case 'isize':
+				return b.nonSpecialToken(70);
+			case 'let':
+				return b.nonSpecialToken(46);
+			case 'loop':
+				return b.nonSpecialToken(107);
+			case 'match':
+				return b.nonSpecialToken(105);
+			case 'mod':
+				return b.nonSpecialToken(138);
+			case 'mut':
+				return b.nonSpecialToken(59);
+			case 'pub':
+				return b.nonSpecialToken(139);
+			case 'return':
+				return b.nonSpecialToken(100);
+			case 'self':
+				return b.nonSpecialToken(129);
+			case 'static':
+				return b.nonSpecialToken(52);
+			case 'str':
+				return b.nonSpecialToken(75);
+			case 'struct':
+				return b.nonSpecialToken(140);
+			case 'super':
+				return b.nonSpecialToken(130);
+			case 'trait':
+				return b.nonSpecialToken(42);
+			case 'type':
+				return b.nonSpecialToken(37);
+			case 'u128':
+				return b.nonSpecialToken(68);
+			case 'u16':
+				return b.nonSpecialToken(62);
+			case 'u32':
+				return b.nonSpecialToken(64);
+			case 'u64':
+				return b.nonSpecialToken(66);
+			case 'u8':
+				return b.nonSpecialToken(60);
+			case 'union':
+				return b.nonSpecialToken(33);
+			case 'unsafe':
+				return b.nonSpecialToken(113);
+			case 'use':
+				return b.nonSpecialToken(47);
+			case 'usize':
+				return b.nonSpecialToken(71);
+			case 'where':
+				return b.nonSpecialToken(40);
+			case 'while':
+				return b.nonSpecialToken(106);
+			case '|':
+				return b.nonSpecialToken(80);
+			case '|=':
+				return b.nonSpecialToken(96);
+			case '||':
+				return b.nonSpecialToken(79);
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.nonSpecialToken(b.identifier(value));
+				return b.nonSpecialToken(b.identifier(value));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
+		}
+		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.nonSpecialToken(literal_boolean_true$119({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.nonSpecialToken(literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (seated(value, [5, 257, 413, 414, 415])) return value;
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
+					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
+					112, 113, 114, 117, 119, 120, 129, 130, 131, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
+					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 364, 365, 371
+				]
+			)
+		)
+			return b.nonSpecialToken(value);
+		return unseated('element.macro.token_tree.delimited.tokens', value);
+	}
+	switch (value.$path) {
+		case 'brace':
+		case 'element.macro.token_tree.delimited.brace':
+			return element_macro_token_tree_delimited_brace$415(value);
+		case 'bracket':
+		case 'element.macro.token_tree.delimited.bracket':
+			return element_macro_token_tree_delimited_bracket$414(value);
+		case 'paren':
+		case 'element.macro.token_tree.delimited.paren':
+			return element_macro_token_tree_delimited_paren$413(value);
+		case 'identifier':
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$130(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$131(value));
+			return b.nonSpecialToken(identifier$1(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.nonSpecialToken(literal_boolean_false$120(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.nonSpecialToken(literal_boolean_true$119(value));
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$145(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$150(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$147(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$149(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$148(value));
+			return unbuilt('element.macro.token_tree.delimited.tokens', value);
+		case 'float':
+		case 'literal.number.float':
+			return b.nonSpecialToken(literal_number_float$162(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.nonSpecialToken(literal_number_integer$141(value));
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return b.nonSpecialToken(literal_number_integer_binary$143(value));
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return b.nonSpecialToken(literal_number_integer_hex$142(value));
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'literal.string':
+			return b.nonSpecialToken(literal_string$329(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.nonSpecialToken(literal_string_bytes$329(value));
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
+		case 'c':
+		case 'literal.string.c':
+			return b.nonSpecialToken(literal_string_c$329(value));
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return b.nonSpecialToken(literal_string_c_raw$330(value));
+		case 'string.raw':
+		case 'literal.string.raw':
+			return b.nonSpecialToken(literal_string_raw$330(value));
+		default:
+			return unbuilt('element.macro.token_tree.delimited.tokens', value);
+	}
+};
+type element_macro_token_tree_delimited$415_tokens$Item =
+	| '!'
+	| '!='
+	| '#'
+	| '$'
+	| '%'
+	| '%='
+	| '&'
+	| '&&'
+	| '&='
+	| "'"
+	| '*'
+	| '*='
+	| '+'
+	| '+='
+	| ','
+	| '-'
+	| '-='
+	| '->'
+	| '.'
+	| '..'
+	| '...'
+	| '..='
+	| '/'
+	| '/='
+	| ':'
+	| '::'
+	| ';'
+	| '<'
+	| '<<'
+	| '<<='
+	| '<='
+	| '='
+	| '=='
+	| '=>'
+	| '>'
+	| '>='
+	| '>>'
+	| '>>='
+	| '?'
+	| '@'
+	| '^'
+	| '^='
+	| '_'
+	| 'as'
+	| 'async'
+	| 'await'
+	| 'bool'
+	| 'break'
+	| 'char'
+	| 'const'
+	| 'continue'
+	| 'crate'
+	| 'default'
+	| 'enum'
+	| 'f32'
+	| 'f64'
+	| 'false'
+	| 'fn'
+	| 'for'
+	| 'gen'
+	| 'i128'
+	| 'i16'
+	| 'i32'
+	| 'i64'
+	| 'i8'
+	| 'if'
+	| 'impl'
+	| 'isize'
+	| 'let'
+	| 'loop'
+	| 'match'
+	| 'mod'
+	| 'mut'
+	| 'pub'
+	| 'return'
+	| 'self'
+	| 'static'
+	| 'str'
+	| 'struct'
+	| 'super'
+	| 'trait'
+	| 'true'
+	| 'type'
+	| 'u128'
+	| 'u16'
+	| 'u32'
+	| 'u64'
+	| 'u8'
+	| 'union'
+	| 'unsafe'
+	| 'use'
+	| 'usize'
+	| 'where'
+	| 'while'
+	| '|'
+	| '|='
+	| '||'
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.string'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'element.macro.token_tree.delimited.brace'>
+	| TailInput<RustMap, 'element.macro.token_tree.delimited.brace', 'brace'>
+	| RustMap['nodes']['element.macro.token_tree.delimited.brace']
+	| BuildInput<RustMap, 'element.macro.token_tree.delimited.bracket'>
+	| TailInput<RustMap, 'element.macro.token_tree.delimited.bracket', 'bracket'>
+	| RustMap['nodes']['element.macro.token_tree.delimited.bracket']
+	| BuildInput<RustMap, 'element.macro.token_tree.delimited.paren'>
+	| TailInput<RustMap, 'element.macro.token_tree.delimited.paren', 'paren'>
+	| RustMap['nodes']['element.macro.token_tree.delimited.paren']
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw'];
+const element_macro_token_tree_delimited$415_tokens = (value: element_macro_token_tree_delimited$415_tokens$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '$':
+				return 5;
+			case '!':
+				return b.nonSpecialToken(30);
+			case '!=':
+				return b.nonSpecialToken(83);
+			case '#':
+				return b.nonSpecialToken(27);
+			case '%':
+				return b.nonSpecialToken(89);
+			case '%=':
+				return b.nonSpecialToken(94);
+			case '&':
+				return b.nonSpecialToken(57);
+			case '&&':
+				return b.nonSpecialToken(78);
+			case '&=':
+				return b.nonSpecialToken(95);
+			case "'":
+				return b.nonSpecialToken(51);
+			case '*':
+				return b.nonSpecialToken(9);
+			case '*=':
+				return b.nonSpecialToken(92);
+			case '+':
+				return b.nonSpecialToken(8);
+			case '+=':
+				return b.nonSpecialToken(90);
+			case ',':
+				return b.nonSpecialToken(134);
+			case '-':
+				return b.nonSpecialToken(77);
+			case '-=':
+				return b.nonSpecialToken(91);
+			case '->':
+				return b.nonSpecialToken(135);
+			case '.':
+				return b.nonSpecialToken(111);
+			case '..':
+				return b.nonSpecialToken(102);
+			case '...':
+				return b.nonSpecialToken(50);
+			case '..=':
+				return b.nonSpecialToken(137);
+			case '/':
+				return b.nonSpecialToken(88);
+			case '/=':
+				return b.nonSpecialToken(93);
+			case ':':
+				return b.nonSpecialToken(4);
+			case '::':
+				return b.nonSpecialToken(48);
+			case ';':
+				return b.nonSpecialToken(2);
+			case '<':
+				return b.nonSpecialToken(44);
+			case '<<':
+				return b.nonSpecialToken(86);
+			case '<<=':
+				return b.nonSpecialToken(98);
+			case '<=':
+				return b.nonSpecialToken(84);
+			case '=':
+				return b.nonSpecialToken(38);
+			case '==':
+				return b.nonSpecialToken(82);
+			case '=>':
+				return b.nonSpecialToken(3);
+			case '>':
+				return b.nonSpecialToken(45);
+			case '>=':
+				return b.nonSpecialToken(85);
+			case '>>':
+				return b.nonSpecialToken(87);
+			case '>>=':
+				return b.nonSpecialToken(99);
+			case '?':
+				return b.nonSpecialToken(10);
+			case '@':
+				return b.nonSpecialToken(117);
+			case '^':
+				return b.nonSpecialToken(81);
+			case '^=':
+				return b.nonSpecialToken(97);
+			case '_':
+				return b.nonSpecialToken(136);
+			case 'as':
+				return b.nonSpecialToken(49);
+			case 'async':
+				return b.nonSpecialToken(114);
+			case 'await':
+				return b.nonSpecialToken(112);
+			case 'bool':
+				return b.nonSpecialToken(74);
+			case 'break':
+				return b.nonSpecialToken(109);
+			case 'char':
+				return b.nonSpecialToken(76);
+			case 'const':
+				return b.nonSpecialToken(36);
+			case 'continue':
+				return b.nonSpecialToken(110);
+			case 'crate':
+				return b.nonSpecialToken(131);
+			case 'default':
+				return b.nonSpecialToken(53);
+			case 'enum':
+				return b.nonSpecialToken(34);
+			case 'f32':
+				return b.nonSpecialToken(72);
+			case 'f64':
+				return b.nonSpecialToken(73);
+			case 'fn':
+				return b.nonSpecialToken(39);
+			case 'for':
+				return b.nonSpecialToken(43);
+			case 'gen':
+				return b.nonSpecialToken(54);
+			case 'i128':
+				return b.nonSpecialToken(69);
+			case 'i16':
+				return b.nonSpecialToken(63);
+			case 'i32':
+				return b.nonSpecialToken(65);
+			case 'i64':
+				return b.nonSpecialToken(67);
+			case 'i8':
+				return b.nonSpecialToken(61);
+			case 'if':
+				return b.nonSpecialToken(103);
+			case 'impl':
+				return b.nonSpecialToken(41);
+			case 'isize':
+				return b.nonSpecialToken(70);
+			case 'let':
+				return b.nonSpecialToken(46);
+			case 'loop':
+				return b.nonSpecialToken(107);
+			case 'match':
+				return b.nonSpecialToken(105);
+			case 'mod':
+				return b.nonSpecialToken(138);
+			case 'mut':
+				return b.nonSpecialToken(59);
+			case 'pub':
+				return b.nonSpecialToken(139);
+			case 'return':
+				return b.nonSpecialToken(100);
+			case 'self':
+				return b.nonSpecialToken(129);
+			case 'static':
+				return b.nonSpecialToken(52);
+			case 'str':
+				return b.nonSpecialToken(75);
+			case 'struct':
+				return b.nonSpecialToken(140);
+			case 'super':
+				return b.nonSpecialToken(130);
+			case 'trait':
+				return b.nonSpecialToken(42);
+			case 'type':
+				return b.nonSpecialToken(37);
+			case 'u128':
+				return b.nonSpecialToken(68);
+			case 'u16':
+				return b.nonSpecialToken(62);
+			case 'u32':
+				return b.nonSpecialToken(64);
+			case 'u64':
+				return b.nonSpecialToken(66);
+			case 'u8':
+				return b.nonSpecialToken(60);
+			case 'union':
+				return b.nonSpecialToken(33);
+			case 'unsafe':
+				return b.nonSpecialToken(113);
+			case 'use':
+				return b.nonSpecialToken(47);
+			case 'usize':
+				return b.nonSpecialToken(71);
+			case 'where':
+				return b.nonSpecialToken(40);
+			case 'while':
+				return b.nonSpecialToken(106);
+			case '|':
+				return b.nonSpecialToken(80);
+			case '|=':
+				return b.nonSpecialToken(96);
+			case '||':
+				return b.nonSpecialToken(79);
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.nonSpecialToken(b.identifier(value));
+				return b.nonSpecialToken(b.identifier(value));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
+		}
+		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.nonSpecialToken(literal_boolean_true$119({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.nonSpecialToken(literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (seated(value, [5, 257, 413, 414, 415])) return value;
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
+					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
+					112, 113, 114, 117, 119, 120, 129, 130, 131, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
+					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 364, 365, 371
+				]
+			)
+		)
+			return b.nonSpecialToken(value);
+		return unseated('element.macro.token_tree.delimited.tokens', value);
+	}
+	switch (value.$path) {
+		case 'brace':
+		case 'element.macro.token_tree.delimited.brace':
+			return element_macro_token_tree_delimited_brace$415(value);
+		case 'bracket':
+		case 'element.macro.token_tree.delimited.bracket':
+			return element_macro_token_tree_delimited_bracket$414(value);
+		case 'paren':
+		case 'element.macro.token_tree.delimited.paren':
+			return element_macro_token_tree_delimited_paren$413(value);
+		case 'identifier':
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$130(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$131(value));
+			return b.nonSpecialToken(identifier$1(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.nonSpecialToken(literal_boolean_false$120(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.nonSpecialToken(literal_boolean_true$119(value));
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$145(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$150(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$147(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$149(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$148(value));
+			return unbuilt('element.macro.token_tree.delimited.tokens', value);
+		case 'float':
+		case 'literal.number.float':
+			return b.nonSpecialToken(literal_number_float$162(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.nonSpecialToken(literal_number_integer$141(value));
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return b.nonSpecialToken(literal_number_integer_binary$143(value));
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return b.nonSpecialToken(literal_number_integer_hex$142(value));
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'literal.string':
+			return b.nonSpecialToken(literal_string$329(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.nonSpecialToken(literal_string_bytes$329(value));
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
+		case 'c':
+		case 'literal.string.c':
+			return b.nonSpecialToken(literal_string_c$329(value));
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return b.nonSpecialToken(literal_string_c_raw$330(value));
+		case 'string.raw':
+		case 'literal.string.raw':
+			return b.nonSpecialToken(literal_string_raw$330(value));
+		default:
+			return unbuilt('element.macro.token_tree.delimited.tokens', value);
+	}
+};
+type element_macro_token_tree_delimited_brace$415_tokens$Item =
+	| '!'
+	| '!='
+	| '#'
+	| '$'
+	| '%'
+	| '%='
+	| '&'
+	| '&&'
+	| '&='
+	| "'"
+	| '*'
+	| '*='
+	| '+'
+	| '+='
+	| ','
+	| '-'
+	| '-='
+	| '->'
+	| '.'
+	| '..'
+	| '...'
+	| '..='
+	| '/'
+	| '/='
+	| ':'
+	| '::'
+	| ';'
+	| '<'
+	| '<<'
+	| '<<='
+	| '<='
+	| '='
+	| '=='
+	| '=>'
+	| '>'
+	| '>='
+	| '>>'
+	| '>>='
+	| '?'
+	| '@'
+	| '^'
+	| '^='
+	| '_'
+	| 'as'
+	| 'async'
+	| 'await'
+	| 'bool'
+	| 'break'
+	| 'char'
+	| 'const'
+	| 'continue'
+	| 'crate'
+	| 'default'
+	| 'enum'
+	| 'f32'
+	| 'f64'
+	| 'false'
+	| 'fn'
+	| 'for'
+	| 'gen'
+	| 'i128'
+	| 'i16'
+	| 'i32'
+	| 'i64'
+	| 'i8'
+	| 'if'
+	| 'impl'
+	| 'isize'
+	| 'let'
+	| 'loop'
+	| 'match'
+	| 'mod'
+	| 'mut'
+	| 'pub'
+	| 'return'
+	| 'self'
+	| 'static'
+	| 'str'
+	| 'struct'
+	| 'super'
+	| 'trait'
+	| 'true'
+	| 'type'
+	| 'u128'
+	| 'u16'
+	| 'u32'
+	| 'u64'
+	| 'u8'
+	| 'union'
+	| 'unsafe'
+	| 'use'
+	| 'usize'
+	| 'where'
+	| 'while'
+	| '|'
+	| '|='
+	| '||'
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.string'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'element.macro.token_tree.delimited.brace'>
+	| TailInput<RustMap, 'element.macro.token_tree.delimited.brace', 'brace'>
+	| RustMap['nodes']['element.macro.token_tree.delimited.brace']
+	| BuildInput<RustMap, 'element.macro.token_tree.delimited.bracket'>
+	| TailInput<RustMap, 'element.macro.token_tree.delimited.bracket', 'bracket'>
+	| RustMap['nodes']['element.macro.token_tree.delimited.bracket']
+	| BuildInput<RustMap, 'element.macro.token_tree.delimited.paren'>
+	| TailInput<RustMap, 'element.macro.token_tree.delimited.paren', 'paren'>
+	| RustMap['nodes']['element.macro.token_tree.delimited.paren']
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw'];
+const element_macro_token_tree_delimited_brace$415_tokens = (
+	value: element_macro_token_tree_delimited_brace$415_tokens$Item
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -15420,7 +15404,7 @@ const element_macro_token_tree_delimited_brace$413_tokens = (
 			return b.nonSpecialToken(literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
-		if (seated(value, [5, 257, 411, 412, 413])) return value;
+		if (seated(value, [5, 257, 413, 414, 415])) return value;
 		if (
 			seated(
 				value,
@@ -15439,13 +15423,13 @@ const element_macro_token_tree_delimited_brace$413_tokens = (
 	switch (value.$path) {
 		case 'brace':
 		case 'element.macro.token_tree.delimited.brace':
-			return element_macro_token_tree_delimited_brace$413(value);
+			return element_macro_token_tree_delimited_brace$415(value);
 		case 'bracket':
 		case 'element.macro.token_tree.delimited.bracket':
-			return element_macro_token_tree_delimited_bracket$412(value);
+			return element_macro_token_tree_delimited_bracket$414(value);
 		case 'paren':
 		case 'element.macro.token_tree.delimited.paren':
-			return element_macro_token_tree_delimited_paren$411(value);
+			return element_macro_token_tree_delimited_paren$413(value);
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$130(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$131(value));
@@ -15525,7 +15509,7 @@ const element_macro_token_tree_delimited_brace$413_tokens = (
 			return unbuilt('element.macro.token_tree.delimited.brace.tokens', value);
 	}
 };
-type element_macro_token_tree_delimited_bracket$412_tokens$Item =
+type element_macro_token_tree_delimited_bracket$414_tokens$Item =
 	| '!'
 	| '!='
 	| '#'
@@ -15692,8 +15676,8 @@ type element_macro_token_tree_delimited_bracket$412_tokens$Item =
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
 	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree_delimited_bracket$412_tokens = (
-	value: element_macro_token_tree_delimited_bracket$412_tokens$Item
+const element_macro_token_tree_delimited_bracket$414_tokens = (
+	value: element_macro_token_tree_delimited_bracket$414_tokens$Item
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -15906,7 +15890,7 @@ const element_macro_token_tree_delimited_bracket$412_tokens = (
 			return b.nonSpecialToken(literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
-		if (seated(value, [5, 257, 411, 412, 413])) return value;
+		if (seated(value, [5, 257, 413, 414, 415])) return value;
 		if (
 			seated(
 				value,
@@ -15925,13 +15909,13 @@ const element_macro_token_tree_delimited_bracket$412_tokens = (
 	switch (value.$path) {
 		case 'brace':
 		case 'element.macro.token_tree.delimited.brace':
-			return element_macro_token_tree_delimited_brace$413(value);
+			return element_macro_token_tree_delimited_brace$415(value);
 		case 'bracket':
 		case 'element.macro.token_tree.delimited.bracket':
-			return element_macro_token_tree_delimited_bracket$412(value);
+			return element_macro_token_tree_delimited_bracket$414(value);
 		case 'paren':
 		case 'element.macro.token_tree.delimited.paren':
-			return element_macro_token_tree_delimited_paren$411(value);
+			return element_macro_token_tree_delimited_paren$413(value);
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$130(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$131(value));
@@ -16011,7 +15995,7 @@ const element_macro_token_tree_delimited_bracket$412_tokens = (
 			return unbuilt('element.macro.token_tree.delimited.bracket.tokens', value);
 	}
 };
-type element_macro_token_tree_delimited_paren$411_tokens$Item =
+type element_macro_token_tree_delimited_paren$413_tokens$Item =
 	| '!'
 	| '!='
 	| '#'
@@ -16178,8 +16162,8 @@ type element_macro_token_tree_delimited_paren$411_tokens$Item =
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
 	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree_delimited_paren$411_tokens = (
-	value: element_macro_token_tree_delimited_paren$411_tokens$Item
+const element_macro_token_tree_delimited_paren$413_tokens = (
+	value: element_macro_token_tree_delimited_paren$413_tokens$Item
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -16392,7 +16376,7 @@ const element_macro_token_tree_delimited_paren$411_tokens = (
 			return b.nonSpecialToken(literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
-		if (seated(value, [5, 257, 411, 412, 413])) return value;
+		if (seated(value, [5, 257, 413, 414, 415])) return value;
 		if (
 			seated(
 				value,
@@ -16411,13 +16395,13 @@ const element_macro_token_tree_delimited_paren$411_tokens = (
 	switch (value.$path) {
 		case 'brace':
 		case 'element.macro.token_tree.delimited.brace':
-			return element_macro_token_tree_delimited_brace$413(value);
+			return element_macro_token_tree_delimited_brace$415(value);
 		case 'bracket':
 		case 'element.macro.token_tree.delimited.bracket':
-			return element_macro_token_tree_delimited_bracket$412(value);
+			return element_macro_token_tree_delimited_bracket$414(value);
 		case 'paren':
 		case 'element.macro.token_tree.delimited.paren':
-			return element_macro_token_tree_delimited_paren$411(value);
+			return element_macro_token_tree_delimited_paren$413(value);
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$130(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$131(value));
@@ -16497,7 +16481,7 @@ const element_macro_token_tree_delimited_paren$411_tokens = (
 			return unbuilt('element.macro.token_tree.delimited.paren.tokens', value);
 	}
 };
-type element_macro_token_tree_paren$408_tokens$Item =
+type element_macro_token_tree_paren$410_tokens$Item =
 	| '!'
 	| '!='
 	| '#'
@@ -16669,7 +16653,7 @@ type element_macro_token_tree_paren$408_tokens$Item =
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
 	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree_paren$408_tokens = (value: element_macro_token_tree_paren$408_tokens$Item) => {
+const element_macro_token_tree_paren$410_tokens = (value: element_macro_token_tree_paren$410_tokens$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -16879,7 +16863,7 @@ const element_macro_token_tree_paren$408_tokens = (value: element_macro_token_tr
 			return b.nonSpecialToken(literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
-		if (seated(value, [132, 187, 188, 408, 409, 410])) return value;
+		if (seated(value, [132, 187, 188, 410, 411, 412])) return value;
 		if (
 			seated(
 				value,
@@ -16901,13 +16885,13 @@ const element_macro_token_tree_paren$408_tokens = (value: element_macro_token_tr
 			return element_macro_token_repetition$188(value);
 		case 'brace':
 		case 'element.macro.token_tree.brace':
-			return element_macro_token_tree_brace$410(value);
+			return element_macro_token_tree_brace$412(value);
 		case 'bracket':
 		case 'element.macro.token_tree.bracket':
-			return element_macro_token_tree_bracket$409(value);
+			return element_macro_token_tree_bracket$411(value);
 		case 'paren':
 		case 'element.macro.token_tree.paren':
-			return element_macro_token_tree_paren$408(value);
+			return element_macro_token_tree_paren$410(value);
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$130(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$131(value));
@@ -16988,1004 +16972,6 @@ const element_macro_token_tree_paren$408_tokens = (value: element_macro_token_tr
 			return b.nonSpecialToken(literal_string_raw$330(value));
 		default:
 			return unbuilt('element.macro.token_tree.paren.tokens', value);
-	}
-};
-type element_macro_token_tree_pattern$405_tokens$Item =
-	| '!'
-	| '!='
-	| '#'
-	| '%'
-	| '%='
-	| '&'
-	| '&&'
-	| '&='
-	| "'"
-	| '*'
-	| '*='
-	| '+'
-	| '+='
-	| ','
-	| '-'
-	| '-='
-	| '->'
-	| '.'
-	| '..'
-	| '...'
-	| '..='
-	| '/'
-	| '/='
-	| ':'
-	| '::'
-	| ';'
-	| '<'
-	| '<<'
-	| '<<='
-	| '<='
-	| '='
-	| '=='
-	| '=>'
-	| '>'
-	| '>='
-	| '>>'
-	| '>>='
-	| '?'
-	| '@'
-	| '^'
-	| '^='
-	| '_'
-	| 'as'
-	| 'async'
-	| 'await'
-	| 'bool'
-	| 'break'
-	| 'char'
-	| 'const'
-	| 'continue'
-	| 'crate'
-	| 'default'
-	| 'enum'
-	| 'f32'
-	| 'f64'
-	| 'false'
-	| 'fn'
-	| 'for'
-	| 'gen'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
-	| 'if'
-	| 'impl'
-	| 'isize'
-	| 'let'
-	| 'loop'
-	| 'match'
-	| 'mod'
-	| 'mut'
-	| 'pub'
-	| 'return'
-	| 'self'
-	| 'static'
-	| 'str'
-	| 'struct'
-	| 'super'
-	| 'trait'
-	| 'true'
-	| 'type'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
-	| 'union'
-	| 'unsafe'
-	| 'use'
-	| 'usize'
-	| 'where'
-	| 'while'
-	| '|'
-	| '|='
-	| '||'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.string'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'element.macro.token_binding'>
-	| TailInput<RustMap, 'element.macro.token_binding', 'token_binding'>
-	| RustMap['nodes']['element.macro.token_binding']
-	| BuildInput<RustMap, 'element.macro.token_repetition.pattern'>
-	| TailInput<RustMap, 'element.macro.token_repetition.pattern', 'pattern'>
-	| RustMap['nodes']['element.macro.token_repetition.pattern']
-	| BuildInput<RustMap, 'element.macro.token_tree.pattern.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.pattern.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.pattern.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.pattern.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.pattern.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.pattern.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.pattern.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.pattern.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.pattern.paren']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.metavariable'>
-	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
-	| RustMap['nodes']['identifier.metavariable']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree_pattern$405_tokens = (value: element_macro_token_tree_pattern$405_tokens$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return b.nonSpecialToken(30);
-			case '!=':
-				return b.nonSpecialToken(83);
-			case '#':
-				return b.nonSpecialToken(27);
-			case '%':
-				return b.nonSpecialToken(89);
-			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
-				return b.nonSpecialToken(95);
-			case "'":
-				return b.nonSpecialToken(51);
-			case '*':
-				return b.nonSpecialToken(9);
-			case '*=':
-				return b.nonSpecialToken(92);
-			case '+':
-				return b.nonSpecialToken(8);
-			case '+=':
-				return b.nonSpecialToken(90);
-			case ',':
-				return b.nonSpecialToken(134);
-			case '-':
-				return b.nonSpecialToken(77);
-			case '-=':
-				return b.nonSpecialToken(91);
-			case '->':
-				return b.nonSpecialToken(135);
-			case '.':
-				return b.nonSpecialToken(111);
-			case '..':
-				return b.nonSpecialToken(102);
-			case '...':
-				return b.nonSpecialToken(50);
-			case '..=':
-				return b.nonSpecialToken(137);
-			case '/':
-				return b.nonSpecialToken(88);
-			case '/=':
-				return b.nonSpecialToken(93);
-			case ':':
-				return b.nonSpecialToken(4);
-			case '::':
-				return b.nonSpecialToken(48);
-			case ';':
-				return b.nonSpecialToken(2);
-			case '<':
-				return b.nonSpecialToken(44);
-			case '<<':
-				return b.nonSpecialToken(86);
-			case '<<=':
-				return b.nonSpecialToken(98);
-			case '<=':
-				return b.nonSpecialToken(84);
-			case '=':
-				return b.nonSpecialToken(38);
-			case '==':
-				return b.nonSpecialToken(82);
-			case '=>':
-				return b.nonSpecialToken(3);
-			case '>':
-				return b.nonSpecialToken(45);
-			case '>=':
-				return b.nonSpecialToken(85);
-			case '>>':
-				return b.nonSpecialToken(87);
-			case '>>=':
-				return b.nonSpecialToken(99);
-			case '?':
-				return b.nonSpecialToken(10);
-			case '@':
-				return b.nonSpecialToken(117);
-			case '^':
-				return b.nonSpecialToken(81);
-			case '^=':
-				return b.nonSpecialToken(97);
-			case '_':
-				return b.nonSpecialToken(136);
-			case 'as':
-				return b.nonSpecialToken(49);
-			case 'async':
-				return b.nonSpecialToken(114);
-			case 'await':
-				return b.nonSpecialToken(112);
-			case 'bool':
-				return b.nonSpecialToken(74);
-			case 'break':
-				return b.nonSpecialToken(109);
-			case 'char':
-				return b.nonSpecialToken(76);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
-				return b.nonSpecialToken(110);
-			case 'crate':
-				return b.nonSpecialToken(131);
-			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'f32':
-				return b.nonSpecialToken(72);
-			case 'f64':
-				return b.nonSpecialToken(73);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
-				return b.nonSpecialToken(54);
-			case 'i128':
-				return b.nonSpecialToken(69);
-			case 'i16':
-				return b.nonSpecialToken(63);
-			case 'i32':
-				return b.nonSpecialToken(65);
-			case 'i64':
-				return b.nonSpecialToken(67);
-			case 'i8':
-				return b.nonSpecialToken(61);
-			case 'if':
-				return b.nonSpecialToken(103);
-			case 'impl':
-				return b.nonSpecialToken(41);
-			case 'isize':
-				return b.nonSpecialToken(70);
-			case 'let':
-				return b.nonSpecialToken(46);
-			case 'loop':
-				return b.nonSpecialToken(107);
-			case 'match':
-				return b.nonSpecialToken(105);
-			case 'mod':
-				return b.nonSpecialToken(138);
-			case 'mut':
-				return b.nonSpecialToken(59);
-			case 'pub':
-				return b.nonSpecialToken(139);
-			case 'return':
-				return b.nonSpecialToken(100);
-			case 'self':
-				return b.nonSpecialToken(129);
-			case 'static':
-				return b.nonSpecialToken(52);
-			case 'str':
-				return b.nonSpecialToken(75);
-			case 'struct':
-				return b.nonSpecialToken(140);
-			case 'super':
-				return b.nonSpecialToken(130);
-			case 'trait':
-				return b.nonSpecialToken(42);
-			case 'type':
-				return b.nonSpecialToken(37);
-			case 'u128':
-				return b.nonSpecialToken(68);
-			case 'u16':
-				return b.nonSpecialToken(62);
-			case 'u32':
-				return b.nonSpecialToken(64);
-			case 'u64':
-				return b.nonSpecialToken(66);
-			case 'u8':
-				return b.nonSpecialToken(60);
-			case 'union':
-				return b.nonSpecialToken(33);
-			case 'unsafe':
-				return b.nonSpecialToken(113);
-			case 'use':
-				return b.nonSpecialToken(47);
-			case 'usize':
-				return b.nonSpecialToken(71);
-			case 'where':
-				return b.nonSpecialToken(40);
-			case 'while':
-				return b.nonSpecialToken(106);
-			case '|':
-				return b.nonSpecialToken(80);
-			case '|=':
-				return b.nonSpecialToken(96);
-			case '||':
-				return b.nonSpecialToken(79);
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
-		}
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
-		}
-		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.nonSpecialToken(literal_boolean_true$119({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false)
-			return b.nonSpecialToken(literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value }));
-	}
-	if (isNode(value)) {
-		if (seated(value, [132, 183, 184, 185, 405, 406, 407])) return value;
-		if (
-			seated(
-				value,
-				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
-					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
-					112, 113, 114, 117, 119, 120, 129, 130, 131, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
-					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 364, 365, 371
-				]
-			)
-		)
-			return b.nonSpecialToken(value);
-		return unseated('element.macro.token_tree.pattern.tokens', value);
-	}
-	switch (value.$path) {
-		case 'token_binding':
-		case 'element.macro.token_binding':
-			return element_macro_token_binding$184(value);
-		case 'pattern':
-		case 'element.macro.token_repetition.pattern':
-			return element_macro_token_repetition_pattern$185(value);
-		case 'brace':
-		case 'element.macro.token_tree.pattern.brace':
-			return element_macro_token_tree_pattern_brace$407(value);
-		case 'bracket':
-		case 'element.macro.token_tree.pattern.bracket':
-			return element_macro_token_tree_pattern_bracket$406(value);
-		case 'paren':
-		case 'element.macro.token_tree.pattern.paren':
-			return element_macro_token_tree_pattern_paren$405(value);
-		case 'identifier':
-			if (value.$value === 'super') return b.nonSpecialToken(identifier$130(value));
-			if (value.$value === 'crate') return b.nonSpecialToken(identifier$131(value));
-			return b.nonSpecialToken(identifier$1(value));
-		case 'metavariable':
-		case 'identifier.metavariable':
-			return identifier_metavariable$132(value);
-		case 'false':
-		case 'literal.boolean.false':
-			return b.nonSpecialToken(literal_boolean_false$120(value));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.nonSpecialToken(literal_boolean_true$119(value));
-		case 'literal.character':
-			if (
-				(typeof value.content !== 'string'
-					? !partIs(value.content, 'literal.string.escape')
-					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$145(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$150(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$147(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$149(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$148(value));
-			return unbuilt('element.macro.token_tree.pattern.tokens', value);
-		case 'float':
-		case 'literal.number.float':
-			return b.nonSpecialToken(literal_number_float$162(value));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.nonSpecialToken(literal_number_integer$141(value));
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return b.nonSpecialToken(literal_number_integer_binary$143(value));
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return b.nonSpecialToken(literal_number_integer_hex$142(value));
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'literal.string':
-			return b.nonSpecialToken(literal_string$329(value));
-		case 'bytes':
-		case 'literal.string.bytes':
-			return b.nonSpecialToken(literal_string_bytes$329(value));
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
-		case 'c':
-		case 'literal.string.c':
-			return b.nonSpecialToken(literal_string_c$329(value));
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return b.nonSpecialToken(literal_string_c_raw$330(value));
-		case 'string.raw':
-		case 'literal.string.raw':
-			return b.nonSpecialToken(literal_string_raw$330(value));
-		default:
-			return unbuilt('element.macro.token_tree.pattern.tokens', value);
-	}
-};
-type element_macro_token_tree_pattern$406_tokens$Item =
-	| '!'
-	| '!='
-	| '#'
-	| '%'
-	| '%='
-	| '&'
-	| '&&'
-	| '&='
-	| "'"
-	| '*'
-	| '*='
-	| '+'
-	| '+='
-	| ','
-	| '-'
-	| '-='
-	| '->'
-	| '.'
-	| '..'
-	| '...'
-	| '..='
-	| '/'
-	| '/='
-	| ':'
-	| '::'
-	| ';'
-	| '<'
-	| '<<'
-	| '<<='
-	| '<='
-	| '='
-	| '=='
-	| '=>'
-	| '>'
-	| '>='
-	| '>>'
-	| '>>='
-	| '?'
-	| '@'
-	| '^'
-	| '^='
-	| '_'
-	| 'as'
-	| 'async'
-	| 'await'
-	| 'bool'
-	| 'break'
-	| 'char'
-	| 'const'
-	| 'continue'
-	| 'crate'
-	| 'default'
-	| 'enum'
-	| 'f32'
-	| 'f64'
-	| 'false'
-	| 'fn'
-	| 'for'
-	| 'gen'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
-	| 'if'
-	| 'impl'
-	| 'isize'
-	| 'let'
-	| 'loop'
-	| 'match'
-	| 'mod'
-	| 'mut'
-	| 'pub'
-	| 'return'
-	| 'self'
-	| 'static'
-	| 'str'
-	| 'struct'
-	| 'super'
-	| 'trait'
-	| 'true'
-	| 'type'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
-	| 'union'
-	| 'unsafe'
-	| 'use'
-	| 'usize'
-	| 'where'
-	| 'while'
-	| '|'
-	| '|='
-	| '||'
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.string'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'element.macro.token_binding'>
-	| TailInput<RustMap, 'element.macro.token_binding', 'token_binding'>
-	| RustMap['nodes']['element.macro.token_binding']
-	| BuildInput<RustMap, 'element.macro.token_repetition.pattern'>
-	| TailInput<RustMap, 'element.macro.token_repetition.pattern', 'pattern'>
-	| RustMap['nodes']['element.macro.token_repetition.pattern']
-	| BuildInput<RustMap, 'element.macro.token_tree.pattern.brace'>
-	| TailInput<RustMap, 'element.macro.token_tree.pattern.brace', 'brace'>
-	| RustMap['nodes']['element.macro.token_tree.pattern.brace']
-	| BuildInput<RustMap, 'element.macro.token_tree.pattern.bracket'>
-	| TailInput<RustMap, 'element.macro.token_tree.pattern.bracket', 'bracket'>
-	| RustMap['nodes']['element.macro.token_tree.pattern.bracket']
-	| BuildInput<RustMap, 'element.macro.token_tree.pattern.paren'>
-	| TailInput<RustMap, 'element.macro.token_tree.pattern.paren', 'paren'>
-	| RustMap['nodes']['element.macro.token_tree.pattern.paren']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.metavariable'>
-	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
-	| RustMap['nodes']['identifier.metavariable']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree_pattern$406_tokens = (value: element_macro_token_tree_pattern$406_tokens$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return b.nonSpecialToken(30);
-			case '!=':
-				return b.nonSpecialToken(83);
-			case '#':
-				return b.nonSpecialToken(27);
-			case '%':
-				return b.nonSpecialToken(89);
-			case '%=':
-				return b.nonSpecialToken(94);
-			case '&':
-				return b.nonSpecialToken(57);
-			case '&&':
-				return b.nonSpecialToken(78);
-			case '&=':
-				return b.nonSpecialToken(95);
-			case "'":
-				return b.nonSpecialToken(51);
-			case '*':
-				return b.nonSpecialToken(9);
-			case '*=':
-				return b.nonSpecialToken(92);
-			case '+':
-				return b.nonSpecialToken(8);
-			case '+=':
-				return b.nonSpecialToken(90);
-			case ',':
-				return b.nonSpecialToken(134);
-			case '-':
-				return b.nonSpecialToken(77);
-			case '-=':
-				return b.nonSpecialToken(91);
-			case '->':
-				return b.nonSpecialToken(135);
-			case '.':
-				return b.nonSpecialToken(111);
-			case '..':
-				return b.nonSpecialToken(102);
-			case '...':
-				return b.nonSpecialToken(50);
-			case '..=':
-				return b.nonSpecialToken(137);
-			case '/':
-				return b.nonSpecialToken(88);
-			case '/=':
-				return b.nonSpecialToken(93);
-			case ':':
-				return b.nonSpecialToken(4);
-			case '::':
-				return b.nonSpecialToken(48);
-			case ';':
-				return b.nonSpecialToken(2);
-			case '<':
-				return b.nonSpecialToken(44);
-			case '<<':
-				return b.nonSpecialToken(86);
-			case '<<=':
-				return b.nonSpecialToken(98);
-			case '<=':
-				return b.nonSpecialToken(84);
-			case '=':
-				return b.nonSpecialToken(38);
-			case '==':
-				return b.nonSpecialToken(82);
-			case '=>':
-				return b.nonSpecialToken(3);
-			case '>':
-				return b.nonSpecialToken(45);
-			case '>=':
-				return b.nonSpecialToken(85);
-			case '>>':
-				return b.nonSpecialToken(87);
-			case '>>=':
-				return b.nonSpecialToken(99);
-			case '?':
-				return b.nonSpecialToken(10);
-			case '@':
-				return b.nonSpecialToken(117);
-			case '^':
-				return b.nonSpecialToken(81);
-			case '^=':
-				return b.nonSpecialToken(97);
-			case '_':
-				return b.nonSpecialToken(136);
-			case 'as':
-				return b.nonSpecialToken(49);
-			case 'async':
-				return b.nonSpecialToken(114);
-			case 'await':
-				return b.nonSpecialToken(112);
-			case 'bool':
-				return b.nonSpecialToken(74);
-			case 'break':
-				return b.nonSpecialToken(109);
-			case 'char':
-				return b.nonSpecialToken(76);
-			case 'const':
-				return b.nonSpecialToken(36);
-			case 'continue':
-				return b.nonSpecialToken(110);
-			case 'crate':
-				return b.nonSpecialToken(131);
-			case 'default':
-				return b.nonSpecialToken(53);
-			case 'enum':
-				return b.nonSpecialToken(34);
-			case 'f32':
-				return b.nonSpecialToken(72);
-			case 'f64':
-				return b.nonSpecialToken(73);
-			case 'fn':
-				return b.nonSpecialToken(39);
-			case 'for':
-				return b.nonSpecialToken(43);
-			case 'gen':
-				return b.nonSpecialToken(54);
-			case 'i128':
-				return b.nonSpecialToken(69);
-			case 'i16':
-				return b.nonSpecialToken(63);
-			case 'i32':
-				return b.nonSpecialToken(65);
-			case 'i64':
-				return b.nonSpecialToken(67);
-			case 'i8':
-				return b.nonSpecialToken(61);
-			case 'if':
-				return b.nonSpecialToken(103);
-			case 'impl':
-				return b.nonSpecialToken(41);
-			case 'isize':
-				return b.nonSpecialToken(70);
-			case 'let':
-				return b.nonSpecialToken(46);
-			case 'loop':
-				return b.nonSpecialToken(107);
-			case 'match':
-				return b.nonSpecialToken(105);
-			case 'mod':
-				return b.nonSpecialToken(138);
-			case 'mut':
-				return b.nonSpecialToken(59);
-			case 'pub':
-				return b.nonSpecialToken(139);
-			case 'return':
-				return b.nonSpecialToken(100);
-			case 'self':
-				return b.nonSpecialToken(129);
-			case 'static':
-				return b.nonSpecialToken(52);
-			case 'str':
-				return b.nonSpecialToken(75);
-			case 'struct':
-				return b.nonSpecialToken(140);
-			case 'super':
-				return b.nonSpecialToken(130);
-			case 'trait':
-				return b.nonSpecialToken(42);
-			case 'type':
-				return b.nonSpecialToken(37);
-			case 'u128':
-				return b.nonSpecialToken(68);
-			case 'u16':
-				return b.nonSpecialToken(62);
-			case 'u32':
-				return b.nonSpecialToken(64);
-			case 'u64':
-				return b.nonSpecialToken(66);
-			case 'u8':
-				return b.nonSpecialToken(60);
-			case 'union':
-				return b.nonSpecialToken(33);
-			case 'unsafe':
-				return b.nonSpecialToken(113);
-			case 'use':
-				return b.nonSpecialToken(47);
-			case 'usize':
-				return b.nonSpecialToken(71);
-			case 'where':
-				return b.nonSpecialToken(40);
-			case 'while':
-				return b.nonSpecialToken(106);
-			case '|':
-				return b.nonSpecialToken(80);
-			case '|=':
-				return b.nonSpecialToken(96);
-			case '||':
-				return b.nonSpecialToken(79);
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.nonSpecialToken(b.identifier(value));
-				return b.nonSpecialToken(b.identifier(value));
-		}
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
-		}
-		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.nonSpecialToken(literal_boolean_true$119({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false)
-			return b.nonSpecialToken(literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value }));
-	}
-	if (isNode(value)) {
-		if (seated(value, [132, 183, 184, 185, 405, 406, 407])) return value;
-		if (
-			seated(
-				value,
-				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
-					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
-					112, 113, 114, 117, 119, 120, 129, 130, 131, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
-					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 364, 365, 371
-				]
-			)
-		)
-			return b.nonSpecialToken(value);
-		return unseated('element.macro.token_tree.pattern.tokens', value);
-	}
-	switch (value.$path) {
-		case 'token_binding':
-		case 'element.macro.token_binding':
-			return element_macro_token_binding$184(value);
-		case 'pattern':
-		case 'element.macro.token_repetition.pattern':
-			return element_macro_token_repetition_pattern$185(value);
-		case 'brace':
-		case 'element.macro.token_tree.pattern.brace':
-			return element_macro_token_tree_pattern_brace$407(value);
-		case 'bracket':
-		case 'element.macro.token_tree.pattern.bracket':
-			return element_macro_token_tree_pattern_bracket$406(value);
-		case 'paren':
-		case 'element.macro.token_tree.pattern.paren':
-			return element_macro_token_tree_pattern_paren$405(value);
-		case 'identifier':
-			if (value.$value === 'super') return b.nonSpecialToken(identifier$130(value));
-			if (value.$value === 'crate') return b.nonSpecialToken(identifier$131(value));
-			return b.nonSpecialToken(identifier$1(value));
-		case 'metavariable':
-		case 'identifier.metavariable':
-			return identifier_metavariable$132(value);
-		case 'false':
-		case 'literal.boolean.false':
-			return b.nonSpecialToken(literal_boolean_false$120(value));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.nonSpecialToken(literal_boolean_true$119(value));
-		case 'literal.character':
-			if (
-				(typeof value.content !== 'string'
-					? !partIs(value.content, 'literal.string.escape')
-					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$145(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$150(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$147(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$149(value));
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return b.nonSpecialToken(literal_character$148(value));
-			return unbuilt('element.macro.token_tree.pattern.tokens', value);
-		case 'float':
-		case 'literal.number.float':
-			return b.nonSpecialToken(literal_number_float$162(value));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.nonSpecialToken(literal_number_integer$141(value));
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return b.nonSpecialToken(literal_number_integer_binary$143(value));
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return b.nonSpecialToken(literal_number_integer_hex$142(value));
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return b.nonSpecialToken(literal_number_integer_octal$144(value));
-		case 'literal.string':
-			return b.nonSpecialToken(literal_string$329(value));
-		case 'bytes':
-		case 'literal.string.bytes':
-			return b.nonSpecialToken(literal_string_bytes$329(value));
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
-		case 'c':
-		case 'literal.string.c':
-			return b.nonSpecialToken(literal_string_c$329(value));
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return b.nonSpecialToken(literal_string_c_raw$330(value));
-		case 'string.raw':
-		case 'literal.string.raw':
-			return b.nonSpecialToken(literal_string_raw$330(value));
-		default:
-			return unbuilt('element.macro.token_tree.pattern.tokens', value);
 	}
 };
 type element_macro_token_tree_pattern$407_tokens$Item =
@@ -18373,7 +17359,7 @@ const element_macro_token_tree_pattern$407_tokens = (value: element_macro_token_
 			return b.nonSpecialToken(literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
-		if (seated(value, [132, 183, 184, 185, 405, 406, 407])) return value;
+		if (seated(value, [132, 183, 184, 185, 407, 408, 409])) return value;
 		if (
 			seated(
 				value,
@@ -18398,13 +17384,13 @@ const element_macro_token_tree_pattern$407_tokens = (value: element_macro_token_
 			return element_macro_token_repetition_pattern$185(value);
 		case 'brace':
 		case 'element.macro.token_tree.pattern.brace':
-			return element_macro_token_tree_pattern_brace$407(value);
+			return element_macro_token_tree_pattern_brace$409(value);
 		case 'bracket':
 		case 'element.macro.token_tree.pattern.bracket':
-			return element_macro_token_tree_pattern_bracket$406(value);
+			return element_macro_token_tree_pattern_bracket$408(value);
 		case 'paren':
 		case 'element.macro.token_tree.pattern.paren':
-			return element_macro_token_tree_pattern_paren$405(value);
+			return element_macro_token_tree_pattern_paren$407(value);
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$130(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$131(value));
@@ -18487,7 +17473,7 @@ const element_macro_token_tree_pattern$407_tokens = (value: element_macro_token_
 			return unbuilt('element.macro.token_tree.pattern.tokens', value);
 	}
 };
-type element_macro_token_tree_pattern_brace$407_tokens$Item =
+type element_macro_token_tree_pattern$408_tokens$Item =
 	| '!'
 	| '!='
 	| '#'
@@ -18662,8 +17648,1006 @@ type element_macro_token_tree_pattern_brace$407_tokens$Item =
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
 	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree_pattern_brace$407_tokens = (
-	value: element_macro_token_tree_pattern_brace$407_tokens$Item
+const element_macro_token_tree_pattern$408_tokens = (value: element_macro_token_tree_pattern$408_tokens$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '!':
+				return b.nonSpecialToken(30);
+			case '!=':
+				return b.nonSpecialToken(83);
+			case '#':
+				return b.nonSpecialToken(27);
+			case '%':
+				return b.nonSpecialToken(89);
+			case '%=':
+				return b.nonSpecialToken(94);
+			case '&':
+				return b.nonSpecialToken(57);
+			case '&&':
+				return b.nonSpecialToken(78);
+			case '&=':
+				return b.nonSpecialToken(95);
+			case "'":
+				return b.nonSpecialToken(51);
+			case '*':
+				return b.nonSpecialToken(9);
+			case '*=':
+				return b.nonSpecialToken(92);
+			case '+':
+				return b.nonSpecialToken(8);
+			case '+=':
+				return b.nonSpecialToken(90);
+			case ',':
+				return b.nonSpecialToken(134);
+			case '-':
+				return b.nonSpecialToken(77);
+			case '-=':
+				return b.nonSpecialToken(91);
+			case '->':
+				return b.nonSpecialToken(135);
+			case '.':
+				return b.nonSpecialToken(111);
+			case '..':
+				return b.nonSpecialToken(102);
+			case '...':
+				return b.nonSpecialToken(50);
+			case '..=':
+				return b.nonSpecialToken(137);
+			case '/':
+				return b.nonSpecialToken(88);
+			case '/=':
+				return b.nonSpecialToken(93);
+			case ':':
+				return b.nonSpecialToken(4);
+			case '::':
+				return b.nonSpecialToken(48);
+			case ';':
+				return b.nonSpecialToken(2);
+			case '<':
+				return b.nonSpecialToken(44);
+			case '<<':
+				return b.nonSpecialToken(86);
+			case '<<=':
+				return b.nonSpecialToken(98);
+			case '<=':
+				return b.nonSpecialToken(84);
+			case '=':
+				return b.nonSpecialToken(38);
+			case '==':
+				return b.nonSpecialToken(82);
+			case '=>':
+				return b.nonSpecialToken(3);
+			case '>':
+				return b.nonSpecialToken(45);
+			case '>=':
+				return b.nonSpecialToken(85);
+			case '>>':
+				return b.nonSpecialToken(87);
+			case '>>=':
+				return b.nonSpecialToken(99);
+			case '?':
+				return b.nonSpecialToken(10);
+			case '@':
+				return b.nonSpecialToken(117);
+			case '^':
+				return b.nonSpecialToken(81);
+			case '^=':
+				return b.nonSpecialToken(97);
+			case '_':
+				return b.nonSpecialToken(136);
+			case 'as':
+				return b.nonSpecialToken(49);
+			case 'async':
+				return b.nonSpecialToken(114);
+			case 'await':
+				return b.nonSpecialToken(112);
+			case 'bool':
+				return b.nonSpecialToken(74);
+			case 'break':
+				return b.nonSpecialToken(109);
+			case 'char':
+				return b.nonSpecialToken(76);
+			case 'const':
+				return b.nonSpecialToken(36);
+			case 'continue':
+				return b.nonSpecialToken(110);
+			case 'crate':
+				return b.nonSpecialToken(131);
+			case 'default':
+				return b.nonSpecialToken(53);
+			case 'enum':
+				return b.nonSpecialToken(34);
+			case 'f32':
+				return b.nonSpecialToken(72);
+			case 'f64':
+				return b.nonSpecialToken(73);
+			case 'fn':
+				return b.nonSpecialToken(39);
+			case 'for':
+				return b.nonSpecialToken(43);
+			case 'gen':
+				return b.nonSpecialToken(54);
+			case 'i128':
+				return b.nonSpecialToken(69);
+			case 'i16':
+				return b.nonSpecialToken(63);
+			case 'i32':
+				return b.nonSpecialToken(65);
+			case 'i64':
+				return b.nonSpecialToken(67);
+			case 'i8':
+				return b.nonSpecialToken(61);
+			case 'if':
+				return b.nonSpecialToken(103);
+			case 'impl':
+				return b.nonSpecialToken(41);
+			case 'isize':
+				return b.nonSpecialToken(70);
+			case 'let':
+				return b.nonSpecialToken(46);
+			case 'loop':
+				return b.nonSpecialToken(107);
+			case 'match':
+				return b.nonSpecialToken(105);
+			case 'mod':
+				return b.nonSpecialToken(138);
+			case 'mut':
+				return b.nonSpecialToken(59);
+			case 'pub':
+				return b.nonSpecialToken(139);
+			case 'return':
+				return b.nonSpecialToken(100);
+			case 'self':
+				return b.nonSpecialToken(129);
+			case 'static':
+				return b.nonSpecialToken(52);
+			case 'str':
+				return b.nonSpecialToken(75);
+			case 'struct':
+				return b.nonSpecialToken(140);
+			case 'super':
+				return b.nonSpecialToken(130);
+			case 'trait':
+				return b.nonSpecialToken(42);
+			case 'type':
+				return b.nonSpecialToken(37);
+			case 'u128':
+				return b.nonSpecialToken(68);
+			case 'u16':
+				return b.nonSpecialToken(62);
+			case 'u32':
+				return b.nonSpecialToken(64);
+			case 'u64':
+				return b.nonSpecialToken(66);
+			case 'u8':
+				return b.nonSpecialToken(60);
+			case 'union':
+				return b.nonSpecialToken(33);
+			case 'unsafe':
+				return b.nonSpecialToken(113);
+			case 'use':
+				return b.nonSpecialToken(47);
+			case 'usize':
+				return b.nonSpecialToken(71);
+			case 'where':
+				return b.nonSpecialToken(40);
+			case 'while':
+				return b.nonSpecialToken(106);
+			case '|':
+				return b.nonSpecialToken(80);
+			case '|=':
+				return b.nonSpecialToken(96);
+			case '||':
+				return b.nonSpecialToken(79);
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.nonSpecialToken(b.identifier(value));
+				return b.nonSpecialToken(b.identifier(value));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
+		}
+		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.nonSpecialToken(literal_boolean_true$119({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.nonSpecialToken(literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (seated(value, [132, 183, 184, 185, 407, 408, 409])) return value;
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
+					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
+					112, 113, 114, 117, 119, 120, 129, 130, 131, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
+					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 364, 365, 371
+				]
+			)
+		)
+			return b.nonSpecialToken(value);
+		return unseated('element.macro.token_tree.pattern.tokens', value);
+	}
+	switch (value.$path) {
+		case 'token_binding':
+		case 'element.macro.token_binding':
+			return element_macro_token_binding$184(value);
+		case 'pattern':
+		case 'element.macro.token_repetition.pattern':
+			return element_macro_token_repetition_pattern$185(value);
+		case 'brace':
+		case 'element.macro.token_tree.pattern.brace':
+			return element_macro_token_tree_pattern_brace$409(value);
+		case 'bracket':
+		case 'element.macro.token_tree.pattern.bracket':
+			return element_macro_token_tree_pattern_bracket$408(value);
+		case 'paren':
+		case 'element.macro.token_tree.pattern.paren':
+			return element_macro_token_tree_pattern_paren$407(value);
+		case 'identifier':
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$130(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$131(value));
+			return b.nonSpecialToken(identifier$1(value));
+		case 'metavariable':
+		case 'identifier.metavariable':
+			return identifier_metavariable$132(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.nonSpecialToken(literal_boolean_false$120(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.nonSpecialToken(literal_boolean_true$119(value));
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$145(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$150(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$147(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$149(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$148(value));
+			return unbuilt('element.macro.token_tree.pattern.tokens', value);
+		case 'float':
+		case 'literal.number.float':
+			return b.nonSpecialToken(literal_number_float$162(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.nonSpecialToken(literal_number_integer$141(value));
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return b.nonSpecialToken(literal_number_integer_binary$143(value));
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return b.nonSpecialToken(literal_number_integer_hex$142(value));
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'literal.string':
+			return b.nonSpecialToken(literal_string$329(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.nonSpecialToken(literal_string_bytes$329(value));
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
+		case 'c':
+		case 'literal.string.c':
+			return b.nonSpecialToken(literal_string_c$329(value));
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return b.nonSpecialToken(literal_string_c_raw$330(value));
+		case 'string.raw':
+		case 'literal.string.raw':
+			return b.nonSpecialToken(literal_string_raw$330(value));
+		default:
+			return unbuilt('element.macro.token_tree.pattern.tokens', value);
+	}
+};
+type element_macro_token_tree_pattern$409_tokens$Item =
+	| '!'
+	| '!='
+	| '#'
+	| '%'
+	| '%='
+	| '&'
+	| '&&'
+	| '&='
+	| "'"
+	| '*'
+	| '*='
+	| '+'
+	| '+='
+	| ','
+	| '-'
+	| '-='
+	| '->'
+	| '.'
+	| '..'
+	| '...'
+	| '..='
+	| '/'
+	| '/='
+	| ':'
+	| '::'
+	| ';'
+	| '<'
+	| '<<'
+	| '<<='
+	| '<='
+	| '='
+	| '=='
+	| '=>'
+	| '>'
+	| '>='
+	| '>>'
+	| '>>='
+	| '?'
+	| '@'
+	| '^'
+	| '^='
+	| '_'
+	| 'as'
+	| 'async'
+	| 'await'
+	| 'bool'
+	| 'break'
+	| 'char'
+	| 'const'
+	| 'continue'
+	| 'crate'
+	| 'default'
+	| 'enum'
+	| 'f32'
+	| 'f64'
+	| 'false'
+	| 'fn'
+	| 'for'
+	| 'gen'
+	| 'i128'
+	| 'i16'
+	| 'i32'
+	| 'i64'
+	| 'i8'
+	| 'if'
+	| 'impl'
+	| 'isize'
+	| 'let'
+	| 'loop'
+	| 'match'
+	| 'mod'
+	| 'mut'
+	| 'pub'
+	| 'return'
+	| 'self'
+	| 'static'
+	| 'str'
+	| 'struct'
+	| 'super'
+	| 'trait'
+	| 'true'
+	| 'type'
+	| 'u128'
+	| 'u16'
+	| 'u32'
+	| 'u64'
+	| 'u8'
+	| 'union'
+	| 'unsafe'
+	| 'use'
+	| 'usize'
+	| 'where'
+	| 'while'
+	| '|'
+	| '|='
+	| '||'
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.string'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'element.macro.token_binding'>
+	| TailInput<RustMap, 'element.macro.token_binding', 'token_binding'>
+	| RustMap['nodes']['element.macro.token_binding']
+	| BuildInput<RustMap, 'element.macro.token_repetition.pattern'>
+	| TailInput<RustMap, 'element.macro.token_repetition.pattern', 'pattern'>
+	| RustMap['nodes']['element.macro.token_repetition.pattern']
+	| BuildInput<RustMap, 'element.macro.token_tree.pattern.brace'>
+	| TailInput<RustMap, 'element.macro.token_tree.pattern.brace', 'brace'>
+	| RustMap['nodes']['element.macro.token_tree.pattern.brace']
+	| BuildInput<RustMap, 'element.macro.token_tree.pattern.bracket'>
+	| TailInput<RustMap, 'element.macro.token_tree.pattern.bracket', 'bracket'>
+	| RustMap['nodes']['element.macro.token_tree.pattern.bracket']
+	| BuildInput<RustMap, 'element.macro.token_tree.pattern.paren'>
+	| TailInput<RustMap, 'element.macro.token_tree.pattern.paren', 'paren'>
+	| RustMap['nodes']['element.macro.token_tree.pattern.paren']
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'identifier.metavariable'>
+	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
+	| RustMap['nodes']['identifier.metavariable']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw'];
+const element_macro_token_tree_pattern$409_tokens = (value: element_macro_token_tree_pattern$409_tokens$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '!':
+				return b.nonSpecialToken(30);
+			case '!=':
+				return b.nonSpecialToken(83);
+			case '#':
+				return b.nonSpecialToken(27);
+			case '%':
+				return b.nonSpecialToken(89);
+			case '%=':
+				return b.nonSpecialToken(94);
+			case '&':
+				return b.nonSpecialToken(57);
+			case '&&':
+				return b.nonSpecialToken(78);
+			case '&=':
+				return b.nonSpecialToken(95);
+			case "'":
+				return b.nonSpecialToken(51);
+			case '*':
+				return b.nonSpecialToken(9);
+			case '*=':
+				return b.nonSpecialToken(92);
+			case '+':
+				return b.nonSpecialToken(8);
+			case '+=':
+				return b.nonSpecialToken(90);
+			case ',':
+				return b.nonSpecialToken(134);
+			case '-':
+				return b.nonSpecialToken(77);
+			case '-=':
+				return b.nonSpecialToken(91);
+			case '->':
+				return b.nonSpecialToken(135);
+			case '.':
+				return b.nonSpecialToken(111);
+			case '..':
+				return b.nonSpecialToken(102);
+			case '...':
+				return b.nonSpecialToken(50);
+			case '..=':
+				return b.nonSpecialToken(137);
+			case '/':
+				return b.nonSpecialToken(88);
+			case '/=':
+				return b.nonSpecialToken(93);
+			case ':':
+				return b.nonSpecialToken(4);
+			case '::':
+				return b.nonSpecialToken(48);
+			case ';':
+				return b.nonSpecialToken(2);
+			case '<':
+				return b.nonSpecialToken(44);
+			case '<<':
+				return b.nonSpecialToken(86);
+			case '<<=':
+				return b.nonSpecialToken(98);
+			case '<=':
+				return b.nonSpecialToken(84);
+			case '=':
+				return b.nonSpecialToken(38);
+			case '==':
+				return b.nonSpecialToken(82);
+			case '=>':
+				return b.nonSpecialToken(3);
+			case '>':
+				return b.nonSpecialToken(45);
+			case '>=':
+				return b.nonSpecialToken(85);
+			case '>>':
+				return b.nonSpecialToken(87);
+			case '>>=':
+				return b.nonSpecialToken(99);
+			case '?':
+				return b.nonSpecialToken(10);
+			case '@':
+				return b.nonSpecialToken(117);
+			case '^':
+				return b.nonSpecialToken(81);
+			case '^=':
+				return b.nonSpecialToken(97);
+			case '_':
+				return b.nonSpecialToken(136);
+			case 'as':
+				return b.nonSpecialToken(49);
+			case 'async':
+				return b.nonSpecialToken(114);
+			case 'await':
+				return b.nonSpecialToken(112);
+			case 'bool':
+				return b.nonSpecialToken(74);
+			case 'break':
+				return b.nonSpecialToken(109);
+			case 'char':
+				return b.nonSpecialToken(76);
+			case 'const':
+				return b.nonSpecialToken(36);
+			case 'continue':
+				return b.nonSpecialToken(110);
+			case 'crate':
+				return b.nonSpecialToken(131);
+			case 'default':
+				return b.nonSpecialToken(53);
+			case 'enum':
+				return b.nonSpecialToken(34);
+			case 'f32':
+				return b.nonSpecialToken(72);
+			case 'f64':
+				return b.nonSpecialToken(73);
+			case 'fn':
+				return b.nonSpecialToken(39);
+			case 'for':
+				return b.nonSpecialToken(43);
+			case 'gen':
+				return b.nonSpecialToken(54);
+			case 'i128':
+				return b.nonSpecialToken(69);
+			case 'i16':
+				return b.nonSpecialToken(63);
+			case 'i32':
+				return b.nonSpecialToken(65);
+			case 'i64':
+				return b.nonSpecialToken(67);
+			case 'i8':
+				return b.nonSpecialToken(61);
+			case 'if':
+				return b.nonSpecialToken(103);
+			case 'impl':
+				return b.nonSpecialToken(41);
+			case 'isize':
+				return b.nonSpecialToken(70);
+			case 'let':
+				return b.nonSpecialToken(46);
+			case 'loop':
+				return b.nonSpecialToken(107);
+			case 'match':
+				return b.nonSpecialToken(105);
+			case 'mod':
+				return b.nonSpecialToken(138);
+			case 'mut':
+				return b.nonSpecialToken(59);
+			case 'pub':
+				return b.nonSpecialToken(139);
+			case 'return':
+				return b.nonSpecialToken(100);
+			case 'self':
+				return b.nonSpecialToken(129);
+			case 'static':
+				return b.nonSpecialToken(52);
+			case 'str':
+				return b.nonSpecialToken(75);
+			case 'struct':
+				return b.nonSpecialToken(140);
+			case 'super':
+				return b.nonSpecialToken(130);
+			case 'trait':
+				return b.nonSpecialToken(42);
+			case 'type':
+				return b.nonSpecialToken(37);
+			case 'u128':
+				return b.nonSpecialToken(68);
+			case 'u16':
+				return b.nonSpecialToken(62);
+			case 'u32':
+				return b.nonSpecialToken(64);
+			case 'u64':
+				return b.nonSpecialToken(66);
+			case 'u8':
+				return b.nonSpecialToken(60);
+			case 'union':
+				return b.nonSpecialToken(33);
+			case 'unsafe':
+				return b.nonSpecialToken(113);
+			case 'use':
+				return b.nonSpecialToken(47);
+			case 'usize':
+				return b.nonSpecialToken(71);
+			case 'where':
+				return b.nonSpecialToken(40);
+			case 'while':
+				return b.nonSpecialToken(106);
+			case '|':
+				return b.nonSpecialToken(80);
+			case '|=':
+				return b.nonSpecialToken(96);
+			case '||':
+				return b.nonSpecialToken(79);
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.nonSpecialToken(b.identifier(value));
+				return b.nonSpecialToken(b.identifier(value));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.nonSpecialToken(literal_number_integer$141({ $path: 'literal.number.integer', $value: value }));
+		}
+		return b.nonSpecialToken(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.nonSpecialToken(literal_boolean_true$119({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.nonSpecialToken(literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (seated(value, [132, 183, 184, 185, 407, 408, 409])) return value;
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+					54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
+					84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103, 105, 106, 107, 109, 110, 111,
+					112, 113, 114, 117, 119, 120, 129, 130, 131, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146,
+					147, 148, 149, 150, 162, 325, 328, 329, 330, 331, 333, 338, 364, 365, 371
+				]
+			)
+		)
+			return b.nonSpecialToken(value);
+		return unseated('element.macro.token_tree.pattern.tokens', value);
+	}
+	switch (value.$path) {
+		case 'token_binding':
+		case 'element.macro.token_binding':
+			return element_macro_token_binding$184(value);
+		case 'pattern':
+		case 'element.macro.token_repetition.pattern':
+			return element_macro_token_repetition_pattern$185(value);
+		case 'brace':
+		case 'element.macro.token_tree.pattern.brace':
+			return element_macro_token_tree_pattern_brace$409(value);
+		case 'bracket':
+		case 'element.macro.token_tree.pattern.bracket':
+			return element_macro_token_tree_pattern_bracket$408(value);
+		case 'paren':
+		case 'element.macro.token_tree.pattern.paren':
+			return element_macro_token_tree_pattern_paren$407(value);
+		case 'identifier':
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$130(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$131(value));
+			return b.nonSpecialToken(identifier$1(value));
+		case 'metavariable':
+		case 'identifier.metavariable':
+			return identifier_metavariable$132(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.nonSpecialToken(literal_boolean_false$120(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.nonSpecialToken(literal_boolean_true$119(value));
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$145(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$150(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$147(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$149(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$148(value));
+			return unbuilt('element.macro.token_tree.pattern.tokens', value);
+		case 'float':
+		case 'literal.number.float':
+			return b.nonSpecialToken(literal_number_float$162(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.nonSpecialToken(literal_number_integer$141(value));
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return b.nonSpecialToken(literal_number_integer_binary$143(value));
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return b.nonSpecialToken(literal_number_integer_hex$142(value));
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return b.nonSpecialToken(literal_number_integer_octal$144(value));
+		case 'literal.string':
+			return b.nonSpecialToken(literal_string$329(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.nonSpecialToken(literal_string_bytes$329(value));
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return b.nonSpecialToken(literal_string_bytes_raw$330(value));
+		case 'c':
+		case 'literal.string.c':
+			return b.nonSpecialToken(literal_string_c$329(value));
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return b.nonSpecialToken(literal_string_c_raw$330(value));
+		case 'string.raw':
+		case 'literal.string.raw':
+			return b.nonSpecialToken(literal_string_raw$330(value));
+		default:
+			return unbuilt('element.macro.token_tree.pattern.tokens', value);
+	}
+};
+type element_macro_token_tree_pattern_brace$409_tokens$Item =
+	| '!'
+	| '!='
+	| '#'
+	| '%'
+	| '%='
+	| '&'
+	| '&&'
+	| '&='
+	| "'"
+	| '*'
+	| '*='
+	| '+'
+	| '+='
+	| ','
+	| '-'
+	| '-='
+	| '->'
+	| '.'
+	| '..'
+	| '...'
+	| '..='
+	| '/'
+	| '/='
+	| ':'
+	| '::'
+	| ';'
+	| '<'
+	| '<<'
+	| '<<='
+	| '<='
+	| '='
+	| '=='
+	| '=>'
+	| '>'
+	| '>='
+	| '>>'
+	| '>>='
+	| '?'
+	| '@'
+	| '^'
+	| '^='
+	| '_'
+	| 'as'
+	| 'async'
+	| 'await'
+	| 'bool'
+	| 'break'
+	| 'char'
+	| 'const'
+	| 'continue'
+	| 'crate'
+	| 'default'
+	| 'enum'
+	| 'f32'
+	| 'f64'
+	| 'false'
+	| 'fn'
+	| 'for'
+	| 'gen'
+	| 'i128'
+	| 'i16'
+	| 'i32'
+	| 'i64'
+	| 'i8'
+	| 'if'
+	| 'impl'
+	| 'isize'
+	| 'let'
+	| 'loop'
+	| 'match'
+	| 'mod'
+	| 'mut'
+	| 'pub'
+	| 'return'
+	| 'self'
+	| 'static'
+	| 'str'
+	| 'struct'
+	| 'super'
+	| 'trait'
+	| 'true'
+	| 'type'
+	| 'u128'
+	| 'u16'
+	| 'u32'
+	| 'u64'
+	| 'u8'
+	| 'union'
+	| 'unsafe'
+	| 'use'
+	| 'usize'
+	| 'where'
+	| 'while'
+	| '|'
+	| '|='
+	| '||'
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.string'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'element.macro.token_binding'>
+	| TailInput<RustMap, 'element.macro.token_binding', 'token_binding'>
+	| RustMap['nodes']['element.macro.token_binding']
+	| BuildInput<RustMap, 'element.macro.token_repetition.pattern'>
+	| TailInput<RustMap, 'element.macro.token_repetition.pattern', 'pattern'>
+	| RustMap['nodes']['element.macro.token_repetition.pattern']
+	| BuildInput<RustMap, 'element.macro.token_tree.pattern.brace'>
+	| TailInput<RustMap, 'element.macro.token_tree.pattern.brace', 'brace'>
+	| RustMap['nodes']['element.macro.token_tree.pattern.brace']
+	| BuildInput<RustMap, 'element.macro.token_tree.pattern.bracket'>
+	| TailInput<RustMap, 'element.macro.token_tree.pattern.bracket', 'bracket'>
+	| RustMap['nodes']['element.macro.token_tree.pattern.bracket']
+	| BuildInput<RustMap, 'element.macro.token_tree.pattern.paren'>
+	| TailInput<RustMap, 'element.macro.token_tree.pattern.paren', 'paren'>
+	| RustMap['nodes']['element.macro.token_tree.pattern.paren']
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'identifier.metavariable'>
+	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
+	| RustMap['nodes']['identifier.metavariable']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw'];
+const element_macro_token_tree_pattern_brace$409_tokens = (
+	value: element_macro_token_tree_pattern_brace$409_tokens$Item
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -18874,7 +18858,7 @@ const element_macro_token_tree_pattern_brace$407_tokens = (
 			return b.nonSpecialToken(literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
-		if (seated(value, [132, 183, 184, 185, 405, 406, 407])) return value;
+		if (seated(value, [132, 183, 184, 185, 407, 408, 409])) return value;
 		if (
 			seated(
 				value,
@@ -18899,13 +18883,13 @@ const element_macro_token_tree_pattern_brace$407_tokens = (
 			return element_macro_token_repetition_pattern$185(value);
 		case 'brace':
 		case 'element.macro.token_tree.pattern.brace':
-			return element_macro_token_tree_pattern_brace$407(value);
+			return element_macro_token_tree_pattern_brace$409(value);
 		case 'bracket':
 		case 'element.macro.token_tree.pattern.bracket':
-			return element_macro_token_tree_pattern_bracket$406(value);
+			return element_macro_token_tree_pattern_bracket$408(value);
 		case 'paren':
 		case 'element.macro.token_tree.pattern.paren':
-			return element_macro_token_tree_pattern_paren$405(value);
+			return element_macro_token_tree_pattern_paren$407(value);
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$130(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$131(value));
@@ -18988,7 +18972,7 @@ const element_macro_token_tree_pattern_brace$407_tokens = (
 			return unbuilt('element.macro.token_tree.pattern.brace.tokens', value);
 	}
 };
-type element_macro_token_tree_pattern_bracket$406_tokens$Item =
+type element_macro_token_tree_pattern_bracket$408_tokens$Item =
 	| '!'
 	| '!='
 	| '#'
@@ -19163,8 +19147,8 @@ type element_macro_token_tree_pattern_bracket$406_tokens$Item =
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
 	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree_pattern_bracket$406_tokens = (
-	value: element_macro_token_tree_pattern_bracket$406_tokens$Item
+const element_macro_token_tree_pattern_bracket$408_tokens = (
+	value: element_macro_token_tree_pattern_bracket$408_tokens$Item
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -19375,7 +19359,7 @@ const element_macro_token_tree_pattern_bracket$406_tokens = (
 			return b.nonSpecialToken(literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
-		if (seated(value, [132, 183, 184, 185, 405, 406, 407])) return value;
+		if (seated(value, [132, 183, 184, 185, 407, 408, 409])) return value;
 		if (
 			seated(
 				value,
@@ -19400,13 +19384,13 @@ const element_macro_token_tree_pattern_bracket$406_tokens = (
 			return element_macro_token_repetition_pattern$185(value);
 		case 'brace':
 		case 'element.macro.token_tree.pattern.brace':
-			return element_macro_token_tree_pattern_brace$407(value);
+			return element_macro_token_tree_pattern_brace$409(value);
 		case 'bracket':
 		case 'element.macro.token_tree.pattern.bracket':
-			return element_macro_token_tree_pattern_bracket$406(value);
+			return element_macro_token_tree_pattern_bracket$408(value);
 		case 'paren':
 		case 'element.macro.token_tree.pattern.paren':
-			return element_macro_token_tree_pattern_paren$405(value);
+			return element_macro_token_tree_pattern_paren$407(value);
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$130(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$131(value));
@@ -19489,7 +19473,7 @@ const element_macro_token_tree_pattern_bracket$406_tokens = (
 			return unbuilt('element.macro.token_tree.pattern.bracket.tokens', value);
 	}
 };
-type element_macro_token_tree_pattern_paren$405_tokens$Item =
+type element_macro_token_tree_pattern_paren$407_tokens$Item =
 	| '!'
 	| '!='
 	| '#'
@@ -19664,8 +19648,8 @@ type element_macro_token_tree_pattern_paren$405_tokens$Item =
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
 	| RustMap['nodes']['literal.string.raw'];
-const element_macro_token_tree_pattern_paren$405_tokens = (
-	value: element_macro_token_tree_pattern_paren$405_tokens$Item
+const element_macro_token_tree_pattern_paren$407_tokens = (
+	value: element_macro_token_tree_pattern_paren$407_tokens$Item
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -19876,7 +19860,7 @@ const element_macro_token_tree_pattern_paren$405_tokens = (
 			return b.nonSpecialToken(literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
-		if (seated(value, [132, 183, 184, 185, 405, 406, 407])) return value;
+		if (seated(value, [132, 183, 184, 185, 407, 408, 409])) return value;
 		if (
 			seated(
 				value,
@@ -19901,13 +19885,13 @@ const element_macro_token_tree_pattern_paren$405_tokens = (
 			return element_macro_token_repetition_pattern$185(value);
 		case 'brace':
 		case 'element.macro.token_tree.pattern.brace':
-			return element_macro_token_tree_pattern_brace$407(value);
+			return element_macro_token_tree_pattern_brace$409(value);
 		case 'bracket':
 		case 'element.macro.token_tree.pattern.bracket':
-			return element_macro_token_tree_pattern_bracket$406(value);
+			return element_macro_token_tree_pattern_bracket$408(value);
 		case 'paren':
 		case 'element.macro.token_tree.pattern.paren':
-			return element_macro_token_tree_pattern_paren$405(value);
+			return element_macro_token_tree_pattern_paren$407(value);
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$130(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$131(value));
@@ -19988,6 +19972,212 @@ const element_macro_token_tree_pattern_paren$405_tokens = (
 			return b.nonSpecialToken(literal_string_raw$330(value));
 		default:
 			return unbuilt('element.macro.token_tree.pattern.paren.tokens', value);
+	}
+};
+type element_predicate_lifetime$386_bounded$Item =
+	| PathInput<RustMap, 'identifier.lifetime'>
+	| RustMap['nodes']['identifier.lifetime'];
+const element_predicate_lifetime$386_bounded = (value: element_predicate_lifetime$386_bounded$Item) => {
+	if (typeof value === 'string') {
+		return untexted('element.predicate.lifetime.bounded', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('element.predicate.lifetime.bounded', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [237])) return value;
+		return unseated('element.predicate.lifetime.bounded', value);
+	}
+	return identifier_lifetime$237(value);
+};
+type element_predicate_lifetime$386_bounds$item$Item =
+	| '!'
+	| '()'
+	| 'bool'
+	| 'char'
+	| 'f32'
+	| 'f64'
+	| 'i128'
+	| 'i16'
+	| 'i32'
+	| 'i64'
+	| 'i8'
+	| 'isize'
+	| 'str'
+	| 'u128'
+	| 'u16'
+	| 'u32'
+	| 'u64'
+	| 'u8'
+	| 'usize'
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.never'>
+	| Text<RustMap, 'type.primitive.string'>
+	| Text<RustMap, 'type.unit'>
+	| BuildInput<RustMap, 'clause.bounds.higher_ranked'>
+	| TailInput<RustMap, 'clause.bounds.higher_ranked', 'higher_ranked'>
+	| RustMap['nodes']['clause.bounds.higher_ranked']
+	| BuildInput<RustMap, 'clause.bounds.removed'>
+	| TailInput<RustMap, 'clause.bounds.removed', 'removed'>
+	| RustMap['nodes']['clause.bounds.removed']
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'identifier.lifetime'>
+	| TailInput<RustMap, 'identifier.lifetime', 'lifetime'>
+	| RustMap['nodes']['identifier.lifetime']
+	| BuildInput<RustMap, 'identifier.qualified'>
+	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
+	| RustMap['narrowings']['element.predicate.lifetime']['bounds']['identifier.qualified']
+	| BuildInput<RustMap, 'type.abstract'>
+	| TailInput<RustMap, 'type.abstract', 'abstract'>
+	| RustMap['nodes']['type.abstract']
+	| BuildInput<RustMap, 'type.array'>
+	| TailInput<RustMap, 'type.array', 'array'>
+	| RustMap['nodes']['type.array']
+	| BuildInput<RustMap, 'type.dynamic'>
+	| TailInput<RustMap, 'type.dynamic', 'dynamic'>
+	| RustMap['nodes']['type.dynamic']
+	| BuildInput<RustMap, 'type.function'>
+	| TailInput<RustMap, 'type.function', 'function'>
+	| RustMap['nodes']['type.function']
+	| BuildInput<RustMap, 'type.generic'>
+	| TailInput<RustMap, 'type.generic', 'generic'>
+	| RustMap['nodes']['type.generic']
+	| BuildInput<RustMap, 'type.macro'>
+	| TailInput<RustMap, 'type.macro', 'macro'>
+	| RustMap['nodes']['type.macro']
+	| BuildInput<RustMap, 'type.parenthesized'>
+	| TailInput<RustMap, 'type.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['type.parenthesized']
+	| BuildInput<RustMap, 'type.pointer'>
+	| TailInput<RustMap, 'type.pointer', 'pointer'>
+	| RustMap['nodes']['type.pointer']
+	| BuildInput<RustMap, 'type.reference'>
+	| TailInput<RustMap, 'type.reference', 'reference'>
+	| RustMap['nodes']['type.reference']
+	| BuildInput<RustMap, 'type.tuple'>
+	| TailInput<RustMap, 'type.tuple', 'tuple'>
+	| RustMap['nodes']['type.tuple'];
+const element_predicate_lifetime$386_bounds$item = (value: element_predicate_lifetime$386_bounds$item$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '!':
+				return 251;
+			case '()':
+				return 241;
+			case 'bool':
+				return 74;
+			case 'char':
+				return 76;
+			case 'f32':
+				return 72;
+			case 'f64':
+				return 73;
+			case 'i128':
+				return 69;
+			case 'i16':
+				return 63;
+			case 'i32':
+				return 65;
+			case 'i64':
+				return 67;
+			case 'i8':
+				return 61;
+			case 'isize':
+				return 70;
+			case 'str':
+				return 75;
+			case 'u128':
+				return 68;
+			case 'u16':
+				return 62;
+			case 'u32':
+				return 64;
+			case 'u64':
+				return 66;
+			case 'u8':
+				return 60;
+			case 'usize':
+				return 71;
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('element.predicate.lifetime.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 216, 217, 237, 238, 240, 241, 243, 249,
+					250, 251, 252, 253, 262, 338, 361, 384, 390, 391, 489
+				]
+			)
+		)
+			return value;
+		return unseated('element.predicate.lifetime.bounds', value);
+	}
+	switch (value.$path) {
+		case 'higher_ranked':
+		case 'clause.bounds.higher_ranked':
+			return unbuilt('element.predicate.lifetime.bounds', value);
+		case 'removed':
+		case 'clause.bounds.removed':
+			return clause_bounds_removed$217(value);
+		case 'identifier':
+			return identifier$1(value);
+		case 'lifetime':
+		case 'identifier.lifetime':
+			return identifier_lifetime$237(value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$262(value);
+		case 'abstract':
+		case 'type.abstract':
+			return type_abstract$252(value);
+		case 'array':
+		case 'type.array':
+			return type_array$238(value);
+		case 'dynamic':
+		case 'type.dynamic':
+			return type_dynamic$253(value);
+		case 'function':
+		case 'type.function':
+			return unbuilt('element.predicate.lifetime.bounds', value);
+		case 'generic':
+		case 'type.generic':
+			return type_generic$243(value);
+		case 'macro':
+		case 'type.macro':
+			return type_macro$489(value);
+		case 'parenthesized':
+		case 'type.parenthesized':
+			return type_parenthesized$361(value);
+		case 'pointer':
+		case 'type.pointer':
+			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			return type_pointer$390(value);
+		case 'reference':
+		case 'type.reference':
+			return type_reference$249(value);
+		case 'tuple':
+		case 'type.tuple':
+			return type_tuple$240(value);
+		default:
+			return unbuilt('element.predicate.lifetime.bounds', value);
 	}
 };
 type element_struct_base$283_value$Item =
@@ -20278,8 +20468,8 @@ const element_struct_base$283_value = (value: element_struct_base$283_value$Item
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -20394,10 +20584,10 @@ const element_struct_base$283_value = (value: element_struct_base$283_value$Item
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -20443,16 +20633,16 @@ const element_struct_base$283_value = (value: element_struct_base$283_value$Item
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -21025,8 +21215,8 @@ const element_struct_field$282_value = (value: element_struct_field$282_value$It
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -21141,10 +21331,10 @@ const element_struct_field$282_value = (value: element_struct_field$282_value$It
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -21190,16 +21380,16 @@ const element_struct_field$282_value = (value: element_struct_field$282_value$It
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -21507,7 +21697,7 @@ const element_type_binding$248_type = (value: element_type_binding$248_type$Item
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 388, 389, 487
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
 				]
 			)
 		)
@@ -21540,14 +21730,14 @@ const element_type_binding$248_type = (value: element_type_binding$248_type$Item
 			return type_generic$243(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$487(value);
+			return type_macro$489(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$389(value);
-			return type_pointer$388(value);
+			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
 			return type_reference$249(value);
@@ -21569,7 +21759,7 @@ const element_type_binding$248_typeArguments$item = (value: element_type_binding
 		return unnumbered('element.type_binding.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [430])) return value;
+		if (seated(value, [432])) return value;
 		return unseated('element.type_binding.typeArguments', value);
 	}
 	return unbuilt('element.type_binding.typeArguments', value);
@@ -21862,8 +22052,8 @@ const expression_assignment$268_left = (value: expression_assignment$268_left$It
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -21978,10 +22168,10 @@ const expression_assignment$268_left = (value: expression_assignment$268_left$It
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -22027,16 +22217,16 @@ const expression_assignment$268_left = (value: expression_assignment$268_left$It
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -22482,8 +22672,8 @@ const expression_assignment$268_right = (value: expression_assignment$268_right$
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -22598,10 +22788,10 @@ const expression_assignment$268_right = (value: expression_assignment$268_right$
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -22647,16 +22837,16 @@ const expression_assignment$268_right = (value: expression_assignment$268_right$
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -23102,8 +23292,8 @@ const expression_assignment_compound_add$269_left = (value: expression_assignmen
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -23218,10 +23408,10 @@ const expression_assignment_compound_add$269_left = (value: expression_assignmen
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -23267,16 +23457,16 @@ const expression_assignment_compound_add$269_left = (value: expression_assignmen
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -23722,8 +23912,8 @@ const expression_assignment_compound_add$269_right = (value: expression_assignme
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -23838,10 +24028,10 @@ const expression_assignment_compound_add$269_right = (value: expression_assignme
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -23887,16 +24077,16 @@ const expression_assignment_compound_add$269_right = (value: expression_assignme
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -24344,8 +24534,8 @@ const expression_assignment_compound_bitwise_and$269_left = (
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -24460,10 +24650,10 @@ const expression_assignment_compound_bitwise_and$269_left = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -24509,16 +24699,16 @@ const expression_assignment_compound_bitwise_and$269_left = (
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -24966,8 +25156,8 @@ const expression_assignment_compound_bitwise_and$269_right = (
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -25082,10 +25272,10 @@ const expression_assignment_compound_bitwise_and$269_right = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -25131,16 +25321,16 @@ const expression_assignment_compound_bitwise_and$269_right = (
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -25588,8 +25778,8 @@ const expression_assignment_compound_bitwise_or$269_left = (
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -25704,10 +25894,10 @@ const expression_assignment_compound_bitwise_or$269_left = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -25753,16 +25943,16 @@ const expression_assignment_compound_bitwise_or$269_left = (
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -26210,8 +26400,8 @@ const expression_assignment_compound_bitwise_or$269_right = (
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -26326,10 +26516,10 @@ const expression_assignment_compound_bitwise_or$269_right = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -26375,16 +26565,16 @@ const expression_assignment_compound_bitwise_or$269_right = (
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -26832,8 +27022,8 @@ const expression_assignment_compound_bitwise_xor$269_left = (
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -26948,10 +27138,10 @@ const expression_assignment_compound_bitwise_xor$269_left = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -26997,16 +27187,16 @@ const expression_assignment_compound_bitwise_xor$269_left = (
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -27454,8 +27644,8 @@ const expression_assignment_compound_bitwise_xor$269_right = (
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -27570,10 +27760,10 @@ const expression_assignment_compound_bitwise_xor$269_right = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -27619,16 +27809,16 @@ const expression_assignment_compound_bitwise_xor$269_right = (
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -28074,8 +28264,8 @@ const expression_assignment_compound_divide$269_left = (value: expression_assign
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -28190,10 +28380,10 @@ const expression_assignment_compound_divide$269_left = (value: expression_assign
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -28239,16 +28429,16 @@ const expression_assignment_compound_divide$269_left = (value: expression_assign
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -28696,8 +28886,8 @@ const expression_assignment_compound_divide$269_right = (
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -28812,10 +29002,10 @@ const expression_assignment_compound_divide$269_right = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -28861,16 +29051,16 @@ const expression_assignment_compound_divide$269_right = (
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -29316,8 +29506,8 @@ const expression_assignment_compound_modulo$269_left = (value: expression_assign
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -29432,10 +29622,10 @@ const expression_assignment_compound_modulo$269_left = (value: expression_assign
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -29481,16 +29671,16 @@ const expression_assignment_compound_modulo$269_left = (value: expression_assign
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -29938,8 +30128,8 @@ const expression_assignment_compound_modulo$269_right = (
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -30054,10 +30244,10 @@ const expression_assignment_compound_modulo$269_right = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -30103,16 +30293,16 @@ const expression_assignment_compound_modulo$269_right = (
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -30560,8 +30750,8 @@ const expression_assignment_compound_multiply$269_left = (
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -30676,10 +30866,10 @@ const expression_assignment_compound_multiply$269_left = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -30725,16 +30915,16 @@ const expression_assignment_compound_multiply$269_left = (
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -31182,8 +31372,8 @@ const expression_assignment_compound_multiply$269_right = (
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -31298,10 +31488,10 @@ const expression_assignment_compound_multiply$269_right = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -31347,16 +31537,16 @@ const expression_assignment_compound_multiply$269_right = (
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -31804,8 +31994,8 @@ const expression_assignment_compound_shift_left$269_left = (
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -31920,10 +32110,10 @@ const expression_assignment_compound_shift_left$269_left = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -31969,16 +32159,16 @@ const expression_assignment_compound_shift_left$269_left = (
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -32426,8 +32616,8 @@ const expression_assignment_compound_shift_left$269_right = (
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -32542,10 +32732,10 @@ const expression_assignment_compound_shift_left$269_right = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -32591,16 +32781,16 @@ const expression_assignment_compound_shift_left$269_right = (
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -33048,8 +33238,8 @@ const expression_assignment_compound_shift_right$269_left = (
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -33164,10 +33354,10 @@ const expression_assignment_compound_shift_right$269_left = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -33213,16 +33403,16 @@ const expression_assignment_compound_shift_right$269_left = (
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -33670,8 +33860,8 @@ const expression_assignment_compound_shift_right$269_right = (
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -33786,10 +33976,10 @@ const expression_assignment_compound_shift_right$269_right = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -33835,16 +34025,16 @@ const expression_assignment_compound_shift_right$269_right = (
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -34292,8 +34482,8 @@ const expression_assignment_compound_subtract$269_left = (
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -34408,10 +34598,10 @@ const expression_assignment_compound_subtract$269_left = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -34457,16 +34647,16 @@ const expression_assignment_compound_subtract$269_left = (
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -34914,8 +35104,8 @@ const expression_assignment_compound_subtract$269_right = (
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -35030,10 +35220,10 @@ const expression_assignment_compound_subtract$269_right = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -35079,16 +35269,16 @@ const expression_assignment_compound_subtract$269_right = (
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -35534,8 +35724,8 @@ const expression_await$304_expression = (value: expression_await$304_expression$
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -35650,10 +35840,10 @@ const expression_await$304_expression = (value: expression_await$304_expression$
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -35699,16 +35889,16 @@ const expression_await$304_expression = (value: expression_await$304_expression$
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -36154,8 +36344,8 @@ const expression_binary_arithmetic_add$267_left = (value: expression_binary_arit
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -36270,10 +36460,10 @@ const expression_binary_arithmetic_add$267_left = (value: expression_binary_arit
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -36319,16 +36509,16 @@ const expression_binary_arithmetic_add$267_left = (value: expression_binary_arit
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -36774,8 +36964,8 @@ const expression_binary_arithmetic_add$267_right = (value: expression_binary_ari
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -36890,10 +37080,10 @@ const expression_binary_arithmetic_add$267_right = (value: expression_binary_ari
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -36939,16 +37129,16 @@ const expression_binary_arithmetic_add$267_right = (value: expression_binary_ari
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -37394,8 +37584,8 @@ const expression_binary_arithmetic_divide$267_left = (value: expression_binary_a
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -37510,10 +37700,10 @@ const expression_binary_arithmetic_divide$267_left = (value: expression_binary_a
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -37559,16 +37749,16 @@ const expression_binary_arithmetic_divide$267_left = (value: expression_binary_a
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -38014,8 +38204,8 @@ const expression_binary_arithmetic_divide$267_right = (value: expression_binary_
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -38130,10 +38320,10 @@ const expression_binary_arithmetic_divide$267_right = (value: expression_binary_
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -38179,16 +38369,16 @@ const expression_binary_arithmetic_divide$267_right = (value: expression_binary_
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -38634,8 +38824,8 @@ const expression_binary_arithmetic_modulo$267_left = (value: expression_binary_a
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -38750,10 +38940,10 @@ const expression_binary_arithmetic_modulo$267_left = (value: expression_binary_a
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -38799,16 +38989,16 @@ const expression_binary_arithmetic_modulo$267_left = (value: expression_binary_a
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -39254,8 +39444,8 @@ const expression_binary_arithmetic_modulo$267_right = (value: expression_binary_
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -39370,10 +39560,10 @@ const expression_binary_arithmetic_modulo$267_right = (value: expression_binary_
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -39419,16 +39609,16 @@ const expression_binary_arithmetic_modulo$267_right = (value: expression_binary_
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -39874,8 +40064,8 @@ const expression_binary_arithmetic_multiply$267_left = (value: expression_binary
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -39990,10 +40180,10 @@ const expression_binary_arithmetic_multiply$267_left = (value: expression_binary
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -40039,16 +40229,16 @@ const expression_binary_arithmetic_multiply$267_left = (value: expression_binary
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -40496,8 +40686,8 @@ const expression_binary_arithmetic_multiply$267_right = (
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -40612,10 +40802,10 @@ const expression_binary_arithmetic_multiply$267_right = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -40661,16 +40851,16 @@ const expression_binary_arithmetic_multiply$267_right = (
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -41116,8 +41306,8 @@ const expression_binary_arithmetic_subtract$267_left = (value: expression_binary
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -41232,10 +41422,10 @@ const expression_binary_arithmetic_subtract$267_left = (value: expression_binary
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -41281,16 +41471,16 @@ const expression_binary_arithmetic_subtract$267_left = (value: expression_binary
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -41738,8 +41928,8 @@ const expression_binary_arithmetic_subtract$267_right = (
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -41854,10 +42044,10 @@ const expression_binary_arithmetic_subtract$267_right = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -41903,16 +42093,16 @@ const expression_binary_arithmetic_subtract$267_right = (
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -42358,8 +42548,8 @@ const expression_binary_bitwise_and$267_left = (value: expression_binary_bitwise
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -42474,10 +42664,10 @@ const expression_binary_bitwise_and$267_left = (value: expression_binary_bitwise
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -42523,16 +42713,16 @@ const expression_binary_bitwise_and$267_left = (value: expression_binary_bitwise
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -42978,8 +43168,8 @@ const expression_binary_bitwise_and$267_right = (value: expression_binary_bitwis
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -43094,10 +43284,10 @@ const expression_binary_bitwise_and$267_right = (value: expression_binary_bitwis
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -43143,16 +43333,16 @@ const expression_binary_bitwise_and$267_right = (value: expression_binary_bitwis
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -43598,8 +43788,8 @@ const expression_binary_bitwise_or$267_left = (value: expression_binary_bitwise_
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -43714,10 +43904,10 @@ const expression_binary_bitwise_or$267_left = (value: expression_binary_bitwise_
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -43763,16 +43953,16 @@ const expression_binary_bitwise_or$267_left = (value: expression_binary_bitwise_
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -44218,8 +44408,8 @@ const expression_binary_bitwise_or$267_right = (value: expression_binary_bitwise
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -44334,10 +44524,10 @@ const expression_binary_bitwise_or$267_right = (value: expression_binary_bitwise
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -44383,16 +44573,16 @@ const expression_binary_bitwise_or$267_right = (value: expression_binary_bitwise
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -44838,8 +45028,8 @@ const expression_binary_bitwise_xor$267_left = (value: expression_binary_bitwise
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -44954,10 +45144,10 @@ const expression_binary_bitwise_xor$267_left = (value: expression_binary_bitwise
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -45003,16 +45193,16 @@ const expression_binary_bitwise_xor$267_left = (value: expression_binary_bitwise
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -45458,8 +45648,8 @@ const expression_binary_bitwise_xor$267_right = (value: expression_binary_bitwis
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -45574,10 +45764,10 @@ const expression_binary_bitwise_xor$267_right = (value: expression_binary_bitwis
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -45623,16 +45813,16 @@ const expression_binary_bitwise_xor$267_right = (value: expression_binary_bitwis
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -46078,8 +46268,8 @@ const expression_binary_comparison_equal$267_left = (value: expression_binary_co
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -46194,10 +46384,10 @@ const expression_binary_comparison_equal$267_left = (value: expression_binary_co
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -46243,16 +46433,16 @@ const expression_binary_comparison_equal$267_left = (value: expression_binary_co
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -46698,8 +46888,8 @@ const expression_binary_comparison_equal$267_right = (value: expression_binary_c
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -46814,10 +47004,10 @@ const expression_binary_comparison_equal$267_right = (value: expression_binary_c
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -46863,16 +47053,16 @@ const expression_binary_comparison_equal$267_right = (value: expression_binary_c
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -47318,8 +47508,8 @@ const expression_binary_comparison_greater$267_left = (value: expression_binary_
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -47434,10 +47624,10 @@ const expression_binary_comparison_greater$267_left = (value: expression_binary_
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -47483,16 +47673,16 @@ const expression_binary_comparison_greater$267_left = (value: expression_binary_
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -47938,8 +48128,8 @@ const expression_binary_comparison_greater$267_right = (value: expression_binary
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -48054,10 +48244,10 @@ const expression_binary_comparison_greater$267_right = (value: expression_binary
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -48103,16 +48293,16 @@ const expression_binary_comparison_greater$267_right = (value: expression_binary
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -48560,8 +48750,8 @@ const expression_binary_comparison_greater_equal$267_left = (
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -48676,10 +48866,10 @@ const expression_binary_comparison_greater_equal$267_left = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -48725,16 +48915,16 @@ const expression_binary_comparison_greater_equal$267_left = (
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -49182,8 +49372,8 @@ const expression_binary_comparison_greater_equal$267_right = (
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -49298,10 +49488,10 @@ const expression_binary_comparison_greater_equal$267_right = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -49347,16 +49537,16 @@ const expression_binary_comparison_greater_equal$267_right = (
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -49802,8 +49992,8 @@ const expression_binary_comparison_less$267_left = (value: expression_binary_com
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -49918,10 +50108,10 @@ const expression_binary_comparison_less$267_left = (value: expression_binary_com
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -49967,16 +50157,16 @@ const expression_binary_comparison_less$267_left = (value: expression_binary_com
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -50422,8 +50612,8 @@ const expression_binary_comparison_less$267_right = (value: expression_binary_co
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -50538,10 +50728,10 @@ const expression_binary_comparison_less$267_right = (value: expression_binary_co
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -50587,16 +50777,16 @@ const expression_binary_comparison_less$267_right = (value: expression_binary_co
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -51044,8 +51234,8 @@ const expression_binary_comparison_less_equal$267_left = (
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -51160,10 +51350,10 @@ const expression_binary_comparison_less_equal$267_left = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -51209,16 +51399,16 @@ const expression_binary_comparison_less_equal$267_left = (
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -51666,8 +51856,8 @@ const expression_binary_comparison_less_equal$267_right = (
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -51782,10 +51972,10 @@ const expression_binary_comparison_less_equal$267_right = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -51831,16 +52021,16 @@ const expression_binary_comparison_less_equal$267_right = (
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -52288,8 +52478,8 @@ const expression_binary_comparison_not_equal$267_left = (
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -52404,10 +52594,10 @@ const expression_binary_comparison_not_equal$267_left = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -52453,16 +52643,16 @@ const expression_binary_comparison_not_equal$267_left = (
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -52910,8 +53100,8 @@ const expression_binary_comparison_not_equal$267_right = (
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -53026,10 +53216,10 @@ const expression_binary_comparison_not_equal$267_right = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -53075,16 +53265,16 @@ const expression_binary_comparison_not_equal$267_right = (
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -53530,8 +53720,8 @@ const expression_binary_logical_and$267_left = (value: expression_binary_logical
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -53646,10 +53836,10 @@ const expression_binary_logical_and$267_left = (value: expression_binary_logical
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -53695,16 +53885,16 @@ const expression_binary_logical_and$267_left = (value: expression_binary_logical
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -54150,8 +54340,8 @@ const expression_binary_logical_and$267_right = (value: expression_binary_logica
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -54266,10 +54456,10 @@ const expression_binary_logical_and$267_right = (value: expression_binary_logica
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -54315,16 +54505,16 @@ const expression_binary_logical_and$267_right = (value: expression_binary_logica
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -54770,8 +54960,8 @@ const expression_binary_logical_or$267_left = (value: expression_binary_logical_
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -54886,10 +55076,10 @@ const expression_binary_logical_or$267_left = (value: expression_binary_logical_
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -54935,16 +55125,16 @@ const expression_binary_logical_or$267_left = (value: expression_binary_logical_
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -55390,8 +55580,8 @@ const expression_binary_logical_or$267_right = (value: expression_binary_logical
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -55506,10 +55696,10 @@ const expression_binary_logical_or$267_right = (value: expression_binary_logical
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -55555,16 +55745,16 @@ const expression_binary_logical_or$267_right = (value: expression_binary_logical
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -56010,8 +56200,8 @@ const expression_binary_shift_left$267_count = (value: expression_binary_shift_l
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -56126,10 +56316,10 @@ const expression_binary_shift_left$267_count = (value: expression_binary_shift_l
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -56175,16 +56365,16 @@ const expression_binary_shift_left$267_count = (value: expression_binary_shift_l
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -56630,8 +56820,8 @@ const expression_binary_shift_left$267_operand = (value: expression_binary_shift
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -56746,10 +56936,10 @@ const expression_binary_shift_left$267_operand = (value: expression_binary_shift
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -56795,16 +56985,16 @@ const expression_binary_shift_left$267_operand = (value: expression_binary_shift
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -57250,8 +57440,8 @@ const expression_binary_shift_right$267_count = (value: expression_binary_shift_
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -57366,10 +57556,10 @@ const expression_binary_shift_right$267_count = (value: expression_binary_shift_
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -57415,16 +57605,16 @@ const expression_binary_shift_right$267_count = (value: expression_binary_shift_
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -57870,8 +58060,8 @@ const expression_binary_shift_right$267_operand = (value: expression_binary_shif
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -57986,10 +58176,10 @@ const expression_binary_shift_right$267_operand = (value: expression_binary_shif
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -58035,16 +58225,16 @@ const expression_binary_shift_right$267_operand = (value: expression_binary_shif
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -58220,19 +58410,19 @@ const expression_call_macro$256_arguments = (value: expression_call_macro$256_ar
 		return unnumbered('expression.call.macro.arguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [257, 411, 412, 413])) return value;
+		if (seated(value, [257, 413, 414, 415])) return value;
 		return unseated('expression.call.macro.arguments', value);
 	}
 	switch (value.$path) {
 		case 'brace':
 		case 'element.macro.token_tree.delimited.brace':
-			return element_macro_token_tree_delimited_brace$413(value);
+			return element_macro_token_tree_delimited_brace$415(value);
 		case 'bracket':
 		case 'element.macro.token_tree.delimited.bracket':
-			return element_macro_token_tree_delimited_bracket$412(value);
+			return element_macro_token_tree_delimited_bracket$414(value);
 		case 'paren':
 		case 'element.macro.token_tree.delimited.paren':
-			return element_macro_token_tree_delimited_paren$411(value);
+			return element_macro_token_tree_delimited_paren$413(value);
 		default:
 			return unbuilt('expression.call.macro.arguments', value);
 	}
@@ -58555,8 +58745,8 @@ const expression_cast_conversion$270_expression = (value: expression_cast_conver
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -58671,10 +58861,10 @@ const expression_cast_conversion$270_expression = (value: expression_cast_conver
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -58720,16 +58910,16 @@ const expression_cast_conversion$270_expression = (value: expression_cast_conver
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -59014,7 +59204,7 @@ const expression_cast_conversion$270_type = (value: expression_cast_conversion$2
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 388, 389, 487
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
 				]
 			)
 		)
@@ -59047,14 +59237,14 @@ const expression_cast_conversion$270_type = (value: expression_cast_conversion$2
 			return type_generic$243(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$487(value);
+			return type_macro$489(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$389(value);
-			return type_pointer$388(value);
+			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
 			return type_reference$249(value);
@@ -59065,7 +59255,7 @@ const expression_cast_conversion$270_type = (value: expression_cast_conversion$2
 			return unbuilt('expression.cast.conversion.type', value);
 	}
 };
-type expression_collection_list$441_elements$item$Item =
+type expression_collection_list$443_elements$item$Item =
 	| '()'
 	| 'false'
 	| 'self'
@@ -59327,7 +59517,7 @@ type expression_collection_list$441_elements$item$Item =
 	| BuildInput<RustMap, 'statement.return'>
 	| TailInput<RustMap, 'statement.return', 'return'>
 	| RustMap['nodes']['statement.return'];
-const expression_collection_list$441_elements$item = (value: expression_collection_list$441_elements$item$Item) => {
+const expression_collection_list$443_elements$item = (value: expression_collection_list$443_elements$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '()':
@@ -59357,7 +59547,7 @@ const expression_collection_list$441_elements$item = (value: expression_collecti
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 367, 371, 373, 374, 375, 376, 377, 378,
-					390, 391, 392, 393, 440, 441
+					392, 393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -59475,10 +59665,10 @@ const expression_collection_list$441_elements$item = (value: expression_collecti
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -59524,16 +59714,16 @@ const expression_collection_list$441_elements$item = (value: expression_collecti
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -59691,7 +59881,7 @@ const expression_collection_list$441_elements$item = (value: expression_collecti
 			return unbuilt('expression.collection.list.elements', value);
 	}
 };
-type expression_collection_list_repeat$440_element$Item =
+type expression_collection_list_repeat$442_element$Item =
 	| '()'
 	| 'false'
 	| 'self'
@@ -59950,7 +60140,7 @@ type expression_collection_list_repeat$440_element$Item =
 	| BuildInput<RustMap, 'statement.return'>
 	| TailInput<RustMap, 'statement.return', 'return'>
 	| RustMap['nodes']['statement.return'];
-const expression_collection_list_repeat$440_element = (value: expression_collection_list_repeat$440_element$Item) => {
+const expression_collection_list_repeat$442_element = (value: expression_collection_list_repeat$442_element$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '()':
@@ -59979,8 +60169,8 @@ const expression_collection_list_repeat$440_element = (value: expression_collect
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -60095,10 +60285,10 @@ const expression_collection_list_repeat$440_element = (value: expression_collect
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -60144,16 +60334,16 @@ const expression_collection_list_repeat$440_element = (value: expression_collect
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -60311,7 +60501,7 @@ const expression_collection_list_repeat$440_element = (value: expression_collect
 			return unbuilt('expression.collection.list.repeat.element', value);
 	}
 };
-type expression_collection_list_repeat$440_length$Item =
+type expression_collection_list_repeat$442_length$Item =
 	| '()'
 	| 'false'
 	| 'self'
@@ -60570,7 +60760,7 @@ type expression_collection_list_repeat$440_length$Item =
 	| BuildInput<RustMap, 'statement.return'>
 	| TailInput<RustMap, 'statement.return', 'return'>
 	| RustMap['nodes']['statement.return'];
-const expression_collection_list_repeat$440_length = (value: expression_collection_list_repeat$440_length$Item) => {
+const expression_collection_list_repeat$442_length = (value: expression_collection_list_repeat$442_length$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '()':
@@ -60599,8 +60789,8 @@ const expression_collection_list_repeat$440_length = (value: expression_collecti
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -60715,10 +60905,10 @@ const expression_collection_list_repeat$440_length = (value: expression_collecti
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -60764,16 +60954,16 @@ const expression_collection_list_repeat$440_length = (value: expression_collecti
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -61288,7 +61478,7 @@ const expression_collection_tuple$277_elements$item = (value: expression_collect
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
 					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 367, 371, 373, 374, 375, 376, 377, 378,
-					390, 391, 392, 393, 440, 441
+					392, 393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -61406,10 +61596,10 @@ const expression_collection_tuple$277_elements$item = (value: expression_collect
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -61455,16 +61645,16 @@ const expression_collection_tuple$277_elements$item = (value: expression_collect
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -61670,7 +61860,7 @@ const expression_instantiation$242_typeArguments$item = (
 		return unnumbered('expression.instantiation.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [430])) return value;
+		if (seated(value, [432])) return value;
 		return unseated('expression.instantiation.typeArguments', value);
 	}
 	return unbuilt('expression.instantiation.typeArguments', value);
@@ -61693,7 +61883,7 @@ const expression_lambda$373_parameters = (value: expression_lambda$373_parameter
 		return unnumbered('expression.lambda.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [232, 482])) return b.closureParameters(value);
+		if (seated(value, [232, 484])) return b.closureParameters(value);
 		return unseated('expression.lambda.parameters', value);
 	}
 	switch (value.$path) {
@@ -61728,7 +61918,7 @@ const expression_lambda$373_parameters$item = (value: expression_lambda$373_para
 		return unnumbered('expression.lambda.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [232, 482])) return value;
+		if (seated(value, [232, 484])) return value;
 		return unseated('expression.lambda.parameters', value);
 	}
 	switch (value.$path) {
@@ -61873,7 +62063,7 @@ const expression_lambda$373_returnType = (value: expression_lambda$373_returnTyp
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 388, 389, 487
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
 				]
 			)
 		)
@@ -61906,14 +62096,14 @@ const expression_lambda$373_returnType = (value: expression_lambda$373_returnTyp
 			return type_generic$243(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$487(value);
+			return type_macro$489(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$389(value);
-			return type_pointer$388(value);
+			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
 			return type_reference$249(value);
@@ -62493,8 +62683,8 @@ const expression_lambda$373_statements = (value: expression_lambda$373_statement
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 386, 387,
-					395, 396, 416, 417, 418, 422, 423, 424
+					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 388, 389,
+					397, 398, 418, 419, 420, 424, 425, 426
 				]
 			)
 		)
@@ -62506,7 +62696,7 @@ const expression_lambda$373_statements = (value: expression_lambda$373_statement
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 260, 263, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 298, 301, 302, 303, 304, 305, 325, 328, 329, 330,
-					331, 333, 371, 373, 374, 375, 376, 377, 378, 390, 391, 392, 393, 440, 441
+					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -62594,21 +62784,21 @@ const expression_lambda$373_statements = (value: expression_lambda$373_statement
 			return unbuilt('expression.lambda.statements', value);
 		case 'brace':
 		case 'declaration.macro.brace':
-			return declaration_macro_brace$418(value);
+			return declaration_macro_brace$420(value);
 		case 'bracket':
 		case 'declaration.macro.bracket':
-			return declaration_macro_bracket$417(value);
+			return declaration_macro_bracket$419(value);
 		case 'paren':
 		case 'declaration.macro.paren':
-			return declaration_macro_paren$416(value);
+			return declaration_macro_paren$418(value);
 		case 'module':
 		case 'declaration.module':
-			if (value.name !== undefined && value.statements === undefined) return declaration_module$386(value);
-			return declaration_module$387(value);
+			if (value.name !== undefined && value.statements === undefined) return declaration_module$388(value);
+			return declaration_module$389(value);
 		case 'foreign':
 		case 'declaration.module.foreign':
-			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$395(value);
-			return declaration_module_foreign$396(value);
+			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$397(value);
+			return declaration_module_foreign$398(value);
 		case 'module.private':
 		case 'declaration.module.private':
 			return unbuilt('expression.lambda.statements', value);
@@ -62889,10 +63079,10 @@ const expression_lambda$373_statements = (value: expression_lambda$373_statement
 			return b.expressionStatement.withSemi(expression_cast_conversion$270(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.withSemi(expression_collection_list$441(value));
+			return b.expressionStatement.withSemi(expression_collection_list$443(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.withSemi(expression_collection_list_repeat$440(value));
+			return b.expressionStatement.withSemi(expression_collection_list_repeat$442(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.withSemi(expression_collection_struct$279(value));
@@ -62939,18 +63129,18 @@ const expression_lambda$373_statements = (value: expression_lambda$373_statement
 		case 'exclusive':
 		case 'expression.range.exclusive':
 			if (value.end === undefined && value.start === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$393(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$395(value));
 			if (value.start !== undefined && value.end === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$391(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$393(value));
 			if (value.end !== undefined && value.start === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$392(value));
-			return b.expressionStatement.withSemi(expression_range_exclusive$390(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$394(value));
+			return b.expressionStatement.withSemi(expression_range_exclusive$392(value));
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return b.expressionStatement.withSemi(expression_range_inclusive$390(value));
+			return b.expressionStatement.withSemi(expression_range_inclusive$392(value));
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$390(value));
+			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$392(value));
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -63414,8 +63604,8 @@ const expression_lambda$373_trailingExpression = (value: expression_lambda$373_t
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -63530,10 +63720,10 @@ const expression_lambda$373_trailingExpression = (value: expression_lambda$373_t
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -63579,16 +63769,16 @@ const expression_lambda$373_trailingExpression = (value: expression_lambda$373_t
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -64034,7 +64224,7 @@ const expression_lambda$374_body = (value: expression_lambda$374_body$Item) => {
 				[
 					1, 119, 120, 129, 136, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267,
 					268, 269, 270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 301, 302, 303, 304, 305, 306,
-					307, 308, 309, 329, 330, 373, 374, 375, 376, 377, 378, 390, 391, 392, 393, 440, 441
+					307, 308, 309, 329, 330, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -64149,10 +64339,10 @@ const expression_lambda$374_body = (value: expression_lambda$374_body$Item) => {
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -64198,16 +64388,16 @@ const expression_lambda$374_body = (value: expression_lambda$374_body$Item) => {
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -64380,7 +64570,7 @@ const expression_lambda$374_parameters = (value: expression_lambda$374_parameter
 		return unnumbered('expression.lambda.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [232, 482])) return b.closureParameters(value);
+		if (seated(value, [232, 484])) return b.closureParameters(value);
 		return unseated('expression.lambda.parameters', value);
 	}
 	switch (value.$path) {
@@ -64415,7 +64605,7 @@ const expression_lambda$374_parameters$item = (value: expression_lambda$374_para
 		return unnumbered('expression.lambda.parameters', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [232, 482])) return value;
+		if (seated(value, [232, 484])) return value;
 		return unseated('expression.lambda.parameters', value);
 	}
 	switch (value.$path) {
@@ -65002,8 +65192,8 @@ const expression_lambda$374_statements = (value: expression_lambda$374_statement
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 386, 387,
-					395, 396, 416, 417, 418, 422, 423, 424
+					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 388, 389,
+					397, 398, 418, 419, 420, 424, 425, 426
 				]
 			)
 		)
@@ -65015,7 +65205,7 @@ const expression_lambda$374_statements = (value: expression_lambda$374_statement
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 260, 263, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 298, 301, 302, 303, 304, 305, 325, 328, 329, 330,
-					331, 333, 371, 373, 374, 375, 376, 377, 378, 390, 391, 392, 393, 440, 441
+					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -65103,21 +65293,21 @@ const expression_lambda$374_statements = (value: expression_lambda$374_statement
 			return unbuilt('expression.lambda.statements', value);
 		case 'brace':
 		case 'declaration.macro.brace':
-			return declaration_macro_brace$418(value);
+			return declaration_macro_brace$420(value);
 		case 'bracket':
 		case 'declaration.macro.bracket':
-			return declaration_macro_bracket$417(value);
+			return declaration_macro_bracket$419(value);
 		case 'paren':
 		case 'declaration.macro.paren':
-			return declaration_macro_paren$416(value);
+			return declaration_macro_paren$418(value);
 		case 'module':
 		case 'declaration.module':
-			if (value.name !== undefined && value.statements === undefined) return declaration_module$386(value);
-			return declaration_module$387(value);
+			if (value.name !== undefined && value.statements === undefined) return declaration_module$388(value);
+			return declaration_module$389(value);
 		case 'foreign':
 		case 'declaration.module.foreign':
-			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$395(value);
-			return declaration_module_foreign$396(value);
+			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$397(value);
+			return declaration_module_foreign$398(value);
 		case 'module.private':
 		case 'declaration.module.private':
 			return unbuilt('expression.lambda.statements', value);
@@ -65398,10 +65588,10 @@ const expression_lambda$374_statements = (value: expression_lambda$374_statement
 			return b.expressionStatement.withSemi(expression_cast_conversion$270(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.withSemi(expression_collection_list$441(value));
+			return b.expressionStatement.withSemi(expression_collection_list$443(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.withSemi(expression_collection_list_repeat$440(value));
+			return b.expressionStatement.withSemi(expression_collection_list_repeat$442(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.withSemi(expression_collection_struct$279(value));
@@ -65448,18 +65638,18 @@ const expression_lambda$374_statements = (value: expression_lambda$374_statement
 		case 'exclusive':
 		case 'expression.range.exclusive':
 			if (value.end === undefined && value.start === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$393(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$395(value));
 			if (value.start !== undefined && value.end === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$391(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$393(value));
 			if (value.end !== undefined && value.start === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$392(value));
-			return b.expressionStatement.withSemi(expression_range_exclusive$390(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$394(value));
+			return b.expressionStatement.withSemi(expression_range_exclusive$392(value));
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return b.expressionStatement.withSemi(expression_range_inclusive$390(value));
+			return b.expressionStatement.withSemi(expression_range_inclusive$392(value));
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$390(value));
+			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$392(value));
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -65923,8 +66113,8 @@ const expression_lambda$374_trailingExpression = (value: expression_lambda$374_t
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -66039,10 +66229,10 @@ const expression_lambda$374_trailingExpression = (value: expression_lambda$374_t
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -66088,16 +66278,16 @@ const expression_lambda$374_trailingExpression = (value: expression_lambda$374_t
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -66543,8 +66733,8 @@ const expression_member$305_object = (value: expression_member$305_object$Item) 
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -66659,10 +66849,10 @@ const expression_member$305_object = (value: expression_member$305_object$Item) 
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -66708,16 +66898,16 @@ const expression_member$305_object = (value: expression_member$305_object$Item) 
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -67214,8 +67404,8 @@ const expression_parenthesized$276_expression = (value: expression_parenthesized
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -67330,10 +67520,10 @@ const expression_parenthesized$276_expression = (value: expression_parenthesized
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -67379,16 +67569,16 @@ const expression_parenthesized$276_expression = (value: expression_parenthesized
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -67834,8 +68024,8 @@ const expression_propagate$265_argument = (value: expression_propagate$265_argum
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -67950,10 +68140,10 @@ const expression_propagate$265_argument = (value: expression_propagate$265_argum
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -67999,16 +68189,16 @@ const expression_propagate$265_argument = (value: expression_propagate$265_argum
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -68166,7 +68356,7 @@ const expression_propagate$265_argument = (value: expression_propagate$265_argum
 			return unbuilt('expression.propagate.argument', value);
 	}
 };
-type expression_range$391_start$Item =
+type expression_range$393_start$Item =
 	| '()'
 	| 'false'
 	| 'self'
@@ -68425,7 +68615,7 @@ type expression_range$391_start$Item =
 	| BuildInput<RustMap, 'statement.return'>
 	| TailInput<RustMap, 'statement.return', 'return'>
 	| RustMap['nodes']['statement.return'];
-const expression_range$391_start = (value: expression_range$391_start$Item) => {
+const expression_range$393_start = (value: expression_range$393_start$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '()':
@@ -68454,8 +68644,8 @@ const expression_range$391_start = (value: expression_range$391_start$Item) => {
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -68570,10 +68760,10 @@ const expression_range$391_start = (value: expression_range$391_start$Item) => {
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -68619,16 +68809,16 @@ const expression_range$391_start = (value: expression_range$391_start$Item) => {
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -68786,7 +68976,7 @@ const expression_range$391_start = (value: expression_range$391_start$Item) => {
 			return unbuilt('expression.range.start', value);
 	}
 };
-type expression_range$392_end$Item =
+type expression_range$394_end$Item =
 	| '()'
 	| 'false'
 	| 'self'
@@ -69045,7 +69235,7 @@ type expression_range$392_end$Item =
 	| BuildInput<RustMap, 'statement.return'>
 	| TailInput<RustMap, 'statement.return', 'return'>
 	| RustMap['nodes']['statement.return'];
-const expression_range$392_end = (value: expression_range$392_end$Item) => {
+const expression_range$394_end = (value: expression_range$394_end$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '()':
@@ -69074,8 +69264,8 @@ const expression_range$392_end = (value: expression_range$392_end$Item) => {
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -69190,10 +69380,10 @@ const expression_range$392_end = (value: expression_range$392_end$Item) => {
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -69239,16 +69429,16 @@ const expression_range$392_end = (value: expression_range$392_end$Item) => {
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -69404,1866 +69594,6 @@ const expression_range$392_end = (value: expression_range$392_end$Item) => {
 			return statement_return$271(value);
 		default:
 			return unbuilt('expression.range.end', value);
-	}
-};
-type expression_range_exclusive$390_end$Item =
-	| '()'
-	| 'false'
-	| 'self'
-	| 'true'
-	| Text<RustMap, 'expression.unit'>
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'expression.assignment'>
-	| TailInput<RustMap, 'expression.assignment', 'assignment'>
-	| RustMap['nodes']['expression.assignment']
-	| BuildInput<RustMap, 'expression.assignment.compound.add'>
-	| TailInput<RustMap, 'expression.assignment.compound.add', 'compound.add'>
-	| RustMap['nodes']['expression.assignment.compound.add']
-	| BuildInput<RustMap, 'expression.assignment.compound.bitwise_and'>
-	| TailInput<RustMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>
-	| RustMap['nodes']['expression.assignment.compound.bitwise_and']
-	| BuildInput<RustMap, 'expression.assignment.compound.bitwise_or'>
-	| TailInput<RustMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>
-	| RustMap['nodes']['expression.assignment.compound.bitwise_or']
-	| BuildInput<RustMap, 'expression.assignment.compound.bitwise_xor'>
-	| TailInput<RustMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>
-	| RustMap['nodes']['expression.assignment.compound.bitwise_xor']
-	| BuildInput<RustMap, 'expression.assignment.compound.divide'>
-	| TailInput<RustMap, 'expression.assignment.compound.divide', 'compound.divide'>
-	| RustMap['nodes']['expression.assignment.compound.divide']
-	| BuildInput<RustMap, 'expression.assignment.compound.modulo'>
-	| TailInput<RustMap, 'expression.assignment.compound.modulo', 'compound.modulo'>
-	| RustMap['nodes']['expression.assignment.compound.modulo']
-	| BuildInput<RustMap, 'expression.assignment.compound.multiply'>
-	| TailInput<RustMap, 'expression.assignment.compound.multiply', 'compound.multiply'>
-	| RustMap['nodes']['expression.assignment.compound.multiply']
-	| BuildInput<RustMap, 'expression.assignment.compound.shift_left'>
-	| TailInput<RustMap, 'expression.assignment.compound.shift_left', 'shift_left'>
-	| RustMap['nodes']['expression.assignment.compound.shift_left']
-	| BuildInput<RustMap, 'expression.assignment.compound.shift_right'>
-	| TailInput<RustMap, 'expression.assignment.compound.shift_right', 'shift_right'>
-	| RustMap['nodes']['expression.assignment.compound.shift_right']
-	| BuildInput<RustMap, 'expression.assignment.compound.subtract'>
-	| TailInput<RustMap, 'expression.assignment.compound.subtract', 'compound.subtract'>
-	| RustMap['nodes']['expression.assignment.compound.subtract']
-	| BuildInput<RustMap, 'expression.await'>
-	| TailInput<RustMap, 'expression.await', 'await'>
-	| RustMap['nodes']['expression.await']
-	| BuildInput<RustMap, 'expression.binary.arithmetic.add'>
-	| TailInput<RustMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>
-	| RustMap['nodes']['expression.binary.arithmetic.add']
-	| BuildInput<RustMap, 'expression.binary.arithmetic.divide'>
-	| TailInput<RustMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>
-	| RustMap['nodes']['expression.binary.arithmetic.divide']
-	| BuildInput<RustMap, 'expression.binary.arithmetic.modulo'>
-	| TailInput<RustMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>
-	| RustMap['nodes']['expression.binary.arithmetic.modulo']
-	| BuildInput<RustMap, 'expression.binary.arithmetic.multiply'>
-	| TailInput<RustMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>
-	| RustMap['nodes']['expression.binary.arithmetic.multiply']
-	| BuildInput<RustMap, 'expression.binary.arithmetic.subtract'>
-	| TailInput<RustMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>
-	| RustMap['nodes']['expression.binary.arithmetic.subtract']
-	| BuildInput<RustMap, 'expression.binary.bitwise.and'>
-	| TailInput<RustMap, 'expression.binary.bitwise.and', 'bitwise.and'>
-	| RustMap['nodes']['expression.binary.bitwise.and']
-	| BuildInput<RustMap, 'expression.binary.bitwise.or'>
-	| TailInput<RustMap, 'expression.binary.bitwise.or', 'bitwise.or'>
-	| RustMap['nodes']['expression.binary.bitwise.or']
-	| BuildInput<RustMap, 'expression.binary.bitwise.xor'>
-	| TailInput<RustMap, 'expression.binary.bitwise.xor', 'xor'>
-	| RustMap['nodes']['expression.binary.bitwise.xor']
-	| BuildInput<RustMap, 'expression.binary.comparison.equal'>
-	| TailInput<RustMap, 'expression.binary.comparison.equal', 'equal'>
-	| RustMap['nodes']['expression.binary.comparison.equal']
-	| BuildInput<RustMap, 'expression.binary.comparison.greater'>
-	| TailInput<RustMap, 'expression.binary.comparison.greater', 'greater'>
-	| RustMap['nodes']['expression.binary.comparison.greater']
-	| BuildInput<RustMap, 'expression.binary.comparison.greater_equal'>
-	| TailInput<RustMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>
-	| RustMap['nodes']['expression.binary.comparison.greater_equal']
-	| BuildInput<RustMap, 'expression.binary.comparison.less'>
-	| TailInput<RustMap, 'expression.binary.comparison.less', 'less'>
-	| RustMap['nodes']['expression.binary.comparison.less']
-	| BuildInput<RustMap, 'expression.binary.comparison.less_equal'>
-	| TailInput<RustMap, 'expression.binary.comparison.less_equal', 'less_equal'>
-	| RustMap['nodes']['expression.binary.comparison.less_equal']
-	| BuildInput<RustMap, 'expression.binary.comparison.not_equal'>
-	| TailInput<RustMap, 'expression.binary.comparison.not_equal', 'not_equal'>
-	| RustMap['nodes']['expression.binary.comparison.not_equal']
-	| BuildInput<RustMap, 'expression.binary.logical.and'>
-	| TailInput<RustMap, 'expression.binary.logical.and', 'logical.and'>
-	| RustMap['nodes']['expression.binary.logical.and']
-	| BuildInput<RustMap, 'expression.binary.logical.or'>
-	| TailInput<RustMap, 'expression.binary.logical.or', 'logical.or'>
-	| RustMap['nodes']['expression.binary.logical.or']
-	| BuildInput<RustMap, 'expression.binary.shift.left'>
-	| TailInput<RustMap, 'expression.binary.shift.left', 'left'>
-	| RustMap['nodes']['expression.binary.shift.left']
-	| BuildInput<RustMap, 'expression.binary.shift.right'>
-	| TailInput<RustMap, 'expression.binary.shift.right', 'right'>
-	| RustMap['nodes']['expression.binary.shift.right']
-	| BuildInput<RustMap, 'expression.call'>
-	| TailInput<RustMap, 'expression.call', 'call'>
-	| RustMap['nodes']['expression.call']
-	| BuildInput<RustMap, 'expression.call.macro'>
-	| TailInput<RustMap, 'expression.call.macro', 'macro'>
-	| RustMap['nodes']['expression.call.macro']
-	| BuildInput<RustMap, 'expression.call.member'>
-	| TailInput<RustMap, 'expression.call.member', 'call.member'>
-	| RustMap['nodes']['expression.call.member']
-	| BuildInput<RustMap, 'expression.call.qualified'>
-	| TailInput<RustMap, 'expression.call.qualified', 'call.qualified'>
-	| RustMap['nodes']['expression.call.qualified']
-	| BuildInput<RustMap, 'expression.cast.conversion'>
-	| TailInput<RustMap, 'expression.cast.conversion', 'conversion'>
-	| RustMap['nodes']['expression.cast.conversion']
-	| BuildInput<RustMap, 'expression.collection.list'>
-	| TailInput<RustMap, 'expression.collection.list', 'list'>
-	| RustMap['nodes']['expression.collection.list']
-	| BuildInput<RustMap, 'expression.collection.list.repeat'>
-	| TailInput<RustMap, 'expression.collection.list.repeat', 'repeat'>
-	| RustMap['nodes']['expression.collection.list.repeat']
-	| BuildInput<RustMap, 'expression.collection.struct'>
-	| TailInput<RustMap, 'expression.collection.struct', 'struct'>
-	| RustMap['nodes']['expression.collection.struct']
-	| BuildInput<RustMap, 'expression.collection.tuple'>
-	| TailInput<RustMap, 'expression.collection.tuple', 'tuple'>
-	| RustMap['nodes']['expression.collection.tuple']
-	| BuildInput<RustMap, 'expression.instantiation'>
-	| TailInput<RustMap, 'expression.instantiation', 'instantiation'>
-	| RustMap['nodes']['expression.instantiation']
-	| BuildInput<RustMap, 'expression.lambda'>
-	| TailInput<RustMap, 'expression.lambda', 'lambda'>
-	| RustMap['nodes']['expression.lambda']
-	| BuildInput<RustMap, 'expression.member'>
-	| RustMap['nodes']['expression.member']
-	| BuildInput<RustMap, 'expression.parenthesized'>
-	| TailInput<RustMap, 'expression.parenthesized', 'parenthesized'>
-	| RustMap['nodes']['expression.parenthesized']
-	| BuildInput<RustMap, 'expression.propagate'>
-	| TailInput<RustMap, 'expression.propagate', 'propagate'>
-	| RustMap['nodes']['expression.propagate']
-	| BuildInput<RustMap, 'expression.range.exclusive'>
-	| TailInput<RustMap, 'expression.range.exclusive', 'exclusive'>
-	| RustMap['nodes']['expression.range.exclusive']
-	| BuildInput<RustMap, 'expression.range.inclusive'>
-	| TailInput<RustMap, 'expression.range.inclusive', 'inclusive'>
-	| RustMap['nodes']['expression.range.inclusive']
-	| BuildInput<RustMap, 'expression.range.inclusive.legacy'>
-	| TailInput<RustMap, 'expression.range.inclusive.legacy', 'legacy'>
-	| RustMap['nodes']['expression.range.inclusive.legacy']
-	| BuildInput<RustMap, 'expression.reference'>
-	| TailInput<RustMap, 'expression.reference', 'reference'>
-	| RustMap['nodes']['expression.reference']
-	| BuildInput<RustMap, 'expression.subscript'>
-	| TailInput<RustMap, 'expression.subscript', 'subscript'>
-	| RustMap['nodes']['expression.subscript']
-	| BuildInput<RustMap, 'expression.unary.deref'>
-	| TailInput<RustMap, 'expression.unary.deref', 'deref'>
-	| RustMap['nodes']['expression.unary.deref']
-	| BuildInput<RustMap, 'expression.unary.negation'>
-	| TailInput<RustMap, 'expression.unary.negation', 'negation'>
-	| RustMap['nodes']['expression.unary.negation']
-	| BuildInput<RustMap, 'expression.unary.not'>
-	| TailInput<RustMap, 'expression.unary.not', 'not'>
-	| RustMap['nodes']['expression.unary.not']
-	| BuildInput<RustMap, 'expression.yield'>
-	| TailInput<RustMap, 'expression.yield', 'yield'>
-	| RustMap['nodes']['expression.yield']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['narrowings']['expression.range.exclusive']['end']['identifier.qualified']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw']
-	| BuildInput<RustMap, 'statement.block'>
-	| TailInput<RustMap, 'statement.block', 'block'>
-	| RustMap['nodes']['statement.block']
-	| BuildInput<RustMap, 'statement.block.async'>
-	| TailInput<RustMap, 'statement.block.async', 'async'>
-	| RustMap['nodes']['statement.block.async']
-	| BuildInput<RustMap, 'statement.block.const'>
-	| TailInput<RustMap, 'statement.block.const', 'const'>
-	| RustMap['nodes']['statement.block.const']
-	| BuildInput<RustMap, 'statement.block.generator'>
-	| TailInput<RustMap, 'statement.block.generator', 'generator'>
-	| RustMap['nodes']['statement.block.generator']
-	| BuildInput<RustMap, 'statement.block.try'>
-	| TailInput<RustMap, 'statement.block.try', 'try'>
-	| RustMap['nodes']['statement.block.try']
-	| BuildInput<RustMap, 'statement.block.unsafe'>
-	| TailInput<RustMap, 'statement.block.unsafe', 'unsafe'>
-	| RustMap['nodes']['statement.block.unsafe']
-	| BuildInput<RustMap, 'statement.break'>
-	| TailInput<RustMap, 'statement.break', 'break'>
-	| RustMap['nodes']['statement.break']
-	| BuildInput<RustMap, 'statement.continue'>
-	| TailInput<RustMap, 'statement.continue', 'continue'>
-	| RustMap['nodes']['statement.continue']
-	| BuildInput<RustMap, 'statement.if'>
-	| TailInput<RustMap, 'statement.if', 'if'>
-	| RustMap['nodes']['statement.if']
-	| BuildInput<RustMap, 'statement.loop'>
-	| TailInput<RustMap, 'statement.loop', 'loop'>
-	| RustMap['nodes']['statement.loop']
-	| BuildInput<RustMap, 'statement.loop.for_each'>
-	| TailInput<RustMap, 'statement.loop.for_each', 'for_each'>
-	| RustMap['nodes']['statement.loop.for_each']
-	| BuildInput<RustMap, 'statement.loop.while'>
-	| TailInput<RustMap, 'statement.loop.while', 'while'>
-	| RustMap['nodes']['statement.loop.while']
-	| BuildInput<RustMap, 'statement.match'>
-	| TailInput<RustMap, 'statement.match', 'match'>
-	| RustMap['nodes']['statement.match']
-	| BuildInput<RustMap, 'statement.return'>
-	| TailInput<RustMap, 'statement.return', 'return'>
-	| RustMap['nodes']['statement.return'];
-const expression_range_exclusive$390_end = (value: expression_range_exclusive$390_end$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '()':
-				return 278;
-			case 'self':
-				return 129;
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
-		}
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$141({ $path: 'literal.number.integer', $value: value });
-		}
-		return literal_number_float$162({ $path: 'literal.number.float', $value: value });
-	}
-	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$119({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value });
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
-					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
-				]
-			)
-		)
-			return value;
-		return unseated('expression.range.exclusive.end', value);
-	}
-	switch (value.$path) {
-		case 'assignment':
-		case 'expression.assignment':
-			return expression_assignment$268(value);
-		case 'compound.add':
-		case 'expression.assignment.compound.add':
-			return expression_assignment_compound_add$269(value);
-		case 'bitwise_and':
-		case 'expression.assignment.compound.bitwise_and':
-			return expression_assignment_compound_bitwise_and$269(value);
-		case 'bitwise_or':
-		case 'expression.assignment.compound.bitwise_or':
-			return expression_assignment_compound_bitwise_or$269(value);
-		case 'bitwise_xor':
-		case 'expression.assignment.compound.bitwise_xor':
-			return expression_assignment_compound_bitwise_xor$269(value);
-		case 'compound.divide':
-		case 'expression.assignment.compound.divide':
-			return expression_assignment_compound_divide$269(value);
-		case 'compound.modulo':
-		case 'expression.assignment.compound.modulo':
-			return expression_assignment_compound_modulo$269(value);
-		case 'compound.multiply':
-		case 'expression.assignment.compound.multiply':
-			return expression_assignment_compound_multiply$269(value);
-		case 'shift_left':
-		case 'expression.assignment.compound.shift_left':
-			return expression_assignment_compound_shift_left$269(value);
-		case 'shift_right':
-		case 'expression.assignment.compound.shift_right':
-			return expression_assignment_compound_shift_right$269(value);
-		case 'compound.subtract':
-		case 'expression.assignment.compound.subtract':
-			return expression_assignment_compound_subtract$269(value);
-		case 'await':
-		case 'expression.await':
-			return expression_await$304(value);
-		case 'arithmetic.add':
-		case 'expression.binary.arithmetic.add':
-			return expression_binary_arithmetic_add$267(value);
-		case 'arithmetic.divide':
-		case 'expression.binary.arithmetic.divide':
-			return expression_binary_arithmetic_divide$267(value);
-		case 'arithmetic.modulo':
-		case 'expression.binary.arithmetic.modulo':
-			return expression_binary_arithmetic_modulo$267(value);
-		case 'arithmetic.multiply':
-		case 'expression.binary.arithmetic.multiply':
-			return expression_binary_arithmetic_multiply$267(value);
-		case 'arithmetic.subtract':
-		case 'expression.binary.arithmetic.subtract':
-			return expression_binary_arithmetic_subtract$267(value);
-		case 'bitwise.and':
-		case 'expression.binary.bitwise.and':
-			return expression_binary_bitwise_and$267(value);
-		case 'bitwise.or':
-		case 'expression.binary.bitwise.or':
-			return expression_binary_bitwise_or$267(value);
-		case 'xor':
-		case 'expression.binary.bitwise.xor':
-			return expression_binary_bitwise_xor$267(value);
-		case 'equal':
-		case 'expression.binary.comparison.equal':
-			return expression_binary_comparison_equal$267(value);
-		case 'greater':
-		case 'expression.binary.comparison.greater':
-			return expression_binary_comparison_greater$267(value);
-		case 'greater_equal':
-		case 'expression.binary.comparison.greater_equal':
-			return expression_binary_comparison_greater_equal$267(value);
-		case 'less':
-		case 'expression.binary.comparison.less':
-			return expression_binary_comparison_less$267(value);
-		case 'less_equal':
-		case 'expression.binary.comparison.less_equal':
-			return expression_binary_comparison_less_equal$267(value);
-		case 'not_equal':
-		case 'expression.binary.comparison.not_equal':
-			return expression_binary_comparison_not_equal$267(value);
-		case 'logical.and':
-		case 'expression.binary.logical.and':
-			return expression_binary_logical_and$267(value);
-		case 'logical.or':
-		case 'expression.binary.logical.or':
-			return expression_binary_logical_or$267(value);
-		case 'left':
-		case 'expression.binary.shift.left':
-			return expression_binary_shift_left$267(value);
-		case 'right':
-		case 'expression.binary.shift.right':
-			return expression_binary_shift_right$267(value);
-		case 'call':
-		case 'expression.call':
-			return unbuilt('expression.range.exclusive.end', value);
-		case 'macro':
-		case 'expression.call.macro':
-			return expression_call_macro$256(value);
-		case 'call.member':
-		case 'expression.call.member':
-			return unbuilt('expression.range.exclusive.end', value);
-		case 'call.qualified':
-		case 'expression.call.qualified':
-			return unbuilt('expression.range.exclusive.end', value);
-		case 'conversion':
-		case 'expression.cast.conversion':
-			return expression_cast_conversion$270(value);
-		case 'list':
-		case 'expression.collection.list':
-			return expression_collection_list$441(value);
-		case 'repeat':
-		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
-		case 'struct':
-		case 'expression.collection.struct':
-			return expression_collection_struct$279(value);
-		case 'tuple':
-		case 'expression.collection.tuple':
-			return expression_collection_tuple$277(value);
-		case 'instantiation':
-		case 'expression.instantiation':
-			return expression_instantiation$242(value);
-		case 'lambda':
-		case 'expression.lambda':
-			if (
-				(listed(value.parameters)
-					? value.parameters.every(
-							(item) => typeof item !== 'string' || /^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
-						)
-					: typeof value.parameters !== 'string' ||
-						/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.parameters)) &&
-				(typeof value.body !== 'string' ||
-					['()', '_', 'self'].includes(value.body) ||
-					/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.body)) &&
-				(value.statements ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						['()', ';', 'self'].includes(item) ||
-						/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
-				) &&
-				(typeof value.trailingExpression !== 'string' ||
-					['()', 'self'].includes(value.trailingExpression) ||
-					/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.trailingExpression)) &&
-				value.parameters !== undefined &&
-				value.returnType === undefined
-			)
-				return expression_lambda$374(value);
-			return expression_lambda$373(value);
-		case 'expression.member':
-			return expression_member$305(value);
-		case 'parenthesized':
-		case 'expression.parenthesized':
-			return expression_parenthesized$276(value);
-		case 'propagate':
-		case 'expression.propagate':
-			return expression_propagate$265(value);
-		case 'exclusive':
-		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
-		case 'inclusive':
-		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
-		case 'legacy':
-		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
-		case 'reference':
-		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
-				return expression_reference$377(value);
-			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
-				value.argument !== undefined
-			)
-				return expression_reference$376(value);
-			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
-				value.argument !== undefined
-			)
-				return expression_reference$375(value);
-			return expression_reference$378(value);
-		case 'subscript':
-		case 'expression.subscript':
-			return expression_subscript$303(value);
-		case 'deref':
-		case 'expression.unary.deref':
-			return expression_unary_deref$264(value);
-		case 'negation':
-		case 'expression.unary.negation':
-			return expression_unary_negation$264(value);
-		case 'not':
-		case 'expression.unary.not':
-			return expression_unary_not$264(value);
-		case 'yield':
-		case 'expression.yield':
-			return expression_yield$272(value);
-		case 'identifier':
-			return identifier$1(value);
-		case 'identifier.qualified':
-			return identifier_qualified$260(value);
-		case 'false':
-		case 'literal.boolean.false':
-			return literal_boolean_false$120(value);
-		case 'true':
-		case 'literal.boolean.true':
-			return literal_boolean_true$119(value);
-		case 'character':
-		case 'literal.character':
-			if (
-				(typeof value.content !== 'string'
-					? !partIs(value.content, 'literal.string.escape')
-					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return literal_character$145(value);
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return literal_character$150(value);
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return literal_character$147(value);
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return literal_character$149(value);
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return literal_character$148(value);
-			return unbuilt('expression.range.exclusive.end', value);
-		case 'float':
-		case 'literal.number.float':
-			return literal_number_float$162(value);
-		case 'integer':
-		case 'literal.number.integer':
-			return literal_number_integer$141(value);
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$143(value);
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$142(value);
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$144(value);
-		case 'string':
-		case 'literal.string':
-			return literal_string$329(value);
-		case 'bytes':
-		case 'literal.string.bytes':
-			return literal_string_bytes$329(value);
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return literal_string_bytes_raw$330(value);
-		case 'c':
-		case 'literal.string.c':
-			return literal_string_c$329(value);
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return literal_string_c_raw$330(value);
-		case 'string.raw':
-		case 'literal.string.raw':
-			return literal_string_raw$330(value);
-		case 'block':
-		case 'statement.block':
-			return statement_block$310(value);
-		case 'async':
-		case 'statement.block.async':
-			return statement_block_async$307(value);
-		case 'const':
-		case 'statement.block.const':
-			return statement_block_const$297(value);
-		case 'generator':
-		case 'statement.block.generator':
-			return statement_block_generator$308(value);
-		case 'try':
-		case 'statement.block.try':
-			return statement_block_try$309(value);
-		case 'unsafe':
-		case 'statement.block.unsafe':
-			return statement_block_unsafe$306(value);
-		case 'break':
-		case 'statement.break':
-			return statement_break$301(value);
-		case 'continue':
-		case 'statement.continue':
-			return statement_continue$302(value);
-		case 'if':
-		case 'statement.if':
-			return statement_if$284(value);
-		case 'loop':
-		case 'statement.loop':
-			return statement_loop$295(value);
-		case 'for_each':
-		case 'statement.loop.for_each':
-			return statement_loop_for_each$296(value);
-		case 'while':
-		case 'statement.loop.while':
-			return statement_loop_while$294(value);
-		case 'match':
-		case 'statement.match':
-			return unbuilt('expression.range.exclusive.end', value);
-		case 'return':
-		case 'statement.return':
-			return statement_return$271(value);
-		default:
-			return unbuilt('expression.range.exclusive.end', value);
-	}
-};
-type expression_range_exclusive$390_start$Item =
-	| '()'
-	| 'false'
-	| 'self'
-	| 'true'
-	| Text<RustMap, 'expression.unit'>
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'expression.assignment'>
-	| TailInput<RustMap, 'expression.assignment', 'assignment'>
-	| RustMap['nodes']['expression.assignment']
-	| BuildInput<RustMap, 'expression.assignment.compound.add'>
-	| TailInput<RustMap, 'expression.assignment.compound.add', 'compound.add'>
-	| RustMap['nodes']['expression.assignment.compound.add']
-	| BuildInput<RustMap, 'expression.assignment.compound.bitwise_and'>
-	| TailInput<RustMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>
-	| RustMap['nodes']['expression.assignment.compound.bitwise_and']
-	| BuildInput<RustMap, 'expression.assignment.compound.bitwise_or'>
-	| TailInput<RustMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>
-	| RustMap['nodes']['expression.assignment.compound.bitwise_or']
-	| BuildInput<RustMap, 'expression.assignment.compound.bitwise_xor'>
-	| TailInput<RustMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>
-	| RustMap['nodes']['expression.assignment.compound.bitwise_xor']
-	| BuildInput<RustMap, 'expression.assignment.compound.divide'>
-	| TailInput<RustMap, 'expression.assignment.compound.divide', 'compound.divide'>
-	| RustMap['nodes']['expression.assignment.compound.divide']
-	| BuildInput<RustMap, 'expression.assignment.compound.modulo'>
-	| TailInput<RustMap, 'expression.assignment.compound.modulo', 'compound.modulo'>
-	| RustMap['nodes']['expression.assignment.compound.modulo']
-	| BuildInput<RustMap, 'expression.assignment.compound.multiply'>
-	| TailInput<RustMap, 'expression.assignment.compound.multiply', 'compound.multiply'>
-	| RustMap['nodes']['expression.assignment.compound.multiply']
-	| BuildInput<RustMap, 'expression.assignment.compound.shift_left'>
-	| TailInput<RustMap, 'expression.assignment.compound.shift_left', 'shift_left'>
-	| RustMap['nodes']['expression.assignment.compound.shift_left']
-	| BuildInput<RustMap, 'expression.assignment.compound.shift_right'>
-	| TailInput<RustMap, 'expression.assignment.compound.shift_right', 'shift_right'>
-	| RustMap['nodes']['expression.assignment.compound.shift_right']
-	| BuildInput<RustMap, 'expression.assignment.compound.subtract'>
-	| TailInput<RustMap, 'expression.assignment.compound.subtract', 'compound.subtract'>
-	| RustMap['nodes']['expression.assignment.compound.subtract']
-	| BuildInput<RustMap, 'expression.await'>
-	| TailInput<RustMap, 'expression.await', 'await'>
-	| RustMap['nodes']['expression.await']
-	| BuildInput<RustMap, 'expression.binary.arithmetic.add'>
-	| TailInput<RustMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>
-	| RustMap['nodes']['expression.binary.arithmetic.add']
-	| BuildInput<RustMap, 'expression.binary.arithmetic.divide'>
-	| TailInput<RustMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>
-	| RustMap['nodes']['expression.binary.arithmetic.divide']
-	| BuildInput<RustMap, 'expression.binary.arithmetic.modulo'>
-	| TailInput<RustMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>
-	| RustMap['nodes']['expression.binary.arithmetic.modulo']
-	| BuildInput<RustMap, 'expression.binary.arithmetic.multiply'>
-	| TailInput<RustMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>
-	| RustMap['nodes']['expression.binary.arithmetic.multiply']
-	| BuildInput<RustMap, 'expression.binary.arithmetic.subtract'>
-	| TailInput<RustMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>
-	| RustMap['nodes']['expression.binary.arithmetic.subtract']
-	| BuildInput<RustMap, 'expression.binary.bitwise.and'>
-	| TailInput<RustMap, 'expression.binary.bitwise.and', 'bitwise.and'>
-	| RustMap['nodes']['expression.binary.bitwise.and']
-	| BuildInput<RustMap, 'expression.binary.bitwise.or'>
-	| TailInput<RustMap, 'expression.binary.bitwise.or', 'bitwise.or'>
-	| RustMap['nodes']['expression.binary.bitwise.or']
-	| BuildInput<RustMap, 'expression.binary.bitwise.xor'>
-	| TailInput<RustMap, 'expression.binary.bitwise.xor', 'xor'>
-	| RustMap['nodes']['expression.binary.bitwise.xor']
-	| BuildInput<RustMap, 'expression.binary.comparison.equal'>
-	| TailInput<RustMap, 'expression.binary.comparison.equal', 'equal'>
-	| RustMap['nodes']['expression.binary.comparison.equal']
-	| BuildInput<RustMap, 'expression.binary.comparison.greater'>
-	| TailInput<RustMap, 'expression.binary.comparison.greater', 'greater'>
-	| RustMap['nodes']['expression.binary.comparison.greater']
-	| BuildInput<RustMap, 'expression.binary.comparison.greater_equal'>
-	| TailInput<RustMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>
-	| RustMap['nodes']['expression.binary.comparison.greater_equal']
-	| BuildInput<RustMap, 'expression.binary.comparison.less'>
-	| TailInput<RustMap, 'expression.binary.comparison.less', 'less'>
-	| RustMap['nodes']['expression.binary.comparison.less']
-	| BuildInput<RustMap, 'expression.binary.comparison.less_equal'>
-	| TailInput<RustMap, 'expression.binary.comparison.less_equal', 'less_equal'>
-	| RustMap['nodes']['expression.binary.comparison.less_equal']
-	| BuildInput<RustMap, 'expression.binary.comparison.not_equal'>
-	| TailInput<RustMap, 'expression.binary.comparison.not_equal', 'not_equal'>
-	| RustMap['nodes']['expression.binary.comparison.not_equal']
-	| BuildInput<RustMap, 'expression.binary.logical.and'>
-	| TailInput<RustMap, 'expression.binary.logical.and', 'logical.and'>
-	| RustMap['nodes']['expression.binary.logical.and']
-	| BuildInput<RustMap, 'expression.binary.logical.or'>
-	| TailInput<RustMap, 'expression.binary.logical.or', 'logical.or'>
-	| RustMap['nodes']['expression.binary.logical.or']
-	| BuildInput<RustMap, 'expression.binary.shift.left'>
-	| TailInput<RustMap, 'expression.binary.shift.left', 'left'>
-	| RustMap['nodes']['expression.binary.shift.left']
-	| BuildInput<RustMap, 'expression.binary.shift.right'>
-	| TailInput<RustMap, 'expression.binary.shift.right', 'right'>
-	| RustMap['nodes']['expression.binary.shift.right']
-	| BuildInput<RustMap, 'expression.call'>
-	| TailInput<RustMap, 'expression.call', 'call'>
-	| RustMap['nodes']['expression.call']
-	| BuildInput<RustMap, 'expression.call.macro'>
-	| TailInput<RustMap, 'expression.call.macro', 'macro'>
-	| RustMap['nodes']['expression.call.macro']
-	| BuildInput<RustMap, 'expression.call.member'>
-	| TailInput<RustMap, 'expression.call.member', 'call.member'>
-	| RustMap['nodes']['expression.call.member']
-	| BuildInput<RustMap, 'expression.call.qualified'>
-	| TailInput<RustMap, 'expression.call.qualified', 'call.qualified'>
-	| RustMap['nodes']['expression.call.qualified']
-	| BuildInput<RustMap, 'expression.cast.conversion'>
-	| TailInput<RustMap, 'expression.cast.conversion', 'conversion'>
-	| RustMap['nodes']['expression.cast.conversion']
-	| BuildInput<RustMap, 'expression.collection.list'>
-	| TailInput<RustMap, 'expression.collection.list', 'list'>
-	| RustMap['nodes']['expression.collection.list']
-	| BuildInput<RustMap, 'expression.collection.list.repeat'>
-	| TailInput<RustMap, 'expression.collection.list.repeat', 'repeat'>
-	| RustMap['nodes']['expression.collection.list.repeat']
-	| BuildInput<RustMap, 'expression.collection.struct'>
-	| TailInput<RustMap, 'expression.collection.struct', 'struct'>
-	| RustMap['nodes']['expression.collection.struct']
-	| BuildInput<RustMap, 'expression.collection.tuple'>
-	| TailInput<RustMap, 'expression.collection.tuple', 'tuple'>
-	| RustMap['nodes']['expression.collection.tuple']
-	| BuildInput<RustMap, 'expression.instantiation'>
-	| TailInput<RustMap, 'expression.instantiation', 'instantiation'>
-	| RustMap['nodes']['expression.instantiation']
-	| BuildInput<RustMap, 'expression.lambda'>
-	| TailInput<RustMap, 'expression.lambda', 'lambda'>
-	| RustMap['nodes']['expression.lambda']
-	| BuildInput<RustMap, 'expression.member'>
-	| RustMap['nodes']['expression.member']
-	| BuildInput<RustMap, 'expression.parenthesized'>
-	| TailInput<RustMap, 'expression.parenthesized', 'parenthesized'>
-	| RustMap['nodes']['expression.parenthesized']
-	| BuildInput<RustMap, 'expression.propagate'>
-	| TailInput<RustMap, 'expression.propagate', 'propagate'>
-	| RustMap['nodes']['expression.propagate']
-	| BuildInput<RustMap, 'expression.range.exclusive'>
-	| TailInput<RustMap, 'expression.range.exclusive', 'exclusive'>
-	| RustMap['nodes']['expression.range.exclusive']
-	| BuildInput<RustMap, 'expression.range.inclusive'>
-	| TailInput<RustMap, 'expression.range.inclusive', 'inclusive'>
-	| RustMap['nodes']['expression.range.inclusive']
-	| BuildInput<RustMap, 'expression.range.inclusive.legacy'>
-	| TailInput<RustMap, 'expression.range.inclusive.legacy', 'legacy'>
-	| RustMap['nodes']['expression.range.inclusive.legacy']
-	| BuildInput<RustMap, 'expression.reference'>
-	| TailInput<RustMap, 'expression.reference', 'reference'>
-	| RustMap['nodes']['expression.reference']
-	| BuildInput<RustMap, 'expression.subscript'>
-	| TailInput<RustMap, 'expression.subscript', 'subscript'>
-	| RustMap['nodes']['expression.subscript']
-	| BuildInput<RustMap, 'expression.unary.deref'>
-	| TailInput<RustMap, 'expression.unary.deref', 'deref'>
-	| RustMap['nodes']['expression.unary.deref']
-	| BuildInput<RustMap, 'expression.unary.negation'>
-	| TailInput<RustMap, 'expression.unary.negation', 'negation'>
-	| RustMap['nodes']['expression.unary.negation']
-	| BuildInput<RustMap, 'expression.unary.not'>
-	| TailInput<RustMap, 'expression.unary.not', 'not'>
-	| RustMap['nodes']['expression.unary.not']
-	| BuildInput<RustMap, 'expression.yield'>
-	| TailInput<RustMap, 'expression.yield', 'yield'>
-	| RustMap['nodes']['expression.yield']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['narrowings']['expression.range.exclusive']['start']['identifier.qualified']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw']
-	| BuildInput<RustMap, 'statement.block'>
-	| TailInput<RustMap, 'statement.block', 'block'>
-	| RustMap['nodes']['statement.block']
-	| BuildInput<RustMap, 'statement.block.async'>
-	| TailInput<RustMap, 'statement.block.async', 'async'>
-	| RustMap['nodes']['statement.block.async']
-	| BuildInput<RustMap, 'statement.block.const'>
-	| TailInput<RustMap, 'statement.block.const', 'const'>
-	| RustMap['nodes']['statement.block.const']
-	| BuildInput<RustMap, 'statement.block.generator'>
-	| TailInput<RustMap, 'statement.block.generator', 'generator'>
-	| RustMap['nodes']['statement.block.generator']
-	| BuildInput<RustMap, 'statement.block.try'>
-	| TailInput<RustMap, 'statement.block.try', 'try'>
-	| RustMap['nodes']['statement.block.try']
-	| BuildInput<RustMap, 'statement.block.unsafe'>
-	| TailInput<RustMap, 'statement.block.unsafe', 'unsafe'>
-	| RustMap['nodes']['statement.block.unsafe']
-	| BuildInput<RustMap, 'statement.break'>
-	| TailInput<RustMap, 'statement.break', 'break'>
-	| RustMap['nodes']['statement.break']
-	| BuildInput<RustMap, 'statement.continue'>
-	| TailInput<RustMap, 'statement.continue', 'continue'>
-	| RustMap['nodes']['statement.continue']
-	| BuildInput<RustMap, 'statement.if'>
-	| TailInput<RustMap, 'statement.if', 'if'>
-	| RustMap['nodes']['statement.if']
-	| BuildInput<RustMap, 'statement.loop'>
-	| TailInput<RustMap, 'statement.loop', 'loop'>
-	| RustMap['nodes']['statement.loop']
-	| BuildInput<RustMap, 'statement.loop.for_each'>
-	| TailInput<RustMap, 'statement.loop.for_each', 'for_each'>
-	| RustMap['nodes']['statement.loop.for_each']
-	| BuildInput<RustMap, 'statement.loop.while'>
-	| TailInput<RustMap, 'statement.loop.while', 'while'>
-	| RustMap['nodes']['statement.loop.while']
-	| BuildInput<RustMap, 'statement.match'>
-	| TailInput<RustMap, 'statement.match', 'match'>
-	| RustMap['nodes']['statement.match']
-	| BuildInput<RustMap, 'statement.return'>
-	| TailInput<RustMap, 'statement.return', 'return'>
-	| RustMap['nodes']['statement.return'];
-const expression_range_exclusive$390_start = (value: expression_range_exclusive$390_start$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '()':
-				return 278;
-			case 'self':
-				return 129;
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
-		}
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$141({ $path: 'literal.number.integer', $value: value });
-		}
-		return literal_number_float$162({ $path: 'literal.number.float', $value: value });
-	}
-	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$119({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value });
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
-					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
-				]
-			)
-		)
-			return value;
-		return unseated('expression.range.exclusive.start', value);
-	}
-	switch (value.$path) {
-		case 'assignment':
-		case 'expression.assignment':
-			return expression_assignment$268(value);
-		case 'compound.add':
-		case 'expression.assignment.compound.add':
-			return expression_assignment_compound_add$269(value);
-		case 'bitwise_and':
-		case 'expression.assignment.compound.bitwise_and':
-			return expression_assignment_compound_bitwise_and$269(value);
-		case 'bitwise_or':
-		case 'expression.assignment.compound.bitwise_or':
-			return expression_assignment_compound_bitwise_or$269(value);
-		case 'bitwise_xor':
-		case 'expression.assignment.compound.bitwise_xor':
-			return expression_assignment_compound_bitwise_xor$269(value);
-		case 'compound.divide':
-		case 'expression.assignment.compound.divide':
-			return expression_assignment_compound_divide$269(value);
-		case 'compound.modulo':
-		case 'expression.assignment.compound.modulo':
-			return expression_assignment_compound_modulo$269(value);
-		case 'compound.multiply':
-		case 'expression.assignment.compound.multiply':
-			return expression_assignment_compound_multiply$269(value);
-		case 'shift_left':
-		case 'expression.assignment.compound.shift_left':
-			return expression_assignment_compound_shift_left$269(value);
-		case 'shift_right':
-		case 'expression.assignment.compound.shift_right':
-			return expression_assignment_compound_shift_right$269(value);
-		case 'compound.subtract':
-		case 'expression.assignment.compound.subtract':
-			return expression_assignment_compound_subtract$269(value);
-		case 'await':
-		case 'expression.await':
-			return expression_await$304(value);
-		case 'arithmetic.add':
-		case 'expression.binary.arithmetic.add':
-			return expression_binary_arithmetic_add$267(value);
-		case 'arithmetic.divide':
-		case 'expression.binary.arithmetic.divide':
-			return expression_binary_arithmetic_divide$267(value);
-		case 'arithmetic.modulo':
-		case 'expression.binary.arithmetic.modulo':
-			return expression_binary_arithmetic_modulo$267(value);
-		case 'arithmetic.multiply':
-		case 'expression.binary.arithmetic.multiply':
-			return expression_binary_arithmetic_multiply$267(value);
-		case 'arithmetic.subtract':
-		case 'expression.binary.arithmetic.subtract':
-			return expression_binary_arithmetic_subtract$267(value);
-		case 'bitwise.and':
-		case 'expression.binary.bitwise.and':
-			return expression_binary_bitwise_and$267(value);
-		case 'bitwise.or':
-		case 'expression.binary.bitwise.or':
-			return expression_binary_bitwise_or$267(value);
-		case 'xor':
-		case 'expression.binary.bitwise.xor':
-			return expression_binary_bitwise_xor$267(value);
-		case 'equal':
-		case 'expression.binary.comparison.equal':
-			return expression_binary_comparison_equal$267(value);
-		case 'greater':
-		case 'expression.binary.comparison.greater':
-			return expression_binary_comparison_greater$267(value);
-		case 'greater_equal':
-		case 'expression.binary.comparison.greater_equal':
-			return expression_binary_comparison_greater_equal$267(value);
-		case 'less':
-		case 'expression.binary.comparison.less':
-			return expression_binary_comparison_less$267(value);
-		case 'less_equal':
-		case 'expression.binary.comparison.less_equal':
-			return expression_binary_comparison_less_equal$267(value);
-		case 'not_equal':
-		case 'expression.binary.comparison.not_equal':
-			return expression_binary_comparison_not_equal$267(value);
-		case 'logical.and':
-		case 'expression.binary.logical.and':
-			return expression_binary_logical_and$267(value);
-		case 'logical.or':
-		case 'expression.binary.logical.or':
-			return expression_binary_logical_or$267(value);
-		case 'left':
-		case 'expression.binary.shift.left':
-			return expression_binary_shift_left$267(value);
-		case 'right':
-		case 'expression.binary.shift.right':
-			return expression_binary_shift_right$267(value);
-		case 'call':
-		case 'expression.call':
-			return unbuilt('expression.range.exclusive.start', value);
-		case 'macro':
-		case 'expression.call.macro':
-			return expression_call_macro$256(value);
-		case 'call.member':
-		case 'expression.call.member':
-			return unbuilt('expression.range.exclusive.start', value);
-		case 'call.qualified':
-		case 'expression.call.qualified':
-			return unbuilt('expression.range.exclusive.start', value);
-		case 'conversion':
-		case 'expression.cast.conversion':
-			return expression_cast_conversion$270(value);
-		case 'list':
-		case 'expression.collection.list':
-			return expression_collection_list$441(value);
-		case 'repeat':
-		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
-		case 'struct':
-		case 'expression.collection.struct':
-			return expression_collection_struct$279(value);
-		case 'tuple':
-		case 'expression.collection.tuple':
-			return expression_collection_tuple$277(value);
-		case 'instantiation':
-		case 'expression.instantiation':
-			return expression_instantiation$242(value);
-		case 'lambda':
-		case 'expression.lambda':
-			if (
-				(listed(value.parameters)
-					? value.parameters.every(
-							(item) => typeof item !== 'string' || /^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
-						)
-					: typeof value.parameters !== 'string' ||
-						/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.parameters)) &&
-				(typeof value.body !== 'string' ||
-					['()', '_', 'self'].includes(value.body) ||
-					/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.body)) &&
-				(value.statements ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						['()', ';', 'self'].includes(item) ||
-						/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
-				) &&
-				(typeof value.trailingExpression !== 'string' ||
-					['()', 'self'].includes(value.trailingExpression) ||
-					/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.trailingExpression)) &&
-				value.parameters !== undefined &&
-				value.returnType === undefined
-			)
-				return expression_lambda$374(value);
-			return expression_lambda$373(value);
-		case 'expression.member':
-			return expression_member$305(value);
-		case 'parenthesized':
-		case 'expression.parenthesized':
-			return expression_parenthesized$276(value);
-		case 'propagate':
-		case 'expression.propagate':
-			return expression_propagate$265(value);
-		case 'exclusive':
-		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
-		case 'inclusive':
-		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
-		case 'legacy':
-		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
-		case 'reference':
-		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
-				return expression_reference$377(value);
-			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
-				value.argument !== undefined
-			)
-				return expression_reference$376(value);
-			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
-				value.argument !== undefined
-			)
-				return expression_reference$375(value);
-			return expression_reference$378(value);
-		case 'subscript':
-		case 'expression.subscript':
-			return expression_subscript$303(value);
-		case 'deref':
-		case 'expression.unary.deref':
-			return expression_unary_deref$264(value);
-		case 'negation':
-		case 'expression.unary.negation':
-			return expression_unary_negation$264(value);
-		case 'not':
-		case 'expression.unary.not':
-			return expression_unary_not$264(value);
-		case 'yield':
-		case 'expression.yield':
-			return expression_yield$272(value);
-		case 'identifier':
-			return identifier$1(value);
-		case 'identifier.qualified':
-			return identifier_qualified$260(value);
-		case 'false':
-		case 'literal.boolean.false':
-			return literal_boolean_false$120(value);
-		case 'true':
-		case 'literal.boolean.true':
-			return literal_boolean_true$119(value);
-		case 'character':
-		case 'literal.character':
-			if (
-				(typeof value.content !== 'string'
-					? !partIs(value.content, 'literal.string.escape')
-					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return literal_character$145(value);
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return literal_character$150(value);
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return literal_character$147(value);
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return literal_character$149(value);
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return literal_character$148(value);
-			return unbuilt('expression.range.exclusive.start', value);
-		case 'float':
-		case 'literal.number.float':
-			return literal_number_float$162(value);
-		case 'integer':
-		case 'literal.number.integer':
-			return literal_number_integer$141(value);
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$143(value);
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$142(value);
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$144(value);
-		case 'string':
-		case 'literal.string':
-			return literal_string$329(value);
-		case 'bytes':
-		case 'literal.string.bytes':
-			return literal_string_bytes$329(value);
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return literal_string_bytes_raw$330(value);
-		case 'c':
-		case 'literal.string.c':
-			return literal_string_c$329(value);
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return literal_string_c_raw$330(value);
-		case 'string.raw':
-		case 'literal.string.raw':
-			return literal_string_raw$330(value);
-		case 'block':
-		case 'statement.block':
-			return statement_block$310(value);
-		case 'async':
-		case 'statement.block.async':
-			return statement_block_async$307(value);
-		case 'const':
-		case 'statement.block.const':
-			return statement_block_const$297(value);
-		case 'generator':
-		case 'statement.block.generator':
-			return statement_block_generator$308(value);
-		case 'try':
-		case 'statement.block.try':
-			return statement_block_try$309(value);
-		case 'unsafe':
-		case 'statement.block.unsafe':
-			return statement_block_unsafe$306(value);
-		case 'break':
-		case 'statement.break':
-			return statement_break$301(value);
-		case 'continue':
-		case 'statement.continue':
-			return statement_continue$302(value);
-		case 'if':
-		case 'statement.if':
-			return statement_if$284(value);
-		case 'loop':
-		case 'statement.loop':
-			return statement_loop$295(value);
-		case 'for_each':
-		case 'statement.loop.for_each':
-			return statement_loop_for_each$296(value);
-		case 'while':
-		case 'statement.loop.while':
-			return statement_loop_while$294(value);
-		case 'match':
-		case 'statement.match':
-			return unbuilt('expression.range.exclusive.start', value);
-		case 'return':
-		case 'statement.return':
-			return statement_return$271(value);
-		default:
-			return unbuilt('expression.range.exclusive.start', value);
-	}
-};
-type expression_range_exclusive$391_start$Item =
-	| '()'
-	| 'false'
-	| 'self'
-	| 'true'
-	| Text<RustMap, 'expression.unit'>
-	| Text<RustMap, 'identifier'>
-	| Text<RustMap, 'identifier.receiver'>
-	| Text<RustMap, 'literal.character'>
-	| Text<RustMap, 'literal.number.float'>
-	| false
-	| number
-	| true
-	| BuildInput<RustMap, 'expression.assignment'>
-	| TailInput<RustMap, 'expression.assignment', 'assignment'>
-	| RustMap['nodes']['expression.assignment']
-	| BuildInput<RustMap, 'expression.assignment.compound.add'>
-	| TailInput<RustMap, 'expression.assignment.compound.add', 'compound.add'>
-	| RustMap['nodes']['expression.assignment.compound.add']
-	| BuildInput<RustMap, 'expression.assignment.compound.bitwise_and'>
-	| TailInput<RustMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>
-	| RustMap['nodes']['expression.assignment.compound.bitwise_and']
-	| BuildInput<RustMap, 'expression.assignment.compound.bitwise_or'>
-	| TailInput<RustMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>
-	| RustMap['nodes']['expression.assignment.compound.bitwise_or']
-	| BuildInput<RustMap, 'expression.assignment.compound.bitwise_xor'>
-	| TailInput<RustMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>
-	| RustMap['nodes']['expression.assignment.compound.bitwise_xor']
-	| BuildInput<RustMap, 'expression.assignment.compound.divide'>
-	| TailInput<RustMap, 'expression.assignment.compound.divide', 'compound.divide'>
-	| RustMap['nodes']['expression.assignment.compound.divide']
-	| BuildInput<RustMap, 'expression.assignment.compound.modulo'>
-	| TailInput<RustMap, 'expression.assignment.compound.modulo', 'compound.modulo'>
-	| RustMap['nodes']['expression.assignment.compound.modulo']
-	| BuildInput<RustMap, 'expression.assignment.compound.multiply'>
-	| TailInput<RustMap, 'expression.assignment.compound.multiply', 'compound.multiply'>
-	| RustMap['nodes']['expression.assignment.compound.multiply']
-	| BuildInput<RustMap, 'expression.assignment.compound.shift_left'>
-	| TailInput<RustMap, 'expression.assignment.compound.shift_left', 'shift_left'>
-	| RustMap['nodes']['expression.assignment.compound.shift_left']
-	| BuildInput<RustMap, 'expression.assignment.compound.shift_right'>
-	| TailInput<RustMap, 'expression.assignment.compound.shift_right', 'shift_right'>
-	| RustMap['nodes']['expression.assignment.compound.shift_right']
-	| BuildInput<RustMap, 'expression.assignment.compound.subtract'>
-	| TailInput<RustMap, 'expression.assignment.compound.subtract', 'compound.subtract'>
-	| RustMap['nodes']['expression.assignment.compound.subtract']
-	| BuildInput<RustMap, 'expression.await'>
-	| TailInput<RustMap, 'expression.await', 'await'>
-	| RustMap['nodes']['expression.await']
-	| BuildInput<RustMap, 'expression.binary.arithmetic.add'>
-	| TailInput<RustMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>
-	| RustMap['nodes']['expression.binary.arithmetic.add']
-	| BuildInput<RustMap, 'expression.binary.arithmetic.divide'>
-	| TailInput<RustMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>
-	| RustMap['nodes']['expression.binary.arithmetic.divide']
-	| BuildInput<RustMap, 'expression.binary.arithmetic.modulo'>
-	| TailInput<RustMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>
-	| RustMap['nodes']['expression.binary.arithmetic.modulo']
-	| BuildInput<RustMap, 'expression.binary.arithmetic.multiply'>
-	| TailInput<RustMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>
-	| RustMap['nodes']['expression.binary.arithmetic.multiply']
-	| BuildInput<RustMap, 'expression.binary.arithmetic.subtract'>
-	| TailInput<RustMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>
-	| RustMap['nodes']['expression.binary.arithmetic.subtract']
-	| BuildInput<RustMap, 'expression.binary.bitwise.and'>
-	| TailInput<RustMap, 'expression.binary.bitwise.and', 'bitwise.and'>
-	| RustMap['nodes']['expression.binary.bitwise.and']
-	| BuildInput<RustMap, 'expression.binary.bitwise.or'>
-	| TailInput<RustMap, 'expression.binary.bitwise.or', 'bitwise.or'>
-	| RustMap['nodes']['expression.binary.bitwise.or']
-	| BuildInput<RustMap, 'expression.binary.bitwise.xor'>
-	| TailInput<RustMap, 'expression.binary.bitwise.xor', 'xor'>
-	| RustMap['nodes']['expression.binary.bitwise.xor']
-	| BuildInput<RustMap, 'expression.binary.comparison.equal'>
-	| TailInput<RustMap, 'expression.binary.comparison.equal', 'equal'>
-	| RustMap['nodes']['expression.binary.comparison.equal']
-	| BuildInput<RustMap, 'expression.binary.comparison.greater'>
-	| TailInput<RustMap, 'expression.binary.comparison.greater', 'greater'>
-	| RustMap['nodes']['expression.binary.comparison.greater']
-	| BuildInput<RustMap, 'expression.binary.comparison.greater_equal'>
-	| TailInput<RustMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>
-	| RustMap['nodes']['expression.binary.comparison.greater_equal']
-	| BuildInput<RustMap, 'expression.binary.comparison.less'>
-	| TailInput<RustMap, 'expression.binary.comparison.less', 'less'>
-	| RustMap['nodes']['expression.binary.comparison.less']
-	| BuildInput<RustMap, 'expression.binary.comparison.less_equal'>
-	| TailInput<RustMap, 'expression.binary.comparison.less_equal', 'less_equal'>
-	| RustMap['nodes']['expression.binary.comparison.less_equal']
-	| BuildInput<RustMap, 'expression.binary.comparison.not_equal'>
-	| TailInput<RustMap, 'expression.binary.comparison.not_equal', 'not_equal'>
-	| RustMap['nodes']['expression.binary.comparison.not_equal']
-	| BuildInput<RustMap, 'expression.binary.logical.and'>
-	| TailInput<RustMap, 'expression.binary.logical.and', 'logical.and'>
-	| RustMap['nodes']['expression.binary.logical.and']
-	| BuildInput<RustMap, 'expression.binary.logical.or'>
-	| TailInput<RustMap, 'expression.binary.logical.or', 'logical.or'>
-	| RustMap['nodes']['expression.binary.logical.or']
-	| BuildInput<RustMap, 'expression.binary.shift.left'>
-	| TailInput<RustMap, 'expression.binary.shift.left', 'left'>
-	| RustMap['nodes']['expression.binary.shift.left']
-	| BuildInput<RustMap, 'expression.binary.shift.right'>
-	| TailInput<RustMap, 'expression.binary.shift.right', 'right'>
-	| RustMap['nodes']['expression.binary.shift.right']
-	| BuildInput<RustMap, 'expression.call'>
-	| TailInput<RustMap, 'expression.call', 'call'>
-	| RustMap['nodes']['expression.call']
-	| BuildInput<RustMap, 'expression.call.macro'>
-	| TailInput<RustMap, 'expression.call.macro', 'macro'>
-	| RustMap['nodes']['expression.call.macro']
-	| BuildInput<RustMap, 'expression.call.member'>
-	| TailInput<RustMap, 'expression.call.member', 'call.member'>
-	| RustMap['nodes']['expression.call.member']
-	| BuildInput<RustMap, 'expression.call.qualified'>
-	| TailInput<RustMap, 'expression.call.qualified', 'call.qualified'>
-	| RustMap['nodes']['expression.call.qualified']
-	| BuildInput<RustMap, 'expression.cast.conversion'>
-	| TailInput<RustMap, 'expression.cast.conversion', 'conversion'>
-	| RustMap['nodes']['expression.cast.conversion']
-	| BuildInput<RustMap, 'expression.collection.list'>
-	| TailInput<RustMap, 'expression.collection.list', 'list'>
-	| RustMap['nodes']['expression.collection.list']
-	| BuildInput<RustMap, 'expression.collection.list.repeat'>
-	| TailInput<RustMap, 'expression.collection.list.repeat', 'repeat'>
-	| RustMap['nodes']['expression.collection.list.repeat']
-	| BuildInput<RustMap, 'expression.collection.struct'>
-	| TailInput<RustMap, 'expression.collection.struct', 'struct'>
-	| RustMap['nodes']['expression.collection.struct']
-	| BuildInput<RustMap, 'expression.collection.tuple'>
-	| TailInput<RustMap, 'expression.collection.tuple', 'tuple'>
-	| RustMap['nodes']['expression.collection.tuple']
-	| BuildInput<RustMap, 'expression.instantiation'>
-	| TailInput<RustMap, 'expression.instantiation', 'instantiation'>
-	| RustMap['nodes']['expression.instantiation']
-	| BuildInput<RustMap, 'expression.lambda'>
-	| TailInput<RustMap, 'expression.lambda', 'lambda'>
-	| RustMap['nodes']['expression.lambda']
-	| BuildInput<RustMap, 'expression.member'>
-	| RustMap['nodes']['expression.member']
-	| BuildInput<RustMap, 'expression.parenthesized'>
-	| TailInput<RustMap, 'expression.parenthesized', 'parenthesized'>
-	| RustMap['nodes']['expression.parenthesized']
-	| BuildInput<RustMap, 'expression.propagate'>
-	| TailInput<RustMap, 'expression.propagate', 'propagate'>
-	| RustMap['nodes']['expression.propagate']
-	| BuildInput<RustMap, 'expression.range.exclusive'>
-	| TailInput<RustMap, 'expression.range.exclusive', 'exclusive'>
-	| RustMap['nodes']['expression.range.exclusive']
-	| BuildInput<RustMap, 'expression.range.inclusive'>
-	| TailInput<RustMap, 'expression.range.inclusive', 'inclusive'>
-	| RustMap['nodes']['expression.range.inclusive']
-	| BuildInput<RustMap, 'expression.range.inclusive.legacy'>
-	| TailInput<RustMap, 'expression.range.inclusive.legacy', 'legacy'>
-	| RustMap['nodes']['expression.range.inclusive.legacy']
-	| BuildInput<RustMap, 'expression.reference'>
-	| TailInput<RustMap, 'expression.reference', 'reference'>
-	| RustMap['nodes']['expression.reference']
-	| BuildInput<RustMap, 'expression.subscript'>
-	| TailInput<RustMap, 'expression.subscript', 'subscript'>
-	| RustMap['nodes']['expression.subscript']
-	| BuildInput<RustMap, 'expression.unary.deref'>
-	| TailInput<RustMap, 'expression.unary.deref', 'deref'>
-	| RustMap['nodes']['expression.unary.deref']
-	| BuildInput<RustMap, 'expression.unary.negation'>
-	| TailInput<RustMap, 'expression.unary.negation', 'negation'>
-	| RustMap['nodes']['expression.unary.negation']
-	| BuildInput<RustMap, 'expression.unary.not'>
-	| TailInput<RustMap, 'expression.unary.not', 'not'>
-	| RustMap['nodes']['expression.unary.not']
-	| BuildInput<RustMap, 'expression.yield'>
-	| TailInput<RustMap, 'expression.yield', 'yield'>
-	| RustMap['nodes']['expression.yield']
-	| BuildInput<RustMap, 'identifier'>
-	| RustMap['nodes']['identifier']
-	| BuildInput<RustMap, 'identifier.qualified'>
-	| RustMap['narrowings']['expression.range.exclusive']['start']['identifier.qualified']
-	| BuildInput<RustMap, 'literal.boolean.false'>
-	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
-	| BuildInput<RustMap, 'literal.boolean.true'>
-	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
-	| BuildInput<RustMap, 'literal.number.float'>
-	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
-	| BuildInput<RustMap, 'literal.number.integer'>
-	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
-	| BuildInput<RustMap, 'literal.number.integer.binary'>
-	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
-	| BuildInput<RustMap, 'literal.number.integer.hex'>
-	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
-	| BuildInput<RustMap, 'literal.number.integer.octal'>
-	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
-	| BuildInput<RustMap, 'literal.string'>
-	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
-	| BuildInput<RustMap, 'literal.string.bytes'>
-	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
-	| BuildInput<RustMap, 'literal.string.bytes.raw'>
-	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
-	| BuildInput<RustMap, 'literal.string.c'>
-	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
-	| BuildInput<RustMap, 'literal.string.c.raw'>
-	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
-	| BuildInput<RustMap, 'literal.string.raw'>
-	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw']
-	| BuildInput<RustMap, 'statement.block'>
-	| TailInput<RustMap, 'statement.block', 'block'>
-	| RustMap['nodes']['statement.block']
-	| BuildInput<RustMap, 'statement.block.async'>
-	| TailInput<RustMap, 'statement.block.async', 'async'>
-	| RustMap['nodes']['statement.block.async']
-	| BuildInput<RustMap, 'statement.block.const'>
-	| TailInput<RustMap, 'statement.block.const', 'const'>
-	| RustMap['nodes']['statement.block.const']
-	| BuildInput<RustMap, 'statement.block.generator'>
-	| TailInput<RustMap, 'statement.block.generator', 'generator'>
-	| RustMap['nodes']['statement.block.generator']
-	| BuildInput<RustMap, 'statement.block.try'>
-	| TailInput<RustMap, 'statement.block.try', 'try'>
-	| RustMap['nodes']['statement.block.try']
-	| BuildInput<RustMap, 'statement.block.unsafe'>
-	| TailInput<RustMap, 'statement.block.unsafe', 'unsafe'>
-	| RustMap['nodes']['statement.block.unsafe']
-	| BuildInput<RustMap, 'statement.break'>
-	| TailInput<RustMap, 'statement.break', 'break'>
-	| RustMap['nodes']['statement.break']
-	| BuildInput<RustMap, 'statement.continue'>
-	| TailInput<RustMap, 'statement.continue', 'continue'>
-	| RustMap['nodes']['statement.continue']
-	| BuildInput<RustMap, 'statement.if'>
-	| TailInput<RustMap, 'statement.if', 'if'>
-	| RustMap['nodes']['statement.if']
-	| BuildInput<RustMap, 'statement.loop'>
-	| TailInput<RustMap, 'statement.loop', 'loop'>
-	| RustMap['nodes']['statement.loop']
-	| BuildInput<RustMap, 'statement.loop.for_each'>
-	| TailInput<RustMap, 'statement.loop.for_each', 'for_each'>
-	| RustMap['nodes']['statement.loop.for_each']
-	| BuildInput<RustMap, 'statement.loop.while'>
-	| TailInput<RustMap, 'statement.loop.while', 'while'>
-	| RustMap['nodes']['statement.loop.while']
-	| BuildInput<RustMap, 'statement.match'>
-	| TailInput<RustMap, 'statement.match', 'match'>
-	| RustMap['nodes']['statement.match']
-	| BuildInput<RustMap, 'statement.return'>
-	| TailInput<RustMap, 'statement.return', 'return'>
-	| RustMap['nodes']['statement.return'];
-const expression_range_exclusive$391_start = (value: expression_range_exclusive$391_start$Item) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '()':
-				return 278;
-			case 'self':
-				return 129;
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
-		}
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return literal_number_integer$141({ $path: 'literal.number.integer', $value: value });
-		}
-		return literal_number_float$162({ $path: 'literal.number.float', $value: value });
-	}
-	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$119({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value });
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
-					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
-				]
-			)
-		)
-			return value;
-		return unseated('expression.range.exclusive.start', value);
-	}
-	switch (value.$path) {
-		case 'assignment':
-		case 'expression.assignment':
-			return expression_assignment$268(value);
-		case 'compound.add':
-		case 'expression.assignment.compound.add':
-			return expression_assignment_compound_add$269(value);
-		case 'bitwise_and':
-		case 'expression.assignment.compound.bitwise_and':
-			return expression_assignment_compound_bitwise_and$269(value);
-		case 'bitwise_or':
-		case 'expression.assignment.compound.bitwise_or':
-			return expression_assignment_compound_bitwise_or$269(value);
-		case 'bitwise_xor':
-		case 'expression.assignment.compound.bitwise_xor':
-			return expression_assignment_compound_bitwise_xor$269(value);
-		case 'compound.divide':
-		case 'expression.assignment.compound.divide':
-			return expression_assignment_compound_divide$269(value);
-		case 'compound.modulo':
-		case 'expression.assignment.compound.modulo':
-			return expression_assignment_compound_modulo$269(value);
-		case 'compound.multiply':
-		case 'expression.assignment.compound.multiply':
-			return expression_assignment_compound_multiply$269(value);
-		case 'shift_left':
-		case 'expression.assignment.compound.shift_left':
-			return expression_assignment_compound_shift_left$269(value);
-		case 'shift_right':
-		case 'expression.assignment.compound.shift_right':
-			return expression_assignment_compound_shift_right$269(value);
-		case 'compound.subtract':
-		case 'expression.assignment.compound.subtract':
-			return expression_assignment_compound_subtract$269(value);
-		case 'await':
-		case 'expression.await':
-			return expression_await$304(value);
-		case 'arithmetic.add':
-		case 'expression.binary.arithmetic.add':
-			return expression_binary_arithmetic_add$267(value);
-		case 'arithmetic.divide':
-		case 'expression.binary.arithmetic.divide':
-			return expression_binary_arithmetic_divide$267(value);
-		case 'arithmetic.modulo':
-		case 'expression.binary.arithmetic.modulo':
-			return expression_binary_arithmetic_modulo$267(value);
-		case 'arithmetic.multiply':
-		case 'expression.binary.arithmetic.multiply':
-			return expression_binary_arithmetic_multiply$267(value);
-		case 'arithmetic.subtract':
-		case 'expression.binary.arithmetic.subtract':
-			return expression_binary_arithmetic_subtract$267(value);
-		case 'bitwise.and':
-		case 'expression.binary.bitwise.and':
-			return expression_binary_bitwise_and$267(value);
-		case 'bitwise.or':
-		case 'expression.binary.bitwise.or':
-			return expression_binary_bitwise_or$267(value);
-		case 'xor':
-		case 'expression.binary.bitwise.xor':
-			return expression_binary_bitwise_xor$267(value);
-		case 'equal':
-		case 'expression.binary.comparison.equal':
-			return expression_binary_comparison_equal$267(value);
-		case 'greater':
-		case 'expression.binary.comparison.greater':
-			return expression_binary_comparison_greater$267(value);
-		case 'greater_equal':
-		case 'expression.binary.comparison.greater_equal':
-			return expression_binary_comparison_greater_equal$267(value);
-		case 'less':
-		case 'expression.binary.comparison.less':
-			return expression_binary_comparison_less$267(value);
-		case 'less_equal':
-		case 'expression.binary.comparison.less_equal':
-			return expression_binary_comparison_less_equal$267(value);
-		case 'not_equal':
-		case 'expression.binary.comparison.not_equal':
-			return expression_binary_comparison_not_equal$267(value);
-		case 'logical.and':
-		case 'expression.binary.logical.and':
-			return expression_binary_logical_and$267(value);
-		case 'logical.or':
-		case 'expression.binary.logical.or':
-			return expression_binary_logical_or$267(value);
-		case 'left':
-		case 'expression.binary.shift.left':
-			return expression_binary_shift_left$267(value);
-		case 'right':
-		case 'expression.binary.shift.right':
-			return expression_binary_shift_right$267(value);
-		case 'call':
-		case 'expression.call':
-			return unbuilt('expression.range.exclusive.start', value);
-		case 'macro':
-		case 'expression.call.macro':
-			return expression_call_macro$256(value);
-		case 'call.member':
-		case 'expression.call.member':
-			return unbuilt('expression.range.exclusive.start', value);
-		case 'call.qualified':
-		case 'expression.call.qualified':
-			return unbuilt('expression.range.exclusive.start', value);
-		case 'conversion':
-		case 'expression.cast.conversion':
-			return expression_cast_conversion$270(value);
-		case 'list':
-		case 'expression.collection.list':
-			return expression_collection_list$441(value);
-		case 'repeat':
-		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
-		case 'struct':
-		case 'expression.collection.struct':
-			return expression_collection_struct$279(value);
-		case 'tuple':
-		case 'expression.collection.tuple':
-			return expression_collection_tuple$277(value);
-		case 'instantiation':
-		case 'expression.instantiation':
-			return expression_instantiation$242(value);
-		case 'lambda':
-		case 'expression.lambda':
-			if (
-				(listed(value.parameters)
-					? value.parameters.every(
-							(item) => typeof item !== 'string' || /^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
-						)
-					: typeof value.parameters !== 'string' ||
-						/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.parameters)) &&
-				(typeof value.body !== 'string' ||
-					['()', '_', 'self'].includes(value.body) ||
-					/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.body)) &&
-				(value.statements ?? []).every(
-					(item) =>
-						typeof item !== 'string' ||
-						['()', ';', 'self'].includes(item) ||
-						/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
-				) &&
-				(typeof value.trailingExpression !== 'string' ||
-					['()', 'self'].includes(value.trailingExpression) ||
-					/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.trailingExpression)) &&
-				value.parameters !== undefined &&
-				value.returnType === undefined
-			)
-				return expression_lambda$374(value);
-			return expression_lambda$373(value);
-		case 'expression.member':
-			return expression_member$305(value);
-		case 'parenthesized':
-		case 'expression.parenthesized':
-			return expression_parenthesized$276(value);
-		case 'propagate':
-		case 'expression.propagate':
-			return expression_propagate$265(value);
-		case 'exclusive':
-		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
-		case 'inclusive':
-		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
-		case 'legacy':
-		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
-		case 'reference':
-		case 'expression.reference':
-			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
-				return expression_reference$377(value);
-			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				(value.$flags ?? []).includes('writable') &&
-				value.argument !== undefined
-			)
-				return expression_reference$376(value);
-			if (
-				!(value.$flags ?? []).includes('exclusive') &&
-				(value.$flags ?? []).includes('raw') &&
-				!(value.$flags ?? []).includes('writable') &&
-				value.argument !== undefined
-			)
-				return expression_reference$375(value);
-			return expression_reference$378(value);
-		case 'subscript':
-		case 'expression.subscript':
-			return expression_subscript$303(value);
-		case 'deref':
-		case 'expression.unary.deref':
-			return expression_unary_deref$264(value);
-		case 'negation':
-		case 'expression.unary.negation':
-			return expression_unary_negation$264(value);
-		case 'not':
-		case 'expression.unary.not':
-			return expression_unary_not$264(value);
-		case 'yield':
-		case 'expression.yield':
-			return expression_yield$272(value);
-		case 'identifier':
-			return identifier$1(value);
-		case 'identifier.qualified':
-			return identifier_qualified$260(value);
-		case 'false':
-		case 'literal.boolean.false':
-			return literal_boolean_false$120(value);
-		case 'true':
-		case 'literal.boolean.true':
-			return literal_boolean_true$119(value);
-		case 'character':
-		case 'literal.character':
-			if (
-				(typeof value.content !== 'string'
-					? !partIs(value.content, 'literal.string.escape')
-					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
-				value.content !== undefined
-			)
-				return literal_character$145(value);
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return literal_character$150(value);
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return literal_character$147(value);
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return literal_character$149(value);
-			if (
-				partIs(value.content, 'literal.string.escape') &&
-				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
-				value.content !== undefined
-			)
-				return literal_character$148(value);
-			return unbuilt('expression.range.exclusive.start', value);
-		case 'float':
-		case 'literal.number.float':
-			return literal_number_float$162(value);
-		case 'integer':
-		case 'literal.number.integer':
-			return literal_number_integer$141(value);
-		case 'binary':
-		case 'literal.number.integer.binary':
-			return literal_number_integer_binary$143(value);
-		case 'hex':
-		case 'literal.number.integer.hex':
-			return literal_number_integer_hex$142(value);
-		case 'octal':
-		case 'literal.number.integer.octal':
-			return literal_number_integer_octal$144(value);
-		case 'string':
-		case 'literal.string':
-			return literal_string$329(value);
-		case 'bytes':
-		case 'literal.string.bytes':
-			return literal_string_bytes$329(value);
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return literal_string_bytes_raw$330(value);
-		case 'c':
-		case 'literal.string.c':
-			return literal_string_c$329(value);
-		case 'c.raw':
-		case 'literal.string.c.raw':
-			return literal_string_c_raw$330(value);
-		case 'string.raw':
-		case 'literal.string.raw':
-			return literal_string_raw$330(value);
-		case 'block':
-		case 'statement.block':
-			return statement_block$310(value);
-		case 'async':
-		case 'statement.block.async':
-			return statement_block_async$307(value);
-		case 'const':
-		case 'statement.block.const':
-			return statement_block_const$297(value);
-		case 'generator':
-		case 'statement.block.generator':
-			return statement_block_generator$308(value);
-		case 'try':
-		case 'statement.block.try':
-			return statement_block_try$309(value);
-		case 'unsafe':
-		case 'statement.block.unsafe':
-			return statement_block_unsafe$306(value);
-		case 'break':
-		case 'statement.break':
-			return statement_break$301(value);
-		case 'continue':
-		case 'statement.continue':
-			return statement_continue$302(value);
-		case 'if':
-		case 'statement.if':
-			return statement_if$284(value);
-		case 'loop':
-		case 'statement.loop':
-			return statement_loop$295(value);
-		case 'for_each':
-		case 'statement.loop.for_each':
-			return statement_loop_for_each$296(value);
-		case 'while':
-		case 'statement.loop.while':
-			return statement_loop_while$294(value);
-		case 'match':
-		case 'statement.match':
-			return unbuilt('expression.range.exclusive.start', value);
-		case 'return':
-		case 'statement.return':
-			return statement_return$271(value);
-		default:
-			return unbuilt('expression.range.exclusive.start', value);
 	}
 };
 type expression_range_exclusive$392_end$Item =
@@ -71554,8 +69884,8 @@ const expression_range_exclusive$392_end = (value: expression_range_exclusive$39
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -71670,10 +70000,10 @@ const expression_range_exclusive$392_end = (value: expression_range_exclusive$39
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -71719,16 +70049,16 @@ const expression_range_exclusive$392_end = (value: expression_range_exclusive$39
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -71886,7 +70216,1867 @@ const expression_range_exclusive$392_end = (value: expression_range_exclusive$39
 			return unbuilt('expression.range.exclusive.end', value);
 	}
 };
-type expression_range_inclusive$390_end$Item =
+type expression_range_exclusive$392_start$Item =
+	| '()'
+	| 'false'
+	| 'self'
+	| 'true'
+	| Text<RustMap, 'expression.unit'>
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'expression.assignment'>
+	| TailInput<RustMap, 'expression.assignment', 'assignment'>
+	| RustMap['nodes']['expression.assignment']
+	| BuildInput<RustMap, 'expression.assignment.compound.add'>
+	| TailInput<RustMap, 'expression.assignment.compound.add', 'compound.add'>
+	| RustMap['nodes']['expression.assignment.compound.add']
+	| BuildInput<RustMap, 'expression.assignment.compound.bitwise_and'>
+	| TailInput<RustMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>
+	| RustMap['nodes']['expression.assignment.compound.bitwise_and']
+	| BuildInput<RustMap, 'expression.assignment.compound.bitwise_or'>
+	| TailInput<RustMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>
+	| RustMap['nodes']['expression.assignment.compound.bitwise_or']
+	| BuildInput<RustMap, 'expression.assignment.compound.bitwise_xor'>
+	| TailInput<RustMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>
+	| RustMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| BuildInput<RustMap, 'expression.assignment.compound.divide'>
+	| TailInput<RustMap, 'expression.assignment.compound.divide', 'compound.divide'>
+	| RustMap['nodes']['expression.assignment.compound.divide']
+	| BuildInput<RustMap, 'expression.assignment.compound.modulo'>
+	| TailInput<RustMap, 'expression.assignment.compound.modulo', 'compound.modulo'>
+	| RustMap['nodes']['expression.assignment.compound.modulo']
+	| BuildInput<RustMap, 'expression.assignment.compound.multiply'>
+	| TailInput<RustMap, 'expression.assignment.compound.multiply', 'compound.multiply'>
+	| RustMap['nodes']['expression.assignment.compound.multiply']
+	| BuildInput<RustMap, 'expression.assignment.compound.shift_left'>
+	| TailInput<RustMap, 'expression.assignment.compound.shift_left', 'shift_left'>
+	| RustMap['nodes']['expression.assignment.compound.shift_left']
+	| BuildInput<RustMap, 'expression.assignment.compound.shift_right'>
+	| TailInput<RustMap, 'expression.assignment.compound.shift_right', 'shift_right'>
+	| RustMap['nodes']['expression.assignment.compound.shift_right']
+	| BuildInput<RustMap, 'expression.assignment.compound.subtract'>
+	| TailInput<RustMap, 'expression.assignment.compound.subtract', 'compound.subtract'>
+	| RustMap['nodes']['expression.assignment.compound.subtract']
+	| BuildInput<RustMap, 'expression.await'>
+	| TailInput<RustMap, 'expression.await', 'await'>
+	| RustMap['nodes']['expression.await']
+	| BuildInput<RustMap, 'expression.binary.arithmetic.add'>
+	| TailInput<RustMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>
+	| RustMap['nodes']['expression.binary.arithmetic.add']
+	| BuildInput<RustMap, 'expression.binary.arithmetic.divide'>
+	| TailInput<RustMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>
+	| RustMap['nodes']['expression.binary.arithmetic.divide']
+	| BuildInput<RustMap, 'expression.binary.arithmetic.modulo'>
+	| TailInput<RustMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>
+	| RustMap['nodes']['expression.binary.arithmetic.modulo']
+	| BuildInput<RustMap, 'expression.binary.arithmetic.multiply'>
+	| TailInput<RustMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>
+	| RustMap['nodes']['expression.binary.arithmetic.multiply']
+	| BuildInput<RustMap, 'expression.binary.arithmetic.subtract'>
+	| TailInput<RustMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>
+	| RustMap['nodes']['expression.binary.arithmetic.subtract']
+	| BuildInput<RustMap, 'expression.binary.bitwise.and'>
+	| TailInput<RustMap, 'expression.binary.bitwise.and', 'bitwise.and'>
+	| RustMap['nodes']['expression.binary.bitwise.and']
+	| BuildInput<RustMap, 'expression.binary.bitwise.or'>
+	| TailInput<RustMap, 'expression.binary.bitwise.or', 'bitwise.or'>
+	| RustMap['nodes']['expression.binary.bitwise.or']
+	| BuildInput<RustMap, 'expression.binary.bitwise.xor'>
+	| TailInput<RustMap, 'expression.binary.bitwise.xor', 'xor'>
+	| RustMap['nodes']['expression.binary.bitwise.xor']
+	| BuildInput<RustMap, 'expression.binary.comparison.equal'>
+	| TailInput<RustMap, 'expression.binary.comparison.equal', 'equal'>
+	| RustMap['nodes']['expression.binary.comparison.equal']
+	| BuildInput<RustMap, 'expression.binary.comparison.greater'>
+	| TailInput<RustMap, 'expression.binary.comparison.greater', 'greater'>
+	| RustMap['nodes']['expression.binary.comparison.greater']
+	| BuildInput<RustMap, 'expression.binary.comparison.greater_equal'>
+	| TailInput<RustMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>
+	| RustMap['nodes']['expression.binary.comparison.greater_equal']
+	| BuildInput<RustMap, 'expression.binary.comparison.less'>
+	| TailInput<RustMap, 'expression.binary.comparison.less', 'less'>
+	| RustMap['nodes']['expression.binary.comparison.less']
+	| BuildInput<RustMap, 'expression.binary.comparison.less_equal'>
+	| TailInput<RustMap, 'expression.binary.comparison.less_equal', 'less_equal'>
+	| RustMap['nodes']['expression.binary.comparison.less_equal']
+	| BuildInput<RustMap, 'expression.binary.comparison.not_equal'>
+	| TailInput<RustMap, 'expression.binary.comparison.not_equal', 'not_equal'>
+	| RustMap['nodes']['expression.binary.comparison.not_equal']
+	| BuildInput<RustMap, 'expression.binary.logical.and'>
+	| TailInput<RustMap, 'expression.binary.logical.and', 'logical.and'>
+	| RustMap['nodes']['expression.binary.logical.and']
+	| BuildInput<RustMap, 'expression.binary.logical.or'>
+	| TailInput<RustMap, 'expression.binary.logical.or', 'logical.or'>
+	| RustMap['nodes']['expression.binary.logical.or']
+	| BuildInput<RustMap, 'expression.binary.shift.left'>
+	| TailInput<RustMap, 'expression.binary.shift.left', 'left'>
+	| RustMap['nodes']['expression.binary.shift.left']
+	| BuildInput<RustMap, 'expression.binary.shift.right'>
+	| TailInput<RustMap, 'expression.binary.shift.right', 'right'>
+	| RustMap['nodes']['expression.binary.shift.right']
+	| BuildInput<RustMap, 'expression.call'>
+	| TailInput<RustMap, 'expression.call', 'call'>
+	| RustMap['nodes']['expression.call']
+	| BuildInput<RustMap, 'expression.call.macro'>
+	| TailInput<RustMap, 'expression.call.macro', 'macro'>
+	| RustMap['nodes']['expression.call.macro']
+	| BuildInput<RustMap, 'expression.call.member'>
+	| TailInput<RustMap, 'expression.call.member', 'call.member'>
+	| RustMap['nodes']['expression.call.member']
+	| BuildInput<RustMap, 'expression.call.qualified'>
+	| TailInput<RustMap, 'expression.call.qualified', 'call.qualified'>
+	| RustMap['nodes']['expression.call.qualified']
+	| BuildInput<RustMap, 'expression.cast.conversion'>
+	| TailInput<RustMap, 'expression.cast.conversion', 'conversion'>
+	| RustMap['nodes']['expression.cast.conversion']
+	| BuildInput<RustMap, 'expression.collection.list'>
+	| TailInput<RustMap, 'expression.collection.list', 'list'>
+	| RustMap['nodes']['expression.collection.list']
+	| BuildInput<RustMap, 'expression.collection.list.repeat'>
+	| TailInput<RustMap, 'expression.collection.list.repeat', 'repeat'>
+	| RustMap['nodes']['expression.collection.list.repeat']
+	| BuildInput<RustMap, 'expression.collection.struct'>
+	| TailInput<RustMap, 'expression.collection.struct', 'struct'>
+	| RustMap['nodes']['expression.collection.struct']
+	| BuildInput<RustMap, 'expression.collection.tuple'>
+	| TailInput<RustMap, 'expression.collection.tuple', 'tuple'>
+	| RustMap['nodes']['expression.collection.tuple']
+	| BuildInput<RustMap, 'expression.instantiation'>
+	| TailInput<RustMap, 'expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['expression.instantiation']
+	| BuildInput<RustMap, 'expression.lambda'>
+	| TailInput<RustMap, 'expression.lambda', 'lambda'>
+	| RustMap['nodes']['expression.lambda']
+	| BuildInput<RustMap, 'expression.member'>
+	| RustMap['nodes']['expression.member']
+	| BuildInput<RustMap, 'expression.parenthesized'>
+	| TailInput<RustMap, 'expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['expression.parenthesized']
+	| BuildInput<RustMap, 'expression.propagate'>
+	| TailInput<RustMap, 'expression.propagate', 'propagate'>
+	| RustMap['nodes']['expression.propagate']
+	| BuildInput<RustMap, 'expression.range.exclusive'>
+	| TailInput<RustMap, 'expression.range.exclusive', 'exclusive'>
+	| RustMap['nodes']['expression.range.exclusive']
+	| BuildInput<RustMap, 'expression.range.inclusive'>
+	| TailInput<RustMap, 'expression.range.inclusive', 'inclusive'>
+	| RustMap['nodes']['expression.range.inclusive']
+	| BuildInput<RustMap, 'expression.range.inclusive.legacy'>
+	| TailInput<RustMap, 'expression.range.inclusive.legacy', 'legacy'>
+	| RustMap['nodes']['expression.range.inclusive.legacy']
+	| BuildInput<RustMap, 'expression.reference'>
+	| TailInput<RustMap, 'expression.reference', 'reference'>
+	| RustMap['nodes']['expression.reference']
+	| BuildInput<RustMap, 'expression.subscript'>
+	| TailInput<RustMap, 'expression.subscript', 'subscript'>
+	| RustMap['nodes']['expression.subscript']
+	| BuildInput<RustMap, 'expression.unary.deref'>
+	| TailInput<RustMap, 'expression.unary.deref', 'deref'>
+	| RustMap['nodes']['expression.unary.deref']
+	| BuildInput<RustMap, 'expression.unary.negation'>
+	| TailInput<RustMap, 'expression.unary.negation', 'negation'>
+	| RustMap['nodes']['expression.unary.negation']
+	| BuildInput<RustMap, 'expression.unary.not'>
+	| TailInput<RustMap, 'expression.unary.not', 'not'>
+	| RustMap['nodes']['expression.unary.not']
+	| BuildInput<RustMap, 'expression.yield'>
+	| TailInput<RustMap, 'expression.yield', 'yield'>
+	| RustMap['nodes']['expression.yield']
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'identifier.qualified'>
+	| RustMap['narrowings']['expression.range.exclusive']['start']['identifier.qualified']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw']
+	| BuildInput<RustMap, 'statement.block'>
+	| TailInput<RustMap, 'statement.block', 'block'>
+	| RustMap['nodes']['statement.block']
+	| BuildInput<RustMap, 'statement.block.async'>
+	| TailInput<RustMap, 'statement.block.async', 'async'>
+	| RustMap['nodes']['statement.block.async']
+	| BuildInput<RustMap, 'statement.block.const'>
+	| TailInput<RustMap, 'statement.block.const', 'const'>
+	| RustMap['nodes']['statement.block.const']
+	| BuildInput<RustMap, 'statement.block.generator'>
+	| TailInput<RustMap, 'statement.block.generator', 'generator'>
+	| RustMap['nodes']['statement.block.generator']
+	| BuildInput<RustMap, 'statement.block.try'>
+	| TailInput<RustMap, 'statement.block.try', 'try'>
+	| RustMap['nodes']['statement.block.try']
+	| BuildInput<RustMap, 'statement.block.unsafe'>
+	| TailInput<RustMap, 'statement.block.unsafe', 'unsafe'>
+	| RustMap['nodes']['statement.block.unsafe']
+	| BuildInput<RustMap, 'statement.break'>
+	| TailInput<RustMap, 'statement.break', 'break'>
+	| RustMap['nodes']['statement.break']
+	| BuildInput<RustMap, 'statement.continue'>
+	| TailInput<RustMap, 'statement.continue', 'continue'>
+	| RustMap['nodes']['statement.continue']
+	| BuildInput<RustMap, 'statement.if'>
+	| TailInput<RustMap, 'statement.if', 'if'>
+	| RustMap['nodes']['statement.if']
+	| BuildInput<RustMap, 'statement.loop'>
+	| TailInput<RustMap, 'statement.loop', 'loop'>
+	| RustMap['nodes']['statement.loop']
+	| BuildInput<RustMap, 'statement.loop.for_each'>
+	| TailInput<RustMap, 'statement.loop.for_each', 'for_each'>
+	| RustMap['nodes']['statement.loop.for_each']
+	| BuildInput<RustMap, 'statement.loop.while'>
+	| TailInput<RustMap, 'statement.loop.while', 'while'>
+	| RustMap['nodes']['statement.loop.while']
+	| BuildInput<RustMap, 'statement.match'>
+	| TailInput<RustMap, 'statement.match', 'match'>
+	| RustMap['nodes']['statement.match']
+	| BuildInput<RustMap, 'statement.return'>
+	| TailInput<RustMap, 'statement.return', 'return'>
+	| RustMap['nodes']['statement.return'];
+const expression_range_exclusive$392_start = (value: expression_range_exclusive$392_start$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '()':
+				return 278;
+			case 'self':
+				return 129;
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$141({ $path: 'literal.number.integer', $value: value });
+		}
+		return literal_number_float$162({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$119({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value });
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
+					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
+				]
+			)
+		)
+			return value;
+		return unseated('expression.range.exclusive.start', value);
+	}
+	switch (value.$path) {
+		case 'assignment':
+		case 'expression.assignment':
+			return expression_assignment$268(value);
+		case 'compound.add':
+		case 'expression.assignment.compound.add':
+			return expression_assignment_compound_add$269(value);
+		case 'bitwise_and':
+		case 'expression.assignment.compound.bitwise_and':
+			return expression_assignment_compound_bitwise_and$269(value);
+		case 'bitwise_or':
+		case 'expression.assignment.compound.bitwise_or':
+			return expression_assignment_compound_bitwise_or$269(value);
+		case 'bitwise_xor':
+		case 'expression.assignment.compound.bitwise_xor':
+			return expression_assignment_compound_bitwise_xor$269(value);
+		case 'compound.divide':
+		case 'expression.assignment.compound.divide':
+			return expression_assignment_compound_divide$269(value);
+		case 'compound.modulo':
+		case 'expression.assignment.compound.modulo':
+			return expression_assignment_compound_modulo$269(value);
+		case 'compound.multiply':
+		case 'expression.assignment.compound.multiply':
+			return expression_assignment_compound_multiply$269(value);
+		case 'shift_left':
+		case 'expression.assignment.compound.shift_left':
+			return expression_assignment_compound_shift_left$269(value);
+		case 'shift_right':
+		case 'expression.assignment.compound.shift_right':
+			return expression_assignment_compound_shift_right$269(value);
+		case 'compound.subtract':
+		case 'expression.assignment.compound.subtract':
+			return expression_assignment_compound_subtract$269(value);
+		case 'await':
+		case 'expression.await':
+			return expression_await$304(value);
+		case 'arithmetic.add':
+		case 'expression.binary.arithmetic.add':
+			return expression_binary_arithmetic_add$267(value);
+		case 'arithmetic.divide':
+		case 'expression.binary.arithmetic.divide':
+			return expression_binary_arithmetic_divide$267(value);
+		case 'arithmetic.modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return expression_binary_arithmetic_modulo$267(value);
+		case 'arithmetic.multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return expression_binary_arithmetic_multiply$267(value);
+		case 'arithmetic.subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return expression_binary_arithmetic_subtract$267(value);
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return expression_binary_bitwise_and$267(value);
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return expression_binary_bitwise_or$267(value);
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return expression_binary_bitwise_xor$267(value);
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return expression_binary_comparison_equal$267(value);
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return expression_binary_comparison_greater$267(value);
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return expression_binary_comparison_greater_equal$267(value);
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return expression_binary_comparison_less$267(value);
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return expression_binary_comparison_less_equal$267(value);
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return expression_binary_comparison_not_equal$267(value);
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return expression_binary_logical_and$267(value);
+		case 'logical.or':
+		case 'expression.binary.logical.or':
+			return expression_binary_logical_or$267(value);
+		case 'left':
+		case 'expression.binary.shift.left':
+			return expression_binary_shift_left$267(value);
+		case 'right':
+		case 'expression.binary.shift.right':
+			return expression_binary_shift_right$267(value);
+		case 'call':
+		case 'expression.call':
+			return unbuilt('expression.range.exclusive.start', value);
+		case 'macro':
+		case 'expression.call.macro':
+			return expression_call_macro$256(value);
+		case 'call.member':
+		case 'expression.call.member':
+			return unbuilt('expression.range.exclusive.start', value);
+		case 'call.qualified':
+		case 'expression.call.qualified':
+			return unbuilt('expression.range.exclusive.start', value);
+		case 'conversion':
+		case 'expression.cast.conversion':
+			return expression_cast_conversion$270(value);
+		case 'list':
+		case 'expression.collection.list':
+			return expression_collection_list$443(value);
+		case 'repeat':
+		case 'expression.collection.list.repeat':
+			return expression_collection_list_repeat$442(value);
+		case 'struct':
+		case 'expression.collection.struct':
+			return expression_collection_struct$279(value);
+		case 'tuple':
+		case 'expression.collection.tuple':
+			return expression_collection_tuple$277(value);
+		case 'instantiation':
+		case 'expression.instantiation':
+			return expression_instantiation$242(value);
+		case 'lambda':
+		case 'expression.lambda':
+			if (
+				(listed(value.parameters)
+					? value.parameters.every(
+							(item) => typeof item !== 'string' || /^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
+						)
+					: typeof value.parameters !== 'string' ||
+						/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.parameters)) &&
+				(typeof value.body !== 'string' ||
+					['()', '_', 'self'].includes(value.body) ||
+					/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.body)) &&
+				(value.statements ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						['()', ';', 'self'].includes(item) ||
+						/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
+				) &&
+				(typeof value.trailingExpression !== 'string' ||
+					['()', 'self'].includes(value.trailingExpression) ||
+					/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.trailingExpression)) &&
+				value.parameters !== undefined &&
+				value.returnType === undefined
+			)
+				return expression_lambda$374(value);
+			return expression_lambda$373(value);
+		case 'expression.member':
+			return expression_member$305(value);
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return expression_parenthesized$276(value);
+		case 'propagate':
+		case 'expression.propagate':
+			return expression_propagate$265(value);
+		case 'exclusive':
+		case 'expression.range.exclusive':
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
+		case 'inclusive':
+		case 'expression.range.inclusive':
+			return expression_range_inclusive$392(value);
+		case 'legacy':
+		case 'expression.range.inclusive.legacy':
+			return expression_range_inclusive_legacy$392(value);
+		case 'reference':
+		case 'expression.reference':
+			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+				return expression_reference$377(value);
+			if (
+				!(value.$flags ?? []).includes('exclusive') &&
+				(value.$flags ?? []).includes('raw') &&
+				(value.$flags ?? []).includes('writable') &&
+				value.argument !== undefined
+			)
+				return expression_reference$376(value);
+			if (
+				!(value.$flags ?? []).includes('exclusive') &&
+				(value.$flags ?? []).includes('raw') &&
+				!(value.$flags ?? []).includes('writable') &&
+				value.argument !== undefined
+			)
+				return expression_reference$375(value);
+			return expression_reference$378(value);
+		case 'subscript':
+		case 'expression.subscript':
+			return expression_subscript$303(value);
+		case 'deref':
+		case 'expression.unary.deref':
+			return expression_unary_deref$264(value);
+		case 'negation':
+		case 'expression.unary.negation':
+			return expression_unary_negation$264(value);
+		case 'not':
+		case 'expression.unary.not':
+			return expression_unary_not$264(value);
+		case 'yield':
+		case 'expression.yield':
+			return expression_yield$272(value);
+		case 'identifier':
+			return identifier$1(value);
+		case 'identifier.qualified':
+			return identifier_qualified$260(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return literal_boolean_false$120(value);
+		case 'true':
+		case 'literal.boolean.true':
+			return literal_boolean_true$119(value);
+		case 'character':
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return literal_character$145(value);
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return literal_character$150(value);
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return literal_character$147(value);
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return literal_character$149(value);
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return literal_character$148(value);
+			return unbuilt('expression.range.exclusive.start', value);
+		case 'float':
+		case 'literal.number.float':
+			return literal_number_float$162(value);
+		case 'integer':
+		case 'literal.number.integer':
+			return literal_number_integer$141(value);
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return literal_number_integer_binary$143(value);
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return literal_number_integer_hex$142(value);
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return literal_number_integer_octal$144(value);
+		case 'string':
+		case 'literal.string':
+			return literal_string$329(value);
+		case 'bytes':
+		case 'literal.string.bytes':
+			return literal_string_bytes$329(value);
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return literal_string_bytes_raw$330(value);
+		case 'c':
+		case 'literal.string.c':
+			return literal_string_c$329(value);
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return literal_string_c_raw$330(value);
+		case 'string.raw':
+		case 'literal.string.raw':
+			return literal_string_raw$330(value);
+		case 'block':
+		case 'statement.block':
+			return statement_block$310(value);
+		case 'async':
+		case 'statement.block.async':
+			return statement_block_async$307(value);
+		case 'const':
+		case 'statement.block.const':
+			return statement_block_const$297(value);
+		case 'generator':
+		case 'statement.block.generator':
+			return statement_block_generator$308(value);
+		case 'try':
+		case 'statement.block.try':
+			return statement_block_try$309(value);
+		case 'unsafe':
+		case 'statement.block.unsafe':
+			return statement_block_unsafe$306(value);
+		case 'break':
+		case 'statement.break':
+			return statement_break$301(value);
+		case 'continue':
+		case 'statement.continue':
+			return statement_continue$302(value);
+		case 'if':
+		case 'statement.if':
+			return statement_if$284(value);
+		case 'loop':
+		case 'statement.loop':
+			return statement_loop$295(value);
+		case 'for_each':
+		case 'statement.loop.for_each':
+			return statement_loop_for_each$296(value);
+		case 'while':
+		case 'statement.loop.while':
+			return statement_loop_while$294(value);
+		case 'match':
+		case 'statement.match':
+			return unbuilt('expression.range.exclusive.start', value);
+		case 'return':
+		case 'statement.return':
+			return statement_return$271(value);
+		default:
+			return unbuilt('expression.range.exclusive.start', value);
+	}
+};
+type expression_range_exclusive$393_start$Item =
+	| '()'
+	| 'false'
+	| 'self'
+	| 'true'
+	| Text<RustMap, 'expression.unit'>
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'expression.assignment'>
+	| TailInput<RustMap, 'expression.assignment', 'assignment'>
+	| RustMap['nodes']['expression.assignment']
+	| BuildInput<RustMap, 'expression.assignment.compound.add'>
+	| TailInput<RustMap, 'expression.assignment.compound.add', 'compound.add'>
+	| RustMap['nodes']['expression.assignment.compound.add']
+	| BuildInput<RustMap, 'expression.assignment.compound.bitwise_and'>
+	| TailInput<RustMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>
+	| RustMap['nodes']['expression.assignment.compound.bitwise_and']
+	| BuildInput<RustMap, 'expression.assignment.compound.bitwise_or'>
+	| TailInput<RustMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>
+	| RustMap['nodes']['expression.assignment.compound.bitwise_or']
+	| BuildInput<RustMap, 'expression.assignment.compound.bitwise_xor'>
+	| TailInput<RustMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>
+	| RustMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| BuildInput<RustMap, 'expression.assignment.compound.divide'>
+	| TailInput<RustMap, 'expression.assignment.compound.divide', 'compound.divide'>
+	| RustMap['nodes']['expression.assignment.compound.divide']
+	| BuildInput<RustMap, 'expression.assignment.compound.modulo'>
+	| TailInput<RustMap, 'expression.assignment.compound.modulo', 'compound.modulo'>
+	| RustMap['nodes']['expression.assignment.compound.modulo']
+	| BuildInput<RustMap, 'expression.assignment.compound.multiply'>
+	| TailInput<RustMap, 'expression.assignment.compound.multiply', 'compound.multiply'>
+	| RustMap['nodes']['expression.assignment.compound.multiply']
+	| BuildInput<RustMap, 'expression.assignment.compound.shift_left'>
+	| TailInput<RustMap, 'expression.assignment.compound.shift_left', 'shift_left'>
+	| RustMap['nodes']['expression.assignment.compound.shift_left']
+	| BuildInput<RustMap, 'expression.assignment.compound.shift_right'>
+	| TailInput<RustMap, 'expression.assignment.compound.shift_right', 'shift_right'>
+	| RustMap['nodes']['expression.assignment.compound.shift_right']
+	| BuildInput<RustMap, 'expression.assignment.compound.subtract'>
+	| TailInput<RustMap, 'expression.assignment.compound.subtract', 'compound.subtract'>
+	| RustMap['nodes']['expression.assignment.compound.subtract']
+	| BuildInput<RustMap, 'expression.await'>
+	| TailInput<RustMap, 'expression.await', 'await'>
+	| RustMap['nodes']['expression.await']
+	| BuildInput<RustMap, 'expression.binary.arithmetic.add'>
+	| TailInput<RustMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>
+	| RustMap['nodes']['expression.binary.arithmetic.add']
+	| BuildInput<RustMap, 'expression.binary.arithmetic.divide'>
+	| TailInput<RustMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>
+	| RustMap['nodes']['expression.binary.arithmetic.divide']
+	| BuildInput<RustMap, 'expression.binary.arithmetic.modulo'>
+	| TailInput<RustMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>
+	| RustMap['nodes']['expression.binary.arithmetic.modulo']
+	| BuildInput<RustMap, 'expression.binary.arithmetic.multiply'>
+	| TailInput<RustMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>
+	| RustMap['nodes']['expression.binary.arithmetic.multiply']
+	| BuildInput<RustMap, 'expression.binary.arithmetic.subtract'>
+	| TailInput<RustMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>
+	| RustMap['nodes']['expression.binary.arithmetic.subtract']
+	| BuildInput<RustMap, 'expression.binary.bitwise.and'>
+	| TailInput<RustMap, 'expression.binary.bitwise.and', 'bitwise.and'>
+	| RustMap['nodes']['expression.binary.bitwise.and']
+	| BuildInput<RustMap, 'expression.binary.bitwise.or'>
+	| TailInput<RustMap, 'expression.binary.bitwise.or', 'bitwise.or'>
+	| RustMap['nodes']['expression.binary.bitwise.or']
+	| BuildInput<RustMap, 'expression.binary.bitwise.xor'>
+	| TailInput<RustMap, 'expression.binary.bitwise.xor', 'xor'>
+	| RustMap['nodes']['expression.binary.bitwise.xor']
+	| BuildInput<RustMap, 'expression.binary.comparison.equal'>
+	| TailInput<RustMap, 'expression.binary.comparison.equal', 'equal'>
+	| RustMap['nodes']['expression.binary.comparison.equal']
+	| BuildInput<RustMap, 'expression.binary.comparison.greater'>
+	| TailInput<RustMap, 'expression.binary.comparison.greater', 'greater'>
+	| RustMap['nodes']['expression.binary.comparison.greater']
+	| BuildInput<RustMap, 'expression.binary.comparison.greater_equal'>
+	| TailInput<RustMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>
+	| RustMap['nodes']['expression.binary.comparison.greater_equal']
+	| BuildInput<RustMap, 'expression.binary.comparison.less'>
+	| TailInput<RustMap, 'expression.binary.comparison.less', 'less'>
+	| RustMap['nodes']['expression.binary.comparison.less']
+	| BuildInput<RustMap, 'expression.binary.comparison.less_equal'>
+	| TailInput<RustMap, 'expression.binary.comparison.less_equal', 'less_equal'>
+	| RustMap['nodes']['expression.binary.comparison.less_equal']
+	| BuildInput<RustMap, 'expression.binary.comparison.not_equal'>
+	| TailInput<RustMap, 'expression.binary.comparison.not_equal', 'not_equal'>
+	| RustMap['nodes']['expression.binary.comparison.not_equal']
+	| BuildInput<RustMap, 'expression.binary.logical.and'>
+	| TailInput<RustMap, 'expression.binary.logical.and', 'logical.and'>
+	| RustMap['nodes']['expression.binary.logical.and']
+	| BuildInput<RustMap, 'expression.binary.logical.or'>
+	| TailInput<RustMap, 'expression.binary.logical.or', 'logical.or'>
+	| RustMap['nodes']['expression.binary.logical.or']
+	| BuildInput<RustMap, 'expression.binary.shift.left'>
+	| TailInput<RustMap, 'expression.binary.shift.left', 'left'>
+	| RustMap['nodes']['expression.binary.shift.left']
+	| BuildInput<RustMap, 'expression.binary.shift.right'>
+	| TailInput<RustMap, 'expression.binary.shift.right', 'right'>
+	| RustMap['nodes']['expression.binary.shift.right']
+	| BuildInput<RustMap, 'expression.call'>
+	| TailInput<RustMap, 'expression.call', 'call'>
+	| RustMap['nodes']['expression.call']
+	| BuildInput<RustMap, 'expression.call.macro'>
+	| TailInput<RustMap, 'expression.call.macro', 'macro'>
+	| RustMap['nodes']['expression.call.macro']
+	| BuildInput<RustMap, 'expression.call.member'>
+	| TailInput<RustMap, 'expression.call.member', 'call.member'>
+	| RustMap['nodes']['expression.call.member']
+	| BuildInput<RustMap, 'expression.call.qualified'>
+	| TailInput<RustMap, 'expression.call.qualified', 'call.qualified'>
+	| RustMap['nodes']['expression.call.qualified']
+	| BuildInput<RustMap, 'expression.cast.conversion'>
+	| TailInput<RustMap, 'expression.cast.conversion', 'conversion'>
+	| RustMap['nodes']['expression.cast.conversion']
+	| BuildInput<RustMap, 'expression.collection.list'>
+	| TailInput<RustMap, 'expression.collection.list', 'list'>
+	| RustMap['nodes']['expression.collection.list']
+	| BuildInput<RustMap, 'expression.collection.list.repeat'>
+	| TailInput<RustMap, 'expression.collection.list.repeat', 'repeat'>
+	| RustMap['nodes']['expression.collection.list.repeat']
+	| BuildInput<RustMap, 'expression.collection.struct'>
+	| TailInput<RustMap, 'expression.collection.struct', 'struct'>
+	| RustMap['nodes']['expression.collection.struct']
+	| BuildInput<RustMap, 'expression.collection.tuple'>
+	| TailInput<RustMap, 'expression.collection.tuple', 'tuple'>
+	| RustMap['nodes']['expression.collection.tuple']
+	| BuildInput<RustMap, 'expression.instantiation'>
+	| TailInput<RustMap, 'expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['expression.instantiation']
+	| BuildInput<RustMap, 'expression.lambda'>
+	| TailInput<RustMap, 'expression.lambda', 'lambda'>
+	| RustMap['nodes']['expression.lambda']
+	| BuildInput<RustMap, 'expression.member'>
+	| RustMap['nodes']['expression.member']
+	| BuildInput<RustMap, 'expression.parenthesized'>
+	| TailInput<RustMap, 'expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['expression.parenthesized']
+	| BuildInput<RustMap, 'expression.propagate'>
+	| TailInput<RustMap, 'expression.propagate', 'propagate'>
+	| RustMap['nodes']['expression.propagate']
+	| BuildInput<RustMap, 'expression.range.exclusive'>
+	| TailInput<RustMap, 'expression.range.exclusive', 'exclusive'>
+	| RustMap['nodes']['expression.range.exclusive']
+	| BuildInput<RustMap, 'expression.range.inclusive'>
+	| TailInput<RustMap, 'expression.range.inclusive', 'inclusive'>
+	| RustMap['nodes']['expression.range.inclusive']
+	| BuildInput<RustMap, 'expression.range.inclusive.legacy'>
+	| TailInput<RustMap, 'expression.range.inclusive.legacy', 'legacy'>
+	| RustMap['nodes']['expression.range.inclusive.legacy']
+	| BuildInput<RustMap, 'expression.reference'>
+	| TailInput<RustMap, 'expression.reference', 'reference'>
+	| RustMap['nodes']['expression.reference']
+	| BuildInput<RustMap, 'expression.subscript'>
+	| TailInput<RustMap, 'expression.subscript', 'subscript'>
+	| RustMap['nodes']['expression.subscript']
+	| BuildInput<RustMap, 'expression.unary.deref'>
+	| TailInput<RustMap, 'expression.unary.deref', 'deref'>
+	| RustMap['nodes']['expression.unary.deref']
+	| BuildInput<RustMap, 'expression.unary.negation'>
+	| TailInput<RustMap, 'expression.unary.negation', 'negation'>
+	| RustMap['nodes']['expression.unary.negation']
+	| BuildInput<RustMap, 'expression.unary.not'>
+	| TailInput<RustMap, 'expression.unary.not', 'not'>
+	| RustMap['nodes']['expression.unary.not']
+	| BuildInput<RustMap, 'expression.yield'>
+	| TailInput<RustMap, 'expression.yield', 'yield'>
+	| RustMap['nodes']['expression.yield']
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'identifier.qualified'>
+	| RustMap['narrowings']['expression.range.exclusive']['start']['identifier.qualified']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw']
+	| BuildInput<RustMap, 'statement.block'>
+	| TailInput<RustMap, 'statement.block', 'block'>
+	| RustMap['nodes']['statement.block']
+	| BuildInput<RustMap, 'statement.block.async'>
+	| TailInput<RustMap, 'statement.block.async', 'async'>
+	| RustMap['nodes']['statement.block.async']
+	| BuildInput<RustMap, 'statement.block.const'>
+	| TailInput<RustMap, 'statement.block.const', 'const'>
+	| RustMap['nodes']['statement.block.const']
+	| BuildInput<RustMap, 'statement.block.generator'>
+	| TailInput<RustMap, 'statement.block.generator', 'generator'>
+	| RustMap['nodes']['statement.block.generator']
+	| BuildInput<RustMap, 'statement.block.try'>
+	| TailInput<RustMap, 'statement.block.try', 'try'>
+	| RustMap['nodes']['statement.block.try']
+	| BuildInput<RustMap, 'statement.block.unsafe'>
+	| TailInput<RustMap, 'statement.block.unsafe', 'unsafe'>
+	| RustMap['nodes']['statement.block.unsafe']
+	| BuildInput<RustMap, 'statement.break'>
+	| TailInput<RustMap, 'statement.break', 'break'>
+	| RustMap['nodes']['statement.break']
+	| BuildInput<RustMap, 'statement.continue'>
+	| TailInput<RustMap, 'statement.continue', 'continue'>
+	| RustMap['nodes']['statement.continue']
+	| BuildInput<RustMap, 'statement.if'>
+	| TailInput<RustMap, 'statement.if', 'if'>
+	| RustMap['nodes']['statement.if']
+	| BuildInput<RustMap, 'statement.loop'>
+	| TailInput<RustMap, 'statement.loop', 'loop'>
+	| RustMap['nodes']['statement.loop']
+	| BuildInput<RustMap, 'statement.loop.for_each'>
+	| TailInput<RustMap, 'statement.loop.for_each', 'for_each'>
+	| RustMap['nodes']['statement.loop.for_each']
+	| BuildInput<RustMap, 'statement.loop.while'>
+	| TailInput<RustMap, 'statement.loop.while', 'while'>
+	| RustMap['nodes']['statement.loop.while']
+	| BuildInput<RustMap, 'statement.match'>
+	| TailInput<RustMap, 'statement.match', 'match'>
+	| RustMap['nodes']['statement.match']
+	| BuildInput<RustMap, 'statement.return'>
+	| TailInput<RustMap, 'statement.return', 'return'>
+	| RustMap['nodes']['statement.return'];
+const expression_range_exclusive$393_start = (value: expression_range_exclusive$393_start$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '()':
+				return 278;
+			case 'self':
+				return 129;
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$141({ $path: 'literal.number.integer', $value: value });
+		}
+		return literal_number_float$162({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$119({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value });
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
+					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
+				]
+			)
+		)
+			return value;
+		return unseated('expression.range.exclusive.start', value);
+	}
+	switch (value.$path) {
+		case 'assignment':
+		case 'expression.assignment':
+			return expression_assignment$268(value);
+		case 'compound.add':
+		case 'expression.assignment.compound.add':
+			return expression_assignment_compound_add$269(value);
+		case 'bitwise_and':
+		case 'expression.assignment.compound.bitwise_and':
+			return expression_assignment_compound_bitwise_and$269(value);
+		case 'bitwise_or':
+		case 'expression.assignment.compound.bitwise_or':
+			return expression_assignment_compound_bitwise_or$269(value);
+		case 'bitwise_xor':
+		case 'expression.assignment.compound.bitwise_xor':
+			return expression_assignment_compound_bitwise_xor$269(value);
+		case 'compound.divide':
+		case 'expression.assignment.compound.divide':
+			return expression_assignment_compound_divide$269(value);
+		case 'compound.modulo':
+		case 'expression.assignment.compound.modulo':
+			return expression_assignment_compound_modulo$269(value);
+		case 'compound.multiply':
+		case 'expression.assignment.compound.multiply':
+			return expression_assignment_compound_multiply$269(value);
+		case 'shift_left':
+		case 'expression.assignment.compound.shift_left':
+			return expression_assignment_compound_shift_left$269(value);
+		case 'shift_right':
+		case 'expression.assignment.compound.shift_right':
+			return expression_assignment_compound_shift_right$269(value);
+		case 'compound.subtract':
+		case 'expression.assignment.compound.subtract':
+			return expression_assignment_compound_subtract$269(value);
+		case 'await':
+		case 'expression.await':
+			return expression_await$304(value);
+		case 'arithmetic.add':
+		case 'expression.binary.arithmetic.add':
+			return expression_binary_arithmetic_add$267(value);
+		case 'arithmetic.divide':
+		case 'expression.binary.arithmetic.divide':
+			return expression_binary_arithmetic_divide$267(value);
+		case 'arithmetic.modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return expression_binary_arithmetic_modulo$267(value);
+		case 'arithmetic.multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return expression_binary_arithmetic_multiply$267(value);
+		case 'arithmetic.subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return expression_binary_arithmetic_subtract$267(value);
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return expression_binary_bitwise_and$267(value);
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return expression_binary_bitwise_or$267(value);
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return expression_binary_bitwise_xor$267(value);
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return expression_binary_comparison_equal$267(value);
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return expression_binary_comparison_greater$267(value);
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return expression_binary_comparison_greater_equal$267(value);
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return expression_binary_comparison_less$267(value);
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return expression_binary_comparison_less_equal$267(value);
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return expression_binary_comparison_not_equal$267(value);
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return expression_binary_logical_and$267(value);
+		case 'logical.or':
+		case 'expression.binary.logical.or':
+			return expression_binary_logical_or$267(value);
+		case 'left':
+		case 'expression.binary.shift.left':
+			return expression_binary_shift_left$267(value);
+		case 'right':
+		case 'expression.binary.shift.right':
+			return expression_binary_shift_right$267(value);
+		case 'call':
+		case 'expression.call':
+			return unbuilt('expression.range.exclusive.start', value);
+		case 'macro':
+		case 'expression.call.macro':
+			return expression_call_macro$256(value);
+		case 'call.member':
+		case 'expression.call.member':
+			return unbuilt('expression.range.exclusive.start', value);
+		case 'call.qualified':
+		case 'expression.call.qualified':
+			return unbuilt('expression.range.exclusive.start', value);
+		case 'conversion':
+		case 'expression.cast.conversion':
+			return expression_cast_conversion$270(value);
+		case 'list':
+		case 'expression.collection.list':
+			return expression_collection_list$443(value);
+		case 'repeat':
+		case 'expression.collection.list.repeat':
+			return expression_collection_list_repeat$442(value);
+		case 'struct':
+		case 'expression.collection.struct':
+			return expression_collection_struct$279(value);
+		case 'tuple':
+		case 'expression.collection.tuple':
+			return expression_collection_tuple$277(value);
+		case 'instantiation':
+		case 'expression.instantiation':
+			return expression_instantiation$242(value);
+		case 'lambda':
+		case 'expression.lambda':
+			if (
+				(listed(value.parameters)
+					? value.parameters.every(
+							(item) => typeof item !== 'string' || /^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
+						)
+					: typeof value.parameters !== 'string' ||
+						/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.parameters)) &&
+				(typeof value.body !== 'string' ||
+					['()', '_', 'self'].includes(value.body) ||
+					/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.body)) &&
+				(value.statements ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						['()', ';', 'self'].includes(item) ||
+						/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
+				) &&
+				(typeof value.trailingExpression !== 'string' ||
+					['()', 'self'].includes(value.trailingExpression) ||
+					/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.trailingExpression)) &&
+				value.parameters !== undefined &&
+				value.returnType === undefined
+			)
+				return expression_lambda$374(value);
+			return expression_lambda$373(value);
+		case 'expression.member':
+			return expression_member$305(value);
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return expression_parenthesized$276(value);
+		case 'propagate':
+		case 'expression.propagate':
+			return expression_propagate$265(value);
+		case 'exclusive':
+		case 'expression.range.exclusive':
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
+		case 'inclusive':
+		case 'expression.range.inclusive':
+			return expression_range_inclusive$392(value);
+		case 'legacy':
+		case 'expression.range.inclusive.legacy':
+			return expression_range_inclusive_legacy$392(value);
+		case 'reference':
+		case 'expression.reference':
+			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+				return expression_reference$377(value);
+			if (
+				!(value.$flags ?? []).includes('exclusive') &&
+				(value.$flags ?? []).includes('raw') &&
+				(value.$flags ?? []).includes('writable') &&
+				value.argument !== undefined
+			)
+				return expression_reference$376(value);
+			if (
+				!(value.$flags ?? []).includes('exclusive') &&
+				(value.$flags ?? []).includes('raw') &&
+				!(value.$flags ?? []).includes('writable') &&
+				value.argument !== undefined
+			)
+				return expression_reference$375(value);
+			return expression_reference$378(value);
+		case 'subscript':
+		case 'expression.subscript':
+			return expression_subscript$303(value);
+		case 'deref':
+		case 'expression.unary.deref':
+			return expression_unary_deref$264(value);
+		case 'negation':
+		case 'expression.unary.negation':
+			return expression_unary_negation$264(value);
+		case 'not':
+		case 'expression.unary.not':
+			return expression_unary_not$264(value);
+		case 'yield':
+		case 'expression.yield':
+			return expression_yield$272(value);
+		case 'identifier':
+			return identifier$1(value);
+		case 'identifier.qualified':
+			return identifier_qualified$260(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return literal_boolean_false$120(value);
+		case 'true':
+		case 'literal.boolean.true':
+			return literal_boolean_true$119(value);
+		case 'character':
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return literal_character$145(value);
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return literal_character$150(value);
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return literal_character$147(value);
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return literal_character$149(value);
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return literal_character$148(value);
+			return unbuilt('expression.range.exclusive.start', value);
+		case 'float':
+		case 'literal.number.float':
+			return literal_number_float$162(value);
+		case 'integer':
+		case 'literal.number.integer':
+			return literal_number_integer$141(value);
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return literal_number_integer_binary$143(value);
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return literal_number_integer_hex$142(value);
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return literal_number_integer_octal$144(value);
+		case 'string':
+		case 'literal.string':
+			return literal_string$329(value);
+		case 'bytes':
+		case 'literal.string.bytes':
+			return literal_string_bytes$329(value);
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return literal_string_bytes_raw$330(value);
+		case 'c':
+		case 'literal.string.c':
+			return literal_string_c$329(value);
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return literal_string_c_raw$330(value);
+		case 'string.raw':
+		case 'literal.string.raw':
+			return literal_string_raw$330(value);
+		case 'block':
+		case 'statement.block':
+			return statement_block$310(value);
+		case 'async':
+		case 'statement.block.async':
+			return statement_block_async$307(value);
+		case 'const':
+		case 'statement.block.const':
+			return statement_block_const$297(value);
+		case 'generator':
+		case 'statement.block.generator':
+			return statement_block_generator$308(value);
+		case 'try':
+		case 'statement.block.try':
+			return statement_block_try$309(value);
+		case 'unsafe':
+		case 'statement.block.unsafe':
+			return statement_block_unsafe$306(value);
+		case 'break':
+		case 'statement.break':
+			return statement_break$301(value);
+		case 'continue':
+		case 'statement.continue':
+			return statement_continue$302(value);
+		case 'if':
+		case 'statement.if':
+			return statement_if$284(value);
+		case 'loop':
+		case 'statement.loop':
+			return statement_loop$295(value);
+		case 'for_each':
+		case 'statement.loop.for_each':
+			return statement_loop_for_each$296(value);
+		case 'while':
+		case 'statement.loop.while':
+			return statement_loop_while$294(value);
+		case 'match':
+		case 'statement.match':
+			return unbuilt('expression.range.exclusive.start', value);
+		case 'return':
+		case 'statement.return':
+			return statement_return$271(value);
+		default:
+			return unbuilt('expression.range.exclusive.start', value);
+	}
+};
+type expression_range_exclusive$394_end$Item =
+	| '()'
+	| 'false'
+	| 'self'
+	| 'true'
+	| Text<RustMap, 'expression.unit'>
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'expression.assignment'>
+	| TailInput<RustMap, 'expression.assignment', 'assignment'>
+	| RustMap['nodes']['expression.assignment']
+	| BuildInput<RustMap, 'expression.assignment.compound.add'>
+	| TailInput<RustMap, 'expression.assignment.compound.add', 'compound.add'>
+	| RustMap['nodes']['expression.assignment.compound.add']
+	| BuildInput<RustMap, 'expression.assignment.compound.bitwise_and'>
+	| TailInput<RustMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>
+	| RustMap['nodes']['expression.assignment.compound.bitwise_and']
+	| BuildInput<RustMap, 'expression.assignment.compound.bitwise_or'>
+	| TailInput<RustMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>
+	| RustMap['nodes']['expression.assignment.compound.bitwise_or']
+	| BuildInput<RustMap, 'expression.assignment.compound.bitwise_xor'>
+	| TailInput<RustMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>
+	| RustMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| BuildInput<RustMap, 'expression.assignment.compound.divide'>
+	| TailInput<RustMap, 'expression.assignment.compound.divide', 'compound.divide'>
+	| RustMap['nodes']['expression.assignment.compound.divide']
+	| BuildInput<RustMap, 'expression.assignment.compound.modulo'>
+	| TailInput<RustMap, 'expression.assignment.compound.modulo', 'compound.modulo'>
+	| RustMap['nodes']['expression.assignment.compound.modulo']
+	| BuildInput<RustMap, 'expression.assignment.compound.multiply'>
+	| TailInput<RustMap, 'expression.assignment.compound.multiply', 'compound.multiply'>
+	| RustMap['nodes']['expression.assignment.compound.multiply']
+	| BuildInput<RustMap, 'expression.assignment.compound.shift_left'>
+	| TailInput<RustMap, 'expression.assignment.compound.shift_left', 'shift_left'>
+	| RustMap['nodes']['expression.assignment.compound.shift_left']
+	| BuildInput<RustMap, 'expression.assignment.compound.shift_right'>
+	| TailInput<RustMap, 'expression.assignment.compound.shift_right', 'shift_right'>
+	| RustMap['nodes']['expression.assignment.compound.shift_right']
+	| BuildInput<RustMap, 'expression.assignment.compound.subtract'>
+	| TailInput<RustMap, 'expression.assignment.compound.subtract', 'compound.subtract'>
+	| RustMap['nodes']['expression.assignment.compound.subtract']
+	| BuildInput<RustMap, 'expression.await'>
+	| TailInput<RustMap, 'expression.await', 'await'>
+	| RustMap['nodes']['expression.await']
+	| BuildInput<RustMap, 'expression.binary.arithmetic.add'>
+	| TailInput<RustMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>
+	| RustMap['nodes']['expression.binary.arithmetic.add']
+	| BuildInput<RustMap, 'expression.binary.arithmetic.divide'>
+	| TailInput<RustMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>
+	| RustMap['nodes']['expression.binary.arithmetic.divide']
+	| BuildInput<RustMap, 'expression.binary.arithmetic.modulo'>
+	| TailInput<RustMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>
+	| RustMap['nodes']['expression.binary.arithmetic.modulo']
+	| BuildInput<RustMap, 'expression.binary.arithmetic.multiply'>
+	| TailInput<RustMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>
+	| RustMap['nodes']['expression.binary.arithmetic.multiply']
+	| BuildInput<RustMap, 'expression.binary.arithmetic.subtract'>
+	| TailInput<RustMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>
+	| RustMap['nodes']['expression.binary.arithmetic.subtract']
+	| BuildInput<RustMap, 'expression.binary.bitwise.and'>
+	| TailInput<RustMap, 'expression.binary.bitwise.and', 'bitwise.and'>
+	| RustMap['nodes']['expression.binary.bitwise.and']
+	| BuildInput<RustMap, 'expression.binary.bitwise.or'>
+	| TailInput<RustMap, 'expression.binary.bitwise.or', 'bitwise.or'>
+	| RustMap['nodes']['expression.binary.bitwise.or']
+	| BuildInput<RustMap, 'expression.binary.bitwise.xor'>
+	| TailInput<RustMap, 'expression.binary.bitwise.xor', 'xor'>
+	| RustMap['nodes']['expression.binary.bitwise.xor']
+	| BuildInput<RustMap, 'expression.binary.comparison.equal'>
+	| TailInput<RustMap, 'expression.binary.comparison.equal', 'equal'>
+	| RustMap['nodes']['expression.binary.comparison.equal']
+	| BuildInput<RustMap, 'expression.binary.comparison.greater'>
+	| TailInput<RustMap, 'expression.binary.comparison.greater', 'greater'>
+	| RustMap['nodes']['expression.binary.comparison.greater']
+	| BuildInput<RustMap, 'expression.binary.comparison.greater_equal'>
+	| TailInput<RustMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>
+	| RustMap['nodes']['expression.binary.comparison.greater_equal']
+	| BuildInput<RustMap, 'expression.binary.comparison.less'>
+	| TailInput<RustMap, 'expression.binary.comparison.less', 'less'>
+	| RustMap['nodes']['expression.binary.comparison.less']
+	| BuildInput<RustMap, 'expression.binary.comparison.less_equal'>
+	| TailInput<RustMap, 'expression.binary.comparison.less_equal', 'less_equal'>
+	| RustMap['nodes']['expression.binary.comparison.less_equal']
+	| BuildInput<RustMap, 'expression.binary.comparison.not_equal'>
+	| TailInput<RustMap, 'expression.binary.comparison.not_equal', 'not_equal'>
+	| RustMap['nodes']['expression.binary.comparison.not_equal']
+	| BuildInput<RustMap, 'expression.binary.logical.and'>
+	| TailInput<RustMap, 'expression.binary.logical.and', 'logical.and'>
+	| RustMap['nodes']['expression.binary.logical.and']
+	| BuildInput<RustMap, 'expression.binary.logical.or'>
+	| TailInput<RustMap, 'expression.binary.logical.or', 'logical.or'>
+	| RustMap['nodes']['expression.binary.logical.or']
+	| BuildInput<RustMap, 'expression.binary.shift.left'>
+	| TailInput<RustMap, 'expression.binary.shift.left', 'left'>
+	| RustMap['nodes']['expression.binary.shift.left']
+	| BuildInput<RustMap, 'expression.binary.shift.right'>
+	| TailInput<RustMap, 'expression.binary.shift.right', 'right'>
+	| RustMap['nodes']['expression.binary.shift.right']
+	| BuildInput<RustMap, 'expression.call'>
+	| TailInput<RustMap, 'expression.call', 'call'>
+	| RustMap['nodes']['expression.call']
+	| BuildInput<RustMap, 'expression.call.macro'>
+	| TailInput<RustMap, 'expression.call.macro', 'macro'>
+	| RustMap['nodes']['expression.call.macro']
+	| BuildInput<RustMap, 'expression.call.member'>
+	| TailInput<RustMap, 'expression.call.member', 'call.member'>
+	| RustMap['nodes']['expression.call.member']
+	| BuildInput<RustMap, 'expression.call.qualified'>
+	| TailInput<RustMap, 'expression.call.qualified', 'call.qualified'>
+	| RustMap['nodes']['expression.call.qualified']
+	| BuildInput<RustMap, 'expression.cast.conversion'>
+	| TailInput<RustMap, 'expression.cast.conversion', 'conversion'>
+	| RustMap['nodes']['expression.cast.conversion']
+	| BuildInput<RustMap, 'expression.collection.list'>
+	| TailInput<RustMap, 'expression.collection.list', 'list'>
+	| RustMap['nodes']['expression.collection.list']
+	| BuildInput<RustMap, 'expression.collection.list.repeat'>
+	| TailInput<RustMap, 'expression.collection.list.repeat', 'repeat'>
+	| RustMap['nodes']['expression.collection.list.repeat']
+	| BuildInput<RustMap, 'expression.collection.struct'>
+	| TailInput<RustMap, 'expression.collection.struct', 'struct'>
+	| RustMap['nodes']['expression.collection.struct']
+	| BuildInput<RustMap, 'expression.collection.tuple'>
+	| TailInput<RustMap, 'expression.collection.tuple', 'tuple'>
+	| RustMap['nodes']['expression.collection.tuple']
+	| BuildInput<RustMap, 'expression.instantiation'>
+	| TailInput<RustMap, 'expression.instantiation', 'instantiation'>
+	| RustMap['nodes']['expression.instantiation']
+	| BuildInput<RustMap, 'expression.lambda'>
+	| TailInput<RustMap, 'expression.lambda', 'lambda'>
+	| RustMap['nodes']['expression.lambda']
+	| BuildInput<RustMap, 'expression.member'>
+	| RustMap['nodes']['expression.member']
+	| BuildInput<RustMap, 'expression.parenthesized'>
+	| TailInput<RustMap, 'expression.parenthesized', 'parenthesized'>
+	| RustMap['nodes']['expression.parenthesized']
+	| BuildInput<RustMap, 'expression.propagate'>
+	| TailInput<RustMap, 'expression.propagate', 'propagate'>
+	| RustMap['nodes']['expression.propagate']
+	| BuildInput<RustMap, 'expression.range.exclusive'>
+	| TailInput<RustMap, 'expression.range.exclusive', 'exclusive'>
+	| RustMap['nodes']['expression.range.exclusive']
+	| BuildInput<RustMap, 'expression.range.inclusive'>
+	| TailInput<RustMap, 'expression.range.inclusive', 'inclusive'>
+	| RustMap['nodes']['expression.range.inclusive']
+	| BuildInput<RustMap, 'expression.range.inclusive.legacy'>
+	| TailInput<RustMap, 'expression.range.inclusive.legacy', 'legacy'>
+	| RustMap['nodes']['expression.range.inclusive.legacy']
+	| BuildInput<RustMap, 'expression.reference'>
+	| TailInput<RustMap, 'expression.reference', 'reference'>
+	| RustMap['nodes']['expression.reference']
+	| BuildInput<RustMap, 'expression.subscript'>
+	| TailInput<RustMap, 'expression.subscript', 'subscript'>
+	| RustMap['nodes']['expression.subscript']
+	| BuildInput<RustMap, 'expression.unary.deref'>
+	| TailInput<RustMap, 'expression.unary.deref', 'deref'>
+	| RustMap['nodes']['expression.unary.deref']
+	| BuildInput<RustMap, 'expression.unary.negation'>
+	| TailInput<RustMap, 'expression.unary.negation', 'negation'>
+	| RustMap['nodes']['expression.unary.negation']
+	| BuildInput<RustMap, 'expression.unary.not'>
+	| TailInput<RustMap, 'expression.unary.not', 'not'>
+	| RustMap['nodes']['expression.unary.not']
+	| BuildInput<RustMap, 'expression.yield'>
+	| TailInput<RustMap, 'expression.yield', 'yield'>
+	| RustMap['nodes']['expression.yield']
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'identifier.qualified'>
+	| RustMap['narrowings']['expression.range.exclusive']['end']['identifier.qualified']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw']
+	| BuildInput<RustMap, 'statement.block'>
+	| TailInput<RustMap, 'statement.block', 'block'>
+	| RustMap['nodes']['statement.block']
+	| BuildInput<RustMap, 'statement.block.async'>
+	| TailInput<RustMap, 'statement.block.async', 'async'>
+	| RustMap['nodes']['statement.block.async']
+	| BuildInput<RustMap, 'statement.block.const'>
+	| TailInput<RustMap, 'statement.block.const', 'const'>
+	| RustMap['nodes']['statement.block.const']
+	| BuildInput<RustMap, 'statement.block.generator'>
+	| TailInput<RustMap, 'statement.block.generator', 'generator'>
+	| RustMap['nodes']['statement.block.generator']
+	| BuildInput<RustMap, 'statement.block.try'>
+	| TailInput<RustMap, 'statement.block.try', 'try'>
+	| RustMap['nodes']['statement.block.try']
+	| BuildInput<RustMap, 'statement.block.unsafe'>
+	| TailInput<RustMap, 'statement.block.unsafe', 'unsafe'>
+	| RustMap['nodes']['statement.block.unsafe']
+	| BuildInput<RustMap, 'statement.break'>
+	| TailInput<RustMap, 'statement.break', 'break'>
+	| RustMap['nodes']['statement.break']
+	| BuildInput<RustMap, 'statement.continue'>
+	| TailInput<RustMap, 'statement.continue', 'continue'>
+	| RustMap['nodes']['statement.continue']
+	| BuildInput<RustMap, 'statement.if'>
+	| TailInput<RustMap, 'statement.if', 'if'>
+	| RustMap['nodes']['statement.if']
+	| BuildInput<RustMap, 'statement.loop'>
+	| TailInput<RustMap, 'statement.loop', 'loop'>
+	| RustMap['nodes']['statement.loop']
+	| BuildInput<RustMap, 'statement.loop.for_each'>
+	| TailInput<RustMap, 'statement.loop.for_each', 'for_each'>
+	| RustMap['nodes']['statement.loop.for_each']
+	| BuildInput<RustMap, 'statement.loop.while'>
+	| TailInput<RustMap, 'statement.loop.while', 'while'>
+	| RustMap['nodes']['statement.loop.while']
+	| BuildInput<RustMap, 'statement.match'>
+	| TailInput<RustMap, 'statement.match', 'match'>
+	| RustMap['nodes']['statement.match']
+	| BuildInput<RustMap, 'statement.return'>
+	| TailInput<RustMap, 'statement.return', 'return'>
+	| RustMap['nodes']['statement.return'];
+const expression_range_exclusive$394_end = (value: expression_range_exclusive$394_end$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '()':
+				return 278;
+			case 'self':
+				return 129;
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return literal_number_integer$141({ $path: 'literal.number.integer', $value: value });
+		}
+		return literal_number_float$162({ $path: 'literal.number.float', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$119({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$120({ $path: 'literal.boolean.false', $value: value });
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
+					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
+				]
+			)
+		)
+			return value;
+		return unseated('expression.range.exclusive.end', value);
+	}
+	switch (value.$path) {
+		case 'assignment':
+		case 'expression.assignment':
+			return expression_assignment$268(value);
+		case 'compound.add':
+		case 'expression.assignment.compound.add':
+			return expression_assignment_compound_add$269(value);
+		case 'bitwise_and':
+		case 'expression.assignment.compound.bitwise_and':
+			return expression_assignment_compound_bitwise_and$269(value);
+		case 'bitwise_or':
+		case 'expression.assignment.compound.bitwise_or':
+			return expression_assignment_compound_bitwise_or$269(value);
+		case 'bitwise_xor':
+		case 'expression.assignment.compound.bitwise_xor':
+			return expression_assignment_compound_bitwise_xor$269(value);
+		case 'compound.divide':
+		case 'expression.assignment.compound.divide':
+			return expression_assignment_compound_divide$269(value);
+		case 'compound.modulo':
+		case 'expression.assignment.compound.modulo':
+			return expression_assignment_compound_modulo$269(value);
+		case 'compound.multiply':
+		case 'expression.assignment.compound.multiply':
+			return expression_assignment_compound_multiply$269(value);
+		case 'shift_left':
+		case 'expression.assignment.compound.shift_left':
+			return expression_assignment_compound_shift_left$269(value);
+		case 'shift_right':
+		case 'expression.assignment.compound.shift_right':
+			return expression_assignment_compound_shift_right$269(value);
+		case 'compound.subtract':
+		case 'expression.assignment.compound.subtract':
+			return expression_assignment_compound_subtract$269(value);
+		case 'await':
+		case 'expression.await':
+			return expression_await$304(value);
+		case 'arithmetic.add':
+		case 'expression.binary.arithmetic.add':
+			return expression_binary_arithmetic_add$267(value);
+		case 'arithmetic.divide':
+		case 'expression.binary.arithmetic.divide':
+			return expression_binary_arithmetic_divide$267(value);
+		case 'arithmetic.modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return expression_binary_arithmetic_modulo$267(value);
+		case 'arithmetic.multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return expression_binary_arithmetic_multiply$267(value);
+		case 'arithmetic.subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return expression_binary_arithmetic_subtract$267(value);
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return expression_binary_bitwise_and$267(value);
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return expression_binary_bitwise_or$267(value);
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return expression_binary_bitwise_xor$267(value);
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return expression_binary_comparison_equal$267(value);
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return expression_binary_comparison_greater$267(value);
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return expression_binary_comparison_greater_equal$267(value);
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return expression_binary_comparison_less$267(value);
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return expression_binary_comparison_less_equal$267(value);
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return expression_binary_comparison_not_equal$267(value);
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return expression_binary_logical_and$267(value);
+		case 'logical.or':
+		case 'expression.binary.logical.or':
+			return expression_binary_logical_or$267(value);
+		case 'left':
+		case 'expression.binary.shift.left':
+			return expression_binary_shift_left$267(value);
+		case 'right':
+		case 'expression.binary.shift.right':
+			return expression_binary_shift_right$267(value);
+		case 'call':
+		case 'expression.call':
+			return unbuilt('expression.range.exclusive.end', value);
+		case 'macro':
+		case 'expression.call.macro':
+			return expression_call_macro$256(value);
+		case 'call.member':
+		case 'expression.call.member':
+			return unbuilt('expression.range.exclusive.end', value);
+		case 'call.qualified':
+		case 'expression.call.qualified':
+			return unbuilt('expression.range.exclusive.end', value);
+		case 'conversion':
+		case 'expression.cast.conversion':
+			return expression_cast_conversion$270(value);
+		case 'list':
+		case 'expression.collection.list':
+			return expression_collection_list$443(value);
+		case 'repeat':
+		case 'expression.collection.list.repeat':
+			return expression_collection_list_repeat$442(value);
+		case 'struct':
+		case 'expression.collection.struct':
+			return expression_collection_struct$279(value);
+		case 'tuple':
+		case 'expression.collection.tuple':
+			return expression_collection_tuple$277(value);
+		case 'instantiation':
+		case 'expression.instantiation':
+			return expression_instantiation$242(value);
+		case 'lambda':
+		case 'expression.lambda':
+			if (
+				(listed(value.parameters)
+					? value.parameters.every(
+							(item) => typeof item !== 'string' || /^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
+						)
+					: typeof value.parameters !== 'string' ||
+						/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.parameters)) &&
+				(typeof value.body !== 'string' ||
+					['()', '_', 'self'].includes(value.body) ||
+					/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.body)) &&
+				(value.statements ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						['()', ';', 'self'].includes(item) ||
+						/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
+				) &&
+				(typeof value.trailingExpression !== 'string' ||
+					['()', 'self'].includes(value.trailingExpression) ||
+					/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.trailingExpression)) &&
+				value.parameters !== undefined &&
+				value.returnType === undefined
+			)
+				return expression_lambda$374(value);
+			return expression_lambda$373(value);
+		case 'expression.member':
+			return expression_member$305(value);
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return expression_parenthesized$276(value);
+		case 'propagate':
+		case 'expression.propagate':
+			return expression_propagate$265(value);
+		case 'exclusive':
+		case 'expression.range.exclusive':
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
+		case 'inclusive':
+		case 'expression.range.inclusive':
+			return expression_range_inclusive$392(value);
+		case 'legacy':
+		case 'expression.range.inclusive.legacy':
+			return expression_range_inclusive_legacy$392(value);
+		case 'reference':
+		case 'expression.reference':
+			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+				return expression_reference$377(value);
+			if (
+				!(value.$flags ?? []).includes('exclusive') &&
+				(value.$flags ?? []).includes('raw') &&
+				(value.$flags ?? []).includes('writable') &&
+				value.argument !== undefined
+			)
+				return expression_reference$376(value);
+			if (
+				!(value.$flags ?? []).includes('exclusive') &&
+				(value.$flags ?? []).includes('raw') &&
+				!(value.$flags ?? []).includes('writable') &&
+				value.argument !== undefined
+			)
+				return expression_reference$375(value);
+			return expression_reference$378(value);
+		case 'subscript':
+		case 'expression.subscript':
+			return expression_subscript$303(value);
+		case 'deref':
+		case 'expression.unary.deref':
+			return expression_unary_deref$264(value);
+		case 'negation':
+		case 'expression.unary.negation':
+			return expression_unary_negation$264(value);
+		case 'not':
+		case 'expression.unary.not':
+			return expression_unary_not$264(value);
+		case 'yield':
+		case 'expression.yield':
+			return expression_yield$272(value);
+		case 'identifier':
+			return identifier$1(value);
+		case 'identifier.qualified':
+			return identifier_qualified$260(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return literal_boolean_false$120(value);
+		case 'true':
+		case 'literal.boolean.true':
+			return literal_boolean_true$119(value);
+		case 'character':
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return literal_character$145(value);
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return literal_character$150(value);
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return literal_character$147(value);
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return literal_character$149(value);
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return literal_character$148(value);
+			return unbuilt('expression.range.exclusive.end', value);
+		case 'float':
+		case 'literal.number.float':
+			return literal_number_float$162(value);
+		case 'integer':
+		case 'literal.number.integer':
+			return literal_number_integer$141(value);
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return literal_number_integer_binary$143(value);
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return literal_number_integer_hex$142(value);
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return literal_number_integer_octal$144(value);
+		case 'string':
+		case 'literal.string':
+			return literal_string$329(value);
+		case 'bytes':
+		case 'literal.string.bytes':
+			return literal_string_bytes$329(value);
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return literal_string_bytes_raw$330(value);
+		case 'c':
+		case 'literal.string.c':
+			return literal_string_c$329(value);
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return literal_string_c_raw$330(value);
+		case 'string.raw':
+		case 'literal.string.raw':
+			return literal_string_raw$330(value);
+		case 'block':
+		case 'statement.block':
+			return statement_block$310(value);
+		case 'async':
+		case 'statement.block.async':
+			return statement_block_async$307(value);
+		case 'const':
+		case 'statement.block.const':
+			return statement_block_const$297(value);
+		case 'generator':
+		case 'statement.block.generator':
+			return statement_block_generator$308(value);
+		case 'try':
+		case 'statement.block.try':
+			return statement_block_try$309(value);
+		case 'unsafe':
+		case 'statement.block.unsafe':
+			return statement_block_unsafe$306(value);
+		case 'break':
+		case 'statement.break':
+			return statement_break$301(value);
+		case 'continue':
+		case 'statement.continue':
+			return statement_continue$302(value);
+		case 'if':
+		case 'statement.if':
+			return statement_if$284(value);
+		case 'loop':
+		case 'statement.loop':
+			return statement_loop$295(value);
+		case 'for_each':
+		case 'statement.loop.for_each':
+			return statement_loop_for_each$296(value);
+		case 'while':
+		case 'statement.loop.while':
+			return statement_loop_while$294(value);
+		case 'match':
+		case 'statement.match':
+			return unbuilt('expression.range.exclusive.end', value);
+		case 'return':
+		case 'statement.return':
+			return statement_return$271(value);
+		default:
+			return unbuilt('expression.range.exclusive.end', value);
+	}
+};
+type expression_range_inclusive$392_end$Item =
 	| '()'
 	| 'false'
 	| 'self'
@@ -72145,7 +72335,7 @@ type expression_range_inclusive$390_end$Item =
 	| BuildInput<RustMap, 'statement.return'>
 	| TailInput<RustMap, 'statement.return', 'return'>
 	| RustMap['nodes']['statement.return'];
-const expression_range_inclusive$390_end = (value: expression_range_inclusive$390_end$Item) => {
+const expression_range_inclusive$392_end = (value: expression_range_inclusive$392_end$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '()':
@@ -72174,8 +72364,8 @@ const expression_range_inclusive$390_end = (value: expression_range_inclusive$39
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -72290,10 +72480,10 @@ const expression_range_inclusive$390_end = (value: expression_range_inclusive$39
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -72339,16 +72529,16 @@ const expression_range_inclusive$390_end = (value: expression_range_inclusive$39
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -72506,7 +72696,7 @@ const expression_range_inclusive$390_end = (value: expression_range_inclusive$39
 			return unbuilt('expression.range.inclusive.end', value);
 	}
 };
-type expression_range_inclusive$390_start$Item =
+type expression_range_inclusive$392_start$Item =
 	| '()'
 	| 'false'
 	| 'self'
@@ -72765,7 +72955,7 @@ type expression_range_inclusive$390_start$Item =
 	| BuildInput<RustMap, 'statement.return'>
 	| TailInput<RustMap, 'statement.return', 'return'>
 	| RustMap['nodes']['statement.return'];
-const expression_range_inclusive$390_start = (value: expression_range_inclusive$390_start$Item) => {
+const expression_range_inclusive$392_start = (value: expression_range_inclusive$392_start$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '()':
@@ -72794,8 +72984,8 @@ const expression_range_inclusive$390_start = (value: expression_range_inclusive$
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -72910,10 +73100,10 @@ const expression_range_inclusive$390_start = (value: expression_range_inclusive$
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -72959,16 +73149,16 @@ const expression_range_inclusive$390_start = (value: expression_range_inclusive$
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -73126,7 +73316,7 @@ const expression_range_inclusive$390_start = (value: expression_range_inclusive$
 			return unbuilt('expression.range.inclusive.start', value);
 	}
 };
-type expression_range_inclusive_legacy$390_end$Item =
+type expression_range_inclusive_legacy$392_end$Item =
 	| '()'
 	| 'false'
 	| 'self'
@@ -73385,7 +73575,7 @@ type expression_range_inclusive_legacy$390_end$Item =
 	| BuildInput<RustMap, 'statement.return'>
 	| TailInput<RustMap, 'statement.return', 'return'>
 	| RustMap['nodes']['statement.return'];
-const expression_range_inclusive_legacy$390_end = (value: expression_range_inclusive_legacy$390_end$Item) => {
+const expression_range_inclusive_legacy$392_end = (value: expression_range_inclusive_legacy$392_end$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '()':
@@ -73414,8 +73604,8 @@ const expression_range_inclusive_legacy$390_end = (value: expression_range_inclu
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -73530,10 +73720,10 @@ const expression_range_inclusive_legacy$390_end = (value: expression_range_inclu
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -73579,16 +73769,16 @@ const expression_range_inclusive_legacy$390_end = (value: expression_range_inclu
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -73746,7 +73936,7 @@ const expression_range_inclusive_legacy$390_end = (value: expression_range_inclu
 			return unbuilt('expression.range.inclusive.legacy.end', value);
 	}
 };
-type expression_range_inclusive_legacy$390_start$Item =
+type expression_range_inclusive_legacy$392_start$Item =
 	| '()'
 	| 'false'
 	| 'self'
@@ -74005,7 +74195,7 @@ type expression_range_inclusive_legacy$390_start$Item =
 	| BuildInput<RustMap, 'statement.return'>
 	| TailInput<RustMap, 'statement.return', 'return'>
 	| RustMap['nodes']['statement.return'];
-const expression_range_inclusive_legacy$390_start = (value: expression_range_inclusive_legacy$390_start$Item) => {
+const expression_range_inclusive_legacy$392_start = (value: expression_range_inclusive_legacy$392_start$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '()':
@@ -74034,8 +74224,8 @@ const expression_range_inclusive_legacy$390_start = (value: expression_range_inc
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -74150,10 +74340,10 @@ const expression_range_inclusive_legacy$390_start = (value: expression_range_inc
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -74199,16 +74389,16 @@ const expression_range_inclusive_legacy$390_start = (value: expression_range_inc
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -74654,8 +74844,8 @@ const expression_reference$375_argument = (value: expression_reference$375_argum
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -74770,10 +74960,10 @@ const expression_reference$375_argument = (value: expression_reference$375_argum
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -74819,16 +75009,16 @@ const expression_reference$375_argument = (value: expression_reference$375_argum
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -75274,8 +75464,8 @@ const expression_reference$376_argument = (value: expression_reference$376_argum
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -75390,10 +75580,10 @@ const expression_reference$376_argument = (value: expression_reference$376_argum
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -75439,16 +75629,16 @@ const expression_reference$376_argument = (value: expression_reference$376_argum
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -75894,8 +76084,8 @@ const expression_reference$377_argument = (value: expression_reference$377_argum
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -76010,10 +76200,10 @@ const expression_reference$377_argument = (value: expression_reference$377_argum
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -76059,16 +76249,16 @@ const expression_reference$377_argument = (value: expression_reference$377_argum
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -76514,8 +76704,8 @@ const expression_reference$378_argument = (value: expression_reference$378_argum
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -76630,10 +76820,10 @@ const expression_reference$378_argument = (value: expression_reference$378_argum
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -76679,16 +76869,16 @@ const expression_reference$378_argument = (value: expression_reference$378_argum
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -77134,8 +77324,8 @@ const expression_subscript$303_index = (value: expression_subscript$303_index$It
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -77250,10 +77440,10 @@ const expression_subscript$303_index = (value: expression_subscript$303_index$It
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -77299,16 +77489,16 @@ const expression_subscript$303_index = (value: expression_subscript$303_index$It
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -77754,8 +77944,8 @@ const expression_subscript$303_object = (value: expression_subscript$303_object$
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -77870,10 +78060,10 @@ const expression_subscript$303_object = (value: expression_subscript$303_object$
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -77919,16 +78109,16 @@ const expression_subscript$303_object = (value: expression_subscript$303_object$
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -78374,8 +78564,8 @@ const expression_unary_deref$264_argument = (value: expression_unary_deref$264_a
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -78490,10 +78680,10 @@ const expression_unary_deref$264_argument = (value: expression_unary_deref$264_a
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -78539,16 +78729,16 @@ const expression_unary_deref$264_argument = (value: expression_unary_deref$264_a
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -78994,8 +79184,8 @@ const expression_unary_negation$264_argument = (value: expression_unary_negation
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -79110,10 +79300,10 @@ const expression_unary_negation$264_argument = (value: expression_unary_negation
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -79159,16 +79349,16 @@ const expression_unary_negation$264_argument = (value: expression_unary_negation
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -79614,8 +79804,8 @@ const expression_unary_not$264_argument = (value: expression_unary_not$264_argum
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -79730,10 +79920,10 @@ const expression_unary_not$264_argument = (value: expression_unary_not$264_argum
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -79779,16 +79969,16 @@ const expression_unary_not$264_argument = (value: expression_unary_not$264_argum
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -80234,8 +80424,8 @@ const expression_yield$272_expression = (value: expression_yield$272_expression$
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -80350,10 +80540,10 @@ const expression_yield$272_expression = (value: expression_yield$272_expression$
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -80399,16 +80589,16 @@ const expression_yield$272_expression = (value: expression_yield$272_expression$
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -80665,7 +80855,7 @@ const identifier_qualified$260_qualifier = (value: identifier_qualified$260_qual
 			case 'crate':
 				return 131;
 			case 'self':
-				return 489;
+				return 491;
 			case 'super':
 				return 130;
 			default:
@@ -80677,14 +80867,14 @@ const identifier_qualified$260_qualifier = (value: identifier_qualified$260_qual
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 130, 131, 236, 244, 260, 489])) return value;
+		if (seated(value, [1, 130, 131, 236, 244, 260, 491])) return value;
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$489(value);
+			if (value.$value === 'self') return identifier$491(value);
 			return identifier$1(value);
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -80747,7 +80937,7 @@ const identifier_qualified$261_qualifier = (value: identifier_qualified$261_qual
 			case 'crate':
 				return 131;
 			case 'self':
-				return 489;
+				return 491;
 			case 'super':
 				return 130;
 			default:
@@ -80759,14 +80949,14 @@ const identifier_qualified$261_qualifier = (value: identifier_qualified$261_qual
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 130, 131, 244, 260, 489])) return value;
+		if (seated(value, [1, 130, 131, 244, 260, 491])) return value;
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$489(value);
+			if (value.$value === 'self') return identifier$491(value);
 			return identifier$1(value);
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -80829,7 +81019,7 @@ const identifier_qualified$262_qualifier = (value: identifier_qualified$262_qual
 			case 'crate':
 				return 131;
 			case 'self':
-				return 489;
+				return 491;
 			case 'super':
 				return 130;
 			default:
@@ -80841,14 +81031,14 @@ const identifier_qualified$262_qualifier = (value: identifier_qualified$262_qual
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 130, 131, 236, 243, 244, 260, 489])) return value;
+		if (seated(value, [1, 130, 131, 236, 243, 244, 260, 491])) return value;
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$489(value);
+			if (value.$value === 'self') return identifier$491(value);
 			return identifier$1(value);
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
@@ -81422,7 +81612,7 @@ const pattern_as$322_pattern = (value: pattern_as$322_pattern$Item) => {
 			case '..':
 				return 318;
 			case '_':
-				return 435;
+				return 437;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
@@ -81444,7 +81634,7 @@ const pattern_as$322_pattern = (value: pattern_as$322_pattern$Item) => {
 				value,
 				[
 					1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 312, 313, 314, 315, 316, 318, 319,
-					320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 371, 419, 420, 421, 435, 436, 483, 486
+					320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 485, 488
 				]
 			)
 		)
@@ -81538,7 +81728,7 @@ const pattern_as$322_pattern = (value: pattern_as$322_pattern$Item) => {
 			return pattern_as$322(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$483(value);
+			return pattern_const$485(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -81554,25 +81744,25 @@ const pattern_as$322_pattern = (value: pattern_as$322_pattern$Item) => {
 			return pattern_list$314(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$486(value);
+			return pattern_macro$488(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$319(value);
 		case 'parenthesized':
 		case 'pattern.parenthesized':
-			return pattern_parenthesized$436(value);
+			return pattern_parenthesized$438(value);
 		case 'exclusive':
 		case 'pattern.range.exclusive':
-			if (value.start !== undefined && value.end === undefined) return pattern_range_exclusive$421(value);
-			if (value.end !== undefined && value.start === undefined) return pattern_range_exclusive$419(value);
-			return pattern_range_exclusive$420(value);
+			if (value.start !== undefined && value.end === undefined) return pattern_range_exclusive$423(value);
+			if (value.end !== undefined && value.start === undefined) return pattern_range_exclusive$421(value);
+			return pattern_range_exclusive$422(value);
 		case 'inclusive':
 		case 'pattern.range.inclusive':
-			if (value.end !== undefined && value.start === undefined) return pattern_range_inclusive$419(value);
-			return pattern_range_inclusive$420(value);
+			if (value.end !== undefined && value.start === undefined) return pattern_range_inclusive$421(value);
+			return pattern_range_inclusive$422(value);
 		case 'legacy':
 		case 'pattern.range.inclusive.legacy':
-			return pattern_range_inclusive_legacy$420(value);
+			return pattern_range_inclusive_legacy$422(value);
 		case 'reference':
 		case 'pattern.reference':
 			return pattern_reference$321(value);
@@ -81586,7 +81776,7 @@ const pattern_as$322_pattern = (value: pattern_as$322_pattern$Item) => {
 			return unbuilt('pattern.as.pattern', value);
 	}
 };
-type pattern_const$483_statements$Item =
+type pattern_const$485_statements$Item =
 	| '()'
 	| ';'
 	| 'false'
@@ -82119,7 +82309,7 @@ type pattern_const$483_statements$Item =
 	| BuildInput<RustMap, 'statement.return'>
 	| TailInput<RustMap, 'statement.return', 'return'>
 	| RustMap['nodes']['statement.return'];
-const pattern_const$483_statements = (value: pattern_const$483_statements$Item) => {
+const pattern_const$485_statements = (value: pattern_const$485_statements$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
@@ -82155,8 +82345,8 @@ const pattern_const$483_statements = (value: pattern_const$483_statements$Item) 
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 386, 387,
-					395, 396, 416, 417, 418, 422, 423, 424
+					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 388, 389,
+					397, 398, 418, 419, 420, 424, 425, 426
 				]
 			)
 		)
@@ -82168,7 +82358,7 @@ const pattern_const$483_statements = (value: pattern_const$483_statements$Item) 
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 260, 263, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 298, 301, 302, 303, 304, 305, 325, 328, 329, 330,
-					331, 333, 371, 373, 374, 375, 376, 377, 378, 390, 391, 392, 393, 440, 441
+					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -82256,21 +82446,21 @@ const pattern_const$483_statements = (value: pattern_const$483_statements$Item) 
 			return unbuilt('pattern.const.statements', value);
 		case 'brace':
 		case 'declaration.macro.brace':
-			return declaration_macro_brace$418(value);
+			return declaration_macro_brace$420(value);
 		case 'bracket':
 		case 'declaration.macro.bracket':
-			return declaration_macro_bracket$417(value);
+			return declaration_macro_bracket$419(value);
 		case 'paren':
 		case 'declaration.macro.paren':
-			return declaration_macro_paren$416(value);
+			return declaration_macro_paren$418(value);
 		case 'module':
 		case 'declaration.module':
-			if (value.name !== undefined && value.statements === undefined) return declaration_module$386(value);
-			return declaration_module$387(value);
+			if (value.name !== undefined && value.statements === undefined) return declaration_module$388(value);
+			return declaration_module$389(value);
 		case 'foreign':
 		case 'declaration.module.foreign':
-			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$395(value);
-			return declaration_module_foreign$396(value);
+			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$397(value);
+			return declaration_module_foreign$398(value);
 		case 'module.private':
 		case 'declaration.module.private':
 			return unbuilt('pattern.const.statements', value);
@@ -82551,10 +82741,10 @@ const pattern_const$483_statements = (value: pattern_const$483_statements$Item) 
 			return b.expressionStatement.withSemi(expression_cast_conversion$270(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.withSemi(expression_collection_list$441(value));
+			return b.expressionStatement.withSemi(expression_collection_list$443(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.withSemi(expression_collection_list_repeat$440(value));
+			return b.expressionStatement.withSemi(expression_collection_list_repeat$442(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.withSemi(expression_collection_struct$279(value));
@@ -82601,18 +82791,18 @@ const pattern_const$483_statements = (value: pattern_const$483_statements$Item) 
 		case 'exclusive':
 		case 'expression.range.exclusive':
 			if (value.end === undefined && value.start === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$393(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$395(value));
 			if (value.start !== undefined && value.end === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$391(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$393(value));
 			if (value.end !== undefined && value.start === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$392(value));
-			return b.expressionStatement.withSemi(expression_range_exclusive$390(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$394(value));
+			return b.expressionStatement.withSemi(expression_range_exclusive$392(value));
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return b.expressionStatement.withSemi(expression_range_inclusive$390(value));
+			return b.expressionStatement.withSemi(expression_range_inclusive$392(value));
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$390(value));
+			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$392(value));
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -82788,7 +82978,7 @@ const pattern_const$483_statements = (value: pattern_const$483_statements$Item) 
 			return unbuilt('pattern.const.statements', value);
 	}
 };
-type pattern_const$483_trailingExpression$Item =
+type pattern_const$485_trailingExpression$Item =
 	| '()'
 	| 'false'
 	| 'self'
@@ -83047,7 +83237,7 @@ type pattern_const$483_trailingExpression$Item =
 	| BuildInput<RustMap, 'statement.return'>
 	| TailInput<RustMap, 'statement.return', 'return'>
 	| RustMap['nodes']['statement.return'];
-const pattern_const$483_trailingExpression = (value: pattern_const$483_trailingExpression$Item) => {
+const pattern_const$485_trailingExpression = (value: pattern_const$485_trailingExpression$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '()':
@@ -83076,8 +83266,8 @@ const pattern_const$483_trailingExpression = (value: pattern_const$483_trailingE
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -83192,10 +83382,10 @@ const pattern_const$483_trailingExpression = (value: pattern_const$483_trailingE
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -83241,16 +83431,16 @@ const pattern_const$483_trailingExpression = (value: pattern_const$483_trailingE
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -83524,7 +83714,7 @@ const pattern_expression_call_construct$315_arguments$item = (
 			case '..':
 				return 318;
 			case '_':
-				return 435;
+				return 437;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -83548,8 +83738,8 @@ const pattern_expression_call_construct$315_arguments$item = (
 				value,
 				[
 					1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 311, 312, 313, 314, 315, 316, 318,
-					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 419, 420, 421, 435, 436, 437, 483,
-					486
+					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 439, 485,
+					488
 				]
 			)
 		)
@@ -83643,7 +83833,7 @@ const pattern_expression_call_construct$315_arguments$item = (
 			return pattern_as$322(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$483(value);
+			return pattern_const$485(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -83659,28 +83849,28 @@ const pattern_expression_call_construct$315_arguments$item = (
 			return pattern_list$314(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$486(value);
+			return pattern_macro$488(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$319(value);
 		case 'or':
 		case 'pattern.or':
-			return pattern_or$437(value);
+			return pattern_or$439(value);
 		case 'parenthesized':
 		case 'pattern.parenthesized':
-			return pattern_parenthesized$436(value);
+			return pattern_parenthesized$438(value);
 		case 'exclusive':
 		case 'pattern.range.exclusive':
-			if (value.start !== undefined && value.end === undefined) return pattern_range_exclusive$421(value);
-			if (value.end !== undefined && value.start === undefined) return pattern_range_exclusive$419(value);
-			return pattern_range_exclusive$420(value);
+			if (value.start !== undefined && value.end === undefined) return pattern_range_exclusive$423(value);
+			if (value.end !== undefined && value.start === undefined) return pattern_range_exclusive$421(value);
+			return pattern_range_exclusive$422(value);
 		case 'inclusive':
 		case 'pattern.range.inclusive':
-			if (value.end !== undefined && value.start === undefined) return pattern_range_inclusive$419(value);
-			return pattern_range_inclusive$420(value);
+			if (value.end !== undefined && value.start === undefined) return pattern_range_inclusive$421(value);
+			return pattern_range_inclusive$422(value);
 		case 'legacy':
 		case 'pattern.range.inclusive.legacy':
-			return pattern_range_inclusive_legacy$420(value);
+			return pattern_range_inclusive_legacy$422(value);
 		case 'reference':
 		case 'pattern.reference':
 			return pattern_reference$321(value);
@@ -83750,14 +83940,14 @@ const pattern_expression_call_construct$316_fields$item = (
 		return unnumbered('pattern.expression.call.construct.fields', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [317, 318, 414, 415])) return value;
+		if (seated(value, [317, 318, 416, 417])) return value;
 		return unseated('pattern.expression.call.construct.fields', value);
 	}
 	switch (value.$path) {
 		case 'field':
 		case 'pattern.struct.field':
-			if (value.member !== undefined && value.pattern === undefined) return pattern_struct_field$414(value);
-			return pattern_struct_field$415(value);
+			if (value.member !== undefined && value.pattern === undefined) return pattern_struct_field$416(value);
+			return pattern_struct_field$417(value);
 		default:
 			return unbuilt('pattern.expression.call.construct.fields', value);
 	}
@@ -83838,7 +84028,7 @@ const pattern_generic$312_typeArguments$item = (value: pattern_generic$312_typeA
 		return unnumbered('pattern.generic.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [430])) return value;
+		if (seated(value, [432])) return value;
 		return unseated('pattern.generic.typeArguments', value);
 	}
 	return unbuilt('pattern.generic.typeArguments', value);
@@ -83957,7 +84147,7 @@ const pattern_list$314_elements$item = (value: pattern_list$314_elements$item$It
 			case '..':
 				return 318;
 			case '_':
-				return 435;
+				return 437;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -83981,8 +84171,8 @@ const pattern_list$314_elements$item = (value: pattern_list$314_elements$item$It
 				value,
 				[
 					1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 311, 312, 313, 314, 315, 316, 318,
-					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 419, 420, 421, 435, 436, 437, 483,
-					486
+					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 439, 485,
+					488
 				]
 			)
 		)
@@ -84076,7 +84266,7 @@ const pattern_list$314_elements$item = (value: pattern_list$314_elements$item$It
 			return pattern_as$322(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$483(value);
+			return pattern_const$485(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -84092,28 +84282,28 @@ const pattern_list$314_elements$item = (value: pattern_list$314_elements$item$It
 			return pattern_list$314(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$486(value);
+			return pattern_macro$488(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$319(value);
 		case 'or':
 		case 'pattern.or':
-			return pattern_or$437(value);
+			return pattern_or$439(value);
 		case 'parenthesized':
 		case 'pattern.parenthesized':
-			return pattern_parenthesized$436(value);
+			return pattern_parenthesized$438(value);
 		case 'exclusive':
 		case 'pattern.range.exclusive':
-			if (value.start !== undefined && value.end === undefined) return pattern_range_exclusive$421(value);
-			if (value.end !== undefined && value.start === undefined) return pattern_range_exclusive$419(value);
-			return pattern_range_exclusive$420(value);
+			if (value.start !== undefined && value.end === undefined) return pattern_range_exclusive$423(value);
+			if (value.end !== undefined && value.start === undefined) return pattern_range_exclusive$421(value);
+			return pattern_range_exclusive$422(value);
 		case 'inclusive':
 		case 'pattern.range.inclusive':
-			if (value.end !== undefined && value.start === undefined) return pattern_range_inclusive$419(value);
-			return pattern_range_inclusive$420(value);
+			if (value.end !== undefined && value.start === undefined) return pattern_range_inclusive$421(value);
+			return pattern_range_inclusive$422(value);
 		case 'legacy':
 		case 'pattern.range.inclusive.legacy':
-			return pattern_range_inclusive_legacy$420(value);
+			return pattern_range_inclusive_legacy$422(value);
 		case 'reference':
 		case 'pattern.reference':
 			return pattern_reference$321(value);
@@ -84127,7 +84317,7 @@ const pattern_list$314_elements$item = (value: pattern_list$314_elements$item$It
 			return unbuilt('pattern.list.elements', value);
 	}
 };
-type pattern_macro$486_arguments$Item =
+type pattern_macro$488_arguments$Item =
 	| BuildInput<RustMap, 'element.macro.token_tree.delimited.brace'>
 	| TailInput<RustMap, 'element.macro.token_tree.delimited.brace', 'brace'>
 	| RustMap['nodes']['element.macro.token_tree.delimited.brace']
@@ -84137,7 +84327,7 @@ type pattern_macro$486_arguments$Item =
 	| BuildInput<RustMap, 'element.macro.token_tree.delimited.paren'>
 	| TailInput<RustMap, 'element.macro.token_tree.delimited.paren', 'paren'>
 	| RustMap['nodes']['element.macro.token_tree.delimited.paren'];
-const pattern_macro$486_arguments = (value: pattern_macro$486_arguments$Item) => {
+const pattern_macro$488_arguments = (value: pattern_macro$488_arguments$Item) => {
 	if (typeof value === 'string') {
 		return untexted('pattern.macro.arguments', value);
 	}
@@ -84145,31 +84335,31 @@ const pattern_macro$486_arguments = (value: pattern_macro$486_arguments$Item) =>
 		return unnumbered('pattern.macro.arguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [257, 411, 412, 413])) return value;
+		if (seated(value, [257, 413, 414, 415])) return value;
 		return unseated('pattern.macro.arguments', value);
 	}
 	switch (value.$path) {
 		case 'brace':
 		case 'element.macro.token_tree.delimited.brace':
-			return element_macro_token_tree_delimited_brace$413(value);
+			return element_macro_token_tree_delimited_brace$415(value);
 		case 'bracket':
 		case 'element.macro.token_tree.delimited.bracket':
-			return element_macro_token_tree_delimited_bracket$412(value);
+			return element_macro_token_tree_delimited_bracket$414(value);
 		case 'paren':
 		case 'element.macro.token_tree.delimited.paren':
-			return element_macro_token_tree_delimited_paren$411(value);
+			return element_macro_token_tree_delimited_paren$413(value);
 		default:
 			return unbuilt('pattern.macro.arguments', value);
 	}
 };
-type pattern_macro$486_callee$Item =
+type pattern_macro$488_callee$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| PathInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
 	| RustMap['narrowings']['pattern.macro']['callee']['identifier.qualified'];
-const pattern_macro$486_callee = (value: pattern_macro$486_callee$Item) => {
+const pattern_macro$488_callee = (value: pattern_macro$488_callee$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
@@ -84222,7 +84412,7 @@ const pattern_mutable$319_pattern = (value: pattern_mutable$319_pattern$Item) =>
 			return unbuilt('pattern.mutable.pattern', value);
 	}
 };
-type pattern_or$437_patterns$item$Item =
+type pattern_or$439_patterns$item$Item =
 	| '..'
 	| '_'
 	| 'false'
@@ -84327,13 +84517,13 @@ type pattern_or$437_patterns$item$Item =
 	| BuildInput<RustMap, 'pattern.tuple'>
 	| TailInput<RustMap, 'pattern.tuple', 'tuple'>
 	| RustMap['nodes']['pattern.tuple'];
-const pattern_or$437_patterns$item = (value: pattern_or$437_patterns$item$Item) => {
+const pattern_or$439_patterns$item = (value: pattern_or$439_patterns$item$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '..':
 				return 318;
 			case '_':
-				return 435;
+				return 437;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
@@ -84355,7 +84545,7 @@ const pattern_or$437_patterns$item = (value: pattern_or$437_patterns$item$Item) 
 				value,
 				[
 					1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 312, 313, 314, 315, 316, 318, 319,
-					320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 371, 419, 420, 421, 435, 436, 483, 486
+					320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 485, 488
 				]
 			)
 		)
@@ -84449,7 +84639,7 @@ const pattern_or$437_patterns$item = (value: pattern_or$437_patterns$item$Item) 
 			return pattern_as$322(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$483(value);
+			return pattern_const$485(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -84465,25 +84655,25 @@ const pattern_or$437_patterns$item = (value: pattern_or$437_patterns$item$Item) 
 			return pattern_list$314(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$486(value);
+			return pattern_macro$488(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$319(value);
 		case 'parenthesized':
 		case 'pattern.parenthesized':
-			return pattern_parenthesized$436(value);
+			return pattern_parenthesized$438(value);
 		case 'exclusive':
 		case 'pattern.range.exclusive':
-			if (value.start !== undefined && value.end === undefined) return pattern_range_exclusive$421(value);
-			if (value.end !== undefined && value.start === undefined) return pattern_range_exclusive$419(value);
-			return pattern_range_exclusive$420(value);
+			if (value.start !== undefined && value.end === undefined) return pattern_range_exclusive$423(value);
+			if (value.end !== undefined && value.start === undefined) return pattern_range_exclusive$421(value);
+			return pattern_range_exclusive$422(value);
 		case 'inclusive':
 		case 'pattern.range.inclusive':
-			if (value.end !== undefined && value.start === undefined) return pattern_range_inclusive$419(value);
-			return pattern_range_inclusive$420(value);
+			if (value.end !== undefined && value.start === undefined) return pattern_range_inclusive$421(value);
+			return pattern_range_inclusive$422(value);
 		case 'legacy':
 		case 'pattern.range.inclusive.legacy':
-			return pattern_range_inclusive_legacy$420(value);
+			return pattern_range_inclusive_legacy$422(value);
 		case 'reference':
 		case 'pattern.reference':
 			return pattern_reference$321(value);
@@ -84497,7 +84687,7 @@ const pattern_or$437_patterns$item = (value: pattern_or$437_patterns$item$Item) 
 			return unbuilt('pattern.or.patterns', value);
 	}
 };
-type pattern_parenthesized$436_pattern$Item =
+type pattern_parenthesized$438_pattern$Item =
 	| '..'
 	| '_'
 	| 'false'
@@ -84605,13 +84795,13 @@ type pattern_parenthesized$436_pattern$Item =
 	| BuildInput<RustMap, 'pattern.tuple'>
 	| TailInput<RustMap, 'pattern.tuple', 'tuple'>
 	| RustMap['nodes']['pattern.tuple'];
-const pattern_parenthesized$436_pattern = (value: pattern_parenthesized$436_pattern$Item) => {
+const pattern_parenthesized$438_pattern = (value: pattern_parenthesized$438_pattern$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '..':
 				return 318;
 			case '_':
-				return 435;
+				return 437;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -84635,8 +84825,8 @@ const pattern_parenthesized$436_pattern = (value: pattern_parenthesized$436_patt
 				value,
 				[
 					1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 311, 312, 313, 314, 315, 316, 318,
-					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 419, 420, 421, 435, 436, 437, 483,
-					486
+					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 439, 485,
+					488
 				]
 			)
 		)
@@ -84730,7 +84920,7 @@ const pattern_parenthesized$436_pattern = (value: pattern_parenthesized$436_patt
 			return pattern_as$322(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$483(value);
+			return pattern_const$485(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -84746,28 +84936,28 @@ const pattern_parenthesized$436_pattern = (value: pattern_parenthesized$436_patt
 			return pattern_list$314(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$486(value);
+			return pattern_macro$488(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$319(value);
 		case 'or':
 		case 'pattern.or':
-			return pattern_or$437(value);
+			return pattern_or$439(value);
 		case 'parenthesized':
 		case 'pattern.parenthesized':
-			return pattern_parenthesized$436(value);
+			return pattern_parenthesized$438(value);
 		case 'exclusive':
 		case 'pattern.range.exclusive':
-			if (value.start !== undefined && value.end === undefined) return pattern_range_exclusive$421(value);
-			if (value.end !== undefined && value.start === undefined) return pattern_range_exclusive$419(value);
-			return pattern_range_exclusive$420(value);
+			if (value.start !== undefined && value.end === undefined) return pattern_range_exclusive$423(value);
+			if (value.end !== undefined && value.start === undefined) return pattern_range_exclusive$421(value);
+			return pattern_range_exclusive$422(value);
 		case 'inclusive':
 		case 'pattern.range.inclusive':
-			if (value.end !== undefined && value.start === undefined) return pattern_range_inclusive$419(value);
-			return pattern_range_inclusive$420(value);
+			if (value.end !== undefined && value.start === undefined) return pattern_range_inclusive$421(value);
+			return pattern_range_inclusive$422(value);
 		case 'legacy':
 		case 'pattern.range.inclusive.legacy':
-			return pattern_range_inclusive_legacy$420(value);
+			return pattern_range_inclusive_legacy$422(value);
 		case 'reference':
 		case 'pattern.reference':
 			return pattern_reference$321(value);
@@ -84781,7 +84971,7 @@ const pattern_parenthesized$436_pattern = (value: pattern_parenthesized$436_patt
 			return unbuilt('pattern.parenthesized.pattern', value);
 	}
 };
-type pattern_range$421_start$Item =
+type pattern_range$423_start$Item =
 	| 'crate'
 	| 'false'
 	| 'self'
@@ -84843,13 +85033,13 @@ type pattern_range$421_start$Item =
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
 	| RustMap['nodes']['literal.string.raw'];
-const pattern_range$421_start = (value: pattern_range$421_start$Item) => {
+const pattern_range$423_start = (value: pattern_range$423_start$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'crate':
 				return 131;
 			case 'self':
-				return 489;
+				return 491;
 			case 'super':
 				return 130;
 			default:
@@ -84873,7 +85063,7 @@ const pattern_range$421_start = (value: pattern_range$421_start$Item) => {
 				value,
 				[
 					1, 119, 120, 130, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 326, 327, 328, 329, 330,
-					331, 333, 371, 489
+					331, 333, 371, 491
 				]
 			)
 		)
@@ -84884,7 +85074,7 @@ const pattern_range$421_start = (value: pattern_range$421_start$Item) => {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$489(value);
+			if (value.$value === 'self') return identifier$491(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -84969,7 +85159,7 @@ const pattern_range$421_start = (value: pattern_range$421_start$Item) => {
 			return unbuilt('pattern.range.start', value);
 	}
 };
-type pattern_range_exclusive$419_end$Item =
+type pattern_range_exclusive$421_end$Item =
 	| 'crate'
 	| 'false'
 	| 'self'
@@ -85031,13 +85221,13 @@ type pattern_range_exclusive$419_end$Item =
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
 	| RustMap['nodes']['literal.string.raw'];
-const pattern_range_exclusive$419_end = (value: pattern_range_exclusive$419_end$Item) => {
+const pattern_range_exclusive$421_end = (value: pattern_range_exclusive$421_end$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'crate':
 				return 131;
 			case 'self':
-				return 489;
+				return 491;
 			case 'super':
 				return 130;
 			default:
@@ -85061,7 +85251,7 @@ const pattern_range_exclusive$419_end = (value: pattern_range_exclusive$419_end$
 				value,
 				[
 					1, 119, 120, 130, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 326, 327, 328, 329, 330,
-					331, 333, 371, 489
+					331, 333, 371, 491
 				]
 			)
 		)
@@ -85072,7 +85262,7 @@ const pattern_range_exclusive$419_end = (value: pattern_range_exclusive$419_end$
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$489(value);
+			if (value.$value === 'self') return identifier$491(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -85157,7 +85347,7 @@ const pattern_range_exclusive$419_end = (value: pattern_range_exclusive$419_end$
 			return unbuilt('pattern.range.exclusive.end', value);
 	}
 };
-type pattern_range_exclusive$420_end$Item =
+type pattern_range_exclusive$422_end$Item =
 	| 'crate'
 	| 'false'
 	| 'self'
@@ -85219,13 +85409,13 @@ type pattern_range_exclusive$420_end$Item =
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
 	| RustMap['nodes']['literal.string.raw'];
-const pattern_range_exclusive$420_end = (value: pattern_range_exclusive$420_end$Item) => {
+const pattern_range_exclusive$422_end = (value: pattern_range_exclusive$422_end$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'crate':
 				return 131;
 			case 'self':
-				return 489;
+				return 491;
 			case 'super':
 				return 130;
 			default:
@@ -85249,7 +85439,7 @@ const pattern_range_exclusive$420_end = (value: pattern_range_exclusive$420_end$
 				value,
 				[
 					1, 119, 120, 130, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 326, 327, 328, 329, 330,
-					331, 333, 371, 489
+					331, 333, 371, 491
 				]
 			)
 		)
@@ -85260,7 +85450,7 @@ const pattern_range_exclusive$420_end = (value: pattern_range_exclusive$420_end$
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$489(value);
+			if (value.$value === 'self') return identifier$491(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -85345,7 +85535,7 @@ const pattern_range_exclusive$420_end = (value: pattern_range_exclusive$420_end$
 			return unbuilt('pattern.range.exclusive.end', value);
 	}
 };
-type pattern_range_exclusive$420_start$Item =
+type pattern_range_exclusive$422_start$Item =
 	| 'crate'
 	| 'false'
 	| 'self'
@@ -85407,13 +85597,13 @@ type pattern_range_exclusive$420_start$Item =
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
 	| RustMap['nodes']['literal.string.raw'];
-const pattern_range_exclusive$420_start = (value: pattern_range_exclusive$420_start$Item) => {
+const pattern_range_exclusive$422_start = (value: pattern_range_exclusive$422_start$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'crate':
 				return 131;
 			case 'self':
-				return 489;
+				return 491;
 			case 'super':
 				return 130;
 			default:
@@ -85437,7 +85627,7 @@ const pattern_range_exclusive$420_start = (value: pattern_range_exclusive$420_st
 				value,
 				[
 					1, 119, 120, 130, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 326, 327, 328, 329, 330,
-					331, 333, 371, 489
+					331, 333, 371, 491
 				]
 			)
 		)
@@ -85448,7 +85638,7 @@ const pattern_range_exclusive$420_start = (value: pattern_range_exclusive$420_st
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$489(value);
+			if (value.$value === 'self') return identifier$491(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -85533,7 +85723,7 @@ const pattern_range_exclusive$420_start = (value: pattern_range_exclusive$420_st
 			return unbuilt('pattern.range.exclusive.start', value);
 	}
 };
-type pattern_range_exclusive$421_start$Item =
+type pattern_range_exclusive$423_start$Item =
 	| 'crate'
 	| 'false'
 	| 'self'
@@ -85595,13 +85785,13 @@ type pattern_range_exclusive$421_start$Item =
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
 	| RustMap['nodes']['literal.string.raw'];
-const pattern_range_exclusive$421_start = (value: pattern_range_exclusive$421_start$Item) => {
+const pattern_range_exclusive$423_start = (value: pattern_range_exclusive$423_start$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'crate':
 				return 131;
 			case 'self':
-				return 489;
+				return 491;
 			case 'super':
 				return 130;
 			default:
@@ -85625,7 +85815,7 @@ const pattern_range_exclusive$421_start = (value: pattern_range_exclusive$421_st
 				value,
 				[
 					1, 119, 120, 130, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 326, 327, 328, 329, 330,
-					331, 333, 371, 489
+					331, 333, 371, 491
 				]
 			)
 		)
@@ -85636,7 +85826,7 @@ const pattern_range_exclusive$421_start = (value: pattern_range_exclusive$421_st
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$489(value);
+			if (value.$value === 'self') return identifier$491(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -85721,7 +85911,7 @@ const pattern_range_exclusive$421_start = (value: pattern_range_exclusive$421_st
 			return unbuilt('pattern.range.exclusive.start', value);
 	}
 };
-type pattern_range_inclusive$419_end$Item =
+type pattern_range_inclusive$421_end$Item =
 	| 'crate'
 	| 'false'
 	| 'self'
@@ -85783,13 +85973,13 @@ type pattern_range_inclusive$419_end$Item =
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
 	| RustMap['nodes']['literal.string.raw'];
-const pattern_range_inclusive$419_end = (value: pattern_range_inclusive$419_end$Item) => {
+const pattern_range_inclusive$421_end = (value: pattern_range_inclusive$421_end$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'crate':
 				return 131;
 			case 'self':
-				return 489;
+				return 491;
 			case 'super':
 				return 130;
 			default:
@@ -85813,7 +86003,7 @@ const pattern_range_inclusive$419_end = (value: pattern_range_inclusive$419_end$
 				value,
 				[
 					1, 119, 120, 130, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 326, 327, 328, 329, 330,
-					331, 333, 371, 489
+					331, 333, 371, 491
 				]
 			)
 		)
@@ -85824,7 +86014,7 @@ const pattern_range_inclusive$419_end = (value: pattern_range_inclusive$419_end$
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$489(value);
+			if (value.$value === 'self') return identifier$491(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -85909,7 +86099,7 @@ const pattern_range_inclusive$419_end = (value: pattern_range_inclusive$419_end$
 			return unbuilt('pattern.range.inclusive.end', value);
 	}
 };
-type pattern_range_inclusive$420_end$Item =
+type pattern_range_inclusive$422_end$Item =
 	| 'crate'
 	| 'false'
 	| 'self'
@@ -85971,13 +86161,13 @@ type pattern_range_inclusive$420_end$Item =
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
 	| RustMap['nodes']['literal.string.raw'];
-const pattern_range_inclusive$420_end = (value: pattern_range_inclusive$420_end$Item) => {
+const pattern_range_inclusive$422_end = (value: pattern_range_inclusive$422_end$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'crate':
 				return 131;
 			case 'self':
-				return 489;
+				return 491;
 			case 'super':
 				return 130;
 			default:
@@ -86001,7 +86191,7 @@ const pattern_range_inclusive$420_end = (value: pattern_range_inclusive$420_end$
 				value,
 				[
 					1, 119, 120, 130, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 326, 327, 328, 329, 330,
-					331, 333, 371, 489
+					331, 333, 371, 491
 				]
 			)
 		)
@@ -86012,7 +86202,7 @@ const pattern_range_inclusive$420_end = (value: pattern_range_inclusive$420_end$
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$489(value);
+			if (value.$value === 'self') return identifier$491(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -86097,7 +86287,7 @@ const pattern_range_inclusive$420_end = (value: pattern_range_inclusive$420_end$
 			return unbuilt('pattern.range.inclusive.end', value);
 	}
 };
-type pattern_range_inclusive$420_start$Item =
+type pattern_range_inclusive$422_start$Item =
 	| 'crate'
 	| 'false'
 	| 'self'
@@ -86159,13 +86349,13 @@ type pattern_range_inclusive$420_start$Item =
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
 	| RustMap['nodes']['literal.string.raw'];
-const pattern_range_inclusive$420_start = (value: pattern_range_inclusive$420_start$Item) => {
+const pattern_range_inclusive$422_start = (value: pattern_range_inclusive$422_start$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'crate':
 				return 131;
 			case 'self':
-				return 489;
+				return 491;
 			case 'super':
 				return 130;
 			default:
@@ -86189,7 +86379,7 @@ const pattern_range_inclusive$420_start = (value: pattern_range_inclusive$420_st
 				value,
 				[
 					1, 119, 120, 130, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 326, 327, 328, 329, 330,
-					331, 333, 371, 489
+					331, 333, 371, 491
 				]
 			)
 		)
@@ -86200,7 +86390,7 @@ const pattern_range_inclusive$420_start = (value: pattern_range_inclusive$420_st
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$489(value);
+			if (value.$value === 'self') return identifier$491(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -86285,7 +86475,7 @@ const pattern_range_inclusive$420_start = (value: pattern_range_inclusive$420_st
 			return unbuilt('pattern.range.inclusive.start', value);
 	}
 };
-type pattern_range_inclusive_legacy$420_end$Item =
+type pattern_range_inclusive_legacy$422_end$Item =
 	| 'crate'
 	| 'false'
 	| 'self'
@@ -86347,13 +86537,13 @@ type pattern_range_inclusive_legacy$420_end$Item =
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
 	| RustMap['nodes']['literal.string.raw'];
-const pattern_range_inclusive_legacy$420_end = (value: pattern_range_inclusive_legacy$420_end$Item) => {
+const pattern_range_inclusive_legacy$422_end = (value: pattern_range_inclusive_legacy$422_end$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'crate':
 				return 131;
 			case 'self':
-				return 489;
+				return 491;
 			case 'super':
 				return 130;
 			default:
@@ -86377,7 +86567,7 @@ const pattern_range_inclusive_legacy$420_end = (value: pattern_range_inclusive_l
 				value,
 				[
 					1, 119, 120, 130, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 326, 327, 328, 329, 330,
-					331, 333, 371, 489
+					331, 333, 371, 491
 				]
 			)
 		)
@@ -86388,7 +86578,7 @@ const pattern_range_inclusive_legacy$420_end = (value: pattern_range_inclusive_l
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$489(value);
+			if (value.$value === 'self') return identifier$491(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -86473,7 +86663,7 @@ const pattern_range_inclusive_legacy$420_end = (value: pattern_range_inclusive_l
 			return unbuilt('pattern.range.inclusive.legacy.end', value);
 	}
 };
-type pattern_range_inclusive_legacy$420_start$Item =
+type pattern_range_inclusive_legacy$422_start$Item =
 	| 'crate'
 	| 'false'
 	| 'self'
@@ -86535,13 +86725,13 @@ type pattern_range_inclusive_legacy$420_start$Item =
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
 	| RustMap['nodes']['literal.string.raw'];
-const pattern_range_inclusive_legacy$420_start = (value: pattern_range_inclusive_legacy$420_start$Item) => {
+const pattern_range_inclusive_legacy$422_start = (value: pattern_range_inclusive_legacy$422_start$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'crate':
 				return 131;
 			case 'self':
-				return 489;
+				return 491;
 			case 'super':
 				return 130;
 			default:
@@ -86565,7 +86755,7 @@ const pattern_range_inclusive_legacy$420_start = (value: pattern_range_inclusive
 				value,
 				[
 					1, 119, 120, 130, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 326, 327, 328, 329, 330,
-					331, 333, 371, 489
+					331, 333, 371, 491
 				]
 			)
 		)
@@ -86576,7 +86766,7 @@ const pattern_range_inclusive_legacy$420_start = (value: pattern_range_inclusive
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$489(value);
+			if (value.$value === 'self') return identifier$491(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -86798,7 +86988,7 @@ const pattern_reference_value$323_pattern = (value: pattern_reference_value$323_
 			case '..':
 				return 318;
 			case '_':
-				return 435;
+				return 437;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				return b.identifier(value);
@@ -86820,7 +87010,7 @@ const pattern_reference_value$323_pattern = (value: pattern_reference_value$323_
 				value,
 				[
 					1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 312, 313, 314, 315, 316, 318, 319,
-					321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 371, 435, 436, 483, 486
+					321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 371, 437, 438, 485, 488
 				]
 			)
 		)
@@ -86914,7 +87104,7 @@ const pattern_reference_value$323_pattern = (value: pattern_reference_value$323_
 			return pattern_as$322(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$483(value);
+			return pattern_const$485(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -86930,13 +87120,13 @@ const pattern_reference_value$323_pattern = (value: pattern_reference_value$323_
 			return pattern_list$314(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$486(value);
+			return pattern_macro$488(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$319(value);
 		case 'parenthesized':
 		case 'pattern.parenthesized':
-			return pattern_parenthesized$436(value);
+			return pattern_parenthesized$438(value);
 		case 'reference':
 		case 'pattern.reference':
 			return pattern_reference$321(value);
@@ -86950,11 +87140,11 @@ const pattern_reference_value$323_pattern = (value: pattern_reference_value$323_
 			return unbuilt('pattern.reference.value.pattern', value);
 	}
 };
-type pattern_struct_field$414_member$Item =
+type pattern_struct_field$416_member$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier'];
-const pattern_struct_field$414_member = (value: pattern_struct_field$414_member$Item) => {
+const pattern_struct_field$416_member = (value: pattern_struct_field$416_member$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
@@ -86973,11 +87163,11 @@ const pattern_struct_field$414_member = (value: pattern_struct_field$414_member$
 			return unbuilt('pattern.struct.field.member', value);
 	}
 };
-type pattern_struct_field$415_member$Item =
+type pattern_struct_field$417_member$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier'];
-const pattern_struct_field$415_member = (value: pattern_struct_field$415_member$Item) => {
+const pattern_struct_field$417_member = (value: pattern_struct_field$417_member$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
@@ -86996,7 +87186,7 @@ const pattern_struct_field$415_member = (value: pattern_struct_field$415_member$
 			return unbuilt('pattern.struct.field.member', value);
 	}
 };
-type pattern_struct_field$415_pattern$Item =
+type pattern_struct_field$417_pattern$Item =
 	| '..'
 	| '_'
 	| 'false'
@@ -87104,13 +87294,13 @@ type pattern_struct_field$415_pattern$Item =
 	| BuildInput<RustMap, 'pattern.tuple'>
 	| TailInput<RustMap, 'pattern.tuple', 'tuple'>
 	| RustMap['nodes']['pattern.tuple'];
-const pattern_struct_field$415_pattern = (value: pattern_struct_field$415_pattern$Item) => {
+const pattern_struct_field$417_pattern = (value: pattern_struct_field$417_pattern$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '..':
 				return 318;
 			case '_':
-				return 435;
+				return 437;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -87134,8 +87324,8 @@ const pattern_struct_field$415_pattern = (value: pattern_struct_field$415_patter
 				value,
 				[
 					1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 311, 312, 313, 314, 315, 316, 318,
-					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 419, 420, 421, 435, 436, 437, 483,
-					486
+					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 439, 485,
+					488
 				]
 			)
 		)
@@ -87229,7 +87419,7 @@ const pattern_struct_field$415_pattern = (value: pattern_struct_field$415_patter
 			return pattern_as$322(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$483(value);
+			return pattern_const$485(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -87245,28 +87435,28 @@ const pattern_struct_field$415_pattern = (value: pattern_struct_field$415_patter
 			return pattern_list$314(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$486(value);
+			return pattern_macro$488(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$319(value);
 		case 'or':
 		case 'pattern.or':
-			return pattern_or$437(value);
+			return pattern_or$439(value);
 		case 'parenthesized':
 		case 'pattern.parenthesized':
-			return pattern_parenthesized$436(value);
+			return pattern_parenthesized$438(value);
 		case 'exclusive':
 		case 'pattern.range.exclusive':
-			if (value.start !== undefined && value.end === undefined) return pattern_range_exclusive$421(value);
-			if (value.end !== undefined && value.start === undefined) return pattern_range_exclusive$419(value);
-			return pattern_range_exclusive$420(value);
+			if (value.start !== undefined && value.end === undefined) return pattern_range_exclusive$423(value);
+			if (value.end !== undefined && value.start === undefined) return pattern_range_exclusive$421(value);
+			return pattern_range_exclusive$422(value);
 		case 'inclusive':
 		case 'pattern.range.inclusive':
-			if (value.end !== undefined && value.start === undefined) return pattern_range_inclusive$419(value);
-			return pattern_range_inclusive$420(value);
+			if (value.end !== undefined && value.start === undefined) return pattern_range_inclusive$421(value);
+			return pattern_range_inclusive$422(value);
 		case 'legacy':
 		case 'pattern.range.inclusive.legacy':
-			return pattern_range_inclusive_legacy$420(value);
+			return pattern_range_inclusive_legacy$422(value);
 		case 'reference':
 		case 'pattern.reference':
 			return pattern_reference$321(value);
@@ -87394,7 +87584,7 @@ const pattern_tuple$313_elements$item = (value: pattern_tuple$313_elements$item$
 			case '..':
 				return 318;
 			case '_':
-				return 435;
+				return 437;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -87418,8 +87608,8 @@ const pattern_tuple$313_elements$item = (value: pattern_tuple$313_elements$item$
 				value,
 				[
 					1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 311, 312, 313, 314, 315, 316, 318,
-					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 419, 420, 421, 435, 436, 437, 483,
-					486
+					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 439, 485,
+					488
 				]
 			)
 		)
@@ -87513,7 +87703,7 @@ const pattern_tuple$313_elements$item = (value: pattern_tuple$313_elements$item$
 			return pattern_as$322(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$483(value);
+			return pattern_const$485(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -87529,28 +87719,28 @@ const pattern_tuple$313_elements$item = (value: pattern_tuple$313_elements$item$
 			return pattern_list$314(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$486(value);
+			return pattern_macro$488(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$319(value);
 		case 'or':
 		case 'pattern.or':
-			return pattern_or$437(value);
+			return pattern_or$439(value);
 		case 'parenthesized':
 		case 'pattern.parenthesized':
-			return pattern_parenthesized$436(value);
+			return pattern_parenthesized$438(value);
 		case 'exclusive':
 		case 'pattern.range.exclusive':
-			if (value.start !== undefined && value.end === undefined) return pattern_range_exclusive$421(value);
-			if (value.end !== undefined && value.start === undefined) return pattern_range_exclusive$419(value);
-			return pattern_range_exclusive$420(value);
+			if (value.start !== undefined && value.end === undefined) return pattern_range_exclusive$423(value);
+			if (value.end !== undefined && value.start === undefined) return pattern_range_exclusive$421(value);
+			return pattern_range_exclusive$422(value);
 		case 'inclusive':
 		case 'pattern.range.inclusive':
-			if (value.end !== undefined && value.start === undefined) return pattern_range_inclusive$419(value);
-			return pattern_range_inclusive$420(value);
+			if (value.end !== undefined && value.start === undefined) return pattern_range_inclusive$421(value);
+			return pattern_range_inclusive$422(value);
 		case 'legacy':
 		case 'pattern.range.inclusive.legacy':
-			return pattern_range_inclusive_legacy$420(value);
+			return pattern_range_inclusive_legacy$422(value);
 		case 'reference':
 		case 'pattern.reference':
 			return pattern_reference$321(value);
@@ -88147,8 +88337,8 @@ const statement_block$310_statements = (value: statement_block$310_statements$It
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 386, 387,
-					395, 396, 416, 417, 418, 422, 423, 424
+					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 388, 389,
+					397, 398, 418, 419, 420, 424, 425, 426
 				]
 			)
 		)
@@ -88160,7 +88350,7 @@ const statement_block$310_statements = (value: statement_block$310_statements$It
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 260, 263, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 298, 301, 302, 303, 304, 305, 325, 328, 329, 330,
-					331, 333, 371, 373, 374, 375, 376, 377, 378, 390, 391, 392, 393, 440, 441
+					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -88248,21 +88438,21 @@ const statement_block$310_statements = (value: statement_block$310_statements$It
 			return unbuilt('statement.block.statements', value);
 		case 'brace':
 		case 'declaration.macro.brace':
-			return declaration_macro_brace$418(value);
+			return declaration_macro_brace$420(value);
 		case 'bracket':
 		case 'declaration.macro.bracket':
-			return declaration_macro_bracket$417(value);
+			return declaration_macro_bracket$419(value);
 		case 'paren':
 		case 'declaration.macro.paren':
-			return declaration_macro_paren$416(value);
+			return declaration_macro_paren$418(value);
 		case 'module':
 		case 'declaration.module':
-			if (value.name !== undefined && value.statements === undefined) return declaration_module$386(value);
-			return declaration_module$387(value);
+			if (value.name !== undefined && value.statements === undefined) return declaration_module$388(value);
+			return declaration_module$389(value);
 		case 'foreign':
 		case 'declaration.module.foreign':
-			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$395(value);
-			return declaration_module_foreign$396(value);
+			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$397(value);
+			return declaration_module_foreign$398(value);
 		case 'module.private':
 		case 'declaration.module.private':
 			return unbuilt('statement.block.statements', value);
@@ -88543,10 +88733,10 @@ const statement_block$310_statements = (value: statement_block$310_statements$It
 			return b.expressionStatement.withSemi(expression_cast_conversion$270(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.withSemi(expression_collection_list$441(value));
+			return b.expressionStatement.withSemi(expression_collection_list$443(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.withSemi(expression_collection_list_repeat$440(value));
+			return b.expressionStatement.withSemi(expression_collection_list_repeat$442(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.withSemi(expression_collection_struct$279(value));
@@ -88593,18 +88783,18 @@ const statement_block$310_statements = (value: statement_block$310_statements$It
 		case 'exclusive':
 		case 'expression.range.exclusive':
 			if (value.end === undefined && value.start === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$393(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$395(value));
 			if (value.start !== undefined && value.end === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$391(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$393(value));
 			if (value.end !== undefined && value.start === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$392(value));
-			return b.expressionStatement.withSemi(expression_range_exclusive$390(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$394(value));
+			return b.expressionStatement.withSemi(expression_range_exclusive$392(value));
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return b.expressionStatement.withSemi(expression_range_inclusive$390(value));
+			return b.expressionStatement.withSemi(expression_range_inclusive$392(value));
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$390(value));
+			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$392(value));
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -89068,8 +89258,8 @@ const statement_block$310_trailingExpression = (value: statement_block$310_trail
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -89184,10 +89374,10 @@ const statement_block$310_trailingExpression = (value: statement_block$310_trail
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -89233,16 +89423,16 @@ const statement_block$310_trailingExpression = (value: statement_block$310_trail
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -89969,8 +90159,8 @@ const statement_block_async$307_statements = (value: statement_block_async$307_s
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 386, 387,
-					395, 396, 416, 417, 418, 422, 423, 424
+					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 388, 389,
+					397, 398, 418, 419, 420, 424, 425, 426
 				]
 			)
 		)
@@ -89982,7 +90172,7 @@ const statement_block_async$307_statements = (value: statement_block_async$307_s
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 260, 263, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 298, 301, 302, 303, 304, 305, 325, 328, 329, 330,
-					331, 333, 371, 373, 374, 375, 376, 377, 378, 390, 391, 392, 393, 440, 441
+					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -90070,21 +90260,21 @@ const statement_block_async$307_statements = (value: statement_block_async$307_s
 			return unbuilt('statement.block.async.statements', value);
 		case 'brace':
 		case 'declaration.macro.brace':
-			return declaration_macro_brace$418(value);
+			return declaration_macro_brace$420(value);
 		case 'bracket':
 		case 'declaration.macro.bracket':
-			return declaration_macro_bracket$417(value);
+			return declaration_macro_bracket$419(value);
 		case 'paren':
 		case 'declaration.macro.paren':
-			return declaration_macro_paren$416(value);
+			return declaration_macro_paren$418(value);
 		case 'module':
 		case 'declaration.module':
-			if (value.name !== undefined && value.statements === undefined) return declaration_module$386(value);
-			return declaration_module$387(value);
+			if (value.name !== undefined && value.statements === undefined) return declaration_module$388(value);
+			return declaration_module$389(value);
 		case 'foreign':
 		case 'declaration.module.foreign':
-			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$395(value);
-			return declaration_module_foreign$396(value);
+			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$397(value);
+			return declaration_module_foreign$398(value);
 		case 'module.private':
 		case 'declaration.module.private':
 			return unbuilt('statement.block.async.statements', value);
@@ -90365,10 +90555,10 @@ const statement_block_async$307_statements = (value: statement_block_async$307_s
 			return b.expressionStatement.withSemi(expression_cast_conversion$270(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.withSemi(expression_collection_list$441(value));
+			return b.expressionStatement.withSemi(expression_collection_list$443(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.withSemi(expression_collection_list_repeat$440(value));
+			return b.expressionStatement.withSemi(expression_collection_list_repeat$442(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.withSemi(expression_collection_struct$279(value));
@@ -90415,18 +90605,18 @@ const statement_block_async$307_statements = (value: statement_block_async$307_s
 		case 'exclusive':
 		case 'expression.range.exclusive':
 			if (value.end === undefined && value.start === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$393(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$395(value));
 			if (value.start !== undefined && value.end === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$391(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$393(value));
 			if (value.end !== undefined && value.start === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$392(value));
-			return b.expressionStatement.withSemi(expression_range_exclusive$390(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$394(value));
+			return b.expressionStatement.withSemi(expression_range_exclusive$392(value));
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return b.expressionStatement.withSemi(expression_range_inclusive$390(value));
+			return b.expressionStatement.withSemi(expression_range_inclusive$392(value));
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$390(value));
+			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$392(value));
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -90890,8 +91080,8 @@ const statement_block_async$307_trailingExpression = (value: statement_block_asy
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -91006,10 +91196,10 @@ const statement_block_async$307_trailingExpression = (value: statement_block_asy
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -91055,16 +91245,16 @@ const statement_block_async$307_trailingExpression = (value: statement_block_asy
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -91791,8 +91981,8 @@ const statement_block_const$297_statements = (value: statement_block_const$297_s
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 386, 387,
-					395, 396, 416, 417, 418, 422, 423, 424
+					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 388, 389,
+					397, 398, 418, 419, 420, 424, 425, 426
 				]
 			)
 		)
@@ -91804,7 +91994,7 @@ const statement_block_const$297_statements = (value: statement_block_const$297_s
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 260, 263, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 298, 301, 302, 303, 304, 305, 325, 328, 329, 330,
-					331, 333, 371, 373, 374, 375, 376, 377, 378, 390, 391, 392, 393, 440, 441
+					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -91892,21 +92082,21 @@ const statement_block_const$297_statements = (value: statement_block_const$297_s
 			return unbuilt('statement.block.const.statements', value);
 		case 'brace':
 		case 'declaration.macro.brace':
-			return declaration_macro_brace$418(value);
+			return declaration_macro_brace$420(value);
 		case 'bracket':
 		case 'declaration.macro.bracket':
-			return declaration_macro_bracket$417(value);
+			return declaration_macro_bracket$419(value);
 		case 'paren':
 		case 'declaration.macro.paren':
-			return declaration_macro_paren$416(value);
+			return declaration_macro_paren$418(value);
 		case 'module':
 		case 'declaration.module':
-			if (value.name !== undefined && value.statements === undefined) return declaration_module$386(value);
-			return declaration_module$387(value);
+			if (value.name !== undefined && value.statements === undefined) return declaration_module$388(value);
+			return declaration_module$389(value);
 		case 'foreign':
 		case 'declaration.module.foreign':
-			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$395(value);
-			return declaration_module_foreign$396(value);
+			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$397(value);
+			return declaration_module_foreign$398(value);
 		case 'module.private':
 		case 'declaration.module.private':
 			return unbuilt('statement.block.const.statements', value);
@@ -92187,10 +92377,10 @@ const statement_block_const$297_statements = (value: statement_block_const$297_s
 			return b.expressionStatement.withSemi(expression_cast_conversion$270(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.withSemi(expression_collection_list$441(value));
+			return b.expressionStatement.withSemi(expression_collection_list$443(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.withSemi(expression_collection_list_repeat$440(value));
+			return b.expressionStatement.withSemi(expression_collection_list_repeat$442(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.withSemi(expression_collection_struct$279(value));
@@ -92237,18 +92427,18 @@ const statement_block_const$297_statements = (value: statement_block_const$297_s
 		case 'exclusive':
 		case 'expression.range.exclusive':
 			if (value.end === undefined && value.start === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$393(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$395(value));
 			if (value.start !== undefined && value.end === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$391(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$393(value));
 			if (value.end !== undefined && value.start === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$392(value));
-			return b.expressionStatement.withSemi(expression_range_exclusive$390(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$394(value));
+			return b.expressionStatement.withSemi(expression_range_exclusive$392(value));
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return b.expressionStatement.withSemi(expression_range_inclusive$390(value));
+			return b.expressionStatement.withSemi(expression_range_inclusive$392(value));
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$390(value));
+			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$392(value));
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -92712,8 +92902,8 @@ const statement_block_const$297_trailingExpression = (value: statement_block_con
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -92828,10 +93018,10 @@ const statement_block_const$297_trailingExpression = (value: statement_block_con
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -92877,16 +93067,16 @@ const statement_block_const$297_trailingExpression = (value: statement_block_con
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -93613,8 +93803,8 @@ const statement_block_generator$308_statements = (value: statement_block_generat
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 386, 387,
-					395, 396, 416, 417, 418, 422, 423, 424
+					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 388, 389,
+					397, 398, 418, 419, 420, 424, 425, 426
 				]
 			)
 		)
@@ -93626,7 +93816,7 @@ const statement_block_generator$308_statements = (value: statement_block_generat
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 260, 263, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 298, 301, 302, 303, 304, 305, 325, 328, 329, 330,
-					331, 333, 371, 373, 374, 375, 376, 377, 378, 390, 391, 392, 393, 440, 441
+					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -93714,21 +93904,21 @@ const statement_block_generator$308_statements = (value: statement_block_generat
 			return unbuilt('statement.block.generator.statements', value);
 		case 'brace':
 		case 'declaration.macro.brace':
-			return declaration_macro_brace$418(value);
+			return declaration_macro_brace$420(value);
 		case 'bracket':
 		case 'declaration.macro.bracket':
-			return declaration_macro_bracket$417(value);
+			return declaration_macro_bracket$419(value);
 		case 'paren':
 		case 'declaration.macro.paren':
-			return declaration_macro_paren$416(value);
+			return declaration_macro_paren$418(value);
 		case 'module':
 		case 'declaration.module':
-			if (value.name !== undefined && value.statements === undefined) return declaration_module$386(value);
-			return declaration_module$387(value);
+			if (value.name !== undefined && value.statements === undefined) return declaration_module$388(value);
+			return declaration_module$389(value);
 		case 'foreign':
 		case 'declaration.module.foreign':
-			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$395(value);
-			return declaration_module_foreign$396(value);
+			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$397(value);
+			return declaration_module_foreign$398(value);
 		case 'module.private':
 		case 'declaration.module.private':
 			return unbuilt('statement.block.generator.statements', value);
@@ -94009,10 +94199,10 @@ const statement_block_generator$308_statements = (value: statement_block_generat
 			return b.expressionStatement.withSemi(expression_cast_conversion$270(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.withSemi(expression_collection_list$441(value));
+			return b.expressionStatement.withSemi(expression_collection_list$443(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.withSemi(expression_collection_list_repeat$440(value));
+			return b.expressionStatement.withSemi(expression_collection_list_repeat$442(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.withSemi(expression_collection_struct$279(value));
@@ -94059,18 +94249,18 @@ const statement_block_generator$308_statements = (value: statement_block_generat
 		case 'exclusive':
 		case 'expression.range.exclusive':
 			if (value.end === undefined && value.start === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$393(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$395(value));
 			if (value.start !== undefined && value.end === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$391(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$393(value));
 			if (value.end !== undefined && value.start === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$392(value));
-			return b.expressionStatement.withSemi(expression_range_exclusive$390(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$394(value));
+			return b.expressionStatement.withSemi(expression_range_exclusive$392(value));
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return b.expressionStatement.withSemi(expression_range_inclusive$390(value));
+			return b.expressionStatement.withSemi(expression_range_inclusive$392(value));
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$390(value));
+			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$392(value));
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -94536,8 +94726,8 @@ const statement_block_generator$308_trailingExpression = (
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -94652,10 +94842,10 @@ const statement_block_generator$308_trailingExpression = (
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -94701,16 +94891,16 @@ const statement_block_generator$308_trailingExpression = (
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -95437,8 +95627,8 @@ const statement_block_try$309_statements = (value: statement_block_try$309_state
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 386, 387,
-					395, 396, 416, 417, 418, 422, 423, 424
+					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 388, 389,
+					397, 398, 418, 419, 420, 424, 425, 426
 				]
 			)
 		)
@@ -95450,7 +95640,7 @@ const statement_block_try$309_statements = (value: statement_block_try$309_state
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 260, 263, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 298, 301, 302, 303, 304, 305, 325, 328, 329, 330,
-					331, 333, 371, 373, 374, 375, 376, 377, 378, 390, 391, 392, 393, 440, 441
+					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -95538,21 +95728,21 @@ const statement_block_try$309_statements = (value: statement_block_try$309_state
 			return unbuilt('statement.block.try.statements', value);
 		case 'brace':
 		case 'declaration.macro.brace':
-			return declaration_macro_brace$418(value);
+			return declaration_macro_brace$420(value);
 		case 'bracket':
 		case 'declaration.macro.bracket':
-			return declaration_macro_bracket$417(value);
+			return declaration_macro_bracket$419(value);
 		case 'paren':
 		case 'declaration.macro.paren':
-			return declaration_macro_paren$416(value);
+			return declaration_macro_paren$418(value);
 		case 'module':
 		case 'declaration.module':
-			if (value.name !== undefined && value.statements === undefined) return declaration_module$386(value);
-			return declaration_module$387(value);
+			if (value.name !== undefined && value.statements === undefined) return declaration_module$388(value);
+			return declaration_module$389(value);
 		case 'foreign':
 		case 'declaration.module.foreign':
-			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$395(value);
-			return declaration_module_foreign$396(value);
+			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$397(value);
+			return declaration_module_foreign$398(value);
 		case 'module.private':
 		case 'declaration.module.private':
 			return unbuilt('statement.block.try.statements', value);
@@ -95833,10 +96023,10 @@ const statement_block_try$309_statements = (value: statement_block_try$309_state
 			return b.expressionStatement.withSemi(expression_cast_conversion$270(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.withSemi(expression_collection_list$441(value));
+			return b.expressionStatement.withSemi(expression_collection_list$443(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.withSemi(expression_collection_list_repeat$440(value));
+			return b.expressionStatement.withSemi(expression_collection_list_repeat$442(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.withSemi(expression_collection_struct$279(value));
@@ -95883,18 +96073,18 @@ const statement_block_try$309_statements = (value: statement_block_try$309_state
 		case 'exclusive':
 		case 'expression.range.exclusive':
 			if (value.end === undefined && value.start === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$393(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$395(value));
 			if (value.start !== undefined && value.end === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$391(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$393(value));
 			if (value.end !== undefined && value.start === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$392(value));
-			return b.expressionStatement.withSemi(expression_range_exclusive$390(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$394(value));
+			return b.expressionStatement.withSemi(expression_range_exclusive$392(value));
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return b.expressionStatement.withSemi(expression_range_inclusive$390(value));
+			return b.expressionStatement.withSemi(expression_range_inclusive$392(value));
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$390(value));
+			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$392(value));
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -96358,8 +96548,8 @@ const statement_block_try$309_trailingExpression = (value: statement_block_try$3
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -96474,10 +96664,10 @@ const statement_block_try$309_trailingExpression = (value: statement_block_try$3
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -96523,16 +96713,16 @@ const statement_block_try$309_trailingExpression = (value: statement_block_try$3
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -97259,8 +97449,8 @@ const statement_block_unsafe$306_statements = (value: statement_block_unsafe$306
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 386, 387,
-					395, 396, 416, 417, 418, 422, 423, 424
+					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 388, 389,
+					397, 398, 418, 419, 420, 424, 425, 426
 				]
 			)
 		)
@@ -97272,7 +97462,7 @@ const statement_block_unsafe$306_statements = (value: statement_block_unsafe$306
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 260, 263, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 298, 301, 302, 303, 304, 305, 325, 328, 329, 330,
-					331, 333, 371, 373, 374, 375, 376, 377, 378, 390, 391, 392, 393, 440, 441
+					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -97360,21 +97550,21 @@ const statement_block_unsafe$306_statements = (value: statement_block_unsafe$306
 			return unbuilt('statement.block.unsafe.statements', value);
 		case 'brace':
 		case 'declaration.macro.brace':
-			return declaration_macro_brace$418(value);
+			return declaration_macro_brace$420(value);
 		case 'bracket':
 		case 'declaration.macro.bracket':
-			return declaration_macro_bracket$417(value);
+			return declaration_macro_bracket$419(value);
 		case 'paren':
 		case 'declaration.macro.paren':
-			return declaration_macro_paren$416(value);
+			return declaration_macro_paren$418(value);
 		case 'module':
 		case 'declaration.module':
-			if (value.name !== undefined && value.statements === undefined) return declaration_module$386(value);
-			return declaration_module$387(value);
+			if (value.name !== undefined && value.statements === undefined) return declaration_module$388(value);
+			return declaration_module$389(value);
 		case 'foreign':
 		case 'declaration.module.foreign':
-			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$395(value);
-			return declaration_module_foreign$396(value);
+			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$397(value);
+			return declaration_module_foreign$398(value);
 		case 'module.private':
 		case 'declaration.module.private':
 			return unbuilt('statement.block.unsafe.statements', value);
@@ -97655,10 +97845,10 @@ const statement_block_unsafe$306_statements = (value: statement_block_unsafe$306
 			return b.expressionStatement.withSemi(expression_cast_conversion$270(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.withSemi(expression_collection_list$441(value));
+			return b.expressionStatement.withSemi(expression_collection_list$443(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.withSemi(expression_collection_list_repeat$440(value));
+			return b.expressionStatement.withSemi(expression_collection_list_repeat$442(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.withSemi(expression_collection_struct$279(value));
@@ -97705,18 +97895,18 @@ const statement_block_unsafe$306_statements = (value: statement_block_unsafe$306
 		case 'exclusive':
 		case 'expression.range.exclusive':
 			if (value.end === undefined && value.start === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$393(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$395(value));
 			if (value.start !== undefined && value.end === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$391(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$393(value));
 			if (value.end !== undefined && value.start === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$392(value));
-			return b.expressionStatement.withSemi(expression_range_exclusive$390(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$394(value));
+			return b.expressionStatement.withSemi(expression_range_exclusive$392(value));
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return b.expressionStatement.withSemi(expression_range_inclusive$390(value));
+			return b.expressionStatement.withSemi(expression_range_inclusive$392(value));
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$390(value));
+			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$392(value));
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -98180,8 +98370,8 @@ const statement_block_unsafe$306_trailingExpression = (value: statement_block_un
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -98296,10 +98486,10 @@ const statement_block_unsafe$306_trailingExpression = (value: statement_block_un
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -98345,16 +98535,16 @@ const statement_block_unsafe$306_trailingExpression = (value: statement_block_un
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -98800,8 +98990,8 @@ const statement_break$301_expression = (value: statement_break$301_expression$It
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -98916,10 +99106,10 @@ const statement_break$301_expression = (value: statement_break$301_expression$It
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -98965,16 +99155,16 @@ const statement_break$301_expression = (value: statement_break$301_expression$It
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -99490,7 +99680,7 @@ const statement_if$284_condition = (value: statement_if$284_condition$Item) => {
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 285, 286, 289, 294, 295, 296, 297, 298,
 					301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377,
-					378, 390, 391, 392, 393, 440, 441
+					378, 392, 393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -99611,10 +99801,10 @@ const statement_if$284_condition = (value: statement_if$284_condition$Item) => {
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -99660,16 +99850,16 @@ const statement_if$284_condition = (value: statement_if$284_condition$Item) => {
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -100396,8 +100586,8 @@ const statement_if$284_statements = (value: statement_if$284_statements$Item) =>
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 386, 387,
-					395, 396, 416, 417, 418, 422, 423, 424
+					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 388, 389,
+					397, 398, 418, 419, 420, 424, 425, 426
 				]
 			)
 		)
@@ -100409,7 +100599,7 @@ const statement_if$284_statements = (value: statement_if$284_statements$Item) =>
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 260, 263, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 298, 301, 302, 303, 304, 305, 325, 328, 329, 330,
-					331, 333, 371, 373, 374, 375, 376, 377, 378, 390, 391, 392, 393, 440, 441
+					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -100497,21 +100687,21 @@ const statement_if$284_statements = (value: statement_if$284_statements$Item) =>
 			return unbuilt('statement.if.statements', value);
 		case 'brace':
 		case 'declaration.macro.brace':
-			return declaration_macro_brace$418(value);
+			return declaration_macro_brace$420(value);
 		case 'bracket':
 		case 'declaration.macro.bracket':
-			return declaration_macro_bracket$417(value);
+			return declaration_macro_bracket$419(value);
 		case 'paren':
 		case 'declaration.macro.paren':
-			return declaration_macro_paren$416(value);
+			return declaration_macro_paren$418(value);
 		case 'module':
 		case 'declaration.module':
-			if (value.name !== undefined && value.statements === undefined) return declaration_module$386(value);
-			return declaration_module$387(value);
+			if (value.name !== undefined && value.statements === undefined) return declaration_module$388(value);
+			return declaration_module$389(value);
 		case 'foreign':
 		case 'declaration.module.foreign':
-			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$395(value);
-			return declaration_module_foreign$396(value);
+			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$397(value);
+			return declaration_module_foreign$398(value);
 		case 'module.private':
 		case 'declaration.module.private':
 			return unbuilt('statement.if.statements', value);
@@ -100792,10 +100982,10 @@ const statement_if$284_statements = (value: statement_if$284_statements$Item) =>
 			return b.expressionStatement.withSemi(expression_cast_conversion$270(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.withSemi(expression_collection_list$441(value));
+			return b.expressionStatement.withSemi(expression_collection_list$443(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.withSemi(expression_collection_list_repeat$440(value));
+			return b.expressionStatement.withSemi(expression_collection_list_repeat$442(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.withSemi(expression_collection_struct$279(value));
@@ -100842,18 +101032,18 @@ const statement_if$284_statements = (value: statement_if$284_statements$Item) =>
 		case 'exclusive':
 		case 'expression.range.exclusive':
 			if (value.end === undefined && value.start === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$393(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$395(value));
 			if (value.start !== undefined && value.end === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$391(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$393(value));
 			if (value.end !== undefined && value.start === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$392(value));
-			return b.expressionStatement.withSemi(expression_range_exclusive$390(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$394(value));
+			return b.expressionStatement.withSemi(expression_range_exclusive$392(value));
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return b.expressionStatement.withSemi(expression_range_inclusive$390(value));
+			return b.expressionStatement.withSemi(expression_range_inclusive$392(value));
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$390(value));
+			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$392(value));
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -101317,8 +101507,8 @@ const statement_if$284_trailingExpression = (value: statement_if$284_trailingExp
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -101433,10 +101623,10 @@ const statement_if$284_trailingExpression = (value: statement_if$284_trailingExp
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -101482,16 +101672,16 @@ const statement_if$284_trailingExpression = (value: statement_if$284_trailingExp
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -101677,7 +101867,7 @@ const statement_import$223_argument = (value: statement_import$223_argument$Item
 			case 'crate':
 				return 131;
 			case 'self':
-				return 489;
+				return 491;
 			case 'super':
 				return 130;
 			default:
@@ -101689,7 +101879,7 @@ const statement_import$223_argument = (value: statement_import$223_argument$Item
 		return unnumbered('statement.import.argument', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 130, 131, 225, 226, 227, 228, 260, 489])) return value;
+		if (seated(value, [1, 130, 131, 225, 226, 227, 228, 260, 491])) return value;
 		return unseated('statement.import.argument', value);
 	}
 	switch (value.$path) {
@@ -101708,7 +101898,7 @@ const statement_import$223_argument = (value: statement_import$223_argument$Item
 		case 'identifier':
 			if (value.$value === 'super') return identifier$130(value);
 			if (value.$value === 'crate') return identifier$131(value);
-			if (value.$value === 'self') return identifier$489(value);
+			if (value.$value === 'self') return identifier$491(value);
 			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
@@ -102300,8 +102490,8 @@ const statement_loop$295_statements = (value: statement_loop$295_statements$Item
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 386, 387,
-					395, 396, 416, 417, 418, 422, 423, 424
+					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 388, 389,
+					397, 398, 418, 419, 420, 424, 425, 426
 				]
 			)
 		)
@@ -102313,7 +102503,7 @@ const statement_loop$295_statements = (value: statement_loop$295_statements$Item
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 260, 263, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 298, 301, 302, 303, 304, 305, 325, 328, 329, 330,
-					331, 333, 371, 373, 374, 375, 376, 377, 378, 390, 391, 392, 393, 440, 441
+					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -102401,21 +102591,21 @@ const statement_loop$295_statements = (value: statement_loop$295_statements$Item
 			return unbuilt('statement.loop.statements', value);
 		case 'brace':
 		case 'declaration.macro.brace':
-			return declaration_macro_brace$418(value);
+			return declaration_macro_brace$420(value);
 		case 'bracket':
 		case 'declaration.macro.bracket':
-			return declaration_macro_bracket$417(value);
+			return declaration_macro_bracket$419(value);
 		case 'paren':
 		case 'declaration.macro.paren':
-			return declaration_macro_paren$416(value);
+			return declaration_macro_paren$418(value);
 		case 'module':
 		case 'declaration.module':
-			if (value.name !== undefined && value.statements === undefined) return declaration_module$386(value);
-			return declaration_module$387(value);
+			if (value.name !== undefined && value.statements === undefined) return declaration_module$388(value);
+			return declaration_module$389(value);
 		case 'foreign':
 		case 'declaration.module.foreign':
-			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$395(value);
-			return declaration_module_foreign$396(value);
+			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$397(value);
+			return declaration_module_foreign$398(value);
 		case 'module.private':
 		case 'declaration.module.private':
 			return unbuilt('statement.loop.statements', value);
@@ -102696,10 +102886,10 @@ const statement_loop$295_statements = (value: statement_loop$295_statements$Item
 			return b.expressionStatement.withSemi(expression_cast_conversion$270(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.withSemi(expression_collection_list$441(value));
+			return b.expressionStatement.withSemi(expression_collection_list$443(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.withSemi(expression_collection_list_repeat$440(value));
+			return b.expressionStatement.withSemi(expression_collection_list_repeat$442(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.withSemi(expression_collection_struct$279(value));
@@ -102746,18 +102936,18 @@ const statement_loop$295_statements = (value: statement_loop$295_statements$Item
 		case 'exclusive':
 		case 'expression.range.exclusive':
 			if (value.end === undefined && value.start === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$393(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$395(value));
 			if (value.start !== undefined && value.end === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$391(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$393(value));
 			if (value.end !== undefined && value.start === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$392(value));
-			return b.expressionStatement.withSemi(expression_range_exclusive$390(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$394(value));
+			return b.expressionStatement.withSemi(expression_range_exclusive$392(value));
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return b.expressionStatement.withSemi(expression_range_inclusive$390(value));
+			return b.expressionStatement.withSemi(expression_range_inclusive$392(value));
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$390(value));
+			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$392(value));
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -103221,8 +103411,8 @@ const statement_loop$295_trailingExpression = (value: statement_loop$295_trailin
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -103337,10 +103527,10 @@ const statement_loop$295_trailingExpression = (value: statement_loop$295_trailin
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -103386,16 +103576,16 @@ const statement_loop$295_trailingExpression = (value: statement_loop$295_trailin
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -103841,8 +104031,8 @@ const statement_loop_for_each$296_iterable = (value: statement_loop_for_each$296
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -103957,10 +104147,10 @@ const statement_loop_for_each$296_iterable = (value: statement_loop_for_each$296
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -104006,16 +104196,16 @@ const statement_loop_for_each$296_iterable = (value: statement_loop_for_each$296
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -104758,8 +104948,8 @@ const statement_loop_for_each$296_statements = (value: statement_loop_for_each$2
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 386, 387,
-					395, 396, 416, 417, 418, 422, 423, 424
+					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 388, 389,
+					397, 398, 418, 419, 420, 424, 425, 426
 				]
 			)
 		)
@@ -104771,7 +104961,7 @@ const statement_loop_for_each$296_statements = (value: statement_loop_for_each$2
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 260, 263, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 298, 301, 302, 303, 304, 305, 325, 328, 329, 330,
-					331, 333, 371, 373, 374, 375, 376, 377, 378, 390, 391, 392, 393, 440, 441
+					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -104859,21 +105049,21 @@ const statement_loop_for_each$296_statements = (value: statement_loop_for_each$2
 			return unbuilt('statement.loop.for_each.statements', value);
 		case 'brace':
 		case 'declaration.macro.brace':
-			return declaration_macro_brace$418(value);
+			return declaration_macro_brace$420(value);
 		case 'bracket':
 		case 'declaration.macro.bracket':
-			return declaration_macro_bracket$417(value);
+			return declaration_macro_bracket$419(value);
 		case 'paren':
 		case 'declaration.macro.paren':
-			return declaration_macro_paren$416(value);
+			return declaration_macro_paren$418(value);
 		case 'module':
 		case 'declaration.module':
-			if (value.name !== undefined && value.statements === undefined) return declaration_module$386(value);
-			return declaration_module$387(value);
+			if (value.name !== undefined && value.statements === undefined) return declaration_module$388(value);
+			return declaration_module$389(value);
 		case 'foreign':
 		case 'declaration.module.foreign':
-			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$395(value);
-			return declaration_module_foreign$396(value);
+			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$397(value);
+			return declaration_module_foreign$398(value);
 		case 'module.private':
 		case 'declaration.module.private':
 			return unbuilt('statement.loop.for_each.statements', value);
@@ -105154,10 +105344,10 @@ const statement_loop_for_each$296_statements = (value: statement_loop_for_each$2
 			return b.expressionStatement.withSemi(expression_cast_conversion$270(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.withSemi(expression_collection_list$441(value));
+			return b.expressionStatement.withSemi(expression_collection_list$443(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.withSemi(expression_collection_list_repeat$440(value));
+			return b.expressionStatement.withSemi(expression_collection_list_repeat$442(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.withSemi(expression_collection_struct$279(value));
@@ -105204,18 +105394,18 @@ const statement_loop_for_each$296_statements = (value: statement_loop_for_each$2
 		case 'exclusive':
 		case 'expression.range.exclusive':
 			if (value.end === undefined && value.start === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$393(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$395(value));
 			if (value.start !== undefined && value.end === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$391(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$393(value));
 			if (value.end !== undefined && value.start === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$392(value));
-			return b.expressionStatement.withSemi(expression_range_exclusive$390(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$394(value));
+			return b.expressionStatement.withSemi(expression_range_exclusive$392(value));
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return b.expressionStatement.withSemi(expression_range_inclusive$390(value));
+			return b.expressionStatement.withSemi(expression_range_inclusive$392(value));
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$390(value));
+			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$392(value));
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -105505,7 +105695,7 @@ const statement_loop_for_each$296_target = (value: statement_loop_for_each$296_t
 			case '..':
 				return 318;
 			case '_':
-				return 435;
+				return 437;
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -105529,8 +105719,8 @@ const statement_loop_for_each$296_target = (value: statement_loop_for_each$296_t
 				value,
 				[
 					1, 119, 120, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 311, 312, 313, 314, 315, 316, 318,
-					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 419, 420, 421, 435, 436, 437, 483,
-					486
+					319, 320, 321, 322, 323, 324, 326, 327, 328, 329, 330, 331, 333, 355, 371, 421, 422, 423, 437, 438, 439, 485,
+					488
 				]
 			)
 		)
@@ -105624,7 +105814,7 @@ const statement_loop_for_each$296_target = (value: statement_loop_for_each$296_t
 			return pattern_as$322(value);
 		case 'const':
 		case 'pattern.const':
-			return pattern_const$483(value);
+			return pattern_const$485(value);
 		case 'construct':
 		case 'pattern.expression.call.construct':
 			if (value.fields !== undefined && value.type !== undefined && value.arguments === undefined)
@@ -105640,28 +105830,28 @@ const statement_loop_for_each$296_target = (value: statement_loop_for_each$296_t
 			return pattern_list$314(value);
 		case 'macro':
 		case 'pattern.macro':
-			return pattern_macro$486(value);
+			return pattern_macro$488(value);
 		case 'mutable':
 		case 'pattern.mutable':
 			return pattern_mutable$319(value);
 		case 'or':
 		case 'pattern.or':
-			return pattern_or$437(value);
+			return pattern_or$439(value);
 		case 'parenthesized':
 		case 'pattern.parenthesized':
-			return pattern_parenthesized$436(value);
+			return pattern_parenthesized$438(value);
 		case 'exclusive':
 		case 'pattern.range.exclusive':
-			if (value.start !== undefined && value.end === undefined) return pattern_range_exclusive$421(value);
-			if (value.end !== undefined && value.start === undefined) return pattern_range_exclusive$419(value);
-			return pattern_range_exclusive$420(value);
+			if (value.start !== undefined && value.end === undefined) return pattern_range_exclusive$423(value);
+			if (value.end !== undefined && value.start === undefined) return pattern_range_exclusive$421(value);
+			return pattern_range_exclusive$422(value);
 		case 'inclusive':
 		case 'pattern.range.inclusive':
-			if (value.end !== undefined && value.start === undefined) return pattern_range_inclusive$419(value);
-			return pattern_range_inclusive$420(value);
+			if (value.end !== undefined && value.start === undefined) return pattern_range_inclusive$421(value);
+			return pattern_range_inclusive$422(value);
 		case 'legacy':
 		case 'pattern.range.inclusive.legacy':
-			return pattern_range_inclusive_legacy$420(value);
+			return pattern_range_inclusive_legacy$422(value);
 		case 'reference':
 		case 'pattern.reference':
 			return pattern_reference$321(value);
@@ -105963,8 +106153,8 @@ const statement_loop_for_each$296_trailingExpression = (value: statement_loop_fo
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -106079,10 +106269,10 @@ const statement_loop_for_each$296_trailingExpression = (value: statement_loop_fo
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -106128,16 +106318,16 @@ const statement_loop_for_each$296_trailingExpression = (value: statement_loop_fo
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -106590,7 +106780,7 @@ const statement_loop_while$294_condition = (value: statement_loop_while$294_cond
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 285, 286, 289, 294, 295, 296, 297, 298,
 					301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377,
-					378, 390, 391, 392, 393, 440, 441
+					378, 392, 393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -106711,10 +106901,10 @@ const statement_loop_while$294_condition = (value: statement_loop_while$294_cond
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -106760,16 +106950,16 @@ const statement_loop_while$294_condition = (value: statement_loop_while$294_cond
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -107512,8 +107702,8 @@ const statement_loop_while$294_statements = (value: statement_loop_while$294_sta
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 386, 387,
-					395, 396, 416, 417, 418, 422, 423, 424
+					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 388, 389,
+					397, 398, 418, 419, 420, 424, 425, 426
 				]
 			)
 		)
@@ -107525,7 +107715,7 @@ const statement_loop_while$294_statements = (value: statement_loop_while$294_sta
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 260, 263, 264, 265, 266,
 					267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 298, 301, 302, 303, 304, 305, 325, 328, 329, 330,
-					331, 333, 371, 373, 374, 375, 376, 377, 378, 390, 391, 392, 393, 440, 441
+					331, 333, 371, 373, 374, 375, 376, 377, 378, 392, 393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -107613,21 +107803,21 @@ const statement_loop_while$294_statements = (value: statement_loop_while$294_sta
 			return unbuilt('statement.loop.while.statements', value);
 		case 'brace':
 		case 'declaration.macro.brace':
-			return declaration_macro_brace$418(value);
+			return declaration_macro_brace$420(value);
 		case 'bracket':
 		case 'declaration.macro.bracket':
-			return declaration_macro_bracket$417(value);
+			return declaration_macro_bracket$419(value);
 		case 'paren':
 		case 'declaration.macro.paren':
-			return declaration_macro_paren$416(value);
+			return declaration_macro_paren$418(value);
 		case 'module':
 		case 'declaration.module':
-			if (value.name !== undefined && value.statements === undefined) return declaration_module$386(value);
-			return declaration_module$387(value);
+			if (value.name !== undefined && value.statements === undefined) return declaration_module$388(value);
+			return declaration_module$389(value);
 		case 'foreign':
 		case 'declaration.module.foreign':
-			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$395(value);
-			return declaration_module_foreign$396(value);
+			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$397(value);
+			return declaration_module_foreign$398(value);
 		case 'module.private':
 		case 'declaration.module.private':
 			return unbuilt('statement.loop.while.statements', value);
@@ -107908,10 +108098,10 @@ const statement_loop_while$294_statements = (value: statement_loop_while$294_sta
 			return b.expressionStatement.withSemi(expression_cast_conversion$270(value));
 		case 'list':
 		case 'expression.collection.list':
-			return b.expressionStatement.withSemi(expression_collection_list$441(value));
+			return b.expressionStatement.withSemi(expression_collection_list$443(value));
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return b.expressionStatement.withSemi(expression_collection_list_repeat$440(value));
+			return b.expressionStatement.withSemi(expression_collection_list_repeat$442(value));
 		case 'collection.struct':
 		case 'expression.collection.struct':
 			return b.expressionStatement.withSemi(expression_collection_struct$279(value));
@@ -107958,18 +108148,18 @@ const statement_loop_while$294_statements = (value: statement_loop_while$294_sta
 		case 'exclusive':
 		case 'expression.range.exclusive':
 			if (value.end === undefined && value.start === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$393(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$395(value));
 			if (value.start !== undefined && value.end === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$391(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$393(value));
 			if (value.end !== undefined && value.start === undefined)
-				return b.expressionStatement.withSemi(expression_range_exclusive$392(value));
-			return b.expressionStatement.withSemi(expression_range_exclusive$390(value));
+				return b.expressionStatement.withSemi(expression_range_exclusive$394(value));
+			return b.expressionStatement.withSemi(expression_range_exclusive$392(value));
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return b.expressionStatement.withSemi(expression_range_inclusive$390(value));
+			return b.expressionStatement.withSemi(expression_range_inclusive$392(value));
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$390(value));
+			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$392(value));
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -108433,8 +108623,8 @@ const statement_loop_while$294_trailingExpression = (value: statement_loop_while
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -108549,10 +108739,10 @@ const statement_loop_while$294_trailingExpression = (value: statement_loop_while
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -108598,16 +108788,16 @@ const statement_loop_while$294_trailingExpression = (value: statement_loop_while
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -109053,8 +109243,8 @@ const statement_return$271_expression = (value: statement_return$271_expression$
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -109169,10 +109359,10 @@ const statement_return$271_expression = (value: statement_return$271_expression$
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -109218,16 +109408,16 @@ const statement_return$271_expression = (value: statement_return$271_expression$
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -109422,7 +109612,7 @@ const type_abstract$252_bounds$item = (value: type_abstract$252_bounds$item$Item
 		return unnumbered('type.abstract.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 216, 217, 237, 243, 246, 262, 384, 432])) return value;
+		if (seated(value, [1, 216, 217, 237, 243, 246, 262, 384, 434])) return value;
 		return unseated('type.abstract.bounds', value);
 	}
 	switch (value.$path) {
@@ -109451,7 +109641,7 @@ const type_abstract$252_bounds$item = (value: type_abstract$252_bounds$item$Item
 			return type_generic$243(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
-			return type_parenthesized$432(value);
+			return type_parenthesized$434(value);
 		default:
 			return unbuilt('type.abstract.bounds', value);
 	}
@@ -109583,7 +109773,7 @@ const type_array$238_element = (value: type_array$238_element$Item) => {
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 388, 389, 487
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
 				]
 			)
 		)
@@ -109616,14 +109806,14 @@ const type_array$238_element = (value: type_array$238_element$Item) => {
 			return type_generic$243(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$487(value);
+			return type_macro$489(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$389(value);
-			return type_pointer$388(value);
+			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
 			return type_reference$249(value);
@@ -109922,8 +110112,8 @@ const type_array$238_length = (value: type_array$238_length$Item) => {
 				[
 					1, 119, 120, 129, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 255, 256, 260, 263, 264, 265,
 					266, 267, 268, 269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 298, 301, 302,
-					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 390,
-					391, 392, 393, 440, 441
+					303, 304, 305, 306, 307, 308, 309, 310, 325, 328, 329, 330, 331, 333, 371, 373, 374, 375, 376, 377, 378, 392,
+					393, 394, 395, 442, 443
 				]
 			)
 		)
@@ -110038,10 +110228,10 @@ const type_array$238_length = (value: type_array$238_length$Item) => {
 			return expression_cast_conversion$270(value);
 		case 'list':
 		case 'expression.collection.list':
-			return expression_collection_list$441(value);
+			return expression_collection_list$443(value);
 		case 'repeat':
 		case 'expression.collection.list.repeat':
-			return expression_collection_list_repeat$440(value);
+			return expression_collection_list_repeat$442(value);
 		case 'struct':
 		case 'expression.collection.struct':
 			return expression_collection_struct$279(value);
@@ -110087,16 +110277,16 @@ const type_array$238_length = (value: type_array$238_length$Item) => {
 			return expression_propagate$265(value);
 		case 'exclusive':
 		case 'expression.range.exclusive':
-			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$393(value);
-			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$391(value);
-			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$392(value);
-			return expression_range_exclusive$390(value);
+			if (value.end === undefined && value.start === undefined) return expression_range_exclusive$395(value);
+			if (value.start !== undefined && value.end === undefined) return expression_range_exclusive$393(value);
+			if (value.end !== undefined && value.start === undefined) return expression_range_exclusive$394(value);
+			return expression_range_exclusive$392(value);
 		case 'inclusive':
 		case 'expression.range.inclusive':
-			return expression_range_inclusive$390(value);
+			return expression_range_inclusive$392(value);
 		case 'legacy':
 		case 'expression.range.inclusive.legacy':
-			return expression_range_inclusive_legacy$390(value);
+			return expression_range_inclusive_legacy$392(value);
 		case 'reference':
 		case 'expression.reference':
 			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
@@ -110291,7 +110481,7 @@ const type_dynamic$253_bounds$item = (value: type_dynamic$253_bounds$item$Item) 
 		return unnumbered('type.dynamic.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 216, 217, 237, 243, 246, 262, 384, 432])) return value;
+		if (seated(value, [1, 216, 217, 237, 243, 246, 262, 384, 434])) return value;
 		return unseated('type.dynamic.bounds', value);
 	}
 	switch (value.$path) {
@@ -110320,7 +110510,7 @@ const type_dynamic$253_bounds$item = (value: type_dynamic$253_bounds$item$Item) 
 			return type_generic$243(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
-			return type_parenthesized$432(value);
+			return type_parenthesized$434(value);
 		default:
 			return unbuilt('type.dynamic.bounds', value);
 	}
@@ -110362,7 +110552,7 @@ const type_dynamic_bare$245_bounds$item = (value: type_dynamic_bare$245_bounds$i
 		return unnumbered('type.dynamic.bare.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 216, 217, 237, 243, 246, 262, 384, 432])) return value;
+		if (seated(value, [1, 216, 217, 237, 243, 246, 262, 384, 434])) return value;
 		return unseated('type.dynamic.bare.bounds', value);
 	}
 	switch (value.$path) {
@@ -110391,7 +110581,7 @@ const type_dynamic_bare$245_bounds$item = (value: type_dynamic_bare$245_bounds$i
 			return type_generic$243(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
-			return type_parenthesized$432(value);
+			return type_parenthesized$434(value);
 		default:
 			return unbuilt('type.dynamic.bare.bounds', value);
 	}
@@ -110437,7 +110627,7 @@ const type_generic$243_typeArguments$item = (value: type_generic$243_typeArgumen
 		return unnumbered('type.generic.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [430])) return value;
+		if (seated(value, [432])) return value;
 		return unseated('type.generic.typeArguments', value);
 	}
 	return unbuilt('type.generic.typeArguments', value);
@@ -110483,12 +110673,12 @@ const type_generic_turbofish$244_typeArguments$item = (value: type_generic_turbo
 		return unnumbered('type.generic.turbofish.typeArguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [430])) return value;
+		if (seated(value, [432])) return value;
 		return unseated('type.generic.turbofish.typeArguments', value);
 	}
 	return unbuilt('type.generic.turbofish.typeArguments', value);
 };
-type type_macro$487_arguments$Item =
+type type_macro$489_arguments$Item =
 	| BuildInput<RustMap, 'element.macro.token_tree.delimited.brace'>
 	| TailInput<RustMap, 'element.macro.token_tree.delimited.brace', 'brace'>
 	| RustMap['nodes']['element.macro.token_tree.delimited.brace']
@@ -110498,7 +110688,7 @@ type type_macro$487_arguments$Item =
 	| BuildInput<RustMap, 'element.macro.token_tree.delimited.paren'>
 	| TailInput<RustMap, 'element.macro.token_tree.delimited.paren', 'paren'>
 	| RustMap['nodes']['element.macro.token_tree.delimited.paren'];
-const type_macro$487_arguments = (value: type_macro$487_arguments$Item) => {
+const type_macro$489_arguments = (value: type_macro$489_arguments$Item) => {
 	if (typeof value === 'string') {
 		return untexted('type.macro.arguments', value);
 	}
@@ -110506,31 +110696,31 @@ const type_macro$487_arguments = (value: type_macro$487_arguments$Item) => {
 		return unnumbered('type.macro.arguments', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [257, 411, 412, 413])) return value;
+		if (seated(value, [257, 413, 414, 415])) return value;
 		return unseated('type.macro.arguments', value);
 	}
 	switch (value.$path) {
 		case 'brace':
 		case 'element.macro.token_tree.delimited.brace':
-			return element_macro_token_tree_delimited_brace$413(value);
+			return element_macro_token_tree_delimited_brace$415(value);
 		case 'bracket':
 		case 'element.macro.token_tree.delimited.bracket':
-			return element_macro_token_tree_delimited_bracket$412(value);
+			return element_macro_token_tree_delimited_bracket$414(value);
 		case 'paren':
 		case 'element.macro.token_tree.delimited.paren':
-			return element_macro_token_tree_delimited_paren$411(value);
+			return element_macro_token_tree_delimited_paren$413(value);
 		default:
 			return unbuilt('type.macro.arguments', value);
 	}
 };
-type type_macro$487_callee$Item =
+type type_macro$489_callee$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
 	| RustMap['nodes']['identifier']
 	| PathInput<RustMap, 'identifier.qualified'>
 	| TailInput<RustMap, 'identifier.qualified', 'qualified'>
 	| RustMap['narrowings']['type.macro']['callee']['identifier.qualified'];
-const type_macro$487_callee = (value: type_macro$487_callee$Item) => {
+const type_macro$489_callee = (value: type_macro$489_callee$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
@@ -110680,7 +110870,7 @@ const type_parenthesized$361_type = (value: type_parenthesized$361_type$Item) =>
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 388, 389, 487
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
 				]
 			)
 		)
@@ -110713,14 +110903,14 @@ const type_parenthesized$361_type = (value: type_parenthesized$361_type$Item) =>
 			return type_generic$243(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$487(value);
+			return type_macro$489(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$389(value);
-			return type_pointer$388(value);
+			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
 			return type_reference$249(value);
@@ -110731,7 +110921,7 @@ const type_parenthesized$361_type = (value: type_parenthesized$361_type$Item) =>
 			return unbuilt('type.parenthesized.type', value);
 	}
 };
-type type_parenthesized$432_type$Item =
+type type_parenthesized$434_type$Item =
 	| '!'
 	| '()'
 	| 'bool'
@@ -110803,7 +110993,7 @@ type type_parenthesized$432_type$Item =
 	| BuildInput<RustMap, 'type.tuple'>
 	| TailInput<RustMap, 'type.tuple', 'tuple'>
 	| RustMap['nodes']['type.tuple'];
-const type_parenthesized$432_type = (value: type_parenthesized$432_type$Item) => {
+const type_parenthesized$434_type = (value: type_parenthesized$434_type$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
 		return b.identifier(value);
@@ -110858,7 +111048,7 @@ const type_parenthesized$432_type = (value: type_parenthesized$432_type$Item) =>
 			return unbuilt('type.parenthesized.type', value);
 	}
 };
-type type_pointer$388_type$Item =
+type type_pointer$390_type$Item =
 	| '!'
 	| '()'
 	| 'bool'
@@ -110930,7 +111120,7 @@ type type_pointer$388_type$Item =
 	| BuildInput<RustMap, 'type.tuple'>
 	| TailInput<RustMap, 'type.tuple', 'tuple'>
 	| RustMap['nodes']['type.tuple'];
-const type_pointer$388_type = (value: type_pointer$388_type$Item) => {
+const type_pointer$390_type = (value: type_pointer$390_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -110985,7 +111175,7 @@ const type_pointer$388_type = (value: type_pointer$388_type$Item) => {
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 388, 389, 487
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
 				]
 			)
 		)
@@ -111018,14 +111208,14 @@ const type_pointer$388_type = (value: type_pointer$388_type$Item) => {
 			return type_generic$243(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$487(value);
+			return type_macro$489(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$389(value);
-			return type_pointer$388(value);
+			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
 			return type_reference$249(value);
@@ -111036,7 +111226,7 @@ const type_pointer$388_type = (value: type_pointer$388_type$Item) => {
 			return unbuilt('type.pointer.type', value);
 	}
 };
-type type_pointer$389_type$Item =
+type type_pointer$391_type$Item =
 	| '!'
 	| '()'
 	| 'bool'
@@ -111108,7 +111298,7 @@ type type_pointer$389_type$Item =
 	| BuildInput<RustMap, 'type.tuple'>
 	| TailInput<RustMap, 'type.tuple', 'tuple'>
 	| RustMap['nodes']['type.tuple'];
-const type_pointer$389_type = (value: type_pointer$389_type$Item) => {
+const type_pointer$391_type = (value: type_pointer$391_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -111163,7 +111353,7 @@ const type_pointer$389_type = (value: type_pointer$389_type$Item) => {
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 388, 389, 487
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
 				]
 			)
 		)
@@ -111196,14 +111386,14 @@ const type_pointer$389_type = (value: type_pointer$389_type$Item) => {
 			return type_generic$243(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$487(value);
+			return type_macro$489(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$389(value);
-			return type_pointer$388(value);
+			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
 			return type_reference$249(value);
@@ -111338,7 +111528,7 @@ const type_qualified$236_trait = (value: type_qualified$236_trait$Item) => {
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 238, 240, 241, 243, 249, 250, 251, 252,
-					253, 262, 338, 361, 384, 388, 389, 487
+					253, 262, 338, 361, 384, 390, 391, 489
 				]
 			)
 		)
@@ -111368,14 +111558,14 @@ const type_qualified$236_trait = (value: type_qualified$236_trait$Item) => {
 			return type_generic$243(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$487(value);
+			return type_macro$489(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$389(value);
-			return type_pointer$388(value);
+			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
 			return type_reference$249(value);
@@ -111513,7 +111703,7 @@ const type_qualified$236_type = (value: type_qualified$236_type$Item) => {
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 388, 389, 487
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
 				]
 			)
 		)
@@ -111546,14 +111736,14 @@ const type_qualified$236_type = (value: type_qualified$236_type$Item) => {
 			return type_generic$243(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$487(value);
+			return type_macro$489(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$389(value);
-			return type_pointer$388(value);
+			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
 			return type_reference$249(value);
@@ -111707,7 +111897,7 @@ const type_reference$249_type = (value: type_reference$249_type$Item) => {
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 388, 389, 487
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
 				]
 			)
 		)
@@ -111740,14 +111930,14 @@ const type_reference$249_type = (value: type_reference$249_type$Item) => {
 			return type_generic$243(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$487(value);
+			return type_macro$489(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$389(value);
-			return type_pointer$388(value);
+			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
 			return type_reference$249(value);
@@ -111885,7 +112075,7 @@ const type_tuple$240_elements$item = (value: type_tuple$240_elements$item$Item) 
 				value,
 				[
 					1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 235, 238, 239, 240, 241, 243, 245, 249,
-					250, 251, 252, 253, 262, 338, 361, 384, 385, 388, 389, 487
+					250, 251, 252, 253, 262, 338, 361, 384, 385, 390, 391, 489
 				]
 			)
 		)
@@ -111918,14 +112108,14 @@ const type_tuple$240_elements$item = (value: type_tuple$240_elements$item$Item) 
 			return type_generic$243(value);
 		case 'macro':
 		case 'type.macro':
-			return type_macro$487(value);
+			return type_macro$489(value);
 		case 'parenthesized':
 		case 'type.parenthesized':
 			return type_parenthesized$361(value);
 		case 'pointer':
 		case 'type.pointer':
-			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$389(value);
-			return type_pointer$388(value);
+			if ((value.$flags ?? []).includes('writable') && value.type !== undefined) return type_pointer$391(value);
+			return type_pointer$390(value);
 		case 'reference':
 		case 'type.reference':
 			return type_reference$249(value);
@@ -112018,20 +112208,6 @@ const clause_macro_rule$181 = (input: PathInput<RustMap, 'clause.macro.rule'>): 
 	if (unroutedSlot !== undefined) return unrouted('clause.macro.rule', unroutedSlot);
 	return b.macroRule({ left: clause_macro_rule$181_left(input.left), right: clause_macro_rule$181_right(input.right) });
 };
-const clause_where$210 = (input: PathInput<RustMap, 'clause.where'>): ReturnType<typeof b.whereClause> => {
-	const unroutedSlot = unroutedIn(input, ['wherePredicates']);
-	if (unroutedSlot !== undefined) return unrouted('clause.where', unroutedSlot);
-	const wherePredicates$first = (input.wherePredicates ?? [])[0];
-	const wherePredicates$rest = (input.wherePredicates ?? []).slice(1);
-	return b.whereClause(
-		wherePredicates$first === undefined
-			? undefined
-			: b.wherePredicates(
-					clause_where$210_wherePredicates$item(wherePredicates$first),
-					...wherePredicates$rest.map(clause_where$210_wherePredicates$item)
-				)
-	);
-};
 const comment_block$337 = (input: PathInput<RustMap, 'comment.block'>): ReturnType<typeof b.blockComment> => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('comment.block', unroutedSlot);
@@ -112059,7 +112235,7 @@ const declaration_import_package$204 = (
 		alias: input.name === undefined ? undefined : declaration_import_package$204_name(input.name)
 	});
 };
-const declaration_macro$416 = (
+const declaration_macro$418 = (
 	input: PathInput<RustMap, 'declaration.macro'>
 ): ReturnType<typeof b.macroDefinitionParen> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'rules']);
@@ -112067,42 +112243,6 @@ const declaration_macro$416 = (
 	const rules$first = (input.rules ?? [])[0];
 	const rules$rest = (input.rules ?? []).slice(1);
 	return b.macroDefinitionParen({
-		name: declaration_macro$416_name(input.name),
-		macroRules:
-			rules$first === undefined
-				? undefined
-				: b.macroRules(
-						declaration_macro$416_rules$item(rules$first),
-						...rules$rest.map(declaration_macro$416_rules$item)
-					)
-	});
-};
-const declaration_macro$417 = (
-	input: PathInput<RustMap, 'declaration.macro'>
-): ReturnType<typeof b.macroDefinitionBracket> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'rules']);
-	if (unroutedSlot !== undefined) return unrouted('declaration.macro', unroutedSlot);
-	const rules$first = (input.rules ?? [])[0];
-	const rules$rest = (input.rules ?? []).slice(1);
-	return b.macroDefinitionBracket({
-		name: declaration_macro$417_name(input.name),
-		macroRules:
-			rules$first === undefined
-				? undefined
-				: b.macroRules(
-						declaration_macro$417_rules$item(rules$first),
-						...rules$rest.map(declaration_macro$417_rules$item)
-					)
-	});
-};
-const declaration_macro$418 = (
-	input: PathInput<RustMap, 'declaration.macro'>
-): ReturnType<typeof b.macroDefinitionBrace> => {
-	const unroutedSlot = unroutedIn(input, ['name', 'rules']);
-	if (unroutedSlot !== undefined) return unrouted('declaration.macro', unroutedSlot);
-	const rules$first = (input.rules ?? [])[0];
-	const rules$rest = (input.rules ?? []).slice(1);
-	return b.macroDefinitionBrace({
 		name: declaration_macro$418_name(input.name),
 		macroRules:
 			rules$first === undefined
@@ -112113,7 +112253,43 @@ const declaration_macro$418 = (
 					)
 	});
 };
-const declaration_macro_brace$418 = (
+const declaration_macro$419 = (
+	input: PathInput<RustMap, 'declaration.macro'>
+): ReturnType<typeof b.macroDefinitionBracket> => {
+	const unroutedSlot = unroutedIn(input, ['name', 'rules']);
+	if (unroutedSlot !== undefined) return unrouted('declaration.macro', unroutedSlot);
+	const rules$first = (input.rules ?? [])[0];
+	const rules$rest = (input.rules ?? []).slice(1);
+	return b.macroDefinitionBracket({
+		name: declaration_macro$419_name(input.name),
+		macroRules:
+			rules$first === undefined
+				? undefined
+				: b.macroRules(
+						declaration_macro$419_rules$item(rules$first),
+						...rules$rest.map(declaration_macro$419_rules$item)
+					)
+	});
+};
+const declaration_macro$420 = (
+	input: PathInput<RustMap, 'declaration.macro'>
+): ReturnType<typeof b.macroDefinitionBrace> => {
+	const unroutedSlot = unroutedIn(input, ['name', 'rules']);
+	if (unroutedSlot !== undefined) return unrouted('declaration.macro', unroutedSlot);
+	const rules$first = (input.rules ?? [])[0];
+	const rules$rest = (input.rules ?? []).slice(1);
+	return b.macroDefinitionBrace({
+		name: declaration_macro$420_name(input.name),
+		macroRules:
+			rules$first === undefined
+				? undefined
+				: b.macroRules(
+						declaration_macro$420_rules$item(rules$first),
+						...rules$rest.map(declaration_macro$420_rules$item)
+					)
+	});
+};
+const declaration_macro_brace$420 = (
 	input: PathInput<RustMap, 'declaration.macro.brace', 'brace'>
 ): ReturnType<typeof b.macroDefinitionBrace> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'rules']);
@@ -112121,17 +112297,17 @@ const declaration_macro_brace$418 = (
 	const rules$first = (input.rules ?? [])[0];
 	const rules$rest = (input.rules ?? []).slice(1);
 	return b.macroDefinitionBrace({
-		name: declaration_macro_brace$418_name(input.name),
+		name: declaration_macro_brace$420_name(input.name),
 		macroRules:
 			rules$first === undefined
 				? undefined
 				: b.macroRules(
-						declaration_macro_brace$418_rules$item(rules$first),
-						...rules$rest.map(declaration_macro_brace$418_rules$item)
+						declaration_macro_brace$420_rules$item(rules$first),
+						...rules$rest.map(declaration_macro_brace$420_rules$item)
 					)
 	});
 };
-const declaration_macro_bracket$417 = (
+const declaration_macro_bracket$419 = (
 	input: PathInput<RustMap, 'declaration.macro.bracket', 'bracket'>
 ): ReturnType<typeof b.macroDefinitionBracket> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'rules']);
@@ -112139,17 +112315,17 @@ const declaration_macro_bracket$417 = (
 	const rules$first = (input.rules ?? [])[0];
 	const rules$rest = (input.rules ?? []).slice(1);
 	return b.macroDefinitionBracket({
-		name: declaration_macro_bracket$417_name(input.name),
+		name: declaration_macro_bracket$419_name(input.name),
 		macroRules:
 			rules$first === undefined
 				? undefined
 				: b.macroRules(
-						declaration_macro_bracket$417_rules$item(rules$first),
-						...rules$rest.map(declaration_macro_bracket$417_rules$item)
+						declaration_macro_bracket$419_rules$item(rules$first),
+						...rules$rest.map(declaration_macro_bracket$419_rules$item)
 					)
 	});
 };
-const declaration_macro_paren$416 = (
+const declaration_macro_paren$418 = (
 	input: PathInput<RustMap, 'declaration.macro.paren', 'paren'>
 ): ReturnType<typeof b.macroDefinitionParen> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'rules']);
@@ -112157,13 +112333,13 @@ const declaration_macro_paren$416 = (
 	const rules$first = (input.rules ?? [])[0];
 	const rules$rest = (input.rules ?? []).slice(1);
 	return b.macroDefinitionParen({
-		name: declaration_macro_paren$416_name(input.name),
+		name: declaration_macro_paren$418_name(input.name),
 		macroRules:
 			rules$first === undefined
 				? undefined
 				: b.macroRules(
-						declaration_macro_paren$416_rules$item(rules$first),
-						...rules$rest.map(declaration_macro_paren$416_rules$item)
+						declaration_macro_paren$418_rules$item(rules$first),
+						...rules$rest.map(declaration_macro_paren$418_rules$item)
 					)
 	});
 };
@@ -112177,16 +112353,16 @@ const declaration_member_enum_member$200 = (
 		value: input.value === undefined ? undefined : declaration_member_enum_member$200_value(input.value)
 	});
 };
-const declaration_module$386 = (
+const declaration_module$388 = (
 	input: PathInput<RustMap, 'declaration.module', 'module'>
 ): ReturnType<typeof b.modItemExternal> => {
 	const unroutedSlot = unroutedIn(input, ['name']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.module', unroutedSlot);
 	return b.modItemExternal({
-		name: input.name === undefined ? missing('declaration.module.name') : declaration_module$386_name(input.name)
+		name: input.name === undefined ? missing('declaration.module.name') : declaration_module$388_name(input.name)
 	});
 };
-const declaration_module$387 = (
+const declaration_module$389 = (
 	input: PathInput<RustMap, 'declaration.module', 'module'>
 ): ReturnType<typeof b.modItemInline> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'statements']);
@@ -112194,27 +112370,27 @@ const declaration_module$387 = (
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.modItemInline({
-		name: input.name === undefined ? missing('declaration.module.name') : declaration_module$387_name(input.name),
+		name: input.name === undefined ? missing('declaration.module.name') : declaration_module$389_name(input.name),
 		body:
 			statements$first === undefined
 				? b.declarationList()
 				: b.declarationList(
-						declaration_module$387_statements$item(statements$first),
-						...statements$rest.map(declaration_module$387_statements$item)
+						declaration_module$389_statements$item(statements$first),
+						...statements$rest.map(declaration_module$389_statements$item)
 					)
 	});
 };
-const declaration_module_foreign$395 = (
+const declaration_module_foreign$397 = (
 	input: PathInput<RustMap, 'declaration.module.foreign', 'foreign'>
 ): ReturnType<typeof b.foreignModItemSemi> => {
 	const unroutedSlot = unroutedIn(input, ['extern']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.module.foreign', unroutedSlot);
 	return b.foreignModItemSemi({
-		externModifier: declaration_module_foreign$395_extern(input.extern),
+		externModifier: declaration_module_foreign$397_extern(input.extern),
 		unsafe: (input.$flags ?? []).includes('unsafe')
 	});
 };
-const declaration_module_foreign$396 = (
+const declaration_module_foreign$398 = (
 	input: PathInput<RustMap, 'declaration.module.foreign', 'foreign'>
 ): ReturnType<typeof b.foreignModItemBody> => {
 	const unroutedSlot = unroutedIn(input, ['extern', 'statements']);
@@ -112222,13 +112398,13 @@ const declaration_module_foreign$396 = (
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.foreignModItemBody({
-		externModifier: declaration_module_foreign$396_extern(input.extern),
+		externModifier: declaration_module_foreign$398_extern(input.extern),
 		body:
 			statements$first === undefined
 				? b.declarationList()
 				: b.declarationList(
-						declaration_module_foreign$396_statements$item(statements$first),
-						...statements$rest.map(declaration_module_foreign$396_statements$item)
+						declaration_module_foreign$398_statements$item(statements$first),
+						...statements$rest.map(declaration_module_foreign$398_statements$item)
 					),
 		unsafe: (input.$flags ?? []).includes('unsafe')
 	});
@@ -112244,7 +112420,7 @@ const declaration_parameter_receiver$230 = (
 		mutable: (input.$flags ?? []).includes('mutable')
 	});
 };
-const declaration_parameter_receiver$445 = (
+const declaration_parameter_receiver$447 = (
 	input: PathInput<RustMap, 'declaration.parameter.receiver', 'receiver'>
 ): ReturnType<typeof b.receiverParameterDeclaration> => {
 	const unroutedSlot = unroutedIn(input, ['attributes', 'type']);
@@ -112254,7 +112430,7 @@ const declaration_parameter_receiver$445 = (
 		type:
 			input.type === undefined
 				? missing('declaration.parameter.receiver.type')
-				: declaration_parameter_receiver$445_type(input.type),
+				: declaration_parameter_receiver$447_type(input.type),
 		mutable: (input.$flags ?? []).includes('mutable')
 	});
 };
@@ -112469,131 +112645,146 @@ const element_macro_token_repetition_pattern$185 = (
 		operator: element_macro_token_repetition_pattern$185_operator(input.operator)
 	});
 };
-const element_macro_token_tree$408 = (
+const element_macro_token_tree$410 = (
 	input: PathInput<RustMap, 'element.macro.token_tree'>
 ): ReturnType<typeof b.tokenTreeParen> => {
 	const unroutedSlot = unroutedIn(input, ['tokens']);
 	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree', unroutedSlot);
-	return b.tokenTreeParen(...(input.tokens ?? []).map(element_macro_token_tree$408_tokens));
+	return b.tokenTreeParen(...(input.tokens ?? []).map(element_macro_token_tree$410_tokens));
 };
-const element_macro_token_tree$409 = (
+const element_macro_token_tree$411 = (
 	input: PathInput<RustMap, 'element.macro.token_tree'>
 ): ReturnType<typeof b.tokenTreeBracket> => {
 	const unroutedSlot = unroutedIn(input, ['tokens']);
 	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree', unroutedSlot);
-	return b.tokenTreeBracket(...(input.tokens ?? []).map(element_macro_token_tree$409_tokens));
+	return b.tokenTreeBracket(...(input.tokens ?? []).map(element_macro_token_tree$411_tokens));
 };
-const element_macro_token_tree$410 = (
+const element_macro_token_tree$412 = (
 	input: PathInput<RustMap, 'element.macro.token_tree'>
 ): ReturnType<typeof b.tokenTreeBrace> => {
 	const unroutedSlot = unroutedIn(input, ['tokens']);
 	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree', unroutedSlot);
-	return b.tokenTreeBrace(...(input.tokens ?? []).map(element_macro_token_tree$410_tokens));
+	return b.tokenTreeBrace(...(input.tokens ?? []).map(element_macro_token_tree$412_tokens));
 };
-const element_macro_token_tree_brace$410 = (
+const element_macro_token_tree_brace$412 = (
 	input: PathInput<RustMap, 'element.macro.token_tree.brace', 'brace'>
 ): ReturnType<typeof b.tokenTreeBrace> => {
 	const unroutedSlot = unroutedIn(input, ['tokens']);
 	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree.brace', unroutedSlot);
-	return b.tokenTreeBrace(...(input.tokens ?? []).map(element_macro_token_tree_brace$410_tokens));
+	return b.tokenTreeBrace(...(input.tokens ?? []).map(element_macro_token_tree_brace$412_tokens));
 };
-const element_macro_token_tree_bracket$409 = (
+const element_macro_token_tree_bracket$411 = (
 	input: PathInput<RustMap, 'element.macro.token_tree.bracket', 'bracket'>
 ): ReturnType<typeof b.tokenTreeBracket> => {
 	const unroutedSlot = unroutedIn(input, ['tokens']);
 	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree.bracket', unroutedSlot);
-	return b.tokenTreeBracket(...(input.tokens ?? []).map(element_macro_token_tree_bracket$409_tokens));
+	return b.tokenTreeBracket(...(input.tokens ?? []).map(element_macro_token_tree_bracket$411_tokens));
 };
-const element_macro_token_tree_delimited$411 = (
+const element_macro_token_tree_delimited$413 = (
 	input: PathInput<RustMap, 'element.macro.token_tree.delimited'>
 ): ReturnType<typeof b.delimTokenTreeParen> => {
 	const unroutedSlot = unroutedIn(input, ['tokens']);
 	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree.delimited', unroutedSlot);
-	return b.delimTokenTreeParen(...(input.tokens ?? []).map(element_macro_token_tree_delimited$411_tokens));
+	return b.delimTokenTreeParen(...(input.tokens ?? []).map(element_macro_token_tree_delimited$413_tokens));
 };
-const element_macro_token_tree_delimited$412 = (
+const element_macro_token_tree_delimited$414 = (
 	input: PathInput<RustMap, 'element.macro.token_tree.delimited'>
 ): ReturnType<typeof b.delimTokenTreeBracket> => {
 	const unroutedSlot = unroutedIn(input, ['tokens']);
 	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree.delimited', unroutedSlot);
-	return b.delimTokenTreeBracket(...(input.tokens ?? []).map(element_macro_token_tree_delimited$412_tokens));
+	return b.delimTokenTreeBracket(...(input.tokens ?? []).map(element_macro_token_tree_delimited$414_tokens));
 };
-const element_macro_token_tree_delimited$413 = (
+const element_macro_token_tree_delimited$415 = (
 	input: PathInput<RustMap, 'element.macro.token_tree.delimited'>
 ): ReturnType<typeof b.delimTokenTreeBrace> => {
 	const unroutedSlot = unroutedIn(input, ['tokens']);
 	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree.delimited', unroutedSlot);
-	return b.delimTokenTreeBrace(...(input.tokens ?? []).map(element_macro_token_tree_delimited$413_tokens));
+	return b.delimTokenTreeBrace(...(input.tokens ?? []).map(element_macro_token_tree_delimited$415_tokens));
 };
-const element_macro_token_tree_delimited_brace$413 = (
+const element_macro_token_tree_delimited_brace$415 = (
 	input: PathInput<RustMap, 'element.macro.token_tree.delimited.brace', 'brace'>
 ): ReturnType<typeof b.delimTokenTreeBrace> => {
 	const unroutedSlot = unroutedIn(input, ['tokens']);
 	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree.delimited.brace', unroutedSlot);
-	return b.delimTokenTreeBrace(...(input.tokens ?? []).map(element_macro_token_tree_delimited_brace$413_tokens));
+	return b.delimTokenTreeBrace(...(input.tokens ?? []).map(element_macro_token_tree_delimited_brace$415_tokens));
 };
-const element_macro_token_tree_delimited_bracket$412 = (
+const element_macro_token_tree_delimited_bracket$414 = (
 	input: PathInput<RustMap, 'element.macro.token_tree.delimited.bracket', 'bracket'>
 ): ReturnType<typeof b.delimTokenTreeBracket> => {
 	const unroutedSlot = unroutedIn(input, ['tokens']);
 	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree.delimited.bracket', unroutedSlot);
-	return b.delimTokenTreeBracket(...(input.tokens ?? []).map(element_macro_token_tree_delimited_bracket$412_tokens));
+	return b.delimTokenTreeBracket(...(input.tokens ?? []).map(element_macro_token_tree_delimited_bracket$414_tokens));
 };
-const element_macro_token_tree_delimited_paren$411 = (
+const element_macro_token_tree_delimited_paren$413 = (
 	input: PathInput<RustMap, 'element.macro.token_tree.delimited.paren', 'paren'>
 ): ReturnType<typeof b.delimTokenTreeParen> => {
 	const unroutedSlot = unroutedIn(input, ['tokens']);
 	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree.delimited.paren', unroutedSlot);
-	return b.delimTokenTreeParen(...(input.tokens ?? []).map(element_macro_token_tree_delimited_paren$411_tokens));
+	return b.delimTokenTreeParen(...(input.tokens ?? []).map(element_macro_token_tree_delimited_paren$413_tokens));
 };
-const element_macro_token_tree_paren$408 = (
+const element_macro_token_tree_paren$410 = (
 	input: PathInput<RustMap, 'element.macro.token_tree.paren', 'paren'>
 ): ReturnType<typeof b.tokenTreeParen> => {
 	const unroutedSlot = unroutedIn(input, ['tokens']);
 	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree.paren', unroutedSlot);
-	return b.tokenTreeParen(...(input.tokens ?? []).map(element_macro_token_tree_paren$408_tokens));
+	return b.tokenTreeParen(...(input.tokens ?? []).map(element_macro_token_tree_paren$410_tokens));
 };
-const element_macro_token_tree_pattern$405 = (
+const element_macro_token_tree_pattern$407 = (
 	input: PathInput<RustMap, 'element.macro.token_tree.pattern'>
 ): ReturnType<typeof b.tokenTreePatternParen> => {
 	const unroutedSlot = unroutedIn(input, ['tokens']);
 	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree.pattern', unroutedSlot);
-	return b.tokenTreePatternParen(...(input.tokens ?? []).map(element_macro_token_tree_pattern$405_tokens));
+	return b.tokenTreePatternParen(...(input.tokens ?? []).map(element_macro_token_tree_pattern$407_tokens));
 };
-const element_macro_token_tree_pattern$406 = (
+const element_macro_token_tree_pattern$408 = (
 	input: PathInput<RustMap, 'element.macro.token_tree.pattern'>
 ): ReturnType<typeof b.tokenTreePatternBracket> => {
 	const unroutedSlot = unroutedIn(input, ['tokens']);
 	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree.pattern', unroutedSlot);
-	return b.tokenTreePatternBracket(...(input.tokens ?? []).map(element_macro_token_tree_pattern$406_tokens));
+	return b.tokenTreePatternBracket(...(input.tokens ?? []).map(element_macro_token_tree_pattern$408_tokens));
 };
-const element_macro_token_tree_pattern$407 = (
+const element_macro_token_tree_pattern$409 = (
 	input: PathInput<RustMap, 'element.macro.token_tree.pattern'>
 ): ReturnType<typeof b.tokenTreePatternBrace> => {
 	const unroutedSlot = unroutedIn(input, ['tokens']);
 	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree.pattern', unroutedSlot);
-	return b.tokenTreePatternBrace(...(input.tokens ?? []).map(element_macro_token_tree_pattern$407_tokens));
+	return b.tokenTreePatternBrace(...(input.tokens ?? []).map(element_macro_token_tree_pattern$409_tokens));
 };
-const element_macro_token_tree_pattern_brace$407 = (
+const element_macro_token_tree_pattern_brace$409 = (
 	input: PathInput<RustMap, 'element.macro.token_tree.pattern.brace', 'brace'>
 ): ReturnType<typeof b.tokenTreePatternBrace> => {
 	const unroutedSlot = unroutedIn(input, ['tokens']);
 	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree.pattern.brace', unroutedSlot);
-	return b.tokenTreePatternBrace(...(input.tokens ?? []).map(element_macro_token_tree_pattern_brace$407_tokens));
+	return b.tokenTreePatternBrace(...(input.tokens ?? []).map(element_macro_token_tree_pattern_brace$409_tokens));
 };
-const element_macro_token_tree_pattern_bracket$406 = (
+const element_macro_token_tree_pattern_bracket$408 = (
 	input: PathInput<RustMap, 'element.macro.token_tree.pattern.bracket', 'bracket'>
 ): ReturnType<typeof b.tokenTreePatternBracket> => {
 	const unroutedSlot = unroutedIn(input, ['tokens']);
 	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree.pattern.bracket', unroutedSlot);
-	return b.tokenTreePatternBracket(...(input.tokens ?? []).map(element_macro_token_tree_pattern_bracket$406_tokens));
+	return b.tokenTreePatternBracket(...(input.tokens ?? []).map(element_macro_token_tree_pattern_bracket$408_tokens));
 };
-const element_macro_token_tree_pattern_paren$405 = (
+const element_macro_token_tree_pattern_paren$407 = (
 	input: PathInput<RustMap, 'element.macro.token_tree.pattern.paren', 'paren'>
 ): ReturnType<typeof b.tokenTreePatternParen> => {
 	const unroutedSlot = unroutedIn(input, ['tokens']);
 	if (unroutedSlot !== undefined) return unrouted('element.macro.token_tree.pattern.paren', unroutedSlot);
-	return b.tokenTreePatternParen(...(input.tokens ?? []).map(element_macro_token_tree_pattern_paren$405_tokens));
+	return b.tokenTreePatternParen(...(input.tokens ?? []).map(element_macro_token_tree_pattern_paren$407_tokens));
+};
+const element_predicate_lifetime$386 = (
+	input: PathInput<RustMap, 'element.predicate.lifetime', 'lifetime' | 'predicate.lifetime'>
+): ReturnType<typeof b.wherePredicateLifetime> => {
+	const unroutedSlot = unroutedIn(input, ['bounded', 'bounds']);
+	if (unroutedSlot !== undefined) return unrouted('element.predicate.lifetime', unroutedSlot);
+	return b.wherePredicateLifetime({
+		bounded: element_predicate_lifetime$386_bounded(input.bounded),
+		bounds: b.traitBounds(
+			...nonEmpty(
+				'element.predicate.lifetime.bounds',
+				(input.bounds ?? []).map(element_predicate_lifetime$386_bounds$item)
+			)
+		)
+	});
 };
 const element_struct_base$283 = (
 	input: PathInput<RustMap, 'element.struct.base', 'base'>
@@ -113099,7 +113290,7 @@ const expression_cast_conversion$270 = (
 		type: expression_cast_conversion$270_type(input.type)
 	});
 };
-const expression_collection_list$441 = (
+const expression_collection_list$443 = (
 	input: PathInput<RustMap, 'expression.collection.list', 'list'>
 ): ReturnType<typeof b.arrayExpressionList> => {
 	const unroutedSlot = unroutedIn(input, ['elements']);
@@ -113110,19 +113301,19 @@ const expression_collection_list$441 = (
 		elements$first === undefined
 			? undefined
 			: b.arrayExpressionListElements(
-					expression_collection_list$441_elements$item(elements$first),
-					...elements$rest.map(expression_collection_list$441_elements$item)
+					expression_collection_list$443_elements$item(elements$first),
+					...elements$rest.map(expression_collection_list$443_elements$item)
 				)
 	);
 };
-const expression_collection_list_repeat$440 = (
+const expression_collection_list_repeat$442 = (
 	input: PathInput<RustMap, 'expression.collection.list.repeat', 'repeat'>
 ): ReturnType<typeof b.arrayExpressionSemi> => {
 	const unroutedSlot = unroutedIn(input, ['element', 'length']);
 	if (unroutedSlot !== undefined) return unrouted('expression.collection.list.repeat', unroutedSlot);
 	return b.arrayExpressionSemi({
-		element: expression_collection_list_repeat$440_element(input.element),
-		length: expression_collection_list_repeat$440_length(input.length)
+		element: expression_collection_list_repeat$442_element(input.element),
+		length: expression_collection_list_repeat$442_length(input.length)
 	});
 };
 const expression_collection_struct$279 = (
@@ -113280,32 +113471,32 @@ const expression_propagate$265 = (
 	if (unroutedSlot !== undefined) return unrouted('expression.propagate', unroutedSlot);
 	return b.tryExpression(expression_propagate$265_argument(input.argument));
 };
-const expression_range$391 = (
+const expression_range$393 = (
 	input: PathInput<RustMap, 'expression.range'>
 ): ReturnType<typeof b.rangeExpressionLowerBounded> => {
 	const unroutedSlot = unroutedIn(input, ['start']);
 	if (unroutedSlot !== undefined) return unrouted('expression.range', unroutedSlot);
 	return b.rangeExpressionLowerBounded(
-		input.start === undefined ? missing('expression.range.start') : expression_range$391_start(input.start)
+		input.start === undefined ? missing('expression.range.start') : expression_range$393_start(input.start)
 	);
 };
-const expression_range$392 = (
+const expression_range$394 = (
 	input: PathInput<RustMap, 'expression.range'>
 ): ReturnType<typeof b.rangeExpressionUpperBounded> => {
 	const unroutedSlot = unroutedIn(input, ['end']);
 	if (unroutedSlot !== undefined) return unrouted('expression.range', unroutedSlot);
 	return b.rangeExpressionUpperBounded(
-		input.end === undefined ? missing('expression.range.end') : expression_range$392_end(input.end)
+		input.end === undefined ? missing('expression.range.end') : expression_range$394_end(input.end)
 	);
 };
-const expression_range$393 = (
+const expression_range$395 = (
 	input: PathInput<RustMap, 'expression.range'>
 ): ReturnType<typeof b.rangeExpressionUnbounded> => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('expression.range', unroutedSlot);
 	return b.rangeExpressionUnbounded();
 };
-const expression_range_exclusive$390 = (
+const expression_range_exclusive$392 = (
 	input: PathInput<RustMap, 'expression.range.exclusive', 'exclusive'>
 ): ReturnType<typeof b.rangeExpressionBounded> => {
 	const unroutedSlot = unroutedIn(input, ['end', 'start']);
@@ -113314,15 +113505,15 @@ const expression_range_exclusive$390 = (
 		start:
 			input.start === undefined
 				? missing('expression.range.exclusive.start')
-				: expression_range_exclusive$390_start(input.start),
+				: expression_range_exclusive$392_start(input.start),
 		end:
 			input.end === undefined
 				? missing('expression.range.exclusive.end')
-				: expression_range_exclusive$390_end(input.end),
+				: expression_range_exclusive$392_end(input.end),
 		operator: 102
 	});
 };
-const expression_range_exclusive$391 = (
+const expression_range_exclusive$393 = (
 	input: PathInput<RustMap, 'expression.range.exclusive', 'exclusive'>
 ): ReturnType<typeof b.rangeExpressionLowerBounded> => {
 	const unroutedSlot = unroutedIn(input, ['start']);
@@ -113330,26 +113521,26 @@ const expression_range_exclusive$391 = (
 	return b.rangeExpressionLowerBounded(
 		input.start === undefined
 			? missing('expression.range.exclusive.start')
-			: expression_range_exclusive$391_start(input.start)
+			: expression_range_exclusive$393_start(input.start)
 	);
 };
-const expression_range_exclusive$392 = (
+const expression_range_exclusive$394 = (
 	input: PathInput<RustMap, 'expression.range.exclusive', 'exclusive'>
 ): ReturnType<typeof b.rangeExpressionUpperBounded> => {
 	const unroutedSlot = unroutedIn(input, ['end']);
 	if (unroutedSlot !== undefined) return unrouted('expression.range.exclusive', unroutedSlot);
 	return b.rangeExpressionUpperBounded(
-		input.end === undefined ? missing('expression.range.exclusive.end') : expression_range_exclusive$392_end(input.end)
+		input.end === undefined ? missing('expression.range.exclusive.end') : expression_range_exclusive$394_end(input.end)
 	);
 };
-const expression_range_exclusive$393 = (
+const expression_range_exclusive$395 = (
 	input: PathInput<RustMap, 'expression.range.exclusive', 'exclusive'>
 ): ReturnType<typeof b.rangeExpressionUnbounded> => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('expression.range.exclusive', unroutedSlot);
 	return b.rangeExpressionUnbounded();
 };
-const expression_range_inclusive$390 = (
+const expression_range_inclusive$392 = (
 	input: PathInput<RustMap, 'expression.range.inclusive', 'inclusive'>
 ): ReturnType<typeof b.rangeExpressionBounded> => {
 	const unroutedSlot = unroutedIn(input, ['end', 'start']);
@@ -113358,15 +113549,15 @@ const expression_range_inclusive$390 = (
 		start:
 			input.start === undefined
 				? missing('expression.range.inclusive.start')
-				: expression_range_inclusive$390_start(input.start),
+				: expression_range_inclusive$392_start(input.start),
 		end:
 			input.end === undefined
 				? missing('expression.range.inclusive.end')
-				: expression_range_inclusive$390_end(input.end),
+				: expression_range_inclusive$392_end(input.end),
 		operator: 137
 	});
 };
-const expression_range_inclusive_legacy$390 = (
+const expression_range_inclusive_legacy$392 = (
 	input: PathInput<RustMap, 'expression.range.inclusive.legacy', 'legacy'>
 ): ReturnType<typeof b.rangeExpressionBounded> => {
 	const unroutedSlot = unroutedIn(input, ['end', 'start']);
@@ -113375,11 +113566,11 @@ const expression_range_inclusive_legacy$390 = (
 		start:
 			input.start === undefined
 				? missing('expression.range.inclusive.legacy.start')
-				: expression_range_inclusive_legacy$390_start(input.start),
+				: expression_range_inclusive_legacy$392_start(input.start),
 		end:
 			input.end === undefined
 				? missing('expression.range.inclusive.legacy.end')
-				: expression_range_inclusive_legacy$390_end(input.end),
+				: expression_range_inclusive_legacy$392_end(input.end),
 		operator: 50
 	});
 };
@@ -113480,10 +113671,10 @@ const identifier$131 = (input: PathInput<RustMap, 'identifier'>) => {
 	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
 	return 131;
 };
-const identifier$489 = (input: PathInput<RustMap, 'identifier'>) => {
+const identifier$491 = (input: PathInput<RustMap, 'identifier'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
-	return 489;
+	return 491;
 };
 const identifier_label$300 = (input: PathInput<RustMap, 'identifier.label'>): ReturnType<typeof b.label> => {
 	const unroutedSlot = unroutedIn(input, ['name']);
@@ -113775,16 +113966,16 @@ const pattern_as$322 = (input: PathInput<RustMap, 'pattern.as', 'as'>): ReturnTy
 	if (unroutedSlot !== undefined) return unrouted('pattern.as', unroutedSlot);
 	return b.capturedPattern({ name: pattern_as$322_name(input.name), pattern: pattern_as$322_pattern(input.pattern) });
 };
-const pattern_const$483 = (input: PathInput<RustMap, 'pattern.const', 'const'>): ReturnType<typeof b.constPattern> => {
+const pattern_const$485 = (input: PathInput<RustMap, 'pattern.const', 'const'>): ReturnType<typeof b.constPattern> => {
 	const unroutedSlot = unroutedIn(input, ['statements', 'trailingExpression']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.const', unroutedSlot);
 	return b.constPattern(
 		b.block({
-			statements: (input.statements ?? []).map(pattern_const$483_statements),
+			statements: (input.statements ?? []).map(pattern_const$485_statements),
 			trailingExpression:
 				input.trailingExpression === undefined
 					? undefined
-					: pattern_const$483_trailingExpression(input.trailingExpression)
+					: pattern_const$485_trailingExpression(input.trailingExpression)
 		})
 	);
 };
@@ -113858,12 +114049,12 @@ const pattern_list$314 = (input: PathInput<RustMap, 'pattern.list', 'list'>): Re
 			: b.patterns(pattern_list$314_elements$item(elements$first), ...elements$rest.map(pattern_list$314_elements$item))
 	);
 };
-const pattern_macro$486 = (input: PathInput<RustMap, 'pattern.macro', 'macro'>): ReturnType<typeof b.macroPattern> => {
+const pattern_macro$488 = (input: PathInput<RustMap, 'pattern.macro', 'macro'>): ReturnType<typeof b.macroPattern> => {
 	const unroutedSlot = unroutedIn(input, ['arguments', 'callee']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.macro', unroutedSlot);
 	return b.macroPattern({
-		callee: pattern_macro$486_callee(input.callee),
-		arguments: pattern_macro$486_arguments(input.arguments)
+		callee: pattern_macro$488_callee(input.callee),
+		arguments: pattern_macro$488_arguments(input.arguments)
 	});
 };
 const pattern_mutable$319 = (
@@ -113873,40 +114064,40 @@ const pattern_mutable$319 = (
 	if (unroutedSlot !== undefined) return unrouted('pattern.mutable', unroutedSlot);
 	return b.mutPattern(pattern_mutable$319_pattern(input.pattern));
 };
-const pattern_or$437 = (input: PathInput<RustMap, 'pattern.or', 'or'>): ReturnType<typeof b.orPatternList> => {
+const pattern_or$439 = (input: PathInput<RustMap, 'pattern.or', 'or'>): ReturnType<typeof b.orPatternList> => {
 	const unroutedSlot = unroutedIn(input, ['patterns']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.or', unroutedSlot);
 	return b.orPatternList(
-		b.orPatternElements(...nonEmpty('pattern.or.patterns', (input.patterns ?? []).map(pattern_or$437_patterns$item)))
+		b.orPatternElements(...nonEmpty('pattern.or.patterns', (input.patterns ?? []).map(pattern_or$439_patterns$item)))
 	);
 };
-const pattern_parenthesized$436 = (
+const pattern_parenthesized$438 = (
 	input: PathInput<RustMap, 'pattern.parenthesized', 'parenthesized'>
 ): ReturnType<typeof b.parenthesizedPattern> => {
 	const unroutedSlot = unroutedIn(input, ['pattern']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.parenthesized', unroutedSlot);
-	return b.parenthesizedPattern(pattern_parenthesized$436_pattern(input.pattern));
+	return b.parenthesizedPattern(pattern_parenthesized$438_pattern(input.pattern));
 };
-const pattern_range$421 = (
+const pattern_range$423 = (
 	input: PathInput<RustMap, 'pattern.range'>
 ): ReturnType<typeof b.rangePatternLowerBounded> => {
 	const unroutedSlot = unroutedIn(input, ['start']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.range', unroutedSlot);
 	return b.rangePatternLowerBounded(
-		input.start === undefined ? missing('pattern.range.start') : pattern_range$421_start(input.start)
+		input.start === undefined ? missing('pattern.range.start') : pattern_range$423_start(input.start)
 	);
 };
-const pattern_range_exclusive$419 = (
+const pattern_range_exclusive$421 = (
 	input: PathInput<RustMap, 'pattern.range.exclusive', 'exclusive'>
 ): ReturnType<typeof b.rangePatternUpperBounded> => {
 	const unroutedSlot = unroutedIn(input, ['end']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.range.exclusive', unroutedSlot);
 	return b.rangePatternUpperBounded({
-		end: input.end === undefined ? missing('pattern.range.exclusive.end') : pattern_range_exclusive$419_end(input.end),
+		end: input.end === undefined ? missing('pattern.range.exclusive.end') : pattern_range_exclusive$421_end(input.end),
 		operator: 102
 	});
 };
-const pattern_range_exclusive$420 = (
+const pattern_range_exclusive$422 = (
 	input: PathInput<RustMap, 'pattern.range.exclusive', 'exclusive'>
 ): ReturnType<typeof b.rangePatternBounded> => {
 	const unroutedSlot = unroutedIn(input, ['end', 'start']);
@@ -113915,12 +114106,12 @@ const pattern_range_exclusive$420 = (
 		start:
 			input.start === undefined
 				? missing('pattern.range.exclusive.start')
-				: pattern_range_exclusive$420_start(input.start),
-		end: input.end === undefined ? missing('pattern.range.exclusive.end') : pattern_range_exclusive$420_end(input.end),
+				: pattern_range_exclusive$422_start(input.start),
+		end: input.end === undefined ? missing('pattern.range.exclusive.end') : pattern_range_exclusive$422_end(input.end),
 		operator: 102
 	});
 };
-const pattern_range_exclusive$421 = (
+const pattern_range_exclusive$423 = (
 	input: PathInput<RustMap, 'pattern.range.exclusive', 'exclusive'>
 ): ReturnType<typeof b.rangePatternLowerBounded> => {
 	const unroutedSlot = unroutedIn(input, ['start']);
@@ -113928,20 +114119,20 @@ const pattern_range_exclusive$421 = (
 	return b.rangePatternLowerBounded(
 		input.start === undefined
 			? missing('pattern.range.exclusive.start')
-			: pattern_range_exclusive$421_start(input.start)
+			: pattern_range_exclusive$423_start(input.start)
 	);
 };
-const pattern_range_inclusive$419 = (
+const pattern_range_inclusive$421 = (
 	input: PathInput<RustMap, 'pattern.range.inclusive', 'inclusive'>
 ): ReturnType<typeof b.rangePatternUpperBounded> => {
 	const unroutedSlot = unroutedIn(input, ['end']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.range.inclusive', unroutedSlot);
 	return b.rangePatternUpperBounded({
-		end: input.end === undefined ? missing('pattern.range.inclusive.end') : pattern_range_inclusive$419_end(input.end),
+		end: input.end === undefined ? missing('pattern.range.inclusive.end') : pattern_range_inclusive$421_end(input.end),
 		operator: 137
 	});
 };
-const pattern_range_inclusive$420 = (
+const pattern_range_inclusive$422 = (
 	input: PathInput<RustMap, 'pattern.range.inclusive', 'inclusive'>
 ): ReturnType<typeof b.rangePatternBounded> => {
 	const unroutedSlot = unroutedIn(input, ['end', 'start']);
@@ -113950,12 +114141,12 @@ const pattern_range_inclusive$420 = (
 		start:
 			input.start === undefined
 				? missing('pattern.range.inclusive.start')
-				: pattern_range_inclusive$420_start(input.start),
-		end: input.end === undefined ? missing('pattern.range.inclusive.end') : pattern_range_inclusive$420_end(input.end),
+				: pattern_range_inclusive$422_start(input.start),
+		end: input.end === undefined ? missing('pattern.range.inclusive.end') : pattern_range_inclusive$422_end(input.end),
 		operator: 137
 	});
 };
-const pattern_range_inclusive_legacy$420 = (
+const pattern_range_inclusive_legacy$422 = (
 	input: PathInput<RustMap, 'pattern.range.inclusive.legacy', 'legacy'>
 ): ReturnType<typeof b.rangePatternBounded> => {
 	const unroutedSlot = unroutedIn(input, ['end', 'start']);
@@ -113964,11 +114155,11 @@ const pattern_range_inclusive_legacy$420 = (
 		start:
 			input.start === undefined
 				? missing('pattern.range.inclusive.legacy.start')
-				: pattern_range_inclusive_legacy$420_start(input.start),
+				: pattern_range_inclusive_legacy$422_start(input.start),
 		end:
 			input.end === undefined
 				? missing('pattern.range.inclusive.legacy.end')
-				: pattern_range_inclusive_legacy$420_end(input.end),
+				: pattern_range_inclusive_legacy$422_end(input.end),
 		operator: 50
 	});
 };
@@ -113989,28 +114180,28 @@ const pattern_reference_value$323 = (
 		exclusive: (input.$flags ?? []).includes('exclusive')
 	});
 };
-const pattern_struct_field$414 = (
+const pattern_struct_field$416 = (
 	input: PathInput<RustMap, 'pattern.struct.field', 'field'>
 ): ReturnType<typeof b.fieldPatternShorthand> => {
 	const unroutedSlot = unroutedIn(input, ['member']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.struct.field', unroutedSlot);
 	return b.fieldPatternShorthand({
-		member: pattern_struct_field$414_member(input.member),
+		member: pattern_struct_field$416_member(input.member),
 		mutable: (input.$flags ?? []).includes('mutable'),
 		byReference: (input.$flags ?? []).includes('byReference')
 	});
 };
-const pattern_struct_field$415 = (
+const pattern_struct_field$417 = (
 	input: PathInput<RustMap, 'pattern.struct.field', 'field'>
 ): ReturnType<typeof b.fieldPatternNamed> => {
 	const unroutedSlot = unroutedIn(input, ['member', 'pattern']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.struct.field', unroutedSlot);
 	return b.fieldPatternNamed({
-		member: pattern_struct_field$415_member(input.member),
+		member: pattern_struct_field$417_member(input.member),
 		pattern:
 			input.pattern === undefined
 				? missing('pattern.struct.field.pattern')
-				: pattern_struct_field$415_pattern(input.pattern),
+				: pattern_struct_field$417_pattern(input.pattern),
 		mutable: (input.$flags ?? []).includes('mutable'),
 		byReference: (input.$flags ?? []).includes('byReference')
 	});
@@ -114034,10 +114225,10 @@ const pattern_tuple$313 = (input: PathInput<RustMap, 'pattern.tuple', 'tuple'>):
 				)
 	);
 };
-const pattern_wildcard$435 = (input: PathInput<RustMap, 'pattern.wildcard', 'wildcard'>) => {
+const pattern_wildcard$437 = (input: PathInput<RustMap, 'pattern.wildcard', 'wildcard'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('pattern.wildcard', unroutedSlot);
-	return 435;
+	return 437;
 };
 const statement_block$310 = (input: PathInput<RustMap, 'statement.block', 'block'>): ReturnType<typeof b.block> => {
 	const unroutedSlot = unroutedIn(input, ['label', 'statements', 'trailingExpression']);
@@ -114310,12 +114501,12 @@ const type_generic_turbofish$244 = (
 		)
 	});
 };
-const type_macro$487 = (input: PathInput<RustMap, 'type.macro', 'macro'>): ReturnType<typeof b.macroType> => {
+const type_macro$489 = (input: PathInput<RustMap, 'type.macro', 'macro'>): ReturnType<typeof b.macroType> => {
 	const unroutedSlot = unroutedIn(input, ['arguments', 'callee']);
 	if (unroutedSlot !== undefined) return unrouted('type.macro', unroutedSlot);
 	return b.macroType({
-		callee: type_macro$487_callee(input.callee),
-		arguments: type_macro$487_arguments(input.arguments)
+		callee: type_macro$489_callee(input.callee),
+		arguments: type_macro$489_arguments(input.arguments)
 	});
 };
 const type_parenthesized$361 = (
@@ -114325,27 +114516,27 @@ const type_parenthesized$361 = (
 	if (unroutedSlot !== undefined) return unrouted('type.parenthesized', unroutedSlot);
 	return b.parenthesizedType(type_parenthesized$361_type(input.type));
 };
-const type_parenthesized$432 = (
+const type_parenthesized$434 = (
 	input: PathInput<RustMap, 'type.parenthesized', 'parenthesized'>
 ): ReturnType<typeof b.parenthesizedTraitBound> => {
 	const unroutedSlot = unroutedIn(input, ['type']);
 	if (unroutedSlot !== undefined) return unrouted('type.parenthesized', unroutedSlot);
-	return b.parenthesizedTraitBound(type_parenthesized$432_type(input.type));
+	return b.parenthesizedTraitBound(type_parenthesized$434_type(input.type));
 };
-const type_pointer$388 = (
+const type_pointer$390 = (
 	input: PathInput<RustMap, 'type.pointer', 'pointer'>
 ): ReturnType<typeof b.pointerTypeConst> => {
 	const unroutedSlot = unroutedIn(input, ['type']);
 	if (unroutedSlot !== undefined) return unrouted('type.pointer', unroutedSlot);
 	if ((input.$flags ?? []).includes('writable')) return unflagged('type.pointer', 'writable');
-	return b.pointerTypeConst(type_pointer$388_type(input.type));
+	return b.pointerTypeConst(type_pointer$390_type(input.type));
 };
-const type_pointer$389 = (
+const type_pointer$391 = (
 	input: PathInput<RustMap, 'type.pointer', 'pointer'>
 ): ReturnType<typeof b.pointerTypeMut> => {
 	const unroutedSlot = unroutedIn(input, ['type']);
 	if (unroutedSlot !== undefined) return unrouted('type.pointer', unroutedSlot);
-	return b.pointerTypeMut(type_pointer$389_type(input.type));
+	return b.pointerTypeMut(type_pointer$391_type(input.type));
 };
 const type_primitive$60 = (input: PathInput<RustMap, 'type.primitive'>) => {
 	const unroutedSlot = unroutedIn(input, []);
@@ -114585,9 +114776,6 @@ const clause_let_chain = (input: PathInput<RustMap, 'clause.let.chain'>) => {
 const clause_macro_rule = (input: PathInput<RustMap, 'clause.macro.rule'>) => {
 	return clause_macro_rule$181(input);
 };
-const clause_where = (input: PathInput<RustMap, 'clause.where'>) => {
-	return clause_where$210(input);
-};
 const comment_block = (input: PathInput<RustMap, 'comment.block'>) => {
 	return comment_block$337(input);
 };
@@ -114603,40 +114791,40 @@ const declaration_macro = (input: PathInput<RustMap, 'declaration.macro'>) => {
 		(input.rules ?? []).every((item) => typeof item !== 'string') &&
 		input.name !== undefined
 	)
-		return declaration_macro$416(input);
+		return declaration_macro$418(input);
 	if (
 		(typeof input.name !== 'string' || /^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(input.name)) &&
 		(input.rules ?? []).every((item) => typeof item !== 'string') &&
 		input.name !== undefined
 	)
-		return declaration_macro$418(input);
-	return declaration_macro$417(input);
+		return declaration_macro$420(input);
+	return declaration_macro$419(input);
 };
 const declaration_macro_brace = (input: PathInput<RustMap, 'declaration.macro.brace'>) => {
-	return declaration_macro_brace$418(input);
+	return declaration_macro_brace$420(input);
 };
 const declaration_macro_bracket = (input: PathInput<RustMap, 'declaration.macro.bracket'>) => {
-	return declaration_macro_bracket$417(input);
+	return declaration_macro_bracket$419(input);
 };
 const declaration_macro_paren = (input: PathInput<RustMap, 'declaration.macro.paren'>) => {
-	return declaration_macro_paren$416(input);
+	return declaration_macro_paren$418(input);
 };
 const declaration_member_enum_member = (input: PathInput<RustMap, 'declaration.member.enum_member'>) => {
 	if (input.attributes !== undefined) return unrouted('declaration.member.enum_member', 'attributes');
 	return declaration_member_enum_member$200(input);
 };
 const declaration_module = (input: PathInput<RustMap, 'declaration.module'>) => {
-	if (input.name !== undefined && input.statements === undefined) return declaration_module$386(input);
-	return declaration_module$387(input);
+	if (input.name !== undefined && input.statements === undefined) return declaration_module$388(input);
+	return declaration_module$389(input);
 };
 const declaration_module_foreign = (input: PathInput<RustMap, 'declaration.module.foreign'>) => {
-	if (input.extern !== undefined && input.statements === undefined) return declaration_module_foreign$395(input);
-	return declaration_module_foreign$396(input);
+	if (input.extern !== undefined && input.statements === undefined) return declaration_module_foreign$397(input);
+	return declaration_module_foreign$398(input);
 };
 const declaration_parameter_receiver = (input: PathInput<RustMap, 'declaration.parameter.receiver'>) => {
 	if (input.type !== undefined && input.lifetime === undefined) {
 		if (input.attributes !== undefined) return unrouted('declaration.parameter.receiver', 'attributes');
-		return declaration_parameter_receiver$445(input);
+		return declaration_parameter_receiver$447(input);
 	}
 	if (input.attributes !== undefined) return unrouted('declaration.parameter.receiver', 'attributes');
 	return declaration_parameter_receiver$230(input);
@@ -114803,7 +114991,7 @@ const element_macro_token_tree = (input: PathInput<RustMap, 'element.macro.token
 				/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
 		)
 	)
-		return element_macro_token_tree$408(input);
+		return element_macro_token_tree$410(input);
 	if (
 		(input.tokens ?? []).every(
 			(item) =>
@@ -114907,14 +115095,14 @@ const element_macro_token_tree = (input: PathInput<RustMap, 'element.macro.token
 				/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
 		)
 	)
-		return element_macro_token_tree$410(input);
-	return element_macro_token_tree$409(input);
+		return element_macro_token_tree$412(input);
+	return element_macro_token_tree$411(input);
 };
 const element_macro_token_tree_brace = (input: PathInput<RustMap, 'element.macro.token_tree.brace'>) => {
-	return element_macro_token_tree_brace$410(input);
+	return element_macro_token_tree_brace$412(input);
 };
 const element_macro_token_tree_bracket = (input: PathInput<RustMap, 'element.macro.token_tree.bracket'>) => {
-	return element_macro_token_tree_bracket$409(input);
+	return element_macro_token_tree_bracket$411(input);
 };
 const element_macro_token_tree_delimited = (input: PathInput<RustMap, 'element.macro.token_tree.delimited'>) => {
 	if (
@@ -115021,7 +115209,7 @@ const element_macro_token_tree_delimited = (input: PathInput<RustMap, 'element.m
 				/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
 		)
 	)
-		return element_macro_token_tree_delimited$411(input);
+		return element_macro_token_tree_delimited$413(input);
 	if (
 		(input.tokens ?? []).every(
 			(item) =>
@@ -115126,26 +115314,26 @@ const element_macro_token_tree_delimited = (input: PathInput<RustMap, 'element.m
 				/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
 		)
 	)
-		return element_macro_token_tree_delimited$413(input);
-	return element_macro_token_tree_delimited$412(input);
+		return element_macro_token_tree_delimited$415(input);
+	return element_macro_token_tree_delimited$414(input);
 };
 const element_macro_token_tree_delimited_brace = (
 	input: PathInput<RustMap, 'element.macro.token_tree.delimited.brace'>
 ) => {
-	return element_macro_token_tree_delimited_brace$413(input);
+	return element_macro_token_tree_delimited_brace$415(input);
 };
 const element_macro_token_tree_delimited_bracket = (
 	input: PathInput<RustMap, 'element.macro.token_tree.delimited.bracket'>
 ) => {
-	return element_macro_token_tree_delimited_bracket$412(input);
+	return element_macro_token_tree_delimited_bracket$414(input);
 };
 const element_macro_token_tree_delimited_paren = (
 	input: PathInput<RustMap, 'element.macro.token_tree.delimited.paren'>
 ) => {
-	return element_macro_token_tree_delimited_paren$411(input);
+	return element_macro_token_tree_delimited_paren$413(input);
 };
 const element_macro_token_tree_paren = (input: PathInput<RustMap, 'element.macro.token_tree.paren'>) => {
-	return element_macro_token_tree_paren$408(input);
+	return element_macro_token_tree_paren$410(input);
 };
 const element_macro_token_tree_pattern = (input: PathInput<RustMap, 'element.macro.token_tree.pattern'>) => {
 	if (
@@ -115251,7 +115439,7 @@ const element_macro_token_tree_pattern = (input: PathInput<RustMap, 'element.mac
 				/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
 		)
 	)
-		return element_macro_token_tree_pattern$405(input);
+		return element_macro_token_tree_pattern$407(input);
 	if (
 		(input.tokens ?? []).every(
 			(item) =>
@@ -115355,23 +115543,26 @@ const element_macro_token_tree_pattern = (input: PathInput<RustMap, 'element.mac
 				/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
 		)
 	)
-		return element_macro_token_tree_pattern$407(input);
-	return element_macro_token_tree_pattern$406(input);
+		return element_macro_token_tree_pattern$409(input);
+	return element_macro_token_tree_pattern$408(input);
 };
 const element_macro_token_tree_pattern_brace = (
 	input: PathInput<RustMap, 'element.macro.token_tree.pattern.brace'>
 ) => {
-	return element_macro_token_tree_pattern_brace$407(input);
+	return element_macro_token_tree_pattern_brace$409(input);
 };
 const element_macro_token_tree_pattern_bracket = (
 	input: PathInput<RustMap, 'element.macro.token_tree.pattern.bracket'>
 ) => {
-	return element_macro_token_tree_pattern_bracket$406(input);
+	return element_macro_token_tree_pattern_bracket$408(input);
 };
 const element_macro_token_tree_pattern_paren = (
 	input: PathInput<RustMap, 'element.macro.token_tree.pattern.paren'>
 ) => {
-	return element_macro_token_tree_pattern_paren$405(input);
+	return element_macro_token_tree_pattern_paren$407(input);
+};
+const element_predicate_lifetime = (input: PathInput<RustMap, 'element.predicate.lifetime'>) => {
+	return element_predicate_lifetime$386(input);
 };
 const element_struct_base = (input: PathInput<RustMap, 'element.struct.base'>) => {
 	return element_struct_base$283(input);
@@ -115503,10 +115694,10 @@ const expression_cast_conversion = (input: PathInput<RustMap, 'expression.cast.c
 	return expression_cast_conversion$270(input);
 };
 const expression_collection_list = (input: PathInput<RustMap, 'expression.collection.list'>) => {
-	return expression_collection_list$441(input);
+	return expression_collection_list$443(input);
 };
 const expression_collection_list_repeat = (input: PathInput<RustMap, 'expression.collection.list.repeat'>) => {
-	return expression_collection_list_repeat$440(input);
+	return expression_collection_list_repeat$442(input);
 };
 const expression_collection_struct = (input: PathInput<RustMap, 'expression.collection.struct'>) => {
 	return expression_collection_struct$279(input);
@@ -115553,21 +115744,21 @@ const expression_propagate = (input: PathInput<RustMap, 'expression.propagate'>)
 	return expression_propagate$265(input);
 };
 const expression_range = (input: PathInput<RustMap, 'expression.range'>) => {
-	if (input.end === undefined && input.start === undefined) return expression_range$393(input);
-	if (input.start !== undefined && input.end === undefined) return expression_range$391(input);
-	return expression_range$392(input);
+	if (input.end === undefined && input.start === undefined) return expression_range$395(input);
+	if (input.start !== undefined && input.end === undefined) return expression_range$393(input);
+	return expression_range$394(input);
 };
 const expression_range_exclusive = (input: PathInput<RustMap, 'expression.range.exclusive'>) => {
-	if (input.end === undefined && input.start === undefined) return expression_range_exclusive$393(input);
-	if (input.start !== undefined && input.end === undefined) return expression_range_exclusive$391(input);
-	if (input.end !== undefined && input.start === undefined) return expression_range_exclusive$392(input);
-	return expression_range_exclusive$390(input);
+	if (input.end === undefined && input.start === undefined) return expression_range_exclusive$395(input);
+	if (input.start !== undefined && input.end === undefined) return expression_range_exclusive$393(input);
+	if (input.end !== undefined && input.start === undefined) return expression_range_exclusive$394(input);
+	return expression_range_exclusive$392(input);
 };
 const expression_range_inclusive = (input: PathInput<RustMap, 'expression.range.inclusive'>) => {
-	return expression_range_inclusive$390(input);
+	return expression_range_inclusive$392(input);
 };
 const expression_range_inclusive_legacy = (input: PathInput<RustMap, 'expression.range.inclusive.legacy'>) => {
-	return expression_range_inclusive_legacy$390(input);
+	return expression_range_inclusive_legacy$392(input);
 };
 const expression_reference = (input: PathInput<RustMap, 'expression.reference'>) => {
 	if ((input.$flags ?? []).includes('exclusive') && input.argument !== undefined)
@@ -115693,7 +115884,7 @@ const pattern_as = (input: PathInput<RustMap, 'pattern.as'>) => {
 	return pattern_as$322(input);
 };
 const pattern_const = (input: PathInput<RustMap, 'pattern.const'>) => {
-	return pattern_const$483(input);
+	return pattern_const$485(input);
 };
 const pattern_expression_call_construct = (input: PathInput<RustMap, 'pattern.expression.call.construct'>) => {
 	if (input.fields !== undefined && input.type !== undefined && input.arguments === undefined)
@@ -115712,31 +115903,31 @@ const pattern_list = (input: PathInput<RustMap, 'pattern.list'>) => {
 	return pattern_list$314(input);
 };
 const pattern_macro = (input: PathInput<RustMap, 'pattern.macro'>) => {
-	return pattern_macro$486(input);
+	return pattern_macro$488(input);
 };
 const pattern_mutable = (input: PathInput<RustMap, 'pattern.mutable'>) => {
 	return pattern_mutable$319(input);
 };
 const pattern_or = (input: PathInput<RustMap, 'pattern.or'>) => {
-	return pattern_or$437(input);
+	return pattern_or$439(input);
 };
 const pattern_parenthesized = (input: PathInput<RustMap, 'pattern.parenthesized'>) => {
-	return pattern_parenthesized$436(input);
+	return pattern_parenthesized$438(input);
 };
 const pattern_range = (input: PathInput<RustMap, 'pattern.range'>) => {
-	return pattern_range$421(input);
+	return pattern_range$423(input);
 };
 const pattern_range_exclusive = (input: PathInput<RustMap, 'pattern.range.exclusive'>) => {
-	if (input.start !== undefined && input.end === undefined) return pattern_range_exclusive$421(input);
-	if (input.end !== undefined && input.start === undefined) return pattern_range_exclusive$419(input);
-	return pattern_range_exclusive$420(input);
+	if (input.start !== undefined && input.end === undefined) return pattern_range_exclusive$423(input);
+	if (input.end !== undefined && input.start === undefined) return pattern_range_exclusive$421(input);
+	return pattern_range_exclusive$422(input);
 };
 const pattern_range_inclusive = (input: PathInput<RustMap, 'pattern.range.inclusive'>) => {
-	if (input.end !== undefined && input.start === undefined) return pattern_range_inclusive$419(input);
-	return pattern_range_inclusive$420(input);
+	if (input.end !== undefined && input.start === undefined) return pattern_range_inclusive$421(input);
+	return pattern_range_inclusive$422(input);
 };
 const pattern_range_inclusive_legacy = (input: PathInput<RustMap, 'pattern.range.inclusive.legacy'>) => {
-	return pattern_range_inclusive_legacy$420(input);
+	return pattern_range_inclusive_legacy$422(input);
 };
 const pattern_reference = (input: PathInput<RustMap, 'pattern.reference'>) => {
 	return pattern_reference$321(input);
@@ -115745,8 +115936,8 @@ const pattern_reference_value = (input: PathInput<RustMap, 'pattern.reference.va
 	return pattern_reference_value$323(input);
 };
 const pattern_struct_field = (input: PathInput<RustMap, 'pattern.struct.field'>) => {
-	if (input.member !== undefined && input.pattern === undefined) return pattern_struct_field$414(input);
-	return pattern_struct_field$415(input);
+	if (input.member !== undefined && input.pattern === undefined) return pattern_struct_field$416(input);
+	return pattern_struct_field$417(input);
 };
 const pattern_struct_rest = (input: PathInput<RustMap, 'pattern.struct.rest'>) => {
 	return pattern_struct_rest$318(input);
@@ -115755,7 +115946,7 @@ const pattern_tuple = (input: PathInput<RustMap, 'pattern.tuple'>) => {
 	return pattern_tuple$313(input);
 };
 const pattern_wildcard = (input: PathInput<RustMap, 'pattern.wildcard'>) => {
-	return pattern_wildcard$435(input);
+	return pattern_wildcard$437(input);
 };
 const statement_block = (input: PathInput<RustMap, 'statement.block'>) => {
 	return statement_block$310(input);
@@ -115821,11 +116012,11 @@ const type_generic_turbofish = (input: PathInput<RustMap, 'type.generic.turbofis
 	return type_generic_turbofish$244(input);
 };
 const type_macro = (input: PathInput<RustMap, 'type.macro'>) => {
-	return type_macro$487(input);
+	return type_macro$489(input);
 };
 const type_pointer = (input: PathInput<RustMap, 'type.pointer'>) => {
-	if ((input.$flags ?? []).includes('writable') && input.type !== undefined) return type_pointer$389(input);
-	return type_pointer$388(input);
+	if ((input.$flags ?? []).includes('writable') && input.type !== undefined) return type_pointer$391(input);
+	return type_pointer$390(input);
 };
 const type_primitive = (input: PathInput<RustMap, 'type.primitive'>) => {
 	if (input === 'u8') return type_primitive$60(input);
@@ -115915,8 +116106,7 @@ export const portableBuild = {
 			list: Object.assign(clause_import_list, { scoped: clause_import_list_scoped })
 		},
 		let: Object.assign(clause_let, { chain: clause_let_chain }),
-		macro: { rule: clause_macro_rule },
-		where: clause_where
+		macro: { rule: clause_macro_rule }
 	},
 	comment: { block: comment_block },
 	declaration: {
@@ -115960,6 +116150,7 @@ export const portableBuild = {
 				})
 			})
 		},
+		predicate: { lifetime: element_predicate_lifetime },
 		struct: { base: element_struct_base, field: element_struct_field },
 		type_binding: element_type_binding
 	},

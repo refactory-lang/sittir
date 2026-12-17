@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "f750f8e61da35374a887712e8f9cd7f3a896e2a55d53a82cf0edfacae6c4e16d";
+export const hash = "610f620ca8f475a09a564f8f211455252690267b2418081d2376e83f63ca9d6b";
 
 export const renames = {
 	source_file: "file",
@@ -44,7 +44,8 @@ export const renames = {
 	use_declaration: "import_statement",
 	break_expression: "break_statement",
 	continue_expression: "continue_statement",
-	where_predicate: "predicate_where_clause",
+	where_predicate_type_bound: "predicate_element",
+	where_predicate_lifetime: "lifetime_predicate_element",
 	let_condition: "let_clause",
 	match_arm: "match_case_clause",
 	use_as_clause: "alias_import_clause",
@@ -150,8 +151,6 @@ export default grammar(
 			slice_pattern: { "1/0": field("elements") },
 			static_item: { "1": field("static"), "2/0": field("by_reference") },
 			struct_expression: { "0": field("type") },
-			struct_item_brace: { "4/0/0": field("where_clause") },
-			struct_item_tuple: { "4/1/0": field("where_clause") },
 			try_expression: { "0": field("argument") },
 			tuple_struct_pattern: { "2/0": field("arguments") },
 			type_binding: { "0": field("associated_type") },
@@ -160,7 +159,8 @@ export default grammar(
 			type_parameter: { "2/0/1": field("default") },
 			unary_expression: { "1": field("argument") },
 			use_as_clause: { "0": field("name"), "2": field("rename") },
-			where_clause: { "1/0": field("where_predicates") },
+			where_predicate_lifetime: { "0": field("bounded") },
+			where_predicate_type_bound: { "1": field("bounded") },
 			parameters_elements: { ".": lead("attributed_parameter", "receiver", match("attributed_parameter", [match("self_parameter"), match("parameter", { "name": [match("self")] }, "receiver_parameter_declaration")])) },
 			trait_item: { "body:/(declaration_list as trait_interface_declaration_body)/declarations:/(function_signature_item)": alias("signature_method_declaration"), "body:/(declaration_list as trait_interface_declaration_body)/declarations:/(function_item)": alias("method_declaration") },
 			impl_item: { "body:/(declaration_list as extension_declaration_body)/declarations:/(function_item)": alias("method_declaration") }

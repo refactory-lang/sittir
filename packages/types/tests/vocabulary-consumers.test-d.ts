@@ -180,13 +180,13 @@ export function restatedNegative(): Literal.Number.Negative<Core> {
 }
 
 // A trait is an interface with more: a refinement carries its own kind and the slots its parent lacks.
-export function trait(name: Declaration.Type.Interface.Trait<Composed>['name'], whereClause: Clause.Where<Composed>): Declaration.Type.Interface.Trait<Composed> {
-	return { $path: 'declaration.type.interface.trait', name, members: [], whereClause };
+export function trait(name: Declaration.Type.Interface.Trait<Composed>['name'], bounds: Declaration.Type.Interface.Trait<Composed>['bounds']): Declaration.Type.Interface.Trait<Composed> {
+	return { $path: 'declaration.type.interface.trait', name, members: [], bounds };
 }
 // A flag is no slot: a structure states its flags in `$flags`.
-export function unsafeTrait(name: Declaration.Type.Interface.Trait<Composed>['name'], whereClause: Clause.Where<Composed>): Declaration.Type.Interface.Trait<Composed> {
+export function unsafeTrait(name: Declaration.Type.Interface.Trait<Composed>['name'], bounds: Declaration.Type.Interface.Trait<Composed>['bounds']): Declaration.Type.Interface.Trait<Composed> {
 	return {
-		...trait(name, whereClause),
+		...trait(name, bounds),
 		// @ts-expect-error a flag is no slot
 		unsafe: true
 	};

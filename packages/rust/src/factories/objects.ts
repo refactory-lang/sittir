@@ -3954,165 +3954,6 @@ export function objectWhereClause$with$wherePredicates(this: WithMembers, ...arg
 	return callSetter(this, 'wherePredicates', args);
 }
 
-export function buildWherePredicate<
-	TypeParametersSlot extends T.WherePredicate.Config['typeParameters'],
-	LeftSlot extends T.WherePredicate.Config['left'],
-	BoundsSlot extends T.WherePredicate.Config['bounds']
->(
-	config: RefusingConfig<
-		T.WherePredicate.Config,
-		{ typeParameters: TypeParametersSlot; left: LeftSlot; bounds: BoundsSlot },
-		T.WherePredicate
-	>
-): T.WherePredicate.Bound;
-export function buildWherePredicate(config: T.WherePredicate.Config): T.WherePredicate.Bound {
-	currentHandle()?.admit?.(TSKindId.WherePredicate, [config]);
-	const _type_parameters = wrapHoisted(
-		config.typeParameters,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildTypeParameters(
-						(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-					),
-		TSKindId.TypeParameters
-	);
-	const _left = kindIdStorage<NonNullable<T.WherePredicate['_left']>>(config.left);
-	const _bounds = wrapHoisted(
-		config.bounds,
-		(v: readonly never[]) => (buildTraitBounds as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.TraitBounds
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'where_predicate', { typeParameters: _type_parameters, left: _left, bounds: _bounds });
-	const node = {
-		$type: TSKindId.WherePredicate as const,
-		_type_parameters,
-		_left,
-		_bounds,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		typeParameters: objectWherePredicate$typeParameters,
-		left: objectWherePredicate$left,
-		bounds: objectWherePredicate$bounds,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildWherePredicate$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		typeParameters: objectWherePredicate$with$typeParameters,
-		left: objectWherePredicate$with$left,
-		bounds: objectWherePredicate$with$bounds,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.WherePredicate.Bound;
-}
-
-function buildWherePredicate$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.WherePredicate.Config;
-	switch (setter) {
-		case 'typeParameters':
-			return hoistedWith(
-				node,
-				'typeParameters',
-				'_type_parameters',
-				'elements',
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								args,
-								{
-									kind: TSKindId.TypeParameters as const,
-									optional: true,
-									make: buildTypeParameters,
-									element: {
-										keys: ['attributeItems', 'content'],
-										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content' }
-									}
-								},
-								(value?: Admit<NonNullable<T.WherePredicate.Config>['typeParameters']>) =>
-									buildWherePredicate({ ...config, typeParameters: value })
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: buildTypeParameters(
-									(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
-				],
-				TSKindId.TypeParameters
-			);
-		case 'left':
-			return applySetter(args, (value: Admit<NonNullable<T.WherePredicate.Config>['left']>) =>
-				rebuilt(node, handle, () => buildWherePredicate({ ...config, left: value }))
-			);
-		case 'bounds':
-			return hoistedWith(
-				node,
-				'bounds',
-				'_bounds',
-				'bounds',
-				false,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.WherePredicate.Config>['bounds']>) =>
-						rebuilt(node, handle, () => buildWherePredicate({ ...config, bounds: value }))
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) => (buildTraitBounds as unknown as (...items: never[]) => never)(...(v as never[])))(
-						args
-					)
-				],
-				TSKindId.TraitBounds
-			);
-	}
-	throw new Error(`where_predicate has no $with.${setter}`);
-}
-const objectWherePredicate$typeParameters$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
-export function objectWherePredicate$typeParameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type_parameters'), objectWherePredicate$typeParameters$hops, true);
-}
-export function objectWherePredicate$left(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_left');
-}
-const objectWherePredicate$bounds$hops: readonly HoistHop[] = [objectHop('bounds', '_bounds', true)];
-export function objectWherePredicate$bounds(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_bounds'), objectWherePredicate$bounds$hops, true);
-}
-export function objectWherePredicate$with$typeParameters(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'typeParameters', args);
-}
-export function objectWherePredicate$with$left(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'left', args);
-}
-export function objectWherePredicate$with$bounds(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'bounds', args);
-}
-
 export function buildImplItem<
 	TypeParametersSlot extends T.ImplItem.Config['typeParameters'],
 	TraitSlot extends T.ImplItem.Config['trait'],
@@ -10714,7 +10555,7 @@ export function buildClosureParameters(
 			[
 				[
 					329, 330, 147, 148, 149, 150, 145, 146, 119, 120, 141, 142, 143, 144, 162, 327, 1, 260, 312, 313, 315, 316,
-					321, 314, 322, 323, 318, 319, 483, 486, 435, 436, 420, 421, 419, 437, 438
+					321, 314, 322, 323, 318, 319, 485, 488, 437, 438, 422, 423, 421, 439, 440
 				],
 				(v: unknown) => buildClosureParameter(v as never)
 			]
@@ -18063,6 +17904,263 @@ export function objectFunctionTypeFnForm$with$returnType(this: WithMembers, ...a
 	return callSetter(this, 'returnType', args);
 }
 
+export function buildWherePredicateLifetime<
+	BoundedSlot extends T.WherePredicateLifetime.Config['bounded'],
+	BoundsSlot extends T.WherePredicateLifetime.Config['bounds']
+>(
+	config: RefusingConfig<T.WherePredicateLifetime.Config, { bounded: BoundedSlot; bounds: BoundsSlot }>
+): T.WherePredicateLifetime.Bound;
+export function buildWherePredicateLifetime(config: T.WherePredicateLifetime.Config): T.WherePredicateLifetime.Bound {
+	currentHandle()?.admit?.(TSKindId.WherePredicateLifetime, [config]);
+	const _bounded = config.bounded;
+	const _bounds = wrapHoisted(
+		config.bounds,
+		(v: readonly never[]) => (buildTraitBounds as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.TraitBounds
+	);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'where_predicate_lifetime', { bounded: _bounded, bounds: _bounds });
+	const node = {
+		$type: TSKindId.WherePredicateLifetime as const,
+		_bounded,
+		_bounds,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		bounded: objectWherePredicateLifetime$bounded,
+		bounds: objectWherePredicateLifetime$bounds,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildWherePredicateLifetime$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		bounded: objectWherePredicateLifetime$with$bounded,
+		bounds: objectWherePredicateLifetime$with$bounds,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.WherePredicateLifetime.Bound;
+}
+
+function buildWherePredicateLifetime$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.WherePredicateLifetime.Config;
+	switch (setter) {
+		case 'bounded':
+			return applySetter(args, (value: Admit<T.Lifetime>) =>
+				rebuilt(node, handle, () => buildWherePredicateLifetime({ ...config, bounded: value }))
+			);
+		case 'bounds':
+			return hoistedWith(
+				node,
+				'bounds',
+				'_bounds',
+				'bounds',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value: Admit<NonNullable<T.WherePredicateLifetime.Config>['bounds']>) =>
+						rebuilt(node, handle, () => buildWherePredicateLifetime({ ...config, bounds: value }))
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) => (buildTraitBounds as unknown as (...items: never[]) => never)(...(v as never[])))(
+						args
+					)
+				],
+				TSKindId.TraitBounds
+			);
+	}
+	throw new Error(`where_predicate_lifetime has no $with.${setter}`);
+}
+export function objectWherePredicateLifetime$bounded(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_bounded');
+}
+const objectWherePredicateLifetime$bounds$hops: readonly HoistHop[] = [objectHop('bounds', '_bounds', true)];
+export function objectWherePredicateLifetime$bounds(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_bounds'), objectWherePredicateLifetime$bounds$hops, true);
+}
+export function objectWherePredicateLifetime$with$bounded(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'bounded', args);
+}
+export function objectWherePredicateLifetime$with$bounds(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'bounds', args);
+}
+
+export function buildWherePredicateTypeBound<
+	TypeParametersSlot extends T.WherePredicateTypeBound.Config['typeParameters'],
+	BoundedSlot extends T.WherePredicateTypeBound.Config['bounded'],
+	BoundsSlot extends T.WherePredicateTypeBound.Config['bounds']
+>(
+	config: RefusingConfig<
+		T.WherePredicateTypeBound.Config,
+		{ typeParameters: TypeParametersSlot; bounded: BoundedSlot; bounds: BoundsSlot },
+		T.WherePredicateTypeBound
+	>
+): T.WherePredicateTypeBound.Bound;
+export function buildWherePredicateTypeBound(
+	config: T.WherePredicateTypeBound.Config
+): T.WherePredicateTypeBound.Bound {
+	currentHandle()?.admit?.(TSKindId.WherePredicateTypeBound, [config]);
+	const _type_parameters = wrapHoisted(
+		config.typeParameters,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: buildTypeParameters(
+						(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
+		TSKindId.TypeParameters
+	);
+	const _bounded = kindIdStorage<NonNullable<T.WherePredicateTypeBound['_bounded']>>(config.bounded);
+	const _bounds = wrapHoisted(
+		config.bounds,
+		(v: readonly never[]) => (buildTraitBounds as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.TraitBounds
+	);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'where_predicate_type_bound', {
+			typeParameters: _type_parameters,
+			bounded: _bounded,
+			bounds: _bounds
+		});
+	const node = {
+		$type: TSKindId.WherePredicateTypeBound as const,
+		_type_parameters,
+		_bounded,
+		_bounds,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		typeParameters: objectWherePredicateTypeBound$typeParameters,
+		bounded: objectWherePredicateTypeBound$bounded,
+		bounds: objectWherePredicateTypeBound$bounds,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildWherePredicateTypeBound$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		typeParameters: objectWherePredicateTypeBound$with$typeParameters,
+		bounded: objectWherePredicateTypeBound$with$bounded,
+		bounds: objectWherePredicateTypeBound$with$bounds,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.WherePredicateTypeBound.Bound;
+}
+
+function buildWherePredicateTypeBound$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.WherePredicateTypeBound.Config;
+	switch (setter) {
+		case 'typeParameters':
+			return hoistedWith(
+				node,
+				'typeParameters',
+				'_type_parameters',
+				'elements',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{
+									kind: TSKindId.TypeParameters as const,
+									optional: true,
+									make: buildTypeParameters,
+									element: {
+										keys: ['attributeItems', 'content'],
+										make: buildAttributedTypeParameter,
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content' }
+									}
+								},
+								(value?: Admit<NonNullable<T.WherePredicateTypeBound.Config>['typeParameters']>) =>
+									buildWherePredicateTypeBound({ ...config, typeParameters: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: buildTypeParameters(
+									(buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(args)
+				],
+				TSKindId.TypeParameters
+			);
+		case 'bounded':
+			return applySetter(args, (value: Admit<NonNullable<T.WherePredicateTypeBound.Config>['bounded']>) =>
+				rebuilt(node, handle, () => buildWherePredicateTypeBound({ ...config, bounded: value }))
+			);
+		case 'bounds':
+			return hoistedWith(
+				node,
+				'bounds',
+				'_bounds',
+				'bounds',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value: Admit<NonNullable<T.WherePredicateTypeBound.Config>['bounds']>) =>
+						rebuilt(node, handle, () => buildWherePredicateTypeBound({ ...config, bounds: value }))
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) => (buildTraitBounds as unknown as (...items: never[]) => never)(...(v as never[])))(
+						args
+					)
+				],
+				TSKindId.TraitBounds
+			);
+	}
+	throw new Error(`where_predicate_type_bound has no $with.${setter}`);
+}
+const objectWherePredicateTypeBound$typeParameters$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
+export function objectWherePredicateTypeBound$typeParameters(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_type_parameters'), objectWherePredicateTypeBound$typeParameters$hops, true);
+}
+export function objectWherePredicateTypeBound$bounded(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_bounded');
+}
+const objectWherePredicateTypeBound$bounds$hops: readonly HoistHop[] = [objectHop('bounds', '_bounds', true)];
+export function objectWherePredicateTypeBound$bounds(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_bounds'), objectWherePredicateTypeBound$bounds$hops, true);
+}
+export function objectWherePredicateTypeBound$with$typeParameters(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'typeParameters', args);
+}
+export function objectWherePredicateTypeBound$with$bounded(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'bounded', args);
+}
+export function objectWherePredicateTypeBound$with$bounds(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'bounds', args);
+}
+
 export function buildModItemExternal<
 	VisibilityModifierSlot extends T.ModItemExternal.Config['visibilityModifier'],
 	NameSlot extends T.ModItemExternal.Config['name']
@@ -24815,7 +24913,6 @@ export type FluentKindMap = {
 	function_item: T.FunctionItem.Bound;
 	function_signature_item: T.FunctionSignatureItem.Bound;
 	where_clause: T.WhereClause.Bound;
-	where_predicate: T.WherePredicate.Bound;
 	impl_item: T.ImplItem.Bound;
 	trait_item: T.TraitItem.Bound;
 	associated_type: T.AssociatedType.Bound;
@@ -24974,6 +25071,8 @@ export type FluentKindMap = {
 	visibility_modifier_pub: T.VisibilityModifierPub.Bound;
 	function_type_trait_form: T.FunctionTypeTraitForm.Bound;
 	function_type_fn_form: T.FunctionTypeFnForm.Bound;
+	where_predicate_lifetime: T.WherePredicateLifetime.Bound;
+	where_predicate_type_bound: T.WherePredicateTypeBound.Bound;
 	mod_item_external: T.ModItemExternal.Bound;
 	mod_item_inline: T.ModItemInline.Bound;
 	pointer_type_const: T.PointerTypeConst.Bound;
@@ -25093,7 +25192,6 @@ export const _factoryMap = {
 	function_item: buildFunctionItem,
 	function_signature_item: buildFunctionSignatureItem,
 	where_clause: buildWhereClause,
-	where_predicate: buildWherePredicate,
 	impl_item: buildImplItem,
 	trait_item: buildTraitItem,
 	associated_type: buildAssociatedType,
@@ -25252,6 +25350,8 @@ export const _factoryMap = {
 	visibility_modifier_pub: buildVisibilityModifierPub,
 	function_type_trait_form: buildFunctionTypeTraitForm,
 	function_type_fn_form: buildFunctionTypeFnForm,
+	where_predicate_lifetime: buildWherePredicateLifetime,
+	where_predicate_type_bound: buildWherePredicateTypeBound,
 	mod_item_external: buildModItemExternal,
 	mod_item_inline: buildModItemInline,
 	pointer_type_const: buildPointerTypeConst,

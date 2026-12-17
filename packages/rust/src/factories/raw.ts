@@ -34,7 +34,6 @@ export const buildTypeItem = dispatched(() => backend().buildTypeItem);
 export const buildFunctionItem = dispatched(() => backend().buildFunctionItem);
 export const buildFunctionSignatureItem = dispatched(() => backend().buildFunctionSignatureItem);
 export const buildWhereClause = dispatched(() => backend().buildWhereClause);
-export const buildWherePredicate = dispatched(() => backend().buildWherePredicate);
 export const buildImplItem = dispatched(() => backend().buildImplItem);
 export const buildTraitItem = dispatched(() => backend().buildTraitItem);
 export const buildAssociatedType = dispatched(() => backend().buildAssociatedType);
@@ -195,6 +194,8 @@ export const buildVisibilityModifierPubScope = dispatched(() => backend().buildV
 export const buildVisibilityModifierPub = dispatched(() => backend().buildVisibilityModifierPub);
 export const buildFunctionTypeTraitForm = dispatched(() => backend().buildFunctionTypeTraitForm);
 export const buildFunctionTypeFnForm = dispatched(() => backend().buildFunctionTypeFnForm);
+export const buildWherePredicateLifetime = dispatched(() => backend().buildWherePredicateLifetime);
+export const buildWherePredicateTypeBound = dispatched(() => backend().buildWherePredicateTypeBound);
 export const buildModItemExternal = dispatched(() => backend().buildModItemExternal);
 export const buildModItemInline = dispatched(() => backend().buildModItemInline);
 export const buildPointerTypeConst = dispatched(() => backend().buildPointerTypeConst);
@@ -313,7 +314,6 @@ export const _factoryMap = {
 	function_item: buildFunctionItem,
 	function_signature_item: buildFunctionSignatureItem,
 	where_clause: buildWhereClause,
-	where_predicate: buildWherePredicate,
 	impl_item: buildImplItem,
 	trait_item: buildTraitItem,
 	associated_type: buildAssociatedType,
@@ -472,6 +472,8 @@ export const _factoryMap = {
 	visibility_modifier_pub: buildVisibilityModifierPub,
 	function_type_trait_form: buildFunctionTypeTraitForm,
 	function_type_fn_form: buildFunctionTypeFnForm,
+	where_predicate_lifetime: buildWherePredicateLifetime,
+	where_predicate_type_bound: buildWherePredicateTypeBound,
 	mod_item_external: buildModItemExternal,
 	mod_item_inline: buildModItemInline,
 	pointer_type_const: buildPointerTypeConst,

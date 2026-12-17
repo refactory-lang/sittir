@@ -317,4 +317,7 @@ export interface SubBuilderRowKind {
 	'tokenTreePattern.brace': TSKindId.TokenTreePatternBrace;
 	'tokenTreePattern.bracket': TSKindId.TokenTreePatternBracket;
 	'tokenTreePattern.paren': TSKindId.TokenTreePatternParen;
+	wherePredicate: TSKindId.WherePredicateTypeBound;
+	'wherePredicate.lifetime': TSKindId.WherePredicateLifetime;
+	'wherePredicate.typeBound': TSKindId.WherePredicateTypeBound;
 }

@@ -9365,10 +9365,28 @@
 			"field": "where_clause_after"
 		}
 	],
-	"where_predicate": [
+	"where_predicate_lifetime": [
 		{
 			"kind": "seam",
-			"field": "where_predicate_before"
+			"field": "where_predicate_lifetime_before"
+		},
+		{
+			"kind": "slot",
+			"name": "bounded"
+		},
+		{
+			"kind": "slot",
+			"name": "bounds"
+		},
+		{
+			"kind": "seam",
+			"field": "where_predicate_lifetime_after"
+		}
+	],
+	"where_predicate_type_bound": [
+		{
+			"kind": "seam",
+			"field": "where_predicate_type_bound_before"
 		},
 		{
 			"kind": "if",
@@ -9404,7 +9422,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "left"
+			"name": "bounded"
 		},
 		{
 			"kind": "slot",
@@ -9416,7 +9434,7 @@
 		},
 		{
 			"kind": "seam",
-			"field": "where_predicate_after"
+			"field": "where_predicate_type_bound_after"
 		}
 	],
 	"where_predicates": [

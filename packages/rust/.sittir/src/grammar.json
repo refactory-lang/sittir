@@ -2309,17 +2309,10 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "FIELD",
+                "type": "SYMBOL",
                 "name": "where_predicates",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "where_predicates",
-                  "annotations": {
-                    "symbolSource": "group-lift"
-                  }
-                },
                 "annotations": {
-                  "fieldSource": "override"
+                  "symbolSource": "group-lift"
                 }
               },
               {
@@ -2331,89 +2324,23 @@
       }
     },
     "where_predicate": {
-      "type": "SEQ",
+      "type": "CHOICE",
       "members": [
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "PREC_DYNAMIC",
-              "value": 1,
-              "content": {
-                "type": "SYMBOL",
-                "name": "_function_type_fn_form_optional1"
-              }
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "FIELD",
-          "name": "left",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "lifetime"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_type_identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "scoped_type_identifier"
-                },
-                "named": true,
-                "value": "qualified_identifier"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "generic_type"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "reference_type"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "pointer_type"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "tuple_type"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "array_type"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "function_type"
-              },
-              {
-                "type": "ALIAS",
-                "named": true,
-                "value": "primitive_type",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "_primitive_type"
-                }
-              }
-            ]
+          "type": "SYMBOL",
+          "name": "where_predicate_lifetime",
+          "annotations": {
+            "variant": "lifetime",
+            "variantOf": "where_predicate"
           }
         },
         {
-          "type": "FIELD",
-          "name": "bounds",
-          "content": {
-            "type": "SYMBOL",
-            "name": "trait_bounds"
+          "type": "SYMBOL",
+          "name": "where_predicate_type_bound",
+          "annotations": {
+            "variant": "type_bound",
+            "variantOf": "where_predicate",
+            "default": true
           }
         }
       ]
@@ -13113,6 +13040,123 @@
         "hoisted": true
       }
     },
+    "where_predicate_lifetime": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "bounded",
+          "content": {
+            "type": "SYMBOL",
+            "name": "lifetime"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "bounds",
+          "content": {
+            "type": "SYMBOL",
+            "name": "trait_bounds"
+          }
+        }
+      ],
+      "annotations": {
+        "hoisted": true
+      }
+    },
+    "where_predicate_type_bound": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "PREC_DYNAMIC",
+              "value": 1,
+              "content": {
+                "type": "SYMBOL",
+                "name": "_function_type_fn_form_optional1"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "FIELD",
+          "name": "bounded",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_type_identifier"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "scoped_type_identifier"
+                },
+                "named": true,
+                "value": "qualified_identifier"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "generic_type"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "reference_type"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "pointer_type"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "tuple_type"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "array_type"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "function_type"
+              },
+              {
+                "type": "ALIAS",
+                "named": true,
+                "value": "primitive_type",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_primitive_type"
+                }
+              }
+            ]
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "bounds",
+          "content": {
+            "type": "SYMBOL",
+            "name": "trait_bounds"
+          }
+        }
+      ],
+      "annotations": {
+        "hoisted": true
+      }
+    },
     "mod_item_external": {
       "type": "SEQ",
       "members": [
@@ -14769,15 +14813,8 @@
               "type": "CHOICE",
               "members": [
                 {
-                  "type": "FIELD",
-                  "name": "where_clause",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "where_clause"
-                  },
-                  "annotations": {
-                    "fieldSource": "override"
-                  }
+                  "type": "SYMBOL",
+                  "name": "where_clause"
                 },
                 {
                   "type": "BLANK"
@@ -14867,15 +14904,8 @@
               "type": "CHOICE",
               "members": [
                 {
-                  "type": "FIELD",
-                  "name": "where_clause",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "where_clause"
-                  },
-                  "annotations": {
-                    "fieldSource": "override"
-                  }
+                  "type": "SYMBOL",
+                  "name": "where_clause"
                 },
                 {
                   "type": "BLANK"
@@ -17042,6 +17072,7 @@
     "_statement",
     "_pattern_no_top_alt",
     "or_pattern",
+    "where_predicate",
     "function_type",
     "array_expression",
     "reference_expression",

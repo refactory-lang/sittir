@@ -2006,33 +2006,37 @@ Bounded quantification: an interface extending `ParametricPolymorphism` with `'b
 
 The `type.constrained` arm under bounded quantification. It declares no slots of its own.
 
-### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/clause.ts::Clause::Where`
+### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/element.ts::Element::Predicate`
 
-The `clause.where` node: a where clause. Its `wherePredicates` slot lists the `Where.Predicate` nodes written after the signature. Each predicate has a `left` slot naming the constrained type and a `bounds` slot listing its constraints.
+The `element.predicate` node: one where predicate, rustc's `WherePredicate`, held in its declaration's `bounds`. Its `bounded` names what the predicate constrains, rustc's and syn's `bounded_ty`, its `bounds` list the constraints, and its `typeParameters` hold a `for<…>` binder's parameters. `fn f<T>() where T: Copy {}` reads `declaration.function{bounds: [element.predicate{bounded: T, bounds: [Copy]}]}`. No node stands for the where clause, as none stands for a bounds clause.
+
+### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/element.ts::Element::Predicate::Lifetime`
+
+The `element.predicate.lifetime` node: a where predicate on a lifetime, `'a: 'b`, rustc's `WhereRegionPredicate`, whose `bounded` admits only a lifetime and whose `bounds` list the lifetimes it outlives. `fn f<'a, 'b>() where 'a: 'b {}` reads `element.predicate.lifetime{bounded: 'a, bounds: ['b]}`.
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/declaration.ts::Declaration::Type::Enum`
 
-An enum declaration that carries a `whereClause` slot holding a `Clause.Where`.
+An enum declaration whose where predicates sit in its `bounds`, each an `Element.Predicate`.
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/declaration.ts::Declaration::Extension`
 
-An extension declaration that carries a `whereClause` slot holding a `Clause.Where`.
+An extension declaration whose where predicates sit in its `bounds`, each an `Element.Predicate`.
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/declaration.ts::Declaration::Function`
 
-A function declaration that carries a `whereClause` slot holding a `Clause.Where`.
+A function declaration whose where predicates sit in its `bounds`, each an `Element.Predicate`.
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/declaration.ts::Declaration::Member::Method`
 
-A method declaration that carries a `whereClause` slot holding a `Clause.Where`.
+A method declaration whose where predicates sit in its `bounds`, each an `Element.Predicate`.
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/declaration.ts::Declaration::Type::TypeAlias`
 
-A type alias declaration that carries a `whereClause` slot and a `trailingWhereClause` slot, each holding a `Clause.Where`. The trailing slot takes a where clause written after the aliased type.
+A type alias declaration whose where predicates sit in its `bounds`, from both of its places: before the `=` and after the aliased type. `split` counts those before the second place, as rustc_ast's `TyAliasWhereClauses` does; a read writes it when the trailing place holds a predicate. With no count a build writes every predicate at the leading place, the one place a free alias, an impl item and a trait item with a default all accept.
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/declaration.ts::Declaration::Type::Union`
 
-A union type declaration that carries a `whereClause` slot holding a `Clause.Where`.
+A union type declaration whose where predicates sit in its `bounds`, each an `Element.Predicate`.
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/element.ts::Element::TypeArgument`
 
@@ -2040,7 +2044,7 @@ The `element.type_argument` node under where clauses: a type argument whose `bou
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/index.ts::WhereClauses`
 
-Where clauses: an interface extending `BoundedQuantification` with `'where-clauses': true`. It places bounds on type parameters after the signature, separately from the parameter list, through the `Clause.Where` node.
+Where clauses: an interface extending `BoundedQuantification` with `'where-clauses': true`. It places bounds on type parameters after the signature, separately from the parameter list: each where predicate is an `Element.Predicate` in its declaration's `bounds`, and no node stands for the clause.
 
 ### `packages/types/src/vocabulary/features/python-statements/clause.ts::Clause::Case::Match`
 

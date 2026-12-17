@@ -504,15 +504,6 @@ declare module './clause.ts' {
 				| V.Clause.Module.Requires<G>
 				| V.Clause.Module.Uses<G>;
 		}
-		interface Where<G extends GrammarMap, K extends gate.Under<'clause.where'> = 'clause.where'> extends whereClauses
-			.Clause.Where<G, K> {}
-		namespace Where {
-			interface Predicate<
-				G extends GrammarMap,
-				K extends gate.Under<'clause.where.predicate'> = 'clause.where.predicate'
-			> extends whereClauses.Clause.Where.Predicate<G, K> {}
-			type Any<G extends GrammarMap> = V.Clause.Where<G> | V.Clause.Where.Predicate<G>;
-		}
 		type Any<G extends GrammarMap> =
 			| V.Clause<G>
 			| V.Clause.Bounds<G>
@@ -555,8 +546,6 @@ declare module './clause.ts' {
 			| V.Clause.Module.Provides<G>
 			| V.Clause.Module.Requires<G>
 			| V.Clause.Module.Uses<G>
-			| V.Clause.Where<G>
-			| V.Clause.Where.Predicate<G>
 			| Text<G, 'clause.case.label.default'>
 			| Text<G, 'clause.import.wildcard'>;
 	}
@@ -667,6 +656,7 @@ declare module './declaration.ts' {
 			G extends GrammarMap,
 			K extends gate.Under<'declaration.extension'> = 'declaration.extension'
 		> extends openTypeExtension.Declaration.Extension<G, K> {
+			readonly bounds?: gate.In<G, features.WhereClauses, whereClauses.Declaration.Extension<G, K>['bounds']>;
 			readonly negative?: gate.In<G, features.Typeclasses, typeclasses.Declaration.Extension<G, K>['negative']>;
 			readonly typeParameters?: gate.In<
 				G,
@@ -674,7 +664,6 @@ declare module './declaration.ts' {
 				genericItems.Declaration.Extension<G, K>['typeParameters']
 			>;
 			readonly unsafe?: gate.In<G, features.UnsafeCode, unsafeCode.Declaration.Extension<G, K>['unsafe']>;
-			readonly whereClause?: gate.In<G, features.WhereClauses, whereClauses.Declaration.Extension<G, K>['whereClause']>;
 		}
 		interface Function<G extends GrammarMap, K extends gate.Under<'declaration.function'> = 'declaration.function'> {
 			readonly ambient?: gate.In<
@@ -683,6 +672,7 @@ declare module './declaration.ts' {
 				ambientDeclarations.Declaration.Function<G, K>['ambient']
 			>;
 			readonly async?: gate.In<G, features.AsyncAwait, asyncAwait.Declaration.Function<G, K>['async']>;
+			readonly bounds?: gate.In<G, features.WhereClauses, whereClauses.Declaration.Function<G, K>['bounds']>;
 			readonly const?: gate.In<
 				G,
 				features.CompileTimeEvaluation,
@@ -727,7 +717,6 @@ declare module './declaration.ts' {
 				parametricPolymorphism.Declaration.Function<G, K>['typeParameters']
 			>;
 			readonly unsafe?: gate.In<G, features.UnsafeCode, unsafeCode.Declaration.Function<G, K>['unsafe']>;
-			readonly whereClause?: gate.In<G, features.WhereClauses, whereClauses.Declaration.Function<G, K>['whereClause']>;
 		}
 		namespace Function {
 			interface Private<
@@ -766,6 +755,11 @@ declare module './declaration.ts' {
 					features.AsyncFunctionSignatures,
 					asyncFunctionSignatures.Declaration.Function.Signature<G, K>['async']
 				>;
+				readonly bounds?: gate.In<
+					G,
+					features.WhereClauses,
+					whereClauses.Declaration.Function.Signature<G, K>['bounds']
+				>;
 				readonly receiver?: gate.In<
 					G,
 					features.ExplicitReceivers,
@@ -780,11 +774,6 @@ declare module './declaration.ts' {
 					G,
 					features.GenericSignatures,
 					genericSignatures.Declaration.Function.Signature<G, K>['typeParameters']
-				>;
-				readonly whereClause?: gate.In<
-					G,
-					features.WhereClauses,
-					whereClauses.Declaration.Function.Signature<G, K>['whereClause']
 				>;
 			}
 			namespace Signature {
@@ -1349,6 +1338,7 @@ declare module './declaration.ts' {
 					features.ClassAttributes,
 					classAttributes.Declaration.Member.Method<G, K>['attributes']
 				>;
+				readonly bounds?: gate.In<G, features.WhereClauses, whereClauses.Declaration.Member.Method<G, K>['bounds']>;
 				readonly computed?: gate.In<G, features.ComputedKeys, computedKeys.Declaration.Member.Method<G, K>['computed']>;
 				readonly const?: gate.In<
 					G,
@@ -1437,11 +1427,6 @@ declare module './declaration.ts' {
 					parametricPolymorphism.Declaration.Member.Method<G, K>['typeParameters']
 				>;
 				readonly unsafe?: gate.In<G, features.UnsafeCode, unsafeCode.Declaration.Member.Method<G, K>['unsafe']>;
-				readonly whereClause?: gate.In<
-					G,
-					features.WhereClauses,
-					whereClauses.Declaration.Member.Method<G, K>['whereClause']
-				>;
 			}
 			namespace Method {
 				interface Private<
@@ -1486,6 +1471,11 @@ declare module './declaration.ts' {
 						features.AsyncLambdas,
 						asyncLambdas.Declaration.Member.Method.Signature<G, K>['async']
 					>;
+					readonly bounds?: gate.In<
+						G,
+						features.WhereClauses,
+						whereClauses.Declaration.Member.Method.Signature<G, K>['bounds']
+					>;
 					readonly optional?: gate.In<
 						G,
 						features.OptionalMembers,
@@ -1515,11 +1505,6 @@ declare module './declaration.ts' {
 						G,
 						features.GenericSignatures,
 						genericSignatures.Declaration.Member.Method.Signature<G, K>['typeParameters']
-					>;
-					readonly whereClause?: gate.In<
-						G,
-						features.WhereClauses,
-						whereClauses.Declaration.Member.Method.Signature<G, K>['whereClause']
 					>;
 				}
 				namespace Signature {
@@ -2317,6 +2302,7 @@ declare module './declaration.ts' {
 					features.AmbientDeclarations,
 					ambientDeclarations.Declaration.Type.Enum<G, K>['ambient']
 				>;
+				readonly bounds?: gate.In<G, features.WhereClauses, whereClauses.Declaration.Type.Enum<G, K>['bounds']>;
 				readonly implements?: gate.In<
 					G,
 					features.EnumConformance,
@@ -2326,11 +2312,6 @@ declare module './declaration.ts' {
 					G,
 					features.GenericItems,
 					genericItems.Declaration.Type.Enum<G, K>['typeParameters']
-				>;
-				readonly whereClause?: gate.In<
-					G,
-					features.WhereClauses,
-					whereClauses.Declaration.Type.Enum<G, K>['whereClause']
 				>;
 			}
 			namespace Enum {
@@ -2413,6 +2394,11 @@ declare module './declaration.ts' {
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.type.interface.trait'> = 'declaration.type.interface.trait'
 				> extends traits.Declaration.Type.Interface.Trait<G, K> {
+					readonly bounds?: gate.In<
+						G,
+						features.WhereClauses,
+						whereClauses.Declaration.Type.Interface.Trait<G, K>['bounds']
+					>;
 					readonly typeParameters?: gate.In<
 						G,
 						features.GenericItems,
@@ -2422,11 +2408,6 @@ declare module './declaration.ts' {
 						G,
 						features.UnsafeCode,
 						unsafeCode.Declaration.Type.Interface.Trait<G, K>['unsafe']
-					>;
-					readonly whereClause?: gate.In<
-						G,
-						features.WhereClauses,
-						whereClauses.Declaration.Type.Interface.Trait<G, K>['whereClause']
 					>;
 				}
 				namespace Trait {
@@ -2631,20 +2612,12 @@ declare module './declaration.ts' {
 					features.AmbientDeclarations,
 					ambientDeclarations.Declaration.Type.TypeAlias<G, K>['ambient']
 				>;
-				readonly trailingWhereClause?: gate.In<
-					G,
-					features.WhereClauses,
-					whereClauses.Declaration.Type.TypeAlias<G, K>['trailingWhereClause']
-				>;
+				readonly bounds?: gate.In<G, features.WhereClauses, whereClauses.Declaration.Type.TypeAlias<G, K>['bounds']>;
+				readonly split?: gate.In<G, features.WhereClauses, whereClauses.Declaration.Type.TypeAlias<G, K>['split']>;
 				readonly typeParameters?: gate.In<
 					G,
 					features.ParametricPolymorphism,
 					parametricPolymorphism.Declaration.Type.TypeAlias<G, K>['typeParameters']
-				>;
-				readonly whereClause?: gate.In<
-					G,
-					features.WhereClauses,
-					whereClauses.Declaration.Type.TypeAlias<G, K>['whereClause']
 				>;
 			}
 			namespace TypeAlias {
@@ -2656,11 +2629,6 @@ declare module './declaration.ts' {
 						G,
 						features.GenericItems,
 						genericItems.Declaration.Type.TypeAlias.Associated<G, K>['typeParameters']
-					>;
-					readonly whereClause?: gate.In<
-						G,
-						features.WhereClauses,
-						whereClauses.Declaration.Type.TypeAlias.Associated<G, K>['whereClause']
 					>;
 				}
 				interface Private<
@@ -2706,15 +2674,11 @@ declare module './declaration.ts' {
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.type.union'> = 'declaration.type.union'
 			> extends untaggedUnions.Declaration.Type.Union<G, K> {
+				readonly bounds?: gate.In<G, features.WhereClauses, whereClauses.Declaration.Type.Union<G, K>['bounds']>;
 				readonly typeParameters?: gate.In<
 					G,
 					features.GenericItems,
 					genericItems.Declaration.Type.Union<G, K>['typeParameters']
-				>;
-				readonly whereClause?: gate.In<
-					G,
-					features.WhereClauses,
-					whereClauses.Declaration.Type.Union<G, K>['whereClause']
 				>;
 			}
 			namespace Union {
@@ -3408,6 +3372,17 @@ declare module './element.ts' {
 			.Element.Pair<G, K> {
 			readonly computed?: gate.In<G, features.ComputedKeys, computedKeys.Element.Pair<G, K>['computed']>;
 		}
+		interface Predicate<
+			G extends GrammarMap,
+			K extends gate.Under<'element.predicate'> = 'element.predicate'
+		> extends whereClauses.Element.Predicate<G, K> {}
+		namespace Predicate {
+			interface Lifetime<
+				G extends GrammarMap,
+				K extends gate.Under<'element.predicate.lifetime'> = 'element.predicate.lifetime'
+			> extends whereClauses.Element.Predicate.Lifetime<G, K> {}
+			type Any<G extends GrammarMap> = V.Element.Predicate<G> | V.Element.Predicate.Lifetime<G>;
+		}
 		interface Resource<
 			G extends GrammarMap,
 			K extends gate.Under<'element.resource'> = 'element.resource'
@@ -3522,6 +3497,8 @@ declare module './element.ts' {
 			| V.Element.Macro.TokenTree.Pattern.Bracket<G>
 			| V.Element.Macro.TokenTree.Pattern.Paren<G>
 			| V.Element.Pair<G>
+			| V.Element.Predicate<G>
+			| V.Element.Predicate.Lifetime<G>
 			| V.Element.Resource<G>
 			| V.Element.Spread<G>
 			| V.Element.Spread.Map<G>
@@ -5902,8 +5879,6 @@ declare module './map.ts' {
 		readonly 'clause.module.provides': gate.In<G, features.JavaModules, V.Clause.Module.Provides<G>>;
 		readonly 'clause.module.requires': gate.In<G, features.JavaModules, V.Clause.Module.Requires<G>>;
 		readonly 'clause.module.uses': gate.In<G, features.JavaModules, V.Clause.Module.Uses<G>>;
-		readonly 'clause.where': gate.In<G, features.WhereClauses, V.Clause.Where<G>>;
-		readonly 'clause.where.predicate': gate.In<G, features.WhereClauses, V.Clause.Where.Predicate<G>>;
 		readonly comment: V.Comment<G>;
 		readonly 'comment.block': gate.In<G, features.BlockComments, V.Comment.Block<G>>;
 		readonly 'comment.block.doc': gate.In<G, features.DocComments, V.Comment.Block.Doc<G>>;
@@ -6851,6 +6826,8 @@ declare module './map.ts' {
 			V.Element.Macro.TokenTree.Pattern.Paren<G>
 		>;
 		readonly 'element.pair': gate.In<G, features.KeyValuePairs, V.Element.Pair<G>>;
+		readonly 'element.predicate': gate.In<G, features.WhereClauses, V.Element.Predicate<G>>;
+		readonly 'element.predicate.lifetime': gate.In<G, features.WhereClauses, V.Element.Predicate.Lifetime<G>>;
 		readonly 'element.resource': gate.In<G, features.ResourceStatements, V.Element.Resource<G>>;
 		readonly 'element.spread': gate.In<G, features.Spreads, V.Element.Spread<G>>;
 		readonly 'element.spread.map': gate.In<G, features.SetLiterals, V.Element.Spread.Map<G>>;

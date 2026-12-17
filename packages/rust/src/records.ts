@@ -106,7 +106,6 @@ export const records = {
 		where_clause: { word: 9 }
 	},
 	WhereClauseNode: { words: 3, where_predicates: { word: 2 } },
-	WherePredicateNode: { words: 5, type_parameters: { word: 2 }, left: { word: 3 }, bounds: { word: 4 } },
 	ImplItemNode: {
 		words: 8,
 		unsafe_: { word: 2, bit: 0 },
@@ -328,6 +327,8 @@ export const records = {
 		parameters: { word: 5 },
 		return_type: { word: 6 }
 	},
+	WherePredicateLifetimeNode: { words: 4, bounded: { word: 2 }, bounds: { word: 3 } },
+	WherePredicateTypeBoundNode: { words: 5, type_parameters: { word: 2 }, bounded: { word: 3 }, bounds: { word: 4 } },
 	ModItemExternalNode: { words: 4, visibility_modifier: { word: 2 }, name: { word: 3 } },
 	ModItemInlineNode: { words: 5, visibility_modifier: { word: 2 }, name: { word: 3 }, body: { word: 4 } },
 	PointerTypeConstNode: { words: 3, type_: { word: 2 } },

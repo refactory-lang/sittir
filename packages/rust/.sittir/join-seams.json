@@ -1,9 +1,9 @@
 {
 	"parser": {
-		"source": "2e1ddeb59d38d0f96f60fcbd40a13281cee3abb6fd59a08bf036fdced6d72ecc",
-		"wasm": "34c3985556c2f747be699cc60cd3763c0da1a92f8f2534f2138689496178cb6f"
+		"source": "e9908d226cb2726c6d7ecae324135216e51f3db360d39ee410c8b59cb7887407",
+		"wasm": "1a63ac462079800eb104a15f0b62ccfd8c19bcfa14e94d07981aa51cea9ab531"
 	},
-	"inputs": "e0241785dcc242c48ef8c0d4dffaba2e14c6fb05b6138849f8d433573965ba73",
+	"inputs": "5a622103973f08e2fe1c597eea08d607d8c95950927c210c12a7da7faa6637e5",
 	"seams": [
 		{"seam":"_closure_parameters_optional1:members.0","previous":"proven"},
 		{"seam":"_closure_parameters_optional1:members.0/members.0","previous":"proven"},
@@ -119,7 +119,7 @@
 		{"seam":"type_arguments:members.1","previous":"unproven"},
 		{"seam":"type_parameter:members.1","next":"proven"},
 		{"seam":"type_parameter:members.1/members.0","next":"proven"},
-		{"seam":"where_predicate:members.2","next":"proven"},
+		{"seam":"where_predicate_type_bound:members.2","next":"proven"},
 		{"seam":"yield_expression:members.0/members.1","next":"proven"}
 	],
 	"pairs": [
@@ -296,6 +296,8 @@
 		"use_wildcard",
 		"where_clause",
 		"where_predicate",
+		"where_predicate_lifetime",
+		"where_predicate_type_bound",
 		"where_predicates",
 		"yield_expression"
 	],

@@ -262,9 +262,25 @@
 (continue_expression) @statement.continue
 
 ; ── clause ─────────────────────────────────────────────────────────────────────
-(where_clause) @clause.where
-(where_predicate) @clause.where.predicate
-(where_predicate bounds: (trait_bounds bounds: (_) @bounds))
+(where_predicate_type_bound) @element.predicate
+(where_predicate_type_bound left: (_) @bounded)
+(where_predicate_type_bound bounds: (trait_bounds bounds: (_) @bounds))
+(where_predicate_lifetime) @element.predicate.lifetime
+(where_predicate_lifetime left: (_) @bounded)
+(where_predicate_lifetime bounds: (trait_bounds bounds: (_) @bounds))
+(function_item (where_clause (where_predicates item: (_) @bounds)))
+(function_signature_item (where_clause (where_predicates item: (_) @bounds)))
+(method_declaration (where_clause (where_predicates item: (_) @bounds)))
+(signature_method_declaration (where_clause (where_predicates item: (_) @bounds)))
+(struct_item_brace (where_clause (where_predicates item: (_) @bounds)))
+(struct_item_tuple (where_clause (where_predicates item: (_) @bounds)))
+(enum_item (where_clause (where_predicates item: (_) @bounds)))
+(union_item (where_clause (where_predicates item: (_) @bounds)))
+(trait_item (where_clause (where_predicates item: (_) @bounds)))
+(impl_item where_clause: (where_clause (where_predicates item: (_) @bounds)))
+(associated_type (where_clause (where_predicates item: (_) @bounds)))
+(type_item where_clause: (where_clause (where_predicates item: (_) @bounds)))
+(type_item trailing_where_clause: (where_clause (where_predicates item: (_) @bounds)))
 (let_condition) @clause.let
 (let_chain) @clause.let.chain
 (match_arm value: _ @body) @clause.case.match

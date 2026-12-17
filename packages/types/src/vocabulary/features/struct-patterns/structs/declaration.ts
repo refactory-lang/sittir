@@ -24,7 +24,7 @@ export namespace Declaration {
 				| V.Declaration.TypeParameter.Lifetime<G>
 				| V.Declaration.TypeParameter.Value<G>
 			>[];
-			readonly whereClause?: Slot<G, K, 'whereClause', V.Clause.Where<G>>;
+			readonly bounds?: Slot<G, K, 'bounds', V.Element.Predicate.Any<G>>[];
 		}
 	}
 }

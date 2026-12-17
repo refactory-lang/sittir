@@ -713,6 +713,8 @@ export default grammar(enrich(base), wire({
 		],
 
 		function_type: { 0: variant('trait_form'), 1: variant('fn_form') },
+		where_predicate: { 0: variant('lifetime'), 1: variant('type_bound', { default: true }) },
+		where_predicate_type_bound: { 'left:': narrow.except(match('lifetime')) },
 
 		gen_block: {
 			2: field('body')
@@ -986,14 +988,19 @@ export default grammar(enrich(base), wire({
 
 		// A `for<...>` that opens a predicate binds over the predicate, as
 		// rustc reads it, so where a fn pointer's own binder could take it
-		// (`where for<'a> fn(&'a u8): Copy`) the predicate's parse wins.
+		// (`where for<'a> fn(&'a u8): Copy`) the predicate's parse wins. A
+		// lifetime's predicate (`'a: 'b`) takes no binder: rustc refuses
+		// `for<'a> 'b: 'c`.
 		where_predicate: reauthored(
 			[
 				['semantic-gap', WHERE_BINDER_GAP],
 				['rejects-valid-syntax', WHERE_FUNCTION_TYPE_WITNESSES]
 			],
 			($, original) =>
-				seq(optional(prec.dynamic(1, seq('for', field('type_parameters', $.type_parameters)))), ...replace(original, 'left:/8', $.function_type).members)
+				choice(
+					seq(field('left', $.lifetime), original.members[1]),
+					seq(optional(prec.dynamic(1, seq('for', field('type_parameters', $.type_parameters)))), ...replace(original, 'left:/8', $.function_type).members)
+				)
 		),
 
 		extern_crate_declaration: reauthored('misreads-valid-syntax', EXTERN_CRATE_SELF_MISREAD, ($, original) => edit(original, { 'name:': choice($.identifier, $.self) })),

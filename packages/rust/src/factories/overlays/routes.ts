@@ -466,6 +466,10 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly tuple: Builders['buildStructItemTuple'];
 		readonly unit: Builders['buildStructItemUnit'];
 	};
+	readonly wherePredicate: Builders['buildWherePredicateTypeBound'] & {
+		readonly lifetime: Builders['buildWherePredicateLifetime'];
+		readonly typeBound: Builders['buildWherePredicateTypeBound'];
+	};
 	readonly functionType: {
 		readonly traitForm: Builders['buildFunctionTypeTraitForm'];
 		readonly fnForm: Builders['buildFunctionTypeFnForm'];

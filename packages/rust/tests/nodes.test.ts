@@ -661,25 +661,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('where_predicate', () => {
-		it('factory produces correct type', () => {
-			const node = ir.wherePredicate({
-				left: { $type: TSKindId.Identifier, text: 'test' } as never,
-				bounds: [TSKindId.UnitType as never]
-			});
-			expect(node.$type).toBe(TSKindId.WherePredicate);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.wherePredicate({
-				left: { $type: TSKindId.Identifier, text: 'test' } as never,
-				bounds: [TSKindId.UnitType as never]
-			});
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
 	describe('impl_item', () => {
 		it('factory produces correct type', () => {
 			const node = ir.implItem({ type: TSKindId.UnitType as never, body: [TSKindId.EmptyStatement as never] });
@@ -2585,8 +2566,8 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.wherePredicates(
 				...[
 					{
-						$type: TSKindId.WherePredicate,
-						left: { $type: TSKindId.Identifier, text: 'test' } as never,
+						$type: TSKindId.WherePredicateLifetime,
+						bounded: { $type: TSKindId.Lifetime, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never,
 						bounds: [TSKindId.UnitType as never]
 					} as never
 				]
@@ -2598,8 +2579,8 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.wherePredicates(
 				...[
 					{
-						$type: TSKindId.WherePredicate,
-						left: { $type: TSKindId.Identifier, text: 'test' } as never,
+						$type: TSKindId.WherePredicateLifetime,
+						bounded: { $type: TSKindId.Lifetime, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never,
 						bounds: [TSKindId.UnitType as never]
 					} as never
 				]
@@ -3216,6 +3197,44 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 					$type: TSKindId.AttributedParameter,
 					content: TSKindId.UnitType as never
 				} as never) as never
+			});
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('where_predicate_lifetime', () => {
+		it('factory produces correct type', () => {
+			const node = ir.wherePredicateLifetime({
+				bounded: { $type: TSKindId.Lifetime, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never,
+				bounds: [TSKindId.UnitType as never]
+			});
+			expect(node.$type).toBe(TSKindId.WherePredicateLifetime);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.wherePredicateLifetime({
+				bounded: { $type: TSKindId.Lifetime, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never,
+				bounds: [TSKindId.UnitType as never]
+			});
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('where_predicate_type_bound', () => {
+		it('factory produces correct type', () => {
+			const node = ir.wherePredicateTypeBound({
+				bounded: { $type: TSKindId.Identifier, text: 'test' } as never,
+				bounds: [TSKindId.UnitType as never]
+			});
+			expect(node.$type).toBe(TSKindId.WherePredicateTypeBound);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.wherePredicateTypeBound({
+				bounded: { $type: TSKindId.Identifier, text: 'test' } as never,
+				bounds: [TSKindId.UnitType as never]
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);

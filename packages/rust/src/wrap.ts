@@ -2854,138 +2854,6 @@ function wrapWhereClause$wherePredicates$native(this: object) {
 	return hydrateSlot<T.WherePredicates | undefined>(this, '_where_predicates', tree);
 }
 
-export function wrapWherePredicate(data: T.WherePredicate, tree: TreeHandle): T.WherePredicate.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.WherePredicate as const,
-		$with: undefined as unknown as object,
-		typeParameters: O.objectWherePredicate$typeParameters,
-		left: O.objectWherePredicate$left,
-		bounds: O.objectWherePredicate$bounds,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapWherePredicate$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		typeParameters: O.objectWherePredicate$with$typeParameters,
-		left: O.objectWherePredicate$with$left,
-		bounds: O.objectWherePredicate$with$bounds,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.WherePredicate.Parsed;
-}
-function wrapWherePredicate$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.WherePredicate;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'typeParameters':
-			return hoistedWith(
-				node,
-				'typeParameters',
-				'_type_parameters',
-				'elements',
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								args,
-								{
-									kind: TSKindId.TypeParameters as const,
-									optional: true,
-									make: RAW.buildTypeParameters,
-									element: {
-										keys: ['attributeItems', 'content'],
-										make: RAW.buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content' }
-									}
-								},
-								(v: NonNullable<T.WherePredicate['_type_parameters']>) =>
-									wrapWherePredicate(
-										{
-											...$edited(data),
-											_type_parameters: admitSlot(handle, TSKindId.WherePredicate, 'typeParameters', v)
-										},
-										tree
-									)
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: RAW.buildTypeParameters(
-									(RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
-				],
-				TSKindId.TypeParameters
-			);
-		case 'left':
-			return applySetter(args, (v: NonNullable<T.WherePredicate['_left']>) =>
-				rebuilt(node, handle, () =>
-					wrapWherePredicate({ ...$edited(data), _left: admitSlot(handle, TSKindId.WherePredicate, 'left', v) }, tree)
-				)
-			);
-		case 'bounds':
-			return hoistedWith(
-				node,
-				'bounds',
-				'_bounds',
-				'bounds',
-				false,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (v: NonNullable<T.WherePredicate['_bounds']>) =>
-						rebuilt(node, handle, () =>
-							wrapWherePredicate(
-								{ ...$edited(data), _bounds: admitSlot(handle, TSKindId.WherePredicate, 'bounds', v) },
-								tree
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						(RAW.buildTraitBounds as unknown as (...items: never[]) => never)(...(v as never[])))(args)
-				],
-				TSKindId.TraitBounds
-			);
-	}
-	throw new Error(`where_predicate has no $with.${setter}`);
-}
-
-function wrapWherePredicate$typeParameters$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.TypeParameters | undefined>(this, '_type_parameters', tree);
-}
-
-function wrapWherePredicate$bounds$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.TraitBounds>(this, '_bounds', tree);
-}
-
 export function wrapImplItem(data: T.ImplItem, tree: TreeHandle): T.ImplItem.Parsed {
 	const handle = currentHandle();
 	const node = {
@@ -13842,6 +13710,228 @@ function wrapFunctionTypeFnForm$parameters$native(this: object) {
 	return hydrateSlot<T.Parameters>(this, '_parameters', tree);
 }
 
+export function wrapWherePredicateLifetime(
+	data: T.WherePredicateLifetime,
+	tree: TreeHandle
+): T.WherePredicateLifetime.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.WherePredicateLifetime as const,
+		$with: undefined as unknown as object,
+		bounded: O.objectWherePredicateLifetime$bounded,
+		bounds: O.objectWherePredicateLifetime$bounds,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapWherePredicateLifetime$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		bounded: O.objectWherePredicateLifetime$with$bounded,
+		bounds: O.objectWherePredicateLifetime$with$bounds,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.WherePredicateLifetime.Parsed;
+}
+function wrapWherePredicateLifetime$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.WherePredicateLifetime;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'bounded':
+			return applySetter(args, (v: NonNullable<T.WherePredicateLifetime['_bounded']>) =>
+				rebuilt(node, handle, () =>
+					wrapWherePredicateLifetime(
+						{ ...$edited(data), _bounded: admitSlot(handle, TSKindId.WherePredicateLifetime, 'bounded', v) },
+						tree
+					)
+				)
+			);
+		case 'bounds':
+			return hoistedWith(
+				node,
+				'bounds',
+				'_bounds',
+				'bounds',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (v: NonNullable<T.WherePredicateLifetime['_bounds']>) =>
+						rebuilt(node, handle, () =>
+							wrapWherePredicateLifetime(
+								{ ...$edited(data), _bounds: admitSlot(handle, TSKindId.WherePredicateLifetime, 'bounds', v) },
+								tree
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						(RAW.buildTraitBounds as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.TraitBounds
+			);
+	}
+	throw new Error(`where_predicate_lifetime has no $with.${setter}`);
+}
+
+function wrapWherePredicateLifetime$bounds$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.TraitBounds>(this, '_bounds', tree);
+}
+
+export function wrapWherePredicateTypeBound(
+	data: T.WherePredicateTypeBound,
+	tree: TreeHandle
+): T.WherePredicateTypeBound.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.WherePredicateTypeBound as const,
+		$with: undefined as unknown as object,
+		typeParameters: O.objectWherePredicateTypeBound$typeParameters,
+		bounded: O.objectWherePredicateTypeBound$bounded,
+		bounds: O.objectWherePredicateTypeBound$bounds,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapWherePredicateTypeBound$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		typeParameters: O.objectWherePredicateTypeBound$with$typeParameters,
+		bounded: O.objectWherePredicateTypeBound$with$bounded,
+		bounds: O.objectWherePredicateTypeBound$with$bounds,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.WherePredicateTypeBound.Parsed;
+}
+function wrapWherePredicateTypeBound$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.WherePredicateTypeBound;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'typeParameters':
+			return hoistedWith(
+				node,
+				'typeParameters',
+				'_type_parameters',
+				'elements',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{
+									kind: TSKindId.TypeParameters as const,
+									optional: true,
+									make: RAW.buildTypeParameters,
+									element: {
+										keys: ['attributeItems', 'content'],
+										make: RAW.buildAttributedTypeParameter,
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content' }
+									}
+								},
+								(v: NonNullable<T.WherePredicateTypeBound['_type_parameters']>) =>
+									wrapWherePredicateTypeBound(
+										{
+											...$edited(data),
+											_type_parameters: admitSlot(handle, TSKindId.WherePredicateTypeBound, 'typeParameters', v)
+										},
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: RAW.buildTypeParameters(
+									(RAW.buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(args)
+				],
+				TSKindId.TypeParameters
+			);
+		case 'bounded':
+			return applySetter(args, (v: NonNullable<T.WherePredicateTypeBound['_bounded']>) =>
+				rebuilt(node, handle, () =>
+					wrapWherePredicateTypeBound(
+						{ ...$edited(data), _bounded: admitSlot(handle, TSKindId.WherePredicateTypeBound, 'bounded', v) },
+						tree
+					)
+				)
+			);
+		case 'bounds':
+			return hoistedWith(
+				node,
+				'bounds',
+				'_bounds',
+				'bounds',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (v: NonNullable<T.WherePredicateTypeBound['_bounds']>) =>
+						rebuilt(node, handle, () =>
+							wrapWherePredicateTypeBound(
+								{ ...$edited(data), _bounds: admitSlot(handle, TSKindId.WherePredicateTypeBound, 'bounds', v) },
+								tree
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						(RAW.buildTraitBounds as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.TraitBounds
+			);
+	}
+	throw new Error(`where_predicate_type_bound has no $with.${setter}`);
+}
+
+function wrapWherePredicateTypeBound$typeParameters$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.TypeParameters | undefined>(this, '_type_parameters', tree);
+}
+
+function wrapWherePredicateTypeBound$bounds$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.TraitBounds>(this, '_bounds', tree);
+}
+
 export function wrapModItemExternal(data: T.ModItemExternal, tree: TreeHandle): T.ModItemExternal.Parsed {
 	const handle = currentHandle();
 	const node = {
@@ -20749,88 +20839,6 @@ function viewWhereClause(data: RecordPosition, tree: TreeHandle): T.WhereClause.
 	return node as unknown as T.WhereClause.Parsed;
 }
 
-function viewWherePredicate$typeParameters(this: RecordHandle) {
-	return hoistRead(viewSlot<T.TypeParameters | undefined>(this, 2), [listElementsHop('elements', 'items')], true);
-}
-function viewWherePredicate$left(this: RecordHandle) {
-	return viewSlot<
-		| T.Lifetime
-		| T.Identifier
-		| T.ScopedTypeIdentifier
-		| T.GenericType
-		| T.ReferenceType
-		| T.PointerType
-		| T.TupleType
-		| T.ArrayType
-		| T.FunctionType
-		| TSKindId.U8Keyword
-		| TSKindId.I8Keyword
-		| TSKindId.U16Keyword
-		| TSKindId.I16Keyword
-		| TSKindId.U32Keyword
-		| TSKindId.I32Keyword
-		| TSKindId.U64Keyword
-		| TSKindId.I64Keyword
-		| TSKindId.U128Keyword
-		| TSKindId.I128Keyword
-		| TSKindId.IsizeKeyword
-		| TSKindId.UsizeKeyword
-		| TSKindId.F32Keyword
-		| TSKindId.F64Keyword
-		| TSKindId.BoolKeyword
-		| TSKindId.StrKeyword
-		| TSKindId.CharKeyword
-	>(this, 3);
-}
-function viewWherePredicate$bounds(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.TraitBounds>(this, 4),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<
-					| Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>
-					| T.Lifetime
-					| T.HigherRankedTraitBound
-					| T.RemovedTraitBound
-				>(this, 2, true);
-			}
-		],
-		true
-	);
-}
-function viewWherePredicate$typeParameters$native(this: RecordHandle) {
-	return viewSlot<T.TypeParameters | undefined>(this, 2);
-}
-function viewWherePredicate$bounds$native(this: RecordHandle) {
-	return viewSlot<T.TraitBounds>(this, 4);
-}
-function viewWherePredicate(data: RecordPosition, tree: TreeHandle): T.WherePredicate.Parsed {
-	const node = {
-		$type: TSKindId.WherePredicate as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		typeParameters: viewWherePredicate$typeParameters,
-		left: viewWherePredicate$left,
-		bounds: viewWherePredicate$bounds,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { typeParameters: $with$typeParameters, left: $with$left, bounds: $with$bounds, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.WherePredicate.Parsed;
-}
-
 function viewImplItem$unsafe(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
@@ -27106,6 +27114,135 @@ function viewFunctionTypeFnForm(data: RecordPosition, tree: TreeHandle): T.Funct
 	return node as unknown as T.FunctionTypeFnForm.Parsed;
 }
 
+function viewWherePredicateLifetime$bounded(this: RecordHandle) {
+	return viewSlot<T.Lifetime>(this, 2);
+}
+function viewWherePredicateLifetime$bounds(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.TraitBounds>(this, 3),
+		[
+			function (this: RecordHandle) {
+				return viewSlots<
+					| Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>
+					| T.Lifetime
+					| T.HigherRankedTraitBound
+					| T.RemovedTraitBound
+				>(this, 2, true);
+			}
+		],
+		true
+	);
+}
+function viewWherePredicateLifetime$bounds$native(this: RecordHandle) {
+	return viewSlot<T.TraitBounds>(this, 3);
+}
+function viewWherePredicateLifetime(data: RecordPosition, tree: TreeHandle): T.WherePredicateLifetime.Parsed {
+	const node = {
+		$type: TSKindId.WherePredicateLifetime as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		bounded: viewWherePredicateLifetime$bounded,
+		bounds: viewWherePredicateLifetime$bounds,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { bounded: $with$bounded, bounds: $with$bounds, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.WherePredicateLifetime.Parsed;
+}
+
+function viewWherePredicateTypeBound$typeParameters(this: RecordHandle) {
+	return hoistRead(viewSlot<T.TypeParameters | undefined>(this, 2), [listElementsHop('elements', 'items')], true);
+}
+function viewWherePredicateTypeBound$bounded(this: RecordHandle) {
+	return viewSlot<
+		| T.Identifier
+		| T.ScopedTypeIdentifier
+		| T.GenericType
+		| T.ReferenceType
+		| T.PointerType
+		| T.TupleType
+		| T.ArrayType
+		| T.FunctionType
+		| TSKindId.U8Keyword
+		| TSKindId.I8Keyword
+		| TSKindId.U16Keyword
+		| TSKindId.I16Keyword
+		| TSKindId.U32Keyword
+		| TSKindId.I32Keyword
+		| TSKindId.U64Keyword
+		| TSKindId.I64Keyword
+		| TSKindId.U128Keyword
+		| TSKindId.I128Keyword
+		| TSKindId.IsizeKeyword
+		| TSKindId.UsizeKeyword
+		| TSKindId.F32Keyword
+		| TSKindId.F64Keyword
+		| TSKindId.BoolKeyword
+		| TSKindId.StrKeyword
+		| TSKindId.CharKeyword
+	>(this, 3);
+}
+function viewWherePredicateTypeBound$bounds(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.TraitBounds>(this, 4),
+		[
+			function (this: RecordHandle) {
+				return viewSlots<
+					| Exclude<T.Type, T.BoundedType | T.FunctionTypeFnForm>
+					| T.Lifetime
+					| T.HigherRankedTraitBound
+					| T.RemovedTraitBound
+				>(this, 2, true);
+			}
+		],
+		true
+	);
+}
+function viewWherePredicateTypeBound$typeParameters$native(this: RecordHandle) {
+	return viewSlot<T.TypeParameters | undefined>(this, 2);
+}
+function viewWherePredicateTypeBound$bounds$native(this: RecordHandle) {
+	return viewSlot<T.TraitBounds>(this, 4);
+}
+function viewWherePredicateTypeBound(data: RecordPosition, tree: TreeHandle): T.WherePredicateTypeBound.Parsed {
+	const node = {
+		$type: TSKindId.WherePredicateTypeBound as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		typeParameters: viewWherePredicateTypeBound$typeParameters,
+		bounded: viewWherePredicateTypeBound$bounded,
+		bounds: viewWherePredicateTypeBound$bounds,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { typeParameters: $with$typeParameters, bounded: $with$bounded, bounds: $with$bounds, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.WherePredicateTypeBound.Parsed;
+}
+
 function viewModItemExternal$visibilityModifier(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.VisibilityModifier | undefined>(this, 2),
@@ -29887,6 +30024,9 @@ function $with$attributes(this: Received<RecordPosition>, ...args: unknown[]): u
 function $with$body(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.body'), _wrap, 'body', args);
 }
+function $with$bounded(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.bounded'), _wrap, 'bounded', args);
+}
 function $with$bounds(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.bounds'), _wrap, 'bounds', args);
 }
@@ -30259,7 +30399,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.FunctionItem]: (d, t) => wrapFunctionItem(d as unknown as T.FunctionItem, t),
 	[TSKindId.FunctionSignatureItem]: (d, t) => wrapFunctionSignatureItem(d as unknown as T.FunctionSignatureItem, t),
 	[TSKindId.WhereClause]: (d, t) => wrapWhereClause(d as unknown as T.WhereClause, t),
-	[TSKindId.WherePredicate]: (d, t) => wrapWherePredicate(d as unknown as T.WherePredicate, t),
 	[TSKindId.ImplItem]: (d, t) => wrapImplItem(d as unknown as T.ImplItem, t),
 	[TSKindId.TraitItem]: (d, t) => wrapTraitItem(d as unknown as T.TraitItem, t),
 	[TSKindId.AssociatedType]: (d, t) => wrapAssociatedType(d as unknown as T.AssociatedType, t),
@@ -30424,6 +30563,9 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.VisibilityModifierPub]: (d, t) => wrapVisibilityModifierPub(d as unknown as T.VisibilityModifierPub, t),
 	[TSKindId.FunctionTypeTraitForm]: (d, t) => wrapFunctionTypeTraitForm(d as unknown as T.FunctionTypeTraitForm, t),
 	[TSKindId.FunctionTypeFnForm]: (d, t) => wrapFunctionTypeFnForm(d as unknown as T.FunctionTypeFnForm, t),
+	[TSKindId.WherePredicateLifetime]: (d, t) => wrapWherePredicateLifetime(d as unknown as T.WherePredicateLifetime, t),
+	[TSKindId.WherePredicateTypeBound]: (d, t) =>
+		wrapWherePredicateTypeBound(d as unknown as T.WherePredicateTypeBound, t),
 	[TSKindId.ModItemExternal]: (d, t) => wrapModItemExternal(d as unknown as T.ModItemExternal, t),
 	[TSKindId.ModItemInline]: (d, t) => wrapModItemInline(d as unknown as T.ModItemInline, t),
 	[TSKindId.PointerTypeConst]: (d, t) => wrapPointerTypeConst(d as unknown as T.PointerTypeConst, t),
@@ -30552,7 +30694,6 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.FunctionItem]: viewFunctionItem,
 	[TSKindId.FunctionSignatureItem]: viewFunctionSignatureItem,
 	[TSKindId.WhereClause]: viewWhereClause,
-	[TSKindId.WherePredicate]: viewWherePredicate,
 	[TSKindId.ImplItem]: viewImplItem,
 	[TSKindId.TraitItem]: viewTraitItem,
 	[TSKindId.AssociatedType]: viewAssociatedType,
@@ -30698,6 +30839,8 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.VisibilityModifierPub]: viewVisibilityModifierPub,
 	[TSKindId.FunctionTypeTraitForm]: viewFunctionTypeTraitForm,
 	[TSKindId.FunctionTypeFnForm]: viewFunctionTypeFnForm,
+	[TSKindId.WherePredicateLifetime]: viewWherePredicateLifetime,
+	[TSKindId.WherePredicateTypeBound]: viewWherePredicateTypeBound,
 	[TSKindId.ModItemExternal]: viewModItemExternal,
 	[TSKindId.ModItemInline]: viewModItemInline,
 	[TSKindId.PointerTypeConst]: viewPointerTypeConst,
@@ -30911,18 +31054,6 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return isRecordPosition(this)
 				? viewWhereClause$wherePredicates$native.call(this as unknown as RecordHandle)
 				: wrapWhereClause$wherePredicates$native.call(this);
-		}
-	}),
-	[TSKindId.WherePredicate]: Object.freeze({
-		typeParameters(this: object) {
-			return isRecordPosition(this)
-				? viewWherePredicate$typeParameters$native.call(this as unknown as RecordHandle)
-				: wrapWherePredicate$typeParameters$native.call(this);
-		},
-		bounds(this: object) {
-			return isRecordPosition(this)
-				? viewWherePredicate$bounds$native.call(this as unknown as RecordHandle)
-				: wrapWherePredicate$bounds$native.call(this);
 		}
 	}),
 	[TSKindId.ImplItem]: Object.freeze({
@@ -31233,6 +31364,25 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return isRecordPosition(this)
 				? viewFunctionTypeFnForm$parameters$native.call(this as unknown as RecordHandle)
 				: wrapFunctionTypeFnForm$parameters$native.call(this);
+		}
+	}),
+	[TSKindId.WherePredicateLifetime]: Object.freeze({
+		bounds(this: object) {
+			return isRecordPosition(this)
+				? viewWherePredicateLifetime$bounds$native.call(this as unknown as RecordHandle)
+				: wrapWherePredicateLifetime$bounds$native.call(this);
+		}
+	}),
+	[TSKindId.WherePredicateTypeBound]: Object.freeze({
+		typeParameters(this: object) {
+			return isRecordPosition(this)
+				? viewWherePredicateTypeBound$typeParameters$native.call(this as unknown as RecordHandle)
+				: wrapWherePredicateTypeBound$typeParameters$native.call(this);
+		},
+		bounds(this: object) {
+			return isRecordPosition(this)
+				? viewWherePredicateTypeBound$bounds$native.call(this as unknown as RecordHandle)
+				: wrapWherePredicateTypeBound$bounds$native.call(this);
 		}
 	}),
 	[TSKindId.ModItemExternal]: Object.freeze({

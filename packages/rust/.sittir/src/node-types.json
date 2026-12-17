@@ -920,6 +920,20 @@
     ]
   },
   {
+    "type": "where_predicate",
+    "named": true,
+    "subtypes": [
+      {
+        "type": "where_predicate_lifetime",
+        "named": true
+      },
+      {
+        "type": "where_predicate_type_bound",
+        "named": true
+      }
+    ]
+  },
+  {
     "type": "abstract_type",
     "named": true,
     "fields": {
@@ -6635,17 +6649,17 @@
             "named": true
           }
         ]
-      },
-      "where_clause": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "where_clause",
-            "named": true
-          }
-        ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "where_clause",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -6691,17 +6705,17 @@
             "named": true
           }
         ]
-      },
-      "where_clause": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "where_clause",
-            "named": true
-          }
-        ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "where_clause",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -8244,23 +8258,32 @@
   {
     "type": "where_clause",
     "named": true,
-    "fields": {
-      "where_predicates": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "where_predicates",
-            "named": true
-          }
-        ]
-      }
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "where_predicates",
+          "named": true
+        }
+      ]
     }
   },
   {
-    "type": "where_predicate",
+    "type": "where_predicate_lifetime",
     "named": true,
     "fields": {
+      "bounded": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "lifetime",
+            "named": true
+          }
+        ]
+      },
       "bounds": {
         "multiple": false,
         "required": true,
@@ -8270,8 +8293,14 @@
             "named": true
           }
         ]
-      },
-      "left": {
+      }
+    }
+  },
+  {
+    "type": "where_predicate_type_bound",
+    "named": true,
+    "fields": {
+      "bounded": {
         "multiple": false,
         "required": true,
         "types": [
@@ -8292,10 +8321,6 @@
             "named": true
           },
           {
-            "type": "lifetime",
-            "named": true
-          },
-          {
             "type": "pointer_type",
             "named": true
           },
@@ -8313,6 +8338,16 @@
           },
           {
             "type": "tuple_type",
+            "named": true
+          }
+        ]
+      },
+      "bounds": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "trait_bounds",
             "named": true
           }
         ]

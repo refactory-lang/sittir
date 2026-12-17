@@ -26,12 +26,12 @@ export declare namespace Declaration.Function.Signature {
 	type Parent = V.Declaration.Function<RustMap, 'declaration.function.signature'>;
 	interface Restated {
 		readonly async: Fit<Child['async'], Parent['async']>;
+		readonly bounds: Fit<Child['bounds'], Parent['bounds']>;
 		readonly name: Fit<Child['name'], Parent['name']>;
 		readonly parameters: Fit<Child['parameters'], Parent['parameters']>;
 		readonly receiver: Fit<Child['receiver'], Parent['receiver']>;
 		readonly returnType: Fit<Child['returnType'], Parent['returnType']>;
 		readonly typeParameters: Fit<Child['typeParameters'], Parent['typeParameters']>;
-		readonly whereClause: Fit<Child['whereClause'], Parent['whereClause']>;
 	}
 }
 
@@ -60,13 +60,13 @@ export declare namespace Declaration.Member.Method.Signature {
 	type Parent = V.Declaration.Member.Method<RustMap, 'declaration.member.method.signature'>;
 	interface Restated {
 		readonly async: Fit<Child['async'], Parent['async']>;
+		readonly bounds: Fit<Child['bounds'], Parent['bounds']>;
 		readonly name: Fit<Child['name'], Parent['name']>;
 		readonly parameters: Fit<Child['parameters'], Parent['parameters']>;
 		readonly receiver: Fit<Child['receiver'], Parent['receiver']>;
 		readonly returnType: Fit<Child['returnType'], Parent['returnType']>;
 		readonly static: Fit<Child['static'], Parent['static']>;
 		readonly typeParameters: Fit<Child['typeParameters'], Parent['typeParameters']>;
-		readonly whereClause: Fit<Child['whereClause'], Parent['whereClause']>;
 	}
 }
 
@@ -110,9 +110,9 @@ export declare namespace Declaration.Type.TypeAlias.Associated {
 	type Child = V.Declaration.Type.TypeAlias.Associated<RustMap>;
 	type Parent = V.Declaration.Type.TypeAlias<RustMap, 'declaration.type.type_alias.associated'>;
 	interface Restated {
+		readonly bounds: Fit<Child['bounds'], Parent['bounds']>;
 		readonly name: Fit<Child['name'], Parent['name']>;
 		readonly typeParameters: Fit<Child['typeParameters'], Parent['typeParameters']>;
-		readonly whereClause: Fit<Child['whereClause'], Parent['whereClause']>;
 	}
 }
 
@@ -143,6 +143,14 @@ export declare namespace Element.Macro.TokenRepetition.Pattern {
 	interface Restated {
 		readonly operator: Fit<Child['operator'], Parent['operator']>;
 		readonly separator: Fit<Child['separator'], Parent['separator']>;
+	}
+}
+
+export declare namespace Element.Predicate.Lifetime {
+	type Child = V.Element.Predicate.Lifetime<RustMap>;
+	type Parent = V.Element.Predicate<RustMap, 'element.predicate.lifetime'>;
+	interface Restated {
+		readonly bounded: Fit<Child['bounded'], Parent['bounded']>;
 	}
 }
 
